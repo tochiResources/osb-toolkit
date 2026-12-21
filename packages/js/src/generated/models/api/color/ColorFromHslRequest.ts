@@ -33,8 +33,9 @@ export interface ColorFromHslRequest {
     hsl: Vector4;
 }
 
+
 /**
- * Check if a given object implements the ColorFromHslRequest interface.
+ * Type guard that checks whether `value` matches `ColorFromHslRequest`.
  */
 export function instanceOfColorFromHslRequest(value: object): value is ColorFromHslRequest {
     if (!('hsl' in value) || value['hsl'] === undefined) return false;

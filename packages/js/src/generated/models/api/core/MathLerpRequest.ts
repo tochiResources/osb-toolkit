@@ -33,8 +33,9 @@ export interface MathLerpRequest {
     t: number;
 }
 
+
 /**
- * Check if a given object implements the MathLerpRequest interface.
+ * Type guard that checks whether `value` matches `MathLerpRequest`.
  */
 export function instanceOfMathLerpRequest(value: object): value is MathLerpRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

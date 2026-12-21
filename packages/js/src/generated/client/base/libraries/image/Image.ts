@@ -38,7 +38,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async bevel(path: string, output: string, strength: number, highlight: ImageColor, shadow: ImageColor): Promise<ImageInfo>;
+    static bevel(path: string, output: string, strength: number, highlight: ImageColor, shadow: ImageColor): ImageInfo;
     /**
      * Bevel an image's alpha edges and write the result.
      *
@@ -46,7 +46,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async bevel(options: ImageBevelOptions): Promise<ImageInfo>;
+    static bevel(options: ImageBevelOptions): ImageInfo;
     /**
      * Bevel an image's alpha edges and write the result.
      *
@@ -54,7 +54,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async bevel(...args: unknown[]): Promise<ImageInfo> {
+    static bevel(...args: unknown[]): ImageInfo {
         const options: ImageBevelOptions =
             args.length === 1 && isImageBevelOptions(args[0])
             ? args[0]
@@ -75,7 +75,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async blur(path: string, output: string, amount: number): Promise<ImageInfo>;
+    static blur(path: string, output: string, amount: number): ImageInfo;
     /**
      * Gaussian-blur an image by a sigma and write the result.
      *
@@ -83,7 +83,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async blur(options: ImageAdjustOptions): Promise<ImageInfo>;
+    static blur(options: ImageAdjustOptions): ImageInfo;
     /**
      * Gaussian-blur an image by a sigma and write the result.
      *
@@ -91,7 +91,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async blur(...args: unknown[]): Promise<ImageInfo> {
+    static blur(...args: unknown[]): ImageInfo {
         const options: ImageAdjustOptions =
             args.length === 1 && isImageAdjustOptions(args[0])
             ? args[0]
@@ -112,7 +112,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async brightness(path: string, output: string, amount: number): Promise<ImageInfo>;
+    static brightness(path: string, output: string, amount: number): ImageInfo;
     /**
      * Change an image's brightness (`-1..=1`) and write the result.
      *
@@ -120,7 +120,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async brightness(options: ImageAdjustOptions): Promise<ImageInfo>;
+    static brightness(options: ImageAdjustOptions): ImageInfo;
     /**
      * Change an image's brightness (`-1..=1`) and write the result.
      *
@@ -128,7 +128,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async brightness(...args: unknown[]): Promise<ImageInfo> {
+    static brightness(...args: unknown[]): ImageInfo {
         const options: ImageAdjustOptions =
             args.length === 1 && isImageAdjustOptions(args[0])
             ? args[0]
@@ -149,7 +149,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async contrast(path: string, output: string, amount: number): Promise<ImageInfo>;
+    static contrast(path: string, output: string, amount: number): ImageInfo;
     /**
      * Change an image's contrast (`-1..=1`) and write the result.
      *
@@ -157,7 +157,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async contrast(options: ImageAdjustOptions): Promise<ImageInfo>;
+    static contrast(options: ImageAdjustOptions): ImageInfo;
     /**
      * Change an image's contrast (`-1..=1`) and write the result.
      *
@@ -165,7 +165,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async contrast(...args: unknown[]): Promise<ImageInfo> {
+    static contrast(...args: unknown[]): ImageInfo {
         const options: ImageAdjustOptions =
             args.length === 1 && isImageAdjustOptions(args[0])
             ? args[0]
@@ -186,7 +186,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createBevel(strength: number, highlight: ImageColor, shadow: ImageColor): Promise<ImageBevel>;
+    static createBevel(strength: number, highlight: ImageColor, shadow: ImageColor): ImageBevel;
     /**
      * Create a reusable bevel effect.
      *
@@ -194,7 +194,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createBevel(options: ImageBevelCreateOptions): Promise<ImageBevel>;
+    static createBevel(options: ImageBevelCreateOptions): ImageBevel;
     /**
      * Create a reusable bevel effect.
      *
@@ -202,7 +202,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createBevel(...args: unknown[]): Promise<ImageBevel> {
+    static createBevel(...args: unknown[]): ImageBevel {
         const options: ImageBevelCreateOptions =
             args.length === 1 && isImageBevelCreateOptions(args[0])
             ? args[0]
@@ -224,7 +224,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createColor(r: number, g: number, b: number, a: number): Promise<ImageColor>;
+    static createColor(r: number, g: number, b: number, a: number): ImageColor;
     /**
      * Create an 8-bit RGBA image color.
      *
@@ -232,7 +232,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createColor(options: ImageColorCreateOptions): Promise<ImageColor>;
+    static createColor(options: ImageColorCreateOptions): ImageColor;
     /**
      * Create an 8-bit RGBA image color.
      *
@@ -240,7 +240,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createColor(...args: unknown[]): Promise<ImageColor> {
+    static createColor(...args: unknown[]): ImageColor {
         const options: ImageColorCreateOptions =
             args.length === 1 && isImageColorCreateOptions(args[0])
             ? args[0]
@@ -262,7 +262,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createDropShadow(offsetX: number, offsetY: number, blur: number, color: ImageColor): Promise<ImageDropShadow>;
+    static createDropShadow(offsetX: number, offsetY: number, blur: number, color: ImageColor): ImageDropShadow;
     /**
      * Create a reusable drop-shadow effect.
      *
@@ -270,7 +270,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createDropShadow(options: ImageDropShadowCreateOptions): Promise<ImageDropShadow>;
+    static createDropShadow(options: ImageDropShadowCreateOptions): ImageDropShadow;
     /**
      * Create a reusable drop-shadow effect.
      *
@@ -278,7 +278,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createDropShadow(...args: unknown[]): Promise<ImageDropShadow> {
+    static createDropShadow(...args: unknown[]): ImageDropShadow {
         const options: ImageDropShadowCreateOptions =
             args.length === 1 && isImageDropShadowCreateOptions(args[0])
             ? args[0]
@@ -298,7 +298,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createGlow(radius: number, color: ImageColor): Promise<ImageGlow>;
+    static createGlow(radius: number, color: ImageColor): ImageGlow;
     /**
      * Create a reusable glow effect.
      *
@@ -306,7 +306,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createGlow(options: ImageGlowCreateOptions): Promise<ImageGlow>;
+    static createGlow(options: ImageGlowCreateOptions): ImageGlow;
     /**
      * Create a reusable glow effect.
      *
@@ -314,7 +314,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createGlow(...args: unknown[]): Promise<ImageGlow> {
+    static createGlow(...args: unknown[]): ImageGlow {
         const options: ImageGlowCreateOptions =
             args.length === 1 && isImageGlowCreateOptions(args[0])
             ? args[0]
@@ -334,7 +334,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createGradientMap(black: ImageColor, white: ImageColor): Promise<ImageGradientMap>;
+    static createGradientMap(black: ImageColor, white: ImageColor): ImageGradientMap;
     /**
      * Create a reusable gradient-map effect.
      *
@@ -342,7 +342,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createGradientMap(options: ImageGradientMapCreateOptions): Promise<ImageGradientMap>;
+    static createGradientMap(options: ImageGradientMapCreateOptions): ImageGradientMap;
     /**
      * Create a reusable gradient-map effect.
      *
@@ -350,7 +350,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createGradientMap(...args: unknown[]): Promise<ImageGradientMap> {
+    static createGradientMap(...args: unknown[]): ImageGradientMap {
         const options: ImageGradientMapCreateOptions =
             args.length === 1 && isImageGradientMapCreateOptions(args[0])
             ? args[0]
@@ -370,7 +370,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createOutline(width: number, color: ImageColor): Promise<ImageOutline>;
+    static createOutline(width: number, color: ImageColor): ImageOutline;
     /**
      * Create a reusable outline effect.
      *
@@ -378,7 +378,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createOutline(options: ImageOutlineCreateOptions): Promise<ImageOutline>;
+    static createOutline(options: ImageOutlineCreateOptions): ImageOutline;
     /**
      * Create a reusable outline effect.
      *
@@ -386,7 +386,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createOutline(...args: unknown[]): Promise<ImageOutline> {
+    static createOutline(...args: unknown[]): ImageOutline {
         const options: ImageOutlineCreateOptions =
             args.length === 1 && isImageOutlineCreateOptions(args[0])
             ? args[0]
@@ -408,7 +408,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createPattern(kind: ImagePatternKind, size: number, color: ImageColor, opacity: number): Promise<ImagePattern>;
+    static createPattern(kind: ImagePatternKind, size: number, color: ImageColor, opacity: number): ImagePattern;
     /**
      * Create a reusable pattern effect.
      *
@@ -416,7 +416,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createPattern(options: ImagePatternCreateOptions): Promise<ImagePattern>;
+    static createPattern(options: ImagePatternCreateOptions): ImagePattern;
     /**
      * Create a reusable pattern effect.
      *
@@ -424,7 +424,7 @@ export abstract class Image {
      *
      * @returns The effect value, reusable in image and text options
      */
-    static async createPattern(...args: unknown[]): Promise<ImagePattern> {
+    static createPattern(...args: unknown[]): ImagePattern {
         const options: ImagePatternCreateOptions =
             args.length === 1 && isImagePatternCreateOptions(args[0])
             ? args[0]
@@ -448,7 +448,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async dropShadow(path: string, output: string, offsetX: number, offsetY: number, blur: number, color: ImageColor): Promise<ImageInfo>;
+    static dropShadow(path: string, output: string, offsetX: number, offsetY: number, blur: number, color: ImageColor): ImageInfo;
     /**
      * Draw a drop shadow behind an image and write the result.
      *
@@ -456,7 +456,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async dropShadow(options: ImageDropShadowOptions): Promise<ImageInfo>;
+    static dropShadow(options: ImageDropShadowOptions): ImageInfo;
     /**
      * Draw a drop shadow behind an image and write the result.
      *
@@ -464,7 +464,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async dropShadow(...args: unknown[]): Promise<ImageInfo> {
+    static dropShadow(...args: unknown[]): ImageInfo {
         const options: ImageDropShadowOptions =
             args.length === 1 && isImageDropShadowOptions(args[0])
             ? args[0]
@@ -486,7 +486,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async glow(path: string, output: string, radius: number, color: ImageColor): Promise<ImageInfo>;
+    static glow(path: string, output: string, radius: number, color: ImageColor): ImageInfo;
     /**
      * Draw a glow behind an image and write the result.
      *
@@ -494,7 +494,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async glow(options: ImageGlowOptions): Promise<ImageInfo>;
+    static glow(options: ImageGlowOptions): ImageInfo;
     /**
      * Draw a glow behind an image and write the result.
      *
@@ -502,7 +502,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async glow(...args: unknown[]): Promise<ImageInfo> {
+    static glow(...args: unknown[]): ImageInfo {
         const options: ImageGlowOptions =
             args.length === 1 && isImageGlowOptions(args[0])
             ? args[0]
@@ -524,7 +524,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async gradientMap(path: string, output: string, black: ImageColor, white: ImageColor): Promise<ImageInfo>;
+    static gradientMap(path: string, output: string, black: ImageColor, white: ImageColor): ImageInfo;
     /**
      * Remap an image's luminance between two colors and write the result.
      *
@@ -532,7 +532,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async gradientMap(options: ImageGradientMapOptions): Promise<ImageInfo>;
+    static gradientMap(options: ImageGradientMapOptions): ImageInfo;
     /**
      * Remap an image's luminance between two colors and write the result.
      *
@@ -540,7 +540,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async gradientMap(...args: unknown[]): Promise<ImageInfo> {
+    static gradientMap(...args: unknown[]): ImageInfo {
         const options: ImageGradientMapOptions =
             args.length === 1 && isImageGradientMapOptions(args[0])
             ? args[0]
@@ -560,7 +560,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async grayscale(path: string, output: string): Promise<ImageInfo>;
+    static grayscale(path: string, output: string): ImageInfo;
     /**
      * Convert an image to grayscale and write the result.
      *
@@ -568,7 +568,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async grayscale(options: ImageFilterOptions): Promise<ImageInfo>;
+    static grayscale(options: ImageFilterOptions): ImageInfo;
     /**
      * Convert an image to grayscale and write the result.
      *
@@ -576,7 +576,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async grayscale(...args: unknown[]): Promise<ImageInfo> {
+    static grayscale(...args: unknown[]): ImageInfo {
         const options: ImageFilterOptions =
             args.length === 1 && isImageFilterOptions(args[0])
             ? args[0]
@@ -595,7 +595,7 @@ export abstract class Image {
      *
      * @returns The image's metadata
      */
-    static async info(path: string): Promise<ImageInfo>;
+    static info(path: string): ImageInfo;
     /**
      * Read an image's dimensions and format metadata from a file path.
      *
@@ -603,7 +603,7 @@ export abstract class Image {
      *
      * @returns The image's metadata
      */
-    static async info(options: PathOptions): Promise<ImageInfo>;
+    static info(options: PathOptions): ImageInfo;
     /**
      * Read an image's dimensions and format metadata from a file path.
      *
@@ -611,7 +611,7 @@ export abstract class Image {
      *
      * @returns The image's metadata
      */
-    static async info(...args: unknown[]): Promise<ImageInfo> {
+    static info(...args: unknown[]): ImageInfo {
         const options: PathOptions =
             args.length === 1 && isPathOptions(args[0])
             ? args[0]
@@ -631,7 +631,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async invert(path: string, output: string): Promise<ImageInfo>;
+    static invert(path: string, output: string): ImageInfo;
     /**
      * Invert an image's colors and write the result.
      *
@@ -639,7 +639,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async invert(options: ImageFilterOptions): Promise<ImageInfo>;
+    static invert(options: ImageFilterOptions): ImageInfo;
     /**
      * Invert an image's colors and write the result.
      *
@@ -647,7 +647,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async invert(...args: unknown[]): Promise<ImageInfo> {
+    static invert(...args: unknown[]): ImageInfo {
         const options: ImageFilterOptions =
             args.length === 1 && isImageFilterOptions(args[0])
             ? args[0]
@@ -669,7 +669,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async outline(path: string, output: string, width: number, color: ImageColor): Promise<ImageInfo>;
+    static outline(path: string, output: string, width: number, color: ImageColor): ImageInfo;
     /**
      * Draw an outline behind an image and write the result.
      *
@@ -677,7 +677,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async outline(options: ImageOutlineOptions): Promise<ImageInfo>;
+    static outline(options: ImageOutlineOptions): ImageInfo;
     /**
      * Draw an outline behind an image and write the result.
      *
@@ -685,7 +685,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async outline(...args: unknown[]): Promise<ImageInfo> {
+    static outline(...args: unknown[]): ImageInfo {
         const options: ImageOutlineOptions =
             args.length === 1 && isImageOutlineOptions(args[0])
             ? args[0]
@@ -709,7 +709,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async pattern(path: string, output: string, kind: ImagePatternKind, size: number, color: ImageColor, opacity: number): Promise<ImageInfo>;
+    static pattern(path: string, output: string, kind: ImagePatternKind, size: number, color: ImageColor, opacity: number): ImageInfo;
     /**
      * Overlay a repeating pattern on an image and write the result.
      *
@@ -717,7 +717,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async pattern(options: ImagePatternOptions): Promise<ImageInfo>;
+    static pattern(options: ImagePatternOptions): ImageInfo;
     /**
      * Overlay a repeating pattern on an image and write the result.
      *
@@ -725,7 +725,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async pattern(...args: unknown[]): Promise<ImageInfo> {
+    static pattern(...args: unknown[]): ImageInfo {
         const options: ImagePatternOptions =
             args.length === 1 && isImagePatternOptions(args[0])
             ? args[0]
@@ -746,7 +746,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async pixelate(path: string, output: string, amount: number): Promise<ImageInfo>;
+    static pixelate(path: string, output: string, amount: number): ImageInfo;
     /**
      * Pixelate an image with a block size and write the result.
      *
@@ -754,7 +754,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async pixelate(options: ImageAdjustOptions): Promise<ImageInfo>;
+    static pixelate(options: ImageAdjustOptions): ImageInfo;
     /**
      * Pixelate an image with a block size and write the result.
      *
@@ -762,7 +762,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async pixelate(...args: unknown[]): Promise<ImageInfo> {
+    static pixelate(...args: unknown[]): ImageInfo {
         const options: ImageAdjustOptions =
             args.length === 1 && isImageAdjustOptions(args[0])
             ? args[0]
@@ -783,7 +783,7 @@ export abstract class Image {
      *
      * @returns The processed image's metadata
      */
-    static async process(path: string, output: string, options: ImageOptions): Promise<ImageInfo>;
+    static process(path: string, output: string, options: ImageOptions): ImageInfo;
     /**
      * Apply image filters, transforms and effects and write the result to an output path.
      *
@@ -791,7 +791,7 @@ export abstract class Image {
      *
      * @returns The processed image's metadata
      */
-    static async process(options: ImageProcessOptions): Promise<ImageInfo>;
+    static process(options: ImageProcessOptions): ImageInfo;
     /**
      * Apply image filters, transforms and effects and write the result to an output path.
      *
@@ -799,7 +799,7 @@ export abstract class Image {
      *
      * @returns The processed image's metadata
      */
-    static async process(...args: unknown[]): Promise<ImageInfo> {
+    static process(...args: unknown[]): ImageInfo {
         const options: ImageProcessOptions =
             args.length === 1 && isImageProcessOptions(args[0])
             ? args[0]
@@ -819,7 +819,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async resize(path: string, output: string): Promise<ImageInfo>;
+    static resize(path: string, output: string): ImageInfo;
     /**
      * Resize an image and write the result.
      *
@@ -829,7 +829,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async resize(path: string, output: string, width: number | null): Promise<ImageInfo>;
+    static resize(path: string, output: string, width: number | null): ImageInfo;
     /**
      * Resize an image and write the result.
      *
@@ -840,7 +840,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async resize(path: string, output: string, width: number | null, height: number | null): Promise<ImageInfo>;
+    static resize(path: string, output: string, width: number | null, height: number | null): ImageInfo;
     /**
      * Resize an image and write the result.
      *
@@ -848,7 +848,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async resize(options: ImageResizeOptions): Promise<ImageInfo>;
+    static resize(options: ImageResizeOptions): ImageInfo;
     /**
      * Resize an image and write the result.
      *
@@ -856,7 +856,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async resize(...args: unknown[]): Promise<ImageInfo> {
+    static resize(...args: unknown[]): ImageInfo {
         const options: ImageResizeOptions =
             args.length === 1 && isImageResizeOptions(args[0])
             ? args[0]
@@ -881,7 +881,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async sharpen(path: string, output: string, amount: number): Promise<ImageInfo>;
+    static sharpen(path: string, output: string, amount: number): ImageInfo;
     /**
      * Unsharp-mask an image by a sigma and write the result.
      *
@@ -889,7 +889,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async sharpen(options: ImageAdjustOptions): Promise<ImageInfo>;
+    static sharpen(options: ImageAdjustOptions): ImageInfo;
     /**
      * Unsharp-mask an image by a sigma and write the result.
      *
@@ -897,7 +897,7 @@ export abstract class Image {
      *
      * @returns The written image's metadata
      */
-    static async sharpen(...args: unknown[]): Promise<ImageInfo> {
+    static sharpen(...args: unknown[]): ImageInfo {
         const options: ImageAdjustOptions =
             args.length === 1 && isImageAdjustOptions(args[0])
             ? args[0]

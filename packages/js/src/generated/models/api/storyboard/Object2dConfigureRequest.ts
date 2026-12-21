@@ -112,8 +112,9 @@ export interface Object2dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Object2dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Object2dConfigureRequest`.
  */
 export function instanceOfObject2dConfigureRequest(value: object): value is Object2dConfigureRequest {
     return true;

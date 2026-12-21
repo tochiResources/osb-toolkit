@@ -70,8 +70,9 @@ export interface SliderData {
 
 
 
+
 /**
- * Check if a given object implements the SliderData interface.
+ * Type guard that checks whether `value` matches `SliderData`.
  */
 export function instanceOfSliderData(value: object): value is SliderData {
     if (!('controlPoints' in value) || value['controlPoints'] === undefined) return false;

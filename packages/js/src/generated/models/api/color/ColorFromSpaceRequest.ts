@@ -46,8 +46,9 @@ export interface ColorFromSpaceRequest {
 
 
 
+
 /**
- * Check if a given object implements the ColorFromSpaceRequest interface.
+ * Type guard that checks whether `value` matches `ColorFromSpaceRequest`.
  */
 export function instanceOfColorFromSpaceRequest(value: object): value is ColorFromSpaceRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

@@ -41,8 +41,9 @@ export interface ImageProcessRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the ImageProcessRequest interface.
+ * Type guard that checks whether `value` matches `ImageProcessRequest`.
  */
 export function instanceOfImageProcessRequest(value: object): value is ImageProcessRequest {
     if (!('options' in value) || value['options'] === undefined) return false;

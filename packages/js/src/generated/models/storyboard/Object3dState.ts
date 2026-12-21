@@ -103,8 +103,9 @@ export interface Object3dState {
     zDepth?: number;
 }
 
+
 /**
- * Check if a given object implements the Object3dState interface.
+ * Type guard that checks whether `value` matches `Object3dState`.
  */
 export function instanceOfObject3dState(value: object): value is Object3dState {
     return true;

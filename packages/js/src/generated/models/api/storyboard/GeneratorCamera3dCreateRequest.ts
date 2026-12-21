@@ -43,8 +43,9 @@ export interface GeneratorCamera3dCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the GeneratorCamera3dCreateRequest interface.
+ * Type guard that checks whether `value` matches `GeneratorCamera3dCreateRequest`.
  */
 export function instanceOfGeneratorCamera3dCreateRequest(value: object): value is GeneratorCamera3dCreateRequest {
     return true;

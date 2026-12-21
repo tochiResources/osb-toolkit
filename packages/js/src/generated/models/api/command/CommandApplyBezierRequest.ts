@@ -66,8 +66,9 @@ export interface CommandApplyBezierRequest {
 
 
 
+
 /**
- * Check if a given object implements the CommandApplyBezierRequest interface.
+ * Type guard that checks whether `value` matches `CommandApplyBezierRequest`.
  */
 export function instanceOfCommandApplyBezierRequest(value: object): value is CommandApplyBezierRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

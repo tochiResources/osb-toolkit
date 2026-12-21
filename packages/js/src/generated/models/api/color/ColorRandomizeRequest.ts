@@ -65,8 +65,9 @@ export interface ColorRandomizeRequest {
 
 
 
+
 /**
- * Check if a given object implements the ColorRandomizeRequest interface.
+ * Type guard that checks whether `value` matches `ColorRandomizeRequest`.
  */
 export function instanceOfColorRandomizeRequest(value: object): value is ColorRandomizeRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

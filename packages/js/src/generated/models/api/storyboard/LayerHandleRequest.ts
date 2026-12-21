@@ -51,8 +51,9 @@ export interface LayerHandleRequest {
 
 
 
+
 /**
- * Check if a given object implements the LayerHandleRequest interface.
+ * Type guard that checks whether `value` matches `LayerHandleRequest`.
  */
 export function instanceOfLayerHandleRequest(value: object): value is LayerHandleRequest {
     return true;

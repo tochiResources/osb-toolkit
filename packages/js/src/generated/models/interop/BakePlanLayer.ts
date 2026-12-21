@@ -89,8 +89,9 @@ export interface BakePlanLayer {
 
 
 
+
 /**
- * Check if a given object implements the BakePlanLayer interface.
+ * Type guard that checks whether `value` matches `BakePlanLayer`.
  */
 export function instanceOfBakePlanLayer(value: object): value is BakePlanLayer {
     if (!('aerenderArgs' in value) || value['aerenderArgs'] === undefined) return false;

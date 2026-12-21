@@ -37,8 +37,9 @@ export interface Vector3AddRequest {
     b: Vector3;
 }
 
+
 /**
- * Check if a given object implements the Vector3AddRequest interface.
+ * Type guard that checks whether `value` matches `Vector3AddRequest`.
  */
 export function instanceOfVector3AddRequest(value: object): value is Vector3AddRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

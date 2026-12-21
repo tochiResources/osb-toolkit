@@ -33,8 +33,9 @@ export interface Node2dTimeRangeRequest {
     node: Node2d;
 }
 
+
 /**
- * Check if a given object implements the Node2dTimeRangeRequest interface.
+ * Type guard that checks whether `value` matches `Node2dTimeRangeRequest`.
  */
 export function instanceOfNode2dTimeRangeRequest(value: object): value is Node2dTimeRangeRequest {
     if (!('node' in value) || value['node'] === undefined) return false;

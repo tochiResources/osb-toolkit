@@ -44,8 +44,9 @@ export interface AeBakeResult {
     storyboard: Storyboard;
 }
 
+
 /**
- * Check if a given object implements the AeBakeResult interface.
+ * Type guard that checks whether `value` matches `AeBakeResult`.
  */
 export function instanceOfAeBakeResult(value: object): value is AeBakeResult {
     if (!('report' in value) || value['report'] === undefined) return false;

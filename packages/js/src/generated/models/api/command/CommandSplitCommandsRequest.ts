@@ -37,8 +37,9 @@ export interface CommandSplitCommandsRequest {
     commands: Array<StoryboardCommand>;
 }
 
+
 /**
- * Check if a given object implements the CommandSplitCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandSplitCommandsRequest`.
  */
 export function instanceOfCommandSplitCommandsRequest(value: object): value is CommandSplitCommandsRequest {
     if (!('at' in value) || value['at'] === undefined) return false;

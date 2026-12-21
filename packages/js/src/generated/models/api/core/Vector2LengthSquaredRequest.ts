@@ -33,8 +33,9 @@ export interface Vector2LengthSquaredRequest {
     value: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Vector2LengthSquaredRequest interface.
+ * Type guard that checks whether `value` matches `Vector2LengthSquaredRequest`.
  */
 export function instanceOfVector2LengthSquaredRequest(value: object): value is Vector2LengthSquaredRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

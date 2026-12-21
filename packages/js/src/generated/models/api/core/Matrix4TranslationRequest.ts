@@ -33,8 +33,9 @@ export interface Matrix4TranslationRequest {
     translation: Vector3;
 }
 
+
 /**
- * Check if a given object implements the Matrix4TranslationRequest interface.
+ * Type guard that checks whether `value` matches `Matrix4TranslationRequest`.
  */
 export function instanceOfMatrix4TranslationRequest(value: object): value is Matrix4TranslationRequest {
     if (!('translation' in value) || value['translation'] === undefined) return false;

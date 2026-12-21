@@ -214,8 +214,9 @@ export interface Line3dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Line3dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Line3dConfigureRequest`.
  */
 export function instanceOfLine3dConfigureRequest(value: object): value is Line3dConfigureRequest {
     return true;

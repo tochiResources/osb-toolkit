@@ -65,8 +65,9 @@ export interface KeyframeOffsetKeyframesRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeOffsetKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeOffsetKeyframesRequest`.
  */
 export function instanceOfKeyframeOffsetKeyframesRequest(value: object): value is KeyframeOffsetKeyframesRequest {
     return true;

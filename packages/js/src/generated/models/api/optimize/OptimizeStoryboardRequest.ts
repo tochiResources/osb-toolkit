@@ -55,8 +55,9 @@ export interface OptimizeStoryboardRequest {
     storyboard: Storyboard;
 }
 
+
 /**
- * Check if a given object implements the OptimizeStoryboardRequest interface.
+ * Type guard that checks whether `value` matches `OptimizeStoryboardRequest`.
  */
 export function instanceOfOptimizeStoryboardRequest(value: object): value is OptimizeStoryboardRequest {
     if (!('options' in value) || value['options'] === undefined) return false;

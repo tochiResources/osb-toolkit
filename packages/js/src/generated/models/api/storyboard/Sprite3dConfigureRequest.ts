@@ -148,8 +148,9 @@ export interface Sprite3dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Sprite3dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Sprite3dConfigureRequest`.
  */
 export function instanceOfSprite3dConfigureRequest(value: object): value is Sprite3dConfigureRequest {
     return true;

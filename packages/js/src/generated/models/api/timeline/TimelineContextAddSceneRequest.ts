@@ -44,8 +44,9 @@ export interface TimelineContextAddSceneRequest {
     timeline: TimelineContext;
 }
 
+
 /**
- * Check if a given object implements the TimelineContextAddSceneRequest interface.
+ * Type guard that checks whether `value` matches `TimelineContextAddSceneRequest`.
  */
 export function instanceOfTimelineContextAddSceneRequest(value: object): value is TimelineContextAddSceneRequest {
     if (!('scene' in value) || value['scene'] === undefined) return false;

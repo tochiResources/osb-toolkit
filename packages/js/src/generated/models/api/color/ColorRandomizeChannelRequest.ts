@@ -65,8 +65,9 @@ export interface ColorRandomizeChannelRequest {
 
 
 
+
 /**
- * Check if a given object implements the ColorRandomizeChannelRequest interface.
+ * Type guard that checks whether `value` matches `ColorRandomizeChannelRequest`.
  */
 export function instanceOfColorRandomizeChannelRequest(value: object): value is ColorRandomizeChannelRequest {
     if (!('channel' in value) || value['channel'] === undefined) return false;

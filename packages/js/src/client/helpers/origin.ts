@@ -7,7 +7,7 @@ export abstract class OriginHelpers {
    * The anchor offset for an enum origin, in texture pixels.
    */
 
-  static originVector(origin: OsbOrigin, width: number, height: number): Promise<Vector2> {
+  static originVector(origin: OsbOrigin, width: number, height: number): Vector2 {
     return callHelper('origin.getOriginVector', { origin, width, height });
   }
 
@@ -20,7 +20,7 @@ export abstract class OriginHelpers {
     anchor: Vector2,
     width: number,
     height: number
-  ): Promise<Vector2> {
+  ): Vector2 {
     return callHelper('origin.resolveAnchor', { origin, anchor, width, height });
   }
 
@@ -33,7 +33,7 @@ export abstract class OriginHelpers {
     anchor: Vector3,
     width: number,
     height: number
-  ): Promise<Vector3> {
+  ): Vector3 {
     return callHelper('origin.resolveAnchor3d', { origin, anchor, width, height });
   }
 
@@ -46,7 +46,7 @@ export abstract class OriginHelpers {
     size: Vector2,
     rotation: number,
     origin: Vector2
-  ): Promise<boolean> {
+  ): boolean {
     return callHelper('origin.inScreenBounds', { position, size, rotation, origin });
   }
 }

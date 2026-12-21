@@ -33,8 +33,9 @@ export interface AdapterList {
     adapters: Array<AdapterDescriptor>;
 }
 
+
 /**
- * Check if a given object implements the AdapterList interface.
+ * Type guard that checks whether `value` matches `AdapterList`.
  */
 export function instanceOfAdapterList(value: object): value is AdapterList {
     if (!('adapters' in value) || value['adapters'] === undefined) return false;

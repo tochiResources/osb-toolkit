@@ -33,8 +33,9 @@ export interface OptionalTimeRangeResult {
     value?: TimeRangeResult | null;
 }
 
+
 /**
- * Check if a given object implements the OptionalTimeRangeResult interface.
+ * Type guard that checks whether `value` matches `OptionalTimeRangeResult`.
  */
 export function instanceOfOptionalTimeRangeResult(value: object): value is OptionalTimeRangeResult {
     return true;

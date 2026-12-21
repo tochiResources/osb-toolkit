@@ -45,8 +45,9 @@ export interface OriginInScreenBoundsRequest {
     size: Vector2;
 }
 
+
 /**
- * Check if a given object implements the OriginInScreenBoundsRequest interface.
+ * Type guard that checks whether `value` matches `OriginInScreenBoundsRequest`.
  */
 export function instanceOfOriginInScreenBoundsRequest(value: object): value is OriginInScreenBoundsRequest {
     if (!('origin' in value) || value['origin'] === undefined) return false;

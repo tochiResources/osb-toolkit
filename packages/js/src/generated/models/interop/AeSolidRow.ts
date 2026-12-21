@@ -41,8 +41,9 @@ export interface AeSolidRow {
     layerId?: number;
 }
 
+
 /**
- * Check if a given object implements the AeSolidRow interface.
+ * Type guard that checks whether `value` matches `AeSolidRow`.
  */
 export function instanceOfAeSolidRow(value: object): value is AeSolidRow {
     return true;

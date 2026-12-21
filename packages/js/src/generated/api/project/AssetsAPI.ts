@@ -44,177 +44,91 @@ import {
     IntResultToJSON,
 } from '../../models/api/core/IntResult';
 
-export interface ApiAssetsAPICopyRequest {
-    /**
-     * 
-     */
-    assetCopyRequest: AssetCopyRequest;
-}
-
-export interface ApiAssetsAPICopyPlanRequest {
-    /**
-     * 
-     */
-    assetCopyPlanRequest: AssetCopyPlanRequest;
-}
-
-export interface ApiAssetsAPIManifestRequest {
-    /**
-     * 
-     */
-    assetManifestRequest: AssetManifestRequest;
-}
-
 /**
  * 
  */
-export class AssetsAPI extends runtime.BaseAPI {
+export class AssetsAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for copy without sending the request
+     * Run a copy plan, creating target folders. Returns the number of files copied.
+     * @summary Run a copy plan, creating target folders. Returns the number of files copied.
+     * @param assetCopyRequest 
      */
-    protected async _copyRequestOpts(requestParameters: ApiAssetsAPICopyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['assetCopyRequest'] == null) {
+    copy(
+        assetCopyRequest: AssetCopyRequest
+    ): IntResult {
+        if (assetCopyRequest == null) {
             throw new runtime.RequiredError(
                 'assetCopyRequest',
                 'Required parameter "assetCopyRequest" was null or undefined when calling copy().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Assets.copy`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { assetCopyRequest: assetCopyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Assets.copy`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AssetCopyRequestToJSON(requestParameters['assetCopyRequest']),
-        };
+        });
+        return IntResultFromJSON(response.json());
     }
 
     /**
-     * Run a copy plan, creating target folders. Returns the number of files copied.
-     * Run a copy plan, creating target folders. Returns the number of files copied.
+     * Resolve a manifest into absolute copies from the project root to the mapset root.
+     * @summary Resolve a manifest into absolute copies from the project root to the mapset root.
+     * @param assetCopyPlanRequest 
      */
-    protected async _copyRaw(requestParameters: ApiAssetsAPICopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IntResult>> {
-        const requestOptions = await this._copyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IntResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Run a copy plan, creating target folders. Returns the number of files copied.
-     * Run a copy plan, creating target folders. Returns the number of files copied.
-     */
-    async copy(assetCopyRequest: AssetCopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IntResult> {
-        const response = await this._copyRaw({ assetCopyRequest: assetCopyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for copyPlan without sending the request
-     */
-    protected async _copyPlanRequestOpts(requestParameters: ApiAssetsAPICopyPlanRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['assetCopyPlanRequest'] == null) {
+    copyPlan(
+        assetCopyPlanRequest: AssetCopyPlanRequest
+    ): AssetCopyPlan {
+        if (assetCopyPlanRequest == null) {
             throw new runtime.RequiredError(
                 'assetCopyPlanRequest',
                 'Required parameter "assetCopyPlanRequest" was null or undefined when calling copyPlan().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Assets.copyPlan`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { assetCopyPlanRequest: assetCopyPlanRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Assets.copyPlan`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AssetCopyPlanRequestToJSON(requestParameters['assetCopyPlanRequest']),
-        };
+        });
+        return AssetCopyPlanFromJSON(response.json());
     }
 
     /**
-     * Resolve a manifest into absolute copies from the project root to the mapset root.
-     * Resolve a manifest into absolute copies from the project root to the mapset root.
+     * Map project assets to their paths in the mapset\'s storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.
+     * @summary Map project assets to their paths in the mapset\'s storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.
+     * @param assetManifestRequest 
      */
-    protected async _copyPlanRaw(requestParameters: ApiAssetsAPICopyPlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AssetCopyPlan>> {
-        const requestOptions = await this._copyPlanRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AssetCopyPlanFromJSON(jsonValue));
-    }
-
-    /**
-     * Resolve a manifest into absolute copies from the project root to the mapset root.
-     * Resolve a manifest into absolute copies from the project root to the mapset root.
-     */
-    async copyPlan(assetCopyPlanRequest: AssetCopyPlanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AssetCopyPlan> {
-        const response = await this._copyPlanRaw({ assetCopyPlanRequest: assetCopyPlanRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for manifest without sending the request
-     */
-    protected async _manifestRequestOpts(requestParameters: ApiAssetsAPIManifestRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['assetManifestRequest'] == null) {
+    manifest(
+        assetManifestRequest: AssetManifestRequest
+    ): AssetManifest {
+        if (assetManifestRequest == null) {
             throw new runtime.RequiredError(
                 'assetManifestRequest',
                 'Required parameter "assetManifestRequest" was null or undefined when calling manifest().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Assets.manifest`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { assetManifestRequest: assetManifestRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Assets.manifest`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AssetManifestRequestToJSON(requestParameters['assetManifestRequest']),
-        };
-    }
-
-    /**
-     * Map project assets to their paths in the mapset\'s storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.
-     * Map project assets to their paths in the mapset\'s storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.
-     */
-    protected async _manifestRaw(requestParameters: ApiAssetsAPIManifestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AssetManifest>> {
-        const requestOptions = await this._manifestRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AssetManifestFromJSON(jsonValue));
-    }
-
-    /**
-     * Map project assets to their paths in the mapset\'s storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.
-     * Map project assets to their paths in the mapset\'s storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.
-     */
-    async manifest(assetManifestRequest: AssetManifestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AssetManifest> {
-        const response = await this._manifestRaw({ assetManifestRequest: assetManifestRequest }, initOverrides);
-        return await response.value();
+        });
+        return AssetManifestFromJSON(response.json());
     }
 
 }

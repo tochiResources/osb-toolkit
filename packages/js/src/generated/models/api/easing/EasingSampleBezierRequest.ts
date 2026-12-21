@@ -41,8 +41,9 @@ export interface EasingSampleBezierRequest {
     y2: number;
 }
 
+
 /**
- * Check if a given object implements the EasingSampleBezierRequest interface.
+ * Type guard that checks whether `value` matches `EasingSampleBezierRequest`.
  */
 export function instanceOfEasingSampleBezierRequest(value: object): value is EasingSampleBezierRequest {
     if (!('x1' in value) || value['x1'] === undefined) return false;

@@ -149,8 +149,9 @@ export interface SpriteInfo {
 
 
 
+
 /**
- * Check if a given object implements the SpriteInfo interface.
+ * Type guard that checks whether `value` matches `SpriteInfo`.
  */
 export function instanceOfSpriteInfo(value: object): value is SpriteInfo {
     if (!('activeSpans' in value) || value['activeSpans'] === undefined) return false;
@@ -234,7 +235,6 @@ export function SpriteInfoToJSONTyped(value?: SpriteInfo | null, ignoreDiscrimin
     }
 
     return {
-        'index': value['index'],
         
         'activeSpans': ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'additive': value['additive'],
@@ -245,6 +245,7 @@ export function SpriteInfoToJSONTyped(value?: SpriteInfo | null, ignoreDiscrimin
         'exclude': value['exclude'],
         'flipH': value['flipH'],
         'flipV': value['flipV'],
+        'index': value['index'],
         'layer': value['layer'],
         'loopCount': value['loopCount'],
         'name': value['name'],

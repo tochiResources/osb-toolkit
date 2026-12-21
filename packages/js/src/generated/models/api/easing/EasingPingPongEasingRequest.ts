@@ -39,8 +39,9 @@ export interface EasingPingPongEasingRequest {
 
 
 
+
 /**
- * Check if a given object implements the EasingPingPongEasingRequest interface.
+ * Type guard that checks whether `value` matches `EasingPingPongEasingRequest`.
  */
 export function instanceOfEasingPingPongEasingRequest(value: object): value is EasingPingPongEasingRequest {
     if (!('easing' in value) || value['easing'] === undefined) return false;

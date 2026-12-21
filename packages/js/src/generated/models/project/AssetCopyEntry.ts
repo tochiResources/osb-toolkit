@@ -29,8 +29,9 @@ export interface AssetCopyEntry {
     target: string;
 }
 
+
 /**
- * Check if a given object implements the AssetCopyEntry interface.
+ * Type guard that checks whether `value` matches `AssetCopyEntry`.
  */
 export function instanceOfAssetCopyEntry(value: object): value is AssetCopyEntry {
     if (!('source' in value) || value['source'] === undefined) return false;

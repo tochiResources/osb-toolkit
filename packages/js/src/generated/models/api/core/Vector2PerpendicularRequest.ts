@@ -33,8 +33,9 @@ export interface Vector2PerpendicularRequest {
     value: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Vector2PerpendicularRequest interface.
+ * Type guard that checks whether `value` matches `Vector2PerpendicularRequest`.
  */
 export function instanceOfVector2PerpendicularRequest(value: object): value is Vector2PerpendicularRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

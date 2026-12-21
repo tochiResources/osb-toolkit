@@ -33,8 +33,9 @@ export interface Scene3dTimeRangeRequest {
     scene: Scene3d;
 }
 
+
 /**
- * Check if a given object implements the Scene3dTimeRangeRequest interface.
+ * Type guard that checks whether `value` matches `Scene3dTimeRangeRequest`.
  */
 export function instanceOfScene3dTimeRangeRequest(value: object): value is Scene3dTimeRangeRequest {
     if (!('scene' in value) || value['scene'] === undefined) return false;

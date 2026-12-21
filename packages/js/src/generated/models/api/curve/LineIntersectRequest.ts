@@ -45,8 +45,9 @@ export interface LineIntersectRequest {
     b2: Vector2;
 }
 
+
 /**
- * Check if a given object implements the LineIntersectRequest interface.
+ * Type guard that checks whether `value` matches `LineIntersectRequest`.
  */
 export function instanceOfLineIntersectRequest(value: object): value is LineIntersectRequest {
     if (!('a1' in value) || value['a1'] === undefined) return false;

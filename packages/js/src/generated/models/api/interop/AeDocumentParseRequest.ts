@@ -43,8 +43,9 @@ export interface AeDocumentParseRequest {
 
 
 
+
 /**
- * Check if a given object implements the AeDocumentParseRequest interface.
+ * Type guard that checks whether `value` matches `AeDocumentParseRequest`.
  */
 export function instanceOfAeDocumentParseRequest(value: object): value is AeDocumentParseRequest {
     return true;

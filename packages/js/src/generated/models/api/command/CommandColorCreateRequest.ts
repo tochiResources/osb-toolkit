@@ -56,8 +56,9 @@ export interface CommandColorCreateRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the CommandColorCreateRequest interface.
+ * Type guard that checks whether `value` matches `CommandColorCreateRequest`.
  */
 export function instanceOfCommandColorCreateRequest(value: object): value is CommandColorCreateRequest {
     if (!('start' in value) || value['start'] === undefined) return false;

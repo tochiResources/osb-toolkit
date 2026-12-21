@@ -32,7 +32,7 @@ export abstract class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeOsb(text: string, options: OptimizeOptions): Promise<OptimizeResult>;
+    static optimizeOsb(text: string, options: OptimizeOptions): OptimizeResult;
     /**
      * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
@@ -42,7 +42,7 @@ export abstract class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeOsb(text: string, options: OptimizeOptions, moreOptions?: Omit<OptimizeRequestOptions, 'text' | 'options'>): Promise<OptimizeResult>;
+    static optimizeOsb(text: string, options: OptimizeOptions, moreOptions?: Omit<OptimizeRequestOptions, 'text' | 'options'>): OptimizeResult;
     /**
      * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
@@ -50,7 +50,7 @@ export abstract class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeOsb(options: OptimizeRequestOptions): Promise<OptimizeResult>;
+    static optimizeOsb(options: OptimizeRequestOptions): OptimizeResult;
     /**
      * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
@@ -58,7 +58,7 @@ export abstract class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeOsb(...args: unknown[]): Promise<OptimizeResult> {
+    static optimizeOsb(...args: unknown[]): OptimizeResult {
         const options: OptimizeRequestOptions =
             args.length === 1 && isOptimizeRequestOptions(args[0])
             ? args[0]
@@ -79,7 +79,7 @@ export abstract class Optimize {
      *
      * @returns The optimized `.osu` text and stats
      */
-    static async optimizeOsu(text: string): Promise<OptimizeOsuResult>;
+    static optimizeOsu(text: string): OptimizeOsuResult;
     /**
      * Remove duplicate or unnecessary timing points from .osu text and return statistics.
      *
@@ -87,7 +87,7 @@ export abstract class Optimize {
      *
      * @returns The optimized `.osu` text and stats
      */
-    static async optimizeOsu(options: OptimizeOsuOptions): Promise<OptimizeOsuResult>;
+    static optimizeOsu(options: OptimizeOsuOptions): OptimizeOsuResult;
     /**
      * Remove duplicate or unnecessary timing points from .osu text and return statistics.
      *
@@ -95,7 +95,7 @@ export abstract class Optimize {
      *
      * @returns The optimized `.osu` text and stats
      */
-    static async optimizeOsu(...args: unknown[]): Promise<OptimizeOsuResult> {
+    static optimizeOsu(...args: unknown[]): OptimizeOsuResult {
         const options: OptimizeOsuOptions =
             args.length === 1 && isOptimizeOsuOptions(args[0])
             ? args[0]
@@ -115,7 +115,7 @@ export abstract class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeStoryboard(storyboard: Storyboard, options: OptimizeOptions): Promise<OptimizeResult>;
+    static optimizeStoryboard(storyboard: Storyboard, options: OptimizeOptions): OptimizeResult;
     /**
      * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
@@ -125,7 +125,7 @@ export abstract class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeStoryboard(storyboard: Storyboard, options: OptimizeOptions, moreOptions?: Omit<OptimizeStoryboardOptions, 'storyboard' | 'options'>): Promise<OptimizeResult>;
+    static optimizeStoryboard(storyboard: Storyboard, options: OptimizeOptions, moreOptions?: Omit<OptimizeStoryboardOptions, 'storyboard' | 'options'>): OptimizeResult;
     /**
      * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
@@ -133,7 +133,7 @@ export abstract class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeStoryboard(options: OptimizeStoryboardOptions): Promise<OptimizeResult>;
+    static optimizeStoryboard(options: OptimizeStoryboardOptions): OptimizeResult;
     /**
      * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
@@ -141,7 +141,7 @@ export abstract class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeStoryboard(...args: unknown[]): Promise<OptimizeResult> {
+    static optimizeStoryboard(...args: unknown[]): OptimizeResult {
         const options: OptimizeStoryboardOptions =
             args.length === 1 && isOptimizeStoryboardOptions(args[0])
             ? args[0]
@@ -162,7 +162,7 @@ export abstract class Optimize {
      *
      * @returns The reduced storyboard and counts
      */
-    static async reduceCommands(storyboard: Storyboard): Promise<OptimizeReduceCommandsResult>;
+    static reduceCommands(storyboard: Storyboard): OptimizeReduceCommandsResult;
     /**
      * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
      *
@@ -171,7 +171,7 @@ export abstract class Optimize {
      *
      * @returns The reduced storyboard and counts
      */
-    static async reduceCommands(storyboard: Storyboard, options?: Omit<OptimizeReduceCommandsOptions, 'storyboard'>): Promise<OptimizeReduceCommandsResult>;
+    static reduceCommands(storyboard: Storyboard, options?: Omit<OptimizeReduceCommandsOptions, 'storyboard'>): OptimizeReduceCommandsResult;
     /**
      * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
      *
@@ -179,7 +179,7 @@ export abstract class Optimize {
      *
      * @returns The reduced storyboard and counts
      */
-    static async reduceCommands(options: OptimizeReduceCommandsOptions): Promise<OptimizeReduceCommandsResult>;
+    static reduceCommands(options: OptimizeReduceCommandsOptions): OptimizeReduceCommandsResult;
     /**
      * Resample and simplify an existing storyboard's sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
      *
@@ -187,7 +187,7 @@ export abstract class Optimize {
      *
      * @returns The reduced storyboard and counts
      */
-    static async reduceCommands(...args: unknown[]): Promise<OptimizeReduceCommandsResult> {
+    static reduceCommands(...args: unknown[]): OptimizeReduceCommandsResult {
         const options: OptimizeReduceCommandsOptions =
             args.length === 1 && isOptimizeReduceCommandsOptions(args[0])
             ? args[0]
@@ -208,7 +208,7 @@ export abstract class Optimize {
      *
      * @returns The reduced keyframes
      */
-    static async reduceKeyframes(keyframes: ChannelKeyframe[]): Promise<KeyframesResult>;
+    static reduceKeyframes(keyframes: ChannelKeyframe[]): KeyframesResult;
     /**
      * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
      *
@@ -217,7 +217,7 @@ export abstract class Optimize {
      *
      * @returns The reduced keyframes
      */
-    static async reduceKeyframes(keyframes: ChannelKeyframe[], options?: Omit<OptimizeReduceKeyframesOptions, 'keyframes'>): Promise<KeyframesResult>;
+    static reduceKeyframes(keyframes: ChannelKeyframe[], options?: Omit<OptimizeReduceKeyframesOptions, 'keyframes'>): KeyframesResult;
     /**
      * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
      *
@@ -225,7 +225,7 @@ export abstract class Optimize {
      *
      * @returns The reduced keyframes
      */
-    static async reduceKeyframes(options: OptimizeReduceKeyframesOptions): Promise<KeyframesResult>;
+    static reduceKeyframes(options: OptimizeReduceKeyframesOptions): KeyframesResult;
     /**
      * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
      *
@@ -233,7 +233,7 @@ export abstract class Optimize {
      *
      * @returns The reduced keyframes
      */
-    static async reduceKeyframes(...args: unknown[]): Promise<KeyframesResult> {
+    static reduceKeyframes(...args: unknown[]): KeyframesResult {
         const options: OptimizeReduceKeyframesOptions =
             args.length === 1 && isOptimizeReduceKeyframesOptions(args[0])
             ? args[0]
@@ -254,7 +254,7 @@ export abstract class Optimize {
      *
      * @returns The smoothed keyframes
      */
-    static async smoothKeyframes(keyframes: ChannelKeyframe[]): Promise<KeyframesResult>;
+    static smoothKeyframes(keyframes: ChannelKeyframe[]): KeyframesResult;
     /**
      * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
      *
@@ -263,7 +263,7 @@ export abstract class Optimize {
      *
      * @returns The smoothed keyframes
      */
-    static async smoothKeyframes(keyframes: ChannelKeyframe[], options?: Omit<OptimizeSmoothKeyframesOptions, 'keyframes'>): Promise<KeyframesResult>;
+    static smoothKeyframes(keyframes: ChannelKeyframe[], options?: Omit<OptimizeSmoothKeyframesOptions, 'keyframes'>): KeyframesResult;
     /**
      * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
      *
@@ -271,7 +271,7 @@ export abstract class Optimize {
      *
      * @returns The smoothed keyframes
      */
-    static async smoothKeyframes(options: OptimizeSmoothKeyframesOptions): Promise<KeyframesResult>;
+    static smoothKeyframes(options: OptimizeSmoothKeyframesOptions): KeyframesResult;
     /**
      * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
      *
@@ -279,7 +279,7 @@ export abstract class Optimize {
      *
      * @returns The smoothed keyframes
      */
-    static async smoothKeyframes(...args: unknown[]): Promise<KeyframesResult> {
+    static smoothKeyframes(...args: unknown[]): KeyframesResult {
         const options: OptimizeSmoothKeyframesOptions =
             args.length === 1 && isOptimizeSmoothKeyframesOptions(args[0])
             ? args[0]

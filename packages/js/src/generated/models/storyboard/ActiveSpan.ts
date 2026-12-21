@@ -29,8 +29,9 @@ export interface ActiveSpan {
     outPoint?: number | null;
 }
 
+
 /**
- * Check if a given object implements the ActiveSpan interface.
+ * Type guard that checks whether `value` matches `ActiveSpan`.
  */
 export function instanceOfActiveSpan(value: object): value is ActiveSpan {
     return true;

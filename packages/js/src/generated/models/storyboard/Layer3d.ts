@@ -43,8 +43,9 @@ export interface Layer3d {
 
 
 
+
 /**
- * Check if a given object implements the Layer3d interface.
+ * Type guard that checks whether `value` matches `Layer3d`.
  */
 export function instanceOfLayer3d(value: object): value is Layer3d {
     if (!('layer' in value) || value['layer'] === undefined) return false;

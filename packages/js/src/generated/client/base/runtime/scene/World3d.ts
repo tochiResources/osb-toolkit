@@ -42,7 +42,7 @@ export abstract class World3d extends WorldBase implements Disposable {
      *
      * @returns Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
      */
-    async create(): Promise<World3dRuntime>;
+    create(): World3dRuntime;
     /**
      * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
      *
@@ -50,7 +50,7 @@ export abstract class World3d extends WorldBase implements Disposable {
      *
      * @returns Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
      */
-    async create(children: Node3d[]): Promise<World3dRuntime>;
+    create(children: Node3d[]): World3dRuntime;
     /**
      * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
      *
@@ -59,7 +59,7 @@ export abstract class World3d extends WorldBase implements Disposable {
      *
      * @returns Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
      */
-    async create(children: Node3d[], options?: Omit<WorldCreateOptions, 'children'>): Promise<World3dRuntime>;
+    create(children: Node3d[], options?: Omit<WorldCreateOptions, 'children'>): World3dRuntime;
     /**
      * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
      *
@@ -67,7 +67,7 @@ export abstract class World3d extends WorldBase implements Disposable {
      *
      * @returns Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
      */
-    async create(options: WorldCreateOptions): Promise<World3dRuntime>;
+    create(options: WorldCreateOptions): World3dRuntime;
     /**
      * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
      *
@@ -75,7 +75,7 @@ export abstract class World3d extends WorldBase implements Disposable {
      *
      * @returns Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
      */
-    async create(...args: unknown[]): Promise<World3dRuntime> {
+    create(...args: unknown[]): World3dRuntime {
         const options: WorldCreateOptions =
             args.length === 1 && isWorldCreateOptions(args[0])
             ? args[0]
@@ -88,7 +88,7 @@ export abstract class World3d extends WorldBase implements Disposable {
             : (() => {
                   throw new TypeError(`create: unsupported arguments`);
               })();
-        const value = await new World3dAPI(this.configuration).create(options);
+        const value = new World3dAPI(this.configuration).create(options);
         return this.createValueClient('World3d', value) as World3dRuntime;
     }
 }

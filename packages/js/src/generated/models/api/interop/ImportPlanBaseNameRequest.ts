@@ -33,8 +33,9 @@ export interface ImportPlanBaseNameRequest {
     title?: string | null;
 }
 
+
 /**
- * Check if a given object implements the ImportPlanBaseNameRequest interface.
+ * Type guard that checks whether `value` matches `ImportPlanBaseNameRequest`.
  */
 export function instanceOfImportPlanBaseNameRequest(value: object): value is ImportPlanBaseNameRequest {
     if (!('mapset' in value) || value['mapset'] === undefined) return false;

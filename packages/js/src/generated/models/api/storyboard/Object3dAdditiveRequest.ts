@@ -56,8 +56,9 @@ export interface Object3dAdditiveRequest {
     startTime?: number;
 }
 
+
 /**
- * Check if a given object implements the Object3dAdditiveRequest interface.
+ * Type guard that checks whether `value` matches `Object3dAdditiveRequest`.
  */
 export function instanceOfObject3dAdditiveRequest(value: object): value is Object3dAdditiveRequest {
     return true;

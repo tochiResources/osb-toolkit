@@ -66,8 +66,9 @@ export interface TextUnitsRequest {
 
 
 
+
 /**
- * Check if a given object implements the TextUnitsRequest interface.
+ * Type guard that checks whether `value` matches `TextUnitsRequest`.
  */
 export function instanceOfTextUnitsRequest(value: object): value is TextUnitsRequest {
     if (!('directory' in value) || value['directory'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface TimingTicksResult {
     ticks: Array<TimingTick>;
 }
 
+
 /**
- * Check if a given object implements the TimingTicksResult interface.
+ * Type guard that checks whether `value` matches `TimingTicksResult`.
  */
 export function instanceOfTimingTicksResult(value: object): value is TimingTicksResult {
     if (!('ticks' in value) || value['ticks'] === undefined) return false;

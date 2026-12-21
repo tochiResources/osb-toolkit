@@ -60,8 +60,9 @@ export interface RenderShapesRequest {
     width: number;
 }
 
+
 /**
- * Check if a given object implements the RenderShapesRequest interface.
+ * Type guard that checks whether `value` matches `RenderShapesRequest`.
  */
 export function instanceOfRenderShapesRequest(value: object): value is RenderShapesRequest {
     if (!('height' in value) || value['height'] === undefined) return false;

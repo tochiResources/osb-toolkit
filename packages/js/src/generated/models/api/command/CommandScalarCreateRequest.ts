@@ -49,8 +49,9 @@ export interface CommandScalarCreateRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the CommandScalarCreateRequest interface.
+ * Type guard that checks whether `value` matches `CommandScalarCreateRequest`.
  */
 export function instanceOfCommandScalarCreateRequest(value: object): value is CommandScalarCreateRequest {
     if (!('start' in value) || value['start'] === undefined) return false;

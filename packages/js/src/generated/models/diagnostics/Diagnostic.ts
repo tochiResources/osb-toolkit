@@ -62,8 +62,9 @@ export interface Diagnostic {
 
 
 
+
 /**
- * Check if a given object implements the Diagnostic interface.
+ * Type guard that checks whether `value` matches `Diagnostic`.
  */
 export function instanceOfDiagnostic(value: object): value is Diagnostic {
     if (!('code' in value) || value['code'] === undefined) return false;

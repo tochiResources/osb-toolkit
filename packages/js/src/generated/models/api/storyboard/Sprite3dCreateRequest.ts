@@ -97,8 +97,9 @@ export interface Sprite3dCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Sprite3dCreateRequest interface.
+ * Type guard that checks whether `value` matches `Sprite3dCreateRequest`.
  */
 export function instanceOfSprite3dCreateRequest(value: object): value is Sprite3dCreateRequest {
     if (!('texturePath' in value) || value['texturePath'] === undefined) return false;

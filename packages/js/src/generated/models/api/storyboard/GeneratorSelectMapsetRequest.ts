@@ -29,8 +29,9 @@ export interface GeneratorSelectMapsetRequest {
     timeline?: number | null;
 }
 
+
 /**
- * Check if a given object implements the GeneratorSelectMapsetRequest interface.
+ * Type guard that checks whether `value` matches `GeneratorSelectMapsetRequest`.
  */
 export function instanceOfGeneratorSelectMapsetRequest(value: object): value is GeneratorSelectMapsetRequest {
     if (!('name' in value) || value['name'] === undefined) return false;

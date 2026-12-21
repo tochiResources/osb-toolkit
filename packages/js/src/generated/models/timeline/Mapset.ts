@@ -37,8 +37,9 @@ export interface Mapset {
     name: string;
 }
 
+
 /**
- * Check if a given object implements the Mapset interface.
+ * Type guard that checks whether `value` matches `Mapset`.
  */
 export function instanceOfMapset(value: object): value is Mapset {
     if (!('name' in value) || value['name'] === undefined) return false;

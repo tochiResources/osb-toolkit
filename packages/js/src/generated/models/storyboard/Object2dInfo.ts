@@ -63,8 +63,9 @@ export interface Object2dInfo {
 
 
 
+
 /**
- * Check if a given object implements the Object2dInfo interface.
+ * Type guard that checks whether `value` matches `Object2dInfo`.
  */
 export function instanceOfObject2dInfo(value: object): value is Object2dInfo {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -114,12 +115,12 @@ export function Object2dInfoToJSONTyped(value?: Object2dInfo | null, ignoreDiscr
     }
 
     return {
-        'index': value['index'],
         
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
+        'index': value['index'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],

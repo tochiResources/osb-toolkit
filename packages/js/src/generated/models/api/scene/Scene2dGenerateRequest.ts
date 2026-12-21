@@ -33,8 +33,9 @@ export interface Scene2dGenerateRequest {
     input: Scene2d;
 }
 
+
 /**
- * Check if a given object implements the Scene2dGenerateRequest interface.
+ * Type guard that checks whether `value` matches `Scene2dGenerateRequest`.
  */
 export function instanceOfScene2dGenerateRequest(value: object): value is Scene2dGenerateRequest {
     if (!('input' in value) || value['input'] === undefined) return false;

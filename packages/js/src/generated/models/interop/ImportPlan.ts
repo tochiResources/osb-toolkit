@@ -76,8 +76,9 @@ export interface ImportPlan {
     width: number;
 }
 
+
 /**
- * Check if a given object implements the ImportPlan interface.
+ * Type guard that checks whether `value` matches `ImportPlan`.
  */
 export function instanceOfImportPlan(value: object): value is ImportPlan {
     if (!('composition' in value) || value['composition'] === undefined) return false;

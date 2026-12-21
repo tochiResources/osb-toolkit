@@ -33,8 +33,9 @@ export interface OptionalBeatmapResult {
     beatmap?: Beatmap | null;
 }
 
+
 /**
- * Check if a given object implements the OptionalBeatmapResult interface.
+ * Type guard that checks whether `value` matches `OptionalBeatmapResult`.
  */
 export function instanceOfOptionalBeatmapResult(value: object): value is OptionalBeatmapResult {
     return true;

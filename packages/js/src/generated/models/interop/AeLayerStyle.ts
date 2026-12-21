@@ -29,8 +29,9 @@ export interface AeLayerStyle {
     properties?: object | null;
 }
 
+
 /**
- * Check if a given object implements the AeLayerStyle interface.
+ * Type guard that checks whether `value` matches `AeLayerStyle`.
  */
 export function instanceOfAeLayerStyle(value: object): value is AeLayerStyle {
     return true;

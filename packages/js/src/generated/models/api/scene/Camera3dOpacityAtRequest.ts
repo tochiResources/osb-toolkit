@@ -37,8 +37,9 @@ export interface Camera3dOpacityAtRequest {
     distance: number;
 }
 
+
 /**
- * Check if a given object implements the Camera3dOpacityAtRequest interface.
+ * Type guard that checks whether `value` matches `Camera3dOpacityAtRequest`.
  */
 export function instanceOfCamera3dOpacityAtRequest(value: object): value is Camera3dOpacityAtRequest {
     if (!('camera' in value) || value['camera'] === undefined) return false;

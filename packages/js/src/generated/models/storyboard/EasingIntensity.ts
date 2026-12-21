@@ -37,8 +37,9 @@ export interface EasingIntensity {
     kinds?: Array<StoryboardCommandKind>;
 }
 
+
 /**
- * Check if a given object implements the EasingIntensity interface.
+ * Type guard that checks whether `value` matches `EasingIntensity`.
  */
 export function instanceOfEasingIntensity(value: object): value is EasingIntensity {
     if (!('intensity' in value) || value['intensity'] === undefined) return false;

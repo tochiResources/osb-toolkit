@@ -59,8 +59,9 @@ export interface SpriteConfigureRequest {
     sprite: number;
 }
 
+
 /**
- * Check if a given object implements the SpriteConfigureRequest interface.
+ * Type guard that checks whether `value` matches `SpriteConfigureRequest`.
  */
 export function instanceOfSpriteConfigureRequest(value: object): value is SpriteConfigureRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

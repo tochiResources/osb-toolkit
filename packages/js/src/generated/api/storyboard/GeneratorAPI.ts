@@ -509,5829 +509,2780 @@ import {
     WorldCreateRequestToJSON,
 } from '../../models/api/scene/WorldCreateRequest';
 
-export interface ApiGeneratorAPIActiveContextRequest {
-    /**
-     * 
-     */
-    generatorTimelineInfoRequest: GeneratorTimelineInfoRequest;
-}
-
-export interface ApiGeneratorAPIActiveTimelineRequest {
-    /**
-     * 
-     */
-    generatorTimelineInfoRequest: GeneratorTimelineInfoRequest;
-}
-
-export interface ApiGeneratorAPIAddDependencyRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiGeneratorAPIApplyGenerateRequest {
-    /**
-     * 
-     */
-    generatorGenerateRequest: GeneratorGenerateRequest;
-}
-
-export interface ApiGeneratorAPIAssignDifficultyRequest {
-    /**
-     * 
-     */
-    generatorAssignDifficultyRequest: GeneratorAssignDifficultyRequest;
-}
-
-export interface ApiGeneratorAPIAssignMapsetRequest {
-    /**
-     * 
-     */
-    generatorAssignMapsetRequest: GeneratorAssignMapsetRequest;
-}
-
-export interface ApiGeneratorAPIBeatDurationAtRequest {
-    /**
-     * 
-     */
-    timeRequest: TimeRequest;
-}
-
-export interface ApiGeneratorAPIBpmAtRequest {
-    /**
-     * 
-     */
-    timeRequest: TimeRequest;
-}
-
-export interface ApiGeneratorAPIConfigureContextRequest {
-    /**
-     * 
-     */
-    generatorContextRequest: GeneratorContextRequest;
-}
-
-export interface ApiGeneratorAPIConfigureSamplingRequest {
-    /**
-     * 
-     */
-    samplingRequest: SamplingRequest;
-}
-
-export interface ApiGeneratorAPIConfigureSamplingColorRequest {
-    /**
-     * 
-     */
-    samplingColorRequest: SamplingColorRequest;
-}
-
-export interface ApiGeneratorAPIConfigureSamplingFadeRequest {
-    /**
-     * 
-     */
-    samplingFadeRequest: SamplingFadeRequest;
-}
-
-export interface ApiGeneratorAPIConfigureSamplingMoveRequest {
-    /**
-     * 
-     */
-    samplingMoveRequest: SamplingMoveRequest;
-}
-
-export interface ApiGeneratorAPIConfigureSamplingMoveXRequest {
-    /**
-     * 
-     */
-    samplingMoveXRequest: SamplingMoveXRequest;
-}
-
-export interface ApiGeneratorAPIConfigureSamplingMoveYRequest {
-    /**
-     * 
-     */
-    samplingMoveYRequest: SamplingMoveYRequest;
-}
-
-export interface ApiGeneratorAPIConfigureSamplingRotateRequest {
-    /**
-     * 
-     */
-    samplingRotateRequest: SamplingRotateRequest;
-}
-
-export interface ApiGeneratorAPIConfigureSamplingScaleRequest {
-    /**
-     * 
-     */
-    samplingScaleRequest: SamplingScaleRequest;
-}
-
-export interface ApiGeneratorAPIConfigureSamplingScaleVecRequest {
-    /**
-     * 
-     */
-    samplingScaleVecRequest: SamplingScaleVecRequest;
-}
-
-export interface ApiGeneratorAPIControlPointAtRequest {
-    /**
-     * 
-     */
-    timeRequest: TimeRequest;
-}
-
-export interface ApiGeneratorAPICreateBeatmapRequest {
-    /**
-     * 
-     */
-    beatmapCreateRequest: BeatmapCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateCamera2dRequest {
-    /**
-     * 
-     */
-    generatorCamera2dCreateRequest: GeneratorCamera2dCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateCamera3dRequest {
-    /**
-     * 
-     */
-    generatorCamera3dCreateRequest: GeneratorCamera3dCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateCommandLoopRequest {
-    /**
-     * 
-     */
-    commandLoopCreateRequest: CommandLoopCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateCommandOffsetRequest {
-    /**
-     * 
-     */
-    commandOffsetCreateRequest: CommandOffsetCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateControlPointRequest {
-    /**
-     * 
-     */
-    controlPointCreateRequest: ControlPointCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateEasingIntensityRequest {
-    /**
-     * 
-     */
-    easingIntensityCreateRequest: EasingIntensityCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateGenerateFilterRequest {
-    /**
-     * 
-     */
-    generateFilterCreateRequest: GenerateFilterCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateGenerateOptionsRequest {
-    /**
-     * 
-     */
-    generateOptionsCreateRequest: GenerateOptionsCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateGroupRequest {
-    /**
-     * 
-     */
-    layerHandleRequest: LayerHandleRequest;
-}
-
-export interface ApiGeneratorAPICreateNode2dRequest {
-    /**
-     * 
-     */
-    node2dCreateRequest: Node2dCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateNode3dRequest {
-    /**
-     * 
-     */
-    node3dCreateRequest: Node3dCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateObject2dRequest {
-    /**
-     * 
-     */
-    node2dCreateRequest: Node2dCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateObject3dRequest {
-    /**
-     * 
-     */
-    node3dCreateRequest: Node3dCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateSamplingRequest {
-    /**
-     * 
-     */
-    samplingRequest: SamplingRequest;
-}
-
-export interface ApiGeneratorAPICreateSamplingColorRequest {
-    /**
-     * 
-     */
-    samplingColorRequest: SamplingColorRequest;
-}
-
-export interface ApiGeneratorAPICreateSamplingFadeRequest {
-    /**
-     * 
-     */
-    samplingFadeRequest: SamplingFadeRequest;
-}
-
-export interface ApiGeneratorAPICreateSamplingMoveRequest {
-    /**
-     * 
-     */
-    samplingMoveRequest: SamplingMoveRequest;
-}
-
-export interface ApiGeneratorAPICreateSamplingMoveXRequest {
-    /**
-     * 
-     */
-    samplingMoveXRequest: SamplingMoveXRequest;
-}
-
-export interface ApiGeneratorAPICreateSamplingMoveYRequest {
-    /**
-     * 
-     */
-    samplingMoveYRequest: SamplingMoveYRequest;
-}
-
-export interface ApiGeneratorAPICreateSamplingRotateRequest {
-    /**
-     * 
-     */
-    samplingRotateRequest: SamplingRotateRequest;
-}
-
-export interface ApiGeneratorAPICreateSamplingScaleRequest {
-    /**
-     * 
-     */
-    samplingScaleRequest: SamplingScaleRequest;
-}
-
-export interface ApiGeneratorAPICreateSamplingScaleVecRequest {
-    /**
-     * 
-     */
-    samplingScaleVecRequest: SamplingScaleVecRequest;
-}
-
-export interface ApiGeneratorAPICreateScene2dRequest {
-    /**
-     * 
-     */
-    sceneCreateRequest: SceneCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateScene3dRequest {
-    /**
-     * 
-     */
-    sceneCreateRequest: SceneCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateTimelineRequest {
-    /**
-     * 
-     */
-    generatorTimelineCreateRequest: GeneratorTimelineCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateWorldRequest {
-    /**
-     * 
-     */
-    worldCreateRequest: WorldCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateWorld2dRequest {
-    /**
-     * 
-     */
-    worldCreateRequest: WorldCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateWorld3dRequest {
-    /**
-     * 
-     */
-    worldCreateRequest: WorldCreateRequest;
-}
-
-export interface ApiGeneratorAPIGenerateRequest {
-    /**
-     * 
-     */
-    generatorGenerateRequest: GeneratorGenerateRequest;
-}
-
-export interface ApiGeneratorAPIGenerateSceneRequest {
-    /**
-     * 
-     */
-    sceneGenerateRequest: SceneGenerateRequest;
-}
-
-export interface ApiGeneratorAPIGetBeatmapRequest {
-    /**
-     * 
-     */
-    beatmapNameRequest: BeatmapNameRequest;
-}
-
-export interface ApiGeneratorAPIGetBitmapRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiGeneratorAPIGetCameraRequest {
-    /**
-     * 
-     */
-    generatorObjectRequest: GeneratorObjectRequest;
-}
-
-export interface ApiGeneratorAPIGetCamera2dRequest {
-    /**
-     * 
-     */
-    generatorObjectRequest: GeneratorObjectRequest;
-}
-
-export interface ApiGeneratorAPIGetCamera3dRequest {
-    /**
-     * 
-     */
-    generatorObjectRequest: GeneratorObjectRequest;
-}
-
-export interface ApiGeneratorAPIGetControlPointRequest {
-    /**
-     * 
-     */
-    generatorObjectRequest: GeneratorObjectRequest;
-}
-
-export interface ApiGeneratorAPIGetFftOperationRequest {
-    /**
-     * 
-     */
-    getFftRequest: GetFftRequest;
-}
-
-export interface ApiGeneratorAPIGetFftFrequencyRequest {
-    /**
-     * 
-     */
-    fftFrequencyRequest: FftFrequencyRequest;
-}
-
-export interface ApiGeneratorAPIGetGroupRequest {
-    /**
-     * 
-     */
-    generatorObjectRequest: GeneratorObjectRequest;
-}
-
-export interface ApiGeneratorAPIGetLayerRequest {
-    /**
-     * 
-     */
-    layerHandleRequest: LayerHandleRequest;
-}
-
-export interface ApiGeneratorAPIGetLayer2dRequest {
-    /**
-     * 
-     */
-    layerHandleRequest: LayerHandleRequest;
-}
-
-export interface ApiGeneratorAPIGetLayer3dRequest {
-    /**
-     * 
-     */
-    layerHandleRequest: LayerHandleRequest;
-}
-
-export interface ApiGeneratorAPIGetMapsetBitmapRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiGeneratorAPIGetNodeRequest {
-    /**
-     * 
-     */
-    generatorObjectRequest: GeneratorObjectRequest;
-}
-
-export interface ApiGeneratorAPIGetNode2dRequest {
-    /**
-     * 
-     */
-    generatorObjectRequest: GeneratorObjectRequest;
-}
-
-export interface ApiGeneratorAPIGetNode3dRequest {
-    /**
-     * 
-     */
-    generatorObjectRequest: GeneratorObjectRequest;
-}
-
-export interface ApiGeneratorAPIGetObject2dRequest {
-    /**
-     * 
-     */
-    generatorObjectRequest: GeneratorObjectRequest;
-}
-
-export interface ApiGeneratorAPIGetObject3dRequest {
-    /**
-     * 
-     */
-    generatorObjectRequest: GeneratorObjectRequest;
-}
-
-export interface ApiGeneratorAPIGetProjectBitmapRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiGeneratorAPIGetSceneRequest {
-    /**
-     * 
-     */
-    generatorObjectRequest: GeneratorObjectRequest;
-}
-
-export interface ApiGeneratorAPIGetWorldRequest {
-    /**
-     * 
-     */
-    generatorObjectRequest: GeneratorObjectRequest;
-}
-
-export interface ApiGeneratorAPIImportOsbRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiGeneratorAPIIsWatchedRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiGeneratorAPILoadAudioRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiGeneratorAPILoadBeatmapRequest {
-    /**
-     * 
-     */
-    textRequest: TextRequest;
-}
-
-export interface ApiGeneratorAPILoadBeatmapFileRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiGeneratorAPILoadMapsetRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiGeneratorAPILogRequest {
-    /**
-     * 
-     */
-    textRequest: TextRequest;
-}
-
-export interface ApiGeneratorAPIRandomOperationRequest {
-    /**
-     * 
-     */
-    randomRequest: RandomRequest;
-}
-
-export interface ApiGeneratorAPIRandomIntOperationRequest {
-    /**
-     * 
-     */
-    randomIntRequest: RandomIntRequest;
-}
-
-export interface ApiGeneratorAPIReadMapsetFileRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiGeneratorAPIReadProjectFileRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiGeneratorAPISeedRequest {
-    /**
-     * 
-     */
-    randomSeedRequest: RandomSeedRequest;
-}
-
-export interface ApiGeneratorAPISelectBeatmapRequest {
-    /**
-     * 
-     */
-    beatmapNameRequest: BeatmapNameRequest;
-}
-
-export interface ApiGeneratorAPISelectDifficultyRequest {
-    /**
-     * 
-     */
-    generatorSelectDifficultyRequest: GeneratorSelectDifficultyRequest;
-}
-
-export interface ApiGeneratorAPISelectMapsetRequest {
-    /**
-     * 
-     */
-    generatorSelectMapsetRequest: GeneratorSelectMapsetRequest;
-}
-
-export interface ApiGeneratorAPISelectTimelineRequest {
-    /**
-     * 
-     */
-    generatorTimelineSelectRequest: GeneratorTimelineSelectRequest;
-}
-
-export interface ApiGeneratorAPISetLogRequest {
-    /**
-     * 
-     */
-    textRequest: TextRequest;
-}
-
-export interface ApiGeneratorAPITimingPointAtRequest {
-    /**
-     * 
-     */
-    timeRequest: TimeRequest;
-}
-
-export interface ApiGeneratorAPITimingTicksRequest {
-    /**
-     * 
-     */
-    timingTickSpanRequest: TimingTickSpanRequest;
-}
-
 /**
  * 
  */
-export class GeneratorAPI extends runtime.BaseAPI {
+export class GeneratorAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for activeContext without sending the request
+     * Return the active timeline context\'s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     * @summary Return the active timeline context\'s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     * @param generatorTimelineInfoRequest 
      */
-    protected async _activeContextRequestOpts(requestParameters: ApiGeneratorAPIActiveContextRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorTimelineInfoRequest'] == null) {
+    activeContext(
+        generatorTimelineInfoRequest: GeneratorTimelineInfoRequest
+    ): TimelineContextInfo {
+        if (generatorTimelineInfoRequest == null) {
             throw new runtime.RequiredError(
                 'generatorTimelineInfoRequest',
                 'Required parameter "generatorTimelineInfoRequest" was null or undefined when calling activeContext().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.activeContext`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorTimelineInfoRequest: generatorTimelineInfoRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.activeContext`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorTimelineInfoRequestToJSON(requestParameters['generatorTimelineInfoRequest']),
-        };
+        });
+        return TimelineContextInfoFromJSON(response.json());
     }
 
     /**
-     * Return the active timeline context\'s mapsets, selected difficulty, beatmap metadata and sampled BPM.
-     * Return the active timeline context\'s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     * @summary Select the active timeline at a time: the active-command timeline with the largest index.
+     * @param generatorTimelineInfoRequest 
      */
-    protected async _activeContextRaw(requestParameters: ApiGeneratorAPIActiveContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInfo>> {
-        const requestOptions = await this._activeContextRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the active timeline context\'s mapsets, selected difficulty, beatmap metadata and sampled BPM.
-     * Return the active timeline context\'s mapsets, selected difficulty, beatmap metadata and sampled BPM.
-     */
-    async activeContext(generatorTimelineInfoRequest: GeneratorTimelineInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInfo> {
-        const response = await this._activeContextRaw({ generatorTimelineInfoRequest: generatorTimelineInfoRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for activeTimeline without sending the request
-     */
-    protected async _activeTimelineRequestOpts(requestParameters: ApiGeneratorAPIActiveTimelineRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorTimelineInfoRequest'] == null) {
+    activeTimeline(
+        generatorTimelineInfoRequest: GeneratorTimelineInfoRequest
+    ): ActiveItemResult {
+        if (generatorTimelineInfoRequest == null) {
             throw new runtime.RequiredError(
                 'generatorTimelineInfoRequest',
                 'Required parameter "generatorTimelineInfoRequest" was null or undefined when calling activeTimeline().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.activeTimeline`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorTimelineInfoRequest: generatorTimelineInfoRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.activeTimeline`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorTimelineInfoRequestToJSON(requestParameters['generatorTimelineInfoRequest']),
-        };
+        });
+        return ActiveItemResultFromJSON(response.json());
     }
 
     /**
-     * Select the active timeline at a time: the active-command timeline with the largest index.
-     * Select the active timeline at a time: the active-command timeline with the largest index.
+     * Register a project-relative path as a generator dependency for host watching.
+     * @summary Register a project-relative path as a generator dependency for host watching.
+     * @param pathRequest 
      */
-    protected async _activeTimelineRaw(requestParameters: ApiGeneratorAPIActiveTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ActiveItemResult>> {
-        const requestOptions = await this._activeTimelineRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ActiveItemResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Select the active timeline at a time: the active-command timeline with the largest index.
-     * Select the active timeline at a time: the active-command timeline with the largest index.
-     */
-    async activeTimeline(generatorTimelineInfoRequest: GeneratorTimelineInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActiveItemResult> {
-        const response = await this._activeTimelineRaw({ generatorTimelineInfoRequest: generatorTimelineInfoRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for addDependency without sending the request
-     */
-    protected async _addDependencyRequestOpts(requestParameters: ApiGeneratorAPIAddDependencyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    addDependency(
+        pathRequest: PathRequest
+    ): OkResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling addDependency().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.addDependency`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.addDependency`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Register a project-relative path as a generator dependency for host watching.
-     * Register a project-relative path as a generator dependency for host watching.
+     * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+     * @summary Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+     * @param generatorGenerateRequest 
      */
-    protected async _addDependencyRaw(requestParameters: ApiGeneratorAPIAddDependencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._addDependencyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Register a project-relative path as a generator dependency for host watching.
-     * Register a project-relative path as a generator dependency for host watching.
-     */
-    async addDependency(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._addDependencyRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for applyGenerate without sending the request
-     */
-    protected async _applyGenerateRequestOpts(requestParameters: ApiGeneratorAPIApplyGenerateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorGenerateRequest'] == null) {
+    applyGenerate(
+        generatorGenerateRequest: GeneratorGenerateRequest
+    ): OkResult {
+        if (generatorGenerateRequest == null) {
             throw new runtime.RequiredError(
                 'generatorGenerateRequest',
                 'Required parameter "generatorGenerateRequest" was null or undefined when calling applyGenerate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.applyGenerate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorGenerateRequest: generatorGenerateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.applyGenerate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorGenerateRequestToJSON(requestParameters['generatorGenerateRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
-     * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     * @summary Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     * @param generatorAssignDifficultyRequest 
      */
-    protected async _applyGenerateRaw(requestParameters: ApiGeneratorAPIApplyGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._applyGenerateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
-     * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
-     */
-    async applyGenerate(generatorGenerateRequest: GeneratorGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._applyGenerateRaw({ generatorGenerateRequest: generatorGenerateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for assignDifficulty without sending the request
-     */
-    protected async _assignDifficultyRequestOpts(requestParameters: ApiGeneratorAPIAssignDifficultyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorAssignDifficultyRequest'] == null) {
+    assignDifficulty(
+        generatorAssignDifficultyRequest: GeneratorAssignDifficultyRequest
+    ): TimelineContextInfo {
+        if (generatorAssignDifficultyRequest == null) {
             throw new runtime.RequiredError(
                 'generatorAssignDifficultyRequest',
                 'Required parameter "generatorAssignDifficultyRequest" was null or undefined when calling assignDifficulty().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.assignDifficulty`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorAssignDifficultyRequest: generatorAssignDifficultyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.assignDifficulty`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorAssignDifficultyRequestToJSON(requestParameters['generatorAssignDifficultyRequest']),
-        };
+        });
+        return TimelineContextInfoFromJSON(response.json());
     }
 
     /**
-     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
-     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     * @summary Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     * @param generatorAssignMapsetRequest 
      */
-    protected async _assignDifficultyRaw(requestParameters: ApiGeneratorAPIAssignDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInfo>> {
-        const requestOptions = await this._assignDifficultyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
-     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
-     */
-    async assignDifficulty(generatorAssignDifficultyRequest: GeneratorAssignDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInfo> {
-        const response = await this._assignDifficultyRaw({ generatorAssignDifficultyRequest: generatorAssignDifficultyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for assignMapset without sending the request
-     */
-    protected async _assignMapsetRequestOpts(requestParameters: ApiGeneratorAPIAssignMapsetRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorAssignMapsetRequest'] == null) {
+    assignMapset(
+        generatorAssignMapsetRequest: GeneratorAssignMapsetRequest
+    ): TimelineContextInfo {
+        if (generatorAssignMapsetRequest == null) {
             throw new runtime.RequiredError(
                 'generatorAssignMapsetRequest',
                 'Required parameter "generatorAssignMapsetRequest" was null or undefined when calling assignMapset().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.assignMapset`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorAssignMapsetRequest: generatorAssignMapsetRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.assignMapset`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorAssignMapsetRequestToJSON(requestParameters['generatorAssignMapsetRequest']),
-        };
+        });
+        return TimelineContextInfoFromJSON(response.json());
     }
 
     /**
-     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
-     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     * Return the duration of the runtime\'s loaded audio in milliseconds.
+     * @summary Return the duration of the runtime\'s loaded audio in milliseconds.
      */
-    protected async _assignMapsetRaw(requestParameters: ApiGeneratorAPIAssignMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInfo>> {
-        const requestOptions = await this._assignMapsetRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
-     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
-     */
-    async assignMapset(generatorAssignMapsetRequest: GeneratorAssignMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInfo> {
-        const response = await this._assignMapsetRaw({ generatorAssignMapsetRequest: generatorAssignMapsetRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for audioDuration without sending the request
-     */
-    protected async _audioDurationRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.audioDuration`;
-
-        return {
-            path: urlPath,
+    audioDuration(
+        
+    ): AudioDurationResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.audioDuration`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return AudioDurationResultFromJSON(response.json());
     }
 
     /**
-     * Return the duration of the runtime\'s loaded audio in milliseconds.
-     * Return the duration of the runtime\'s loaded audio in milliseconds.
+     * Return the active beatmap\'s beat duration at a time, preferring the active timeline difficulty.
+     * @summary Return the active beatmap\'s beat duration at a time, preferring the active timeline difficulty.
+     * @param timeRequest 
      */
-    protected async _audioDurationRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AudioDurationResult>> {
-        const requestOptions = await this._audioDurationRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AudioDurationResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the duration of the runtime\'s loaded audio in milliseconds.
-     * Return the duration of the runtime\'s loaded audio in milliseconds.
-     */
-    async audioDuration(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AudioDurationResult> {
-        const response = await this._audioDurationRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for beatDurationAt without sending the request
-     */
-    protected async _beatDurationAtRequestOpts(requestParameters: ApiGeneratorAPIBeatDurationAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timeRequest'] == null) {
+    beatDurationAt(
+        timeRequest: TimeRequest
+    ): ScalarResult {
+        if (timeRequest == null) {
             throw new runtime.RequiredError(
                 'timeRequest',
                 'Required parameter "timeRequest" was null or undefined when calling beatDurationAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.beatDurationAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timeRequest: timeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.beatDurationAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimeRequestToJSON(requestParameters['timeRequest']),
-        };
-    }
-
-    /**
-     * Return the active beatmap\'s beat duration at a time, preferring the active timeline difficulty.
-     * Return the active beatmap\'s beat duration at a time, preferring the active timeline difficulty.
-     */
-    protected async _beatDurationAtRaw(requestParameters: ApiGeneratorAPIBeatDurationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._beatDurationAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the active beatmap\'s beat duration at a time, preferring the active timeline difficulty.
-     * Return the active beatmap\'s beat duration at a time, preferring the active timeline difficulty.
-     */
-    async beatDurationAt(timeRequest: TimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._beatDurationAtRaw({ timeRequest: timeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for beatmap without sending the request
-     */
-    protected async _beatmapRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.beatmap`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
      * Return the currently selected beatmap, or null when none is loaded.
-     * Return the currently selected beatmap, or null when none is loaded.
+     * @summary Return the currently selected beatmap, or null when none is loaded.
      */
-    protected async _beatmapRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
-        const requestOptions = await this._beatmapRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BeatmapFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the currently selected beatmap, or null when none is loaded.
-     * Return the currently selected beatmap, or null when none is loaded.
-     */
-    async beatmap(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
-        const response = await this._beatmapRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for beatmapCount without sending the request
-     */
-    protected async _beatmapCountRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.beatmapCount`;
-
-        return {
-            path: urlPath,
+    beatmap(
+        
+    ): Beatmap {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.beatmap`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return BeatmapFromJSON(response.json());
     }
 
     /**
      * Return the number of beatmaps loaded into the generator context.
-     * Return the number of beatmaps loaded into the generator context.
+     * @summary Return the number of beatmaps loaded into the generator context.
      */
-    protected async _beatmapCountRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._beatmapCountRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the number of beatmaps loaded into the generator context.
-     * Return the number of beatmaps loaded into the generator context.
-     */
-    async beatmapCount(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._beatmapCountRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for beatmaps without sending the request
-     */
-    protected async _beatmapsRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.beatmaps`;
-
-        return {
-            path: urlPath,
+    beatmapCount(
+        
+    ): ScalarResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.beatmapCount`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
      * Return every beatmap loaded into the generator context.
-     * Return every beatmap loaded into the generator context.
+     * @summary Return every beatmap loaded into the generator context.
      */
-    protected async _beatmapsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BeatmapsResult>> {
-        const requestOptions = await this._beatmapsRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BeatmapsResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return every beatmap loaded into the generator context.
-     * Return every beatmap loaded into the generator context.
-     */
-    async beatmaps(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BeatmapsResult> {
-        const response = await this._beatmapsRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for beginTransaction without sending the request
-     */
-    protected async _beginTransactionRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.beginTransaction`;
-
-        return {
-            path: urlPath,
+    beatmaps(
+        
+    ): BeatmapsResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.beatmaps`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return BeatmapsResultFromJSON(response.json());
     }
 
     /**
      * Snapshot the current storyboard so later changes can be rolled back.
-     * Snapshot the current storyboard so later changes can be rolled back.
+     * @summary Snapshot the current storyboard so later changes can be rolled back.
      */
-    protected async _beginTransactionRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._beginTransactionRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    beginTransaction(
+        
+    ): OkResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.beginTransaction`,
+            method: 'POST',
+            headers: {
+                
+            },
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Snapshot the current storyboard so later changes can be rolled back.
-     * Snapshot the current storyboard so later changes can be rolled back.
+     * Return the active beatmap\'s BPM at a time, preferring the active timeline difficulty.
+     * @summary Return the active beatmap\'s BPM at a time, preferring the active timeline difficulty.
+     * @param timeRequest 
      */
-    async beginTransaction(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._beginTransactionRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for bpmAt without sending the request
-     */
-    protected async _bpmAtRequestOpts(requestParameters: ApiGeneratorAPIBpmAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timeRequest'] == null) {
+    bpmAt(
+        timeRequest: TimeRequest
+    ): ScalarResult {
+        if (timeRequest == null) {
             throw new runtime.RequiredError(
                 'timeRequest',
                 'Required parameter "timeRequest" was null or undefined when calling bpmAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.bpmAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timeRequest: timeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.bpmAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimeRequestToJSON(requestParameters['timeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the active beatmap\'s BPM at a time, preferring the active timeline difficulty.
-     * Return the active beatmap\'s BPM at a time, preferring the active timeline difficulty.
+     * Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
+     * @summary Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
      */
-    protected async _bpmAtRaw(requestParameters: ApiGeneratorAPIBpmAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._bpmAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the active beatmap\'s BPM at a time, preferring the active timeline difficulty.
-     * Return the active beatmap\'s BPM at a time, preferring the active timeline difficulty.
-     */
-    async bpmAt(timeRequest: TimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._bpmAtRaw({ timeRequest: timeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for clearCache without sending the request
-     */
-    protected async _clearCacheRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.clearCache`;
-
-        return {
-            path: urlPath,
+    clearCache(
+        
+    ): OkResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.clearCache`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
-     * Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
+     * Accept the most recent transaction snapshot and keep its changes.
+     * @summary Accept the most recent transaction snapshot and keep its changes.
      */
-    protected async _clearCacheRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._clearCacheRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
-     * Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.
-     */
-    async clearCache(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._clearCacheRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for commitTransaction without sending the request
-     */
-    protected async _commitTransactionRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.commitTransaction`;
-
-        return {
-            path: urlPath,
+    commitTransaction(
+        
+    ): BoolResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.commitTransaction`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Accept the most recent transaction snapshot and keep its changes.
-     * Accept the most recent transaction snapshot and keep its changes.
+     * Update the generator context paths, name, storyboard folder and RNG seed.
+     * @summary Update the generator context paths, name, storyboard folder and RNG seed.
+     * @param generatorContextRequest 
      */
-    protected async _commitTransactionRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._commitTransactionRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Accept the most recent transaction snapshot and keep its changes.
-     * Accept the most recent transaction snapshot and keep its changes.
-     */
-    async commitTransaction(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._commitTransactionRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configureContext without sending the request
-     */
-    protected async _configureContextRequestOpts(requestParameters: ApiGeneratorAPIConfigureContextRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorContextRequest'] == null) {
+    configureContext(
+        generatorContextRequest: GeneratorContextRequest
+    ): GeneratorContextInfo {
+        if (generatorContextRequest == null) {
             throw new runtime.RequiredError(
                 'generatorContextRequest',
                 'Required parameter "generatorContextRequest" was null or undefined when calling configureContext().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.configureContext`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorContextRequest: generatorContextRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.configureContext`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorContextRequestToJSON(requestParameters['generatorContextRequest']),
-        };
+        });
+        return GeneratorContextInfoFromJSON(response.json());
     }
 
     /**
-     * Update the generator context paths, name, storyboard folder and RNG seed.
-     * Update the generator context paths, name, storyboard folder and RNG seed.
+     * Layer a command sampling over the generator\'s: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     * @summary Layer a command sampling over the generator\'s: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     * @param samplingRequest 
      */
-    protected async _configureContextRaw(requestParameters: ApiGeneratorAPIConfigureContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GeneratorContextInfo>> {
-        const requestOptions = await this._configureContextRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => GeneratorContextInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Update the generator context paths, name, storyboard folder and RNG seed.
-     * Update the generator context paths, name, storyboard folder and RNG seed.
-     */
-    async configureContext(generatorContextRequest: GeneratorContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GeneratorContextInfo> {
-        const response = await this._configureContextRaw({ generatorContextRequest: generatorContextRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configureSampling without sending the request
-     */
-    protected async _configureSamplingRequestOpts(requestParameters: ApiGeneratorAPIConfigureSamplingRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingRequest'] == null) {
+    configureSampling(
+        samplingRequest: SamplingRequest
+    ): CommandSampling {
+        if (samplingRequest == null) {
             throw new runtime.RequiredError(
                 'samplingRequest',
                 'Required parameter "samplingRequest" was null or undefined when calling configureSampling().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.configureSampling`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingRequest: samplingRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.configureSampling`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingRequestToJSON(requestParameters['samplingRequest']),
-        };
+        });
+        return CommandSamplingFromJSON(response.json());
     }
 
     /**
-     * Layer a command sampling over the generator\'s: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
-     * Layer a command sampling over the generator\'s: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     * Set the generator\'s sampling of generated `color` commands. Returns the configured command sampling.
+     * @summary Set the generator\'s sampling of generated `color` commands. Returns the configured command sampling.
+     * @param samplingColorRequest 
      */
-    protected async _configureSamplingRaw(requestParameters: ApiGeneratorAPIConfigureSamplingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandSampling>> {
-        const requestOptions = await this._configureSamplingRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Layer a command sampling over the generator\'s: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
-     * Layer a command sampling over the generator\'s: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
-     */
-    async configureSampling(samplingRequest: SamplingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandSampling> {
-        const response = await this._configureSamplingRaw({ samplingRequest: samplingRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configureSamplingColor without sending the request
-     */
-    protected async _configureSamplingColorRequestOpts(requestParameters: ApiGeneratorAPIConfigureSamplingColorRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingColorRequest'] == null) {
+    configureSamplingColor(
+        samplingColorRequest: SamplingColorRequest
+    ): CommandSampling {
+        if (samplingColorRequest == null) {
             throw new runtime.RequiredError(
                 'samplingColorRequest',
                 'Required parameter "samplingColorRequest" was null or undefined when calling configureSamplingColor().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.configureSamplingColor`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingColorRequest: samplingColorRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.configureSamplingColor`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingColorRequestToJSON(requestParameters['samplingColorRequest']),
-        };
+        });
+        return CommandSamplingFromJSON(response.json());
     }
 
     /**
-     * Set the generator\'s sampling of generated `color` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `color` commands. Returns the configured command sampling.
+     * Set the generator\'s sampling of generated `fade` commands. Returns the configured command sampling.
+     * @summary Set the generator\'s sampling of generated `fade` commands. Returns the configured command sampling.
+     * @param samplingFadeRequest 
      */
-    protected async _configureSamplingColorRaw(requestParameters: ApiGeneratorAPIConfigureSamplingColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandSampling>> {
-        const requestOptions = await this._configureSamplingColorRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the generator\'s sampling of generated `color` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `color` commands. Returns the configured command sampling.
-     */
-    async configureSamplingColor(samplingColorRequest: SamplingColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandSampling> {
-        const response = await this._configureSamplingColorRaw({ samplingColorRequest: samplingColorRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configureSamplingFade without sending the request
-     */
-    protected async _configureSamplingFadeRequestOpts(requestParameters: ApiGeneratorAPIConfigureSamplingFadeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingFadeRequest'] == null) {
+    configureSamplingFade(
+        samplingFadeRequest: SamplingFadeRequest
+    ): CommandSampling {
+        if (samplingFadeRequest == null) {
             throw new runtime.RequiredError(
                 'samplingFadeRequest',
                 'Required parameter "samplingFadeRequest" was null or undefined when calling configureSamplingFade().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.configureSamplingFade`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingFadeRequest: samplingFadeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.configureSamplingFade`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingFadeRequestToJSON(requestParameters['samplingFadeRequest']),
-        };
+        });
+        return CommandSamplingFromJSON(response.json());
     }
 
     /**
-     * Set the generator\'s sampling of generated `fade` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `fade` commands. Returns the configured command sampling.
+     * Set the generator\'s sampling of generated `move` commands. Returns the configured command sampling.
+     * @summary Set the generator\'s sampling of generated `move` commands. Returns the configured command sampling.
+     * @param samplingMoveRequest 
      */
-    protected async _configureSamplingFadeRaw(requestParameters: ApiGeneratorAPIConfigureSamplingFadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandSampling>> {
-        const requestOptions = await this._configureSamplingFadeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the generator\'s sampling of generated `fade` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `fade` commands. Returns the configured command sampling.
-     */
-    async configureSamplingFade(samplingFadeRequest: SamplingFadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandSampling> {
-        const response = await this._configureSamplingFadeRaw({ samplingFadeRequest: samplingFadeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configureSamplingMove without sending the request
-     */
-    protected async _configureSamplingMoveRequestOpts(requestParameters: ApiGeneratorAPIConfigureSamplingMoveRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingMoveRequest'] == null) {
+    configureSamplingMove(
+        samplingMoveRequest: SamplingMoveRequest
+    ): CommandSampling {
+        if (samplingMoveRequest == null) {
             throw new runtime.RequiredError(
                 'samplingMoveRequest',
                 'Required parameter "samplingMoveRequest" was null or undefined when calling configureSamplingMove().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.configureSamplingMove`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingMoveRequest: samplingMoveRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.configureSamplingMove`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingMoveRequestToJSON(requestParameters['samplingMoveRequest']),
-        };
+        });
+        return CommandSamplingFromJSON(response.json());
     }
 
     /**
-     * Set the generator\'s sampling of generated `move` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `move` commands. Returns the configured command sampling.
+     * Set the generator\'s sampling of generated `moveX` commands. Returns the configured command sampling.
+     * @summary Set the generator\'s sampling of generated `moveX` commands. Returns the configured command sampling.
+     * @param samplingMoveXRequest 
      */
-    protected async _configureSamplingMoveRaw(requestParameters: ApiGeneratorAPIConfigureSamplingMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandSampling>> {
-        const requestOptions = await this._configureSamplingMoveRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the generator\'s sampling of generated `move` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `move` commands. Returns the configured command sampling.
-     */
-    async configureSamplingMove(samplingMoveRequest: SamplingMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandSampling> {
-        const response = await this._configureSamplingMoveRaw({ samplingMoveRequest: samplingMoveRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configureSamplingMoveX without sending the request
-     */
-    protected async _configureSamplingMoveXRequestOpts(requestParameters: ApiGeneratorAPIConfigureSamplingMoveXRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingMoveXRequest'] == null) {
+    configureSamplingMoveX(
+        samplingMoveXRequest: SamplingMoveXRequest
+    ): CommandSampling {
+        if (samplingMoveXRequest == null) {
             throw new runtime.RequiredError(
                 'samplingMoveXRequest',
                 'Required parameter "samplingMoveXRequest" was null or undefined when calling configureSamplingMoveX().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.configureSamplingMoveX`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingMoveXRequest: samplingMoveXRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.configureSamplingMoveX`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingMoveXRequestToJSON(requestParameters['samplingMoveXRequest']),
-        };
+        });
+        return CommandSamplingFromJSON(response.json());
     }
 
     /**
-     * Set the generator\'s sampling of generated `moveX` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `moveX` commands. Returns the configured command sampling.
+     * Set the generator\'s sampling of generated `moveY` commands. Returns the configured command sampling.
+     * @summary Set the generator\'s sampling of generated `moveY` commands. Returns the configured command sampling.
+     * @param samplingMoveYRequest 
      */
-    protected async _configureSamplingMoveXRaw(requestParameters: ApiGeneratorAPIConfigureSamplingMoveXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandSampling>> {
-        const requestOptions = await this._configureSamplingMoveXRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the generator\'s sampling of generated `moveX` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `moveX` commands. Returns the configured command sampling.
-     */
-    async configureSamplingMoveX(samplingMoveXRequest: SamplingMoveXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandSampling> {
-        const response = await this._configureSamplingMoveXRaw({ samplingMoveXRequest: samplingMoveXRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configureSamplingMoveY without sending the request
-     */
-    protected async _configureSamplingMoveYRequestOpts(requestParameters: ApiGeneratorAPIConfigureSamplingMoveYRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingMoveYRequest'] == null) {
+    configureSamplingMoveY(
+        samplingMoveYRequest: SamplingMoveYRequest
+    ): CommandSampling {
+        if (samplingMoveYRequest == null) {
             throw new runtime.RequiredError(
                 'samplingMoveYRequest',
                 'Required parameter "samplingMoveYRequest" was null or undefined when calling configureSamplingMoveY().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.configureSamplingMoveY`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingMoveYRequest: samplingMoveYRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.configureSamplingMoveY`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingMoveYRequestToJSON(requestParameters['samplingMoveYRequest']),
-        };
+        });
+        return CommandSamplingFromJSON(response.json());
     }
 
     /**
-     * Set the generator\'s sampling of generated `moveY` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `moveY` commands. Returns the configured command sampling.
+     * Set the generator\'s sampling of generated `rotate` commands. Returns the configured command sampling.
+     * @summary Set the generator\'s sampling of generated `rotate` commands. Returns the configured command sampling.
+     * @param samplingRotateRequest 
      */
-    protected async _configureSamplingMoveYRaw(requestParameters: ApiGeneratorAPIConfigureSamplingMoveYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandSampling>> {
-        const requestOptions = await this._configureSamplingMoveYRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the generator\'s sampling of generated `moveY` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `moveY` commands. Returns the configured command sampling.
-     */
-    async configureSamplingMoveY(samplingMoveYRequest: SamplingMoveYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandSampling> {
-        const response = await this._configureSamplingMoveYRaw({ samplingMoveYRequest: samplingMoveYRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configureSamplingRotate without sending the request
-     */
-    protected async _configureSamplingRotateRequestOpts(requestParameters: ApiGeneratorAPIConfigureSamplingRotateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingRotateRequest'] == null) {
+    configureSamplingRotate(
+        samplingRotateRequest: SamplingRotateRequest
+    ): CommandSampling {
+        if (samplingRotateRequest == null) {
             throw new runtime.RequiredError(
                 'samplingRotateRequest',
                 'Required parameter "samplingRotateRequest" was null or undefined when calling configureSamplingRotate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.configureSamplingRotate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingRotateRequest: samplingRotateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.configureSamplingRotate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingRotateRequestToJSON(requestParameters['samplingRotateRequest']),
-        };
+        });
+        return CommandSamplingFromJSON(response.json());
     }
 
     /**
-     * Set the generator\'s sampling of generated `rotate` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `rotate` commands. Returns the configured command sampling.
+     * Set the generator\'s sampling of generated `scale` commands. Returns the configured command sampling.
+     * @summary Set the generator\'s sampling of generated `scale` commands. Returns the configured command sampling.
+     * @param samplingScaleRequest 
      */
-    protected async _configureSamplingRotateRaw(requestParameters: ApiGeneratorAPIConfigureSamplingRotateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandSampling>> {
-        const requestOptions = await this._configureSamplingRotateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the generator\'s sampling of generated `rotate` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `rotate` commands. Returns the configured command sampling.
-     */
-    async configureSamplingRotate(samplingRotateRequest: SamplingRotateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandSampling> {
-        const response = await this._configureSamplingRotateRaw({ samplingRotateRequest: samplingRotateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configureSamplingScale without sending the request
-     */
-    protected async _configureSamplingScaleRequestOpts(requestParameters: ApiGeneratorAPIConfigureSamplingScaleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingScaleRequest'] == null) {
+    configureSamplingScale(
+        samplingScaleRequest: SamplingScaleRequest
+    ): CommandSampling {
+        if (samplingScaleRequest == null) {
             throw new runtime.RequiredError(
                 'samplingScaleRequest',
                 'Required parameter "samplingScaleRequest" was null or undefined when calling configureSamplingScale().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.configureSamplingScale`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingScaleRequest: samplingScaleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.configureSamplingScale`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingScaleRequestToJSON(requestParameters['samplingScaleRequest']),
-        };
+        });
+        return CommandSamplingFromJSON(response.json());
     }
 
     /**
-     * Set the generator\'s sampling of generated `scale` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `scale` commands. Returns the configured command sampling.
+     * Set the generator\'s sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     * @summary Set the generator\'s sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     * @param samplingScaleVecRequest 
      */
-    protected async _configureSamplingScaleRaw(requestParameters: ApiGeneratorAPIConfigureSamplingScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandSampling>> {
-        const requestOptions = await this._configureSamplingScaleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the generator\'s sampling of generated `scale` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `scale` commands. Returns the configured command sampling.
-     */
-    async configureSamplingScale(samplingScaleRequest: SamplingScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandSampling> {
-        const response = await this._configureSamplingScaleRaw({ samplingScaleRequest: samplingScaleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configureSamplingScaleVec without sending the request
-     */
-    protected async _configureSamplingScaleVecRequestOpts(requestParameters: ApiGeneratorAPIConfigureSamplingScaleVecRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingScaleVecRequest'] == null) {
+    configureSamplingScaleVec(
+        samplingScaleVecRequest: SamplingScaleVecRequest
+    ): CommandSampling {
+        if (samplingScaleVecRequest == null) {
             throw new runtime.RequiredError(
                 'samplingScaleVecRequest',
                 'Required parameter "samplingScaleVecRequest" was null or undefined when calling configureSamplingScaleVec().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.configureSamplingScaleVec`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingScaleVecRequest: samplingScaleVecRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.configureSamplingScaleVec`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingScaleVecRequestToJSON(requestParameters['samplingScaleVecRequest']),
-        };
+        });
+        return CommandSamplingFromJSON(response.json());
     }
 
     /**
-     * Set the generator\'s sampling of generated `scaleVec` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     * Return the generator context metadata, log and tracked dependencies.
+     * @summary Return the generator context metadata, log and tracked dependencies.
      */
-    protected async _configureSamplingScaleVecRaw(requestParameters: ApiGeneratorAPIConfigureSamplingScaleVecRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandSampling>> {
-        const requestOptions = await this._configureSamplingScaleVecRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the generator\'s sampling of generated `scaleVec` commands. Returns the configured command sampling.
-     * Set the generator\'s sampling of generated `scaleVec` commands. Returns the configured command sampling.
-     */
-    async configureSamplingScaleVec(samplingScaleVecRequest: SamplingScaleVecRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandSampling> {
-        const response = await this._configureSamplingScaleVecRaw({ samplingScaleVecRequest: samplingScaleVecRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for contextInfo without sending the request
-     */
-    protected async _contextInfoRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.contextInfo`;
-
-        return {
-            path: urlPath,
+    contextInfo(
+        
+    ): GeneratorContextInfo {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.contextInfo`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return GeneratorContextInfoFromJSON(response.json());
     }
 
     /**
-     * Return the generator context metadata, log and tracked dependencies.
-     * Return the generator context metadata, log and tracked dependencies.
+     * Return the control point active in the loaded beatmap at a time.
+     * @summary Return the control point active in the loaded beatmap at a time.
+     * @param timeRequest 
      */
-    protected async _contextInfoRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GeneratorContextInfo>> {
-        const requestOptions = await this._contextInfoRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => GeneratorContextInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the generator context metadata, log and tracked dependencies.
-     * Return the generator context metadata, log and tracked dependencies.
-     */
-    async contextInfo(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GeneratorContextInfo> {
-        const response = await this._contextInfoRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for controlPointAt without sending the request
-     */
-    protected async _controlPointAtRequestOpts(requestParameters: ApiGeneratorAPIControlPointAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timeRequest'] == null) {
+    controlPointAt(
+        timeRequest: TimeRequest
+    ): ControlPoint {
+        if (timeRequest == null) {
             throw new runtime.RequiredError(
                 'timeRequest',
                 'Required parameter "timeRequest" was null or undefined when calling controlPointAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.controlPointAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timeRequest: timeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.controlPointAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimeRequestToJSON(requestParameters['timeRequest']),
-        };
+        });
+        return ControlPointFromJSON(response.json());
     }
 
     /**
-     * Return the control point active in the loaded beatmap at a time.
-     * Return the control point active in the loaded beatmap at a time.
+     * Return all control points from the loaded beatmap.
+     * @summary Return all control points from the loaded beatmap.
      */
-    protected async _controlPointAtRaw(requestParameters: ApiGeneratorAPIControlPointAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPoint>> {
-        const requestOptions = await this._controlPointAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ControlPointFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the control point active in the loaded beatmap at a time.
-     * Return the control point active in the loaded beatmap at a time.
-     */
-    async controlPointAt(timeRequest: TimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
-        const response = await this._controlPointAtRaw({ timeRequest: timeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for controlPoints without sending the request
-     */
-    protected async _controlPointsRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.controlPoints`;
-
-        return {
-            path: urlPath,
+    controlPoints(
+        
+    ): ControlPointsResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.controlPoints`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return ControlPointsResultFromJSON(response.json());
     }
 
     /**
-     * Return all control points from the loaded beatmap.
-     * Return all control points from the loaded beatmap.
+     * Create an audio client bound to this generator\'s runtime.
+     * @summary Create an audio client bound to this generator\'s runtime.
      */
-    protected async _controlPointsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPointsResult>> {
-        const requestOptions = await this._controlPointsRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ControlPointsResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return all control points from the loaded beatmap.
-     * Return all control points from the loaded beatmap.
-     */
-    async controlPoints(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPointsResult> {
-        const response = await this._controlPointsRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createAudio without sending the request
-     */
-    protected async _createAudioRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.createAudio`;
-
-        return {
-            path: urlPath,
+    createAudio(
+        
+    ): OkResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createAudio`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Create an audio client bound to this generator\'s runtime.
-     * Create an audio client bound to this generator\'s runtime.
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     * @summary Create a beatmap value from typed fields and return the runtime Beatmap client.
+     * @param beatmapCreateRequest 
      */
-    protected async _createAudioRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._createAudioRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an audio client bound to this generator\'s runtime.
-     * Create an audio client bound to this generator\'s runtime.
-     */
-    async createAudio(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._createAudioRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createBeatmap without sending the request
-     */
-    protected async _createBeatmapRequestOpts(requestParameters: ApiGeneratorAPICreateBeatmapRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['beatmapCreateRequest'] == null) {
+    createBeatmap(
+        beatmapCreateRequest: BeatmapCreateRequest
+    ): Beatmap {
+        if (beatmapCreateRequest == null) {
             throw new runtime.RequiredError(
                 'beatmapCreateRequest',
                 'Required parameter "beatmapCreateRequest" was null or undefined when calling createBeatmap().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createBeatmap`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { beatmapCreateRequest: beatmapCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createBeatmap`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: BeatmapCreateRequestToJSON(requestParameters['beatmapCreateRequest']),
-        };
+        });
+        return BeatmapFromJSON(response.json());
     }
 
     /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     * Create an empty 2D camera value for use in a world.
+     * @summary Create an empty 2D camera value for use in a world.
+     * @param generatorCamera2dCreateRequest 
      */
-    protected async _createBeatmapRaw(requestParameters: ApiGeneratorAPICreateBeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
-        const requestOptions = await this._createBeatmapRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BeatmapFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     * Create a beatmap value from typed fields and return the runtime Beatmap client.
-     */
-    async createBeatmap(beatmapCreateRequest: BeatmapCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
-        const response = await this._createBeatmapRaw({ beatmapCreateRequest: beatmapCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createCamera2d without sending the request
-     */
-    protected async _createCamera2dRequestOpts(requestParameters: ApiGeneratorAPICreateCamera2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorCamera2dCreateRequest'] == null) {
+    createCamera2d(
+        generatorCamera2dCreateRequest: GeneratorCamera2dCreateRequest
+    ): Camera2d {
+        if (generatorCamera2dCreateRequest == null) {
             throw new runtime.RequiredError(
                 'generatorCamera2dCreateRequest',
                 'Required parameter "generatorCamera2dCreateRequest" was null or undefined when calling createCamera2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createCamera2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorCamera2dCreateRequest: generatorCamera2dCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createCamera2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorCamera2dCreateRequestToJSON(requestParameters['generatorCamera2dCreateRequest']),
-        };
+        });
+        return Camera2dFromJSON(response.json());
     }
 
     /**
-     * Create an empty 2D camera value for use in a world.
-     * Create an empty 2D camera value for use in a world.
+     * Create an empty 3D camera value for use in a world.
+     * @summary Create an empty 3D camera value for use in a world.
+     * @param generatorCamera3dCreateRequest 
      */
-    protected async _createCamera2dRaw(requestParameters: ApiGeneratorAPICreateCamera2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2d>> {
-        const requestOptions = await this._createCamera2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an empty 2D camera value for use in a world.
-     * Create an empty 2D camera value for use in a world.
-     */
-    async createCamera2d(generatorCamera2dCreateRequest: GeneratorCamera2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2d> {
-        const response = await this._createCamera2dRaw({ generatorCamera2dCreateRequest: generatorCamera2dCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createCamera3d without sending the request
-     */
-    protected async _createCamera3dRequestOpts(requestParameters: ApiGeneratorAPICreateCamera3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorCamera3dCreateRequest'] == null) {
+    createCamera3d(
+        generatorCamera3dCreateRequest: GeneratorCamera3dCreateRequest
+    ): Camera3d {
+        if (generatorCamera3dCreateRequest == null) {
             throw new runtime.RequiredError(
                 'generatorCamera3dCreateRequest',
                 'Required parameter "generatorCamera3dCreateRequest" was null or undefined when calling createCamera3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createCamera3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorCamera3dCreateRequest: generatorCamera3dCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createCamera3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorCamera3dCreateRequestToJSON(requestParameters['generatorCamera3dCreateRequest']),
-        };
+        });
+        return Camera3dFromJSON(response.json());
     }
 
     /**
-     * Create an empty 3D camera value for use in a world.
-     * Create an empty 3D camera value for use in a world.
+     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+     * @summary Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+     * @param commandLoopCreateRequest 
      */
-    protected async _createCamera3dRaw(requestParameters: ApiGeneratorAPICreateCamera3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3d>> {
-        const requestOptions = await this._createCamera3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an empty 3D camera value for use in a world.
-     * Create an empty 3D camera value for use in a world.
-     */
-    async createCamera3d(generatorCamera3dCreateRequest: GeneratorCamera3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3d> {
-        const response = await this._createCamera3dRaw({ generatorCamera3dCreateRequest: generatorCamera3dCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createCommandLoop without sending the request
-     */
-    protected async _createCommandLoopRequestOpts(requestParameters: ApiGeneratorAPICreateCommandLoopRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandLoopCreateRequest'] == null) {
+    createCommandLoop(
+        commandLoopCreateRequest: CommandLoopCreateRequest
+    ): CommandLoop {
+        if (commandLoopCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandLoopCreateRequest',
                 'Required parameter "commandLoopCreateRequest" was null or undefined when calling createCommandLoop().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createCommandLoop`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandLoopCreateRequest: commandLoopCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createCommandLoop`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandLoopCreateRequestToJSON(requestParameters['commandLoopCreateRequest']),
-        };
+        });
+        return CommandLoopFromJSON(response.json());
     }
 
     /**
-     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
-     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+     * Create a time offset for generated commands (every command, or the listed kinds).
+     * @summary Create a time offset for generated commands (every command, or the listed kinds).
+     * @param commandOffsetCreateRequest 
      */
-    protected async _createCommandLoopRaw(requestParameters: ApiGeneratorAPICreateCommandLoopRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandLoop>> {
-        const requestOptions = await this._createCommandLoopRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandLoopFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
-     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
-     */
-    async createCommandLoop(commandLoopCreateRequest: CommandLoopCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandLoop> {
-        const response = await this._createCommandLoopRaw({ commandLoopCreateRequest: commandLoopCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createCommandOffset without sending the request
-     */
-    protected async _createCommandOffsetRequestOpts(requestParameters: ApiGeneratorAPICreateCommandOffsetRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandOffsetCreateRequest'] == null) {
+    createCommandOffset(
+        commandOffsetCreateRequest: CommandOffsetCreateRequest
+    ): CommandOffset {
+        if (commandOffsetCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandOffsetCreateRequest',
                 'Required parameter "commandOffsetCreateRequest" was null or undefined when calling createCommandOffset().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createCommandOffset`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandOffsetCreateRequest: commandOffsetCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createCommandOffset`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandOffsetCreateRequestToJSON(requestParameters['commandOffsetCreateRequest']),
-        };
+        });
+        return CommandOffsetFromJSON(response.json());
     }
 
     /**
-     * Create a time offset for generated commands (every command, or the listed kinds).
-     * Create a time offset for generated commands (every command, or the listed kinds).
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     * @summary Create a control-point value from typed fields and return the runtime ControlPoint client.
+     * @param controlPointCreateRequest 
      */
-    protected async _createCommandOffsetRaw(requestParameters: ApiGeneratorAPICreateCommandOffsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandOffset>> {
-        const requestOptions = await this._createCommandOffsetRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandOffsetFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a time offset for generated commands (every command, or the listed kinds).
-     * Create a time offset for generated commands (every command, or the listed kinds).
-     */
-    async createCommandOffset(commandOffsetCreateRequest: CommandOffsetCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandOffset> {
-        const response = await this._createCommandOffsetRaw({ commandOffsetCreateRequest: commandOffsetCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createControlPoint without sending the request
-     */
-    protected async _createControlPointRequestOpts(requestParameters: ApiGeneratorAPICreateControlPointRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['controlPointCreateRequest'] == null) {
+    createControlPoint(
+        controlPointCreateRequest: ControlPointCreateRequest
+    ): ControlPoint {
+        if (controlPointCreateRequest == null) {
             throw new runtime.RequiredError(
                 'controlPointCreateRequest',
                 'Required parameter "controlPointCreateRequest" was null or undefined when calling createControlPoint().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createControlPoint`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { controlPointCreateRequest: controlPointCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createControlPoint`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ControlPointCreateRequestToJSON(requestParameters['controlPointCreateRequest']),
-        };
+        });
+        return ControlPointFromJSON(response.json());
     }
 
     /**
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     * Create an easing intensity for generated commands (every command, or the listed kinds).
+     * @summary Create an easing intensity for generated commands (every command, or the listed kinds).
+     * @param easingIntensityCreateRequest 
      */
-    protected async _createControlPointRaw(requestParameters: ApiGeneratorAPICreateControlPointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPoint>> {
-        const requestOptions = await this._createControlPointRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ControlPointFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
-     * Create a control-point value from typed fields and return the runtime ControlPoint client.
-     */
-    async createControlPoint(controlPointCreateRequest: ControlPointCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
-        const response = await this._createControlPointRaw({ controlPointCreateRequest: controlPointCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createEasingIntensity without sending the request
-     */
-    protected async _createEasingIntensityRequestOpts(requestParameters: ApiGeneratorAPICreateEasingIntensityRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['easingIntensityCreateRequest'] == null) {
+    createEasingIntensity(
+        easingIntensityCreateRequest: EasingIntensityCreateRequest
+    ): EasingIntensity {
+        if (easingIntensityCreateRequest == null) {
             throw new runtime.RequiredError(
                 'easingIntensityCreateRequest',
                 'Required parameter "easingIntensityCreateRequest" was null or undefined when calling createEasingIntensity().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createEasingIntensity`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { easingIntensityCreateRequest: easingIntensityCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createEasingIntensity`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: EasingIntensityCreateRequestToJSON(requestParameters['easingIntensityCreateRequest']),
-        };
+        });
+        return EasingIntensityFromJSON(response.json());
     }
 
     /**
-     * Create an easing intensity for generated commands (every command, or the listed kinds).
-     * Create an easing intensity for generated commands (every command, or the listed kinds).
+     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+     * @summary Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+     * @param generateFilterCreateRequest 
      */
-    protected async _createEasingIntensityRaw(requestParameters: ApiGeneratorAPICreateEasingIntensityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EasingIntensity>> {
-        const requestOptions = await this._createEasingIntensityRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => EasingIntensityFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an easing intensity for generated commands (every command, or the listed kinds).
-     * Create an easing intensity for generated commands (every command, or the listed kinds).
-     */
-    async createEasingIntensity(easingIntensityCreateRequest: EasingIntensityCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EasingIntensity> {
-        const response = await this._createEasingIntensityRaw({ easingIntensityCreateRequest: easingIntensityCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGenerateFilter without sending the request
-     */
-    protected async _createGenerateFilterRequestOpts(requestParameters: ApiGeneratorAPICreateGenerateFilterRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generateFilterCreateRequest'] == null) {
+    createGenerateFilter(
+        generateFilterCreateRequest: GenerateFilterCreateRequest
+    ): GenerateFilter {
+        if (generateFilterCreateRequest == null) {
             throw new runtime.RequiredError(
                 'generateFilterCreateRequest',
                 'Required parameter "generateFilterCreateRequest" was null or undefined when calling createGenerateFilter().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createGenerateFilter`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generateFilterCreateRequest: generateFilterCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createGenerateFilter`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GenerateFilterCreateRequestToJSON(requestParameters['generateFilterCreateRequest']),
-        };
+        });
+        return GenerateFilterFromJSON(response.json());
     }
 
     /**
-     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
-     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     * @summary Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     * @param generateOptionsCreateRequest 
      */
-    protected async _createGenerateFilterRaw(requestParameters: ApiGeneratorAPICreateGenerateFilterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GenerateFilter>> {
-        const requestOptions = await this._createGenerateFilterRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => GenerateFilterFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
-     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
-     */
-    async createGenerateFilter(generateFilterCreateRequest: GenerateFilterCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GenerateFilter> {
-        const response = await this._createGenerateFilterRaw({ generateFilterCreateRequest: generateFilterCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGenerateOptions without sending the request
-     */
-    protected async _createGenerateOptionsRequestOpts(requestParameters: ApiGeneratorAPICreateGenerateOptionsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generateOptionsCreateRequest'] == null) {
+    createGenerateOptions(
+        generateOptionsCreateRequest: GenerateOptionsCreateRequest
+    ): GenerateOptions {
+        if (generateOptionsCreateRequest == null) {
             throw new runtime.RequiredError(
                 'generateOptionsCreateRequest',
                 'Required parameter "generateOptionsCreateRequest" was null or undefined when calling createGenerateOptions().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createGenerateOptions`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generateOptionsCreateRequest: generateOptionsCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createGenerateOptions`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GenerateOptionsCreateRequestToJSON(requestParameters['generateOptionsCreateRequest']),
-        };
+        });
+        return GenerateOptionsFromJSON(response.json());
     }
 
     /**
-     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
-     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     * Create an anonymous nested child group beneath a layer selected like getLayer.
+     * @summary Create an anonymous nested child group beneath a layer selected like getLayer.
+     * @param layerHandleRequest 
      */
-    protected async _createGenerateOptionsRaw(requestParameters: ApiGeneratorAPICreateGenerateOptionsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GenerateOptions>> {
-        const requestOptions = await this._createGenerateOptionsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => GenerateOptionsFromJSON(jsonValue));
-    }
-
-    /**
-     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
-     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
-     */
-    async createGenerateOptions(generateOptionsCreateRequest: GenerateOptionsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GenerateOptions> {
-        const response = await this._createGenerateOptionsRaw({ generateOptionsCreateRequest: generateOptionsCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGroup without sending the request
-     */
-    protected async _createGroupRequestOpts(requestParameters: ApiGeneratorAPICreateGroupRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerHandleRequest'] == null) {
+    createGroup(
+        layerHandleRequest: LayerHandleRequest
+    ): LayerHandle {
+        if (layerHandleRequest == null) {
             throw new runtime.RequiredError(
                 'layerHandleRequest',
                 'Required parameter "layerHandleRequest" was null or undefined when calling createGroup().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createGroup`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerHandleRequest: layerHandleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createGroup`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
-        };
+        });
+        return LayerHandleFromJSON(response.json());
     }
 
     /**
-     * Create an anonymous nested child group beneath a layer selected like getLayer.
-     * Create an anonymous nested child group beneath a layer selected like getLayer.
+     * Create an empty 2D group node with an optional layer and name.
+     * @summary Create an empty 2D group node with an optional layer and name.
+     * @param node2dCreateRequest 
      */
-    protected async _createGroupRaw(requestParameters: ApiGeneratorAPICreateGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
-        const requestOptions = await this._createGroupRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an anonymous nested child group beneath a layer selected like getLayer.
-     * Create an anonymous nested child group beneath a layer selected like getLayer.
-     */
-    async createGroup(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
-        const response = await this._createGroupRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createNode2d without sending the request
-     */
-    protected async _createNode2dRequestOpts(requestParameters: ApiGeneratorAPICreateNode2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['node2dCreateRequest'] == null) {
+    createNode2d(
+        node2dCreateRequest: Node2dCreateRequest
+    ): Node2d {
+        if (node2dCreateRequest == null) {
             throw new runtime.RequiredError(
                 'node2dCreateRequest',
                 'Required parameter "node2dCreateRequest" was null or undefined when calling createNode2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createNode2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { node2dCreateRequest: node2dCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createNode2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Node2dCreateRequestToJSON(requestParameters['node2dCreateRequest']),
-        };
+        });
+        return Node2dFromJSON(response.json());
     }
 
     /**
-     * Create an empty 2D group node with an optional layer and name.
-     * Create an empty 2D group node with an optional layer and name.
+     * Create an empty 3D group node with an optional layer and name.
+     * @summary Create an empty 3D group node with an optional layer and name.
+     * @param node3dCreateRequest 
      */
-    protected async _createNode2dRaw(requestParameters: ApiGeneratorAPICreateNode2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
-        const requestOptions = await this._createNode2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an empty 2D group node with an optional layer and name.
-     * Create an empty 2D group node with an optional layer and name.
-     */
-    async createNode2d(node2dCreateRequest: Node2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
-        const response = await this._createNode2dRaw({ node2dCreateRequest: node2dCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createNode3d without sending the request
-     */
-    protected async _createNode3dRequestOpts(requestParameters: ApiGeneratorAPICreateNode3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['node3dCreateRequest'] == null) {
+    createNode3d(
+        node3dCreateRequest: Node3dCreateRequest
+    ): Node3d {
+        if (node3dCreateRequest == null) {
             throw new runtime.RequiredError(
                 'node3dCreateRequest',
                 'Required parameter "node3dCreateRequest" was null or undefined when calling createNode3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createNode3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { node3dCreateRequest: node3dCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createNode3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Node3dCreateRequestToJSON(requestParameters['node3dCreateRequest']),
-        };
+        });
+        return Node3dFromJSON(response.json());
     }
 
     /**
-     * Create an empty 3D group node with an optional layer and name.
-     * Create an empty 3D group node with an optional layer and name.
+     * Create an empty 2D object value.
+     * @summary Create an empty 2D object value.
+     * @param node2dCreateRequest 
      */
-    protected async _createNode3dRaw(requestParameters: ApiGeneratorAPICreateNode3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
-        const requestOptions = await this._createNode3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an empty 3D group node with an optional layer and name.
-     * Create an empty 3D group node with an optional layer and name.
-     */
-    async createNode3d(node3dCreateRequest: Node3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
-        const response = await this._createNode3dRaw({ node3dCreateRequest: node3dCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createObject2d without sending the request
-     */
-    protected async _createObject2dRequestOpts(requestParameters: ApiGeneratorAPICreateObject2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['node2dCreateRequest'] == null) {
+    createObject2d(
+        node2dCreateRequest: Node2dCreateRequest
+    ): Object2d {
+        if (node2dCreateRequest == null) {
             throw new runtime.RequiredError(
                 'node2dCreateRequest',
                 'Required parameter "node2dCreateRequest" was null or undefined when calling createObject2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createObject2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { node2dCreateRequest: node2dCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createObject2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Node2dCreateRequestToJSON(requestParameters['node2dCreateRequest']),
-        };
+        });
+        return Object2dFromJSON(response.json());
     }
 
     /**
-     * Create an empty 2D object value.
-     * Create an empty 2D object value.
+     * Create an empty 3D object value.
+     * @summary Create an empty 3D object value.
+     * @param node3dCreateRequest 
      */
-    protected async _createObject2dRaw(requestParameters: ApiGeneratorAPICreateObject2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
-        const requestOptions = await this._createObject2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an empty 2D object value.
-     * Create an empty 2D object value.
-     */
-    async createObject2d(node2dCreateRequest: Node2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
-        const response = await this._createObject2dRaw({ node2dCreateRequest: node2dCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createObject3d without sending the request
-     */
-    protected async _createObject3dRequestOpts(requestParameters: ApiGeneratorAPICreateObject3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['node3dCreateRequest'] == null) {
+    createObject3d(
+        node3dCreateRequest: Node3dCreateRequest
+    ): Object3d {
+        if (node3dCreateRequest == null) {
             throw new runtime.RequiredError(
                 'node3dCreateRequest',
                 'Required parameter "node3dCreateRequest" was null or undefined when calling createObject3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createObject3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { node3dCreateRequest: node3dCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createObject3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Node3dCreateRequestToJSON(requestParameters['node3dCreateRequest']),
-        };
+        });
+        return Object3dFromJSON(response.json());
     }
 
     /**
-     * Create an empty 3D object value.
-     * Create an empty 3D object value.
+     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     * @summary Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     * @param samplingRequest 
      */
-    protected async _createObject3dRaw(requestParameters: ApiGeneratorAPICreateObject3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._createObject3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an empty 3D object value.
-     * Create an empty 3D object value.
-     */
-    async createObject3d(node3dCreateRequest: Node3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._createObject3dRaw({ node3dCreateRequest: node3dCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSampling without sending the request
-     */
-    protected async _createSamplingRequestOpts(requestParameters: ApiGeneratorAPICreateSamplingRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingRequest'] == null) {
+    createSampling(
+        samplingRequest: SamplingRequest
+    ): CommandSampling {
+        if (samplingRequest == null) {
             throw new runtime.RequiredError(
                 'samplingRequest',
                 'Required parameter "samplingRequest" was null or undefined when calling createSampling().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createSampling`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingRequest: samplingRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createSampling`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingRequestToJSON(requestParameters['samplingRequest']),
-        };
+        });
+        return CommandSamplingFromJSON(response.json());
     }
 
     /**
-     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
-     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @summary Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @param samplingColorRequest 
      */
-    protected async _createSamplingRaw(requestParameters: ApiGeneratorAPICreateSamplingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandSampling>> {
-        const requestOptions = await this._createSamplingRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
-     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
-     */
-    async createSampling(samplingRequest: SamplingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandSampling> {
-        const response = await this._createSamplingRaw({ samplingRequest: samplingRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSamplingColor without sending the request
-     */
-    protected async _createSamplingColorRequestOpts(requestParameters: ApiGeneratorAPICreateSamplingColorRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingColorRequest'] == null) {
+    createSamplingColor(
+        samplingColorRequest: SamplingColorRequest
+    ): ColorSampling {
+        if (samplingColorRequest == null) {
             throw new runtime.RequiredError(
                 'samplingColorRequest',
                 'Required parameter "samplingColorRequest" was null or undefined when calling createSamplingColor().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createSamplingColor`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingColorRequest: samplingColorRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createSamplingColor`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingColorRequestToJSON(requestParameters['samplingColorRequest']),
-        };
+        });
+        return ColorSamplingFromJSON(response.json());
     }
 
     /**
-     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @summary Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @param samplingFadeRequest 
      */
-    protected async _createSamplingColorRaw(requestParameters: ApiGeneratorAPICreateSamplingColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorSampling>> {
-        const requestOptions = await this._createSamplingColorRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     */
-    async createSamplingColor(samplingColorRequest: SamplingColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorSampling> {
-        const response = await this._createSamplingColorRaw({ samplingColorRequest: samplingColorRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSamplingFade without sending the request
-     */
-    protected async _createSamplingFadeRequestOpts(requestParameters: ApiGeneratorAPICreateSamplingFadeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingFadeRequest'] == null) {
+    createSamplingFade(
+        samplingFadeRequest: SamplingFadeRequest
+    ): FadeSampling {
+        if (samplingFadeRequest == null) {
             throw new runtime.RequiredError(
                 'samplingFadeRequest',
                 'Required parameter "samplingFadeRequest" was null or undefined when calling createSamplingFade().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createSamplingFade`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingFadeRequest: samplingFadeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createSamplingFade`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingFadeRequestToJSON(requestParameters['samplingFadeRequest']),
-        };
+        });
+        return FadeSamplingFromJSON(response.json());
     }
 
     /**
-     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @summary Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @param samplingMoveRequest 
      */
-    protected async _createSamplingFadeRaw(requestParameters: ApiGeneratorAPICreateSamplingFadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FadeSampling>> {
-        const requestOptions = await this._createSamplingFadeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => FadeSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     */
-    async createSamplingFade(samplingFadeRequest: SamplingFadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FadeSampling> {
-        const response = await this._createSamplingFadeRaw({ samplingFadeRequest: samplingFadeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSamplingMove without sending the request
-     */
-    protected async _createSamplingMoveRequestOpts(requestParameters: ApiGeneratorAPICreateSamplingMoveRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingMoveRequest'] == null) {
+    createSamplingMove(
+        samplingMoveRequest: SamplingMoveRequest
+    ): MoveSampling {
+        if (samplingMoveRequest == null) {
             throw new runtime.RequiredError(
                 'samplingMoveRequest',
                 'Required parameter "samplingMoveRequest" was null or undefined when calling createSamplingMove().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createSamplingMove`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingMoveRequest: samplingMoveRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createSamplingMove`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingMoveRequestToJSON(requestParameters['samplingMoveRequest']),
-        };
+        });
+        return MoveSamplingFromJSON(response.json());
     }
 
     /**
-     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @summary Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @param samplingMoveXRequest 
      */
-    protected async _createSamplingMoveRaw(requestParameters: ApiGeneratorAPICreateSamplingMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MoveSampling>> {
-        const requestOptions = await this._createSamplingMoveRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MoveSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     */
-    async createSamplingMove(samplingMoveRequest: SamplingMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MoveSampling> {
-        const response = await this._createSamplingMoveRaw({ samplingMoveRequest: samplingMoveRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSamplingMoveX without sending the request
-     */
-    protected async _createSamplingMoveXRequestOpts(requestParameters: ApiGeneratorAPICreateSamplingMoveXRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingMoveXRequest'] == null) {
+    createSamplingMoveX(
+        samplingMoveXRequest: SamplingMoveXRequest
+    ): MoveXSampling {
+        if (samplingMoveXRequest == null) {
             throw new runtime.RequiredError(
                 'samplingMoveXRequest',
                 'Required parameter "samplingMoveXRequest" was null or undefined when calling createSamplingMoveX().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createSamplingMoveX`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingMoveXRequest: samplingMoveXRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createSamplingMoveX`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingMoveXRequestToJSON(requestParameters['samplingMoveXRequest']),
-        };
+        });
+        return MoveXSamplingFromJSON(response.json());
     }
 
     /**
-     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @summary Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @param samplingMoveYRequest 
      */
-    protected async _createSamplingMoveXRaw(requestParameters: ApiGeneratorAPICreateSamplingMoveXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MoveXSampling>> {
-        const requestOptions = await this._createSamplingMoveXRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MoveXSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     */
-    async createSamplingMoveX(samplingMoveXRequest: SamplingMoveXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MoveXSampling> {
-        const response = await this._createSamplingMoveXRaw({ samplingMoveXRequest: samplingMoveXRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSamplingMoveY without sending the request
-     */
-    protected async _createSamplingMoveYRequestOpts(requestParameters: ApiGeneratorAPICreateSamplingMoveYRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingMoveYRequest'] == null) {
+    createSamplingMoveY(
+        samplingMoveYRequest: SamplingMoveYRequest
+    ): MoveYSampling {
+        if (samplingMoveYRequest == null) {
             throw new runtime.RequiredError(
                 'samplingMoveYRequest',
                 'Required parameter "samplingMoveYRequest" was null or undefined when calling createSamplingMoveY().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createSamplingMoveY`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingMoveYRequest: samplingMoveYRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createSamplingMoveY`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingMoveYRequestToJSON(requestParameters['samplingMoveYRequest']),
-        };
+        });
+        return MoveYSamplingFromJSON(response.json());
     }
 
     /**
-     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @summary Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @param samplingRotateRequest 
      */
-    protected async _createSamplingMoveYRaw(requestParameters: ApiGeneratorAPICreateSamplingMoveYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MoveYSampling>> {
-        const requestOptions = await this._createSamplingMoveYRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MoveYSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     */
-    async createSamplingMoveY(samplingMoveYRequest: SamplingMoveYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MoveYSampling> {
-        const response = await this._createSamplingMoveYRaw({ samplingMoveYRequest: samplingMoveYRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSamplingRotate without sending the request
-     */
-    protected async _createSamplingRotateRequestOpts(requestParameters: ApiGeneratorAPICreateSamplingRotateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingRotateRequest'] == null) {
+    createSamplingRotate(
+        samplingRotateRequest: SamplingRotateRequest
+    ): RotateSampling {
+        if (samplingRotateRequest == null) {
             throw new runtime.RequiredError(
                 'samplingRotateRequest',
                 'Required parameter "samplingRotateRequest" was null or undefined when calling createSamplingRotate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createSamplingRotate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingRotateRequest: samplingRotateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createSamplingRotate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingRotateRequestToJSON(requestParameters['samplingRotateRequest']),
-        };
+        });
+        return RotateSamplingFromJSON(response.json());
     }
 
     /**
-     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @summary Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @param samplingScaleRequest 
      */
-    protected async _createSamplingRotateRaw(requestParameters: ApiGeneratorAPICreateSamplingRotateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RotateSampling>> {
-        const requestOptions = await this._createSamplingRotateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => RotateSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     */
-    async createSamplingRotate(samplingRotateRequest: SamplingRotateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RotateSampling> {
-        const response = await this._createSamplingRotateRaw({ samplingRotateRequest: samplingRotateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSamplingScale without sending the request
-     */
-    protected async _createSamplingScaleRequestOpts(requestParameters: ApiGeneratorAPICreateSamplingScaleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingScaleRequest'] == null) {
+    createSamplingScale(
+        samplingScaleRequest: SamplingScaleRequest
+    ): ScaleSampling {
+        if (samplingScaleRequest == null) {
             throw new runtime.RequiredError(
                 'samplingScaleRequest',
                 'Required parameter "samplingScaleRequest" was null or undefined when calling createSamplingScale().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createSamplingScale`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingScaleRequest: samplingScaleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createSamplingScale`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingScaleRequestToJSON(requestParameters['samplingScaleRequest']),
-        };
+        });
+        return ScaleSamplingFromJSON(response.json());
     }
 
     /**
-     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @summary Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * @param samplingScaleVecRequest 
      */
-    protected async _createSamplingScaleRaw(requestParameters: ApiGeneratorAPICreateSamplingScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScaleSampling>> {
-        const requestOptions = await this._createSamplingScaleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScaleSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     */
-    async createSamplingScale(samplingScaleRequest: SamplingScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScaleSampling> {
-        const response = await this._createSamplingScaleRaw({ samplingScaleRequest: samplingScaleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSamplingScaleVec without sending the request
-     */
-    protected async _createSamplingScaleVecRequestOpts(requestParameters: ApiGeneratorAPICreateSamplingScaleVecRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['samplingScaleVecRequest'] == null) {
+    createSamplingScaleVec(
+        samplingScaleVecRequest: SamplingScaleVecRequest
+    ): ScaleVecSampling {
+        if (samplingScaleVecRequest == null) {
             throw new runtime.RequiredError(
                 'samplingScaleVecRequest',
                 'Required parameter "samplingScaleVecRequest" was null or undefined when calling createSamplingScaleVec().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createSamplingScaleVec`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { samplingScaleVecRequest: samplingScaleVecRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createSamplingScaleVec`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SamplingScaleVecRequestToJSON(requestParameters['samplingScaleVecRequest']),
-        };
+        });
+        return ScaleVecSamplingFromJSON(response.json());
     }
 
     /**
-     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     * Create an empty 2D scene value for building a baked storyboard.
+     * @summary Create an empty 2D scene value for building a baked storyboard.
+     * @param sceneCreateRequest 
      */
-    protected async _createSamplingScaleVecRaw(requestParameters: ApiGeneratorAPICreateSamplingScaleVecRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScaleVecSampling>> {
-        const requestOptions = await this._createSamplingScaleVecRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScaleVecSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
-     */
-    async createSamplingScaleVec(samplingScaleVecRequest: SamplingScaleVecRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScaleVecSampling> {
-        const response = await this._createSamplingScaleVecRaw({ samplingScaleVecRequest: samplingScaleVecRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createScene2d without sending the request
-     */
-    protected async _createScene2dRequestOpts(requestParameters: ApiGeneratorAPICreateScene2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sceneCreateRequest'] == null) {
+    createScene2d(
+        sceneCreateRequest: SceneCreateRequest
+    ): Scene2d {
+        if (sceneCreateRequest == null) {
             throw new runtime.RequiredError(
                 'sceneCreateRequest',
                 'Required parameter "sceneCreateRequest" was null or undefined when calling createScene2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createScene2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sceneCreateRequest: sceneCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createScene2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SceneCreateRequestToJSON(requestParameters['sceneCreateRequest']),
-        };
+        });
+        return Scene2dFromJSON(response.json());
     }
 
     /**
-     * Create an empty 2D scene value for building a baked storyboard.
-     * Create an empty 2D scene value for building a baked storyboard.
+     * Create an empty 3D scene value for building a baked storyboard.
+     * @summary Create an empty 3D scene value for building a baked storyboard.
+     * @param sceneCreateRequest 
      */
-    protected async _createScene2dRaw(requestParameters: ApiGeneratorAPICreateScene2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2d>> {
-        const requestOptions = await this._createScene2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Scene2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an empty 2D scene value for building a baked storyboard.
-     * Create an empty 2D scene value for building a baked storyboard.
-     */
-    async createScene2d(sceneCreateRequest: SceneCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2d> {
-        const response = await this._createScene2dRaw({ sceneCreateRequest: sceneCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createScene3d without sending the request
-     */
-    protected async _createScene3dRequestOpts(requestParameters: ApiGeneratorAPICreateScene3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sceneCreateRequest'] == null) {
+    createScene3d(
+        sceneCreateRequest: SceneCreateRequest
+    ): Scene3d {
+        if (sceneCreateRequest == null) {
             throw new runtime.RequiredError(
                 'sceneCreateRequest',
                 'Required parameter "sceneCreateRequest" was null or undefined when calling createScene3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createScene3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sceneCreateRequest: sceneCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createScene3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SceneCreateRequestToJSON(requestParameters['sceneCreateRequest']),
-        };
+        });
+        return Scene3dFromJSON(response.json());
     }
 
     /**
-     * Create an empty 3D scene value for building a baked storyboard.
-     * Create an empty 3D scene value for building a baked storyboard.
+     * Create a timeline context and append it to the runtime\'s world when one exists.
+     * @summary Create a timeline context and append it to the runtime\'s world when one exists.
+     * @param generatorTimelineCreateRequest 
      */
-    protected async _createScene3dRaw(requestParameters: ApiGeneratorAPICreateScene3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3d>> {
-        const requestOptions = await this._createScene3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an empty 3D scene value for building a baked storyboard.
-     * Create an empty 3D scene value for building a baked storyboard.
-     */
-    async createScene3d(sceneCreateRequest: SceneCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3d> {
-        const response = await this._createScene3dRaw({ sceneCreateRequest: sceneCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createTimeline without sending the request
-     */
-    protected async _createTimelineRequestOpts(requestParameters: ApiGeneratorAPICreateTimelineRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorTimelineCreateRequest'] == null) {
+    createTimeline(
+        generatorTimelineCreateRequest: GeneratorTimelineCreateRequest
+    ): TimelineContext {
+        if (generatorTimelineCreateRequest == null) {
             throw new runtime.RequiredError(
                 'generatorTimelineCreateRequest',
                 'Required parameter "generatorTimelineCreateRequest" was null or undefined when calling createTimeline().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createTimeline`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorTimelineCreateRequest: generatorTimelineCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createTimeline`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorTimelineCreateRequestToJSON(requestParameters['generatorTimelineCreateRequest']),
-        };
+        });
+        return TimelineContextFromJSON(response.json());
     }
 
     /**
-     * Create a timeline context and append it to the runtime\'s world when one exists.
-     * Create a timeline context and append it to the runtime\'s world when one exists.
+     * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
+     * @summary Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
+     * @param worldCreateRequest 
      */
-    protected async _createTimelineRaw(requestParameters: ApiGeneratorAPICreateTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
-        const requestOptions = await this._createTimelineRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a timeline context and append it to the runtime\'s world when one exists.
-     * Create a timeline context and append it to the runtime\'s world when one exists.
-     */
-    async createTimeline(generatorTimelineCreateRequest: GeneratorTimelineCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
-        const response = await this._createTimelineRaw({ generatorTimelineCreateRequest: generatorTimelineCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createWorld without sending the request
-     */
-    protected async _createWorldRequestOpts(requestParameters: ApiGeneratorAPICreateWorldRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldCreateRequest'] == null) {
+    createWorld(
+        worldCreateRequest: WorldCreateRequest
+    ): World {
+        if (worldCreateRequest == null) {
             throw new runtime.RequiredError(
                 'worldCreateRequest',
                 'Required parameter "worldCreateRequest" was null or undefined when calling createWorld().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createWorld`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldCreateRequest: worldCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createWorld`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldCreateRequestToJSON(requestParameters['worldCreateRequest']),
-        };
+        });
+        return WorldFromJSON(response.json());
     }
 
     /**
-     * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
-     * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
+     * Create the runtime\'s single world (fails when a world already exists) with an initial empty 2D scene.
+     * @summary Create the runtime\'s single world (fails when a world already exists) with an initial empty 2D scene.
+     * @param worldCreateRequest 
      */
-    protected async _createWorldRaw(requestParameters: ApiGeneratorAPICreateWorldRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
-        const requestOptions = await this._createWorldRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
-     * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
-     */
-    async createWorld(worldCreateRequest: WorldCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
-        const response = await this._createWorldRaw({ worldCreateRequest: worldCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createWorld2d without sending the request
-     */
-    protected async _createWorld2dRequestOpts(requestParameters: ApiGeneratorAPICreateWorld2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldCreateRequest'] == null) {
+    createWorld2d(
+        worldCreateRequest: WorldCreateRequest
+    ): World {
+        if (worldCreateRequest == null) {
             throw new runtime.RequiredError(
                 'worldCreateRequest',
                 'Required parameter "worldCreateRequest" was null or undefined when calling createWorld2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createWorld2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldCreateRequest: worldCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createWorld2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldCreateRequestToJSON(requestParameters['worldCreateRequest']),
-        };
+        });
+        return WorldFromJSON(response.json());
     }
 
     /**
-     * Create the runtime\'s single world (fails when a world already exists) with an initial empty 2D scene.
-     * Create the runtime\'s single world (fails when a world already exists) with an initial empty 2D scene.
+     * Create the runtime\'s single world (fails when a world already exists) with an initial empty 3D scene.
+     * @summary Create the runtime\'s single world (fails when a world already exists) with an initial empty 3D scene.
+     * @param worldCreateRequest 
      */
-    protected async _createWorld2dRaw(requestParameters: ApiGeneratorAPICreateWorld2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
-        const requestOptions = await this._createWorld2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the runtime\'s single world (fails when a world already exists) with an initial empty 2D scene.
-     * Create the runtime\'s single world (fails when a world already exists) with an initial empty 2D scene.
-     */
-    async createWorld2d(worldCreateRequest: WorldCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
-        const response = await this._createWorld2dRaw({ worldCreateRequest: worldCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createWorld3d without sending the request
-     */
-    protected async _createWorld3dRequestOpts(requestParameters: ApiGeneratorAPICreateWorld3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldCreateRequest'] == null) {
+    createWorld3d(
+        worldCreateRequest: WorldCreateRequest
+    ): World {
+        if (worldCreateRequest == null) {
             throw new runtime.RequiredError(
                 'worldCreateRequest',
                 'Required parameter "worldCreateRequest" was null or undefined when calling createWorld3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createWorld3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldCreateRequest: worldCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.createWorld3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldCreateRequestToJSON(requestParameters['worldCreateRequest']),
-        };
+        });
+        return WorldFromJSON(response.json());
     }
 
     /**
-     * Create the runtime\'s single world (fails when a world already exists) with an initial empty 3D scene.
-     * Create the runtime\'s single world (fails when a world already exists) with an initial empty 3D scene.
+     * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator\'s sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+     * @summary Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator\'s sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+     * @param generatorGenerateRequest 
      */
-    protected async _createWorld3dRaw(requestParameters: ApiGeneratorAPICreateWorld3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
-        const requestOptions = await this._createWorld3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the runtime\'s single world (fails when a world already exists) with an initial empty 3D scene.
-     * Create the runtime\'s single world (fails when a world already exists) with an initial empty 3D scene.
-     */
-    async createWorld3d(worldCreateRequest: WorldCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
-        const response = await this._createWorld3dRaw({ worldCreateRequest: worldCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for generate without sending the request
-     */
-    protected async _generateRequestOpts(requestParameters: ApiGeneratorAPIGenerateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorGenerateRequest'] == null) {
+    generate(
+        generatorGenerateRequest: GeneratorGenerateRequest
+    ): Storyboard {
+        if (generatorGenerateRequest == null) {
             throw new runtime.RequiredError(
                 'generatorGenerateRequest',
                 'Required parameter "generatorGenerateRequest" was null or undefined when calling generate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.generate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorGenerateRequest: generatorGenerateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.generate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorGenerateRequestToJSON(requestParameters['generatorGenerateRequest']),
-        };
+        });
+        return StoryboardFromJSON(response.json());
     }
 
     /**
-     * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator\'s sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
-     * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator\'s sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+     * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
+     * @summary Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
+     * @param sceneGenerateRequest 
      */
-    protected async _generateRaw(requestParameters: ApiGeneratorAPIGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Storyboard>> {
-        const requestOptions = await this._generateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardFromJSON(jsonValue));
-    }
-
-    /**
-     * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator\'s sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
-     * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator\'s sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
-     */
-    async generate(generatorGenerateRequest: GeneratorGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
-        const response = await this._generateRaw({ generatorGenerateRequest: generatorGenerateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for generateScene without sending the request
-     */
-    protected async _generateSceneRequestOpts(requestParameters: ApiGeneratorAPIGenerateSceneRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sceneGenerateRequest'] == null) {
+    generateScene(
+        sceneGenerateRequest: SceneGenerateRequest
+    ): Storyboard {
+        if (sceneGenerateRequest == null) {
             throw new runtime.RequiredError(
                 'sceneGenerateRequest',
                 'Required parameter "sceneGenerateRequest" was null or undefined when calling generateScene().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.generateScene`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sceneGenerateRequest: sceneGenerateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.generateScene`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SceneGenerateRequestToJSON(requestParameters['sceneGenerateRequest']),
-        };
+        });
+        return StoryboardFromJSON(response.json());
     }
 
     /**
-     * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
-     * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
+     * Return a loaded beatmap by difficulty name, or null when it is missing.
+     * @summary Return a loaded beatmap by difficulty name, or null when it is missing.
+     * @param beatmapNameRequest 
      */
-    protected async _generateSceneRaw(requestParameters: ApiGeneratorAPIGenerateSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Storyboard>> {
-        const requestOptions = await this._generateSceneRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardFromJSON(jsonValue));
-    }
-
-    /**
-     * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
-     * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
-     */
-    async generateScene(sceneGenerateRequest: SceneGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
-        const response = await this._generateSceneRaw({ sceneGenerateRequest: sceneGenerateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getBeatmap without sending the request
-     */
-    protected async _getBeatmapRequestOpts(requestParameters: ApiGeneratorAPIGetBeatmapRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['beatmapNameRequest'] == null) {
+    getBeatmap(
+        beatmapNameRequest: BeatmapNameRequest
+    ): Beatmap {
+        if (beatmapNameRequest == null) {
             throw new runtime.RequiredError(
                 'beatmapNameRequest',
                 'Required parameter "beatmapNameRequest" was null or undefined when calling getBeatmap().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getBeatmap`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { beatmapNameRequest: beatmapNameRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getBeatmap`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: BeatmapNameRequestToJSON(requestParameters['beatmapNameRequest']),
-        };
+        });
+        return BeatmapFromJSON(response.json());
     }
 
     /**
-     * Return a loaded beatmap by difficulty name, or null when it is missing.
-     * Return a loaded beatmap by difficulty name, or null when it is missing.
+     * Read image dimensions and metadata from an arbitrary file path.
+     * @summary Read image dimensions and metadata from an arbitrary file path.
+     * @param pathRequest 
      */
-    protected async _getBeatmapRaw(requestParameters: ApiGeneratorAPIGetBeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
-        const requestOptions = await this._getBeatmapRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BeatmapFromJSON(jsonValue));
-    }
-
-    /**
-     * Return a loaded beatmap by difficulty name, or null when it is missing.
-     * Return a loaded beatmap by difficulty name, or null when it is missing.
-     */
-    async getBeatmap(beatmapNameRequest: BeatmapNameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
-        const response = await this._getBeatmapRaw({ beatmapNameRequest: beatmapNameRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getBitmap without sending the request
-     */
-    protected async _getBitmapRequestOpts(requestParameters: ApiGeneratorAPIGetBitmapRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    getBitmap(
+        pathRequest: PathRequest
+    ): BitmapInfo {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling getBitmap().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getBitmap`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getBitmap`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return BitmapInfoFromJSON(response.json());
     }
 
     /**
-     * Read image dimensions and metadata from an arbitrary file path.
-     * Read image dimensions and metadata from an arbitrary file path.
+     * Find a generator or world camera by index or name.
+     * @summary Find a generator or world camera by index or name.
+     * @param generatorObjectRequest 
      */
-    protected async _getBitmapRaw(requestParameters: ApiGeneratorAPIGetBitmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BitmapInfo>> {
-        const requestOptions = await this._getBitmapRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BitmapInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Read image dimensions and metadata from an arbitrary file path.
-     * Read image dimensions and metadata from an arbitrary file path.
-     */
-    async getBitmap(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BitmapInfo> {
-        const response = await this._getBitmapRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getCamera without sending the request
-     */
-    protected async _getCameraRequestOpts(requestParameters: ApiGeneratorAPIGetCameraRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorObjectRequest'] == null) {
+    getCamera(
+        generatorObjectRequest: GeneratorObjectRequest
+    ): SceneCameraValue {
+        if (generatorObjectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorObjectRequest',
                 'Required parameter "generatorObjectRequest" was null or undefined when calling getCamera().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getCamera`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorObjectRequest: generatorObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getCamera`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
-        };
+        });
+        return SceneCameraValueFromJSON(response.json());
     }
 
     /**
-     * Find a generator or world camera by index or name.
-     * Find a generator or world camera by index or name.
+     * Find a 2D generator or world camera by index or name.
+     * @summary Find a 2D generator or world camera by index or name.
+     * @param generatorObjectRequest 
      */
-    protected async _getCameraRaw(requestParameters: ApiGeneratorAPIGetCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneCameraValue>> {
-        const requestOptions = await this._getCameraRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SceneCameraValueFromJSON(jsonValue));
-    }
-
-    /**
-     * Find a generator or world camera by index or name.
-     * Find a generator or world camera by index or name.
-     */
-    async getCamera(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneCameraValue> {
-        const response = await this._getCameraRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getCamera2d without sending the request
-     */
-    protected async _getCamera2dRequestOpts(requestParameters: ApiGeneratorAPIGetCamera2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorObjectRequest'] == null) {
+    getCamera2d(
+        generatorObjectRequest: GeneratorObjectRequest
+    ): Camera2d {
+        if (generatorObjectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorObjectRequest',
                 'Required parameter "generatorObjectRequest" was null or undefined when calling getCamera2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getCamera2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorObjectRequest: generatorObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getCamera2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
-        };
+        });
+        return Camera2dFromJSON(response.json());
     }
 
     /**
-     * Find a 2D generator or world camera by index or name.
-     * Find a 2D generator or world camera by index or name.
+     * Find a 3D generator or world camera by index or name.
+     * @summary Find a 3D generator or world camera by index or name.
+     * @param generatorObjectRequest 
      */
-    protected async _getCamera2dRaw(requestParameters: ApiGeneratorAPIGetCamera2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2d>> {
-        const requestOptions = await this._getCamera2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Find a 2D generator or world camera by index or name.
-     * Find a 2D generator or world camera by index or name.
-     */
-    async getCamera2d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2d> {
-        const response = await this._getCamera2dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getCamera3d without sending the request
-     */
-    protected async _getCamera3dRequestOpts(requestParameters: ApiGeneratorAPIGetCamera3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorObjectRequest'] == null) {
+    getCamera3d(
+        generatorObjectRequest: GeneratorObjectRequest
+    ): Camera3d {
+        if (generatorObjectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorObjectRequest',
                 'Required parameter "generatorObjectRequest" was null or undefined when calling getCamera3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getCamera3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorObjectRequest: generatorObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getCamera3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
-        };
+        });
+        return Camera3dFromJSON(response.json());
     }
 
     /**
-     * Find a 3D generator or world camera by index or name.
-     * Find a 3D generator or world camera by index or name.
+     * Find a control point in the generator\'s active beatmap by index or name.
+     * @summary Find a control point in the generator\'s active beatmap by index or name.
+     * @param generatorObjectRequest 
      */
-    protected async _getCamera3dRaw(requestParameters: ApiGeneratorAPIGetCamera3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3d>> {
-        const requestOptions = await this._getCamera3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Find a 3D generator or world camera by index or name.
-     * Find a 3D generator or world camera by index or name.
-     */
-    async getCamera3d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3d> {
-        const response = await this._getCamera3dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getControlPoint without sending the request
-     */
-    protected async _getControlPointRequestOpts(requestParameters: ApiGeneratorAPIGetControlPointRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorObjectRequest'] == null) {
+    getControlPoint(
+        generatorObjectRequest: GeneratorObjectRequest
+    ): ControlPoint {
+        if (generatorObjectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorObjectRequest',
                 'Required parameter "generatorObjectRequest" was null or undefined when calling getControlPoint().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getControlPoint`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorObjectRequest: generatorObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getControlPoint`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
-        };
+        });
+        return ControlPointFromJSON(response.json());
     }
 
     /**
-     * Find a control point in the generator\'s active beatmap by index or name.
-     * Find a control point in the generator\'s active beatmap by index or name.
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+     * @summary Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+     * @param getFftRequest 
      */
-    protected async _getControlPointRaw(requestParameters: ApiGeneratorAPIGetControlPointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPoint>> {
-        const requestOptions = await this._getControlPointRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ControlPointFromJSON(jsonValue));
-    }
-
-    /**
-     * Find a control point in the generator\'s active beatmap by index or name.
-     * Find a control point in the generator\'s active beatmap by index or name.
-     */
-    async getControlPoint(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
-        const response = await this._getControlPointRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getFft without sending the request
-     */
-    protected async _getFftRequestOpts(requestParameters: ApiGeneratorAPIGetFftOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['getFftRequest'] == null) {
+    getFft(
+        getFftRequest: GetFftRequest
+    ): FftResult {
+        if (getFftRequest == null) {
             throw new runtime.RequiredError(
                 'getFftRequest',
                 'Required parameter "getFftRequest" was null or undefined when calling getFft().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getFft`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { getFftRequest: getFftRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getFft`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GetFftRequestToJSON(requestParameters['getFftRequest']),
-        };
+        });
+        return FftResultFromJSON(response.json());
     }
 
     /**
-     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+     * Return the dominant or custom FFT frequency for the loaded audio.
+     * @summary Return the dominant or custom FFT frequency for the loaded audio.
+     * @param fftFrequencyRequest 
      */
-    protected async _getFftRaw(requestParameters: ApiGeneratorAPIGetFftOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FftResult>> {
-        const requestOptions = await this._getFftRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => FftResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
-     */
-    async getFft(getFftRequest: GetFftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FftResult> {
-        const response = await this._getFftRaw({ getFftRequest: getFftRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getFftFrequency without sending the request
-     */
-    protected async _getFftFrequencyRequestOpts(requestParameters: ApiGeneratorAPIGetFftFrequencyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['fftFrequencyRequest'] == null) {
+    getFftFrequency(
+        fftFrequencyRequest: FftFrequencyRequest
+    ): ScalarResult {
+        if (fftFrequencyRequest == null) {
             throw new runtime.RequiredError(
                 'fftFrequencyRequest',
                 'Required parameter "fftFrequencyRequest" was null or undefined when calling getFftFrequency().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getFftFrequency`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { fftFrequencyRequest: fftFrequencyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getFftFrequency`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: FftFrequencyRequestToJSON(requestParameters['fftFrequencyRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the dominant or custom FFT frequency for the loaded audio.
-     * Return the dominant or custom FFT frequency for the loaded audio.
+     * Find a storyboard group by index or name.
+     * @summary Find a storyboard group by index or name.
+     * @param generatorObjectRequest 
      */
-    protected async _getFftFrequencyRaw(requestParameters: ApiGeneratorAPIGetFftFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._getFftFrequencyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the dominant or custom FFT frequency for the loaded audio.
-     * Return the dominant or custom FFT frequency for the loaded audio.
-     */
-    async getFftFrequency(fftFrequencyRequest: FftFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._getFftFrequencyRaw({ fftFrequencyRequest: fftFrequencyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getGroup without sending the request
-     */
-    protected async _getGroupRequestOpts(requestParameters: ApiGeneratorAPIGetGroupRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorObjectRequest'] == null) {
+    getGroup(
+        generatorObjectRequest: GeneratorObjectRequest
+    ): LayerHandle {
+        if (generatorObjectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorObjectRequest',
                 'Required parameter "generatorObjectRequest" was null or undefined when calling getGroup().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getGroup`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorObjectRequest: generatorObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getGroup`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
-        };
+        });
+        return LayerHandleFromJSON(response.json());
     }
 
     /**
-     * Find a storyboard group by index or name.
-     * Find a storyboard group by index or name.
+     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
+     * @summary Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
+     * @param layerHandleRequest 
      */
-    protected async _getGroupRaw(requestParameters: ApiGeneratorAPIGetGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
-        const requestOptions = await this._getGroupRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Find a storyboard group by index or name.
-     * Find a storyboard group by index or name.
-     */
-    async getGroup(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
-        const response = await this._getGroupRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getLayer without sending the request
-     */
-    protected async _getLayerRequestOpts(requestParameters: ApiGeneratorAPIGetLayerRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerHandleRequest'] == null) {
+    getLayer(
+        layerHandleRequest: LayerHandleRequest
+    ): LayerHandle {
+        if (layerHandleRequest == null) {
             throw new runtime.RequiredError(
                 'layerHandleRequest',
                 'Required parameter "layerHandleRequest" was null or undefined when calling getLayer().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getLayer`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerHandleRequest: layerHandleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getLayer`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
-        };
+        });
+        return LayerHandleFromJSON(response.json());
     }
 
     /**
-     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
-     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
+     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+     * @summary Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+     * @param layerHandleRequest 
      */
-    protected async _getLayerRaw(requestParameters: ApiGeneratorAPIGetLayerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
-        const requestOptions = await this._getLayerRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
-     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
-     */
-    async getLayer(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
-        const response = await this._getLayerRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getLayer2d without sending the request
-     */
-    protected async _getLayer2dRequestOpts(requestParameters: ApiGeneratorAPIGetLayer2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerHandleRequest'] == null) {
+    getLayer2d(
+        layerHandleRequest: LayerHandleRequest
+    ): Layer2d {
+        if (layerHandleRequest == null) {
             throw new runtime.RequiredError(
                 'layerHandleRequest',
                 'Required parameter "layerHandleRequest" was null or undefined when calling getLayer2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getLayer2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerHandleRequest: layerHandleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getLayer2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
-        };
+        });
+        return Layer2dFromJSON(response.json());
     }
 
     /**
-     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
-     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+     * @summary Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+     * @param layerHandleRequest 
      */
-    protected async _getLayer2dRaw(requestParameters: ApiGeneratorAPIGetLayer2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Layer2d>> {
-        const requestOptions = await this._getLayer2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Layer2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
-     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
-     */
-    async getLayer2d(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Layer2d> {
-        const response = await this._getLayer2dRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getLayer3d without sending the request
-     */
-    protected async _getLayer3dRequestOpts(requestParameters: ApiGeneratorAPIGetLayer3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerHandleRequest'] == null) {
+    getLayer3d(
+        layerHandleRequest: LayerHandleRequest
+    ): Layer3d {
+        if (layerHandleRequest == null) {
             throw new runtime.RequiredError(
                 'layerHandleRequest',
                 'Required parameter "layerHandleRequest" was null or undefined when calling getLayer3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getLayer3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerHandleRequest: layerHandleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getLayer3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
-        };
+        });
+        return Layer3dFromJSON(response.json());
     }
 
     /**
-     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
-     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+     * Read image dimensions from a path relative to the mapset root.
+     * @summary Read image dimensions from a path relative to the mapset root.
+     * @param pathRequest 
      */
-    protected async _getLayer3dRaw(requestParameters: ApiGeneratorAPIGetLayer3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Layer3d>> {
-        const requestOptions = await this._getLayer3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Layer3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
-     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
-     */
-    async getLayer3d(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Layer3d> {
-        const response = await this._getLayer3dRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getMapsetBitmap without sending the request
-     */
-    protected async _getMapsetBitmapRequestOpts(requestParameters: ApiGeneratorAPIGetMapsetBitmapRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    getMapsetBitmap(
+        pathRequest: PathRequest
+    ): BitmapInfo {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling getMapsetBitmap().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getMapsetBitmap`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getMapsetBitmap`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return BitmapInfoFromJSON(response.json());
     }
 
     /**
-     * Read image dimensions from a path relative to the mapset root.
-     * Read image dimensions from a path relative to the mapset root.
+     * Find a generator or scene node by index or name.
+     * @summary Find a generator or scene node by index or name.
+     * @param generatorObjectRequest 
      */
-    protected async _getMapsetBitmapRaw(requestParameters: ApiGeneratorAPIGetMapsetBitmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BitmapInfo>> {
-        const requestOptions = await this._getMapsetBitmapRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BitmapInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Read image dimensions from a path relative to the mapset root.
-     * Read image dimensions from a path relative to the mapset root.
-     */
-    async getMapsetBitmap(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BitmapInfo> {
-        const response = await this._getMapsetBitmapRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getNode without sending the request
-     */
-    protected async _getNodeRequestOpts(requestParameters: ApiGeneratorAPIGetNodeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorObjectRequest'] == null) {
+    getNode(
+        generatorObjectRequest: GeneratorObjectRequest
+    ): Node3d {
+        if (generatorObjectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorObjectRequest',
                 'Required parameter "generatorObjectRequest" was null or undefined when calling getNode().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getNode`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorObjectRequest: generatorObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getNode`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
-        };
+        });
+        return Node3dFromJSON(response.json());
     }
 
     /**
-     * Find a generator or scene node by index or name.
-     * Find a generator or scene node by index or name.
+     * Find a generator or 2D scene node by index or name.
+     * @summary Find a generator or 2D scene node by index or name.
+     * @param generatorObjectRequest 
      */
-    protected async _getNodeRaw(requestParameters: ApiGeneratorAPIGetNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
-        const requestOptions = await this._getNodeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Find a generator or scene node by index or name.
-     * Find a generator or scene node by index or name.
-     */
-    async getNode(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
-        const response = await this._getNodeRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getNode2d without sending the request
-     */
-    protected async _getNode2dRequestOpts(requestParameters: ApiGeneratorAPIGetNode2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorObjectRequest'] == null) {
+    getNode2d(
+        generatorObjectRequest: GeneratorObjectRequest
+    ): Node2d {
+        if (generatorObjectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorObjectRequest',
                 'Required parameter "generatorObjectRequest" was null or undefined when calling getNode2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getNode2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorObjectRequest: generatorObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getNode2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
-        };
+        });
+        return Node2dFromJSON(response.json());
     }
 
     /**
-     * Find a generator or 2D scene node by index or name.
-     * Find a generator or 2D scene node by index or name.
+     * Find a generator or 3D scene node by index or name.
+     * @summary Find a generator or 3D scene node by index or name.
+     * @param generatorObjectRequest 
      */
-    protected async _getNode2dRaw(requestParameters: ApiGeneratorAPIGetNode2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
-        const requestOptions = await this._getNode2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Find a generator or 2D scene node by index or name.
-     * Find a generator or 2D scene node by index or name.
-     */
-    async getNode2d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
-        const response = await this._getNode2dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getNode3d without sending the request
-     */
-    protected async _getNode3dRequestOpts(requestParameters: ApiGeneratorAPIGetNode3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorObjectRequest'] == null) {
+    getNode3d(
+        generatorObjectRequest: GeneratorObjectRequest
+    ): Node3d {
+        if (generatorObjectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorObjectRequest',
                 'Required parameter "generatorObjectRequest" was null or undefined when calling getNode3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getNode3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorObjectRequest: generatorObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getNode3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
-        };
+        });
+        return Node3dFromJSON(response.json());
     }
 
     /**
-     * Find a generator or 3D scene node by index or name.
-     * Find a generator or 3D scene node by index or name.
+     * Find a object object in the generator\'s 2d scene by index or name.
+     * @summary Find a object object in the generator\'s 2d scene by index or name.
+     * @param generatorObjectRequest 
      */
-    protected async _getNode3dRaw(requestParameters: ApiGeneratorAPIGetNode3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
-        const requestOptions = await this._getNode3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Find a generator or 3D scene node by index or name.
-     * Find a generator or 3D scene node by index or name.
-     */
-    async getNode3d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
-        const response = await this._getNode3dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getObject2d without sending the request
-     */
-    protected async _getObject2dRequestOpts(requestParameters: ApiGeneratorAPIGetObject2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorObjectRequest'] == null) {
+    getObject2d(
+        generatorObjectRequest: GeneratorObjectRequest
+    ): Object2d {
+        if (generatorObjectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorObjectRequest',
                 'Required parameter "generatorObjectRequest" was null or undefined when calling getObject2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getObject2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorObjectRequest: generatorObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getObject2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
-        };
+        });
+        return Object2dFromJSON(response.json());
     }
 
     /**
-     * Find a object object in the generator\'s 2d scene by index or name.
-     * Find a object object in the generator\'s 2d scene by index or name.
+     * Find a object object in the generator\'s 3d scene by index or name.
+     * @summary Find a object object in the generator\'s 3d scene by index or name.
+     * @param generatorObjectRequest 
      */
-    protected async _getObject2dRaw(requestParameters: ApiGeneratorAPIGetObject2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
-        const requestOptions = await this._getObject2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Find a object object in the generator\'s 2d scene by index or name.
-     * Find a object object in the generator\'s 2d scene by index or name.
-     */
-    async getObject2d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
-        const response = await this._getObject2dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getObject3d without sending the request
-     */
-    protected async _getObject3dRequestOpts(requestParameters: ApiGeneratorAPIGetObject3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorObjectRequest'] == null) {
+    getObject3d(
+        generatorObjectRequest: GeneratorObjectRequest
+    ): Object3d {
+        if (generatorObjectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorObjectRequest',
                 'Required parameter "generatorObjectRequest" was null or undefined when calling getObject3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getObject3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorObjectRequest: generatorObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getObject3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
-        };
+        });
+        return Object3dFromJSON(response.json());
     }
 
     /**
-     * Find a object object in the generator\'s 3d scene by index or name.
-     * Find a object object in the generator\'s 3d scene by index or name.
+     * Read image dimensions from a path relative to the project root.
+     * @summary Read image dimensions from a path relative to the project root.
+     * @param pathRequest 
      */
-    protected async _getObject3dRaw(requestParameters: ApiGeneratorAPIGetObject3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._getObject3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Find a object object in the generator\'s 3d scene by index or name.
-     * Find a object object in the generator\'s 3d scene by index or name.
-     */
-    async getObject3d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._getObject3dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getProjectBitmap without sending the request
-     */
-    protected async _getProjectBitmapRequestOpts(requestParameters: ApiGeneratorAPIGetProjectBitmapRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    getProjectBitmap(
+        pathRequest: PathRequest
+    ): BitmapInfo {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling getProjectBitmap().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getProjectBitmap`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getProjectBitmap`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return BitmapInfoFromJSON(response.json());
     }
 
     /**
-     * Read image dimensions from a path relative to the project root.
-     * Read image dimensions from a path relative to the project root.
+     * Find a generator scene by index or name.
+     * @summary Find a generator scene by index or name.
+     * @param generatorObjectRequest 
      */
-    protected async _getProjectBitmapRaw(requestParameters: ApiGeneratorAPIGetProjectBitmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BitmapInfo>> {
-        const requestOptions = await this._getProjectBitmapRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BitmapInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Read image dimensions from a path relative to the project root.
-     * Read image dimensions from a path relative to the project root.
-     */
-    async getProjectBitmap(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BitmapInfo> {
-        const response = await this._getProjectBitmapRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getScene without sending the request
-     */
-    protected async _getSceneRequestOpts(requestParameters: ApiGeneratorAPIGetSceneRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorObjectRequest'] == null) {
+    getScene(
+        generatorObjectRequest: GeneratorObjectRequest
+    ): Scene {
+        if (generatorObjectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorObjectRequest',
                 'Required parameter "generatorObjectRequest" was null or undefined when calling getScene().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getScene`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorObjectRequest: generatorObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getScene`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
-        };
+        });
+        return SceneFromJSON(response.json());
     }
 
     /**
-     * Find a generator scene by index or name.
-     * Find a generator scene by index or name.
+     * Find the generator runtime\'s world by index or name.
+     * @summary Find the generator runtime\'s world by index or name.
+     * @param generatorObjectRequest 
      */
-    protected async _getSceneRaw(requestParameters: ApiGeneratorAPIGetSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene>> {
-        const requestOptions = await this._getSceneRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SceneFromJSON(jsonValue));
-    }
-
-    /**
-     * Find a generator scene by index or name.
-     * Find a generator scene by index or name.
-     */
-    async getScene(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene> {
-        const response = await this._getSceneRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getWorld without sending the request
-     */
-    protected async _getWorldRequestOpts(requestParameters: ApiGeneratorAPIGetWorldRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorObjectRequest'] == null) {
+    getWorld(
+        generatorObjectRequest: GeneratorObjectRequest
+    ): World {
+        if (generatorObjectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorObjectRequest',
                 'Required parameter "generatorObjectRequest" was null or undefined when calling getWorld().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.getWorld`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorObjectRequest: generatorObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.getWorld`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
-        };
+        });
+        return WorldFromJSON(response.json());
     }
 
     /**
-     * Find the generator runtime\'s world by index or name.
-     * Find the generator runtime\'s world by index or name.
+     * Return the hit objects from the loaded beatmap.
+     * @summary Return the hit objects from the loaded beatmap.
      */
-    protected async _getWorldRaw(requestParameters: ApiGeneratorAPIGetWorldRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
-        const requestOptions = await this._getWorldRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
-    }
-
-    /**
-     * Find the generator runtime\'s world by index or name.
-     * Find the generator runtime\'s world by index or name.
-     */
-    async getWorld(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
-        const response = await this._getWorldRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for hitObjects without sending the request
-     */
-    protected async _hitObjectsRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.hitObjects`;
-
-        return {
-            path: urlPath,
+    hitObjects(
+        
+    ): HitObjectsResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.hitObjects`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return HitObjectsResultFromJSON(response.json());
     }
 
     /**
-     * Return the hit objects from the loaded beatmap.
-     * Return the hit objects from the loaded beatmap.
+     * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
+     * @summary Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
+     * @param pathRequest 
      */
-    protected async _hitObjectsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HitObjectsResult>> {
-        const requestOptions = await this._hitObjectsRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => HitObjectsResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the hit objects from the loaded beatmap.
-     * Return the hit objects from the loaded beatmap.
-     */
-    async hitObjects(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HitObjectsResult> {
-        const response = await this._hitObjectsRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for importOsb without sending the request
-     */
-    protected async _importOsbRequestOpts(requestParameters: ApiGeneratorAPIImportOsbRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    importOsb(
+        pathRequest: PathRequest
+    ): ImportOsbResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling importOsb().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.importOsb`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.importOsb`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return ImportOsbResultFromJSON(response.json());
     }
 
     /**
-     * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
-     * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
+     * Return whether a path is registered as a generator dependency.
+     * @summary Return whether a path is registered as a generator dependency.
+     * @param pathRequest 
      */
-    protected async _importOsbRaw(requestParameters: ApiGeneratorAPIImportOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImportOsbResult>> {
-        const requestOptions = await this._importOsbRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImportOsbResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
-     * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
-     */
-    async importOsb(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImportOsbResult> {
-        const response = await this._importOsbRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for isWatched without sending the request
-     */
-    protected async _isWatchedRequestOpts(requestParameters: ApiGeneratorAPIIsWatchedRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    isWatched(
+        pathRequest: PathRequest
+    ): BoolResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling isWatched().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.isWatched`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.isWatched`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Return whether a path is registered as a generator dependency.
-     * Return whether a path is registered as a generator dependency.
+     * Load a WAV audio file into the generator context and return its duration.
+     * @summary Load a WAV audio file into the generator context and return its duration.
+     * @param pathRequest 
      */
-    protected async _isWatchedRaw(requestParameters: ApiGeneratorAPIIsWatchedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._isWatchedRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return whether a path is registered as a generator dependency.
-     * Return whether a path is registered as a generator dependency.
-     */
-    async isWatched(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._isWatchedRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for loadAudio without sending the request
-     */
-    protected async _loadAudioRequestOpts(requestParameters: ApiGeneratorAPILoadAudioRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    loadAudio(
+        pathRequest: PathRequest
+    ): AudioDurationResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling loadAudio().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.loadAudio`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.loadAudio`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return AudioDurationResultFromJSON(response.json());
     }
 
     /**
-     * Load a WAV audio file into the generator context and return its duration.
-     * Load a WAV audio file into the generator context and return its duration.
+     * Parse .osu text and make it the active beatmap.
+     * @summary Parse .osu text and make it the active beatmap.
+     * @param textRequest 
      */
-    protected async _loadAudioRaw(requestParameters: ApiGeneratorAPILoadAudioRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AudioDurationResult>> {
-        const requestOptions = await this._loadAudioRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AudioDurationResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Load a WAV audio file into the generator context and return its duration.
-     * Load a WAV audio file into the generator context and return its duration.
-     */
-    async loadAudio(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AudioDurationResult> {
-        const response = await this._loadAudioRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for loadBeatmap without sending the request
-     */
-    protected async _loadBeatmapRequestOpts(requestParameters: ApiGeneratorAPILoadBeatmapRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textRequest'] == null) {
+    loadBeatmap(
+        textRequest: TextRequest
+    ): LoadBeatmapResult {
+        if (textRequest == null) {
             throw new runtime.RequiredError(
                 'textRequest',
                 'Required parameter "textRequest" was null or undefined when calling loadBeatmap().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.loadBeatmap`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textRequest: textRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.loadBeatmap`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextRequestToJSON(requestParameters['textRequest']),
-        };
+        });
+        return LoadBeatmapResultFromJSON(response.json());
     }
 
     /**
-     * Parse .osu text and make it the active beatmap.
-     * Parse .osu text and make it the active beatmap.
+     * Parse a .osu file and make it the active beatmap.
+     * @summary Parse a .osu file and make it the active beatmap.
+     * @param pathRequest 
      */
-    protected async _loadBeatmapRaw(requestParameters: ApiGeneratorAPILoadBeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LoadBeatmapResult>> {
-        const requestOptions = await this._loadBeatmapRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LoadBeatmapResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Parse .osu text and make it the active beatmap.
-     * Parse .osu text and make it the active beatmap.
-     */
-    async loadBeatmap(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LoadBeatmapResult> {
-        const response = await this._loadBeatmapRaw({ textRequest: textRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for loadBeatmapFile without sending the request
-     */
-    protected async _loadBeatmapFileRequestOpts(requestParameters: ApiGeneratorAPILoadBeatmapFileRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    loadBeatmapFile(
+        pathRequest: PathRequest
+    ): LoadBeatmapResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling loadBeatmapFile().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.loadBeatmapFile`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.loadBeatmapFile`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return LoadBeatmapResultFromJSON(response.json());
     }
 
     /**
-     * Parse a .osu file and make it the active beatmap.
-     * Parse a .osu file and make it the active beatmap.
+     * Load every .osu file from a mapset directory into the context.
+     * @summary Load every .osu file from a mapset directory into the context.
+     * @param pathRequest 
      */
-    protected async _loadBeatmapFileRaw(requestParameters: ApiGeneratorAPILoadBeatmapFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LoadBeatmapResult>> {
-        const requestOptions = await this._loadBeatmapFileRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LoadBeatmapResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Parse a .osu file and make it the active beatmap.
-     * Parse a .osu file and make it the active beatmap.
-     */
-    async loadBeatmapFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LoadBeatmapResult> {
-        const response = await this._loadBeatmapFileRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for loadMapset without sending the request
-     */
-    protected async _loadMapsetRequestOpts(requestParameters: ApiGeneratorAPILoadMapsetRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    loadMapset(
+        pathRequest: PathRequest
+    ): BeatmapsResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling loadMapset().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.loadMapset`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.loadMapset`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return BeatmapsResultFromJSON(response.json());
     }
 
     /**
-     * Load every .osu file from a mapset directory into the context.
-     * Load every .osu file from a mapset directory into the context.
+     * Append a line to the generator log.
+     * @summary Append a line to the generator log.
+     * @param textRequest 
      */
-    protected async _loadMapsetRaw(requestParameters: ApiGeneratorAPILoadMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BeatmapsResult>> {
-        const requestOptions = await this._loadMapsetRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BeatmapsResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Load every .osu file from a mapset directory into the context.
-     * Load every .osu file from a mapset directory into the context.
-     */
-    async loadMapset(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BeatmapsResult> {
-        const response = await this._loadMapsetRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for log without sending the request
-     */
-    protected async _logRequestOpts(requestParameters: ApiGeneratorAPILogRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textRequest'] == null) {
+    log(
+        textRequest: TextRequest
+    ): OkResult {
+        if (textRequest == null) {
             throw new runtime.RequiredError(
                 'textRequest',
                 'Required parameter "textRequest" was null or undefined when calling log().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.log`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textRequest: textRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.log`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextRequestToJSON(requestParameters['textRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Append a line to the generator log.
-     * Append a line to the generator log.
+     * Return the accumulated generator log text.
+     * @summary Return the accumulated generator log text.
      */
-    protected async _logRaw(requestParameters: ApiGeneratorAPILogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._logRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Append a line to the generator log.
-     * Append a line to the generator log.
-     */
-    async log(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._logRaw({ textRequest: textRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for logText without sending the request
-     */
-    protected async _logTextRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.logText`;
-
-        return {
-            path: urlPath,
+    logText(
+        
+    ): StringResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.logText`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Return the accumulated generator log text.
-     * Return the accumulated generator log text.
+     * Return a deterministic random number in the requested range.
+     * @summary Return a deterministic random number in the requested range.
+     * @param randomRequest 
      */
-    protected async _logTextRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._logTextRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the accumulated generator log text.
-     * Return the accumulated generator log text.
-     */
-    async logText(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._logTextRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for random without sending the request
-     */
-    protected async _randomRequestOpts(requestParameters: ApiGeneratorAPIRandomOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['randomRequest'] == null) {
+    random(
+        randomRequest: RandomRequest
+    ): RandomResult {
+        if (randomRequest == null) {
             throw new runtime.RequiredError(
                 'randomRequest',
                 'Required parameter "randomRequest" was null or undefined when calling random().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.random`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { randomRequest: randomRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.random`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: RandomRequestToJSON(requestParameters['randomRequest']),
-        };
+        });
+        return RandomResultFromJSON(response.json());
     }
 
     /**
-     * Return a deterministic random number in the requested range.
-     * Return a deterministic random number in the requested range.
+     * Return a deterministic random 64-bit integer in the requested range.
+     * @summary Return a deterministic random 64-bit integer in the requested range.
+     * @param randomIntRequest 
      */
-    protected async _randomRaw(requestParameters: ApiGeneratorAPIRandomOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RandomResult>> {
-        const requestOptions = await this._randomRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => RandomResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return a deterministic random number in the requested range.
-     * Return a deterministic random number in the requested range.
-     */
-    async random(randomRequest: RandomRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RandomResult> {
-        const response = await this._randomRaw({ randomRequest: randomRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for randomInt without sending the request
-     */
-    protected async _randomIntRequestOpts(requestParameters: ApiGeneratorAPIRandomIntOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['randomIntRequest'] == null) {
+    randomInt(
+        randomIntRequest: RandomIntRequest
+    ): IntResult {
+        if (randomIntRequest == null) {
             throw new runtime.RequiredError(
                 'randomIntRequest',
                 'Required parameter "randomIntRequest" was null or undefined when calling randomInt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.randomInt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { randomIntRequest: randomIntRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.randomInt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: RandomIntRequestToJSON(requestParameters['randomIntRequest']),
-        };
+        });
+        return IntResultFromJSON(response.json());
     }
 
     /**
-     * Return a deterministic random 64-bit integer in the requested range.
-     * Return a deterministic random 64-bit integer in the requested range.
+     * Return the current deterministic RNG seed.
+     * @summary Return the current deterministic RNG seed.
      */
-    protected async _randomIntRaw(requestParameters: ApiGeneratorAPIRandomIntOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IntResult>> {
-        const requestOptions = await this._randomIntRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IntResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return a deterministic random 64-bit integer in the requested range.
-     * Return a deterministic random 64-bit integer in the requested range.
-     */
-    async randomInt(randomIntRequest: RandomIntRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IntResult> {
-        const response = await this._randomIntRaw({ randomIntRequest: randomIntRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for randomSeed without sending the request
-     */
-    protected async _randomSeedRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.randomSeed`;
-
-        return {
-            path: urlPath,
+    randomSeed(
+        
+    ): SeedResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.randomSeed`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return SeedResultFromJSON(response.json());
     }
 
     /**
-     * Return the current deterministic RNG seed.
-     * Return the current deterministic RNG seed.
+     * Read a text file relative to the mapset root.
+     * @summary Read a text file relative to the mapset root.
+     * @param pathRequest 
      */
-    protected async _randomSeedRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SeedResult>> {
-        const requestOptions = await this._randomSeedRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SeedResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the current deterministic RNG seed.
-     * Return the current deterministic RNG seed.
-     */
-    async randomSeed(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SeedResult> {
-        const response = await this._randomSeedRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for readMapsetFile without sending the request
-     */
-    protected async _readMapsetFileRequestOpts(requestParameters: ApiGeneratorAPIReadMapsetFileRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    readMapsetFile(
+        pathRequest: PathRequest
+    ): StringResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling readMapsetFile().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.readMapsetFile`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.readMapsetFile`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Read a text file relative to the mapset root.
-     * Read a text file relative to the mapset root.
+     * Read a text file relative to the project root.
+     * @summary Read a text file relative to the project root.
+     * @param pathRequest 
      */
-    protected async _readMapsetFileRaw(requestParameters: ApiGeneratorAPIReadMapsetFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._readMapsetFileRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a text file relative to the mapset root.
-     * Read a text file relative to the mapset root.
-     */
-    async readMapsetFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._readMapsetFileRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for readProjectFile without sending the request
-     */
-    protected async _readProjectFileRequestOpts(requestParameters: ApiGeneratorAPIReadProjectFileRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    readProjectFile(
+        pathRequest: PathRequest
+    ): StringResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling readProjectFile().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.readProjectFile`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.readProjectFile`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Read a text file relative to the project root.
-     * Read a text file relative to the project root.
+     * Restore the storyboard to the most recent transaction snapshot.
+     * @summary Restore the storyboard to the most recent transaction snapshot.
      */
-    protected async _readProjectFileRaw(requestParameters: ApiGeneratorAPIReadProjectFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._readProjectFileRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a text file relative to the project root.
-     * Read a text file relative to the project root.
-     */
-    async readProjectFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._readProjectFileRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rollbackTransaction without sending the request
-     */
-    protected async _rollbackTransactionRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.rollbackTransaction`;
-
-        return {
-            path: urlPath,
+    rollbackTransaction(
+        
+    ): BoolResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.rollbackTransaction`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Restore the storyboard to the most recent transaction snapshot.
-     * Restore the storyboard to the most recent transaction snapshot.
+     * Return the generator\'s configured command sampling.
+     * @summary Return the generator\'s configured command sampling.
      */
-    protected async _rollbackTransactionRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._rollbackTransactionRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Restore the storyboard to the most recent transaction snapshot.
-     * Restore the storyboard to the most recent transaction snapshot.
-     */
-    async rollbackTransaction(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._rollbackTransactionRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for sampling without sending the request
-     */
-    protected async _samplingRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.sampling`;
-
-        return {
-            path: urlPath,
+    sampling(
+        
+    ): CommandSampling {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.sampling`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return CommandSamplingFromJSON(response.json());
     }
 
     /**
-     * Return the generator\'s configured command sampling.
-     * Return the generator\'s configured command sampling.
+     * Return the scenes created in the runtime and their count.
+     * @summary Return the scenes created in the runtime and their count.
      */
-    protected async _samplingRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandSampling>> {
-        const requestOptions = await this._samplingRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandSamplingFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the generator\'s configured command sampling.
-     * Return the generator\'s configured command sampling.
-     */
-    async sampling(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandSampling> {
-        const response = await this._samplingRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scenes without sending the request
-     */
-    protected async _scenesRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.scenes`;
-
-        return {
-            path: urlPath,
+    scenes(
+        
+    ): SceneListResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.scenes`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return SceneListResultFromJSON(response.json());
     }
 
     /**
-     * Return the scenes created in the runtime and their count.
-     * Return the scenes created in the runtime and their count.
+     * Set the generator\'s deterministic RNG seed and return it.
+     * @summary Set the generator\'s deterministic RNG seed and return it.
+     * @param randomSeedRequest 
      */
-    protected async _scenesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneListResult>> {
-        const requestOptions = await this._scenesRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SceneListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the scenes created in the runtime and their count.
-     * Return the scenes created in the runtime and their count.
-     */
-    async scenes(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneListResult> {
-        const response = await this._scenesRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for seed without sending the request
-     */
-    protected async _seedRequestOpts(requestParameters: ApiGeneratorAPISeedRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['randomSeedRequest'] == null) {
+    seed(
+        randomSeedRequest: RandomSeedRequest
+    ): SeedResult {
+        if (randomSeedRequest == null) {
             throw new runtime.RequiredError(
                 'randomSeedRequest',
                 'Required parameter "randomSeedRequest" was null or undefined when calling seed().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.seed`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { randomSeedRequest: randomSeedRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.seed`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: RandomSeedRequestToJSON(requestParameters['randomSeedRequest']),
-        };
+        });
+        return SeedResultFromJSON(response.json());
     }
 
     /**
-     * Set the generator\'s deterministic RNG seed and return it.
-     * Set the generator\'s deterministic RNG seed and return it.
+     * Select a loaded beatmap by difficulty name and report whether it exists.
+     * @summary Select a loaded beatmap by difficulty name and report whether it exists.
+     * @param beatmapNameRequest 
      */
-    protected async _seedRaw(requestParameters: ApiGeneratorAPISeedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SeedResult>> {
-        const requestOptions = await this._seedRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SeedResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the generator\'s deterministic RNG seed and return it.
-     * Set the generator\'s deterministic RNG seed and return it.
-     */
-    async seed(randomSeedRequest: RandomSeedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SeedResult> {
-        const response = await this._seedRaw({ randomSeedRequest: randomSeedRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for selectBeatmap without sending the request
-     */
-    protected async _selectBeatmapRequestOpts(requestParameters: ApiGeneratorAPISelectBeatmapRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['beatmapNameRequest'] == null) {
+    selectBeatmap(
+        beatmapNameRequest: BeatmapNameRequest
+    ): BoolResult {
+        if (beatmapNameRequest == null) {
             throw new runtime.RequiredError(
                 'beatmapNameRequest',
                 'Required parameter "beatmapNameRequest" was null or undefined when calling selectBeatmap().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.selectBeatmap`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { beatmapNameRequest: beatmapNameRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.selectBeatmap`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: BeatmapNameRequestToJSON(requestParameters['beatmapNameRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Select a loaded beatmap by difficulty name and report whether it exists.
-     * Select a loaded beatmap by difficulty name and report whether it exists.
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     * @summary Switch the active .osu difficulty of a runtime timeline context by name.
+     * @param generatorSelectDifficultyRequest 
      */
-    protected async _selectBeatmapRaw(requestParameters: ApiGeneratorAPISelectBeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._selectBeatmapRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Select a loaded beatmap by difficulty name and report whether it exists.
-     * Select a loaded beatmap by difficulty name and report whether it exists.
-     */
-    async selectBeatmap(beatmapNameRequest: BeatmapNameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._selectBeatmapRaw({ beatmapNameRequest: beatmapNameRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for selectDifficulty without sending the request
-     */
-    protected async _selectDifficultyRequestOpts(requestParameters: ApiGeneratorAPISelectDifficultyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorSelectDifficultyRequest'] == null) {
+    selectDifficulty(
+        generatorSelectDifficultyRequest: GeneratorSelectDifficultyRequest
+    ): BoolResult {
+        if (generatorSelectDifficultyRequest == null) {
             throw new runtime.RequiredError(
                 'generatorSelectDifficultyRequest',
                 'Required parameter "generatorSelectDifficultyRequest" was null or undefined when calling selectDifficulty().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.selectDifficulty`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorSelectDifficultyRequest: generatorSelectDifficultyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.selectDifficulty`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorSelectDifficultyRequestToJSON(requestParameters['generatorSelectDifficultyRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Switch the active .osu difficulty of a runtime timeline context by name.
-     * Switch the active .osu difficulty of a runtime timeline context by name.
+     * Switch the active mapset of a runtime timeline context by name.
+     * @summary Switch the active mapset of a runtime timeline context by name.
+     * @param generatorSelectMapsetRequest 
      */
-    protected async _selectDifficultyRaw(requestParameters: ApiGeneratorAPISelectDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._selectDifficultyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Switch the active .osu difficulty of a runtime timeline context by name.
-     * Switch the active .osu difficulty of a runtime timeline context by name.
-     */
-    async selectDifficulty(generatorSelectDifficultyRequest: GeneratorSelectDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._selectDifficultyRaw({ generatorSelectDifficultyRequest: generatorSelectDifficultyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for selectMapset without sending the request
-     */
-    protected async _selectMapsetRequestOpts(requestParameters: ApiGeneratorAPISelectMapsetRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorSelectMapsetRequest'] == null) {
+    selectMapset(
+        generatorSelectMapsetRequest: GeneratorSelectMapsetRequest
+    ): BoolResult {
+        if (generatorSelectMapsetRequest == null) {
             throw new runtime.RequiredError(
                 'generatorSelectMapsetRequest',
                 'Required parameter "generatorSelectMapsetRequest" was null or undefined when calling selectMapset().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.selectMapset`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorSelectMapsetRequest: generatorSelectMapsetRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.selectMapset`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorSelectMapsetRequestToJSON(requestParameters['generatorSelectMapsetRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Switch the active mapset of a runtime timeline context by name.
-     * Switch the active mapset of a runtime timeline context by name.
+     * Select the active timeline context by index or name for generator context queries.
+     * @summary Select the active timeline context by index or name for generator context queries.
+     * @param generatorTimelineSelectRequest 
      */
-    protected async _selectMapsetRaw(requestParameters: ApiGeneratorAPISelectMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._selectMapsetRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Switch the active mapset of a runtime timeline context by name.
-     * Switch the active mapset of a runtime timeline context by name.
-     */
-    async selectMapset(generatorSelectMapsetRequest: GeneratorSelectMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._selectMapsetRaw({ generatorSelectMapsetRequest: generatorSelectMapsetRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for selectTimeline without sending the request
-     */
-    protected async _selectTimelineRequestOpts(requestParameters: ApiGeneratorAPISelectTimelineRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorTimelineSelectRequest'] == null) {
+    selectTimeline(
+        generatorTimelineSelectRequest: GeneratorTimelineSelectRequest
+    ): BoolResult {
+        if (generatorTimelineSelectRequest == null) {
             throw new runtime.RequiredError(
                 'generatorTimelineSelectRequest',
                 'Required parameter "generatorTimelineSelectRequest" was null or undefined when calling selectTimeline().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.selectTimeline`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { generatorTimelineSelectRequest: generatorTimelineSelectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.selectTimeline`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GeneratorTimelineSelectRequestToJSON(requestParameters['generatorTimelineSelectRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Select the active timeline context by index or name for generator context queries.
-     * Select the active timeline context by index or name for generator context queries.
+     * Replace the generator log text.
+     * @summary Replace the generator log text.
+     * @param textRequest 
      */
-    protected async _selectTimelineRaw(requestParameters: ApiGeneratorAPISelectTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._selectTimelineRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Select the active timeline context by index or name for generator context queries.
-     * Select the active timeline context by index or name for generator context queries.
-     */
-    async selectTimeline(generatorTimelineSelectRequest: GeneratorTimelineSelectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._selectTimelineRaw({ generatorTimelineSelectRequest: generatorTimelineSelectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setLog without sending the request
-     */
-    protected async _setLogRequestOpts(requestParameters: ApiGeneratorAPISetLogRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textRequest'] == null) {
+    setLog(
+        textRequest: TextRequest
+    ): OkResult {
+        if (textRequest == null) {
             throw new runtime.RequiredError(
                 'textRequest',
                 'Required parameter "textRequest" was null or undefined when calling setLog().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.setLog`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textRequest: textRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.setLog`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextRequestToJSON(requestParameters['textRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Replace the generator log text.
-     * Replace the generator log text.
+     * Return the number of sprites in the generated storyboard.
+     * @summary Return the number of sprites in the generated storyboard.
      */
-    protected async _setLogRaw(requestParameters: ApiGeneratorAPISetLogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._setLogRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Replace the generator log text.
-     * Replace the generator log text.
-     */
-    async setLog(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._setLogRaw({ textRequest: textRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for spriteCount without sending the request
-     */
-    protected async _spriteCountRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.spriteCount`;
-
-        return {
-            path: urlPath,
+    spriteCount(
+        
+    ): SpriteCountResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.spriteCount`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return SpriteCountResultFromJSON(response.json());
     }
 
     /**
-     * Return the number of sprites in the generated storyboard.
-     * Return the number of sprites in the generated storyboard.
+     * Return the current storyboard model built by the generator.
+     * @summary Return the current storyboard model built by the generator.
      */
-    protected async _spriteCountRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpriteCountResult>> {
-        const requestOptions = await this._spriteCountRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SpriteCountResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the number of sprites in the generated storyboard.
-     * Return the number of sprites in the generated storyboard.
-     */
-    async spriteCount(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpriteCountResult> {
-        const response = await this._spriteCountRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for storyboard without sending the request
-     */
-    protected async _storyboardRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.storyboard`;
-
-        return {
-            path: urlPath,
+    storyboard(
+        
+    ): Storyboard {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.storyboard`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return StoryboardFromJSON(response.json());
     }
 
     /**
-     * Return the current storyboard model built by the generator.
-     * Return the current storyboard model built by the generator.
+     * Return the red timing point active in the loaded beatmap at a time.
+     * @summary Return the red timing point active in the loaded beatmap at a time.
+     * @param timeRequest 
      */
-    protected async _storyboardRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Storyboard>> {
-        const requestOptions = await this._storyboardRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the current storyboard model built by the generator.
-     * Return the current storyboard model built by the generator.
-     */
-    async storyboard(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
-        const response = await this._storyboardRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for timingPointAt without sending the request
-     */
-    protected async _timingPointAtRequestOpts(requestParameters: ApiGeneratorAPITimingPointAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timeRequest'] == null) {
+    timingPointAt(
+        timeRequest: TimeRequest
+    ): ControlPoint {
+        if (timeRequest == null) {
             throw new runtime.RequiredError(
                 'timeRequest',
                 'Required parameter "timeRequest" was null or undefined when calling timingPointAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.timingPointAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timeRequest: timeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.timingPointAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimeRequestToJSON(requestParameters['timeRequest']),
-        };
+        });
+        return ControlPointFromJSON(response.json());
     }
 
     /**
-     * Return the red timing point active in the loaded beatmap at a time.
-     * Return the red timing point active in the loaded beatmap at a time.
+     * Return the red timing points from the loaded beatmap.
+     * @summary Return the red timing points from the loaded beatmap.
      */
-    protected async _timingPointAtRaw(requestParameters: ApiGeneratorAPITimingPointAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPoint>> {
-        const requestOptions = await this._timingPointAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ControlPointFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the red timing point active in the loaded beatmap at a time.
-     * Return the red timing point active in the loaded beatmap at a time.
-     */
-    async timingPointAt(timeRequest: TimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
-        const response = await this._timingPointAtRaw({ timeRequest: timeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for timingPoints without sending the request
-     */
-    protected async _timingPointsRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.timingPoints`;
-
-        return {
-            path: urlPath,
+    timingPoints(
+        
+    ): TimingPointsResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.timingPoints`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return TimingPointsResultFromJSON(response.json());
     }
 
     /**
-     * Return the red timing points from the loaded beatmap.
-     * Return the red timing points from the loaded beatmap.
+     * Generate timing ticks over a span using the loaded beatmap.
+     * @summary Generate timing ticks over a span using the loaded beatmap.
+     * @param timingTickSpanRequest 
      */
-    protected async _timingPointsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimingPointsResult>> {
-        const requestOptions = await this._timingPointsRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimingPointsResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the red timing points from the loaded beatmap.
-     * Return the red timing points from the loaded beatmap.
-     */
-    async timingPoints(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimingPointsResult> {
-        const response = await this._timingPointsRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for timingTicks without sending the request
-     */
-    protected async _timingTicksRequestOpts(requestParameters: ApiGeneratorAPITimingTicksRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timingTickSpanRequest'] == null) {
+    timingTicks(
+        timingTickSpanRequest: TimingTickSpanRequest
+    ): TimingTicksResult {
+        if (timingTickSpanRequest == null) {
             throw new runtime.RequiredError(
                 'timingTickSpanRequest',
                 'Required parameter "timingTickSpanRequest" was null or undefined when calling timingTicks().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.timingTicks`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timingTickSpanRequest: timingTickSpanRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.timingTicks`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimingTickSpanRequestToJSON(requestParameters['timingTickSpanRequest']),
-        };
+        });
+        return TimingTicksResultFromJSON(response.json());
     }
 
     /**
-     * Generate timing ticks over a span using the loaded beatmap.
-     * Generate timing ticks over a span using the loaded beatmap.
+     * Return the runtime\'s single world, or null when no world has been created yet.
+     * @summary Return the runtime\'s single world, or null when no world has been created yet.
      */
-    protected async _timingTicksRaw(requestParameters: ApiGeneratorAPITimingTicksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimingTicksResult>> {
-        const requestOptions = await this._timingTicksRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimingTicksResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Generate timing ticks over a span using the loaded beatmap.
-     * Generate timing ticks over a span using the loaded beatmap.
-     */
-    async timingTicks(timingTickSpanRequest: TimingTickSpanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimingTicksResult> {
-        const response = await this._timingTicksRaw({ timingTickSpanRequest: timingTickSpanRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for world without sending the request
-     */
-    protected async _worldRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/runtime/Generator.world`;
-
-        return {
-            path: urlPath,
+    world(
+        
+    ): OptionalWorldResult {
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Generator.world`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
-    }
-
-    /**
-     * Return the runtime\'s single world, or null when no world has been created yet.
-     * Return the runtime\'s single world, or null when no world has been created yet.
-     */
-    protected async _worldRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptionalWorldResult>> {
-        const requestOptions = await this._worldRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OptionalWorldResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the runtime\'s single world, or null when no world has been created yet.
-     * Return the runtime\'s single world, or null when no world has been created yet.
-     */
-    async world(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptionalWorldResult> {
-        const response = await this._worldRaw(initOverrides);
-        return await response.value();
+            headers: {
+                
+            },
+        });
+        return OptionalWorldResultFromJSON(response.json());
     }
 
 }

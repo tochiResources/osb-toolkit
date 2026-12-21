@@ -33,8 +33,9 @@ export interface QuaternionResult {
     value: Quaternion;
 }
 
+
 /**
- * Check if a given object implements the QuaternionResult interface.
+ * Type guard that checks whether `value` matches `QuaternionResult`.
  */
 export function instanceOfQuaternionResult(value: object): value is QuaternionResult {
     if (!('value' in value) || value['value'] === undefined) return false;

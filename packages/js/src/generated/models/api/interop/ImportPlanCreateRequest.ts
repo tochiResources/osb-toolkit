@@ -44,8 +44,9 @@ export interface ImportPlanCreateRequest {
     storyboard: Storyboard;
 }
 
+
 /**
- * Check if a given object implements the ImportPlanCreateRequest interface.
+ * Type guard that checks whether `value` matches `ImportPlanCreateRequest`.
  */
 export function instanceOfImportPlanCreateRequest(value: object): value is ImportPlanCreateRequest {
     if (!('storyboard' in value) || value['storyboard'] === undefined) return false;

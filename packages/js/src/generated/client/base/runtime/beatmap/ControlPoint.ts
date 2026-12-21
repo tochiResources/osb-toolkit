@@ -35,8 +35,8 @@ export abstract class ControlPoint implements Disposable {
      *
      * @returns The BPM for the control point
      */
-    async bpm(): Promise<number> {
-        return (await new ControlPointAPI(this.configuration).bpm({ controlPoint: this.value } as Parameters<ControlPointAPI['bpm']>[0])).value;
+    bpm(): number {
+        return new ControlPointAPI(this.configuration).bpm({ controlPoint: this.value } as Parameters<ControlPointAPI['bpm']>[0]).value;
     }
 
     /**
@@ -44,8 +44,8 @@ export abstract class ControlPoint implements Disposable {
      *
      * @returns Whether the control point is inherited
      */
-    async isInherited(): Promise<boolean> {
-        return (await new ControlPointAPI(this.configuration).isInherited({ controlPoint: this.value } as Parameters<ControlPointAPI['isInherited']>[0])).value;
+    isInherited(): boolean {
+        return new ControlPointAPI(this.configuration).isInherited({ controlPoint: this.value } as Parameters<ControlPointAPI['isInherited']>[0]).value;
     }
 
     /**
@@ -53,8 +53,8 @@ export abstract class ControlPoint implements Disposable {
      *
      * @returns Update the control point runtime value's fields and return it.
      */
-    async configure(options: ControlPointConfigureOptions): Promise<ControlPointRuntime> {
-        const value = await new ControlPointAPI(this.configuration).configure({ ...options, controlPoint: this.value } as Parameters<ControlPointAPI['configure']>[0]);
+    configure(options: ControlPointConfigureOptions): ControlPointRuntime {
+        const value = new ControlPointAPI(this.configuration).configure({ ...options, controlPoint: this.value } as Parameters<ControlPointAPI['configure']>[0]);
         return this.createValueClient('ControlPoint', value) as ControlPointRuntime;
     }
 }

@@ -45,8 +45,9 @@ export interface DiagnosticReport {
     warningCount: number;
 }
 
+
 /**
- * Check if a given object implements the DiagnosticReport interface.
+ * Type guard that checks whether `value` matches `DiagnosticReport`.
  */
 export function instanceOfDiagnosticReport(value: object): value is DiagnosticReport {
     if (!('diagnostics' in value) || value['diagnostics'] === undefined) return false;

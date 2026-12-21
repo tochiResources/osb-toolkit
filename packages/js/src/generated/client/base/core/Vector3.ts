@@ -26,7 +26,7 @@ export abstract class Vector3 {
      *
      * @returns Add two 3D vectors.
      */
-    static async add(a: Vector3Model, b: Vector3Model): Promise<Vector3Model>;
+    static add(a: Vector3Model, b: Vector3Model): Vector3Model;
     /**
      * Add two 3D vectors.
      *
@@ -34,7 +34,7 @@ export abstract class Vector3 {
      *
      * @returns Add two 3D vectors.
      */
-    static async add(options: Vector3AddOptions): Promise<Vector3Model>;
+    static add(options: Vector3AddOptions): Vector3Model;
     /**
      * Add two 3D vectors.
      *
@@ -42,7 +42,7 @@ export abstract class Vector3 {
      *
      * @returns Add two 3D vectors.
      */
-    static async add(...args: unknown[]): Promise<Vector3Model> {
+    static add(...args: unknown[]): Vector3Model {
         const options: Vector3AddOptions =
             args.length === 1 && isVector3AddOptions(args[0])
             ? args[0]
@@ -51,7 +51,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`add: unsupported arguments`);
               })();
-        return (await new Vector3API(this.configuration).add(options)).value;
+        return new Vector3API(this.configuration).add(options).value;
     }
 
     /**
@@ -62,7 +62,7 @@ export abstract class Vector3 {
      *
      * @returns Compute the cross product of two 3D vectors.
      */
-    static async cross(a: Vector3Model, b: Vector3Model): Promise<Vector3Model>;
+    static cross(a: Vector3Model, b: Vector3Model): Vector3Model;
     /**
      * Compute the cross product of two 3D vectors.
      *
@@ -70,7 +70,7 @@ export abstract class Vector3 {
      *
      * @returns Compute the cross product of two 3D vectors.
      */
-    static async cross(options: Vector3CrossOptions): Promise<Vector3Model>;
+    static cross(options: Vector3CrossOptions): Vector3Model;
     /**
      * Compute the cross product of two 3D vectors.
      *
@@ -78,7 +78,7 @@ export abstract class Vector3 {
      *
      * @returns Compute the cross product of two 3D vectors.
      */
-    static async cross(...args: unknown[]): Promise<Vector3Model> {
+    static cross(...args: unknown[]): Vector3Model {
         const options: Vector3CrossOptions =
             args.length === 1 && isVector3CrossOptions(args[0])
             ? args[0]
@@ -87,7 +87,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`cross: unsupported arguments`);
               })();
-        return (await new Vector3API(this.configuration).cross(options)).value;
+        return new Vector3API(this.configuration).cross(options).value;
     }
 
     /**
@@ -98,7 +98,7 @@ export abstract class Vector3 {
      *
      * @returns Compute the dot product of two 3D vectors.
      */
-    static async dot(a: Vector3Model, b: Vector3Model): Promise<Vector3Model>;
+    static dot(a: Vector3Model, b: Vector3Model): Vector3Model;
     /**
      * Compute the dot product of two 3D vectors.
      *
@@ -106,7 +106,7 @@ export abstract class Vector3 {
      *
      * @returns Compute the dot product of two 3D vectors.
      */
-    static async dot(options: Vector3DotOptions): Promise<Vector3Model>;
+    static dot(options: Vector3DotOptions): Vector3Model;
     /**
      * Compute the dot product of two 3D vectors.
      *
@@ -114,7 +114,7 @@ export abstract class Vector3 {
      *
      * @returns Compute the dot product of two 3D vectors.
      */
-    static async dot(...args: unknown[]): Promise<Vector3Model> {
+    static dot(...args: unknown[]): Vector3Model {
         const options: Vector3DotOptions =
             args.length === 1 && isVector3DotOptions(args[0])
             ? args[0]
@@ -123,7 +123,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`dot: unsupported arguments`);
               })();
-        return (await new Vector3API(this.configuration).dot(options)).value;
+        return new Vector3API(this.configuration).dot(options).value;
     }
 
     /**
@@ -133,7 +133,7 @@ export abstract class Vector3 {
      *
      * @returns Return the length of a 3D vector.
      */
-    static async length(value: Vector3Model): Promise<Vector3Model>;
+    static length(value: Vector3Model): Vector3Model;
     /**
      * Return the length of a 3D vector.
      *
@@ -141,7 +141,7 @@ export abstract class Vector3 {
      *
      * @returns Return the length of a 3D vector.
      */
-    static async length(options: Vector3LengthOptions): Promise<Vector3Model>;
+    static length(options: Vector3LengthOptions): Vector3Model;
     /**
      * Return the length of a 3D vector.
      *
@@ -149,7 +149,7 @@ export abstract class Vector3 {
      *
      * @returns Return the length of a 3D vector.
      */
-    static async length(...args: unknown[]): Promise<Vector3Model> {
+    static length(...args: unknown[]): Vector3Model {
         const options: Vector3LengthOptions =
             args.length === 1 && isVector3LengthOptions(args[0])
             ? args[0]
@@ -158,7 +158,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`length: unsupported arguments`);
               })();
-        return (await new Vector3API(this.configuration).length(options)).value;
+        return new Vector3API(this.configuration).length(options).value;
     }
 
     /**
@@ -170,7 +170,7 @@ export abstract class Vector3 {
      *
      * @returns Linearly interpolate between two 3D vectors.
      */
-    static async lerp(a: Vector3Model, b: Vector3Model, t: number): Promise<Vector3Model>;
+    static lerp(a: Vector3Model, b: Vector3Model, t: number): Vector3Model;
     /**
      * Linearly interpolate between two 3D vectors.
      *
@@ -178,7 +178,7 @@ export abstract class Vector3 {
      *
      * @returns Linearly interpolate between two 3D vectors.
      */
-    static async lerp(options: Vector3LerpOptions): Promise<Vector3Model>;
+    static lerp(options: Vector3LerpOptions): Vector3Model;
     /**
      * Linearly interpolate between two 3D vectors.
      *
@@ -186,7 +186,7 @@ export abstract class Vector3 {
      *
      * @returns Linearly interpolate between two 3D vectors.
      */
-    static async lerp(...args: unknown[]): Promise<Vector3Model> {
+    static lerp(...args: unknown[]): Vector3Model {
         const options: Vector3LerpOptions =
             args.length === 1 && isVector3LerpOptions(args[0])
             ? args[0]
@@ -195,7 +195,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`lerp: unsupported arguments`);
               })();
-        return (await new Vector3API(this.configuration).lerp(options)).value;
+        return new Vector3API(this.configuration).lerp(options).value;
     }
 
     /**
@@ -206,7 +206,7 @@ export abstract class Vector3 {
      *
      * @returns Multiply two 3D vectors component-wise.
      */
-    static async multiply(a: Vector3Model, b: Vector3Model): Promise<Vector3Model>;
+    static multiply(a: Vector3Model, b: Vector3Model): Vector3Model;
     /**
      * Multiply two 3D vectors component-wise.
      *
@@ -214,7 +214,7 @@ export abstract class Vector3 {
      *
      * @returns Multiply two 3D vectors component-wise.
      */
-    static async multiply(options: Vector3MultiplyOptions): Promise<Vector3Model>;
+    static multiply(options: Vector3MultiplyOptions): Vector3Model;
     /**
      * Multiply two 3D vectors component-wise.
      *
@@ -222,7 +222,7 @@ export abstract class Vector3 {
      *
      * @returns Multiply two 3D vectors component-wise.
      */
-    static async multiply(...args: unknown[]): Promise<Vector3Model> {
+    static multiply(...args: unknown[]): Vector3Model {
         const options: Vector3MultiplyOptions =
             args.length === 1 && isVector3MultiplyOptions(args[0])
             ? args[0]
@@ -231,7 +231,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`multiply: unsupported arguments`);
               })();
-        return (await new Vector3API(this.configuration).multiply(options)).value;
+        return new Vector3API(this.configuration).multiply(options).value;
     }
 
     /**
@@ -241,7 +241,7 @@ export abstract class Vector3 {
      *
      * @returns Negate a 3D vector.
      */
-    static async negate(value: Vector3Model): Promise<Vector3Model>;
+    static negate(value: Vector3Model): Vector3Model;
     /**
      * Negate a 3D vector.
      *
@@ -249,7 +249,7 @@ export abstract class Vector3 {
      *
      * @returns Negate a 3D vector.
      */
-    static async negate(options: Vector3NegateOptions): Promise<Vector3Model>;
+    static negate(options: Vector3NegateOptions): Vector3Model;
     /**
      * Negate a 3D vector.
      *
@@ -257,7 +257,7 @@ export abstract class Vector3 {
      *
      * @returns Negate a 3D vector.
      */
-    static async negate(...args: unknown[]): Promise<Vector3Model> {
+    static negate(...args: unknown[]): Vector3Model {
         const options: Vector3NegateOptions =
             args.length === 1 && isVector3NegateOptions(args[0])
             ? args[0]
@@ -266,7 +266,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`negate: unsupported arguments`);
               })();
-        return (await new Vector3API(this.configuration).negate(options)).value;
+        return new Vector3API(this.configuration).negate(options).value;
     }
 
     /**
@@ -276,7 +276,7 @@ export abstract class Vector3 {
      *
      * @returns Normalize a 3D vector to unit length.
      */
-    static async normalize(value: Vector3Model): Promise<Vector3Model>;
+    static normalize(value: Vector3Model): Vector3Model;
     /**
      * Normalize a 3D vector to unit length.
      *
@@ -284,7 +284,7 @@ export abstract class Vector3 {
      *
      * @returns Normalize a 3D vector to unit length.
      */
-    static async normalize(options: Vector3NormalizeOptions): Promise<Vector3Model>;
+    static normalize(options: Vector3NormalizeOptions): Vector3Model;
     /**
      * Normalize a 3D vector to unit length.
      *
@@ -292,7 +292,7 @@ export abstract class Vector3 {
      *
      * @returns Normalize a 3D vector to unit length.
      */
-    static async normalize(...args: unknown[]): Promise<Vector3Model> {
+    static normalize(...args: unknown[]): Vector3Model {
         const options: Vector3NormalizeOptions =
             args.length === 1 && isVector3NormalizeOptions(args[0])
             ? args[0]
@@ -301,7 +301,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`normalize: unsupported arguments`);
               })();
-        return (await new Vector3API(this.configuration).normalize(options)).value;
+        return new Vector3API(this.configuration).normalize(options).value;
     }
 
     /**
@@ -312,7 +312,7 @@ export abstract class Vector3 {
      *
      * @returns Scale a 3D vector by a scalar.
      */
-    static async scale(value: Vector3Model, factor: number): Promise<Vector3Model>;
+    static scale(value: Vector3Model, factor: number): Vector3Model;
     /**
      * Scale a 3D vector by a scalar.
      *
@@ -320,7 +320,7 @@ export abstract class Vector3 {
      *
      * @returns Scale a 3D vector by a scalar.
      */
-    static async scale(options: Vector3ScaleOptions): Promise<Vector3Model>;
+    static scale(options: Vector3ScaleOptions): Vector3Model;
     /**
      * Scale a 3D vector by a scalar.
      *
@@ -328,7 +328,7 @@ export abstract class Vector3 {
      *
      * @returns Scale a 3D vector by a scalar.
      */
-    static async scale(...args: unknown[]): Promise<Vector3Model> {
+    static scale(...args: unknown[]): Vector3Model {
         const options: Vector3ScaleOptions =
             args.length === 1 && isVector3ScaleOptions(args[0])
             ? args[0]
@@ -337,7 +337,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        return (await new Vector3API(this.configuration).scale(options)).value;
+        return new Vector3API(this.configuration).scale(options).value;
     }
 
     /**
@@ -348,7 +348,7 @@ export abstract class Vector3 {
      *
      * @returns Subtract two 3D vectors.
      */
-    static async subtract(a: Vector3Model, b: Vector3Model): Promise<Vector3Model>;
+    static subtract(a: Vector3Model, b: Vector3Model): Vector3Model;
     /**
      * Subtract two 3D vectors.
      *
@@ -356,7 +356,7 @@ export abstract class Vector3 {
      *
      * @returns Subtract two 3D vectors.
      */
-    static async subtract(options: Vector3SubtractOptions): Promise<Vector3Model>;
+    static subtract(options: Vector3SubtractOptions): Vector3Model;
     /**
      * Subtract two 3D vectors.
      *
@@ -364,7 +364,7 @@ export abstract class Vector3 {
      *
      * @returns Subtract two 3D vectors.
      */
-    static async subtract(...args: unknown[]): Promise<Vector3Model> {
+    static subtract(...args: unknown[]): Vector3Model {
         const options: Vector3SubtractOptions =
             args.length === 1 && isVector3SubtractOptions(args[0])
             ? args[0]
@@ -373,7 +373,7 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`subtract: unsupported arguments`);
               })();
-        return (await new Vector3API(this.configuration).subtract(options)).value;
+        return new Vector3API(this.configuration).subtract(options).value;
     }
 
     /**
@@ -383,7 +383,7 @@ export abstract class Vector3 {
      *
      * @returns Return the XY components of a 3D vector.
      */
-    static async xy(value: Vector3Model): Promise<Vector3Model>;
+    static xy(value: Vector3Model): Vector3Model;
     /**
      * Return the XY components of a 3D vector.
      *
@@ -391,7 +391,7 @@ export abstract class Vector3 {
      *
      * @returns Return the XY components of a 3D vector.
      */
-    static async xy(options: Vector3XyOptions): Promise<Vector3Model>;
+    static xy(options: Vector3XyOptions): Vector3Model;
     /**
      * Return the XY components of a 3D vector.
      *
@@ -399,7 +399,7 @@ export abstract class Vector3 {
      *
      * @returns Return the XY components of a 3D vector.
      */
-    static async xy(...args: unknown[]): Promise<Vector3Model> {
+    static xy(...args: unknown[]): Vector3Model {
         const options: Vector3XyOptions =
             args.length === 1 && isVector3XyOptions(args[0])
             ? args[0]
@@ -408,6 +408,6 @@ export abstract class Vector3 {
             : (() => {
                   throw new TypeError(`xy: unsupported arguments`);
               })();
-        return (await new Vector3API(this.configuration).xy(options)).value;
+        return new Vector3API(this.configuration).xy(options).value;
     }
 }

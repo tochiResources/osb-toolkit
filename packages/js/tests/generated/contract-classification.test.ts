@@ -126,8 +126,8 @@ describe('stateless and runtime contract classification', { timeout: SOURCE_SCAN
       'Camera3d',
     ]) {
       const name = `get${suffix}`;
-      expect(ts).toContain(`async ${name}(index: number):`);
-      expect(ts).toContain(`async ${name}(name: string):`);
+      expect(ts).toContain(`${name}(index: number):`);
+      expect(ts).toContain(`${name}(name: string):`);
       expect(ts).not.toContain(`${name}(options:`);
       expect(manifest).toContain(`operation: 'Generator.${name}'`);
       expect(manifest).not.toContain(`call: 'await sb.${name}(options)'`);
@@ -218,9 +218,9 @@ describe('stateless and runtime contract classification', { timeout: SOURCE_SCAN
     };
 
     expectMethods(tsClientFile('Generator', true), [
-      /async beginTransaction\(/,
-      /async commitTransaction\(/,
-      /async rollbackTransaction\(/,
+      /beginTransaction\(/,
+      /commitTransaction\(/,
+      /rollbackTransaction\(/,
     ]);
     expectMethods(csClientFile('Generator', true), [
       /public void BeginTransaction\(/,
@@ -323,8 +323,8 @@ describe('stateless and runtime contract classification', { timeout: SOURCE_SCAN
       "import type { Scene2d as Scene2dModel } from '../../../../models/scene/Scene2d';"
     );
     const tsObject2d = readFileSync(tsClientFile('Object2d', true), 'utf8');
-    expect(tsObject2d).toContain('async addChild(');
-    expect(tsObject2d).toContain('async addChildren(');
+    expect(tsObject2d).toContain('addChild(');
+    expect(tsObject2d).toContain('addChildren(');
     const cpp = cppClientSource();
     for (const name of [
       'Camera2d',
@@ -371,7 +371,8 @@ describe('stateless and runtime contract classification', { timeout: SOURCE_SCAN
       expect(baseFile).toContain(`export abstract class ${tag}`);
       expect(baseFile).toContain('abstract class');
       expect(baseFile).not.toContain('Disposable');
-      expect(baseFile).toContain('static async');
+      expect(baseFile).toContain('static ');
+      expect(baseFile).not.toContain('static async');
     }
     for (const tag of ['Layer', 'Group', 'Sprite', 'Animation', 'Sample', 'Audio']) {
       const file = readFileSync(tsClientFile(tag), 'utf8');
@@ -414,8 +415,8 @@ describe('stateless and runtime contract classification', { timeout: SOURCE_SCAN
     );
     const tsLine2d = readFileSync(tsClientFile('Line2d', true), 'utf8');
     expect(tsLine2d).toContain('export abstract class Line2d extends Sprite2dBase');
-    expect(tsLine2d).not.toContain('async addChild(');
-    expect(readFileSync(tsClientFile('Object2d', true), 'utf8')).toContain('async addChild(');
+    expect(tsLine2d).not.toContain('addChild(');
+    expect(readFileSync(tsClientFile('Object2d', true), 'utf8')).toContain('addChild(');
     expect(readFileSync(tsClientFile('Camera2d', true), 'utf8')).toContain(
       'export abstract class Camera2d extends Node2dBase'
     );

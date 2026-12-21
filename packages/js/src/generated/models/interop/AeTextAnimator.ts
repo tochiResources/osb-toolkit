@@ -42,8 +42,9 @@ export interface AeTextAnimator {
     selectors?: Array<AeTextSelector>;
 }
 
+
 /**
- * Check if a given object implements the AeTextAnimator interface.
+ * Type guard that checks whether `value` matches `AeTextAnimator`.
  */
 export function instanceOfAeTextAnimator(value: object): value is AeTextAnimator {
     return true;

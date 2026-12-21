@@ -57,8 +57,9 @@ export interface AeBrewScriptOptions {
     sourceNamespace?: string | null;
 }
 
+
 /**
- * Check if a given object implements the AeBrewScriptOptions interface.
+ * Type guard that checks whether `value` matches `AeBrewScriptOptions`.
  */
 export function instanceOfAeBrewScriptOptions(value: object): value is AeBrewScriptOptions {
     return true;

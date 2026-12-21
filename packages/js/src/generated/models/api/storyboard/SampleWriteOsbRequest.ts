@@ -41,8 +41,9 @@ export interface SampleWriteOsbRequest {
     sample: number;
 }
 
+
 /**
- * Check if a given object implements the SampleWriteOsbRequest interface.
+ * Type guard that checks whether `value` matches `SampleWriteOsbRequest`.
  */
 export function instanceOfSampleWriteOsbRequest(value: object): value is SampleWriteOsbRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

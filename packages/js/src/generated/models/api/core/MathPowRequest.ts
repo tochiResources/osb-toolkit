@@ -29,8 +29,9 @@ export interface MathPowRequest {
     b: number;
 }
 
+
 /**
- * Check if a given object implements the MathPowRequest interface.
+ * Type guard that checks whether `value` matches `MathPowRequest`.
  */
 export function instanceOfMathPowRequest(value: object): value is MathPowRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

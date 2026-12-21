@@ -83,8 +83,9 @@ export interface LayerAutopilotCursorCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the LayerAutopilotCursorCreateRequest interface.
+ * Type guard that checks whether `value` matches `LayerAutopilotCursorCreateRequest`.
  */
 export function instanceOfLayerAutopilotCursorCreateRequest(value: object): value is LayerAutopilotCursorCreateRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

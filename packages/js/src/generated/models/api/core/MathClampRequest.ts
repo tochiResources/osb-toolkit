@@ -33,8 +33,9 @@ export interface MathClampRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathClampRequest interface.
+ * Type guard that checks whether `value` matches `MathClampRequest`.
  */
 export function instanceOfMathClampRequest(value: object): value is MathClampRequest {
     if (!('max' in value) || value['max'] === undefined) return false;

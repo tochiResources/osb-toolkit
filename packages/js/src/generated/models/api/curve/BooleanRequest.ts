@@ -50,8 +50,9 @@ export interface BooleanRequest {
 
 
 
+
 /**
- * Check if a given object implements the BooleanRequest interface.
+ * Type guard that checks whether `value` matches `BooleanRequest`.
  */
 export function instanceOfBooleanRequest(value: object): value is BooleanRequest {
     if (!('clip' in value) || value['clip'] === undefined) return false;

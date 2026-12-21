@@ -47,7 +47,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async additiveEasingAt(time: number): Promise<number>;
+    additiveEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
      *
@@ -55,7 +55,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async additiveEasingAt(options: SpriteTimeOptions): Promise<number>;
+    additiveEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active additive command on the sprite at a time.
      *
@@ -63,7 +63,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async additiveEasingAt(...args: unknown[]): Promise<number> {
+    additiveEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -72,7 +72,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`additiveEasingAt: unsupported arguments`);
               })();
-        return (await this.api.additiveEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.additiveEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -82,7 +82,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async anchorEasingAt(time: number): Promise<number>;
+    anchorEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
      *
@@ -90,7 +90,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async anchorEasingAt(options: SpriteTimeOptions): Promise<number>;
+    anchorEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active anchor command on the sprite at a time.
      *
@@ -98,7 +98,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async anchorEasingAt(...args: unknown[]): Promise<number> {
+    anchorEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -107,7 +107,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`anchorEasingAt: unsupported arguments`);
               })();
-        return (await this.api.anchorEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.anchorEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -115,7 +115,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearAllCommands(): Promise<boolean>;
+    clearAllCommands(): boolean;
     /**
      * Remove all commands from the sprite and report whether any were cleared.
      *
@@ -123,7 +123,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearAllCommands(cleanCut: boolean | null): Promise<boolean>;
+    clearAllCommands(cleanCut: boolean | null): boolean;
     /**
      * Remove all commands from the sprite and report whether any were cleared.
      *
@@ -132,7 +132,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearAllCommands(cleanCut: boolean | null, options?: Omit<SpriteClearOptions, 'cleanCut'>): Promise<boolean>;
+    clearAllCommands(cleanCut: boolean | null, options?: Omit<SpriteClearOptions, 'cleanCut'>): boolean;
     /**
      * Remove all commands from the sprite and report whether any were cleared.
      *
@@ -140,7 +140,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearAllCommands(options: SpriteClearOptions): Promise<boolean>;
+    clearAllCommands(options: SpriteClearOptions): boolean;
     /**
      * Remove all commands from the sprite and report whether any were cleared.
      *
@@ -148,7 +148,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearAllCommands(...args: unknown[]): Promise<boolean> {
+    clearAllCommands(...args: unknown[]): boolean {
         const options: SpriteClearOptions =
             args.length === 1 && isSpriteClearOptions(args[0])
             ? args[0]
@@ -161,7 +161,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`clearAllCommands: unsupported arguments`);
               })();
-        return (await this.api.clearAllCommands({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.clearAllCommands({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -171,7 +171,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearCommands(kind: StoryboardCommandKind): Promise<boolean>;
+    clearCommands(kind: StoryboardCommandKind): boolean;
     /**
      * Clear sprite commands matching a kind, time range or selector.
      *
@@ -180,7 +180,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearCommands(kind: StoryboardCommandKind, options?: Omit<SpriteClearCommandsOptions, 'kind'>): Promise<boolean>;
+    clearCommands(kind: StoryboardCommandKind, options?: Omit<SpriteClearCommandsOptions, 'kind'>): boolean;
     /**
      * Clear sprite commands matching a kind, time range or selector.
      *
@@ -188,7 +188,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearCommands(options: SpriteClearCommandsOptions): Promise<boolean>;
+    clearCommands(options: SpriteClearCommandsOptions): boolean;
     /**
      * Clear sprite commands matching a kind, time range or selector.
      *
@@ -196,7 +196,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any commands were cleared
      */
-    async clearCommands(...args: unknown[]): Promise<boolean> {
+    clearCommands(...args: unknown[]): boolean {
         const options: SpriteClearCommandsOptions =
             args.length === 1 && isSpriteClearCommandsOptions(args[0])
             ? args[0]
@@ -207,7 +207,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`clearCommands: unsupported arguments`);
               })();
-        return (await this.api.clearCommands({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.clearCommands({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -217,7 +217,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async colorEasingAt(time: number): Promise<number>;
+    colorEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
      *
@@ -225,7 +225,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async colorEasingAt(options: SpriteTimeOptions): Promise<number>;
+    colorEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active color command on the sprite at a time.
      *
@@ -233,7 +233,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async colorEasingAt(...args: unknown[]): Promise<number> {
+    colorEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -242,7 +242,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`colorEasingAt: unsupported arguments`);
               })();
-        return (await this.api.colorEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.colorEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -252,7 +252,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async colorHsbEasingAt(time: number): Promise<number>;
+    colorHsbEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
      *
@@ -260,7 +260,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async colorHsbEasingAt(options: SpriteTimeOptions): Promise<number>;
+    colorHsbEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active colorHsb command on the sprite at a time.
      *
@@ -268,7 +268,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async colorHsbEasingAt(...args: unknown[]): Promise<number> {
+    colorHsbEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -277,7 +277,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`colorHsbEasingAt: unsupported arguments`);
               })();
-        return (await this.api.colorHsbEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.colorHsbEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -289,7 +289,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The command was appended to the sprite
      */
-    async command(kind: CommandRequestKind, time: number, value: CommandValue | null): Promise<void>;
+    command(kind: CommandRequestKind, time: number, value: CommandValue | null): void;
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
@@ -301,7 +301,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The command was appended to the sprite
      */
-    async command(kind: CommandRequestKind, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): Promise<void>;
+    command(kind: CommandRequestKind, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): void;
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
@@ -314,7 +314,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The command was appended to the sprite
      */
-    async command(kind: CommandRequestKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): Promise<void>;
+    command(kind: CommandRequestKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): void;
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
@@ -328,7 +328,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The command was appended to the sprite
      */
-    async command(kind: CommandRequestKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null, options?: Omit<CommandOptions, 'kind' | 'easing' | 'startTime' | 'endTime' | 'start' | 'end'>): Promise<void>;
+    command(kind: CommandRequestKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null, options?: Omit<CommandOptions, 'kind' | 'easing' | 'startTime' | 'endTime' | 'start' | 'end'>): void;
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
@@ -336,7 +336,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The command was appended to the sprite
      */
-    async command(options: CommandOptions): Promise<void>;
+    command(options: CommandOptions): void;
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
@@ -344,7 +344,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The command was appended to the sprite
      */
-    async command(...args: unknown[]): Promise<void> {
+    command(...args: unknown[]): void {
         const options: CommandOptions =
             args.length === 1 && isCommandOptions(args[0])
             ? args[0]
@@ -359,7 +359,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`command: unsupported arguments`);
               })();
-        await this.api.command(({ layer: this.layer, sprite: this.sprite, ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<SpriteAPI['command']>[0]);
+        this.api.command(({ layer: this.layer, sprite: this.sprite, ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<SpriteAPI['command']>[0]);
     }
 
     /**
@@ -367,7 +367,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite's command counts, costs, bounds and diagnostics
      */
-    async commandStats(): Promise<SpriteCommandStats> {
+    commandStats(): SpriteCommandStats {
         return this.api.commandStats({ layer: this.layer, sprite: this.sprite });
     }
 
@@ -376,7 +376,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite's commands, loops and triggers
      */
-    async commands(): Promise<SpriteCommandsResult> {
+    commands(): SpriteCommandsResult {
         return this.api.commands({ layer: this.layer, sprite: this.sprite });
     }
 
@@ -385,7 +385,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The configured sprite information
      */
-    async configure(options: SpriteConfigureOptions): Promise<SpriteInfo> {
+    configure(options: SpriteConfigureOptions): SpriteInfo {
         return this.api.configure({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
@@ -394,8 +394,8 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The active loop or trigger group was closed
      */
-    async endGroup(): Promise<void> {
-        await this.api.endGroup({ layer: this.layer, sprite: this.sprite });
+    endGroup(): void {
+        this.api.endGroup({ layer: this.layer, sprite: this.sprite });
     }
 
     /**
@@ -405,7 +405,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async fadeEasingAt(time: number): Promise<number>;
+    fadeEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
      *
@@ -413,7 +413,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async fadeEasingAt(options: SpriteTimeOptions): Promise<number>;
+    fadeEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active fade command on the sprite at a time.
      *
@@ -421,7 +421,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async fadeEasingAt(...args: unknown[]): Promise<number> {
+    fadeEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -430,7 +430,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`fadeEasingAt: unsupported arguments`);
               })();
-        return (await this.api.fadeEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.fadeEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -440,7 +440,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async flipHEasingAt(time: number): Promise<number>;
+    flipHEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
      *
@@ -448,7 +448,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async flipHEasingAt(options: SpriteTimeOptions): Promise<number>;
+    flipHEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active flipH command on the sprite at a time.
      *
@@ -456,7 +456,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async flipHEasingAt(...args: unknown[]): Promise<number> {
+    flipHEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -465,7 +465,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`flipHEasingAt: unsupported arguments`);
               })();
-        return (await this.api.flipHEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.flipHEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -475,7 +475,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async flipVEasingAt(time: number): Promise<number>;
+    flipVEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
      *
@@ -483,7 +483,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async flipVEasingAt(options: SpriteTimeOptions): Promise<number>;
+    flipVEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active flipV command on the sprite at a time.
      *
@@ -491,7 +491,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async flipVEasingAt(...args: unknown[]): Promise<number> {
+    flipVEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -500,7 +500,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`flipVEasingAt: unsupported arguments`);
               })();
-        return (await this.api.flipVEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.flipVEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -511,7 +511,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether the sprite's sampled bounds intersect the screen
      */
-    async inScreenBounds(time: number, size: Vector2): Promise<boolean>;
+    inScreenBounds(time: number, size: Vector2): boolean;
     /**
      * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
@@ -521,7 +521,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether the sprite's sampled bounds intersect the screen
      */
-    async inScreenBounds(time: number, size: Vector2, options?: Omit<SpriteBoundsOptions, 'time' | 'size'>): Promise<boolean>;
+    inScreenBounds(time: number, size: Vector2, options?: Omit<SpriteBoundsOptions, 'time' | 'size'>): boolean;
     /**
      * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
@@ -529,7 +529,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether the sprite's sampled bounds intersect the screen
      */
-    async inScreenBounds(options: SpriteBoundsOptions): Promise<boolean>;
+    inScreenBounds(options: SpriteBoundsOptions): boolean;
     /**
      * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
@@ -537,7 +537,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether the sprite's sampled bounds intersect the screen
      */
-    async inScreenBounds(...args: unknown[]): Promise<boolean> {
+    inScreenBounds(...args: unknown[]): boolean {
         const options: SpriteBoundsOptions =
             args.length === 1 && isSpriteBoundsOptions(args[0])
             ? args[0]
@@ -548,7 +548,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`inScreenBounds: unsupported arguments`);
               })();
-        return (await this.api.inScreenBounds({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.inScreenBounds({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -556,7 +556,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite's initial state
      */
-    async info(): Promise<SpriteInfo> {
+    info(): SpriteInfo {
         return this.api.info({ layer: this.layer, sprite: this.sprite });
     }
 
@@ -567,7 +567,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any command is active at the time
      */
-    async isActive(time: number): Promise<boolean>;
+    isActive(time: number): boolean;
     /**
      * Return whether any sprite command is active at the requested time.
      *
@@ -575,7 +575,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any command is active at the time
      */
-    async isActive(options: SpriteTimeOptions): Promise<boolean>;
+    isActive(options: SpriteTimeOptions): boolean;
     /**
      * Return whether any sprite command is active at the requested time.
      *
@@ -583,7 +583,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns Whether any command is active at the time
      */
-    async isActive(...args: unknown[]): Promise<boolean> {
+    isActive(...args: unknown[]): boolean {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -592,7 +592,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`isActive: unsupported arguments`);
               })();
-        return (await this.api.isActive({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.isActive({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -602,7 +602,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async moveEasingAt(time: number): Promise<number>;
+    moveEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
      *
@@ -610,7 +610,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async moveEasingAt(options: SpriteTimeOptions): Promise<number>;
+    moveEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active move command on the sprite at a time.
      *
@@ -618,7 +618,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async moveEasingAt(...args: unknown[]): Promise<number> {
+    moveEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -627,7 +627,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`moveEasingAt: unsupported arguments`);
               })();
-        return (await this.api.moveEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.moveEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -637,7 +637,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async moveXEasingAt(time: number): Promise<number>;
+    moveXEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
      *
@@ -645,7 +645,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async moveXEasingAt(options: SpriteTimeOptions): Promise<number>;
+    moveXEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active moveX command on the sprite at a time.
      *
@@ -653,7 +653,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async moveXEasingAt(...args: unknown[]): Promise<number> {
+    moveXEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -662,7 +662,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`moveXEasingAt: unsupported arguments`);
               })();
-        return (await this.api.moveXEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.moveXEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -672,7 +672,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async moveYEasingAt(time: number): Promise<number>;
+    moveYEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
      *
@@ -680,7 +680,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async moveYEasingAt(options: SpriteTimeOptions): Promise<number>;
+    moveYEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active moveY command on the sprite at a time.
      *
@@ -688,7 +688,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async moveYEasingAt(...args: unknown[]): Promise<number> {
+    moveYEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -697,7 +697,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`moveYEasingAt: unsupported arguments`);
               })();
-        return (await this.api.moveYEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.moveYEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -707,7 +707,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async parameterEasingAt(time: number): Promise<number>;
+    parameterEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
      *
@@ -715,7 +715,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async parameterEasingAt(options: SpriteTimeOptions): Promise<number>;
+    parameterEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active parameter command on the sprite at a time.
      *
@@ -723,7 +723,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async parameterEasingAt(...args: unknown[]): Promise<number> {
+    parameterEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -732,7 +732,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`parameterEasingAt: unsupported arguments`);
               })();
-        return (await this.api.parameterEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.parameterEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -742,7 +742,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async rotateEasingAt(time: number): Promise<number>;
+    rotateEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
      *
@@ -750,7 +750,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async rotateEasingAt(options: SpriteTimeOptions): Promise<number>;
+    rotateEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active rotate command on the sprite at a time.
      *
@@ -758,7 +758,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async rotateEasingAt(...args: unknown[]): Promise<number> {
+    rotateEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -767,7 +767,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`rotateEasingAt: unsupported arguments`);
               })();
-        return (await this.api.rotateEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.rotateEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -777,7 +777,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async scaleEasingAt(time: number): Promise<number>;
+    scaleEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
      *
@@ -785,7 +785,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async scaleEasingAt(options: SpriteTimeOptions): Promise<number>;
+    scaleEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scale command on the sprite at a time.
      *
@@ -793,7 +793,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async scaleEasingAt(...args: unknown[]): Promise<number> {
+    scaleEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -802,7 +802,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`scaleEasingAt: unsupported arguments`);
               })();
-        return (await this.api.scaleEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.scaleEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -812,7 +812,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async scaleVecEasingAt(time: number): Promise<number>;
+    scaleVecEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
      *
@@ -820,7 +820,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async scaleVecEasingAt(options: SpriteTimeOptions): Promise<number>;
+    scaleVecEasingAt(options: SpriteTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scaleVec command on the sprite at a time.
      *
@@ -828,7 +828,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The eased normalized progress at the requested time
      */
-    async scaleVecEasingAt(...args: unknown[]): Promise<number> {
+    scaleVecEasingAt(...args: unknown[]): number {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -837,7 +837,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`scaleVecEasingAt: unsupported arguments`);
               })();
-        return (await this.api.scaleVecEasingAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.scaleVecEasingAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
@@ -847,7 +847,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite excluded flag was updated
      */
-    async setExclude(exclude: boolean): Promise<void>;
+    setExclude(exclude: boolean): void;
     /**
      * Set whether the sprite is excluded from storyboard output.
      *
@@ -855,7 +855,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite excluded flag was updated
      */
-    async setExclude(options: SpriteExcludeOptions): Promise<void>;
+    setExclude(options: SpriteExcludeOptions): void;
     /**
      * Set whether the sprite is excluded from storyboard output.
      *
@@ -863,7 +863,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite excluded flag was updated
      */
-    async setExclude(...args: unknown[]): Promise<void> {
+    setExclude(...args: unknown[]): void {
         const options: SpriteExcludeOptions =
             args.length === 1 && isSpriteExcludeOptions(args[0])
             ? args[0]
@@ -872,7 +872,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`setExclude: unsupported arguments`);
               })();
-        await this.api.setExclude({ layer: this.layer, sprite: this.sprite, ...options });
+        this.api.setExclude({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -880,7 +880,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The updated sprite state
      */
-    async setInitialState(): Promise<SpriteInfo>;
+    setInitialState(): SpriteInfo;
     /**
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
@@ -888,7 +888,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The updated sprite state
      */
-    async setInitialState(additive: boolean | null): Promise<SpriteInfo>;
+    setInitialState(additive: boolean | null): SpriteInfo;
     /**
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
@@ -897,7 +897,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The updated sprite state
      */
-    async setInitialState(additive: boolean | null, options?: Omit<SpriteInitialStateOptions, 'additive'>): Promise<SpriteInfo>;
+    setInitialState(additive: boolean | null, options?: Omit<SpriteInitialStateOptions, 'additive'>): SpriteInfo;
     /**
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
@@ -905,7 +905,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The updated sprite state
      */
-    async setInitialState(options: SpriteInitialStateOptions): Promise<SpriteInfo>;
+    setInitialState(options: SpriteInitialStateOptions): SpriteInfo;
     /**
      * Update the sprite's initial texture, origin, position, transform or flags.
      *
@@ -913,7 +913,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The updated sprite state
      */
-    async setInitialState(...args: unknown[]): Promise<SpriteInfo> {
+    setInitialState(...args: unknown[]): SpriteInfo {
         const options: SpriteInitialStateOptions =
             args.length === 1 && isSpriteInitialStateOptions(args[0])
             ? args[0]
@@ -936,7 +936,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite display name was updated
      */
-    async setName(name: string): Promise<void>;
+    setName(name: string): void;
     /**
      * Set the sprite's display name.
      *
@@ -944,7 +944,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite display name was updated
      */
-    async setName(options: SpriteNameOptions): Promise<void>;
+    setName(options: SpriteNameOptions): void;
     /**
      * Set the sprite's display name.
      *
@@ -952,7 +952,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite display name was updated
      */
-    async setName(...args: unknown[]): Promise<void> {
+    setName(...args: unknown[]): void {
         const options: SpriteNameOptions =
             args.length === 1 && isSpriteNameOptions(args[0])
             ? args[0]
@@ -961,7 +961,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`setName: unsupported arguments`);
               })();
-        await this.api.setName({ layer: this.layer, sprite: this.sprite, ...options });
+        this.api.setName({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -972,7 +972,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The loop group was started on the sprite
      */
-    async startLoopGroup(startTime: number, count: number): Promise<void>;
+    startLoopGroup(startTime: number, count: number): void;
     /**
      * Start a loop command group on the sprite with a count and start time.
      *
@@ -980,7 +980,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The loop group was started on the sprite
      */
-    async startLoopGroup(options: StartLoopGroupOptions): Promise<void>;
+    startLoopGroup(options: StartLoopGroupOptions): void;
     /**
      * Start a loop command group on the sprite with a count and start time.
      *
@@ -988,7 +988,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The loop group was started on the sprite
      */
-    async startLoopGroup(...args: unknown[]): Promise<void> {
+    startLoopGroup(...args: unknown[]): void {
         const options: StartLoopGroupOptions =
             args.length === 1 && isStartLoopGroupOptions(args[0])
             ? args[0]
@@ -997,7 +997,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`startLoopGroup: unsupported arguments`);
               })();
-        await this.api.startLoopGroup({ layer: this.layer, sprite: this.sprite, ...options });
+        this.api.startLoopGroup({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -1010,7 +1010,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The trigger group was started on the sprite
      */
-    async startTriggerGroup(name: string, startTime: number, endTime: number, group: number): Promise<void>;
+    startTriggerGroup(name: string, startTime: number, endTime: number, group: number): void;
     /**
      * Start a trigger command group on the sprite with a name, time span and group id.
      *
@@ -1018,7 +1018,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The trigger group was started on the sprite
      */
-    async startTriggerGroup(options: StartTriggerGroupOptions): Promise<void>;
+    startTriggerGroup(options: StartTriggerGroupOptions): void;
     /**
      * Start a trigger command group on the sprite with a name, time span and group id.
      *
@@ -1026,7 +1026,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The trigger group was started on the sprite
      */
-    async startTriggerGroup(...args: unknown[]): Promise<void> {
+    startTriggerGroup(...args: unknown[]): void {
         const options: StartTriggerGroupOptions =
             args.length === 1 && isStartTriggerGroupOptions(args[0])
             ? args[0]
@@ -1035,7 +1035,7 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`startTriggerGroup: unsupported arguments`);
               })();
-        await this.api.startTriggerGroup({ layer: this.layer, sprite: this.sprite, ...options });
+        this.api.startTriggerGroup({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**
@@ -1045,7 +1045,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sampled sprite state
      */
-    async stateAt(time: number): Promise<SpriteState>;
+    stateAt(time: number): SpriteState;
     /**
      * Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
      *
@@ -1053,7 +1053,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sampled sprite state
      */
-    async stateAt(options: SpriteTimeOptions): Promise<SpriteState>;
+    stateAt(options: SpriteTimeOptions): SpriteState;
     /**
      * Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
      *
@@ -1061,7 +1061,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sampled sprite state
      */
-    async stateAt(...args: unknown[]): Promise<SpriteState> {
+    stateAt(...args: unknown[]): SpriteState {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -1081,7 +1081,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The handle of the sprite showing the new texture
      */
-    async switchTexture(time: number, texturePath: string): Promise<Handle>;
+    switchTexture(time: number, texturePath: string): Handle;
     /**
      * Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
      *
@@ -1091,7 +1091,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The handle of the sprite showing the new texture
      */
-    async switchTexture(time: number, texturePath: string, overlap: number): Promise<Handle>;
+    switchTexture(time: number, texturePath: string, overlap: number): Handle;
     /**
      * Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
      *
@@ -1099,7 +1099,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The handle of the sprite showing the new texture
      */
-    async switchTexture(options: SpriteSwitchTextureOptions): Promise<Handle>;
+    switchTexture(options: SpriteSwitchTextureOptions): Handle;
     /**
      * Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).
      *
@@ -1107,7 +1107,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The handle of the sprite showing the new texture
      */
-    async switchTexture(...args: unknown[]): Promise<Handle> {
+    switchTexture(...args: unknown[]): Handle {
         const options: SpriteSwitchTextureOptions =
             args.length === 1 && isSpriteSwitchTextureOptions(args[0])
             ? args[0]
@@ -1126,7 +1126,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite's command time span
      */
-    async timeRange(): Promise<TimeRangeResult> {
+    timeRange(): TimeRangeResult {
         return this.api.timeRange({ layer: this.layer, sprite: this.sprite });
     }
 
@@ -1135,7 +1135,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite's `.osb` text
      */
-    async writeOsb(): Promise<string>;
+    writeOsb(): string;
     /**
      * Write the sprite as .osb text using optional writer settings.
      *
@@ -1143,7 +1143,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite's `.osb` text
      */
-    async writeOsb(exportSettings: ExportSettings | null): Promise<string>;
+    writeOsb(exportSettings: ExportSettings | null): string;
     /**
      * Write the sprite as .osb text using optional writer settings.
      *
@@ -1151,7 +1151,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite's `.osb` text
      */
-    async writeOsb(options: SpriteWriteOsbOptions): Promise<string>;
+    writeOsb(options: SpriteWriteOsbOptions): string;
     /**
      * Write the sprite as .osb text using optional writer settings.
      *
@@ -1159,7 +1159,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite's `.osb` text
      */
-    async writeOsb(...args: unknown[]): Promise<string> {
+    writeOsb(...args: unknown[]): string {
         const options: SpriteWriteOsbOptions =
             args.length === 1 && isSpriteWriteOsbOptions(args[0])
             ? args[0]
@@ -1170,424 +1170,424 @@ export abstract class Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`writeOsb: unsupported arguments`);
               })();
-        return (await this.api.writeOsb({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.api.writeOsb({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
-    async moveX(easing: CommandEasing, startTime: number, endTime: number, startX: number, endX: number): Promise<void>;
+    moveX(easing: CommandEasing, startTime: number, endTime: number, startX: number, endX: number): void;
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
-    async moveX(startTime: number, endTime: number, startX: number, endX: number): Promise<void>;
+    moveX(startTime: number, endTime: number, startX: number, endX: number): void;
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
-    async moveX(time: number, x: number): Promise<void>;
+    moveX(time: number, x: number): void;
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
-    async moveX(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+    moveX(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'moveX', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
+            this.command({ kind: 'moveX', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'moveX', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
+            this.command({ kind: 'moveX', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
-            await this.command({ kind: 'moveX', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
+            this.command({ kind: 'moveX', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
         }
     }
 
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
-    async moveY(easing: CommandEasing, startTime: number, endTime: number, startY: number, endY: number): Promise<void>;
+    moveY(easing: CommandEasing, startTime: number, endTime: number, startY: number, endY: number): void;
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
-    async moveY(startTime: number, endTime: number, startY: number, endY: number): Promise<void>;
+    moveY(startTime: number, endTime: number, startY: number, endY: number): void;
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
-    async moveY(time: number, y: number): Promise<void>;
+    moveY(time: number, y: number): void;
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
-    async moveY(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+    moveY(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'moveY', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
+            this.command({ kind: 'moveY', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'moveY', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
+            this.command({ kind: 'moveY', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
-            await this.command({ kind: 'moveY', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
+            this.command({ kind: 'moveY', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
         }
     }
 
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scale(easing: CommandEasing, startTime: number, endTime: number, startScale: number, endScale: number): Promise<void>;
+    scale(easing: CommandEasing, startTime: number, endTime: number, startScale: number, endScale: number): void;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scale(startTime: number, endTime: number, startScale: number, endScale: number): Promise<void>;
+    scale(startTime: number, endTime: number, startScale: number, endScale: number): void;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scale(time: number, scale: number): Promise<void>;
+    scale(time: number, scale: number): void;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scale(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+    scale(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'scale', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
+            this.command({ kind: 'scale', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'scale', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
+            this.command({ kind: 'scale', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
-            await this.command({ kind: 'scale', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
+            this.command({ kind: 'scale', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
         }
     }
 
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleX(easing: CommandEasing, startTime: number, endTime: number, startScaleX: number, endScaleX: number): Promise<void>;
+    scaleX(easing: CommandEasing, startTime: number, endTime: number, startScaleX: number, endScaleX: number): void;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleX(startTime: number, endTime: number, startScaleX: number, endScaleX: number): Promise<void>;
+    scaleX(startTime: number, endTime: number, startScaleX: number, endScaleX: number): void;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleX(time: number, scaleX: number): Promise<void>;
+    scaleX(time: number, scaleX: number): void;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleX(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+    scaleX(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'scale', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
+            this.command({ kind: 'scale', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'scale', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
+            this.command({ kind: 'scale', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
-            await this.command({ kind: 'scale', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
+            this.command({ kind: 'scale', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
         }
     }
 
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleY(easing: CommandEasing, startTime: number, endTime: number, startScaleY: number, endScaleY: number): Promise<void>;
+    scaleY(easing: CommandEasing, startTime: number, endTime: number, startScaleY: number, endScaleY: number): void;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleY(startTime: number, endTime: number, startScaleY: number, endScaleY: number): Promise<void>;
+    scaleY(startTime: number, endTime: number, startScaleY: number, endScaleY: number): void;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleY(time: number, scaleY: number): Promise<void>;
+    scaleY(time: number, scaleY: number): void;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scaleY(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+    scaleY(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'scale', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
+            this.command({ kind: 'scale', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'scale', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
+            this.command({ kind: 'scale', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
-            await this.command({ kind: 'scale', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
+            this.command({ kind: 'scale', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
         }
     }
 
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotate(easing: CommandEasing, startTime: number, endTime: number, startRotation: number, endRotation: number): Promise<void>;
+    rotate(easing: CommandEasing, startTime: number, endTime: number, startRotation: number, endRotation: number): void;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotate(startTime: number, endTime: number, startRotation: number, endRotation: number): Promise<void>;
+    rotate(startTime: number, endTime: number, startRotation: number, endRotation: number): void;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotate(time: number, rotation: number): Promise<void>;
+    rotate(time: number, rotation: number): void;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotate(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+    rotate(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'rotate', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
+            this.command({ kind: 'rotate', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'rotate', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
+            this.command({ kind: 'rotate', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
-            await this.command({ kind: 'rotate', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
+            this.command({ kind: 'rotate', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
         }
     }
 
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateX(easing: CommandEasing, startTime: number, endTime: number, startRotationX: number, endRotationX: number): Promise<void>;
+    rotateX(easing: CommandEasing, startTime: number, endTime: number, startRotationX: number, endRotationX: number): void;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateX(startTime: number, endTime: number, startRotationX: number, endRotationX: number): Promise<void>;
+    rotateX(startTime: number, endTime: number, startRotationX: number, endRotationX: number): void;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateX(time: number, rotationX: number): Promise<void>;
+    rotateX(time: number, rotationX: number): void;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateX(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+    rotateX(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'rotate', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
+            this.command({ kind: 'rotate', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'rotate', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
+            this.command({ kind: 'rotate', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
-            await this.command({ kind: 'rotate', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
+            this.command({ kind: 'rotate', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
         }
     }
 
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateY(easing: CommandEasing, startTime: number, endTime: number, startRotationY: number, endRotationY: number): Promise<void>;
+    rotateY(easing: CommandEasing, startTime: number, endTime: number, startRotationY: number, endRotationY: number): void;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateY(startTime: number, endTime: number, startRotationY: number, endRotationY: number): Promise<void>;
+    rotateY(startTime: number, endTime: number, startRotationY: number, endRotationY: number): void;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateY(time: number, rotationY: number): Promise<void>;
+    rotateY(time: number, rotationY: number): void;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotateY(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+    rotateY(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'rotate', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
+            this.command({ kind: 'rotate', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'rotate', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
+            this.command({ kind: 'rotate', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
-            await this.command({ kind: 'rotate', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
+            this.command({ kind: 'rotate', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
         }
     }
 
     /**
      * Adds a `fade` command with scalar start/end values.
      */
-    async fade(easing: CommandEasing, startTime: number, endTime: number, startFade: number, endFade: number): Promise<void>;
+    fade(easing: CommandEasing, startTime: number, endTime: number, startFade: number, endFade: number): void;
     /**
      * Adds a `fade` command with scalar start/end values.
      */
-    async fade(startTime: number, endTime: number, startFade: number, endFade: number): Promise<void>;
+    fade(startTime: number, endTime: number, startFade: number, endFade: number): void;
     /**
      * Adds a `fade` command with scalar start/end values.
      */
-    async fade(time: number, fade: number): Promise<void>;
+    fade(time: number, fade: number): void;
     /**
      * Adds a `fade` command with scalar start/end values.
      */
-    async fade(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+    fade(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'fade', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
+            this.command({ kind: 'fade', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'fade', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
+            this.command({ kind: 'fade', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
-            await this.command({ kind: 'fade', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
+            this.command({ kind: 'fade', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
         }
     }
 
     /**
      * Adds a `move` command with vector start/end values.
      */
-    async move(easing: CommandEasing, startTime: number, endTime: number, startPosition: { x: number; y: number }, endPosition: { x: number; y: number }): Promise<void>;
+    move(easing: CommandEasing, startTime: number, endTime: number, startPosition: { x: number; y: number }, endPosition: { x: number; y: number }): void;
     /**
      * Adds a `move` command with vector start/end values.
      */
-    async move(startTime: number, endTime: number, startPosition: { x: number; y: number }, endPosition: { x: number; y: number }): Promise<void>;
+    move(startTime: number, endTime: number, startPosition: { x: number; y: number }, endPosition: { x: number; y: number }): void;
     /**
      * Adds a `move` command with vector start/end values.
      */
-    async move(time: number, position: { x: number; y: number }): Promise<void>;
+    move(time: number, position: { x: number; y: number }): void;
     /**
      * Adds a `move` command with vector start/end values.
      */
-    async move(a: CommandEasing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): Promise<void> {
+    move(a: CommandEasing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'move', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'vector2', value: d as { x: number; y: number } }, end: { kind: 'vector2', value: e as { x: number; y: number } } });
+            this.command({ kind: 'move', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'vector2', value: d as { x: number; y: number } }, end: { kind: 'vector2', value: e as { x: number; y: number } } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'move', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'vector2', value: c as { x: number; y: number } }, end: { kind: 'vector2', value: d as { x: number; y: number } } });
+            this.command({ kind: 'move', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'vector2', value: c as { x: number; y: number } }, end: { kind: 'vector2', value: d as { x: number; y: number } } });
         } else {
-            await this.command({ kind: 'move', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: b as { x: number; y: number } }, end: { kind: 'vector2', value: b as { x: number; y: number } } });
+            this.command({ kind: 'move', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: b as { x: number; y: number } }, end: { kind: 'vector2', value: b as { x: number; y: number } } });
         }
     }
 
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
-    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, startScale: { x: number; y: number }, endScale: { x: number; y: number }): Promise<void>;
+    scaleVec(easing: CommandEasing, startTime: number, endTime: number, startScale: { x: number; y: number }, endScale: { x: number; y: number }): void;
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
-    async scaleVec(startTime: number, endTime: number, startScale: { x: number; y: number }, endScale: { x: number; y: number }): Promise<void>;
+    scaleVec(startTime: number, endTime: number, startScale: { x: number; y: number }, endScale: { x: number; y: number }): void;
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
-    async scaleVec(time: number, scale: { x: number; y: number }): Promise<void>;
+    scaleVec(time: number, scale: { x: number; y: number }): void;
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
-    async scaleVec(a: CommandEasing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): Promise<void> {
+    scaleVec(a: CommandEasing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'scaleVec', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'vector2', value: d as { x: number; y: number } }, end: { kind: 'vector2', value: e as { x: number; y: number } } });
+            this.command({ kind: 'scaleVec', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'vector2', value: d as { x: number; y: number } }, end: { kind: 'vector2', value: e as { x: number; y: number } } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'scaleVec', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'vector2', value: c as { x: number; y: number } }, end: { kind: 'vector2', value: d as { x: number; y: number } } });
+            this.command({ kind: 'scaleVec', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'vector2', value: c as { x: number; y: number } }, end: { kind: 'vector2', value: d as { x: number; y: number } } });
         } else {
-            await this.command({ kind: 'scaleVec', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: b as { x: number; y: number } }, end: { kind: 'vector2', value: b as { x: number; y: number } } });
+            this.command({ kind: 'scaleVec', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: b as { x: number; y: number } }, end: { kind: 'vector2', value: b as { x: number; y: number } } });
         }
     }
 
     /**
      * Adds a `anchor` command on the X axis.
      */
-    async anchorX(easing: CommandEasing, startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): Promise<void>;
+    anchorX(easing: CommandEasing, startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): void;
     /**
      * Adds a `anchor` command on the X axis.
      */
-    async anchorX(startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): Promise<void>;
+    anchorX(startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): void;
     /**
      * Adds a `anchor` command on the X axis.
      */
-    async anchorX(time: number, anchorX: number): Promise<void>;
+    anchorX(time: number, anchorX: number): void;
     /**
      * Adds a `anchor` command on the X axis.
      */
-    async anchorX(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+    anchorX(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): void {
         const point = (v: number) => ({ x: v, y: 0 });
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'anchor', easing: normalizeCommandEasing(a), startTime: b, endTime: c ?? b, start: { kind: 'vector2', value: point(d as number) }, end: { kind: 'vector2', value: point(e as number) } });
+            this.command({ kind: 'anchor', easing: normalizeCommandEasing(a), startTime: b, endTime: c ?? b, start: { kind: 'vector2', value: point(d as number) }, end: { kind: 'vector2', value: point(e as number) } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'anchor', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'vector2', value: point(c as number) }, end: { kind: 'vector2', value: point(d as number) } });
+            this.command({ kind: 'anchor', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'vector2', value: point(c as number) }, end: { kind: 'vector2', value: point(d as number) } });
         } else {
-            await this.command({ kind: 'anchor', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: point(b as number) }, end: { kind: 'vector2', value: point(b as number) } });
+            this.command({ kind: 'anchor', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: point(b as number) }, end: { kind: 'vector2', value: point(b as number) } });
         }
     }
 
     /**
      * Adds a `anchor` command on the Y axis.
      */
-    async anchorY(easing: CommandEasing, startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): Promise<void>;
+    anchorY(easing: CommandEasing, startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): void;
     /**
      * Adds a `anchor` command on the Y axis.
      */
-    async anchorY(startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): Promise<void>;
+    anchorY(startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): void;
     /**
      * Adds a `anchor` command on the Y axis.
      */
-    async anchorY(time: number, anchorY: number): Promise<void>;
+    anchorY(time: number, anchorY: number): void;
     /**
      * Adds a `anchor` command on the Y axis.
      */
-    async anchorY(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+    anchorY(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): void {
         const point = (v: number) => ({ x: 0, y: v });
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'anchor', easing: normalizeCommandEasing(a), startTime: b, endTime: c ?? b, start: { kind: 'vector2', value: point(d as number) }, end: { kind: 'vector2', value: point(e as number) } });
+            this.command({ kind: 'anchor', easing: normalizeCommandEasing(a), startTime: b, endTime: c ?? b, start: { kind: 'vector2', value: point(d as number) }, end: { kind: 'vector2', value: point(e as number) } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'anchor', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'vector2', value: point(c as number) }, end: { kind: 'vector2', value: point(d as number) } });
+            this.command({ kind: 'anchor', easing: 'None' as CommandEasing, startTime: a, endTime: b, start: { kind: 'vector2', value: point(c as number) }, end: { kind: 'vector2', value: point(d as number) } });
         } else {
-            await this.command({ kind: 'anchor', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: point(b as number) }, end: { kind: 'vector2', value: point(b as number) } });
+            this.command({ kind: 'anchor', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: point(b as number) }, end: { kind: 'vector2', value: point(b as number) } });
         }
     }
 
     /**
      * Adds a `anchor` command with vector start/end values.
      */
-    async anchor(easing: CommandEasing, startTime: number, endTime: number, startAnchor: { x: number; y: number }, endAnchor: { x: number; y: number }): Promise<void>;
+    anchor(easing: CommandEasing, startTime: number, endTime: number, startAnchor: { x: number; y: number }, endAnchor: { x: number; y: number }): void;
     /**
      * Adds a `anchor` command with vector start/end values.
      */
-    async anchor(startTime: number, endTime: number, startAnchor: { x: number; y: number }, endAnchor: { x: number; y: number }): Promise<void>;
+    anchor(startTime: number, endTime: number, startAnchor: { x: number; y: number }, endAnchor: { x: number; y: number }): void;
     /**
      * Adds a `anchor` command with vector start/end values.
      */
-    async anchor(time: number, anchor: { x: number; y: number }): Promise<void>;
+    anchor(time: number, anchor: { x: number; y: number }): void;
     /**
      * Adds a `anchor` command with vector start/end values.
      */
-    async anchor(a: CommandEasing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): Promise<void> {
+    anchor(a: CommandEasing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'anchor', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'vector2', value: d as { x: number; y: number } }, end: { kind: 'vector2', value: e as { x: number; y: number } } });
+            this.command({ kind: 'anchor', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'vector2', value: d as { x: number; y: number } }, end: { kind: 'vector2', value: e as { x: number; y: number } } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'anchor', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'vector2', value: c as { x: number; y: number } }, end: { kind: 'vector2', value: d as { x: number; y: number } } });
+            this.command({ kind: 'anchor', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'vector2', value: c as { x: number; y: number } }, end: { kind: 'vector2', value: d as { x: number; y: number } } });
         } else {
-            await this.command({ kind: 'anchor', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: b as { x: number; y: number } }, end: { kind: 'vector2', value: b as { x: number; y: number } } });
+            this.command({ kind: 'anchor', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'vector2', value: b as { x: number; y: number } }, end: { kind: 'vector2', value: b as { x: number; y: number } } });
         }
     }
 
     /**
      * Adds a `color` command with color start/end values.
      */
-    async color(easing: CommandEasing, startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): Promise<void>;
+    color(easing: CommandEasing, startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): void;
     /**
      * Adds a `color` command with color start/end values.
      */
-    async color(startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): Promise<void>;
+    color(startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): void;
     /**
      * Adds a `color` command with color start/end values.
      */
-    async color(time: number, color: { r: number; g: number; b: number; a: number }): Promise<void>;
+    color(time: number, color: { r: number; g: number; b: number; a: number }): void;
     /**
      * Adds a `color` command with color start/end values.
      */
-    async color(a: CommandEasing | number, b: number | { r: number; g: number; b: number; a: number }, c?: number | { r: number; g: number; b: number; a: number }, d?: { r: number; g: number; b: number; a: number }, e?: { r: number; g: number; b: number; a: number }): Promise<void> {
+    color(a: CommandEasing | number, b: number | { r: number; g: number; b: number; a: number }, c?: number | { r: number; g: number; b: number; a: number }, d?: { r: number; g: number; b: number; a: number }, e?: { r: number; g: number; b: number; a: number }): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'color', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'color', value: d as { r: number; g: number; b: number; a: number } }, end: { kind: 'color', value: e as { r: number; g: number; b: number; a: number } } });
+            this.command({ kind: 'color', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'color', value: d as { r: number; g: number; b: number; a: number } }, end: { kind: 'color', value: e as { r: number; g: number; b: number; a: number } } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'color', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'color', value: c as { r: number; g: number; b: number; a: number } }, end: { kind: 'color', value: d as { r: number; g: number; b: number; a: number } } });
+            this.command({ kind: 'color', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'color', value: c as { r: number; g: number; b: number; a: number } }, end: { kind: 'color', value: d as { r: number; g: number; b: number; a: number } } });
         } else {
-            await this.command({ kind: 'color', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'color', value: b as { r: number; g: number; b: number; a: number } }, end: { kind: 'color', value: b as { r: number; g: number; b: number; a: number } } });
+            this.command({ kind: 'color', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'color', value: b as { r: number; g: number; b: number; a: number } }, end: { kind: 'color', value: b as { r: number; g: number; b: number; a: number } } });
         }
     }
 
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
-    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): Promise<void>;
+    colorHsb(easing: CommandEasing, startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): void;
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
-    async colorHsb(startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): Promise<void>;
+    colorHsb(startTime: number, endTime: number, startColor: { r: number; g: number; b: number; a: number }, endColor: { r: number; g: number; b: number; a: number }): void;
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
-    async colorHsb(time: number, color: { r: number; g: number; b: number; a: number }): Promise<void>;
+    colorHsb(time: number, color: { r: number; g: number; b: number; a: number }): void;
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
-    async colorHsb(a: CommandEasing | number, b: number | { r: number; g: number; b: number; a: number }, c?: number | { r: number; g: number; b: number; a: number }, d?: { r: number; g: number; b: number; a: number }, e?: { r: number; g: number; b: number; a: number }): Promise<void> {
+    colorHsb(a: CommandEasing | number, b: number | { r: number; g: number; b: number; a: number }, c?: number | { r: number; g: number; b: number; a: number }, d?: { r: number; g: number; b: number; a: number }, e?: { r: number; g: number; b: number; a: number }): void {
         if (isCommandEasing(a)) {
-            await this.command({ kind: 'colorHsb', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'color', value: d as { r: number; g: number; b: number; a: number } }, end: { kind: 'color', value: e as { r: number; g: number; b: number; a: number } } });
+            this.command({ kind: 'colorHsb', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'color', value: d as { r: number; g: number; b: number; a: number } }, end: { kind: 'color', value: e as { r: number; g: number; b: number; a: number } } });
         } else if (d !== undefined) {
-            await this.command({ kind: 'colorHsb', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'color', value: c as { r: number; g: number; b: number; a: number } }, end: { kind: 'color', value: d as { r: number; g: number; b: number; a: number } } });
+            this.command({ kind: 'colorHsb', easing: 'None' as CommandEasing, startTime: a, endTime: b as number, start: { kind: 'color', value: c as { r: number; g: number; b: number; a: number } }, end: { kind: 'color', value: d as { r: number; g: number; b: number; a: number } } });
         } else {
-            await this.command({ kind: 'colorHsb', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'color', value: b as { r: number; g: number; b: number; a: number } }, end: { kind: 'color', value: b as { r: number; g: number; b: number; a: number } } });
+            this.command({ kind: 'colorHsb', easing: 'None' as CommandEasing, startTime: a, endTime: a, start: { kind: 'color', value: b as { r: number; g: number; b: number; a: number } }, end: { kind: 'color', value: b as { r: number; g: number; b: number; a: number } } });
         }
     }
 
     /**
      * Adds a `Additive` parameter command.
      */
-    async additive(startTime: number, endTime: number): Promise<void>;
+    additive(startTime: number, endTime: number): void;
     /**
      * Adds a `Additive` parameter command.
      */
-    async additive(time: number): Promise<void>;
+    additive(time: number): void;
     /**
      * Adds a `Additive` parameter command.
      */
-    async additive(a: number, b?: number): Promise<void> {
-        await this.command({
+    additive(a: number, b?: number): void {
+        this.command({
             kind: 'parameter',
             parameter: 'Additive' as ParameterType,
             easing: 'None' as CommandEasing,
@@ -1601,16 +1601,16 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `FlipHorizontal` parameter command.
      */
-    async flipH(startTime: number, endTime: number): Promise<void>;
+    flipH(startTime: number, endTime: number): void;
     /**
      * Adds a `FlipHorizontal` parameter command.
      */
-    async flipH(time: number): Promise<void>;
+    flipH(time: number): void;
     /**
      * Adds a `FlipHorizontal` parameter command.
      */
-    async flipH(a: number, b?: number): Promise<void> {
-        await this.command({
+    flipH(a: number, b?: number): void {
+        this.command({
             kind: 'parameter',
             parameter: 'FlipHorizontal' as ParameterType,
             easing: 'None' as CommandEasing,
@@ -1624,16 +1624,16 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a `FlipVertical` parameter command.
      */
-    async flipV(startTime: number, endTime: number): Promise<void>;
+    flipV(startTime: number, endTime: number): void;
     /**
      * Adds a `FlipVertical` parameter command.
      */
-    async flipV(time: number): Promise<void>;
+    flipV(time: number): void;
     /**
      * Adds a `FlipVertical` parameter command.
      */
-    async flipV(a: number, b?: number): Promise<void> {
-        await this.command({
+    flipV(a: number, b?: number): void {
+        this.command({
             kind: 'parameter',
             parameter: 'FlipVertical' as ParameterType,
             easing: 'None' as CommandEasing,
@@ -1647,133 +1647,133 @@ export abstract class Sprite implements Disposable {
     /**
      * Adds a parameter command with an explicit parameter kind.
      */
-    async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType): Promise<void> {
-        await this.command({ kind: 'parameter', parameter, startTime, endTime, easing, start: { kind: 'scalar', value: 1 }, end: { kind: 'scalar', value: 1 } });
+    parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType): void {
+        this.command({ kind: 'parameter', parameter, startTime, endTime, easing, start: { kind: 'scalar', value: 1 }, end: { kind: 'scalar', value: 1 } });
     }
 
     /**
      * The sprite X position at `time`.
      */
-    async positionXAt(time: number): Promise<number> {
-        return (await this.stateAt(time)).position.x;
+    positionXAt(time: number): number {
+        return (this.stateAt(time)).position.x;
     }
 
     /**
      * The sprite Y position at `time`.
      */
-    async positionYAt(time: number): Promise<number> {
-        return (await this.stateAt(time)).position.y;
+    positionYAt(time: number): number {
+        return (this.stateAt(time)).position.y;
     }
 
     /**
      * The sprite X scale at `time`.
      */
-    async scaleXAt(time: number): Promise<number> {
-        return (await this.stateAt(time)).scale.x;
+    scaleXAt(time: number): number {
+        return (this.stateAt(time)).scale.x;
     }
 
     /**
      * The sprite Y scale at `time`.
      */
-    async scaleYAt(time: number): Promise<number> {
-        return (await this.stateAt(time)).scale.y;
+    scaleYAt(time: number): number {
+        return (this.stateAt(time)).scale.y;
     }
 
     /**
      * The sprite rotation at `time` in radians.
      */
-    async rotationXAt(time: number): Promise<number> {
-        return (await this.stateAt(time)).rotation;
+    rotationXAt(time: number): number {
+        return (this.stateAt(time)).rotation;
     }
 
     /**
      * The sprite rotation at `time` in radians.
      */
-    async rotationYAt(time: number): Promise<number> {
-        return (await this.stateAt(time)).rotation;
+    rotationYAt(time: number): number {
+        return (this.stateAt(time)).rotation;
     }
 
     /**
      * The sprite X anchor offset at `time`.
      */
-    async anchorXAt(time: number): Promise<number> {
-        return (await this.stateAt(time)).anchor.x;
+    anchorXAt(time: number): number {
+        return (this.stateAt(time)).anchor.x;
     }
 
     /**
      * The sprite Y anchor offset at `time`.
      */
-    async anchorYAt(time: number): Promise<number> {
-        return (await this.stateAt(time)).anchor.y;
+    anchorYAt(time: number): number {
+        return (this.stateAt(time)).anchor.y;
     }
 
     /**
      * The sprite position at `time`.
      */
-    async positionAt(time: number): Promise<{ x: number; y: number }> {
-        return (await this.stateAt(time)).position;
+    positionAt(time: number): { x: number; y: number } {
+        return (this.stateAt(time)).position;
     }
 
     /**
      * The sprite scale at `time`.
      */
-    async scaleAt(time: number): Promise<{ x: number; y: number }> {
-        return (await this.stateAt(time)).scale;
+    scaleAt(time: number): { x: number; y: number } {
+        return (this.stateAt(time)).scale;
     }
 
     /**
      * The sprite rotation at `time` in radians.
      */
-    async rotationAt(time: number): Promise<number> {
-        return (await this.stateAt(time)).rotation;
+    rotationAt(time: number): number {
+        return (this.stateAt(time)).rotation;
     }
 
     /**
      * The sprite opacity at `time`.
      */
-    async opacityAt(time: number): Promise<number> {
-        return (await this.stateAt(time)).opacity;
+    opacityAt(time: number): number {
+        return (this.stateAt(time)).opacity;
     }
 
     /**
      * The sprite color at `time`.
      */
-    async colorAt(time: number): Promise<{ r: number; g: number; b: number; a: number }> {
-        return (await this.stateAt(time)).color;
+    colorAt(time: number): { r: number; g: number; b: number; a: number } {
+        return (this.stateAt(time)).color;
     }
 
     /**
      * Whether the sprite is additive at `time`.
      */
-    async additiveAt(time: number): Promise<boolean> {
-        return (await this.stateAt(time)).additive;
+    additiveAt(time: number): boolean {
+        return (this.stateAt(time)).additive;
     }
 
     /**
      * Whether the sprite is horizontally flipped at `time`.
      */
-    async flipHAt(time: number): Promise<boolean> {
-        return (await this.stateAt(time)).flipH;
+    flipHAt(time: number): boolean {
+        return (this.stateAt(time)).flipH;
     }
 
     /**
      * Whether the sprite is vertically flipped at `time`.
      */
-    async flipVAt(time: number): Promise<boolean> {
-        return (await this.stateAt(time)).flipV;
+    flipVAt(time: number): boolean {
+        return (this.stateAt(time)).flipV;
     }
 
     /**
      * The sprite origin anchor offset at `time`.
      */
-    async anchorAt(time: number): Promise<{ x: number; y: number }> {
-        return (await this.stateAt(time)).anchor;
+    anchorAt(time: number): { x: number; y: number } {
+        return (this.stateAt(time)).anchor;
     }
 
     /**
      * Sets the sprite origin anchor offset from time zero.
      */
-    async setAnchor(anchor: { x: number; y: number }): Promise<void> {
-        await this.anchor(0, anchor);
+    setAnchor(anchor: { x: number; y: number }): void {
+        this.anchor(0, anchor);
     }
 }

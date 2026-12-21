@@ -52,8 +52,9 @@ export interface RuntimeObjectLookupRequest {
     scene3d?: Scene3d | null;
 }
 
+
 /**
- * Check if a given object implements the RuntimeObjectLookupRequest interface.
+ * Type guard that checks whether `value` matches `RuntimeObjectLookupRequest`.
  */
 export function instanceOfRuntimeObjectLookupRequest(value: object): value is RuntimeObjectLookupRequest {
     return true;

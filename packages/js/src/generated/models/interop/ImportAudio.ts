@@ -33,8 +33,9 @@ export interface ImportAudio {
     volume: number;
 }
 
+
 /**
- * Check if a given object implements the ImportAudio interface.
+ * Type guard that checks whether `value` matches `ImportAudio`.
  */
 export function instanceOfImportAudio(value: object): value is ImportAudio {
     if (!('path' in value) || value['path'] === undefined) return false;

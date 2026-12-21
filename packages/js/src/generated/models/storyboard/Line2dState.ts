@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Sprite2dState } from './Sprite2dState';
 import { mapValues } from '../../runtime';
+import type { Sprite2dState as ParentModel } from './Sprite2dState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -55,7 +55,7 @@ import {
  * @export
  * @interface Line2dState
  */
-export interface Line2dState extends Sprite2dState {
+export interface Line2dState extends ParentModel {
     /**
      * The texture size used for scale conversion.
      */
@@ -76,8 +76,9 @@ export interface Line2dState extends Sprite2dState {
 
 
 
+
 /**
- * Check if a given object implements the Line2dState interface.
+ * Type guard that checks whether `value` matches `Line2dState`.
  */
 export function instanceOfLine2dState(value: object): value is Line2dState {
     return true;

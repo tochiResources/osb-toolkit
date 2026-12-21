@@ -41,8 +41,9 @@ export interface CreateSampleRequest {
     volume?: number | null;
 }
 
+
 /**
- * Check if a given object implements the CreateSampleRequest interface.
+ * Type guard that checks whether `value` matches `CreateSampleRequest`.
  */
 export function instanceOfCreateSampleRequest(value: object): value is CreateSampleRequest {
     if (!('path' in value) || value['path'] === undefined) return false;

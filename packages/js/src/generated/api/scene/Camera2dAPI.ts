@@ -74,737 +74,361 @@ import {
     WorldDofResultToJSON,
 } from '../../models/api/scene/WorldDofResult';
 
-export interface ApiCamera2dAPIAnchorAtRequest {
-    /**
-     * 
-     */
-    camera2dTimeRequest: Camera2dTimeRequest;
-}
-
-export interface ApiCamera2dAPIColorAtRequest {
-    /**
-     * 
-     */
-    camera2dTimeRequest: Camera2dTimeRequest;
-}
-
-export interface ApiCamera2dAPIConfigureRequest {
-    /**
-     * 
-     */
-    camera2dConfigureRequest: Camera2dConfigureRequest;
-}
-
-export interface ApiCamera2dAPIDofAtRequest {
-    /**
-     * 
-     */
-    camera2dDistanceRequest: Camera2dDistanceRequest;
-}
-
-export interface ApiCamera2dAPIInfoRequest {
-    /**
-     * 
-     */
-    camera2dRequest: Camera2dRequest;
-}
-
-export interface ApiCamera2dAPILodAtRequest {
-    /**
-     * 
-     */
-    camera2dDistanceRequest: Camera2dDistanceRequest;
-}
-
-export interface ApiCamera2dAPIOpacityAtRequest {
-    /**
-     * 
-     */
-    camera2dTimeRequest: Camera2dTimeRequest;
-}
-
-export interface ApiCamera2dAPIPositionAtRequest {
-    /**
-     * 
-     */
-    camera2dTimeRequest: Camera2dTimeRequest;
-}
-
-export interface ApiCamera2dAPIRotationAtRequest {
-    /**
-     * 
-     */
-    camera2dTimeRequest: Camera2dTimeRequest;
-}
-
-export interface ApiCamera2dAPIStateAtRequest {
-    /**
-     * 
-     */
-    camera2dStateRequest: Camera2dStateRequest;
-}
-
-export interface ApiCamera2dAPIWorldPositionAtRequest {
-    /**
-     * 
-     */
-    camera2dTimeRequest: Camera2dTimeRequest;
-}
-
-export interface ApiCamera2dAPIWorldRotationAtRequest {
-    /**
-     * 
-     */
-    camera2dTimeRequest: Camera2dTimeRequest;
-}
-
-export interface ApiCamera2dAPIZoomAtRequest {
-    /**
-     * 
-     */
-    camera2dTimeRequest: Camera2dTimeRequest;
-}
-
 /**
  * 
  */
-export class Camera2dAPI extends runtime.BaseAPI {
+export class Camera2dAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for anchorAt without sending the request
+     * Sample the 2d camera\'s anchor at a time.
+     * @summary Sample the 2d camera\'s anchor at a time.
+     * @param camera2dTimeRequest 
      */
-    protected async _anchorAtRequestOpts(requestParameters: ApiCamera2dAPIAnchorAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dTimeRequest'] == null) {
+    anchorAt(
+        camera2dTimeRequest: Camera2dTimeRequest
+    ): Vector2Result {
+        if (camera2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dTimeRequest',
                 'Required parameter "camera2dTimeRequest" was null or undefined when calling anchorAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.anchorAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dTimeRequest: camera2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Camera2d.anchorAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d camera\'s anchor at a time.
-     * Sample the 2d camera\'s anchor at a time.
+     * Sample the 2d camera\'s color at a time.
+     * @summary Sample the 2d camera\'s color at a time.
+     * @param camera2dTimeRequest 
      */
-    protected async _anchorAtRaw(requestParameters: ApiCamera2dAPIAnchorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._anchorAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d camera\'s anchor at a time.
-     * Sample the 2d camera\'s anchor at a time.
-     */
-    async anchorAt(camera2dTimeRequest: Camera2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._anchorAtRaw({ camera2dTimeRequest: camera2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for colorAt without sending the request
-     */
-    protected async _colorAtRequestOpts(requestParameters: ApiCamera2dAPIColorAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dTimeRequest'] == null) {
+    colorAt(
+        camera2dTimeRequest: Camera2dTimeRequest
+    ): ColorResult {
+        if (camera2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dTimeRequest',
                 'Required parameter "camera2dTimeRequest" was null or undefined when calling colorAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.colorAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dTimeRequest: camera2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Camera2d.colorAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d camera\'s color at a time.
-     * Sample the 2d camera\'s color at a time.
+     * Set the 2d camera\'s static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * @summary Set the 2d camera\'s static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * @param camera2dConfigureRequest 
      */
-    protected async _colorAtRaw(requestParameters: ApiCamera2dAPIColorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._colorAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d camera\'s color at a time.
-     * Sample the 2d camera\'s color at a time.
-     */
-    async colorAt(camera2dTimeRequest: Camera2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._colorAtRaw({ camera2dTimeRequest: camera2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configure without sending the request
-     */
-    protected async _configureRequestOpts(requestParameters: ApiCamera2dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dConfigureRequest'] == null) {
+    configure(
+        camera2dConfigureRequest: Camera2dConfigureRequest
+    ): Camera2dInfo {
+        if (camera2dConfigureRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dConfigureRequest',
                 'Required parameter "camera2dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.configure`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dConfigureRequest: camera2dConfigureRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Camera2d.configure`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dConfigureRequestToJSON(requestParameters['camera2dConfigureRequest']),
-        };
+        });
+        return Camera2dInfoFromJSON(response.json());
     }
 
     /**
-     * Set the 2d camera\'s static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     * Set the 2d camera\'s static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * Sample depth-of-field opacity and blur for a 2d camera distance.
+     * @summary Sample depth-of-field opacity and blur for a 2d camera distance.
+     * @param camera2dDistanceRequest 
      */
-    protected async _configureRaw(requestParameters: ApiCamera2dAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2dInfo>> {
-        const requestOptions = await this._configureRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the 2d camera\'s static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     * Set the 2d camera\'s static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     */
-    async configure(camera2dConfigureRequest: Camera2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2dInfo> {
-        const response = await this._configureRaw({ camera2dConfigureRequest: camera2dConfigureRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for dofAt without sending the request
-     */
-    protected async _dofAtRequestOpts(requestParameters: ApiCamera2dAPIDofAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dDistanceRequest'] == null) {
+    dofAt(
+        camera2dDistanceRequest: Camera2dDistanceRequest
+    ): WorldDofResult {
+        if (camera2dDistanceRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dDistanceRequest',
                 'Required parameter "camera2dDistanceRequest" was null or undefined when calling dofAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.dofAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dDistanceRequest: camera2dDistanceRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Camera2d.dofAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dDistanceRequestToJSON(requestParameters['camera2dDistanceRequest']),
-        };
+        });
+        return WorldDofResultFromJSON(response.json());
     }
 
     /**
-     * Sample depth-of-field opacity and blur for a 2d camera distance.
-     * Sample depth-of-field opacity and blur for a 2d camera distance.
+     * Return the 2d camera\'s identity, transform and projection information.
+     * @summary Return the 2d camera\'s identity, transform and projection information.
+     * @param camera2dRequest 
      */
-    protected async _dofAtRaw(requestParameters: ApiCamera2dAPIDofAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WorldDofResult>> {
-        const requestOptions = await this._dofAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldDofResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample depth-of-field opacity and blur for a 2d camera distance.
-     * Sample depth-of-field opacity and blur for a 2d camera distance.
-     */
-    async dofAt(camera2dDistanceRequest: Camera2dDistanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorldDofResult> {
-        const response = await this._dofAtRaw({ camera2dDistanceRequest: camera2dDistanceRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for info without sending the request
-     */
-    protected async _infoRequestOpts(requestParameters: ApiCamera2dAPIInfoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dRequest'] == null) {
+    info(
+        camera2dRequest: Camera2dRequest
+    ): Camera2dInfo {
+        if (camera2dRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dRequest',
                 'Required parameter "camera2dRequest" was null or undefined when calling info().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.info`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dRequest: camera2dRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Camera2d.info`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dRequestToJSON(requestParameters['camera2dRequest']),
-        };
+        });
+        return Camera2dInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 2d camera\'s identity, transform and projection information.
-     * Return the 2d camera\'s identity, transform and projection information.
+     * Select the 2d camera LOD level for a distance.
+     * @summary Select the 2d camera LOD level for a distance.
+     * @param camera2dDistanceRequest 
      */
-    protected async _infoRaw(requestParameters: ApiCamera2dAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2dInfo>> {
-        const requestOptions = await this._infoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 2d camera\'s identity, transform and projection information.
-     * Return the 2d camera\'s identity, transform and projection information.
-     */
-    async info(camera2dRequest: Camera2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2dInfo> {
-        const response = await this._infoRaw({ camera2dRequest: camera2dRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for lodAt without sending the request
-     */
-    protected async _lodAtRequestOpts(requestParameters: ApiCamera2dAPILodAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dDistanceRequest'] == null) {
+    lodAt(
+        camera2dDistanceRequest: Camera2dDistanceRequest
+    ): LodSampleResult {
+        if (camera2dDistanceRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dDistanceRequest',
                 'Required parameter "camera2dDistanceRequest" was null or undefined when calling lodAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.lodAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dDistanceRequest: camera2dDistanceRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Camera2d.lodAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dDistanceRequestToJSON(requestParameters['camera2dDistanceRequest']),
-        };
+        });
+        return LodSampleResultFromJSON(response.json());
     }
 
     /**
-     * Select the 2d camera LOD level for a distance.
-     * Select the 2d camera LOD level for a distance.
+     * Sample the 2d camera\'s opacity at a time.
+     * @summary Sample the 2d camera\'s opacity at a time.
+     * @param camera2dTimeRequest 
      */
-    protected async _lodAtRaw(requestParameters: ApiCamera2dAPILodAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LodSampleResult>> {
-        const requestOptions = await this._lodAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LodSampleResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Select the 2d camera LOD level for a distance.
-     * Select the 2d camera LOD level for a distance.
-     */
-    async lodAt(camera2dDistanceRequest: Camera2dDistanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LodSampleResult> {
-        const response = await this._lodAtRaw({ camera2dDistanceRequest: camera2dDistanceRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for opacityAt without sending the request
-     */
-    protected async _opacityAtRequestOpts(requestParameters: ApiCamera2dAPIOpacityAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dTimeRequest'] == null) {
+    opacityAt(
+        camera2dTimeRequest: Camera2dTimeRequest
+    ): ScalarResult {
+        if (camera2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dTimeRequest',
                 'Required parameter "camera2dTimeRequest" was null or undefined when calling opacityAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.opacityAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dTimeRequest: camera2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Camera2d.opacityAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d camera\'s opacity at a time.
-     * Sample the 2d camera\'s opacity at a time.
+     * Sample the 2d camera\'s position at a time.
+     * @summary Sample the 2d camera\'s position at a time.
+     * @param camera2dTimeRequest 
      */
-    protected async _opacityAtRaw(requestParameters: ApiCamera2dAPIOpacityAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._opacityAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d camera\'s opacity at a time.
-     * Sample the 2d camera\'s opacity at a time.
-     */
-    async opacityAt(camera2dTimeRequest: Camera2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._opacityAtRaw({ camera2dTimeRequest: camera2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for positionAt without sending the request
-     */
-    protected async _positionAtRequestOpts(requestParameters: ApiCamera2dAPIPositionAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dTimeRequest'] == null) {
+    positionAt(
+        camera2dTimeRequest: Camera2dTimeRequest
+    ): Vector2Result {
+        if (camera2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dTimeRequest',
                 'Required parameter "camera2dTimeRequest" was null or undefined when calling positionAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.positionAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dTimeRequest: camera2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Camera2d.positionAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d camera\'s position at a time.
-     * Sample the 2d camera\'s position at a time.
+     * Sample the 2d camera\'s rotation at a time.
+     * @summary Sample the 2d camera\'s rotation at a time.
+     * @param camera2dTimeRequest 
      */
-    protected async _positionAtRaw(requestParameters: ApiCamera2dAPIPositionAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._positionAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d camera\'s position at a time.
-     * Sample the 2d camera\'s position at a time.
-     */
-    async positionAt(camera2dTimeRequest: Camera2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._positionAtRaw({ camera2dTimeRequest: camera2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationAt without sending the request
-     */
-    protected async _rotationAtRequestOpts(requestParameters: ApiCamera2dAPIRotationAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dTimeRequest'] == null) {
+    rotationAt(
+        camera2dTimeRequest: Camera2dTimeRequest
+    ): ScalarResult {
+        if (camera2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dTimeRequest',
                 'Required parameter "camera2dTimeRequest" was null or undefined when calling rotationAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.rotationAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dTimeRequest: camera2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Camera2d.rotationAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d camera\'s rotation at a time.
-     * Sample the 2d camera\'s rotation at a time.
+     * Sample a 2D camera\'s position, zoom and rotation at a time.
+     * @summary Sample a 2D camera\'s position, zoom and rotation at a time.
+     * @param camera2dStateRequest 
      */
-    protected async _rotationAtRaw(requestParameters: ApiCamera2dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._rotationAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d camera\'s rotation at a time.
-     * Sample the 2d camera\'s rotation at a time.
-     */
-    async rotationAt(camera2dTimeRequest: Camera2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._rotationAtRaw({ camera2dTimeRequest: camera2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for stateAt without sending the request
-     */
-    protected async _stateAtRequestOpts(requestParameters: ApiCamera2dAPIStateAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dStateRequest'] == null) {
+    stateAt(
+        camera2dStateRequest: Camera2dStateRequest
+    ): Camera2dState {
+        if (camera2dStateRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dStateRequest',
                 'Required parameter "camera2dStateRequest" was null or undefined when calling stateAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Camera2d.stateAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dStateRequest: camera2dStateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Camera2d.stateAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dStateRequestToJSON(requestParameters['camera2dStateRequest']),
-        };
+        });
+        return Camera2dStateFromJSON(response.json());
     }
 
     /**
-     * Sample a 2D camera\'s position, zoom and rotation at a time.
-     * Sample a 2D camera\'s position, zoom and rotation at a time.
+     * Sample the 2d camera\'s world position at a time.
+     * @summary Sample the 2d camera\'s world position at a time.
+     * @param camera2dTimeRequest 
      */
-    protected async _stateAtRaw(requestParameters: ApiCamera2dAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2dState>> {
-        const requestOptions = await this._stateAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dStateFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample a 2D camera\'s position, zoom and rotation at a time.
-     * Sample a 2D camera\'s position, zoom and rotation at a time.
-     */
-    async stateAt(camera2dStateRequest: Camera2dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2dState> {
-        const response = await this._stateAtRaw({ camera2dStateRequest: camera2dStateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for worldPositionAt without sending the request
-     */
-    protected async _worldPositionAtRequestOpts(requestParameters: ApiCamera2dAPIWorldPositionAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dTimeRequest'] == null) {
+    worldPositionAt(
+        camera2dTimeRequest: Camera2dTimeRequest
+    ): Vector2Result {
+        if (camera2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dTimeRequest',
                 'Required parameter "camera2dTimeRequest" was null or undefined when calling worldPositionAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.worldPositionAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dTimeRequest: camera2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Camera2d.worldPositionAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d camera\'s world position at a time.
-     * Sample the 2d camera\'s world position at a time.
+     * Sample the 2d camera\'s world rotation at a time.
+     * @summary Sample the 2d camera\'s world rotation at a time.
+     * @param camera2dTimeRequest 
      */
-    protected async _worldPositionAtRaw(requestParameters: ApiCamera2dAPIWorldPositionAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._worldPositionAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d camera\'s world position at a time.
-     * Sample the 2d camera\'s world position at a time.
-     */
-    async worldPositionAt(camera2dTimeRequest: Camera2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._worldPositionAtRaw({ camera2dTimeRequest: camera2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for worldRotationAt without sending the request
-     */
-    protected async _worldRotationAtRequestOpts(requestParameters: ApiCamera2dAPIWorldRotationAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dTimeRequest'] == null) {
+    worldRotationAt(
+        camera2dTimeRequest: Camera2dTimeRequest
+    ): ScalarResult {
+        if (camera2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dTimeRequest',
                 'Required parameter "camera2dTimeRequest" was null or undefined when calling worldRotationAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.worldRotationAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dTimeRequest: camera2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Camera2d.worldRotationAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d camera\'s world rotation at a time.
-     * Sample the 2d camera\'s world rotation at a time.
+     * Sample the 2d camera\'s zoom at a time.
+     * @summary Sample the 2d camera\'s zoom at a time.
+     * @param camera2dTimeRequest 
      */
-    protected async _worldRotationAtRaw(requestParameters: ApiCamera2dAPIWorldRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._worldRotationAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d camera\'s world rotation at a time.
-     * Sample the 2d camera\'s world rotation at a time.
-     */
-    async worldRotationAt(camera2dTimeRequest: Camera2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._worldRotationAtRaw({ camera2dTimeRequest: camera2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for zoomAt without sending the request
-     */
-    protected async _zoomAtRequestOpts(requestParameters: ApiCamera2dAPIZoomAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera2dTimeRequest'] == null) {
+    zoomAt(
+        camera2dTimeRequest: Camera2dTimeRequest
+    ): Vector2Result {
+        if (camera2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'camera2dTimeRequest',
                 'Required parameter "camera2dTimeRequest" was null or undefined when calling zoomAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Camera2d.zoomAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { camera2dTimeRequest: camera2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Camera2d.zoomAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Camera2dTimeRequestToJSON(requestParameters['camera2dTimeRequest']),
-        };
-    }
-
-    /**
-     * Sample the 2d camera\'s zoom at a time.
-     * Sample the 2d camera\'s zoom at a time.
-     */
-    protected async _zoomAtRaw(requestParameters: ApiCamera2dAPIZoomAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._zoomAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d camera\'s zoom at a time.
-     * Sample the 2d camera\'s zoom at a time.
-     */
-    async zoomAt(camera2dTimeRequest: Camera2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._zoomAtRaw({ camera2dTimeRequest: camera2dTimeRequest }, initOverrides);
-        return await response.value();
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
 }

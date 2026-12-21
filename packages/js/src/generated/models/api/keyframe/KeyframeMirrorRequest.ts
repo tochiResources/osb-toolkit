@@ -72,8 +72,9 @@ export interface KeyframeMirrorRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeMirrorRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeMirrorRequest`.
  */
 export function instanceOfKeyframeMirrorRequest(value: object): value is KeyframeMirrorRequest {
     return true;

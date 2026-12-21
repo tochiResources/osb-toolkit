@@ -69,8 +69,9 @@ export interface AeMaskRow {
     pathKeysJson?: string | null;
 }
 
+
 /**
- * Check if a given object implements the AeMaskRow interface.
+ * Type guard that checks whether `value` matches `AeMaskRow`.
  */
 export function instanceOfAeMaskRow(value: object): value is AeMaskRow {
     return true;

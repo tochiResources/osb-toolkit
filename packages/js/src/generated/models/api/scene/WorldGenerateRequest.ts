@@ -44,8 +44,9 @@ export interface WorldGenerateRequest {
     world: World;
 }
 
+
 /**
- * Check if a given object implements the WorldGenerateRequest interface.
+ * Type guard that checks whether `value` matches `WorldGenerateRequest`.
  */
 export function instanceOfWorldGenerateRequest(value: object): value is WorldGenerateRequest {
     if (!('world' in value) || value['world'] === undefined) return false;

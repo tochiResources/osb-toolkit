@@ -45,8 +45,9 @@ export interface KeyframePulseRequest {
     step?: number | null;
 }
 
+
 /**
- * Check if a given object implements the KeyframePulseRequest interface.
+ * Type guard that checks whether `value` matches `KeyframePulseRequest`.
  */
 export function instanceOfKeyframePulseRequest(value: object): value is KeyframePulseRequest {
     return true;

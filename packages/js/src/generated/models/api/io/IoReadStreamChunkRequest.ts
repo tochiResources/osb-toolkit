@@ -29,8 +29,9 @@ export interface IoReadStreamChunkRequest {
     maxBytes?: number | null;
 }
 
+
 /**
- * Check if a given object implements the IoReadStreamChunkRequest interface.
+ * Type guard that checks whether `value` matches `IoReadStreamChunkRequest`.
  */
 export function instanceOfIoReadStreamChunkRequest(value: object): value is IoReadStreamChunkRequest {
     if (!('id' in value) || value['id'] === undefined) return false;

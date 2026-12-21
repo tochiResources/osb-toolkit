@@ -25,8 +25,9 @@ export interface TimeRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the TimeRequest interface.
+ * Type guard that checks whether `value` matches `TimeRequest`.
  */
 export function instanceOfTimeRequest(value: object): value is TimeRequest {
     if (!('time' in value) || value['time'] === undefined) return false;

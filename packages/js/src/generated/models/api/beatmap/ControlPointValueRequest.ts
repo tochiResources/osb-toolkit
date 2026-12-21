@@ -33,8 +33,9 @@ export interface ControlPointValueRequest {
     controlPoint: ControlPoint;
 }
 
+
 /**
- * Check if a given object implements the ControlPointValueRequest interface.
+ * Type guard that checks whether `value` matches `ControlPointValueRequest`.
  */
 export function instanceOfControlPointValueRequest(value: object): value is ControlPointValueRequest {
     if (!('controlPoint' in value) || value['controlPoint'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface Box2SizeRequest {
     value: Box2;
 }
 
+
 /**
- * Check if a given object implements the Box2SizeRequest interface.
+ * Type guard that checks whether `value` matches `Box2SizeRequest`.
  */
 export function instanceOfBox2SizeRequest(value: object): value is Box2SizeRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

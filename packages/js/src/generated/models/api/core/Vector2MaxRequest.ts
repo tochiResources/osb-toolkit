@@ -37,8 +37,9 @@ export interface Vector2MaxRequest {
     b: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Vector2MaxRequest interface.
+ * Type guard that checks whether `value` matches `Vector2MaxRequest`.
  */
 export function instanceOfVector2MaxRequest(value: object): value is Vector2MaxRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

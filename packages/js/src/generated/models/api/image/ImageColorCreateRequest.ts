@@ -37,8 +37,9 @@ export interface ImageColorCreateRequest {
     r: number;
 }
 
+
 /**
- * Check if a given object implements the ImageColorCreateRequest interface.
+ * Type guard that checks whether `value` matches `ImageColorCreateRequest`.
  */
 export function instanceOfImageColorCreateRequest(value: object): value is ImageColorCreateRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

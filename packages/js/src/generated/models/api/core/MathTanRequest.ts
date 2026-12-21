@@ -25,8 +25,9 @@ export interface MathTanRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathTanRequest interface.
+ * Type guard that checks whether `value` matches `MathTanRequest`.
  */
 export function instanceOfMathTanRequest(value: object): value is MathTanRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

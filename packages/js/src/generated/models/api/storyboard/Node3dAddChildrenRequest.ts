@@ -45,8 +45,9 @@ export interface Node3dAddChildrenRequest {
     node: Node3d;
 }
 
+
 /**
- * Check if a given object implements the Node3dAddChildrenRequest interface.
+ * Type guard that checks whether `value` matches `Node3dAddChildrenRequest`.
  */
 export function instanceOfNode3dAddChildrenRequest(value: object): value is Node3dAddChildrenRequest {
     if (!('children' in value) || value['children'] === undefined) return false;

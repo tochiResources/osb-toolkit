@@ -41,8 +41,9 @@ export interface AeParseAepRequest {
     path?: string | null;
 }
 
+
 /**
- * Check if a given object implements the AeParseAepRequest interface.
+ * Type guard that checks whether `value` matches `AeParseAepRequest`.
  */
 export function instanceOfAeParseAepRequest(value: object): value is AeParseAepRequest {
     return true;

@@ -47,7 +47,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Set the 2d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
-    async configure(options: Mesh2dConfigureOptions): Promise<Mesh2dInfo> {
+    configure(options: Mesh2dConfigureOptions): Mesh2dInfo {
         return new Mesh2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Mesh2dAPI['configure']>[0]);
     }
 
@@ -58,7 +58,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d mesh's faces at a time.
      */
-    async facesAt(time: number): Promise<MeshFacesResult>;
+    facesAt(time: number): MeshFacesResult;
     /**
      * Return the 2d mesh's faces at a time.
      *
@@ -66,7 +66,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d mesh's faces at a time.
      */
-    async facesAt(options: Object2dTimeOptions): Promise<MeshFacesResult>;
+    facesAt(options: Object2dTimeOptions): MeshFacesResult;
     /**
      * Return the 2d mesh's faces at a time.
      *
@@ -74,7 +74,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d mesh's faces at a time.
      */
-    async facesAt(...args: unknown[]): Promise<MeshFacesResult> {
+    facesAt(...args: unknown[]): MeshFacesResult {
         const options: Object2dTimeOptions =
             args.length === 1 && isObject2dTimeOptions(args[0])
             ? args[0]
@@ -91,7 +91,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d mesh's identity, transform and geometry information.
      */
-    async info(): Promise<Mesh2dInfo> {
+    info(): Mesh2dInfo {
         return new Mesh2dAPI(this.configuration).info({ object: this.value } as Parameters<Mesh2dAPI['info']>[0]);
     }
 
@@ -102,7 +102,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d mesh's material map at a time.
      */
-    async materialsAt(time: number): Promise<MeshMaterialsResult>;
+    materialsAt(time: number): MeshMaterialsResult;
     /**
      * Return the 2d mesh's material map at a time.
      *
@@ -110,7 +110,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d mesh's material map at a time.
      */
-    async materialsAt(options: Object2dTimeOptions): Promise<MeshMaterialsResult>;
+    materialsAt(options: Object2dTimeOptions): MeshMaterialsResult;
     /**
      * Return the 2d mesh's material map at a time.
      *
@@ -118,7 +118,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d mesh's material map at a time.
      */
-    async materialsAt(...args: unknown[]): Promise<MeshMaterialsResult> {
+    materialsAt(...args: unknown[]): MeshMaterialsResult {
         const options: Object2dTimeOptions =
             args.length === 1 && isObject2dTimeOptions(args[0])
             ? args[0]
@@ -137,7 +137,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d mesh's points at a time.
      */
-    async pointsAt(time: number): Promise<PointListResult>;
+    pointsAt(time: number): PointListResult;
     /**
      * Sample the 2d mesh's points at a time.
      *
@@ -145,7 +145,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d mesh's points at a time.
      */
-    async pointsAt(options: Object2dTimeOptions): Promise<PointListResult>;
+    pointsAt(options: Object2dTimeOptions): PointListResult;
     /**
      * Sample the 2d mesh's points at a time.
      *
@@ -153,7 +153,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d mesh's points at a time.
      */
-    async pointsAt(...args: unknown[]): Promise<PointListResult> {
+    pointsAt(...args: unknown[]): PointListResult {
         const options: Object2dTimeOptions =
             args.length === 1 && isObject2dTimeOptions(args[0])
             ? args[0]
@@ -172,7 +172,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Flip the rotation of a 2d mesh state.
      */
-    async rotationFlip(state: Object2dState): Promise<Object2dState>;
+    rotationFlip(state: Object2dState): Object2dState;
     /**
      * Flip the rotation of a 2d mesh state.
      *
@@ -181,7 +181,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Flip the rotation of a 2d mesh state.
      */
-    async rotationFlip(state: Object2dState, options?: Omit<Mesh2dRotationFlipOptions, 'state'>): Promise<Object2dState>;
+    rotationFlip(state: Object2dState, options?: Omit<Mesh2dRotationFlipOptions, 'state'>): Object2dState;
     /**
      * Flip the rotation of a 2d mesh state.
      *
@@ -189,7 +189,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Flip the rotation of a 2d mesh state.
      */
-    async rotationFlip(options: Mesh2dRotationFlipOptions): Promise<Object2dState>;
+    rotationFlip(options: Mesh2dRotationFlipOptions): Object2dState;
     /**
      * Flip the rotation of a 2d mesh state.
      *
@@ -197,7 +197,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Flip the rotation of a 2d mesh state.
      */
-    async rotationFlip(...args: unknown[]): Promise<Object2dState> {
+    rotationFlip(...args: unknown[]): Object2dState {
         const options: Mesh2dRotationFlipOptions =
             args.length === 1 && isMesh2dRotationFlipOptions(args[0])
             ? args[0]
@@ -218,7 +218,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d mesh's full sprite and mesh state at a time.
      */
-    async stateAt(time: number): Promise<Mesh2dState>;
+    stateAt(time: number): Mesh2dState;
     /**
      * Sample the 2d mesh's full sprite and mesh state at a time.
      *
@@ -226,7 +226,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d mesh's full sprite and mesh state at a time.
      */
-    async stateAt(options: Object2dStateOptions): Promise<Mesh2dState>;
+    stateAt(options: Object2dStateOptions): Mesh2dState;
     /**
      * Sample the 2d mesh's full sprite and mesh state at a time.
      *
@@ -234,7 +234,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d mesh's full sprite and mesh state at a time.
      */
-    async stateAt(...args: unknown[]): Promise<Mesh2dState> {
+    stateAt(...args: unknown[]): Mesh2dState {
         const options: Object2dStateOptions =
             args.length === 1 && isObject2dStateOptions(args[0])
             ? args[0]
@@ -253,7 +253,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d mesh's vertices at a time.
      */
-    async verticesAt(time: number): Promise<PointListResult>;
+    verticesAt(time: number): PointListResult;
     /**
      * Sample the 2d mesh's vertices at a time.
      *
@@ -261,7 +261,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d mesh's vertices at a time.
      */
-    async verticesAt(options: Object2dTimeOptions): Promise<PointListResult>;
+    verticesAt(options: Object2dTimeOptions): PointListResult;
     /**
      * Sample the 2d mesh's vertices at a time.
      *
@@ -269,7 +269,7 @@ export abstract class Mesh2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d mesh's vertices at a time.
      */
-    async verticesAt(...args: unknown[]): Promise<PointListResult> {
+    verticesAt(...args: unknown[]): PointListResult {
         const options: Object2dTimeOptions =
             args.length === 1 && isObject2dTimeOptions(args[0])
             ? args[0]

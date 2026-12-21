@@ -29,8 +29,9 @@ export interface SampleHandle {
     sample: number;
 }
 
+
 /**
- * Check if a given object implements the SampleHandle interface.
+ * Type guard that checks whether `value` matches `SampleHandle`.
  */
 export function instanceOfSampleHandle(value: object): value is SampleHandle {
     if (!('layer' in value) || value['layer'] === undefined) return false;

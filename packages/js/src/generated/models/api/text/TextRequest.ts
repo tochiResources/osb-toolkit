@@ -25,8 +25,9 @@ export interface TextRequest {
     text: string;
 }
 
+
 /**
- * Check if a given object implements the TextRequest interface.
+ * Type guard that checks whether `value` matches `TextRequest`.
  */
 export function instanceOfTextRequest(value: object): value is TextRequest {
     if (!('text' in value) || value['text'] === undefined) return false;

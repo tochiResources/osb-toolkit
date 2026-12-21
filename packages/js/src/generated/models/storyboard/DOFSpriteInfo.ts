@@ -33,8 +33,9 @@ export interface DOFSpriteInfo {
     texturePath?: string;
 }
 
+
 /**
- * Check if a given object implements the DOFSpriteInfo interface.
+ * Type guard that checks whether `value` matches `DOFSpriteInfo`.
  */
 export function instanceOfDOFSpriteInfo(value: object): value is DOFSpriteInfo {
     return true;

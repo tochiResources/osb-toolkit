@@ -57,8 +57,9 @@ export interface SubSpriteOutput {
     uv: Array<Array<number>>;
 }
 
+
 /**
- * Check if a given object implements the SubSpriteOutput interface.
+ * Type guard that checks whether `value` matches `SubSpriteOutput`.
  */
 export function instanceOfSubSpriteOutput(value: object): value is SubSpriteOutput {
     if (!('depth' in value) || value['depth'] === undefined) return false;

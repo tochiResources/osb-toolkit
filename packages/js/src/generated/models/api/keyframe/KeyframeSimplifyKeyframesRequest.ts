@@ -65,8 +65,9 @@ export interface KeyframeSimplifyKeyframesRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeSimplifyKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeSimplifyKeyframesRequest`.
  */
 export function instanceOfKeyframeSimplifyKeyframesRequest(value: object): value is KeyframeSimplifyKeyframesRequest {
     return true;

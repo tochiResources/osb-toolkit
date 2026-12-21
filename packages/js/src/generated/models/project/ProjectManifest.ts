@@ -84,8 +84,9 @@ export interface ProjectManifest {
     targets?: ProjectTargets;
 }
 
+
 /**
- * Check if a given object implements the ProjectManifest interface.
+ * Type guard that checks whether `value` matches `ProjectManifest`.
  */
 export function instanceOfProjectManifest(value: object): value is ProjectManifest {
     return true;

@@ -31,7 +31,7 @@ export abstract class Subdivision {
      *
      * @returns The subdivision cells
      */
-    static async sprite(context: ProjectionContext, anchor: number[], projection: SpriteProjection, bitmapSize: Vector2): Promise<SubdivisionResult>;
+    static sprite(context: ProjectionContext, anchor: number[], projection: SpriteProjection, bitmapSize: Vector2): SubdivisionResult;
     /**
      * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
@@ -39,7 +39,7 @@ export abstract class Subdivision {
      *
      * @returns The subdivision cells
      */
-    static async sprite(options: SubdivisionOptions): Promise<SubdivisionResult>;
+    static sprite(options: SubdivisionOptions): SubdivisionResult;
     /**
      * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
@@ -47,7 +47,7 @@ export abstract class Subdivision {
      *
      * @returns The subdivision cells
      */
-    static async sprite(...args: unknown[]): Promise<SubdivisionResult> {
+    static sprite(...args: unknown[]): SubdivisionResult {
         const options: SubdivisionOptions =
             args.length === 1 && isSubdivisionOptions(args[0])
             ? args[0]

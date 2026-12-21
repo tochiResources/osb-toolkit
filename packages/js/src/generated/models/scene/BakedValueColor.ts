@@ -45,13 +45,14 @@ export const BakedValueColorKindEnum = {
     Color: 'color',
 } as const;
 /**
- * The `BakedValueColorKindEnum` string enum alias.
+ * The `BakedValueColorKindEnum` enum values.
  */
 export type BakedValueColorKindEnum = typeof BakedValueColorKindEnum[keyof typeof BakedValueColorKindEnum];
 
 
+
 /**
- * Check if a given object implements the BakedValueColor interface.
+ * Type guard that checks whether `value` matches `BakedValueColor`.
  */
 export function instanceOfBakedValueColor(value: object): value is BakedValueColor {
     if (!('kind' in value) || value['kind'] === undefined) return false;

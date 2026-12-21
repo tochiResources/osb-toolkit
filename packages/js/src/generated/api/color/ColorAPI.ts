@@ -239,2193 +239,1063 @@ import {
     Vector4ResultToJSON,
 } from '../../models/api/core/Vector4Result';
 
-export interface ApiColorAPIAdjustHueRequest {
-    /**
-     * 
-     */
-    colorAdjustHueRequest: ColorAdjustHueRequest;
-}
-
-export interface ApiColorAPIApplyRequest {
-    /**
-     * 
-     */
-    colorApplyRequest: ColorApplyRequest;
-}
-
-export interface ApiColorAPIApplyChannelRequest {
-    /**
-     * 
-     */
-    colorApplyChannelRequest: ColorApplyChannelRequest;
-}
-
-export interface ApiColorAPICallRequest {
-    /**
-     * 
-     */
-    helperRequest: HelperRequest;
-}
-
-export interface ApiColorAPIComplementRequest {
-    /**
-     * 
-     */
-    colorComplementRequest: ColorComplementRequest;
-}
-
-export interface ApiColorAPIDarkenRequest {
-    /**
-     * 
-     */
-    colorDarkenRequest: ColorDarkenRequest;
-}
-
-export interface ApiColorAPIDesaturateRequest {
-    /**
-     * 
-     */
-    colorDesaturateRequest: ColorDesaturateRequest;
-}
-
-export interface ApiColorAPIFadeRequest {
-    /**
-     * 
-     */
-    colorFadeRequest: ColorFadeRequest;
-}
-
-export interface ApiColorAPIFadeInRequest {
-    /**
-     * 
-     */
-    colorFadeInRequest: ColorFadeInRequest;
-}
-
-export interface ApiColorAPIFadeOutRequest {
-    /**
-     * 
-     */
-    colorFadeOutRequest: ColorFadeOutRequest;
-}
-
-export interface ApiColorAPIFromHsbRequest {
-    /**
-     * 
-     */
-    colorFromHsbRequest: ColorFromHsbRequest;
-}
-
-export interface ApiColorAPIFromHslRequest {
-    /**
-     * 
-     */
-    colorFromHslRequest: ColorFromHslRequest;
-}
-
-export interface ApiColorAPIFromSpaceRequest {
-    /**
-     * 
-     */
-    colorFromSpaceRequest: ColorFromSpaceRequest;
-}
-
-export interface ApiColorAPIGradientRequest {
-    /**
-     * 
-     */
-    colorGradientRequest: ColorGradientRequest;
-}
-
-export interface ApiColorAPIGradientChannelRequest {
-    /**
-     * 
-     */
-    colorGradientChannelRequest: ColorGradientChannelRequest;
-}
-
-export interface ApiColorAPIGrayscaleRequest {
-    /**
-     * 
-     */
-    colorGrayscaleRequest: ColorGrayscaleRequest;
-}
-
-export interface ApiColorAPIInvertRequest {
-    /**
-     * 
-     */
-    colorInvertRequest: ColorInvertRequest;
-}
-
-export interface ApiColorAPILerpRequest {
-    /**
-     * 
-     */
-    colorLerpRequest: ColorLerpRequest;
-}
-
-export interface ApiColorAPILightenRequest {
-    /**
-     * 
-     */
-    colorLightenRequest: ColorLightenRequest;
-}
-
-export interface ApiColorAPIMixRequest {
-    /**
-     * 
-     */
-    colorMixRequest: ColorMixRequest;
-}
-
-export interface ApiColorAPIMultiplyRgbRequest {
-    /**
-     * 
-     */
-    colorMultiplyRgbRequest: ColorMultiplyRgbRequest;
-}
-
-export interface ApiColorAPINamedRequest {
-    /**
-     * 
-     */
-    colorNamedRequest: ColorNamedRequest;
-}
-
-export interface ApiColorAPIOffsetRequest {
-    /**
-     * 
-     */
-    colorOffsetRequest: ColorOffsetRequest;
-}
-
-export interface ApiColorAPIOffsetChannelRequest {
-    /**
-     * 
-     */
-    colorOffsetChannelRequest: ColorOffsetChannelRequest;
-}
-
-export interface ApiColorAPIOpacifyRequest {
-    /**
-     * 
-     */
-    colorOpacifyRequest: ColorOpacifyRequest;
-}
-
-export interface ApiColorAPIRandomizeRequest {
-    /**
-     * 
-     */
-    colorRandomizeRequest: ColorRandomizeRequest;
-}
-
-export interface ApiColorAPIRandomizeChannelRequest {
-    /**
-     * 
-     */
-    colorRandomizeChannelRequest: ColorRandomizeChannelRequest;
-}
-
-export interface ApiColorAPIRotateHueRequest {
-    /**
-     * 
-     */
-    colorRotateHueRequest: ColorRotateHueRequest;
-}
-
-export interface ApiColorAPISaturateRequest {
-    /**
-     * 
-     */
-    colorSaturateRequest: ColorSaturateRequest;
-}
-
-export interface ApiColorAPIScaleRequest {
-    /**
-     * 
-     */
-    colorScaleRequest: ColorScaleRequest;
-}
-
-export interface ApiColorAPIScaleChannelRequest {
-    /**
-     * 
-     */
-    colorScaleChannelRequest: ColorScaleChannelRequest;
-}
-
-export interface ApiColorAPISetComponentRequest {
-    /**
-     * 
-     */
-    colorSetComponentRequest: ColorSetComponentRequest;
-}
-
-export interface ApiColorAPIShadeRequest {
-    /**
-     * 
-     */
-    colorShadeRequest: ColorShadeRequest;
-}
-
-export interface ApiColorAPITintRequest {
-    /**
-     * 
-     */
-    colorTintRequest: ColorTintRequest;
-}
-
-export interface ApiColorAPIToHslRequest {
-    /**
-     * 
-     */
-    colorToHslRequest: ColorToHslRequest;
-}
-
-export interface ApiColorAPIToRgba8Request {
-    /**
-     * 
-     */
-    colorToRgba8Request: ColorToRgba8Request;
-}
-
-export interface ApiColorAPIToSpaceRequest {
-    /**
-     * 
-     */
-    colorToSpaceRequest: ColorToSpaceRequest;
-}
-
-export interface ApiColorAPITransparentizeRequest {
-    /**
-     * 
-     */
-    colorTransparentizeRequest: ColorTransparentizeRequest;
-}
-
-export interface ApiColorAPIWithAlphaRequest {
-    /**
-     * 
-     */
-    colorWithAlphaRequest: ColorWithAlphaRequest;
-}
-
 /**
  * 
  */
-export class ColorAPI extends runtime.BaseAPI {
+export class ColorAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for adjustHue without sending the request
+     * Rotate a color\'s HSL hue by the given angle in degrees.
+     * @summary Rotate a color\'s HSL hue by the given angle in degrees.
+     * @param colorAdjustHueRequest 
      */
-    protected async _adjustHueRequestOpts(requestParameters: ApiColorAPIAdjustHueRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorAdjustHueRequest'] == null) {
+    adjustHue(
+        colorAdjustHueRequest: ColorAdjustHueRequest
+    ): ColorResult {
+        if (colorAdjustHueRequest == null) {
             throw new runtime.RequiredError(
                 'colorAdjustHueRequest',
                 'Required parameter "colorAdjustHueRequest" was null or undefined when calling adjustHue().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.adjustHue`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorAdjustHueRequest: colorAdjustHueRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.adjustHue`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorAdjustHueRequestToJSON(requestParameters['colorAdjustHueRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Rotate a color\'s HSL hue by the given angle in degrees.
-     * Rotate a color\'s HSL hue by the given angle in degrees.
+     * Apply a named color operation to a single color.
+     * @summary Apply a named color operation to a single color.
+     * @param colorApplyRequest 
      */
-    protected async _adjustHueRaw(requestParameters: ApiColorAPIAdjustHueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._adjustHueRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Rotate a color\'s HSL hue by the given angle in degrees.
-     * Rotate a color\'s HSL hue by the given angle in degrees.
-     */
-    async adjustHue(colorAdjustHueRequest: ColorAdjustHueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._adjustHueRaw({ colorAdjustHueRequest: colorAdjustHueRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for apply without sending the request
-     */
-    protected async _applyRequestOpts(requestParameters: ApiColorAPIApplyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorApplyRequest'] == null) {
+    apply(
+        colorApplyRequest: ColorApplyRequest
+    ): ColorResult {
+        if (colorApplyRequest == null) {
             throw new runtime.RequiredError(
                 'colorApplyRequest',
                 'Required parameter "colorApplyRequest" was null or undefined when calling apply().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.apply`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorApplyRequest: colorApplyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.apply`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorApplyRequestToJSON(requestParameters['colorApplyRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Apply a named color operation to a single color.
-     * Apply a named color operation to a single color.
+     * Apply a named color operation to every keyframe in a color channel.
+     * @summary Apply a named color operation to every keyframe in a color channel.
+     * @param colorApplyChannelRequest 
      */
-    protected async _applyRaw(requestParameters: ApiColorAPIApplyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._applyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Apply a named color operation to a single color.
-     * Apply a named color operation to a single color.
-     */
-    async apply(colorApplyRequest: ColorApplyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._applyRaw({ colorApplyRequest: colorApplyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for applyChannel without sending the request
-     */
-    protected async _applyChannelRequestOpts(requestParameters: ApiColorAPIApplyChannelRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorApplyChannelRequest'] == null) {
+    applyChannel(
+        colorApplyChannelRequest: ColorApplyChannelRequest
+    ): ChannelResult {
+        if (colorApplyChannelRequest == null) {
             throw new runtime.RequiredError(
                 'colorApplyChannelRequest',
                 'Required parameter "colorApplyChannelRequest" was null or undefined when calling applyChannel().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.applyChannel`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorApplyChannelRequest: colorApplyChannelRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.applyChannel`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorApplyChannelRequestToJSON(requestParameters['colorApplyChannelRequest']),
-        };
+        });
+        return ChannelResultFromJSON(response.json());
     }
 
     /**
-     * Apply a named color operation to every keyframe in a color channel.
-     * Apply a named color operation to every keyframe in a color channel.
+     * Dispatch a raw color helper by name.
+     * @summary Dispatch a raw color helper by name.
+     * @param helperRequest 
      */
-    protected async _applyChannelRaw(requestParameters: ApiColorAPIApplyChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelResult>> {
-        const requestOptions = await this._applyChannelRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ChannelResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Apply a named color operation to every keyframe in a color channel.
-     * Apply a named color operation to every keyframe in a color channel.
-     */
-    async applyChannel(colorApplyChannelRequest: ColorApplyChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelResult> {
-        const response = await this._applyChannelRaw({ colorApplyChannelRequest: colorApplyChannelRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for call without sending the request
-     */
-    protected async _callRequestOpts(requestParameters: ApiColorAPICallRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['helperRequest'] == null) {
+    call(
+        helperRequest: HelperRequest
+    ): HelperResult {
+        if (helperRequest == null) {
             throw new runtime.RequiredError(
                 'helperRequest',
                 'Required parameter "helperRequest" was null or undefined when calling call().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.call`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { helperRequest: helperRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.call`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: HelperRequestToJSON(requestParameters['helperRequest']),
-        };
+        });
+        return HelperResultFromJSON(response.json());
     }
 
     /**
-     * Dispatch a raw color helper by name.
-     * Dispatch a raw color helper by name.
+     * Return the color with its HSL hue rotated by 180 degrees.
+     * @summary Return the color with its HSL hue rotated by 180 degrees.
+     * @param colorComplementRequest 
      */
-    protected async _callRaw(requestParameters: ApiColorAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
-        const requestOptions = await this._callRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Dispatch a raw color helper by name.
-     * Dispatch a raw color helper by name.
-     */
-    async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
-        const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for complement without sending the request
-     */
-    protected async _complementRequestOpts(requestParameters: ApiColorAPIComplementRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorComplementRequest'] == null) {
+    complement(
+        colorComplementRequest: ColorComplementRequest
+    ): ColorResult {
+        if (colorComplementRequest == null) {
             throw new runtime.RequiredError(
                 'colorComplementRequest',
                 'Required parameter "colorComplementRequest" was null or undefined when calling complement().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.complement`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorComplementRequest: colorComplementRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.complement`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorComplementRequestToJSON(requestParameters['colorComplementRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Return the color with its HSL hue rotated by 180 degrees.
-     * Return the color with its HSL hue rotated by 180 degrees.
+     * Reduce a color\'s HSL lightness by the given amount.
+     * @summary Reduce a color\'s HSL lightness by the given amount.
+     * @param colorDarkenRequest 
      */
-    protected async _complementRaw(requestParameters: ApiColorAPIComplementRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._complementRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the color with its HSL hue rotated by 180 degrees.
-     * Return the color with its HSL hue rotated by 180 degrees.
-     */
-    async complement(colorComplementRequest: ColorComplementRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._complementRaw({ colorComplementRequest: colorComplementRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for darken without sending the request
-     */
-    protected async _darkenRequestOpts(requestParameters: ApiColorAPIDarkenRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorDarkenRequest'] == null) {
+    darken(
+        colorDarkenRequest: ColorDarkenRequest
+    ): ColorResult {
+        if (colorDarkenRequest == null) {
             throw new runtime.RequiredError(
                 'colorDarkenRequest',
                 'Required parameter "colorDarkenRequest" was null or undefined when calling darken().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.darken`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorDarkenRequest: colorDarkenRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.darken`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorDarkenRequestToJSON(requestParameters['colorDarkenRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Reduce a color\'s HSL lightness by the given amount.
-     * Reduce a color\'s HSL lightness by the given amount.
+     * Reduce a color\'s HSL saturation by the given amount.
+     * @summary Reduce a color\'s HSL saturation by the given amount.
+     * @param colorDesaturateRequest 
      */
-    protected async _darkenRaw(requestParameters: ApiColorAPIDarkenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._darkenRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Reduce a color\'s HSL lightness by the given amount.
-     * Reduce a color\'s HSL lightness by the given amount.
-     */
-    async darken(colorDarkenRequest: ColorDarkenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._darkenRaw({ colorDarkenRequest: colorDarkenRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for desaturate without sending the request
-     */
-    protected async _desaturateRequestOpts(requestParameters: ApiColorAPIDesaturateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorDesaturateRequest'] == null) {
+    desaturate(
+        colorDesaturateRequest: ColorDesaturateRequest
+    ): ColorResult {
+        if (colorDesaturateRequest == null) {
             throw new runtime.RequiredError(
                 'colorDesaturateRequest',
                 'Required parameter "colorDesaturateRequest" was null or undefined when calling desaturate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.desaturate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorDesaturateRequest: colorDesaturateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.desaturate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorDesaturateRequestToJSON(requestParameters['colorDesaturateRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Reduce a color\'s HSL saturation by the given amount.
-     * Reduce a color\'s HSL saturation by the given amount.
+     * Set a color\'s alpha channel to the given alpha value.
+     * @summary Set a color\'s alpha channel to the given alpha value.
+     * @param colorFadeRequest 
      */
-    protected async _desaturateRaw(requestParameters: ApiColorAPIDesaturateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._desaturateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Reduce a color\'s HSL saturation by the given amount.
-     * Reduce a color\'s HSL saturation by the given amount.
-     */
-    async desaturate(colorDesaturateRequest: ColorDesaturateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._desaturateRaw({ colorDesaturateRequest: colorDesaturateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fade without sending the request
-     */
-    protected async _fadeRequestOpts(requestParameters: ApiColorAPIFadeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorFadeRequest'] == null) {
+    fade(
+        colorFadeRequest: ColorFadeRequest
+    ): ColorResult {
+        if (colorFadeRequest == null) {
             throw new runtime.RequiredError(
                 'colorFadeRequest',
                 'Required parameter "colorFadeRequest" was null or undefined when calling fade().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.fade`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorFadeRequest: colorFadeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.fade`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorFadeRequestToJSON(requestParameters['colorFadeRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Set a color\'s alpha channel to the given alpha value.
-     * Set a color\'s alpha channel to the given alpha value.
+     * Raise a color\'s alpha channel by the given amount.
+     * @summary Raise a color\'s alpha channel by the given amount.
+     * @param colorFadeInRequest 
      */
-    protected async _fadeRaw(requestParameters: ApiColorAPIFadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._fadeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Set a color\'s alpha channel to the given alpha value.
-     * Set a color\'s alpha channel to the given alpha value.
-     */
-    async fade(colorFadeRequest: ColorFadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._fadeRaw({ colorFadeRequest: colorFadeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fadeIn without sending the request
-     */
-    protected async _fadeInRequestOpts(requestParameters: ApiColorAPIFadeInRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorFadeInRequest'] == null) {
+    fadeIn(
+        colorFadeInRequest: ColorFadeInRequest
+    ): ColorResult {
+        if (colorFadeInRequest == null) {
             throw new runtime.RequiredError(
                 'colorFadeInRequest',
                 'Required parameter "colorFadeInRequest" was null or undefined when calling fadeIn().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.fadeIn`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorFadeInRequest: colorFadeInRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.fadeIn`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorFadeInRequestToJSON(requestParameters['colorFadeInRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Raise a color\'s alpha channel by the given amount.
-     * Raise a color\'s alpha channel by the given amount.
+     * Lower a color\'s alpha channel by the given amount.
+     * @summary Lower a color\'s alpha channel by the given amount.
+     * @param colorFadeOutRequest 
      */
-    protected async _fadeInRaw(requestParameters: ApiColorAPIFadeInRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._fadeInRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Raise a color\'s alpha channel by the given amount.
-     * Raise a color\'s alpha channel by the given amount.
-     */
-    async fadeIn(colorFadeInRequest: ColorFadeInRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._fadeInRaw({ colorFadeInRequest: colorFadeInRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fadeOut without sending the request
-     */
-    protected async _fadeOutRequestOpts(requestParameters: ApiColorAPIFadeOutRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorFadeOutRequest'] == null) {
+    fadeOut(
+        colorFadeOutRequest: ColorFadeOutRequest
+    ): ColorResult {
+        if (colorFadeOutRequest == null) {
             throw new runtime.RequiredError(
                 'colorFadeOutRequest',
                 'Required parameter "colorFadeOutRequest" was null or undefined when calling fadeOut().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.fadeOut`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorFadeOutRequest: colorFadeOutRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.fadeOut`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorFadeOutRequestToJSON(requestParameters['colorFadeOutRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Lower a color\'s alpha channel by the given amount.
-     * Lower a color\'s alpha channel by the given amount.
+     * Build a color from hue/saturation/brightness/alpha components.
+     * @summary Build a color from hue/saturation/brightness/alpha components.
+     * @param colorFromHsbRequest 
      */
-    protected async _fadeOutRaw(requestParameters: ApiColorAPIFadeOutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._fadeOutRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Lower a color\'s alpha channel by the given amount.
-     * Lower a color\'s alpha channel by the given amount.
-     */
-    async fadeOut(colorFadeOutRequest: ColorFadeOutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._fadeOutRaw({ colorFadeOutRequest: colorFadeOutRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fromHsb without sending the request
-     */
-    protected async _fromHsbRequestOpts(requestParameters: ApiColorAPIFromHsbRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorFromHsbRequest'] == null) {
+    fromHsb(
+        colorFromHsbRequest: ColorFromHsbRequest
+    ): ColorResult {
+        if (colorFromHsbRequest == null) {
             throw new runtime.RequiredError(
                 'colorFromHsbRequest',
                 'Required parameter "colorFromHsbRequest" was null or undefined when calling fromHsb().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.fromHsb`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorFromHsbRequest: colorFromHsbRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.fromHsb`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorFromHsbRequestToJSON(requestParameters['colorFromHsbRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Build a color from hue/saturation/brightness/alpha components.
-     * Build a color from hue/saturation/brightness/alpha components.
+     * Build a color from an HSL vector `[h, s, l, a]`.
+     * @summary Build a color from an HSL vector `[h, s, l, a]`.
+     * @param colorFromHslRequest 
      */
-    protected async _fromHsbRaw(requestParameters: ApiColorAPIFromHsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._fromHsbRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a color from hue/saturation/brightness/alpha components.
-     * Build a color from hue/saturation/brightness/alpha components.
-     */
-    async fromHsb(colorFromHsbRequest: ColorFromHsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._fromHsbRaw({ colorFromHsbRequest: colorFromHsbRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fromHsl without sending the request
-     */
-    protected async _fromHslRequestOpts(requestParameters: ApiColorAPIFromHslRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorFromHslRequest'] == null) {
+    fromHsl(
+        colorFromHslRequest: ColorFromHslRequest
+    ): ColorResult {
+        if (colorFromHslRequest == null) {
             throw new runtime.RequiredError(
                 'colorFromHslRequest',
                 'Required parameter "colorFromHslRequest" was null or undefined when calling fromHsl().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.fromHsl`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorFromHslRequest: colorFromHslRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.fromHsl`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorFromHslRequestToJSON(requestParameters['colorFromHslRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Build a color from an HSL vector `[h, s, l, a]`.
-     * Build a color from an HSL vector `[h, s, l, a]`.
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
+     * @summary Convert an (x, y, z, w) tuple from the chosen color space back to a color.
+     * @param colorFromSpaceRequest 
      */
-    protected async _fromHslRaw(requestParameters: ApiColorAPIFromHslRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._fromHslRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a color from an HSL vector `[h, s, l, a]`.
-     * Build a color from an HSL vector `[h, s, l, a]`.
-     */
-    async fromHsl(colorFromHslRequest: ColorFromHslRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._fromHslRaw({ colorFromHslRequest: colorFromHslRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fromSpace without sending the request
-     */
-    protected async _fromSpaceRequestOpts(requestParameters: ApiColorAPIFromSpaceRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorFromSpaceRequest'] == null) {
+    fromSpace(
+        colorFromSpaceRequest: ColorFromSpaceRequest
+    ): ColorResult {
+        if (colorFromSpaceRequest == null) {
             throw new runtime.RequiredError(
                 'colorFromSpaceRequest',
                 'Required parameter "colorFromSpaceRequest" was null or undefined when calling fromSpace().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.fromSpace`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorFromSpaceRequest: colorFromSpaceRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.fromSpace`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorFromSpaceRequestToJSON(requestParameters['colorFromSpaceRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
-     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
+     * @summary Sample a multi-stop gradient at a normalized time in the chosen color space.
+     * @param colorGradientRequest 
      */
-    protected async _fromSpaceRaw(requestParameters: ApiColorAPIFromSpaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._fromSpaceRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
-     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
-     */
-    async fromSpace(colorFromSpaceRequest: ColorFromSpaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._fromSpaceRaw({ colorFromSpaceRequest: colorFromSpaceRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for gradient without sending the request
-     */
-    protected async _gradientRequestOpts(requestParameters: ApiColorAPIGradientRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorGradientRequest'] == null) {
+    gradient(
+        colorGradientRequest: ColorGradientRequest
+    ): ColorResult {
+        if (colorGradientRequest == null) {
             throw new runtime.RequiredError(
                 'colorGradientRequest',
                 'Required parameter "colorGradientRequest" was null or undefined when calling gradient().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.gradient`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorGradientRequest: colorGradientRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.gradient`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorGradientRequestToJSON(requestParameters['colorGradientRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Sample a multi-stop gradient at a normalized time in the chosen color space.
-     * Sample a multi-stop gradient at a normalized time in the chosen color space.
+     * Build a color keyframe channel by sampling a gradient across a time range.
+     * @summary Build a color keyframe channel by sampling a gradient across a time range.
+     * @param colorGradientChannelRequest 
      */
-    protected async _gradientRaw(requestParameters: ApiColorAPIGradientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._gradientRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample a multi-stop gradient at a normalized time in the chosen color space.
-     * Sample a multi-stop gradient at a normalized time in the chosen color space.
-     */
-    async gradient(colorGradientRequest: ColorGradientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._gradientRaw({ colorGradientRequest: colorGradientRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for gradientChannel without sending the request
-     */
-    protected async _gradientChannelRequestOpts(requestParameters: ApiColorAPIGradientChannelRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorGradientChannelRequest'] == null) {
+    gradientChannel(
+        colorGradientChannelRequest: ColorGradientChannelRequest
+    ): ChannelResult {
+        if (colorGradientChannelRequest == null) {
             throw new runtime.RequiredError(
                 'colorGradientChannelRequest',
                 'Required parameter "colorGradientChannelRequest" was null or undefined when calling gradientChannel().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.gradientChannel`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorGradientChannelRequest: colorGradientChannelRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.gradientChannel`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorGradientChannelRequestToJSON(requestParameters['colorGradientChannelRequest']),
-        };
+        });
+        return ChannelResultFromJSON(response.json());
     }
 
     /**
-     * Build a color keyframe channel by sampling a gradient across a time range.
-     * Build a color keyframe channel by sampling a gradient across a time range.
+     * Drop HSL saturation to zero while preserving lightness and alpha.
+     * @summary Drop HSL saturation to zero while preserving lightness and alpha.
+     * @param colorGrayscaleRequest 
      */
-    protected async _gradientChannelRaw(requestParameters: ApiColorAPIGradientChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelResult>> {
-        const requestOptions = await this._gradientChannelRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ChannelResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a color keyframe channel by sampling a gradient across a time range.
-     * Build a color keyframe channel by sampling a gradient across a time range.
-     */
-    async gradientChannel(colorGradientChannelRequest: ColorGradientChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelResult> {
-        const response = await this._gradientChannelRaw({ colorGradientChannelRequest: colorGradientChannelRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for grayscale without sending the request
-     */
-    protected async _grayscaleRequestOpts(requestParameters: ApiColorAPIGrayscaleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorGrayscaleRequest'] == null) {
+    grayscale(
+        colorGrayscaleRequest: ColorGrayscaleRequest
+    ): ColorResult {
+        if (colorGrayscaleRequest == null) {
             throw new runtime.RequiredError(
                 'colorGrayscaleRequest',
                 'Required parameter "colorGrayscaleRequest" was null or undefined when calling grayscale().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.grayscale`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorGrayscaleRequest: colorGrayscaleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.grayscale`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorGrayscaleRequestToJSON(requestParameters['colorGrayscaleRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Drop HSL saturation to zero while preserving lightness and alpha.
-     * Drop HSL saturation to zero while preserving lightness and alpha.
+     * Invert RGB channels while keeping alpha unchanged.
+     * @summary Invert RGB channels while keeping alpha unchanged.
+     * @param colorInvertRequest 
      */
-    protected async _grayscaleRaw(requestParameters: ApiColorAPIGrayscaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._grayscaleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Drop HSL saturation to zero while preserving lightness and alpha.
-     * Drop HSL saturation to zero while preserving lightness and alpha.
-     */
-    async grayscale(colorGrayscaleRequest: ColorGrayscaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._grayscaleRaw({ colorGrayscaleRequest: colorGrayscaleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for invert without sending the request
-     */
-    protected async _invertRequestOpts(requestParameters: ApiColorAPIInvertRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorInvertRequest'] == null) {
+    invert(
+        colorInvertRequest: ColorInvertRequest
+    ): ColorResult {
+        if (colorInvertRequest == null) {
             throw new runtime.RequiredError(
                 'colorInvertRequest',
                 'Required parameter "colorInvertRequest" was null or undefined when calling invert().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.invert`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorInvertRequest: colorInvertRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.invert`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorInvertRequestToJSON(requestParameters['colorInvertRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Invert RGB channels while keeping alpha unchanged.
-     * Invert RGB channels while keeping alpha unchanged.
+     * Linearly interpolate between two colors.
+     * @summary Linearly interpolate between two colors.
+     * @param colorLerpRequest 
      */
-    protected async _invertRaw(requestParameters: ApiColorAPIInvertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._invertRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Invert RGB channels while keeping alpha unchanged.
-     * Invert RGB channels while keeping alpha unchanged.
-     */
-    async invert(colorInvertRequest: ColorInvertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._invertRaw({ colorInvertRequest: colorInvertRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for lerp without sending the request
-     */
-    protected async _lerpRequestOpts(requestParameters: ApiColorAPILerpRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorLerpRequest'] == null) {
+    lerp(
+        colorLerpRequest: ColorLerpRequest
+    ): ColorResult {
+        if (colorLerpRequest == null) {
             throw new runtime.RequiredError(
                 'colorLerpRequest',
                 'Required parameter "colorLerpRequest" was null or undefined when calling lerp().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.lerp`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorLerpRequest: colorLerpRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.lerp`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorLerpRequestToJSON(requestParameters['colorLerpRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Linearly interpolate between two colors.
-     * Linearly interpolate between two colors.
+     * Raise a color\'s HSL lightness by the given amount.
+     * @summary Raise a color\'s HSL lightness by the given amount.
+     * @param colorLightenRequest 
      */
-    protected async _lerpRaw(requestParameters: ApiColorAPILerpRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._lerpRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Linearly interpolate between two colors.
-     * Linearly interpolate between two colors.
-     */
-    async lerp(colorLerpRequest: ColorLerpRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._lerpRaw({ colorLerpRequest: colorLerpRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for lighten without sending the request
-     */
-    protected async _lightenRequestOpts(requestParameters: ApiColorAPILightenRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorLightenRequest'] == null) {
+    lighten(
+        colorLightenRequest: ColorLightenRequest
+    ): ColorResult {
+        if (colorLightenRequest == null) {
             throw new runtime.RequiredError(
                 'colorLightenRequest',
                 'Required parameter "colorLightenRequest" was null or undefined when calling lighten().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.lighten`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorLightenRequest: colorLightenRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.lighten`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorLightenRequestToJSON(requestParameters['colorLightenRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Raise a color\'s HSL lightness by the given amount.
-     * Raise a color\'s HSL lightness by the given amount.
+     * Blend two colors using a weighted mix that accounts for alpha.
+     * @summary Blend two colors using a weighted mix that accounts for alpha.
+     * @param colorMixRequest 
      */
-    protected async _lightenRaw(requestParameters: ApiColorAPILightenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._lightenRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Raise a color\'s HSL lightness by the given amount.
-     * Raise a color\'s HSL lightness by the given amount.
-     */
-    async lighten(colorLightenRequest: ColorLightenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._lightenRaw({ colorLightenRequest: colorLightenRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for mix without sending the request
-     */
-    protected async _mixRequestOpts(requestParameters: ApiColorAPIMixRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorMixRequest'] == null) {
+    mix(
+        colorMixRequest: ColorMixRequest
+    ): ColorResult {
+        if (colorMixRequest == null) {
             throw new runtime.RequiredError(
                 'colorMixRequest',
                 'Required parameter "colorMixRequest" was null or undefined when calling mix().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.mix`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorMixRequest: colorMixRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.mix`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorMixRequestToJSON(requestParameters['colorMixRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Blend two colors using a weighted mix that accounts for alpha.
-     * Blend two colors using a weighted mix that accounts for alpha.
+     * Multiply a color RGB channels by a factor, preserving alpha.
+     * @summary Multiply a color RGB channels by a factor, preserving alpha.
+     * @param colorMultiplyRgbRequest 
      */
-    protected async _mixRaw(requestParameters: ApiColorAPIMixRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._mixRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Blend two colors using a weighted mix that accounts for alpha.
-     * Blend two colors using a weighted mix that accounts for alpha.
-     */
-    async mix(colorMixRequest: ColorMixRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._mixRaw({ colorMixRequest: colorMixRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for multiplyRgb without sending the request
-     */
-    protected async _multiplyRgbRequestOpts(requestParameters: ApiColorAPIMultiplyRgbRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorMultiplyRgbRequest'] == null) {
+    multiplyRgb(
+        colorMultiplyRgbRequest: ColorMultiplyRgbRequest
+    ): ColorResult {
+        if (colorMultiplyRgbRequest == null) {
             throw new runtime.RequiredError(
                 'colorMultiplyRgbRequest',
                 'Required parameter "colorMultiplyRgbRequest" was null or undefined when calling multiplyRgb().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.multiplyRgb`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorMultiplyRgbRequest: colorMultiplyRgbRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.multiplyRgb`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorMultiplyRgbRequestToJSON(requestParameters['colorMultiplyRgbRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Multiply a color RGB channels by a factor, preserving alpha.
-     * Multiply a color RGB channels by a factor, preserving alpha.
+     * Return a named color from the OpenTK palette.
+     * @summary Return a named color from the OpenTK palette.
+     * @param colorNamedRequest 
      */
-    protected async _multiplyRgbRaw(requestParameters: ApiColorAPIMultiplyRgbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._multiplyRgbRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Multiply a color RGB channels by a factor, preserving alpha.
-     * Multiply a color RGB channels by a factor, preserving alpha.
-     */
-    async multiplyRgb(colorMultiplyRgbRequest: ColorMultiplyRgbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._multiplyRgbRaw({ colorMultiplyRgbRequest: colorMultiplyRgbRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for named without sending the request
-     */
-    protected async _namedRequestOpts(requestParameters: ApiColorAPINamedRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorNamedRequest'] == null) {
+    named(
+        colorNamedRequest: ColorNamedRequest
+    ): ColorResult {
+        if (colorNamedRequest == null) {
             throw new runtime.RequiredError(
                 'colorNamedRequest',
                 'Required parameter "colorNamedRequest" was null or undefined when calling named().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.named`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorNamedRequest: colorNamedRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.named`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorNamedRequestToJSON(requestParameters['colorNamedRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Return a named color from the OpenTK palette.
-     * Return a named color from the OpenTK palette.
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
+     * @summary Add a per-component (x, y, z, w) delta to a color in the chosen color space.
+     * @param colorOffsetRequest 
      */
-    protected async _namedRaw(requestParameters: ApiColorAPINamedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._namedRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return a named color from the OpenTK palette.
-     * Return a named color from the OpenTK palette.
-     */
-    async named(colorNamedRequest: ColorNamedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._namedRaw({ colorNamedRequest: colorNamedRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for offset without sending the request
-     */
-    protected async _offsetRequestOpts(requestParameters: ApiColorAPIOffsetRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorOffsetRequest'] == null) {
+    offset(
+        colorOffsetRequest: ColorOffsetRequest
+    ): ColorResult {
+        if (colorOffsetRequest == null) {
             throw new runtime.RequiredError(
                 'colorOffsetRequest',
                 'Required parameter "colorOffsetRequest" was null or undefined when calling offset().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.offset`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorOffsetRequest: colorOffsetRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.offset`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorOffsetRequestToJSON(requestParameters['colorOffsetRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
-     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
+     * Offset every keyframe in a color channel by a per-component delta.
+     * @summary Offset every keyframe in a color channel by a per-component delta.
+     * @param colorOffsetChannelRequest 
      */
-    protected async _offsetRaw(requestParameters: ApiColorAPIOffsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._offsetRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
-     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
-     */
-    async offset(colorOffsetRequest: ColorOffsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._offsetRaw({ colorOffsetRequest: colorOffsetRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for offsetChannel without sending the request
-     */
-    protected async _offsetChannelRequestOpts(requestParameters: ApiColorAPIOffsetChannelRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorOffsetChannelRequest'] == null) {
+    offsetChannel(
+        colorOffsetChannelRequest: ColorOffsetChannelRequest
+    ): ChannelResult {
+        if (colorOffsetChannelRequest == null) {
             throw new runtime.RequiredError(
                 'colorOffsetChannelRequest',
                 'Required parameter "colorOffsetChannelRequest" was null or undefined when calling offsetChannel().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.offsetChannel`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorOffsetChannelRequest: colorOffsetChannelRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.offsetChannel`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorOffsetChannelRequestToJSON(requestParameters['colorOffsetChannelRequest']),
-        };
+        });
+        return ChannelResultFromJSON(response.json());
     }
 
     /**
-     * Offset every keyframe in a color channel by a per-component delta.
-     * Offset every keyframe in a color channel by a per-component delta.
+     * Increase a color\'s alpha channel by the given amount.
+     * @summary Increase a color\'s alpha channel by the given amount.
+     * @param colorOpacifyRequest 
      */
-    protected async _offsetChannelRaw(requestParameters: ApiColorAPIOffsetChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelResult>> {
-        const requestOptions = await this._offsetChannelRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ChannelResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Offset every keyframe in a color channel by a per-component delta.
-     * Offset every keyframe in a color channel by a per-component delta.
-     */
-    async offsetChannel(colorOffsetChannelRequest: ColorOffsetChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelResult> {
-        const response = await this._offsetChannelRaw({ colorOffsetChannelRequest: colorOffsetChannelRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for opacify without sending the request
-     */
-    protected async _opacifyRequestOpts(requestParameters: ApiColorAPIOpacifyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorOpacifyRequest'] == null) {
+    opacify(
+        colorOpacifyRequest: ColorOpacifyRequest
+    ): ColorResult {
+        if (colorOpacifyRequest == null) {
             throw new runtime.RequiredError(
                 'colorOpacifyRequest',
                 'Required parameter "colorOpacifyRequest" was null or undefined when calling opacify().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.opacify`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorOpacifyRequest: colorOpacifyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.opacify`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorOpacifyRequestToJSON(requestParameters['colorOpacifyRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Increase a color\'s alpha channel by the given amount.
-     * Increase a color\'s alpha channel by the given amount.
+     * Jitter a color\'s components within seeded per-component ranges in the chosen space.
+     * @summary Jitter a color\'s components within seeded per-component ranges in the chosen space.
+     * @param colorRandomizeRequest 
      */
-    protected async _opacifyRaw(requestParameters: ApiColorAPIOpacifyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._opacifyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Increase a color\'s alpha channel by the given amount.
-     * Increase a color\'s alpha channel by the given amount.
-     */
-    async opacify(colorOpacifyRequest: ColorOpacifyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._opacifyRaw({ colorOpacifyRequest: colorOpacifyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for randomize without sending the request
-     */
-    protected async _randomizeRequestOpts(requestParameters: ApiColorAPIRandomizeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorRandomizeRequest'] == null) {
+    randomize(
+        colorRandomizeRequest: ColorRandomizeRequest
+    ): ColorResult {
+        if (colorRandomizeRequest == null) {
             throw new runtime.RequiredError(
                 'colorRandomizeRequest',
                 'Required parameter "colorRandomizeRequest" was null or undefined when calling randomize().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.randomize`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorRandomizeRequest: colorRandomizeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.randomize`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorRandomizeRequestToJSON(requestParameters['colorRandomizeRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Jitter a color\'s components within seeded per-component ranges in the chosen space.
-     * Jitter a color\'s components within seeded per-component ranges in the chosen space.
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
+     * @summary Jitter every keyframe of a color channel within seeded per-component ranges.
+     * @param colorRandomizeChannelRequest 
      */
-    protected async _randomizeRaw(requestParameters: ApiColorAPIRandomizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._randomizeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Jitter a color\'s components within seeded per-component ranges in the chosen space.
-     * Jitter a color\'s components within seeded per-component ranges in the chosen space.
-     */
-    async randomize(colorRandomizeRequest: ColorRandomizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._randomizeRaw({ colorRandomizeRequest: colorRandomizeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for randomizeChannel without sending the request
-     */
-    protected async _randomizeChannelRequestOpts(requestParameters: ApiColorAPIRandomizeChannelRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorRandomizeChannelRequest'] == null) {
+    randomizeChannel(
+        colorRandomizeChannelRequest: ColorRandomizeChannelRequest
+    ): ChannelResult {
+        if (colorRandomizeChannelRequest == null) {
             throw new runtime.RequiredError(
                 'colorRandomizeChannelRequest',
                 'Required parameter "colorRandomizeChannelRequest" was null or undefined when calling randomizeChannel().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.randomizeChannel`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorRandomizeChannelRequest: colorRandomizeChannelRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.randomizeChannel`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorRandomizeChannelRequestToJSON(requestParameters['colorRandomizeChannelRequest']),
-        };
+        });
+        return ChannelResultFromJSON(response.json());
     }
 
     /**
-     * Jitter every keyframe of a color channel within seeded per-component ranges.
-     * Jitter every keyframe of a color channel within seeded per-component ranges.
+     * Rotate a color\'s HSL hue by the given angle in degrees.
+     * @summary Rotate a color\'s HSL hue by the given angle in degrees.
+     * @param colorRotateHueRequest 
      */
-    protected async _randomizeChannelRaw(requestParameters: ApiColorAPIRandomizeChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelResult>> {
-        const requestOptions = await this._randomizeChannelRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ChannelResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Jitter every keyframe of a color channel within seeded per-component ranges.
-     * Jitter every keyframe of a color channel within seeded per-component ranges.
-     */
-    async randomizeChannel(colorRandomizeChannelRequest: ColorRandomizeChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelResult> {
-        const response = await this._randomizeChannelRaw({ colorRandomizeChannelRequest: colorRandomizeChannelRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotateHue without sending the request
-     */
-    protected async _rotateHueRequestOpts(requestParameters: ApiColorAPIRotateHueRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorRotateHueRequest'] == null) {
+    rotateHue(
+        colorRotateHueRequest: ColorRotateHueRequest
+    ): ColorResult {
+        if (colorRotateHueRequest == null) {
             throw new runtime.RequiredError(
                 'colorRotateHueRequest',
                 'Required parameter "colorRotateHueRequest" was null or undefined when calling rotateHue().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.rotateHue`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorRotateHueRequest: colorRotateHueRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.rotateHue`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorRotateHueRequestToJSON(requestParameters['colorRotateHueRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Rotate a color\'s HSL hue by the given angle in degrees.
-     * Rotate a color\'s HSL hue by the given angle in degrees.
+     * Raise a color\'s HSL saturation by the given amount.
+     * @summary Raise a color\'s HSL saturation by the given amount.
+     * @param colorSaturateRequest 
      */
-    protected async _rotateHueRaw(requestParameters: ApiColorAPIRotateHueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._rotateHueRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Rotate a color\'s HSL hue by the given angle in degrees.
-     * Rotate a color\'s HSL hue by the given angle in degrees.
-     */
-    async rotateHue(colorRotateHueRequest: ColorRotateHueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._rotateHueRaw({ colorRotateHueRequest: colorRotateHueRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for saturate without sending the request
-     */
-    protected async _saturateRequestOpts(requestParameters: ApiColorAPISaturateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorSaturateRequest'] == null) {
+    saturate(
+        colorSaturateRequest: ColorSaturateRequest
+    ): ColorResult {
+        if (colorSaturateRequest == null) {
             throw new runtime.RequiredError(
                 'colorSaturateRequest',
                 'Required parameter "colorSaturateRequest" was null or undefined when calling saturate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.saturate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorSaturateRequest: colorSaturateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.saturate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorSaturateRequestToJSON(requestParameters['colorSaturateRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Raise a color\'s HSL saturation by the given amount.
-     * Raise a color\'s HSL saturation by the given amount.
+     * Multiply a color\'s components by a per-component factor in the chosen color space.
+     * @summary Multiply a color\'s components by a per-component factor in the chosen color space.
+     * @param colorScaleRequest 
      */
-    protected async _saturateRaw(requestParameters: ApiColorAPISaturateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._saturateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Raise a color\'s HSL saturation by the given amount.
-     * Raise a color\'s HSL saturation by the given amount.
-     */
-    async saturate(colorSaturateRequest: ColorSaturateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._saturateRaw({ colorSaturateRequest: colorSaturateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scale without sending the request
-     */
-    protected async _scaleRequestOpts(requestParameters: ApiColorAPIScaleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorScaleRequest'] == null) {
+    scale(
+        colorScaleRequest: ColorScaleRequest
+    ): ColorResult {
+        if (colorScaleRequest == null) {
             throw new runtime.RequiredError(
                 'colorScaleRequest',
                 'Required parameter "colorScaleRequest" was null or undefined when calling scale().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.scale`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorScaleRequest: colorScaleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.scale`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorScaleRequestToJSON(requestParameters['colorScaleRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Multiply a color\'s components by a per-component factor in the chosen color space.
-     * Multiply a color\'s components by a per-component factor in the chosen color space.
+     * Multiply every keyframe of a color channel by a per-component factor.
+     * @summary Multiply every keyframe of a color channel by a per-component factor.
+     * @param colorScaleChannelRequest 
      */
-    protected async _scaleRaw(requestParameters: ApiColorAPIScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._scaleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Multiply a color\'s components by a per-component factor in the chosen color space.
-     * Multiply a color\'s components by a per-component factor in the chosen color space.
-     */
-    async scale(colorScaleRequest: ColorScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._scaleRaw({ colorScaleRequest: colorScaleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scaleChannel without sending the request
-     */
-    protected async _scaleChannelRequestOpts(requestParameters: ApiColorAPIScaleChannelRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorScaleChannelRequest'] == null) {
+    scaleChannel(
+        colorScaleChannelRequest: ColorScaleChannelRequest
+    ): ChannelResult {
+        if (colorScaleChannelRequest == null) {
             throw new runtime.RequiredError(
                 'colorScaleChannelRequest',
                 'Required parameter "colorScaleChannelRequest" was null or undefined when calling scaleChannel().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.scaleChannel`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorScaleChannelRequest: colorScaleChannelRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.scaleChannel`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorScaleChannelRequestToJSON(requestParameters['colorScaleChannelRequest']),
-        };
+        });
+        return ChannelResultFromJSON(response.json());
     }
 
     /**
-     * Multiply every keyframe of a color channel by a per-component factor.
-     * Multiply every keyframe of a color channel by a per-component factor.
+     * Replace one component of a color in the chosen color space.
+     * @summary Replace one component of a color in the chosen color space.
+     * @param colorSetComponentRequest 
      */
-    protected async _scaleChannelRaw(requestParameters: ApiColorAPIScaleChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ChannelResult>> {
-        const requestOptions = await this._scaleChannelRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ChannelResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Multiply every keyframe of a color channel by a per-component factor.
-     * Multiply every keyframe of a color channel by a per-component factor.
-     */
-    async scaleChannel(colorScaleChannelRequest: ColorScaleChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ChannelResult> {
-        const response = await this._scaleChannelRaw({ colorScaleChannelRequest: colorScaleChannelRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setComponent without sending the request
-     */
-    protected async _setComponentRequestOpts(requestParameters: ApiColorAPISetComponentRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorSetComponentRequest'] == null) {
+    setComponent(
+        colorSetComponentRequest: ColorSetComponentRequest
+    ): ColorResult {
+        if (colorSetComponentRequest == null) {
             throw new runtime.RequiredError(
                 'colorSetComponentRequest',
                 'Required parameter "colorSetComponentRequest" was null or undefined when calling setComponent().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.setComponent`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorSetComponentRequest: colorSetComponentRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.setComponent`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorSetComponentRequestToJSON(requestParameters['colorSetComponentRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Replace one component of a color in the chosen color space.
-     * Replace one component of a color in the chosen color space.
+     * Mix a color toward black by the given weight.
+     * @summary Mix a color toward black by the given weight.
+     * @param colorShadeRequest 
      */
-    protected async _setComponentRaw(requestParameters: ApiColorAPISetComponentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._setComponentRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Replace one component of a color in the chosen color space.
-     * Replace one component of a color in the chosen color space.
-     */
-    async setComponent(colorSetComponentRequest: ColorSetComponentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._setComponentRaw({ colorSetComponentRequest: colorSetComponentRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for shade without sending the request
-     */
-    protected async _shadeRequestOpts(requestParameters: ApiColorAPIShadeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorShadeRequest'] == null) {
+    shade(
+        colorShadeRequest: ColorShadeRequest
+    ): ColorResult {
+        if (colorShadeRequest == null) {
             throw new runtime.RequiredError(
                 'colorShadeRequest',
                 'Required parameter "colorShadeRequest" was null or undefined when calling shade().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.shade`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorShadeRequest: colorShadeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.shade`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorShadeRequestToJSON(requestParameters['colorShadeRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Mix a color toward black by the given weight.
-     * Mix a color toward black by the given weight.
+     * Mix a color toward white by the given weight.
+     * @summary Mix a color toward white by the given weight.
+     * @param colorTintRequest 
      */
-    protected async _shadeRaw(requestParameters: ApiColorAPIShadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._shadeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Mix a color toward black by the given weight.
-     * Mix a color toward black by the given weight.
-     */
-    async shade(colorShadeRequest: ColorShadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._shadeRaw({ colorShadeRequest: colorShadeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for tint without sending the request
-     */
-    protected async _tintRequestOpts(requestParameters: ApiColorAPITintRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorTintRequest'] == null) {
+    tint(
+        colorTintRequest: ColorTintRequest
+    ): ColorResult {
+        if (colorTintRequest == null) {
             throw new runtime.RequiredError(
                 'colorTintRequest',
                 'Required parameter "colorTintRequest" was null or undefined when calling tint().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.tint`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorTintRequest: colorTintRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.tint`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorTintRequestToJSON(requestParameters['colorTintRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Mix a color toward white by the given weight.
-     * Mix a color toward white by the given weight.
+     * Convert a color to its HSL vector `[h, s, l, a]`.
+     * @summary Convert a color to its HSL vector `[h, s, l, a]`.
+     * @param colorToHslRequest 
      */
-    protected async _tintRaw(requestParameters: ApiColorAPITintRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._tintRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Mix a color toward white by the given weight.
-     * Mix a color toward white by the given weight.
-     */
-    async tint(colorTintRequest: ColorTintRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._tintRaw({ colorTintRequest: colorTintRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for toHsl without sending the request
-     */
-    protected async _toHslRequestOpts(requestParameters: ApiColorAPIToHslRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorToHslRequest'] == null) {
+    toHsl(
+        colorToHslRequest: ColorToHslRequest
+    ): Vector4Result {
+        if (colorToHslRequest == null) {
             throw new runtime.RequiredError(
                 'colorToHslRequest',
                 'Required parameter "colorToHslRequest" was null or undefined when calling toHsl().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.toHsl`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorToHslRequest: colorToHslRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.toHsl`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorToHslRequestToJSON(requestParameters['colorToHslRequest']),
-        };
+        });
+        return Vector4ResultFromJSON(response.json());
     }
 
     /**
-     * Convert a color to its HSL vector `[h, s, l, a]`.
-     * Convert a color to its HSL vector `[h, s, l, a]`.
+     * Convert a color to 8-bit RGBA channels.
+     * @summary Convert a color to 8-bit RGBA channels.
+     * @param colorToRgba8Request 
      */
-    protected async _toHslRaw(requestParameters: ApiColorAPIToHslRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector4Result>> {
-        const requestOptions = await this._toHslRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Convert a color to its HSL vector `[h, s, l, a]`.
-     * Convert a color to its HSL vector `[h, s, l, a]`.
-     */
-    async toHsl(colorToHslRequest: ColorToHslRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector4Result> {
-        const response = await this._toHslRaw({ colorToHslRequest: colorToHslRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for toRgba8 without sending the request
-     */
-    protected async _toRgba8RequestOpts(requestParameters: ApiColorAPIToRgba8Request): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorToRgba8Request'] == null) {
+    toRgba8(
+        colorToRgba8Request: ColorToRgba8Request
+    ): RgbaColorResult {
+        if (colorToRgba8Request == null) {
             throw new runtime.RequiredError(
                 'colorToRgba8Request',
                 'Required parameter "colorToRgba8Request" was null or undefined when calling toRgba8().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.toRgba8`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorToRgba8Request: colorToRgba8Request, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.toRgba8`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorToRgba8RequestToJSON(requestParameters['colorToRgba8Request']),
-        };
+        });
+        return RgbaColorResultFromJSON(response.json());
     }
 
     /**
-     * Convert a color to 8-bit RGBA channels.
-     * Convert a color to 8-bit RGBA channels.
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
+     * @summary Convert a color to an (x, y, z, w) tuple in the chosen color space.
+     * @param colorToSpaceRequest 
      */
-    protected async _toRgba8Raw(requestParameters: ApiColorAPIToRgba8Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RgbaColorResult>> {
-        const requestOptions = await this._toRgba8RequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => RgbaColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Convert a color to 8-bit RGBA channels.
-     * Convert a color to 8-bit RGBA channels.
-     */
-    async toRgba8(colorToRgba8Request: ColorToRgba8Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RgbaColorResult> {
-        const response = await this._toRgba8Raw({ colorToRgba8Request: colorToRgba8Request }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for toSpace without sending the request
-     */
-    protected async _toSpaceRequestOpts(requestParameters: ApiColorAPIToSpaceRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorToSpaceRequest'] == null) {
+    toSpace(
+        colorToSpaceRequest: ColorToSpaceRequest
+    ): NumberListResult {
+        if (colorToSpaceRequest == null) {
             throw new runtime.RequiredError(
                 'colorToSpaceRequest',
                 'Required parameter "colorToSpaceRequest" was null or undefined when calling toSpace().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.toSpace`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorToSpaceRequest: colorToSpaceRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.toSpace`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorToSpaceRequestToJSON(requestParameters['colorToSpaceRequest']),
-        };
+        });
+        return NumberListResultFromJSON(response.json());
     }
 
     /**
-     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
-     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
+     * Decrease a color\'s alpha channel by the given amount.
+     * @summary Decrease a color\'s alpha channel by the given amount.
+     * @param colorTransparentizeRequest 
      */
-    protected async _toSpaceRaw(requestParameters: ApiColorAPIToSpaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<NumberListResult>> {
-        const requestOptions = await this._toSpaceRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => NumberListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
-     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
-     */
-    async toSpace(colorToSpaceRequest: ColorToSpaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<NumberListResult> {
-        const response = await this._toSpaceRaw({ colorToSpaceRequest: colorToSpaceRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for transparentize without sending the request
-     */
-    protected async _transparentizeRequestOpts(requestParameters: ApiColorAPITransparentizeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorTransparentizeRequest'] == null) {
+    transparentize(
+        colorTransparentizeRequest: ColorTransparentizeRequest
+    ): ColorResult {
+        if (colorTransparentizeRequest == null) {
             throw new runtime.RequiredError(
                 'colorTransparentizeRequest',
                 'Required parameter "colorTransparentizeRequest" was null or undefined when calling transparentize().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.transparentize`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorTransparentizeRequest: colorTransparentizeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.transparentize`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorTransparentizeRequestToJSON(requestParameters['colorTransparentizeRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Decrease a color\'s alpha channel by the given amount.
-     * Decrease a color\'s alpha channel by the given amount.
+     * Return a color with its alpha channel set to the given value.
+     * @summary Return a color with its alpha channel set to the given value.
+     * @param colorWithAlphaRequest 
      */
-    protected async _transparentizeRaw(requestParameters: ApiColorAPITransparentizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._transparentizeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Decrease a color\'s alpha channel by the given amount.
-     * Decrease a color\'s alpha channel by the given amount.
-     */
-    async transparentize(colorTransparentizeRequest: ColorTransparentizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._transparentizeRaw({ colorTransparentizeRequest: colorTransparentizeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for withAlpha without sending the request
-     */
-    protected async _withAlphaRequestOpts(requestParameters: ApiColorAPIWithAlphaRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['colorWithAlphaRequest'] == null) {
+    withAlpha(
+        colorWithAlphaRequest: ColorWithAlphaRequest
+    ): ColorResult {
+        if (colorWithAlphaRequest == null) {
             throw new runtime.RequiredError(
                 'colorWithAlphaRequest',
                 'Required parameter "colorWithAlphaRequest" was null or undefined when calling withAlpha().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Color.withAlpha`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { colorWithAlphaRequest: colorWithAlphaRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Color.withAlpha`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ColorWithAlphaRequestToJSON(requestParameters['colorWithAlphaRequest']),
-        };
-    }
-
-    /**
-     * Return a color with its alpha channel set to the given value.
-     * Return a color with its alpha channel set to the given value.
-     */
-    protected async _withAlphaRaw(requestParameters: ApiColorAPIWithAlphaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._withAlphaRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return a color with its alpha channel set to the given value.
-     * Return a color with its alpha channel set to the given value.
-     */
-    async withAlpha(colorWithAlphaRequest: ColorWithAlphaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._withAlphaRaw({ colorWithAlphaRequest: colorWithAlphaRequest }, initOverrides);
-        return await response.value();
+        });
+        return ColorResultFromJSON(response.json());
     }
 
 }

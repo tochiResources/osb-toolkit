@@ -43,8 +43,9 @@ export interface AnimationMeta {
 
 
 
+
 /**
- * Check if a given object implements the AnimationMeta interface.
+ * Type guard that checks whether `value` matches `AnimationMeta`.
  */
 export function instanceOfAnimationMeta(value: object): value is AnimationMeta {
     if (!('frameDelay' in value) || value['frameDelay'] === undefined) return false;

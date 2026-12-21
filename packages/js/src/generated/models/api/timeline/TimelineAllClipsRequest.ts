@@ -33,8 +33,9 @@ export interface TimelineAllClipsRequest {
     timeline: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineAllClipsRequest interface.
+ * Type guard that checks whether `value` matches `TimelineAllClipsRequest`.
  */
 export function instanceOfTimelineAllClipsRequest(value: object): value is TimelineAllClipsRequest {
     if (!('timeline' in value) || value['timeline'] === undefined) return false;

@@ -54,8 +54,9 @@ export interface OriginResolveAnchor3dRequest {
 
 
 
+
 /**
- * Check if a given object implements the OriginResolveAnchor3dRequest interface.
+ * Type guard that checks whether `value` matches `OriginResolveAnchor3dRequest`.
  */
 export function instanceOfOriginResolveAnchor3dRequest(value: object): value is OriginResolveAnchor3dRequest {
     if (!('anchor' in value) || value['anchor'] === undefined) return false;

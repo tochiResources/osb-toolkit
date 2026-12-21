@@ -81,8 +81,9 @@ export interface AeTextSelector {
     units?: string;
 }
 
+
 /**
- * Check if a given object implements the AeTextSelector interface.
+ * Type guard that checks whether `value` matches `AeTextSelector`.
  */
 export function instanceOfAeTextSelector(value: object): value is AeTextSelector {
     return true;

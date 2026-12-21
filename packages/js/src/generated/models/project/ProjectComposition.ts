@@ -29,8 +29,9 @@ export interface ProjectComposition {
     name?: string;
 }
 
+
 /**
- * Check if a given object implements the ProjectComposition interface.
+ * Type guard that checks whether `value` matches `ProjectComposition`.
  */
 export function instanceOfProjectComposition(value: object): value is ProjectComposition {
     return true;

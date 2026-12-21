@@ -45,8 +45,9 @@ export interface SpriteManifestResult {
     subdivided: boolean;
 }
 
+
 /**
- * Check if a given object implements the SpriteManifestResult interface.
+ * Type guard that checks whether `value` matches `SpriteManifestResult`.
  */
 export function instanceOfSpriteManifestResult(value: object): value is SpriteManifestResult {
     if (!('cacheKey' in value) || value['cacheKey'] === undefined) return false;

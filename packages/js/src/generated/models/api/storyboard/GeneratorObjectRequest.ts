@@ -29,8 +29,9 @@ export interface GeneratorObjectRequest {
     name?: string | null;
 }
 
+
 /**
- * Check if a given object implements the GeneratorObjectRequest interface.
+ * Type guard that checks whether `value` matches `GeneratorObjectRequest`.
  */
 export function instanceOfGeneratorObjectRequest(value: object): value is GeneratorObjectRequest {
     return true;

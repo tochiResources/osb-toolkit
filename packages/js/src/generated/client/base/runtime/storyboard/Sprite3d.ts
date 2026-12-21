@@ -49,7 +49,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Apply an additive-blend command to the 3d sprite.
      */
-    async additive(time: number): Promise<void>;
+    additive(time: number): void;
     /**
      * Apply an additive-blend command to the 3d sprite.
      *
@@ -58,7 +58,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Apply an additive-blend command to the 3d sprite.
      */
-    async additive(startTime: number, endTime: number): Promise<void>;
+    additive(startTime: number, endTime: number): void;
     /**
      * Apply an additive-blend command to the 3d sprite.
      *
@@ -66,7 +66,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Apply an additive-blend command to the 3d sprite.
      */
-    async additive(options: Object3dAdditiveOptions): Promise<void>;
+    additive(options: Object3dAdditiveOptions): void;
     /**
      * Apply an additive-blend command to the 3d sprite.
      *
@@ -74,7 +74,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Apply an additive-blend command to the 3d sprite.
      */
-    async additive(...args: unknown[]): Promise<void> {
+    additive(...args: unknown[]): void {
         const options: Object3dAdditiveOptions =
             args.length === 1 && isObject3dAdditiveOptions(args[0])
             ? args[0]
@@ -85,7 +85,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`additive: unsupported arguments`);
               })();
-        await new Sprite3dAPI(this.configuration).additive({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Sprite3dAPI['additive']>[0]), object: this.value } as Parameters<Sprite3dAPI['additive']>[0]);
+        new Sprite3dAPI(this.configuration).additive({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Sprite3dAPI['additive']>[0]), object: this.value } as Parameters<Sprite3dAPI['additive']>[0]);
     }
 
     /**
@@ -95,7 +95,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return whether the 3d sprite is additive at a time.
      */
-    async additiveAt(time: number): Promise<boolean>;
+    additiveAt(time: number): boolean;
     /**
      * Return whether the 3d sprite is additive at a time.
      *
@@ -103,7 +103,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return whether the 3d sprite is additive at a time.
      */
-    async additiveAt(options: Object3dTimeOptions): Promise<boolean>;
+    additiveAt(options: Object3dTimeOptions): boolean;
     /**
      * Return whether the 3d sprite is additive at a time.
      *
@@ -111,7 +111,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return whether the 3d sprite is additive at a time.
      */
-    async additiveAt(...args: unknown[]): Promise<boolean> {
+    additiveAt(...args: unknown[]): boolean {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -120,7 +120,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`additiveAt: unsupported arguments`);
               })();
-        return (await new Sprite3dAPI(this.configuration).additiveAt({ ...options, object: this.value } as Parameters<Sprite3dAPI['additiveAt']>[0])).value;
+        return new Sprite3dAPI(this.configuration).additiveAt({ ...options, object: this.value } as Parameters<Sprite3dAPI['additiveAt']>[0]).value;
     }
 
     /**
@@ -128,7 +128,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Set the 3d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
-    async configure(options: Sprite3dConfigureOptions): Promise<Sprite3dInfo> {
+    configure(options: Sprite3dConfigureOptions): Sprite3dInfo {
         return new Sprite3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Sprite3dAPI['configure']>[0]);
     }
 
@@ -139,7 +139,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return the 3d sprite's depth-of-field fallback information at a time.
      */
-    async dofAt(time: number): Promise<DOFSpriteInfo>;
+    dofAt(time: number): DOFSpriteInfo;
     /**
      * Return the 3d sprite's depth-of-field fallback information at a time.
      *
@@ -147,7 +147,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return the 3d sprite's depth-of-field fallback information at a time.
      */
-    async dofAt(options: Object3dTimeOptions): Promise<DOFSpriteInfo>;
+    dofAt(options: Object3dTimeOptions): DOFSpriteInfo;
     /**
      * Return the 3d sprite's depth-of-field fallback information at a time.
      *
@@ -155,7 +155,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return the 3d sprite's depth-of-field fallback information at a time.
      */
-    async dofAt(...args: unknown[]): Promise<DOFSpriteInfo> {
+    dofAt(...args: unknown[]): DOFSpriteInfo {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -172,7 +172,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return the 3d sprite's identity, transform, texture and fallback information.
      */
-    async info(): Promise<Sprite3dInfo> {
+    info(): Sprite3dInfo {
         return new Sprite3dAPI(this.configuration).info({ object: this.value } as Parameters<Sprite3dAPI['info']>[0]);
     }
 
@@ -183,7 +183,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return the 3d sprite's level-of-detail fallback information at a time.
      */
-    async lodAt(time: number): Promise<LODSpriteInfo>;
+    lodAt(time: number): LODSpriteInfo;
     /**
      * Return the 3d sprite's level-of-detail fallback information at a time.
      *
@@ -191,7 +191,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return the 3d sprite's level-of-detail fallback information at a time.
      */
-    async lodAt(options: Object3dTimeOptions): Promise<LODSpriteInfo>;
+    lodAt(options: Object3dTimeOptions): LODSpriteInfo;
     /**
      * Return the 3d sprite's level-of-detail fallback information at a time.
      *
@@ -199,7 +199,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return the 3d sprite's level-of-detail fallback information at a time.
      */
-    async lodAt(...args: unknown[]): Promise<LODSpriteInfo> {
+    lodAt(...args: unknown[]): LODSpriteInfo {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -218,7 +218,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d sprite's full state including texture, additive, animation DOF and LOD at a time.
      */
-    async stateAt(time: number): Promise<Sprite3dState>;
+    stateAt(time: number): Sprite3dState;
     /**
      * Sample the 3d sprite's full state including texture, additive, animation DOF and LOD at a time.
      *
@@ -226,7 +226,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d sprite's full state including texture, additive, animation DOF and LOD at a time.
      */
-    async stateAt(options: Object3dStateOptions): Promise<Sprite3dState>;
+    stateAt(options: Object3dStateOptions): Sprite3dState;
     /**
      * Sample the 3d sprite's full state including texture, additive, animation DOF and LOD at a time.
      *
@@ -234,7 +234,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d sprite's full state including texture, additive, animation DOF and LOD at a time.
      */
-    async stateAt(...args: unknown[]): Promise<Sprite3dState> {
+    stateAt(...args: unknown[]): Sprite3dState {
         const options: Object3dStateOptions =
             args.length === 1 && isObject3dStateOptions(args[0])
             ? args[0]
@@ -253,7 +253,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return the 3d sprite's active texture path at a time.
      */
-    async texturePathAt(time: number): Promise<string>;
+    texturePathAt(time: number): string;
     /**
      * Return the 3d sprite's active texture path at a time.
      *
@@ -261,7 +261,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return the 3d sprite's active texture path at a time.
      */
-    async texturePathAt(options: Object3dTimeOptions): Promise<string>;
+    texturePathAt(options: Object3dTimeOptions): string;
     /**
      * Return the 3d sprite's active texture path at a time.
      *
@@ -269,7 +269,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Return the 3d sprite's active texture path at a time.
      */
-    async texturePathAt(...args: unknown[]): Promise<string> {
+    texturePathAt(...args: unknown[]): string {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -278,7 +278,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`texturePathAt: unsupported arguments`);
               })();
-        return (await new Sprite3dAPI(this.configuration).texturePathAt({ ...options, object: this.value } as Parameters<Sprite3dAPI['texturePathAt']>[0])).value;
+        return new Sprite3dAPI(this.configuration).texturePathAt({ ...options, object: this.value } as Parameters<Sprite3dAPI['texturePathAt']>[0]).value;
     }
 
     /**
@@ -286,7 +286,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Write the 3d sprite as .osb text.
      */
-    async writeOsb(): Promise<string>;
+    writeOsb(): string;
     /**
      * Write the 3d sprite as .osb text.
      *
@@ -294,7 +294,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Write the 3d sprite as .osb text.
      */
-    async writeOsb(exportSettings: ExportSettings | null): Promise<string>;
+    writeOsb(exportSettings: ExportSettings | null): string;
     /**
      * Write the 3d sprite as .osb text.
      *
@@ -302,7 +302,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Write the 3d sprite as .osb text.
      */
-    async writeOsb(options: Object3dWriteOsbOptions): Promise<string>;
+    writeOsb(options: Object3dWriteOsbOptions): string;
     /**
      * Write the 3d sprite as .osb text.
      *
@@ -310,7 +310,7 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
      *
      * @returns Write the 3d sprite as .osb text.
      */
-    async writeOsb(...args: unknown[]): Promise<string> {
+    writeOsb(...args: unknown[]): string {
         const options: Object3dWriteOsbOptions =
             args.length === 1 && isObject3dWriteOsbOptions(args[0])
             ? args[0]
@@ -321,6 +321,6 @@ export abstract class Sprite3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`writeOsb: unsupported arguments`);
               })();
-        return (await new Sprite3dAPI(this.configuration).writeOsb({ ...options, object: this.value } as Parameters<Sprite3dAPI['writeOsb']>[0])).value;
+        return new Sprite3dAPI(this.configuration).writeOsb({ ...options, object: this.value } as Parameters<Sprite3dAPI['writeOsb']>[0]).value;
     }
 }

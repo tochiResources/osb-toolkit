@@ -94,849 +94,415 @@ import {
     Vector2SubtractRequestToJSON,
 } from '../../models/api/core/Vector2SubtractRequest';
 
-export interface ApiVector2APIAddRequest {
-    /**
-     * 
-     */
-    vector2AddRequest: Vector2AddRequest;
-}
-
-export interface ApiVector2APIDistanceRequest {
-    /**
-     * 
-     */
-    vector2DistanceRequest: Vector2DistanceRequest;
-}
-
-export interface ApiVector2APIDotRequest {
-    /**
-     * 
-     */
-    vector2DotRequest: Vector2DotRequest;
-}
-
-export interface ApiVector2APILengthRequest {
-    /**
-     * 
-     */
-    vector2LengthRequest: Vector2LengthRequest;
-}
-
-export interface ApiVector2APILengthSquaredRequest {
-    /**
-     * 
-     */
-    vector2LengthSquaredRequest: Vector2LengthSquaredRequest;
-}
-
-export interface ApiVector2APILerpRequest {
-    /**
-     * 
-     */
-    vector2LerpRequest: Vector2LerpRequest;
-}
-
-export interface ApiVector2APIMaxRequest {
-    /**
-     * 
-     */
-    vector2MaxRequest: Vector2MaxRequest;
-}
-
-export interface ApiVector2APIMinRequest {
-    /**
-     * 
-     */
-    vector2MinRequest: Vector2MinRequest;
-}
-
-export interface ApiVector2APIMultiplyRequest {
-    /**
-     * 
-     */
-    vector2MultiplyRequest: Vector2MultiplyRequest;
-}
-
-export interface ApiVector2APINegateRequest {
-    /**
-     * 
-     */
-    vector2NegateRequest: Vector2NegateRequest;
-}
-
-export interface ApiVector2APINormalizeRequest {
-    /**
-     * 
-     */
-    vector2NormalizeRequest: Vector2NormalizeRequest;
-}
-
-export interface ApiVector2APIPerpendicularRequest {
-    /**
-     * 
-     */
-    vector2PerpendicularRequest: Vector2PerpendicularRequest;
-}
-
-export interface ApiVector2APIReflectRequest {
-    /**
-     * 
-     */
-    vector2ReflectRequest: Vector2ReflectRequest;
-}
-
-export interface ApiVector2APIScaleRequest {
-    /**
-     * 
-     */
-    vector2ScaleRequest: Vector2ScaleRequest;
-}
-
-export interface ApiVector2APISubtractRequest {
-    /**
-     * 
-     */
-    vector2SubtractRequest: Vector2SubtractRequest;
-}
-
 /**
  * 
  */
-export class Vector2API extends runtime.BaseAPI {
+export class Vector2API {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for add without sending the request
+     * Add two 2D vectors.
+     * @summary Add two 2D vectors.
+     * @param vector2AddRequest 
      */
-    protected async _addRequestOpts(requestParameters: ApiVector2APIAddRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2AddRequest'] == null) {
+    add(
+        vector2AddRequest: Vector2AddRequest
+    ): Vector2Result {
+        if (vector2AddRequest == null) {
             throw new runtime.RequiredError(
                 'vector2AddRequest',
                 'Required parameter "vector2AddRequest" was null or undefined when calling add().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.add`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2AddRequest: vector2AddRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.add`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2AddRequestToJSON(requestParameters['vector2AddRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Add two 2D vectors.
-     * Add two 2D vectors.
+     * Return the distance between two 2D vectors.
+     * @summary Return the distance between two 2D vectors.
+     * @param vector2DistanceRequest 
      */
-    protected async _addRaw(requestParameters: ApiVector2APIAddRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._addRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Add two 2D vectors.
-     * Add two 2D vectors.
-     */
-    async add(vector2AddRequest: Vector2AddRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._addRaw({ vector2AddRequest: vector2AddRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for distance without sending the request
-     */
-    protected async _distanceRequestOpts(requestParameters: ApiVector2APIDistanceRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2DistanceRequest'] == null) {
+    distance(
+        vector2DistanceRequest: Vector2DistanceRequest
+    ): Vector2Result {
+        if (vector2DistanceRequest == null) {
             throw new runtime.RequiredError(
                 'vector2DistanceRequest',
                 'Required parameter "vector2DistanceRequest" was null or undefined when calling distance().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.distance`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2DistanceRequest: vector2DistanceRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.distance`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2DistanceRequestToJSON(requestParameters['vector2DistanceRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Return the distance between two 2D vectors.
-     * Return the distance between two 2D vectors.
+     * Compute the dot product of two 2D vectors.
+     * @summary Compute the dot product of two 2D vectors.
+     * @param vector2DotRequest 
      */
-    protected async _distanceRaw(requestParameters: ApiVector2APIDistanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._distanceRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the distance between two 2D vectors.
-     * Return the distance between two 2D vectors.
-     */
-    async distance(vector2DistanceRequest: Vector2DistanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._distanceRaw({ vector2DistanceRequest: vector2DistanceRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for dot without sending the request
-     */
-    protected async _dotRequestOpts(requestParameters: ApiVector2APIDotRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2DotRequest'] == null) {
+    dot(
+        vector2DotRequest: Vector2DotRequest
+    ): Vector2Result {
+        if (vector2DotRequest == null) {
             throw new runtime.RequiredError(
                 'vector2DotRequest',
                 'Required parameter "vector2DotRequest" was null or undefined when calling dot().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.dot`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2DotRequest: vector2DotRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.dot`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2DotRequestToJSON(requestParameters['vector2DotRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Compute the dot product of two 2D vectors.
-     * Compute the dot product of two 2D vectors.
+     * Return the length of a 2D vector.
+     * @summary Return the length of a 2D vector.
+     * @param vector2LengthRequest 
      */
-    protected async _dotRaw(requestParameters: ApiVector2APIDotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._dotRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Compute the dot product of two 2D vectors.
-     * Compute the dot product of two 2D vectors.
-     */
-    async dot(vector2DotRequest: Vector2DotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._dotRaw({ vector2DotRequest: vector2DotRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for length without sending the request
-     */
-    protected async _lengthRequestOpts(requestParameters: ApiVector2APILengthRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2LengthRequest'] == null) {
+    length(
+        vector2LengthRequest: Vector2LengthRequest
+    ): Vector2Result {
+        if (vector2LengthRequest == null) {
             throw new runtime.RequiredError(
                 'vector2LengthRequest',
                 'Required parameter "vector2LengthRequest" was null or undefined when calling length().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.length`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2LengthRequest: vector2LengthRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.length`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2LengthRequestToJSON(requestParameters['vector2LengthRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Return the length of a 2D vector.
-     * Return the length of a 2D vector.
+     * Return the squared length of a 2D vector.
+     * @summary Return the squared length of a 2D vector.
+     * @param vector2LengthSquaredRequest 
      */
-    protected async _lengthRaw(requestParameters: ApiVector2APILengthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._lengthRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the length of a 2D vector.
-     * Return the length of a 2D vector.
-     */
-    async length(vector2LengthRequest: Vector2LengthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._lengthRaw({ vector2LengthRequest: vector2LengthRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for lengthSquared without sending the request
-     */
-    protected async _lengthSquaredRequestOpts(requestParameters: ApiVector2APILengthSquaredRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2LengthSquaredRequest'] == null) {
+    lengthSquared(
+        vector2LengthSquaredRequest: Vector2LengthSquaredRequest
+    ): Vector2Result {
+        if (vector2LengthSquaredRequest == null) {
             throw new runtime.RequiredError(
                 'vector2LengthSquaredRequest',
                 'Required parameter "vector2LengthSquaredRequest" was null or undefined when calling lengthSquared().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.lengthSquared`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2LengthSquaredRequest: vector2LengthSquaredRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.lengthSquared`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2LengthSquaredRequestToJSON(requestParameters['vector2LengthSquaredRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Return the squared length of a 2D vector.
-     * Return the squared length of a 2D vector.
+     * Linearly interpolate between two 2D vectors.
+     * @summary Linearly interpolate between two 2D vectors.
+     * @param vector2LerpRequest 
      */
-    protected async _lengthSquaredRaw(requestParameters: ApiVector2APILengthSquaredRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._lengthSquaredRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the squared length of a 2D vector.
-     * Return the squared length of a 2D vector.
-     */
-    async lengthSquared(vector2LengthSquaredRequest: Vector2LengthSquaredRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._lengthSquaredRaw({ vector2LengthSquaredRequest: vector2LengthSquaredRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for lerp without sending the request
-     */
-    protected async _lerpRequestOpts(requestParameters: ApiVector2APILerpRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2LerpRequest'] == null) {
+    lerp(
+        vector2LerpRequest: Vector2LerpRequest
+    ): Vector2Result {
+        if (vector2LerpRequest == null) {
             throw new runtime.RequiredError(
                 'vector2LerpRequest',
                 'Required parameter "vector2LerpRequest" was null or undefined when calling lerp().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.lerp`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2LerpRequest: vector2LerpRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.lerp`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2LerpRequestToJSON(requestParameters['vector2LerpRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Linearly interpolate between two 2D vectors.
-     * Linearly interpolate between two 2D vectors.
+     * Return the component-wise maximum of two 2D vectors.
+     * @summary Return the component-wise maximum of two 2D vectors.
+     * @param vector2MaxRequest 
      */
-    protected async _lerpRaw(requestParameters: ApiVector2APILerpRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._lerpRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Linearly interpolate between two 2D vectors.
-     * Linearly interpolate between two 2D vectors.
-     */
-    async lerp(vector2LerpRequest: Vector2LerpRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._lerpRaw({ vector2LerpRequest: vector2LerpRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for max without sending the request
-     */
-    protected async _maxRequestOpts(requestParameters: ApiVector2APIMaxRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2MaxRequest'] == null) {
+    max(
+        vector2MaxRequest: Vector2MaxRequest
+    ): Vector2Result {
+        if (vector2MaxRequest == null) {
             throw new runtime.RequiredError(
                 'vector2MaxRequest',
                 'Required parameter "vector2MaxRequest" was null or undefined when calling max().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.max`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2MaxRequest: vector2MaxRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.max`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2MaxRequestToJSON(requestParameters['vector2MaxRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Return the component-wise maximum of two 2D vectors.
-     * Return the component-wise maximum of two 2D vectors.
+     * Return the component-wise minimum of two 2D vectors.
+     * @summary Return the component-wise minimum of two 2D vectors.
+     * @param vector2MinRequest 
      */
-    protected async _maxRaw(requestParameters: ApiVector2APIMaxRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._maxRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the component-wise maximum of two 2D vectors.
-     * Return the component-wise maximum of two 2D vectors.
-     */
-    async max(vector2MaxRequest: Vector2MaxRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._maxRaw({ vector2MaxRequest: vector2MaxRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for min without sending the request
-     */
-    protected async _minRequestOpts(requestParameters: ApiVector2APIMinRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2MinRequest'] == null) {
+    min(
+        vector2MinRequest: Vector2MinRequest
+    ): Vector2Result {
+        if (vector2MinRequest == null) {
             throw new runtime.RequiredError(
                 'vector2MinRequest',
                 'Required parameter "vector2MinRequest" was null or undefined when calling min().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.min`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2MinRequest: vector2MinRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.min`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2MinRequestToJSON(requestParameters['vector2MinRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Return the component-wise minimum of two 2D vectors.
-     * Return the component-wise minimum of two 2D vectors.
+     * Multiply two 2D vectors component-wise.
+     * @summary Multiply two 2D vectors component-wise.
+     * @param vector2MultiplyRequest 
      */
-    protected async _minRaw(requestParameters: ApiVector2APIMinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._minRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the component-wise minimum of two 2D vectors.
-     * Return the component-wise minimum of two 2D vectors.
-     */
-    async min(vector2MinRequest: Vector2MinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._minRaw({ vector2MinRequest: vector2MinRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for multiply without sending the request
-     */
-    protected async _multiplyRequestOpts(requestParameters: ApiVector2APIMultiplyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2MultiplyRequest'] == null) {
+    multiply(
+        vector2MultiplyRequest: Vector2MultiplyRequest
+    ): Vector2Result {
+        if (vector2MultiplyRequest == null) {
             throw new runtime.RequiredError(
                 'vector2MultiplyRequest',
                 'Required parameter "vector2MultiplyRequest" was null or undefined when calling multiply().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.multiply`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2MultiplyRequest: vector2MultiplyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.multiply`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2MultiplyRequestToJSON(requestParameters['vector2MultiplyRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Multiply two 2D vectors component-wise.
-     * Multiply two 2D vectors component-wise.
+     * Negate a 2D vector.
+     * @summary Negate a 2D vector.
+     * @param vector2NegateRequest 
      */
-    protected async _multiplyRaw(requestParameters: ApiVector2APIMultiplyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._multiplyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Multiply two 2D vectors component-wise.
-     * Multiply two 2D vectors component-wise.
-     */
-    async multiply(vector2MultiplyRequest: Vector2MultiplyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._multiplyRaw({ vector2MultiplyRequest: vector2MultiplyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for negate without sending the request
-     */
-    protected async _negateRequestOpts(requestParameters: ApiVector2APINegateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2NegateRequest'] == null) {
+    negate(
+        vector2NegateRequest: Vector2NegateRequest
+    ): Vector2Result {
+        if (vector2NegateRequest == null) {
             throw new runtime.RequiredError(
                 'vector2NegateRequest',
                 'Required parameter "vector2NegateRequest" was null or undefined when calling negate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.negate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2NegateRequest: vector2NegateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.negate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2NegateRequestToJSON(requestParameters['vector2NegateRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Negate a 2D vector.
-     * Negate a 2D vector.
+     * Normalize a 2D vector to unit length.
+     * @summary Normalize a 2D vector to unit length.
+     * @param vector2NormalizeRequest 
      */
-    protected async _negateRaw(requestParameters: ApiVector2APINegateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._negateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Negate a 2D vector.
-     * Negate a 2D vector.
-     */
-    async negate(vector2NegateRequest: Vector2NegateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._negateRaw({ vector2NegateRequest: vector2NegateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for normalize without sending the request
-     */
-    protected async _normalizeRequestOpts(requestParameters: ApiVector2APINormalizeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2NormalizeRequest'] == null) {
+    normalize(
+        vector2NormalizeRequest: Vector2NormalizeRequest
+    ): Vector2Result {
+        if (vector2NormalizeRequest == null) {
             throw new runtime.RequiredError(
                 'vector2NormalizeRequest',
                 'Required parameter "vector2NormalizeRequest" was null or undefined when calling normalize().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.normalize`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2NormalizeRequest: vector2NormalizeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.normalize`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2NormalizeRequestToJSON(requestParameters['vector2NormalizeRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Normalize a 2D vector to unit length.
-     * Normalize a 2D vector to unit length.
+     * Return a 2D vector rotated 90 degrees counter-clockwise.
+     * @summary Return a 2D vector rotated 90 degrees counter-clockwise.
+     * @param vector2PerpendicularRequest 
      */
-    protected async _normalizeRaw(requestParameters: ApiVector2APINormalizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._normalizeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Normalize a 2D vector to unit length.
-     * Normalize a 2D vector to unit length.
-     */
-    async normalize(vector2NormalizeRequest: Vector2NormalizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._normalizeRaw({ vector2NormalizeRequest: vector2NormalizeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for perpendicular without sending the request
-     */
-    protected async _perpendicularRequestOpts(requestParameters: ApiVector2APIPerpendicularRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2PerpendicularRequest'] == null) {
+    perpendicular(
+        vector2PerpendicularRequest: Vector2PerpendicularRequest
+    ): Vector2Result {
+        if (vector2PerpendicularRequest == null) {
             throw new runtime.RequiredError(
                 'vector2PerpendicularRequest',
                 'Required parameter "vector2PerpendicularRequest" was null or undefined when calling perpendicular().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.perpendicular`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2PerpendicularRequest: vector2PerpendicularRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.perpendicular`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2PerpendicularRequestToJSON(requestParameters['vector2PerpendicularRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Return a 2D vector rotated 90 degrees counter-clockwise.
-     * Return a 2D vector rotated 90 degrees counter-clockwise.
+     * Reflect a 2D vector about a normal.
+     * @summary Reflect a 2D vector about a normal.
+     * @param vector2ReflectRequest 
      */
-    protected async _perpendicularRaw(requestParameters: ApiVector2APIPerpendicularRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._perpendicularRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return a 2D vector rotated 90 degrees counter-clockwise.
-     * Return a 2D vector rotated 90 degrees counter-clockwise.
-     */
-    async perpendicular(vector2PerpendicularRequest: Vector2PerpendicularRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._perpendicularRaw({ vector2PerpendicularRequest: vector2PerpendicularRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for reflect without sending the request
-     */
-    protected async _reflectRequestOpts(requestParameters: ApiVector2APIReflectRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2ReflectRequest'] == null) {
+    reflect(
+        vector2ReflectRequest: Vector2ReflectRequest
+    ): Vector2Result {
+        if (vector2ReflectRequest == null) {
             throw new runtime.RequiredError(
                 'vector2ReflectRequest',
                 'Required parameter "vector2ReflectRequest" was null or undefined when calling reflect().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.reflect`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2ReflectRequest: vector2ReflectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.reflect`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2ReflectRequestToJSON(requestParameters['vector2ReflectRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Reflect a 2D vector about a normal.
-     * Reflect a 2D vector about a normal.
+     * Scale a 2D vector by a scalar.
+     * @summary Scale a 2D vector by a scalar.
+     * @param vector2ScaleRequest 
      */
-    protected async _reflectRaw(requestParameters: ApiVector2APIReflectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._reflectRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Reflect a 2D vector about a normal.
-     * Reflect a 2D vector about a normal.
-     */
-    async reflect(vector2ReflectRequest: Vector2ReflectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._reflectRaw({ vector2ReflectRequest: vector2ReflectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scale without sending the request
-     */
-    protected async _scaleRequestOpts(requestParameters: ApiVector2APIScaleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2ScaleRequest'] == null) {
+    scale(
+        vector2ScaleRequest: Vector2ScaleRequest
+    ): Vector2Result {
+        if (vector2ScaleRequest == null) {
             throw new runtime.RequiredError(
                 'vector2ScaleRequest',
                 'Required parameter "vector2ScaleRequest" was null or undefined when calling scale().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.scale`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2ScaleRequest: vector2ScaleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.scale`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2ScaleRequestToJSON(requestParameters['vector2ScaleRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Scale a 2D vector by a scalar.
-     * Scale a 2D vector by a scalar.
+     * Subtract two 2D vectors.
+     * @summary Subtract two 2D vectors.
+     * @param vector2SubtractRequest 
      */
-    protected async _scaleRaw(requestParameters: ApiVector2APIScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._scaleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Scale a 2D vector by a scalar.
-     * Scale a 2D vector by a scalar.
-     */
-    async scale(vector2ScaleRequest: Vector2ScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._scaleRaw({ vector2ScaleRequest: vector2ScaleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for subtract without sending the request
-     */
-    protected async _subtractRequestOpts(requestParameters: ApiVector2APISubtractRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector2SubtractRequest'] == null) {
+    subtract(
+        vector2SubtractRequest: Vector2SubtractRequest
+    ): Vector2Result {
+        if (vector2SubtractRequest == null) {
             throw new runtime.RequiredError(
                 'vector2SubtractRequest',
                 'Required parameter "vector2SubtractRequest" was null or undefined when calling subtract().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector2.subtract`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector2SubtractRequest: vector2SubtractRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector2.subtract`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector2SubtractRequestToJSON(requestParameters['vector2SubtractRequest']),
-        };
-    }
-
-    /**
-     * Subtract two 2D vectors.
-     * Subtract two 2D vectors.
-     */
-    protected async _subtractRaw(requestParameters: ApiVector2APISubtractRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._subtractRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Subtract two 2D vectors.
-     * Subtract two 2D vectors.
-     */
-    async subtract(vector2SubtractRequest: Vector2SubtractRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._subtractRaw({ vector2SubtractRequest: vector2SubtractRequest }, initOverrides);
-        return await response.value();
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
 }

@@ -41,8 +41,9 @@ export interface AeAdobeCacheFrame {
     width?: number | null;
 }
 
+
 /**
- * Check if a given object implements the AeAdobeCacheFrame interface.
+ * Type guard that checks whether `value` matches `AeAdobeCacheFrame`.
  */
 export function instanceOfAeAdobeCacheFrame(value: object): value is AeAdobeCacheFrame {
     return true;

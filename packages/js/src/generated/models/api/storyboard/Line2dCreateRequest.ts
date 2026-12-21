@@ -47,8 +47,9 @@ export interface Line2dCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Line2dCreateRequest interface.
+ * Type guard that checks whether `value` matches `Line2dCreateRequest`.
  */
 export function instanceOfLine2dCreateRequest(value: object): value is Line2dCreateRequest {
     if (!('texturePath' in value) || value['texturePath'] === undefined) return false;

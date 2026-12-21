@@ -25,8 +25,9 @@ export interface MathSignRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathSignRequest interface.
+ * Type guard that checks whether `value` matches `MathSignRequest`.
  */
 export function instanceOfMathSignRequest(value: object): value is MathSignRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

@@ -47,8 +47,9 @@ export interface Triangle2dCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Triangle2dCreateRequest interface.
+ * Type guard that checks whether `value` matches `Triangle2dCreateRequest`.
  */
 export function instanceOfTriangle2dCreateRequest(value: object): value is Triangle2dCreateRequest {
     if (!('texturePath' in value) || value['texturePath'] === undefined) return false;

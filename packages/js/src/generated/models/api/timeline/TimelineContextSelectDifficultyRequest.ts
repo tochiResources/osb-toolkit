@@ -41,8 +41,9 @@ export interface TimelineContextSelectDifficultyRequest {
     timeline: TimelineContext;
 }
 
+
 /**
- * Check if a given object implements the TimelineContextSelectDifficultyRequest interface.
+ * Type guard that checks whether `value` matches `TimelineContextSelectDifficultyRequest`.
  */
 export function instanceOfTimelineContextSelectDifficultyRequest(value: object): value is TimelineContextSelectDifficultyRequest {
     if (!('difficulty' in value) || value['difficulty'] === undefined) return false;

@@ -41,8 +41,9 @@ export interface ProjectInfo {
     manifest: ProjectManifest;
 }
 
+
 /**
- * Check if a given object implements the ProjectInfo interface.
+ * Type guard that checks whether `value` matches `ProjectInfo`.
  */
 export function instanceOfProjectInfo(value: object): value is ProjectInfo {
     if (!('assets' in value) || value['assets'] === undefined) return false;

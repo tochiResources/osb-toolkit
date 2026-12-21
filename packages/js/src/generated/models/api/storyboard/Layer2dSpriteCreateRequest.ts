@@ -115,8 +115,9 @@ export interface Layer2dSpriteCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Layer2dSpriteCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer2dSpriteCreateRequest`.
  */
 export function instanceOfLayer2dSpriteCreateRequest(value: object): value is Layer2dSpriteCreateRequest {
     if (!('texturePath' in value) || value['texturePath'] === undefined) return false;

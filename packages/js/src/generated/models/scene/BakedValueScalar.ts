@@ -37,13 +37,14 @@ export const BakedValueScalarKindEnum = {
     Scalar: 'scalar',
 } as const;
 /**
- * The `BakedValueScalarKindEnum` string enum alias.
+ * The `BakedValueScalarKindEnum` enum values.
  */
 export type BakedValueScalarKindEnum = typeof BakedValueScalarKindEnum[keyof typeof BakedValueScalarKindEnum];
 
 
+
 /**
- * Check if a given object implements the BakedValueScalar interface.
+ * Type guard that checks whether `value` matches `BakedValueScalar`.
  */
 export function instanceOfBakedValueScalar(value: object): value is BakedValueScalar {
     if (!('kind' in value) || value['kind'] === undefined) return false;

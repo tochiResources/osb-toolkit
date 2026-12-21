@@ -31,7 +31,7 @@ export abstract class ImportPlan {
      *
      * @returns The storyboard and bake report
      */
-    static async bakeAeProject(project: AeProject): Promise<AeBakeResult>;
+    static bakeAeProject(project: AeProject): AeBakeResult;
     /**
      * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
      *
@@ -40,7 +40,7 @@ export abstract class ImportPlan {
      *
      * @returns The storyboard and bake report
      */
-    static async bakeAeProject(project: AeProject, options: AeStoryboardOptions | null): Promise<AeBakeResult>;
+    static bakeAeProject(project: AeProject, options: AeStoryboardOptions | null): AeBakeResult;
     /**
      * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
      *
@@ -50,7 +50,7 @@ export abstract class ImportPlan {
      *
      * @returns The storyboard and bake report
      */
-    static async bakeAeProject(project: AeProject, options: AeStoryboardOptions | null, generate: GenerateOptions | null): Promise<AeBakeResult>;
+    static bakeAeProject(project: AeProject, options: AeStoryboardOptions | null, generate: GenerateOptions | null): AeBakeResult;
     /**
      * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
      *
@@ -58,7 +58,7 @@ export abstract class ImportPlan {
      *
      * @returns The storyboard and bake report
      */
-    static async bakeAeProject(options: ImportPlanFromAeProjectOptions): Promise<AeBakeResult>;
+    static bakeAeProject(options: ImportPlanFromAeProjectOptions): AeBakeResult;
     /**
      * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
      *
@@ -66,7 +66,7 @@ export abstract class ImportPlan {
      *
      * @returns The storyboard and bake report
      */
-    static async bakeAeProject(...args: unknown[]): Promise<AeBakeResult> {
+    static bakeAeProject(...args: unknown[]): AeBakeResult {
         const options: ImportPlanFromAeProjectOptions =
             args.length === 1 && isImportPlanFromAeProjectOptions(args[0])
             ? args[0]
@@ -89,7 +89,7 @@ export abstract class ImportPlan {
      *
      * @returns The base name
      */
-    static async baseName(mapset: string): Promise<string>;
+    static baseName(mapset: string): string;
     /**
      * The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
      *
@@ -98,7 +98,7 @@ export abstract class ImportPlan {
      *
      * @returns The base name
      */
-    static async baseName(mapset: string, options?: Omit<ImportPlanBaseNameOptions, 'mapset'>): Promise<string>;
+    static baseName(mapset: string, options?: Omit<ImportPlanBaseNameOptions, 'mapset'>): string;
     /**
      * The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
      *
@@ -106,7 +106,7 @@ export abstract class ImportPlan {
      *
      * @returns The base name
      */
-    static async baseName(options: ImportPlanBaseNameOptions): Promise<string>;
+    static baseName(options: ImportPlanBaseNameOptions): string;
     /**
      * The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
      *
@@ -114,7 +114,7 @@ export abstract class ImportPlan {
      *
      * @returns The base name
      */
-    static async baseName(...args: unknown[]): Promise<string> {
+    static baseName(...args: unknown[]): string {
         const options: ImportPlanBaseNameOptions =
             args.length === 1 && isImportPlanBaseNameOptions(args[0])
             ? args[0]
@@ -125,7 +125,7 @@ export abstract class ImportPlan {
             : (() => {
                   throw new TypeError(`baseName: unsupported arguments`);
               })();
-        return (await new ImportPlanAPI(this.configuration).baseName(options)).value;
+        return new ImportPlanAPI(this.configuration).baseName(options).value;
     }
 
     /**
@@ -135,7 +135,7 @@ export abstract class ImportPlan {
      *
      * @returns The import plan
      */
-    static async create(storyboard: Storyboard): Promise<ImportPlanModel>;
+    static create(storyboard: Storyboard): ImportPlanModel;
     /**
      * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
      *
@@ -144,7 +144,7 @@ export abstract class ImportPlan {
      *
      * @returns The import plan
      */
-    static async create(storyboard: Storyboard, options?: Omit<ImportPlanCreateOptions, 'storyboard'>): Promise<ImportPlanModel>;
+    static create(storyboard: Storyboard, options?: Omit<ImportPlanCreateOptions, 'storyboard'>): ImportPlanModel;
     /**
      * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
      *
@@ -152,7 +152,7 @@ export abstract class ImportPlan {
      *
      * @returns The import plan
      */
-    static async create(options: ImportPlanCreateOptions): Promise<ImportPlanModel>;
+    static create(options: ImportPlanCreateOptions): ImportPlanModel;
     /**
      * Plan a storyboard's import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
      *
@@ -160,7 +160,7 @@ export abstract class ImportPlan {
      *
      * @returns The import plan
      */
-    static async create(...args: unknown[]): Promise<ImportPlanModel> {
+    static create(...args: unknown[]): ImportPlanModel {
         const options: ImportPlanCreateOptions =
             args.length === 1 && isImportPlanCreateOptions(args[0])
             ? args[0]
@@ -181,7 +181,7 @@ export abstract class ImportPlan {
      *
      * @returns The estimate
      */
-    static async estimate(plan: ImportPlanModel): Promise<ImportEstimate>;
+    static estimate(plan: ImportPlanModel): ImportEstimate;
     /**
      * Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
      *
@@ -190,7 +190,7 @@ export abstract class ImportPlan {
      *
      * @returns The estimate
      */
-    static async estimate(plan: ImportPlanModel, options?: Omit<ImportPlanEstimateOptions, 'plan'>): Promise<ImportEstimate>;
+    static estimate(plan: ImportPlanModel, options?: Omit<ImportPlanEstimateOptions, 'plan'>): ImportEstimate;
     /**
      * Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
      *
@@ -198,7 +198,7 @@ export abstract class ImportPlan {
      *
      * @returns The estimate
      */
-    static async estimate(options: ImportPlanEstimateOptions): Promise<ImportEstimate>;
+    static estimate(options: ImportPlanEstimateOptions): ImportEstimate;
     /**
      * Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
      *
@@ -206,7 +206,7 @@ export abstract class ImportPlan {
      *
      * @returns The estimate
      */
-    static async estimate(...args: unknown[]): Promise<ImportEstimate> {
+    static estimate(...args: unknown[]): ImportEstimate {
         const options: ImportPlanEstimateOptions =
             args.length === 1 && isImportPlanEstimateOptions(args[0])
             ? args[0]
@@ -227,7 +227,7 @@ export abstract class ImportPlan {
      *
      * @returns The storyboard
      */
-    static async fromAeProject(project: AeProject): Promise<Storyboard>;
+    static fromAeProject(project: AeProject): Storyboard;
     /**
      * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
      *
@@ -236,7 +236,7 @@ export abstract class ImportPlan {
      *
      * @returns The storyboard
      */
-    static async fromAeProject(project: AeProject, options: AeStoryboardOptions | null): Promise<Storyboard>;
+    static fromAeProject(project: AeProject, options: AeStoryboardOptions | null): Storyboard;
     /**
      * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
      *
@@ -246,7 +246,7 @@ export abstract class ImportPlan {
      *
      * @returns The storyboard
      */
-    static async fromAeProject(project: AeProject, options: AeStoryboardOptions | null, generate: GenerateOptions | null): Promise<Storyboard>;
+    static fromAeProject(project: AeProject, options: AeStoryboardOptions | null, generate: GenerateOptions | null): Storyboard;
     /**
      * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
      *
@@ -254,7 +254,7 @@ export abstract class ImportPlan {
      *
      * @returns The storyboard
      */
-    static async fromAeProject(options: ImportPlanFromAeProjectOptions): Promise<Storyboard>;
+    static fromAeProject(options: ImportPlanFromAeProjectOptions): Storyboard;
     /**
      * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
      *
@@ -262,7 +262,7 @@ export abstract class ImportPlan {
      *
      * @returns The storyboard
      */
-    static async fromAeProject(...args: unknown[]): Promise<Storyboard> {
+    static fromAeProject(...args: unknown[]): Storyboard {
         const options: ImportPlanFromAeProjectOptions =
             args.length === 1 && isImportPlanFromAeProjectOptions(args[0])
             ? args[0]

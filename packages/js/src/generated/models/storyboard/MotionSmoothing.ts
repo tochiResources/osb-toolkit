@@ -38,8 +38,9 @@ export interface MotionSmoothing {
     minCutoff?: number;
 }
 
+
 /**
- * Check if a given object implements the MotionSmoothing interface.
+ * Type guard that checks whether `value` matches `MotionSmoothing`.
  */
 export function instanceOfMotionSmoothing(value: object): value is MotionSmoothing {
     return true;

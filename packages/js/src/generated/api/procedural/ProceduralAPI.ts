@@ -24,65 +24,37 @@ import {
     SpriteManifestResultToJSON,
 } from '../../models/api/procedural/SpriteManifestResult';
 
-export interface ApiProceduralAPIGenerateRequest {
-    /**
-     * 
-     */
-    spriteGenerateRequest: SpriteGenerateRequest;
-}
-
 /**
  * 
  */
-export class ProceduralAPI extends runtime.BaseAPI {
+export class ProceduralAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for generate without sending the request
+     * Generate procedural sprite resources and return the manifest of written files.
+     * @summary Generate procedural sprite resources and return the manifest of written files.
+     * @param spriteGenerateRequest 
      */
-    protected async _generateRequestOpts(requestParameters: ApiProceduralAPIGenerateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['spriteGenerateRequest'] == null) {
+    generate(
+        spriteGenerateRequest: SpriteGenerateRequest
+    ): SpriteManifestResult {
+        if (spriteGenerateRequest == null) {
             throw new runtime.RequiredError(
                 'spriteGenerateRequest',
                 'Required parameter "spriteGenerateRequest" was null or undefined when calling generate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Procedural.generate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { spriteGenerateRequest: spriteGenerateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Procedural.generate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SpriteGenerateRequestToJSON(requestParameters['spriteGenerateRequest']),
-        };
-    }
-
-    /**
-     * Generate procedural sprite resources and return the manifest of written files.
-     * Generate procedural sprite resources and return the manifest of written files.
-     */
-    protected async _generateRaw(requestParameters: ApiProceduralAPIGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpriteManifestResult>> {
-        const requestOptions = await this._generateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SpriteManifestResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Generate procedural sprite resources and return the manifest of written files.
-     * Generate procedural sprite resources and return the manifest of written files.
-     */
-    async generate(spriteGenerateRequest: SpriteGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpriteManifestResult> {
-        const response = await this._generateRaw({ spriteGenerateRequest: spriteGenerateRequest }, initOverrides);
-        return await response.value();
+        });
+        return SpriteManifestResultFromJSON(response.json());
     }
 
 }

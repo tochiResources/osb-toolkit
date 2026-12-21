@@ -33,8 +33,9 @@ export interface TimingTickSpanRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the TimingTickSpanRequest interface.
+ * Type guard that checks whether `value` matches `TimingTickSpanRequest`.
  */
 export function instanceOfTimingTickSpanRequest(value: object): value is TimingTickSpanRequest {
     if (!('endTime' in value) || value['endTime'] === undefined) return false;

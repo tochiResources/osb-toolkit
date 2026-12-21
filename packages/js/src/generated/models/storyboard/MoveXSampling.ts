@@ -85,8 +85,9 @@ export interface MoveXSampling {
 
 
 
+
 /**
- * Check if a given object implements the MoveXSampling interface.
+ * Type guard that checks whether `value` matches `MoveXSampling`.
  */
 export function instanceOfMoveXSampling(value: object): value is MoveXSampling {
     return true;

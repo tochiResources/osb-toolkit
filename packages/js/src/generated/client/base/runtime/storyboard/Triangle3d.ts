@@ -44,7 +44,7 @@ export abstract class Triangle3d extends Sprite3dBase implements Disposable {
      *
      * @returns Set the 3d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
-    async configure(options: Triangle3dConfigureOptions): Promise<Triangle3dInfo> {
+    configure(options: Triangle3dConfigureOptions): Triangle3dInfo {
         return new Triangle3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Triangle3dAPI['configure']>[0]);
     }
 
@@ -53,7 +53,7 @@ export abstract class Triangle3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d triangle's identity, sprite, points and bitmap-size information.
      */
-    async info(): Promise<Triangle3dInfo> {
+    info(): Triangle3dInfo {
         return new Triangle3dAPI(this.configuration).info({ object: this.value } as Parameters<Triangle3dAPI['info']>[0]);
     }
 
@@ -64,7 +64,7 @@ export abstract class Triangle3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d triangle's points at a time.
      */
-    async pointsAt(time: number): Promise<PointListResult>;
+    pointsAt(time: number): PointListResult;
     /**
      * Sample the 3d triangle's points at a time.
      *
@@ -72,7 +72,7 @@ export abstract class Triangle3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d triangle's points at a time.
      */
-    async pointsAt(options: Object3dTimeOptions): Promise<PointListResult>;
+    pointsAt(options: Object3dTimeOptions): PointListResult;
     /**
      * Sample the 3d triangle's points at a time.
      *
@@ -80,7 +80,7 @@ export abstract class Triangle3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d triangle's points at a time.
      */
-    async pointsAt(...args: unknown[]): Promise<PointListResult> {
+    pointsAt(...args: unknown[]): PointListResult {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -99,7 +99,7 @@ export abstract class Triangle3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d triangle's full sprite and triangle state at a time.
      */
-    async stateAt(time: number): Promise<Triangle3dState>;
+    stateAt(time: number): Triangle3dState;
     /**
      * Sample the 3d triangle's full sprite and triangle state at a time.
      *
@@ -107,7 +107,7 @@ export abstract class Triangle3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d triangle's full sprite and triangle state at a time.
      */
-    async stateAt(options: Object3dStateOptions): Promise<Triangle3dState>;
+    stateAt(options: Object3dStateOptions): Triangle3dState;
     /**
      * Sample the 3d triangle's full sprite and triangle state at a time.
      *
@@ -115,7 +115,7 @@ export abstract class Triangle3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d triangle's full sprite and triangle state at a time.
      */
-    async stateAt(...args: unknown[]): Promise<Triangle3dState> {
+    stateAt(...args: unknown[]): Triangle3dState {
         const options: Object3dStateOptions =
             args.length === 1 && isObject3dStateOptions(args[0])
             ? args[0]

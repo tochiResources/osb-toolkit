@@ -237,8 +237,9 @@ export interface AeLayerRow {
 
 
 
+
 /**
- * Check if a given object implements the AeLayerRow interface.
+ * Type guard that checks whether `value` matches `AeLayerRow`.
  */
 export function instanceOfAeLayerRow(value: object): value is AeLayerRow {
     return true;

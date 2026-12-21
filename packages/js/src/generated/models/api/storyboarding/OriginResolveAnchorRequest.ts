@@ -54,8 +54,9 @@ export interface OriginResolveAnchorRequest {
 
 
 
+
 /**
- * Check if a given object implements the OriginResolveAnchorRequest interface.
+ * Type guard that checks whether `value` matches `OriginResolveAnchorRequest`.
  */
 export function instanceOfOriginResolveAnchorRequest(value: object): value is OriginResolveAnchorRequest {
     if (!('anchor' in value) || value['anchor'] === undefined) return false;

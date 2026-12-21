@@ -37,8 +37,9 @@ export interface SceneListResult {
     scenes: Array<Scene>;
 }
 
+
 /**
- * Check if a given object implements the SceneListResult interface.
+ * Type guard that checks whether `value` matches `SceneListResult`.
  */
 export function instanceOfSceneListResult(value: object): value is SceneListResult {
     if (!('count' in value) || value['count'] === undefined) return false;

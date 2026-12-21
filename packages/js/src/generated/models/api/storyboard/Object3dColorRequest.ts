@@ -71,8 +71,9 @@ export interface Object3dColorRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the Object3dColorRequest interface.
+ * Type guard that checks whether `value` matches `Object3dColorRequest`.
  */
 export function instanceOfObject3dColorRequest(value: object): value is Object3dColorRequest {
     if (!('startTime' in value) || value['startTime'] === undefined) return false;

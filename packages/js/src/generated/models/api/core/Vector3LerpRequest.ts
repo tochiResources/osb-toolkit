@@ -41,8 +41,9 @@ export interface Vector3LerpRequest {
     t: number;
 }
 
+
 /**
- * Check if a given object implements the Vector3LerpRequest interface.
+ * Type guard that checks whether `value` matches `Vector3LerpRequest`.
  */
 export function instanceOfVector3LerpRequest(value: object): value is Vector3LerpRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

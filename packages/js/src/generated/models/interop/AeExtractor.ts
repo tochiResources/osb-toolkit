@@ -37,8 +37,9 @@ export interface AeExtractor {
     red?: string;
 }
 
+
 /**
- * Check if a given object implements the AeExtractor interface.
+ * Type guard that checks whether `value` matches `AeExtractor`.
  */
 export function instanceOfAeExtractor(value: object): value is AeExtractor {
     return true;

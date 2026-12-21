@@ -44,8 +44,9 @@ export interface CommandSetEasingRequest {
     easing: EasingValue;
 }
 
+
 /**
- * Check if a given object implements the CommandSetEasingRequest interface.
+ * Type guard that checks whether `value` matches `CommandSetEasingRequest`.
  */
 export function instanceOfCommandSetEasingRequest(value: object): value is CommandSetEasingRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

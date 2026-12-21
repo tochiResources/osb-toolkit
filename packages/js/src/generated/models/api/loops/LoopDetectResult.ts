@@ -33,8 +33,9 @@ export interface LoopDetectResult {
     detection?: LoopDetectionOutput | null;
 }
 
+
 /**
- * Check if a given object implements the LoopDetectResult interface.
+ * Type guard that checks whether `value` matches `LoopDetectResult`.
  */
 export function instanceOfLoopDetectResult(value: object): value is LoopDetectResult {
     return true;

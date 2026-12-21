@@ -27,8 +27,8 @@ export abstract class AfterEffects {
      *
      * @returns The cache was cleared
      */
-    static async clearCache(): Promise<void> {
-        await new AfterEffectsAPI(this.configuration).clearCache();
+    static clearCache(): void {
+        new AfterEffectsAPI(this.configuration).clearCache();
     }
 
     /**
@@ -36,7 +36,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseAep(): Promise<AeProject>;
+    static parseAep(): AeProject;
     /**
      * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
      *
@@ -44,7 +44,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseAep(bytes: number[]): Promise<AeProject>;
+    static parseAep(bytes: number[]): AeProject;
     /**
      * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
      *
@@ -53,7 +53,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseAep(bytes: number[], options?: Omit<AeParseAepOptions, 'bytes'>): Promise<AeProject>;
+    static parseAep(bytes: number[], options?: Omit<AeParseAepOptions, 'bytes'>): AeProject;
     /**
      * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
      *
@@ -61,7 +61,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseAep(options: AeParseAepOptions): Promise<AeProject>;
+    static parseAep(options: AeParseAepOptions): AeProject;
     /**
      * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
      *
@@ -69,7 +69,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseAep(...args: unknown[]): Promise<AeProject> {
+    static parseAep(...args: unknown[]): AeProject {
         const options: AeParseAepOptions =
             args.length === 1 && isAeParseAepOptions(args[0])
             ? args[0]
@@ -90,7 +90,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseAepx(): Promise<AeProject>;
+    static parseAepx(): AeProject;
     /**
      * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
      *
@@ -98,7 +98,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseAepx(options: AeParseOptions | null): Promise<AeProject>;
+    static parseAepx(options: AeParseOptions | null): AeProject;
     /**
      * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
      *
@@ -107,7 +107,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseAepx(options: AeParseOptions | null, moreOptions?: Omit<AeParseAepxOptions, 'options'>): Promise<AeProject>;
+    static parseAepx(options: AeParseOptions | null, moreOptions?: Omit<AeParseAepxOptions, 'options'>): AeProject;
     /**
      * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
      *
@@ -115,7 +115,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseAepx(options: AeParseAepxOptions): Promise<AeProject>;
+    static parseAepx(options: AeParseAepxOptions): AeProject;
     /**
      * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
      *
@@ -123,7 +123,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseAepx(...args: unknown[]): Promise<AeProject> {
+    static parseAepx(...args: unknown[]): AeProject {
         const options: AeParseAepxOptions =
             args.length === 1 && isAeParseAepxOptions(args[0])
             ? args[0]
@@ -144,7 +144,7 @@ export abstract class AfterEffects {
      *
      * @returns The lossless document
      */
-    static async parseDocument(): Promise<AeDocument>;
+    static parseDocument(): AeDocument;
     /**
      * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
      *
@@ -152,7 +152,7 @@ export abstract class AfterEffects {
      *
      * @returns The lossless document
      */
-    static async parseDocument(bytes: number[]): Promise<AeDocument>;
+    static parseDocument(bytes: number[]): AeDocument;
     /**
      * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
      *
@@ -161,7 +161,7 @@ export abstract class AfterEffects {
      *
      * @returns The lossless document
      */
-    static async parseDocument(bytes: number[], options?: Omit<AeDocumentParseOptions, 'bytes'>): Promise<AeDocument>;
+    static parseDocument(bytes: number[], options?: Omit<AeDocumentParseOptions, 'bytes'>): AeDocument;
     /**
      * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
      *
@@ -169,7 +169,7 @@ export abstract class AfterEffects {
      *
      * @returns The lossless document
      */
-    static async parseDocument(options: AeDocumentParseOptions): Promise<AeDocument>;
+    static parseDocument(options: AeDocumentParseOptions): AeDocument;
     /**
      * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
      *
@@ -177,7 +177,7 @@ export abstract class AfterEffects {
      *
      * @returns The lossless document
      */
-    static async parseDocument(...args: unknown[]): Promise<AeDocument> {
+    static parseDocument(...args: unknown[]): AeDocument {
         const options: AeDocumentParseOptions =
             args.length === 1 && isAeDocumentParseOptions(args[0])
             ? args[0]
@@ -200,7 +200,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseLive(snapshot: AeLiveSnapshot): Promise<AeProject>;
+    static parseLive(snapshot: AeLiveSnapshot): AeProject;
     /**
      * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      *
@@ -209,7 +209,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseLive(snapshot: AeLiveSnapshot, options?: Omit<AeParseLiveOptions, 'snapshot'>): Promise<AeProject>;
+    static parseLive(snapshot: AeLiveSnapshot, options?: Omit<AeParseLiveOptions, 'snapshot'>): AeProject;
     /**
      * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      *
@@ -217,7 +217,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseLive(options: AeParseLiveOptions): Promise<AeProject>;
+    static parseLive(options: AeParseLiveOptions): AeProject;
     /**
      * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
      *
@@ -225,7 +225,7 @@ export abstract class AfterEffects {
      *
      * @returns The project
      */
-    static async parseLive(...args: unknown[]): Promise<AeProject> {
+    static parseLive(...args: unknown[]): AeProject {
         const options: AeParseLiveOptions =
             args.length === 1 && isAeParseLiveOptions(args[0])
             ? args[0]
@@ -246,7 +246,7 @@ export abstract class AfterEffects {
      *
      * @returns The written bytes and loss report
      */
-    static async writeAep(document: AeDocument): Promise<AeWriteResult>;
+    static writeAep(document: AeDocument): AeWriteResult;
     /**
      * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
      *
@@ -255,7 +255,7 @@ export abstract class AfterEffects {
      *
      * @returns The written bytes and loss report
      */
-    static async writeAep(document: AeDocument, options?: Omit<AeWriteDocumentOptions, 'document'>): Promise<AeWriteResult>;
+    static writeAep(document: AeDocument, options?: Omit<AeWriteDocumentOptions, 'document'>): AeWriteResult;
     /**
      * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
      *
@@ -263,7 +263,7 @@ export abstract class AfterEffects {
      *
      * @returns The written bytes and loss report
      */
-    static async writeAep(options: AeWriteDocumentOptions): Promise<AeWriteResult>;
+    static writeAep(options: AeWriteDocumentOptions): AeWriteResult;
     /**
      * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
      *
@@ -271,7 +271,7 @@ export abstract class AfterEffects {
      *
      * @returns The written bytes and loss report
      */
-    static async writeAep(...args: unknown[]): Promise<AeWriteResult> {
+    static writeAep(...args: unknown[]): AeWriteResult {
         const options: AeWriteDocumentOptions =
             args.length === 1 && isAeWriteDocumentOptions(args[0])
             ? args[0]
@@ -292,7 +292,7 @@ export abstract class AfterEffects {
      *
      * @returns The written bytes and loss report
      */
-    static async writeAepx(document: AeDocument): Promise<AeWriteResult>;
+    static writeAepx(document: AeDocument): AeWriteResult;
     /**
      * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
      *
@@ -301,7 +301,7 @@ export abstract class AfterEffects {
      *
      * @returns The written bytes and loss report
      */
-    static async writeAepx(document: AeDocument, options?: Omit<AeWriteDocumentOptions, 'document'>): Promise<AeWriteResult>;
+    static writeAepx(document: AeDocument, options?: Omit<AeWriteDocumentOptions, 'document'>): AeWriteResult;
     /**
      * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
      *
@@ -309,7 +309,7 @@ export abstract class AfterEffects {
      *
      * @returns The written bytes and loss report
      */
-    static async writeAepx(options: AeWriteDocumentOptions): Promise<AeWriteResult>;
+    static writeAepx(options: AeWriteDocumentOptions): AeWriteResult;
     /**
      * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
      *
@@ -317,7 +317,7 @@ export abstract class AfterEffects {
      *
      * @returns The written bytes and loss report
      */
-    static async writeAepx(...args: unknown[]): Promise<AeWriteResult> {
+    static writeAepx(...args: unknown[]): AeWriteResult {
         const options: AeWriteDocumentOptions =
             args.length === 1 && isAeWriteDocumentOptions(args[0])
             ? args[0]

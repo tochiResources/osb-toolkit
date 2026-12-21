@@ -25,8 +25,9 @@ export interface MeshMaterialsResult {
     materials: { [key: string]: string; };
 }
 
+
 /**
- * Check if a given object implements the MeshMaterialsResult interface.
+ * Type guard that checks whether `value` matches `MeshMaterialsResult`.
  */
 export function instanceOfMeshMaterialsResult(value: object): value is MeshMaterialsResult {
     if (!('materials' in value) || value['materials'] === undefined) return false;

@@ -139,1689 +139,820 @@ import {
     StoryboardCommandToJSON,
 } from '../../models/command/StoryboardCommand';
 
-export interface ApiCommandAPIAlignCommandsRequest {
-    /**
-     * 
-     */
-    commandAlignCommandsRequest: CommandAlignCommandsRequest;
-}
-
-export interface ApiCommandAPIApplyBezierRequest {
-    /**
-     * 
-     */
-    commandApplyBezierRequest: CommandApplyBezierRequest;
-}
-
-export interface ApiCommandAPIApplyEasingRequest {
-    /**
-     * 
-     */
-    commandApplyEasingRequest: CommandApplyEasingRequest;
-}
-
-export interface ApiCommandAPICallRequest {
-    /**
-     * 
-     */
-    helperRequest: HelperRequest;
-}
-
-export interface ApiCommandAPICreateAnchorRequest {
-    /**
-     * 
-     */
-    commandVectorCreateRequest: CommandVectorCreateRequest;
-}
-
-export interface ApiCommandAPICreateColorRequest {
-    /**
-     * 
-     */
-    commandColorCreateRequest: CommandColorCreateRequest;
-}
-
-export interface ApiCommandAPICreateColorHsbRequest {
-    /**
-     * 
-     */
-    commandColorCreateRequest: CommandColorCreateRequest;
-}
-
-export interface ApiCommandAPICreateCommandRequest {
-    /**
-     * 
-     */
-    commandCreateRequest: CommandCreateRequest;
-}
-
-export interface ApiCommandAPICreateFadeRequest {
-    /**
-     * 
-     */
-    commandScalarCreateRequest: CommandScalarCreateRequest;
-}
-
-export interface ApiCommandAPICreateMoveRequest {
-    /**
-     * 
-     */
-    commandVectorCreateRequest: CommandVectorCreateRequest;
-}
-
-export interface ApiCommandAPICreateMoveXRequest {
-    /**
-     * 
-     */
-    commandScalarCreateRequest: CommandScalarCreateRequest;
-}
-
-export interface ApiCommandAPICreateMoveYRequest {
-    /**
-     * 
-     */
-    commandScalarCreateRequest: CommandScalarCreateRequest;
-}
-
-export interface ApiCommandAPICreateParameterRequest {
-    /**
-     * 
-     */
-    commandParameterCreateRequest: CommandParameterCreateRequest;
-}
-
-export interface ApiCommandAPICreateRotateRequest {
-    /**
-     * 
-     */
-    commandScalarCreateRequest: CommandScalarCreateRequest;
-}
-
-export interface ApiCommandAPICreateScaleRequest {
-    /**
-     * 
-     */
-    commandScalarCreateRequest: CommandScalarCreateRequest;
-}
-
-export interface ApiCommandAPICreateScaleVecRequest {
-    /**
-     * 
-     */
-    commandVectorCreateRequest: CommandVectorCreateRequest;
-}
-
-export interface ApiCommandAPIDuplicateCommandsRequest {
-    /**
-     * 
-     */
-    commandDuplicateCommandsRequest: CommandDuplicateCommandsRequest;
-}
-
-export interface ApiCommandAPIFilterCommandsRequest {
-    /**
-     * 
-     */
-    commandFilterCommandsRequest: CommandFilterCommandsRequest;
-}
-
-export interface ApiCommandAPIFlattenCommandsRequest {
-    /**
-     * 
-     */
-    commandFlattenCommandsRequest: CommandFlattenCommandsRequest;
-}
-
-export interface ApiCommandAPIMapCommandsRequest {
-    /**
-     * 
-     */
-    commandMapCommandsRequest: CommandMapCommandsRequest;
-}
-
-export interface ApiCommandAPIMergeCommandsRequest {
-    /**
-     * 
-     */
-    commandMergeCommandsRequest: CommandMergeCommandsRequest;
-}
-
-export interface ApiCommandAPIQuantizeCommandsRequest {
-    /**
-     * 
-     */
-    commandQuantizeCommandsRequest: CommandQuantizeCommandsRequest;
-}
-
-export interface ApiCommandAPIRandomizeCommandsRequest {
-    /**
-     * 
-     */
-    commandRandomizeCommandsRequest: CommandRandomizeCommandsRequest;
-}
-
-export interface ApiCommandAPIRemoveCommandsRequest {
-    /**
-     * 
-     */
-    commandRemoveCommandsRequest: CommandRemoveCommandsRequest;
-}
-
-export interface ApiCommandAPIReverseCommandsRequest {
-    /**
-     * 
-     */
-    commandReverseCommandsRequest: CommandReverseCommandsRequest;
-}
-
-export interface ApiCommandAPIScaleCommandsRequest {
-    /**
-     * 
-     */
-    commandScaleCommandsRequest: CommandScaleCommandsRequest;
-}
-
-export interface ApiCommandAPISelectCommandsRequest {
-    /**
-     * 
-     */
-    commandSelectCommandsRequest: CommandSelectCommandsRequest;
-}
-
-export interface ApiCommandAPISetEasingRequest {
-    /**
-     * 
-     */
-    commandSetEasingRequest: CommandSetEasingRequest;
-}
-
-export interface ApiCommandAPIShiftCommandsRequest {
-    /**
-     * 
-     */
-    commandShiftCommandsRequest: CommandShiftCommandsRequest;
-}
-
-export interface ApiCommandAPISplitCommandsRequest {
-    /**
-     * 
-     */
-    commandSplitCommandsRequest: CommandSplitCommandsRequest;
-}
-
 /**
  * 
  */
-export class CommandAPI extends runtime.BaseAPI {
+export class CommandAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for alignCommands without sending the request
+     * Snap command times to a beat grid and quantize scalar values to a step.
+     * @summary Snap command times to a beat grid and quantize scalar values to a step.
+     * @param commandAlignCommandsRequest 
      */
-    protected async _alignCommandsRequestOpts(requestParameters: ApiCommandAPIAlignCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandAlignCommandsRequest'] == null) {
+    alignCommands(
+        commandAlignCommandsRequest: CommandAlignCommandsRequest
+    ): CommandListResult {
+        if (commandAlignCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandAlignCommandsRequest',
                 'Required parameter "commandAlignCommandsRequest" was null or undefined when calling alignCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.alignCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandAlignCommandsRequest: commandAlignCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.alignCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandAlignCommandsRequestToJSON(requestParameters['commandAlignCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Snap command times to a beat grid and quantize scalar values to a step.
-     * Snap command times to a beat grid and quantize scalar values to a step.
+     * Re-ease command spans using a cubic-bezier control curve.
+     * @summary Re-ease command spans using a cubic-bezier control curve.
+     * @param commandApplyBezierRequest 
      */
-    protected async _alignCommandsRaw(requestParameters: ApiCommandAPIAlignCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._alignCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Snap command times to a beat grid and quantize scalar values to a step.
-     * Snap command times to a beat grid and quantize scalar values to a step.
-     */
-    async alignCommands(commandAlignCommandsRequest: CommandAlignCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._alignCommandsRaw({ commandAlignCommandsRequest: commandAlignCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for applyBezier without sending the request
-     */
-    protected async _applyBezierRequestOpts(requestParameters: ApiCommandAPIApplyBezierRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandApplyBezierRequest'] == null) {
+    applyBezier(
+        commandApplyBezierRequest: CommandApplyBezierRequest
+    ): CommandListResult {
+        if (commandApplyBezierRequest == null) {
             throw new runtime.RequiredError(
                 'commandApplyBezierRequest',
                 'Required parameter "commandApplyBezierRequest" was null or undefined when calling applyBezier().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.applyBezier`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandApplyBezierRequest: commandApplyBezierRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.applyBezier`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandApplyBezierRequestToJSON(requestParameters['commandApplyBezierRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Re-ease command spans using a cubic-bezier control curve.
-     * Re-ease command spans using a cubic-bezier control curve.
+     * Re-ease command spans using the requested easing function.
+     * @summary Re-ease command spans using the requested easing function.
+     * @param commandApplyEasingRequest 
      */
-    protected async _applyBezierRaw(requestParameters: ApiCommandAPIApplyBezierRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._applyBezierRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Re-ease command spans using a cubic-bezier control curve.
-     * Re-ease command spans using a cubic-bezier control curve.
-     */
-    async applyBezier(commandApplyBezierRequest: CommandApplyBezierRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._applyBezierRaw({ commandApplyBezierRequest: commandApplyBezierRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for applyEasing without sending the request
-     */
-    protected async _applyEasingRequestOpts(requestParameters: ApiCommandAPIApplyEasingRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandApplyEasingRequest'] == null) {
+    applyEasing(
+        commandApplyEasingRequest: CommandApplyEasingRequest
+    ): CommandListResult {
+        if (commandApplyEasingRequest == null) {
             throw new runtime.RequiredError(
                 'commandApplyEasingRequest',
                 'Required parameter "commandApplyEasingRequest" was null or undefined when calling applyEasing().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.applyEasing`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandApplyEasingRequest: commandApplyEasingRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.applyEasing`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandApplyEasingRequestToJSON(requestParameters['commandApplyEasingRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Re-ease command spans using the requested easing function.
-     * Re-ease command spans using the requested easing function.
+     * Dispatch a raw storyboard command helper by name.
+     * @summary Dispatch a raw storyboard command helper by name.
+     * @param helperRequest 
      */
-    protected async _applyEasingRaw(requestParameters: ApiCommandAPIApplyEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._applyEasingRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Re-ease command spans using the requested easing function.
-     * Re-ease command spans using the requested easing function.
-     */
-    async applyEasing(commandApplyEasingRequest: CommandApplyEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._applyEasingRaw({ commandApplyEasingRequest: commandApplyEasingRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for call without sending the request
-     */
-    protected async _callRequestOpts(requestParameters: ApiCommandAPICallRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['helperRequest'] == null) {
+    call(
+        helperRequest: HelperRequest
+    ): CommandListResult {
+        if (helperRequest == null) {
             throw new runtime.RequiredError(
                 'helperRequest',
                 'Required parameter "helperRequest" was null or undefined when calling call().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.call`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { helperRequest: helperRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.call`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: HelperRequestToJSON(requestParameters['helperRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Dispatch a raw storyboard command helper by name.
-     * Dispatch a raw storyboard command helper by name.
+     * Build an `anchor` command from start and end anchor offsets.
+     * @summary Build an `anchor` command from start and end anchor offsets.
+     * @param commandVectorCreateRequest 
      */
-    protected async _callRaw(requestParameters: ApiCommandAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._callRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Dispatch a raw storyboard command helper by name.
-     * Dispatch a raw storyboard command helper by name.
-     */
-    async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createAnchor without sending the request
-     */
-    protected async _createAnchorRequestOpts(requestParameters: ApiCommandAPICreateAnchorRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandVectorCreateRequest'] == null) {
+    createAnchor(
+        commandVectorCreateRequest: CommandVectorCreateRequest
+    ): StoryboardCommand {
+        if (commandVectorCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandVectorCreateRequest',
                 'Required parameter "commandVectorCreateRequest" was null or undefined when calling createAnchor().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.createAnchor`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandVectorCreateRequest: commandVectorCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.createAnchor`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandVectorCreateRequestToJSON(requestParameters['commandVectorCreateRequest']),
-        };
+        });
+        return StoryboardCommandFromJSON(response.json());
     }
 
     /**
-     * Build an `anchor` command from start and end anchor offsets.
-     * Build an `anchor` command from start and end anchor offsets.
+     * Build a `color` command from start and end RGB colors.
+     * @summary Build a `color` command from start and end RGB colors.
+     * @param commandColorCreateRequest 
      */
-    protected async _createAnchorRaw(requestParameters: ApiCommandAPICreateAnchorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryboardCommand>> {
-        const requestOptions = await this._createAnchorRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardCommandFromJSON(jsonValue));
-    }
-
-    /**
-     * Build an `anchor` command from start and end anchor offsets.
-     * Build an `anchor` command from start and end anchor offsets.
-     */
-    async createAnchor(commandVectorCreateRequest: CommandVectorCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryboardCommand> {
-        const response = await this._createAnchorRaw({ commandVectorCreateRequest: commandVectorCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createColor without sending the request
-     */
-    protected async _createColorRequestOpts(requestParameters: ApiCommandAPICreateColorRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandColorCreateRequest'] == null) {
+    createColor(
+        commandColorCreateRequest: CommandColorCreateRequest
+    ): StoryboardCommand {
+        if (commandColorCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandColorCreateRequest',
                 'Required parameter "commandColorCreateRequest" was null or undefined when calling createColor().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.createColor`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandColorCreateRequest: commandColorCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.createColor`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandColorCreateRequestToJSON(requestParameters['commandColorCreateRequest']),
-        };
+        });
+        return StoryboardCommandFromJSON(response.json());
     }
 
     /**
-     * Build a `color` command from start and end RGB colors.
-     * Build a `color` command from start and end RGB colors.
+     * Build a `colorHsb` command from start and end HSB colors.
+     * @summary Build a `colorHsb` command from start and end HSB colors.
+     * @param commandColorCreateRequest 
      */
-    protected async _createColorRaw(requestParameters: ApiCommandAPICreateColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryboardCommand>> {
-        const requestOptions = await this._createColorRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardCommandFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a `color` command from start and end RGB colors.
-     * Build a `color` command from start and end RGB colors.
-     */
-    async createColor(commandColorCreateRequest: CommandColorCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryboardCommand> {
-        const response = await this._createColorRaw({ commandColorCreateRequest: commandColorCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createColorHsb without sending the request
-     */
-    protected async _createColorHsbRequestOpts(requestParameters: ApiCommandAPICreateColorHsbRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandColorCreateRequest'] == null) {
+    createColorHsb(
+        commandColorCreateRequest: CommandColorCreateRequest
+    ): StoryboardCommand {
+        if (commandColorCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandColorCreateRequest',
                 'Required parameter "commandColorCreateRequest" was null or undefined when calling createColorHsb().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.createColorHsb`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandColorCreateRequest: commandColorCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.createColorHsb`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandColorCreateRequestToJSON(requestParameters['commandColorCreateRequest']),
-        };
+        });
+        return StoryboardCommandFromJSON(response.json());
     }
 
     /**
-     * Build a `colorHsb` command from start and end HSB colors.
-     * Build a `colorHsb` command from start and end HSB colors.
+     * Build a storyboard command of any kind from typed start and end values.
+     * @summary Build a storyboard command of any kind from typed start and end values.
+     * @param commandCreateRequest 
      */
-    protected async _createColorHsbRaw(requestParameters: ApiCommandAPICreateColorHsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryboardCommand>> {
-        const requestOptions = await this._createColorHsbRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardCommandFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a `colorHsb` command from start and end HSB colors.
-     * Build a `colorHsb` command from start and end HSB colors.
-     */
-    async createColorHsb(commandColorCreateRequest: CommandColorCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryboardCommand> {
-        const response = await this._createColorHsbRaw({ commandColorCreateRequest: commandColorCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createCommand without sending the request
-     */
-    protected async _createCommandRequestOpts(requestParameters: ApiCommandAPICreateCommandRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandCreateRequest'] == null) {
+    createCommand(
+        commandCreateRequest: CommandCreateRequest
+    ): StoryboardCommand {
+        if (commandCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandCreateRequest',
                 'Required parameter "commandCreateRequest" was null or undefined when calling createCommand().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.createCommand`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandCreateRequest: commandCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.createCommand`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandCreateRequestToJSON(requestParameters['commandCreateRequest']),
-        };
+        });
+        return StoryboardCommandFromJSON(response.json());
     }
 
     /**
-     * Build a storyboard command of any kind from typed start and end values.
-     * Build a storyboard command of any kind from typed start and end values.
+     * Build a `fade` command from start and end opacities.
+     * @summary Build a `fade` command from start and end opacities.
+     * @param commandScalarCreateRequest 
      */
-    protected async _createCommandRaw(requestParameters: ApiCommandAPICreateCommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryboardCommand>> {
-        const requestOptions = await this._createCommandRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardCommandFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a storyboard command of any kind from typed start and end values.
-     * Build a storyboard command of any kind from typed start and end values.
-     */
-    async createCommand(commandCreateRequest: CommandCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryboardCommand> {
-        const response = await this._createCommandRaw({ commandCreateRequest: commandCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createFade without sending the request
-     */
-    protected async _createFadeRequestOpts(requestParameters: ApiCommandAPICreateFadeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandScalarCreateRequest'] == null) {
+    createFade(
+        commandScalarCreateRequest: CommandScalarCreateRequest
+    ): StoryboardCommand {
+        if (commandScalarCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandScalarCreateRequest',
                 'Required parameter "commandScalarCreateRequest" was null or undefined when calling createFade().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.createFade`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandScalarCreateRequest: commandScalarCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.createFade`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandScalarCreateRequestToJSON(requestParameters['commandScalarCreateRequest']),
-        };
+        });
+        return StoryboardCommandFromJSON(response.json());
     }
 
     /**
-     * Build a `fade` command from start and end opacities.
-     * Build a `fade` command from start and end opacities.
+     * Build a `move` command from start and end positions.
+     * @summary Build a `move` command from start and end positions.
+     * @param commandVectorCreateRequest 
      */
-    protected async _createFadeRaw(requestParameters: ApiCommandAPICreateFadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryboardCommand>> {
-        const requestOptions = await this._createFadeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardCommandFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a `fade` command from start and end opacities.
-     * Build a `fade` command from start and end opacities.
-     */
-    async createFade(commandScalarCreateRequest: CommandScalarCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryboardCommand> {
-        const response = await this._createFadeRaw({ commandScalarCreateRequest: commandScalarCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createMove without sending the request
-     */
-    protected async _createMoveRequestOpts(requestParameters: ApiCommandAPICreateMoveRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandVectorCreateRequest'] == null) {
+    createMove(
+        commandVectorCreateRequest: CommandVectorCreateRequest
+    ): StoryboardCommand {
+        if (commandVectorCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandVectorCreateRequest',
                 'Required parameter "commandVectorCreateRequest" was null or undefined when calling createMove().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.createMove`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandVectorCreateRequest: commandVectorCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.createMove`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandVectorCreateRequestToJSON(requestParameters['commandVectorCreateRequest']),
-        };
+        });
+        return StoryboardCommandFromJSON(response.json());
     }
 
     /**
-     * Build a `move` command from start and end positions.
-     * Build a `move` command from start and end positions.
+     * Build a `moveX` command from start and end X positions.
+     * @summary Build a `moveX` command from start and end X positions.
+     * @param commandScalarCreateRequest 
      */
-    protected async _createMoveRaw(requestParameters: ApiCommandAPICreateMoveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryboardCommand>> {
-        const requestOptions = await this._createMoveRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardCommandFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a `move` command from start and end positions.
-     * Build a `move` command from start and end positions.
-     */
-    async createMove(commandVectorCreateRequest: CommandVectorCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryboardCommand> {
-        const response = await this._createMoveRaw({ commandVectorCreateRequest: commandVectorCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createMoveX without sending the request
-     */
-    protected async _createMoveXRequestOpts(requestParameters: ApiCommandAPICreateMoveXRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandScalarCreateRequest'] == null) {
+    createMoveX(
+        commandScalarCreateRequest: CommandScalarCreateRequest
+    ): StoryboardCommand {
+        if (commandScalarCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandScalarCreateRequest',
                 'Required parameter "commandScalarCreateRequest" was null or undefined when calling createMoveX().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.createMoveX`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandScalarCreateRequest: commandScalarCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.createMoveX`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandScalarCreateRequestToJSON(requestParameters['commandScalarCreateRequest']),
-        };
+        });
+        return StoryboardCommandFromJSON(response.json());
     }
 
     /**
-     * Build a `moveX` command from start and end X positions.
-     * Build a `moveX` command from start and end X positions.
+     * Build a `moveY` command from start and end Y positions.
+     * @summary Build a `moveY` command from start and end Y positions.
+     * @param commandScalarCreateRequest 
      */
-    protected async _createMoveXRaw(requestParameters: ApiCommandAPICreateMoveXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryboardCommand>> {
-        const requestOptions = await this._createMoveXRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardCommandFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a `moveX` command from start and end X positions.
-     * Build a `moveX` command from start and end X positions.
-     */
-    async createMoveX(commandScalarCreateRequest: CommandScalarCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryboardCommand> {
-        const response = await this._createMoveXRaw({ commandScalarCreateRequest: commandScalarCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createMoveY without sending the request
-     */
-    protected async _createMoveYRequestOpts(requestParameters: ApiCommandAPICreateMoveYRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandScalarCreateRequest'] == null) {
+    createMoveY(
+        commandScalarCreateRequest: CommandScalarCreateRequest
+    ): StoryboardCommand {
+        if (commandScalarCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandScalarCreateRequest',
                 'Required parameter "commandScalarCreateRequest" was null or undefined when calling createMoveY().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.createMoveY`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandScalarCreateRequest: commandScalarCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.createMoveY`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandScalarCreateRequestToJSON(requestParameters['commandScalarCreateRequest']),
-        };
+        });
+        return StoryboardCommandFromJSON(response.json());
     }
 
     /**
-     * Build a `moveY` command from start and end Y positions.
-     * Build a `moveY` command from start and end Y positions.
+     * Build a `parameter` command (additive, flipH or flipV) over a time range.
+     * @summary Build a `parameter` command (additive, flipH or flipV) over a time range.
+     * @param commandParameterCreateRequest 
      */
-    protected async _createMoveYRaw(requestParameters: ApiCommandAPICreateMoveYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryboardCommand>> {
-        const requestOptions = await this._createMoveYRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardCommandFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a `moveY` command from start and end Y positions.
-     * Build a `moveY` command from start and end Y positions.
-     */
-    async createMoveY(commandScalarCreateRequest: CommandScalarCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryboardCommand> {
-        const response = await this._createMoveYRaw({ commandScalarCreateRequest: commandScalarCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createParameter without sending the request
-     */
-    protected async _createParameterRequestOpts(requestParameters: ApiCommandAPICreateParameterRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandParameterCreateRequest'] == null) {
+    createParameter(
+        commandParameterCreateRequest: CommandParameterCreateRequest
+    ): StoryboardCommand {
+        if (commandParameterCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandParameterCreateRequest',
                 'Required parameter "commandParameterCreateRequest" was null or undefined when calling createParameter().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.createParameter`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandParameterCreateRequest: commandParameterCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.createParameter`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandParameterCreateRequestToJSON(requestParameters['commandParameterCreateRequest']),
-        };
+        });
+        return StoryboardCommandFromJSON(response.json());
     }
 
     /**
-     * Build a `parameter` command (additive, flipH or flipV) over a time range.
-     * Build a `parameter` command (additive, flipH or flipV) over a time range.
+     * Build a `rotate` command from start and end rotations in radians.
+     * @summary Build a `rotate` command from start and end rotations in radians.
+     * @param commandScalarCreateRequest 
      */
-    protected async _createParameterRaw(requestParameters: ApiCommandAPICreateParameterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryboardCommand>> {
-        const requestOptions = await this._createParameterRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardCommandFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a `parameter` command (additive, flipH or flipV) over a time range.
-     * Build a `parameter` command (additive, flipH or flipV) over a time range.
-     */
-    async createParameter(commandParameterCreateRequest: CommandParameterCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryboardCommand> {
-        const response = await this._createParameterRaw({ commandParameterCreateRequest: commandParameterCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createRotate without sending the request
-     */
-    protected async _createRotateRequestOpts(requestParameters: ApiCommandAPICreateRotateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandScalarCreateRequest'] == null) {
+    createRotate(
+        commandScalarCreateRequest: CommandScalarCreateRequest
+    ): StoryboardCommand {
+        if (commandScalarCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandScalarCreateRequest',
                 'Required parameter "commandScalarCreateRequest" was null or undefined when calling createRotate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.createRotate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandScalarCreateRequest: commandScalarCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.createRotate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandScalarCreateRequestToJSON(requestParameters['commandScalarCreateRequest']),
-        };
+        });
+        return StoryboardCommandFromJSON(response.json());
     }
 
     /**
-     * Build a `rotate` command from start and end rotations in radians.
-     * Build a `rotate` command from start and end rotations in radians.
+     * Build a uniform `scale` command from start and end scales.
+     * @summary Build a uniform `scale` command from start and end scales.
+     * @param commandScalarCreateRequest 
      */
-    protected async _createRotateRaw(requestParameters: ApiCommandAPICreateRotateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryboardCommand>> {
-        const requestOptions = await this._createRotateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardCommandFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a `rotate` command from start and end rotations in radians.
-     * Build a `rotate` command from start and end rotations in radians.
-     */
-    async createRotate(commandScalarCreateRequest: CommandScalarCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryboardCommand> {
-        const response = await this._createRotateRaw({ commandScalarCreateRequest: commandScalarCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createScale without sending the request
-     */
-    protected async _createScaleRequestOpts(requestParameters: ApiCommandAPICreateScaleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandScalarCreateRequest'] == null) {
+    createScale(
+        commandScalarCreateRequest: CommandScalarCreateRequest
+    ): StoryboardCommand {
+        if (commandScalarCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandScalarCreateRequest',
                 'Required parameter "commandScalarCreateRequest" was null or undefined when calling createScale().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.createScale`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandScalarCreateRequest: commandScalarCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.createScale`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandScalarCreateRequestToJSON(requestParameters['commandScalarCreateRequest']),
-        };
+        });
+        return StoryboardCommandFromJSON(response.json());
     }
 
     /**
-     * Build a uniform `scale` command from start and end scales.
-     * Build a uniform `scale` command from start and end scales.
+     * Build a `scaleVec` command from start and end per-axis scales.
+     * @summary Build a `scaleVec` command from start and end per-axis scales.
+     * @param commandVectorCreateRequest 
      */
-    protected async _createScaleRaw(requestParameters: ApiCommandAPICreateScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryboardCommand>> {
-        const requestOptions = await this._createScaleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardCommandFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a uniform `scale` command from start and end scales.
-     * Build a uniform `scale` command from start and end scales.
-     */
-    async createScale(commandScalarCreateRequest: CommandScalarCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryboardCommand> {
-        const response = await this._createScaleRaw({ commandScalarCreateRequest: commandScalarCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createScaleVec without sending the request
-     */
-    protected async _createScaleVecRequestOpts(requestParameters: ApiCommandAPICreateScaleVecRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandVectorCreateRequest'] == null) {
+    createScaleVec(
+        commandVectorCreateRequest: CommandVectorCreateRequest
+    ): StoryboardCommand {
+        if (commandVectorCreateRequest == null) {
             throw new runtime.RequiredError(
                 'commandVectorCreateRequest',
                 'Required parameter "commandVectorCreateRequest" was null or undefined when calling createScaleVec().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.createScaleVec`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandVectorCreateRequest: commandVectorCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.createScaleVec`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandVectorCreateRequestToJSON(requestParameters['commandVectorCreateRequest']),
-        };
+        });
+        return StoryboardCommandFromJSON(response.json());
     }
 
     /**
-     * Build a `scaleVec` command from start and end per-axis scales.
-     * Build a `scaleVec` command from start and end per-axis scales.
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
+     * @summary Clone a command set several times, shifting each copy by an offset in milliseconds.
+     * @param commandDuplicateCommandsRequest 
      */
-    protected async _createScaleVecRaw(requestParameters: ApiCommandAPICreateScaleVecRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StoryboardCommand>> {
-        const requestOptions = await this._createScaleVecRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardCommandFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a `scaleVec` command from start and end per-axis scales.
-     * Build a `scaleVec` command from start and end per-axis scales.
-     */
-    async createScaleVec(commandVectorCreateRequest: CommandVectorCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StoryboardCommand> {
-        const response = await this._createScaleVecRaw({ commandVectorCreateRequest: commandVectorCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for duplicateCommands without sending the request
-     */
-    protected async _duplicateCommandsRequestOpts(requestParameters: ApiCommandAPIDuplicateCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandDuplicateCommandsRequest'] == null) {
+    duplicateCommands(
+        commandDuplicateCommandsRequest: CommandDuplicateCommandsRequest
+    ): CommandListResult {
+        if (commandDuplicateCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandDuplicateCommandsRequest',
                 'Required parameter "commandDuplicateCommandsRequest" was null or undefined when calling duplicateCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.duplicateCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandDuplicateCommandsRequest: commandDuplicateCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.duplicateCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandDuplicateCommandsRequestToJSON(requestParameters['commandDuplicateCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Clone a command set several times, shifting each copy by an offset in milliseconds.
-     * Clone a command set several times, shifting each copy by an offset in milliseconds.
+     * Keep only commands matching the kind or time range.
+     * @summary Keep only commands matching the kind or time range.
+     * @param commandFilterCommandsRequest 
      */
-    protected async _duplicateCommandsRaw(requestParameters: ApiCommandAPIDuplicateCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._duplicateCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Clone a command set several times, shifting each copy by an offset in milliseconds.
-     * Clone a command set several times, shifting each copy by an offset in milliseconds.
-     */
-    async duplicateCommands(commandDuplicateCommandsRequest: CommandDuplicateCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._duplicateCommandsRaw({ commandDuplicateCommandsRequest: commandDuplicateCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for filterCommands without sending the request
-     */
-    protected async _filterCommandsRequestOpts(requestParameters: ApiCommandAPIFilterCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandFilterCommandsRequest'] == null) {
+    filterCommands(
+        commandFilterCommandsRequest: CommandFilterCommandsRequest
+    ): CommandListResult {
+        if (commandFilterCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandFilterCommandsRequest',
                 'Required parameter "commandFilterCommandsRequest" was null or undefined when calling filterCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.filterCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandFilterCommandsRequest: commandFilterCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.filterCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandFilterCommandsRequestToJSON(requestParameters['commandFilterCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Keep only commands matching the kind or time range.
-     * Keep only commands matching the kind or time range.
+     * Collapse commands to a single constant span using the chosen flatten mode.
+     * @summary Collapse commands to a single constant span using the chosen flatten mode.
+     * @param commandFlattenCommandsRequest 
      */
-    protected async _filterCommandsRaw(requestParameters: ApiCommandAPIFilterCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._filterCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Keep only commands matching the kind or time range.
-     * Keep only commands matching the kind or time range.
-     */
-    async filterCommands(commandFilterCommandsRequest: CommandFilterCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._filterCommandsRaw({ commandFilterCommandsRequest: commandFilterCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for flattenCommands without sending the request
-     */
-    protected async _flattenCommandsRequestOpts(requestParameters: ApiCommandAPIFlattenCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandFlattenCommandsRequest'] == null) {
+    flattenCommands(
+        commandFlattenCommandsRequest: CommandFlattenCommandsRequest
+    ): CommandListResult {
+        if (commandFlattenCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandFlattenCommandsRequest',
                 'Required parameter "commandFlattenCommandsRequest" was null or undefined when calling flattenCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.flattenCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandFlattenCommandsRequest: commandFlattenCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.flattenCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandFlattenCommandsRequestToJSON(requestParameters['commandFlattenCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Collapse commands to a single constant span using the chosen flatten mode.
-     * Collapse commands to a single constant span using the chosen flatten mode.
+     * Map scalar command values through a scale and offset transform.
+     * @summary Map scalar command values through a scale and offset transform.
+     * @param commandMapCommandsRequest 
      */
-    protected async _flattenCommandsRaw(requestParameters: ApiCommandAPIFlattenCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._flattenCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Collapse commands to a single constant span using the chosen flatten mode.
-     * Collapse commands to a single constant span using the chosen flatten mode.
-     */
-    async flattenCommands(commandFlattenCommandsRequest: CommandFlattenCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._flattenCommandsRaw({ commandFlattenCommandsRequest: commandFlattenCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for mapCommands without sending the request
-     */
-    protected async _mapCommandsRequestOpts(requestParameters: ApiCommandAPIMapCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandMapCommandsRequest'] == null) {
+    mapCommands(
+        commandMapCommandsRequest: CommandMapCommandsRequest
+    ): CommandListResult {
+        if (commandMapCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandMapCommandsRequest',
                 'Required parameter "commandMapCommandsRequest" was null or undefined when calling mapCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.mapCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandMapCommandsRequest: commandMapCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.mapCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandMapCommandsRequestToJSON(requestParameters['commandMapCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Map scalar command values through a scale and offset transform.
-     * Map scalar command values through a scale and offset transform.
+     * Merge adjacent continuous commands of the same kind within a tolerance.
+     * @summary Merge adjacent continuous commands of the same kind within a tolerance.
+     * @param commandMergeCommandsRequest 
      */
-    protected async _mapCommandsRaw(requestParameters: ApiCommandAPIMapCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._mapCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Map scalar command values through a scale and offset transform.
-     * Map scalar command values through a scale and offset transform.
-     */
-    async mapCommands(commandMapCommandsRequest: CommandMapCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._mapCommandsRaw({ commandMapCommandsRequest: commandMapCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for mergeCommands without sending the request
-     */
-    protected async _mergeCommandsRequestOpts(requestParameters: ApiCommandAPIMergeCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandMergeCommandsRequest'] == null) {
+    mergeCommands(
+        commandMergeCommandsRequest: CommandMergeCommandsRequest
+    ): CommandListResult {
+        if (commandMergeCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandMergeCommandsRequest',
                 'Required parameter "commandMergeCommandsRequest" was null or undefined when calling mergeCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.mergeCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandMergeCommandsRequest: commandMergeCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.mergeCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandMergeCommandsRequestToJSON(requestParameters['commandMergeCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Merge adjacent continuous commands of the same kind within a tolerance.
-     * Merge adjacent continuous commands of the same kind within a tolerance.
+     * Round command times and scalar values to the requested steps.
+     * @summary Round command times and scalar values to the requested steps.
+     * @param commandQuantizeCommandsRequest 
      */
-    protected async _mergeCommandsRaw(requestParameters: ApiCommandAPIMergeCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._mergeCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Merge adjacent continuous commands of the same kind within a tolerance.
-     * Merge adjacent continuous commands of the same kind within a tolerance.
-     */
-    async mergeCommands(commandMergeCommandsRequest: CommandMergeCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._mergeCommandsRaw({ commandMergeCommandsRequest: commandMergeCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for quantizeCommands without sending the request
-     */
-    protected async _quantizeCommandsRequestOpts(requestParameters: ApiCommandAPIQuantizeCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandQuantizeCommandsRequest'] == null) {
+    quantizeCommands(
+        commandQuantizeCommandsRequest: CommandQuantizeCommandsRequest
+    ): CommandListResult {
+        if (commandQuantizeCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandQuantizeCommandsRequest',
                 'Required parameter "commandQuantizeCommandsRequest" was null or undefined when calling quantizeCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.quantizeCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandQuantizeCommandsRequest: commandQuantizeCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.quantizeCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandQuantizeCommandsRequestToJSON(requestParameters['commandQuantizeCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Round command times and scalar values to the requested steps.
-     * Round command times and scalar values to the requested steps.
+     * Add seeded jitter to command endpoint values within a range.
+     * @summary Add seeded jitter to command endpoint values within a range.
+     * @param commandRandomizeCommandsRequest 
      */
-    protected async _quantizeCommandsRaw(requestParameters: ApiCommandAPIQuantizeCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._quantizeCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Round command times and scalar values to the requested steps.
-     * Round command times and scalar values to the requested steps.
-     */
-    async quantizeCommands(commandQuantizeCommandsRequest: CommandQuantizeCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._quantizeCommandsRaw({ commandQuantizeCommandsRequest: commandQuantizeCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for randomizeCommands without sending the request
-     */
-    protected async _randomizeCommandsRequestOpts(requestParameters: ApiCommandAPIRandomizeCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandRandomizeCommandsRequest'] == null) {
+    randomizeCommands(
+        commandRandomizeCommandsRequest: CommandRandomizeCommandsRequest
+    ): CommandListResult {
+        if (commandRandomizeCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandRandomizeCommandsRequest',
                 'Required parameter "commandRandomizeCommandsRequest" was null or undefined when calling randomizeCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.randomizeCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandRandomizeCommandsRequest: commandRandomizeCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.randomizeCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandRandomizeCommandsRequestToJSON(requestParameters['commandRandomizeCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Add seeded jitter to command endpoint values within a range.
-     * Add seeded jitter to command endpoint values within a range.
+     * Remove commands matching the kind or time range.
+     * @summary Remove commands matching the kind or time range.
+     * @param commandRemoveCommandsRequest 
      */
-    protected async _randomizeCommandsRaw(requestParameters: ApiCommandAPIRandomizeCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._randomizeCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Add seeded jitter to command endpoint values within a range.
-     * Add seeded jitter to command endpoint values within a range.
-     */
-    async randomizeCommands(commandRandomizeCommandsRequest: CommandRandomizeCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._randomizeCommandsRaw({ commandRandomizeCommandsRequest: commandRandomizeCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for removeCommands without sending the request
-     */
-    protected async _removeCommandsRequestOpts(requestParameters: ApiCommandAPIRemoveCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandRemoveCommandsRequest'] == null) {
+    removeCommands(
+        commandRemoveCommandsRequest: CommandRemoveCommandsRequest
+    ): CommandListResult {
+        if (commandRemoveCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandRemoveCommandsRequest',
                 'Required parameter "commandRemoveCommandsRequest" was null or undefined when calling removeCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.removeCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandRemoveCommandsRequest: commandRemoveCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.removeCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandRemoveCommandsRequestToJSON(requestParameters['commandRemoveCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Remove commands matching the kind or time range.
-     * Remove commands matching the kind or time range.
+     * Reverse command order and values in time about a span.
+     * @summary Reverse command order and values in time about a span.
+     * @param commandReverseCommandsRequest 
      */
-    protected async _removeCommandsRaw(requestParameters: ApiCommandAPIRemoveCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._removeCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Remove commands matching the kind or time range.
-     * Remove commands matching the kind or time range.
-     */
-    async removeCommands(commandRemoveCommandsRequest: CommandRemoveCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._removeCommandsRaw({ commandRemoveCommandsRequest: commandRemoveCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for reverseCommands without sending the request
-     */
-    protected async _reverseCommandsRequestOpts(requestParameters: ApiCommandAPIReverseCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandReverseCommandsRequest'] == null) {
+    reverseCommands(
+        commandReverseCommandsRequest: CommandReverseCommandsRequest
+    ): CommandListResult {
+        if (commandReverseCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandReverseCommandsRequest',
                 'Required parameter "commandReverseCommandsRequest" was null or undefined when calling reverseCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.reverseCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandReverseCommandsRequest: commandReverseCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.reverseCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandReverseCommandsRequestToJSON(requestParameters['commandReverseCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Reverse command order and values in time about a span.
-     * Reverse command order and values in time about a span.
+     * Scale command times about an anchor by a factor.
+     * @summary Scale command times about an anchor by a factor.
+     * @param commandScaleCommandsRequest 
      */
-    protected async _reverseCommandsRaw(requestParameters: ApiCommandAPIReverseCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._reverseCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Reverse command order and values in time about a span.
-     * Reverse command order and values in time about a span.
-     */
-    async reverseCommands(commandReverseCommandsRequest: CommandReverseCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._reverseCommandsRaw({ commandReverseCommandsRequest: commandReverseCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scaleCommands without sending the request
-     */
-    protected async _scaleCommandsRequestOpts(requestParameters: ApiCommandAPIScaleCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandScaleCommandsRequest'] == null) {
+    scaleCommands(
+        commandScaleCommandsRequest: CommandScaleCommandsRequest
+    ): CommandListResult {
+        if (commandScaleCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandScaleCommandsRequest',
                 'Required parameter "commandScaleCommandsRequest" was null or undefined when calling scaleCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.scaleCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandScaleCommandsRequest: commandScaleCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.scaleCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandScaleCommandsRequestToJSON(requestParameters['commandScaleCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Scale command times about an anchor by a factor.
-     * Scale command times about an anchor by a factor.
+     * Select commands matching a kind and/or time range without mutating the input.
+     * @summary Select commands matching a kind and/or time range without mutating the input.
+     * @param commandSelectCommandsRequest 
      */
-    protected async _scaleCommandsRaw(requestParameters: ApiCommandAPIScaleCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._scaleCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Scale command times about an anchor by a factor.
-     * Scale command times about an anchor by a factor.
-     */
-    async scaleCommands(commandScaleCommandsRequest: CommandScaleCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._scaleCommandsRaw({ commandScaleCommandsRequest: commandScaleCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for selectCommands without sending the request
-     */
-    protected async _selectCommandsRequestOpts(requestParameters: ApiCommandAPISelectCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandSelectCommandsRequest'] == null) {
+    selectCommands(
+        commandSelectCommandsRequest: CommandSelectCommandsRequest
+    ): CommandListResult {
+        if (commandSelectCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandSelectCommandsRequest',
                 'Required parameter "commandSelectCommandsRequest" was null or undefined when calling selectCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.selectCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandSelectCommandsRequest: commandSelectCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.selectCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandSelectCommandsRequestToJSON(requestParameters['commandSelectCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Select commands matching a kind and/or time range without mutating the input.
-     * Select commands matching a kind and/or time range without mutating the input.
+     * Set the easing function on every command in the set.
+     * @summary Set the easing function on every command in the set.
+     * @param commandSetEasingRequest 
      */
-    protected async _selectCommandsRaw(requestParameters: ApiCommandAPISelectCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._selectCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Select commands matching a kind and/or time range without mutating the input.
-     * Select commands matching a kind and/or time range without mutating the input.
-     */
-    async selectCommands(commandSelectCommandsRequest: CommandSelectCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._selectCommandsRaw({ commandSelectCommandsRequest: commandSelectCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setEasing without sending the request
-     */
-    protected async _setEasingRequestOpts(requestParameters: ApiCommandAPISetEasingRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandSetEasingRequest'] == null) {
+    setEasing(
+        commandSetEasingRequest: CommandSetEasingRequest
+    ): CommandListResult {
+        if (commandSetEasingRequest == null) {
             throw new runtime.RequiredError(
                 'commandSetEasingRequest',
                 'Required parameter "commandSetEasingRequest" was null or undefined when calling setEasing().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.setEasing`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandSetEasingRequest: commandSetEasingRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.setEasing`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandSetEasingRequestToJSON(requestParameters['commandSetEasingRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Set the easing function on every command in the set.
-     * Set the easing function on every command in the set.
+     * Shift every command\'s start and end time by a delta in milliseconds.
+     * @summary Shift every command\'s start and end time by a delta in milliseconds.
+     * @param commandShiftCommandsRequest 
      */
-    protected async _setEasingRaw(requestParameters: ApiCommandAPISetEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._setEasingRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the easing function on every command in the set.
-     * Set the easing function on every command in the set.
-     */
-    async setEasing(commandSetEasingRequest: CommandSetEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._setEasingRaw({ commandSetEasingRequest: commandSetEasingRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for shiftCommands without sending the request
-     */
-    protected async _shiftCommandsRequestOpts(requestParameters: ApiCommandAPIShiftCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandShiftCommandsRequest'] == null) {
+    shiftCommands(
+        commandShiftCommandsRequest: CommandShiftCommandsRequest
+    ): CommandListResult {
+        if (commandShiftCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandShiftCommandsRequest',
                 'Required parameter "commandShiftCommandsRequest" was null or undefined when calling shiftCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.shiftCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandShiftCommandsRequest: commandShiftCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.shiftCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandShiftCommandsRequestToJSON(requestParameters['commandShiftCommandsRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Shift every command\'s start and end time by a delta in milliseconds.
-     * Shift every command\'s start and end time by a delta in milliseconds.
+     * Split commands spanning a time into two linear pieces.
+     * @summary Split commands spanning a time into two linear pieces.
+     * @param commandSplitCommandsRequest 
      */
-    protected async _shiftCommandsRaw(requestParameters: ApiCommandAPIShiftCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._shiftCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Shift every command\'s start and end time by a delta in milliseconds.
-     * Shift every command\'s start and end time by a delta in milliseconds.
-     */
-    async shiftCommands(commandShiftCommandsRequest: CommandShiftCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._shiftCommandsRaw({ commandShiftCommandsRequest: commandShiftCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for splitCommands without sending the request
-     */
-    protected async _splitCommandsRequestOpts(requestParameters: ApiCommandAPISplitCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['commandSplitCommandsRequest'] == null) {
+    splitCommands(
+        commandSplitCommandsRequest: CommandSplitCommandsRequest
+    ): CommandListResult {
+        if (commandSplitCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'commandSplitCommandsRequest',
                 'Required parameter "commandSplitCommandsRequest" was null or undefined when calling splitCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Command.splitCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { commandSplitCommandsRequest: commandSplitCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Command.splitCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CommandSplitCommandsRequestToJSON(requestParameters['commandSplitCommandsRequest']),
-        };
-    }
-
-    /**
-     * Split commands spanning a time into two linear pieces.
-     * Split commands spanning a time into two linear pieces.
-     */
-    protected async _splitCommandsRaw(requestParameters: ApiCommandAPISplitCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._splitCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Split commands spanning a time into two linear pieces.
-     * Split commands spanning a time into two linear pieces.
-     */
-    async splitCommands(commandSplitCommandsRequest: CommandSplitCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._splitCommandsRaw({ commandSplitCommandsRequest: commandSplitCommandsRequest }, initOverrides);
-        return await response.value();
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
 }

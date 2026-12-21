@@ -86,8 +86,9 @@ export interface Camera2d {
     zoom?: Channel2d | null;
 }
 
+
 /**
- * Check if a given object implements the Camera2d interface.
+ * Type guard that checks whether `value` matches `Camera2d`.
  */
 export function instanceOfCamera2d(value: object): value is Camera2d {
     return true;

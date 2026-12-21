@@ -49,345 +49,172 @@ import {
     Vector4SubtractRequestToJSON,
 } from '../../models/api/core/Vector4SubtractRequest';
 
-export interface ApiVector4APIAddRequest {
-    /**
-     * 
-     */
-    vector4AddRequest: Vector4AddRequest;
-}
-
-export interface ApiVector4APIDotRequest {
-    /**
-     * 
-     */
-    vector4DotRequest: Vector4DotRequest;
-}
-
-export interface ApiVector4APILengthRequest {
-    /**
-     * 
-     */
-    vector4LengthRequest: Vector4LengthRequest;
-}
-
-export interface ApiVector4APINormalizeRequest {
-    /**
-     * 
-     */
-    vector4NormalizeRequest: Vector4NormalizeRequest;
-}
-
-export interface ApiVector4APIScaleRequest {
-    /**
-     * 
-     */
-    vector4ScaleRequest: Vector4ScaleRequest;
-}
-
-export interface ApiVector4APISubtractRequest {
-    /**
-     * 
-     */
-    vector4SubtractRequest: Vector4SubtractRequest;
-}
-
 /**
  * 
  */
-export class Vector4API extends runtime.BaseAPI {
+export class Vector4API {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for add without sending the request
+     * Add two 4D vectors.
+     * @summary Add two 4D vectors.
+     * @param vector4AddRequest 
      */
-    protected async _addRequestOpts(requestParameters: ApiVector4APIAddRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector4AddRequest'] == null) {
+    add(
+        vector4AddRequest: Vector4AddRequest
+    ): Vector4Result {
+        if (vector4AddRequest == null) {
             throw new runtime.RequiredError(
                 'vector4AddRequest',
                 'Required parameter "vector4AddRequest" was null or undefined when calling add().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector4.add`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector4AddRequest: vector4AddRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector4.add`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector4AddRequestToJSON(requestParameters['vector4AddRequest']),
-        };
+        });
+        return Vector4ResultFromJSON(response.json());
     }
 
     /**
-     * Add two 4D vectors.
-     * Add two 4D vectors.
+     * Compute the dot product of two 4D vectors.
+     * @summary Compute the dot product of two 4D vectors.
+     * @param vector4DotRequest 
      */
-    protected async _addRaw(requestParameters: ApiVector4APIAddRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector4Result>> {
-        const requestOptions = await this._addRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Add two 4D vectors.
-     * Add two 4D vectors.
-     */
-    async add(vector4AddRequest: Vector4AddRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector4Result> {
-        const response = await this._addRaw({ vector4AddRequest: vector4AddRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for dot without sending the request
-     */
-    protected async _dotRequestOpts(requestParameters: ApiVector4APIDotRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector4DotRequest'] == null) {
+    dot(
+        vector4DotRequest: Vector4DotRequest
+    ): Vector4Result {
+        if (vector4DotRequest == null) {
             throw new runtime.RequiredError(
                 'vector4DotRequest',
                 'Required parameter "vector4DotRequest" was null or undefined when calling dot().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector4.dot`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector4DotRequest: vector4DotRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector4.dot`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector4DotRequestToJSON(requestParameters['vector4DotRequest']),
-        };
+        });
+        return Vector4ResultFromJSON(response.json());
     }
 
     /**
-     * Compute the dot product of two 4D vectors.
-     * Compute the dot product of two 4D vectors.
+     * Return the length of a 4D vector.
+     * @summary Return the length of a 4D vector.
+     * @param vector4LengthRequest 
      */
-    protected async _dotRaw(requestParameters: ApiVector4APIDotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector4Result>> {
-        const requestOptions = await this._dotRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Compute the dot product of two 4D vectors.
-     * Compute the dot product of two 4D vectors.
-     */
-    async dot(vector4DotRequest: Vector4DotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector4Result> {
-        const response = await this._dotRaw({ vector4DotRequest: vector4DotRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for length without sending the request
-     */
-    protected async _lengthRequestOpts(requestParameters: ApiVector4APILengthRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector4LengthRequest'] == null) {
+    length(
+        vector4LengthRequest: Vector4LengthRequest
+    ): Vector4Result {
+        if (vector4LengthRequest == null) {
             throw new runtime.RequiredError(
                 'vector4LengthRequest',
                 'Required parameter "vector4LengthRequest" was null or undefined when calling length().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector4.length`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector4LengthRequest: vector4LengthRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector4.length`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector4LengthRequestToJSON(requestParameters['vector4LengthRequest']),
-        };
+        });
+        return Vector4ResultFromJSON(response.json());
     }
 
     /**
-     * Return the length of a 4D vector.
-     * Return the length of a 4D vector.
+     * Normalize a 4D vector to unit length.
+     * @summary Normalize a 4D vector to unit length.
+     * @param vector4NormalizeRequest 
      */
-    protected async _lengthRaw(requestParameters: ApiVector4APILengthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector4Result>> {
-        const requestOptions = await this._lengthRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the length of a 4D vector.
-     * Return the length of a 4D vector.
-     */
-    async length(vector4LengthRequest: Vector4LengthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector4Result> {
-        const response = await this._lengthRaw({ vector4LengthRequest: vector4LengthRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for normalize without sending the request
-     */
-    protected async _normalizeRequestOpts(requestParameters: ApiVector4APINormalizeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector4NormalizeRequest'] == null) {
+    normalize(
+        vector4NormalizeRequest: Vector4NormalizeRequest
+    ): Vector4Result {
+        if (vector4NormalizeRequest == null) {
             throw new runtime.RequiredError(
                 'vector4NormalizeRequest',
                 'Required parameter "vector4NormalizeRequest" was null or undefined when calling normalize().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector4.normalize`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector4NormalizeRequest: vector4NormalizeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector4.normalize`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector4NormalizeRequestToJSON(requestParameters['vector4NormalizeRequest']),
-        };
+        });
+        return Vector4ResultFromJSON(response.json());
     }
 
     /**
-     * Normalize a 4D vector to unit length.
-     * Normalize a 4D vector to unit length.
+     * Scale a 4D vector by a scalar.
+     * @summary Scale a 4D vector by a scalar.
+     * @param vector4ScaleRequest 
      */
-    protected async _normalizeRaw(requestParameters: ApiVector4APINormalizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector4Result>> {
-        const requestOptions = await this._normalizeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Normalize a 4D vector to unit length.
-     * Normalize a 4D vector to unit length.
-     */
-    async normalize(vector4NormalizeRequest: Vector4NormalizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector4Result> {
-        const response = await this._normalizeRaw({ vector4NormalizeRequest: vector4NormalizeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scale without sending the request
-     */
-    protected async _scaleRequestOpts(requestParameters: ApiVector4APIScaleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector4ScaleRequest'] == null) {
+    scale(
+        vector4ScaleRequest: Vector4ScaleRequest
+    ): Vector4Result {
+        if (vector4ScaleRequest == null) {
             throw new runtime.RequiredError(
                 'vector4ScaleRequest',
                 'Required parameter "vector4ScaleRequest" was null or undefined when calling scale().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector4.scale`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector4ScaleRequest: vector4ScaleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector4.scale`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector4ScaleRequestToJSON(requestParameters['vector4ScaleRequest']),
-        };
+        });
+        return Vector4ResultFromJSON(response.json());
     }
 
     /**
-     * Scale a 4D vector by a scalar.
-     * Scale a 4D vector by a scalar.
+     * Subtract two 4D vectors.
+     * @summary Subtract two 4D vectors.
+     * @param vector4SubtractRequest 
      */
-    protected async _scaleRaw(requestParameters: ApiVector4APIScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector4Result>> {
-        const requestOptions = await this._scaleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Scale a 4D vector by a scalar.
-     * Scale a 4D vector by a scalar.
-     */
-    async scale(vector4ScaleRequest: Vector4ScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector4Result> {
-        const response = await this._scaleRaw({ vector4ScaleRequest: vector4ScaleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for subtract without sending the request
-     */
-    protected async _subtractRequestOpts(requestParameters: ApiVector4APISubtractRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector4SubtractRequest'] == null) {
+    subtract(
+        vector4SubtractRequest: Vector4SubtractRequest
+    ): Vector4Result {
+        if (vector4SubtractRequest == null) {
             throw new runtime.RequiredError(
                 'vector4SubtractRequest',
                 'Required parameter "vector4SubtractRequest" was null or undefined when calling subtract().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector4.subtract`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector4SubtractRequest: vector4SubtractRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector4.subtract`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector4SubtractRequestToJSON(requestParameters['vector4SubtractRequest']),
-        };
-    }
-
-    /**
-     * Subtract two 4D vectors.
-     * Subtract two 4D vectors.
-     */
-    protected async _subtractRaw(requestParameters: ApiVector4APISubtractRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector4Result>> {
-        const requestOptions = await this._subtractRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Subtract two 4D vectors.
-     * Subtract two 4D vectors.
-     */
-    async subtract(vector4SubtractRequest: Vector4SubtractRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector4Result> {
-        const response = await this._subtractRaw({ vector4SubtractRequest: vector4SubtractRequest }, initOverrides);
-        return await response.value();
+        });
+        return Vector4ResultFromJSON(response.json());
     }
 
 }

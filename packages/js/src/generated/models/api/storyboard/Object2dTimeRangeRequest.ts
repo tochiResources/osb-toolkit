@@ -33,8 +33,9 @@ export interface Object2dTimeRangeRequest {
     object: Object2d;
 }
 
+
 /**
- * Check if a given object implements the Object2dTimeRangeRequest interface.
+ * Type guard that checks whether `value` matches `Object2dTimeRangeRequest`.
  */
 export function instanceOfObject2dTimeRangeRequest(value: object): value is Object2dTimeRangeRequest {
     if (!('object' in value) || value['object'] === undefined) return false;

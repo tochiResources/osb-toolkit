@@ -50,8 +50,9 @@ export interface ColorTintRequest {
 
 
 
+
 /**
- * Check if a given object implements the ColorTintRequest interface.
+ * Type guard that checks whether `value` matches `ColorTintRequest`.
  */
 export function instanceOfColorTintRequest(value: object): value is ColorTintRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

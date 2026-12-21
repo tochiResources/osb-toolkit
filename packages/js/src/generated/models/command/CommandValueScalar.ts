@@ -37,13 +37,14 @@ export const CommandValueScalarKindEnum = {
     Scalar: 'scalar',
 } as const;
 /**
- * The `CommandValueScalarKindEnum` string enum alias.
+ * The `CommandValueScalarKindEnum` enum values.
  */
 export type CommandValueScalarKindEnum = typeof CommandValueScalarKindEnum[keyof typeof CommandValueScalarKindEnum];
 
 
+
 /**
- * Check if a given object implements the CommandValueScalar interface.
+ * Type guard that checks whether `value` matches `CommandValueScalar`.
  */
 export function instanceOfCommandValueScalar(value: object): value is CommandValueScalar {
     if (!('kind' in value) || value['kind'] === undefined) return false;

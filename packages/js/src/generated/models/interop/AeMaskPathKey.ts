@@ -47,8 +47,9 @@ export interface AeMaskPathKey {
 
 
 
+
 /**
- * Check if a given object implements the AeMaskPathKey interface.
+ * Type guard that checks whether `value` matches `AeMaskPathKey`.
  */
 export function instanceOfAeMaskPathKey(value: object): value is AeMaskPathKey {
     return true;

@@ -43,7 +43,7 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The configured animation information
      */
-    async configure(options: SpriteConfigureOptions): Promise<AnimationInfo> {
+    configure(options: SpriteConfigureOptions): AnimationInfo {
         return this.animationApi.configure({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
@@ -52,8 +52,8 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The animation's effective end time in milliseconds
      */
-    async endTime(): Promise<number> {
-        return (await this.animationApi.endTime({ layer: this.layer, sprite: this.sprite })).value;
+    endTime(): number {
+        return this.animationApi.endTime({ layer: this.layer, sprite: this.sprite }).value;
     }
 
     /**
@@ -63,7 +63,7 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The active animation frame
      */
-    async frameAt(time: number): Promise<FrameIndexResult>;
+    frameAt(time: number): FrameIndexResult;
     /**
      * Return the frame index active at the requested time.
      *
@@ -71,7 +71,7 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The active animation frame
      */
-    async frameAt(options: SpriteTimeOptions): Promise<FrameIndexResult>;
+    frameAt(options: SpriteTimeOptions): FrameIndexResult;
     /**
      * Return the frame index active at the requested time.
      *
@@ -79,7 +79,7 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The active animation frame
      */
-    async frameAt(...args: unknown[]): Promise<FrameIndexResult> {
+    frameAt(...args: unknown[]): FrameIndexResult {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -96,7 +96,7 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The animation sprite's initial state and animation metadata
      */
-    async info(): Promise<AnimationInfo> {
+    info(): AnimationInfo {
         return this.animationApi.info({ layer: this.layer, sprite: this.sprite });
     }
 
@@ -105,8 +105,8 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The duration of one animation loop in milliseconds
      */
-    async loopDuration(): Promise<number> {
-        return (await this.animationApi.loopDuration({ layer: this.layer, sprite: this.sprite })).value;
+    loopDuration(): number {
+        return this.animationApi.loopDuration({ layer: this.layer, sprite: this.sprite }).value;
     }
 
     /**
@@ -116,7 +116,7 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The sampled animation sprite state
      */
-    async stateAt(time: number): Promise<AnimationState>;
+    stateAt(time: number): AnimationState;
     /**
      * Sample the animation sprite's state at a time.
      *
@@ -124,7 +124,7 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The sampled animation sprite state
      */
-    async stateAt(options: SpriteTimeOptions): Promise<AnimationState>;
+    stateAt(options: SpriteTimeOptions): AnimationState;
     /**
      * Sample the animation sprite's state at a time.
      *
@@ -132,7 +132,7 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The sampled animation sprite state
      */
-    async stateAt(...args: unknown[]): Promise<AnimationState> {
+    stateAt(...args: unknown[]): AnimationState {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -151,7 +151,7 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The frame-numbered texture path at the time
      */
-    async texturePathAt(time: number): Promise<string>;
+    texturePathAt(time: number): string;
     /**
      * Return the frame-numbered texture path active at the requested time.
      *
@@ -159,7 +159,7 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The frame-numbered texture path at the time
      */
-    async texturePathAt(options: SpriteTimeOptions): Promise<string>;
+    texturePathAt(options: SpriteTimeOptions): string;
     /**
      * Return the frame-numbered texture path active at the requested time.
      *
@@ -167,7 +167,7 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The frame-numbered texture path at the time
      */
-    async texturePathAt(...args: unknown[]): Promise<string> {
+    texturePathAt(...args: unknown[]): string {
         const options: SpriteTimeOptions =
             args.length === 1 && isSpriteTimeOptions(args[0])
             ? args[0]
@@ -176,6 +176,6 @@ export abstract class Animation extends Sprite implements Disposable {
             : (() => {
                   throw new TypeError(`texturePathAt: unsupported arguments`);
               })();
-        return (await this.animationApi.texturePathAt({ layer: this.layer, sprite: this.sprite, ...options })).value;
+        return this.animationApi.texturePathAt({ layer: this.layer, sprite: this.sprite, ...options }).value;
     }
 }

@@ -37,8 +37,9 @@ export interface AeDocument {
     trailer?: Array<number>;
 }
 
+
 /**
- * Check if a given object implements the AeDocument interface.
+ * Type guard that checks whether `value` matches `AeDocument`.
  */
 export function instanceOfAeDocument(value: object): value is AeDocument {
     if (!('chunks' in value) || value['chunks'] === undefined) return false;

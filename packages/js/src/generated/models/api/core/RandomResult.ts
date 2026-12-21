@@ -25,8 +25,9 @@ export interface RandomResult {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the RandomResult interface.
+ * Type guard that checks whether `value` matches `RandomResult`.
  */
 export function instanceOfRandomResult(value: object): value is RandomResult {
     if (!('value' in value) || value['value'] === undefined) return false;

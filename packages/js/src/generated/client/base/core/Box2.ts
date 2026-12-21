@@ -26,7 +26,7 @@ export abstract class Box2 {
      *
      * @returns Return the center point of a 2D bounding box.
      */
-    static async center(value: Box2Model): Promise<Vector2>;
+    static center(value: Box2Model): Vector2;
     /**
      * Return the center point of a 2D bounding box.
      *
@@ -34,7 +34,7 @@ export abstract class Box2 {
      *
      * @returns Return the center point of a 2D bounding box.
      */
-    static async center(options: Box2CenterOptions): Promise<Vector2>;
+    static center(options: Box2CenterOptions): Vector2;
     /**
      * Return the center point of a 2D bounding box.
      *
@@ -42,7 +42,7 @@ export abstract class Box2 {
      *
      * @returns Return the center point of a 2D bounding box.
      */
-    static async center(...args: unknown[]): Promise<Vector2> {
+    static center(...args: unknown[]): Vector2 {
         const options: Box2CenterOptions =
             args.length === 1 && isBox2CenterOptions(args[0])
             ? args[0]
@@ -51,7 +51,7 @@ export abstract class Box2 {
             : (() => {
                   throw new TypeError(`center: unsupported arguments`);
               })();
-        return (await new Box2API(this.configuration).center(options)).value;
+        return new Box2API(this.configuration).center(options).value;
     }
 
     /**
@@ -62,7 +62,7 @@ export abstract class Box2 {
      *
      * @returns Return whether a point lies inside or on a 2D bounding box.
      */
-    static async contains(point: Vector2, value: Box2Model): Promise<boolean>;
+    static contains(point: Vector2, value: Box2Model): boolean;
     /**
      * Return whether a point lies inside or on a 2D bounding box.
      *
@@ -70,7 +70,7 @@ export abstract class Box2 {
      *
      * @returns Return whether a point lies inside or on a 2D bounding box.
      */
-    static async contains(options: Box2ContainsOptions): Promise<boolean>;
+    static contains(options: Box2ContainsOptions): boolean;
     /**
      * Return whether a point lies inside or on a 2D bounding box.
      *
@@ -78,7 +78,7 @@ export abstract class Box2 {
      *
      * @returns Return whether a point lies inside or on a 2D bounding box.
      */
-    static async contains(...args: unknown[]): Promise<boolean> {
+    static contains(...args: unknown[]): boolean {
         const options: Box2ContainsOptions =
             args.length === 1 && isBox2ContainsOptions(args[0])
             ? args[0]
@@ -87,7 +87,7 @@ export abstract class Box2 {
             : (() => {
                   throw new TypeError(`contains: unsupported arguments`);
               })();
-        return (await new Box2API(this.configuration).contains(options)).value;
+        return new Box2API(this.configuration).contains(options).value;
     }
 
     /**
@@ -98,7 +98,7 @@ export abstract class Box2 {
      *
      * @returns Build a 2D bounding box from its center and size.
      */
-    static async fromCenterSize(center: Vector2, size: Vector2): Promise<Box2Model>;
+    static fromCenterSize(center: Vector2, size: Vector2): Box2Model;
     /**
      * Build a 2D bounding box from its center and size.
      *
@@ -106,7 +106,7 @@ export abstract class Box2 {
      *
      * @returns Build a 2D bounding box from its center and size.
      */
-    static async fromCenterSize(options: Box2FromCenterSizeOptions): Promise<Box2Model>;
+    static fromCenterSize(options: Box2FromCenterSizeOptions): Box2Model;
     /**
      * Build a 2D bounding box from its center and size.
      *
@@ -114,7 +114,7 @@ export abstract class Box2 {
      *
      * @returns Build a 2D bounding box from its center and size.
      */
-    static async fromCenterSize(...args: unknown[]): Promise<Box2Model> {
+    static fromCenterSize(...args: unknown[]): Box2Model {
         const options: Box2FromCenterSizeOptions =
             args.length === 1 && isBox2FromCenterSizeOptions(args[0])
             ? args[0]
@@ -123,7 +123,7 @@ export abstract class Box2 {
             : (() => {
                   throw new TypeError(`fromCenterSize: unsupported arguments`);
               })();
-        return (await new Box2API(this.configuration).fromCenterSize(options)).value;
+        return new Box2API(this.configuration).fromCenterSize(options).value;
     }
 
     /**
@@ -133,7 +133,7 @@ export abstract class Box2 {
      *
      * @returns Return the width and height of a 2D bounding box as a vector.
      */
-    static async size(value: Box2Model): Promise<Vector2>;
+    static size(value: Box2Model): Vector2;
     /**
      * Return the width and height of a 2D bounding box as a vector.
      *
@@ -141,7 +141,7 @@ export abstract class Box2 {
      *
      * @returns Return the width and height of a 2D bounding box as a vector.
      */
-    static async size(options: Box2SizeOptions): Promise<Vector2>;
+    static size(options: Box2SizeOptions): Vector2;
     /**
      * Return the width and height of a 2D bounding box as a vector.
      *
@@ -149,7 +149,7 @@ export abstract class Box2 {
      *
      * @returns Return the width and height of a 2D bounding box as a vector.
      */
-    static async size(...args: unknown[]): Promise<Vector2> {
+    static size(...args: unknown[]): Vector2 {
         const options: Box2SizeOptions =
             args.length === 1 && isBox2SizeOptions(args[0])
             ? args[0]
@@ -158,6 +158,6 @@ export abstract class Box2 {
             : (() => {
                   throw new TypeError(`size: unsupported arguments`);
               })();
-        return (await new Box2API(this.configuration).size(options)).value;
+        return new Box2API(this.configuration).size(options).value;
     }
 }

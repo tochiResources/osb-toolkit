@@ -45,8 +45,9 @@ export interface ImageGlowRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the ImageGlowRequest interface.
+ * Type guard that checks whether `value` matches `ImageGlowRequest`.
  */
 export function instanceOfImageGlowRequest(value: object): value is ImageGlowRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

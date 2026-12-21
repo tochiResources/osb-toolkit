@@ -56,8 +56,9 @@ export interface Object2dAdditiveRequest {
     startTime?: number;
 }
 
+
 /**
- * Check if a given object implements the Object2dAdditiveRequest interface.
+ * Type guard that checks whether `value` matches `Object2dAdditiveRequest`.
  */
 export function instanceOfObject2dAdditiveRequest(value: object): value is Object2dAdditiveRequest {
     return true;

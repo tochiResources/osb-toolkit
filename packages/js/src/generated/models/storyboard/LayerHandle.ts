@@ -25,8 +25,9 @@ export interface LayerHandle {
     layer: number;
 }
 
+
 /**
- * Check if a given object implements the LayerHandle interface.
+ * Type guard that checks whether `value` matches `LayerHandle`.
  */
 export function instanceOfLayerHandle(value: object): value is LayerHandle {
     if (!('layer' in value) || value['layer'] === undefined) return false;

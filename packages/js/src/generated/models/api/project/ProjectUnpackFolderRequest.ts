@@ -37,8 +37,9 @@ export interface ProjectUnpackFolderRequest {
     target: string;
 }
 
+
 /**
- * Check if a given object implements the ProjectUnpackFolderRequest interface.
+ * Type guard that checks whether `value` matches `ProjectUnpackFolderRequest`.
  */
 export function instanceOfProjectUnpackFolderRequest(value: object): value is ProjectUnpackFolderRequest {
     if (!('target' in value) || value['target'] === undefined) return false;

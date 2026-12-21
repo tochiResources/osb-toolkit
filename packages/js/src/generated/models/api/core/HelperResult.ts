@@ -25,8 +25,9 @@ export interface HelperResult {
     value: any | null;
 }
 
+
 /**
- * Check if a given object implements the HelperResult interface.
+ * Type guard that checks whether `value` matches `HelperResult`.
  */
 export function instanceOfHelperResult(value: object): value is HelperResult {
     if (!('value' in value) || value['value'] === undefined) return false;

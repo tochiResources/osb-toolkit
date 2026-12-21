@@ -37,8 +37,9 @@ export interface EasingValueRequest {
     t: number;
 }
 
+
 /**
- * Check if a given object implements the EasingValueRequest interface.
+ * Type guard that checks whether `value` matches `EasingValueRequest`.
  */
 export function instanceOfEasingValueRequest(value: object): value is EasingValueRequest {
     if (!('t' in value) || value['t'] === undefined) return false;

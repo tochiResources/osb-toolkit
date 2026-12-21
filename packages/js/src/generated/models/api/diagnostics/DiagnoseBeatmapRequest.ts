@@ -33,8 +33,9 @@ export interface DiagnoseBeatmapRequest {
     beatmap: Beatmap;
 }
 
+
 /**
- * Check if a given object implements the DiagnoseBeatmapRequest interface.
+ * Type guard that checks whether `value` matches `DiagnoseBeatmapRequest`.
  */
 export function instanceOfDiagnoseBeatmapRequest(value: object): value is DiagnoseBeatmapRequest {
     if (!('beatmap' in value) || value['beatmap'] === undefined) return false;

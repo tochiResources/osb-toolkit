@@ -29,8 +29,9 @@ export interface Handle {
     sprite: number;
 }
 
+
 /**
- * Check if a given object implements the Handle interface.
+ * Type guard that checks whether `value` matches `Handle`.
  */
 export function instanceOfHandle(value: object): value is Handle {
     if (!('layer' in value) || value['layer'] === undefined) return false;

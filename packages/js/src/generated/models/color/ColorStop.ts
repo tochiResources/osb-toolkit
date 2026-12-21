@@ -37,8 +37,9 @@ export interface ColorStop {
     offset: number;
 }
 
+
 /**
- * Check if a given object implements the ColorStop interface.
+ * Type guard that checks whether `value` matches `ColorStop`.
  */
 export function instanceOfColorStop(value: object): value is ColorStop {
     if (!('color' in value) || value['color'] === undefined) return false;

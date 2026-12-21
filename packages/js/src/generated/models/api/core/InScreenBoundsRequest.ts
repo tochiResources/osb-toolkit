@@ -46,8 +46,9 @@ export interface InScreenBoundsRequest {
     size: Vector2;
 }
 
+
 /**
- * Check if a given object implements the InScreenBoundsRequest interface.
+ * Type guard that checks whether `value` matches `InScreenBoundsRequest`.
  */
 export function instanceOfInScreenBoundsRequest(value: object): value is InScreenBoundsRequest {
     if (!('origin' in value) || value['origin'] === undefined) return false;

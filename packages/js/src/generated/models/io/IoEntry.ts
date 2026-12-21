@@ -41,8 +41,9 @@ export interface IoEntry {
     stat: IoStat;
 }
 
+
 /**
- * Check if a given object implements the IoEntry interface.
+ * Type guard that checks whether `value` matches `IoEntry`.
  */
 export function instanceOfIoEntry(value: object): value is IoEntry {
     if (!('name' in value) || value['name'] === undefined) return false;

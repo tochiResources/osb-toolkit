@@ -45,8 +45,9 @@ export interface Scene2dAddChildRequest {
     scene: Scene2d;
 }
 
+
 /**
- * Check if a given object implements the Scene2dAddChildRequest interface.
+ * Type guard that checks whether `value` matches `Scene2dAddChildRequest`.
  */
 export function instanceOfScene2dAddChildRequest(value: object): value is Scene2dAddChildRequest {
     if (!('child' in value) || value['child'] === undefined) return false;

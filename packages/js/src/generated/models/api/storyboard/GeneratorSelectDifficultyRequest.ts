@@ -33,8 +33,9 @@ export interface GeneratorSelectDifficultyRequest {
     timeline?: number | null;
 }
 
+
 /**
- * Check if a given object implements the GeneratorSelectDifficultyRequest interface.
+ * Type guard that checks whether `value` matches `GeneratorSelectDifficultyRequest`.
  */
 export function instanceOfGeneratorSelectDifficultyRequest(value: object): value is GeneratorSelectDifficultyRequest {
     if (!('difficulty' in value) || value['difficulty'] === undefined) return false;

@@ -37,8 +37,9 @@ export interface TimelineContextSelectMapsetRequest {
     timeline: TimelineContext;
 }
 
+
 /**
- * Check if a given object implements the TimelineContextSelectMapsetRequest interface.
+ * Type guard that checks whether `value` matches `TimelineContextSelectMapsetRequest`.
  */
 export function instanceOfTimelineContextSelectMapsetRequest(value: object): value is TimelineContextSelectMapsetRequest {
     if (!('name' in value) || value['name'] === undefined) return false;

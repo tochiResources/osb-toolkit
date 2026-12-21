@@ -33,8 +33,9 @@ export interface ColorResult {
     value: Color4;
 }
 
+
 /**
- * Check if a given object implements the ColorResult interface.
+ * Type guard that checks whether `value` matches `ColorResult`.
  */
 export function instanceOfColorResult(value: object): value is ColorResult {
     if (!('value' in value) || value['value'] === undefined) return false;

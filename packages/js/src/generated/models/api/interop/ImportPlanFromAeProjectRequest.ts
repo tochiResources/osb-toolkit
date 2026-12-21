@@ -56,8 +56,9 @@ export interface ImportPlanFromAeProjectRequest {
     project: AeProject;
 }
 
+
 /**
- * Check if a given object implements the ImportPlanFromAeProjectRequest interface.
+ * Type guard that checks whether `value` matches `ImportPlanFromAeProjectRequest`.
  */
 export function instanceOfImportPlanFromAeProjectRequest(value: object): value is ImportPlanFromAeProjectRequest {
     if (!('project' in value) || value['project'] === undefined) return false;

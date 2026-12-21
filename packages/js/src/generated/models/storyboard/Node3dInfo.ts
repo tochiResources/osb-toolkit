@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { Object3dInfo as ParentModel } from './Object3dInfo';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -54,11 +55,7 @@ import {
  * @export
  * @interface Node3dInfo
  */
-export interface Node3dInfo extends Object3dInfo {
-    /**
-     * The object's zero-based index among its siblings.
-     */
-    readonly index: number;
+export interface Node3dInfo extends ParentModel {
     /**
      * The object dimensions.
      */
@@ -139,8 +136,9 @@ export interface Node3dInfo extends Object3dInfo {
 
 
 
+
 /**
- * Check if a given object implements the Node3dInfo interface.
+ * Type guard that checks whether `value` matches `Node3dInfo`.
  */
 export function instanceOfNode3dInfo(value: object): value is Node3dInfo {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -209,12 +207,12 @@ export function Node3dInfoToJSONTyped(value?: Node3dInfo | null, ignoreDiscrimin
     }
 
     return {
-        'index': value['index'],
         
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object3dInfoToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
+        'index': value['index'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],

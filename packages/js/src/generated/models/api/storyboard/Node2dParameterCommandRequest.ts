@@ -73,8 +73,9 @@ export interface Node2dParameterCommandRequest {
 
 
 
+
 /**
- * Check if a given object implements the Node2dParameterCommandRequest interface.
+ * Type guard that checks whether `value` matches `Node2dParameterCommandRequest`.
  */
 export function instanceOfNode2dParameterCommandRequest(value: object): value is Node2dParameterCommandRequest {
     if (!('startTime' in value) || value['startTime'] === undefined) return false;

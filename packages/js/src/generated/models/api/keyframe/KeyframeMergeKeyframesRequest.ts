@@ -65,8 +65,9 @@ export interface KeyframeMergeKeyframesRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeMergeKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeMergeKeyframesRequest`.
  */
 export function instanceOfKeyframeMergeKeyframesRequest(value: object): value is KeyframeMergeKeyframesRequest {
     if (!('other' in value) || value['other'] === undefined) return false;

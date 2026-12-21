@@ -37,8 +37,9 @@ export interface TimelineClipItem {
     start: number;
 }
 
+
 /**
- * Check if a given object implements the TimelineClipItem interface.
+ * Type guard that checks whether `value` matches `TimelineClipItem`.
  */
 export function instanceOfTimelineClipItem(value: object): value is TimelineClipItem {
     if (!('channel' in value) || value['channel'] === undefined) return false;

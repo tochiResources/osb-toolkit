@@ -33,8 +33,9 @@ export interface ColorInvertRequest {
     color: Color4;
 }
 
+
 /**
- * Check if a given object implements the ColorInvertRequest interface.
+ * Type guard that checks whether `value` matches `ColorInvertRequest`.
  */
 export function instanceOfColorInvertRequest(value: object): value is ColorInvertRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

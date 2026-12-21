@@ -83,8 +83,9 @@ export interface ImportPlanLayer {
 
 
 
+
 /**
- * Check if a given object implements the ImportPlanLayer interface.
+ * Type guard that checks whether `value` matches `ImportPlanLayer`.
  */
 export function instanceOfImportPlanLayer(value: object): value is ImportPlanLayer {
     if (!('kind' in value) || value['kind'] === undefined) return false;

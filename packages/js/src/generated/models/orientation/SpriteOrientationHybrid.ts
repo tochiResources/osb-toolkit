@@ -41,13 +41,14 @@ export const SpriteOrientationHybridModeEnum = {
     Hybrid: 'hybrid',
 } as const;
 /**
- * The `SpriteOrientationHybridModeEnum` string enum alias.
+ * The `SpriteOrientationHybridModeEnum` enum values.
  */
 export type SpriteOrientationHybridModeEnum = typeof SpriteOrientationHybridModeEnum[keyof typeof SpriteOrientationHybridModeEnum];
 
 
+
 /**
- * Check if a given object implements the SpriteOrientationHybrid interface.
+ * Type guard that checks whether `value` matches `SpriteOrientationHybrid`.
  */
 export function instanceOfSpriteOrientationHybrid(value: object): value is SpriteOrientationHybrid {
     if ((!('maxSlices' in (value as Record<string, any>)) && !('max_slices' in (value as Record<string, any>))) || ((value as Record<string, any>)['maxSlices'] === undefined && (value as Record<string, any>)['max_slices'] === undefined)) return false;

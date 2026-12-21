@@ -37,8 +37,9 @@ export interface ImageOutlineCreateRequest {
     width: number;
 }
 
+
 /**
- * Check if a given object implements the ImageOutlineCreateRequest interface.
+ * Type guard that checks whether `value` matches `ImageOutlineCreateRequest`.
  */
 export function instanceOfImageOutlineCreateRequest(value: object): value is ImageOutlineCreateRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

@@ -62,8 +62,9 @@ export interface AeKeyframe {
 
 
 
+
 /**
- * Check if a given object implements the AeKeyframe interface.
+ * Type guard that checks whether `value` matches `AeKeyframe`.
  */
 export function instanceOfAeKeyframe(value: object): value is AeKeyframe {
     if (!('time' in value) || value['time'] === undefined) return false;

@@ -24,65 +24,37 @@ import {
     LoopDetectResultToJSON,
 } from '../../models/api/loops/LoopDetectResult';
 
-export interface ApiLoopAPIDetectRequest {
-    /**
-     * 
-     */
-    loopDetectRequest: LoopDetectRequest;
-}
-
 /**
  * 
  */
-export class LoopAPI extends runtime.BaseAPI {
+export class LoopAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for detect without sending the request
+     * Detect a repeating loop period in a channel or sample sequence.
+     * @summary Detect a repeating loop period in a channel or sample sequence.
+     * @param loopDetectRequest 
      */
-    protected async _detectRequestOpts(requestParameters: ApiLoopAPIDetectRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['loopDetectRequest'] == null) {
+    detect(
+        loopDetectRequest: LoopDetectRequest
+    ): LoopDetectResult {
+        if (loopDetectRequest == null) {
             throw new runtime.RequiredError(
                 'loopDetectRequest',
                 'Required parameter "loopDetectRequest" was null or undefined when calling detect().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Loop.detect`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { loopDetectRequest: loopDetectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Loop.detect`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LoopDetectRequestToJSON(requestParameters['loopDetectRequest']),
-        };
-    }
-
-    /**
-     * Detect a repeating loop period in a channel or sample sequence.
-     * Detect a repeating loop period in a channel or sample sequence.
-     */
-    protected async _detectRaw(requestParameters: ApiLoopAPIDetectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LoopDetectResult>> {
-        const requestOptions = await this._detectRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LoopDetectResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Detect a repeating loop period in a channel or sample sequence.
-     * Detect a repeating loop period in a channel or sample sequence.
-     */
-    async detect(loopDetectRequest: LoopDetectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LoopDetectResult> {
-        const response = await this._detectRaw({ loopDetectRequest: loopDetectRequest }, initOverrides);
-        return await response.value();
+        });
+        return LoopDetectResultFromJSON(response.json());
     }
 
 }

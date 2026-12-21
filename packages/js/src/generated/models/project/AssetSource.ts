@@ -43,8 +43,9 @@ export interface AssetSource {
 
 
 
+
 /**
- * Check if a given object implements the AssetSource interface.
+ * Type guard that checks whether `value` matches `AssetSource`.
  */
 export function instanceOfAssetSource(value: object): value is AssetSource {
     if (!('path' in value) || value['path'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface TextLayoutResult {
     glyphs: Array<PlacedGlyphOutput>;
 }
 
+
 /**
- * Check if a given object implements the TextLayoutResult interface.
+ * Type guard that checks whether `value` matches `TextLayoutResult`.
  */
 export function instanceOfTextLayoutResult(value: object): value is TextLayoutResult {
     if (!('glyphs' in value) || value['glyphs'] === undefined) return false;

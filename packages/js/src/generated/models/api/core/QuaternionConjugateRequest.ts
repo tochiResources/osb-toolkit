@@ -33,8 +33,9 @@ export interface QuaternionConjugateRequest {
     quaternion: Quaternion;
 }
 
+
 /**
- * Check if a given object implements the QuaternionConjugateRequest interface.
+ * Type guard that checks whether `value` matches `QuaternionConjugateRequest`.
  */
 export function instanceOfQuaternionConjugateRequest(value: object): value is QuaternionConjugateRequest {
     if (!('quaternion' in value) || value['quaternion'] === undefined) return false;

@@ -37,8 +37,9 @@ export interface ImageCrop {
     y: number;
 }
 
+
 /**
- * Check if a given object implements the ImageCrop interface.
+ * Type guard that checks whether `value` matches `ImageCrop`.
  */
 export function instanceOfImageCrop(value: object): value is ImageCrop {
     if (!('height' in value) || value['height'] === undefined) return false;

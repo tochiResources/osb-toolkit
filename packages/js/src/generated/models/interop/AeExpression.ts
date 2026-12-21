@@ -53,8 +53,9 @@ export interface AeExpression {
     source?: string;
 }
 
+
 /**
- * Check if a given object implements the AeExpression interface.
+ * Type guard that checks whether `value` matches `AeExpression`.
  */
 export function instanceOfAeExpression(value: object): value is AeExpression {
     return true;

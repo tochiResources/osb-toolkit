@@ -33,8 +33,9 @@ export interface Scene3dGenerateRequest {
     input: Scene3d;
 }
 
+
 /**
- * Check if a given object implements the Scene3dGenerateRequest interface.
+ * Type guard that checks whether `value` matches `Scene3dGenerateRequest`.
  */
 export function instanceOfScene3dGenerateRequest(value: object): value is Scene3dGenerateRequest {
     if (!('input' in value) || value['input'] === undefined) return false;

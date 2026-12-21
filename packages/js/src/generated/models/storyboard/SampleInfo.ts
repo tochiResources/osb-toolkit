@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { StoryboardSample } from './StoryboardSample';
 import { mapValues } from '../../runtime';
+import type { StoryboardSample as ParentModel } from './StoryboardSample';
 import type { ActiveSpan } from './ActiveSpan';
 import {
     ActiveSpanFromJSON,
@@ -27,7 +27,7 @@ import {
  * @export
  * @interface SampleInfo
  */
-export interface SampleInfo extends StoryboardSample {
+export interface SampleInfo extends ParentModel {
     /**
      * The effective active timespans: the configured in/out pairs resolved
      * into ordered, merged spans, with open points filled by the sample's
@@ -44,8 +44,9 @@ export interface SampleInfo extends StoryboardSample {
     sample: number;
 }
 
+
 /**
- * Check if a given object implements the SampleInfo interface.
+ * Type guard that checks whether `value` matches `SampleInfo`.
  */
 export function instanceOfSampleInfo(value: object): value is SampleInfo {
     if (!('exclude' in value) || value['exclude'] === undefined) return false;

@@ -29,8 +29,9 @@ export interface MeshFace {
     material?: string | null;
 }
 
+
 /**
- * Check if a given object implements the MeshFace interface.
+ * Type guard that checks whether `value` matches `MeshFace`.
  */
 export function instanceOfMeshFace(value: object): value is MeshFace {
     return true;

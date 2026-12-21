@@ -66,8 +66,9 @@ export interface ParentRequest {
     scene3d?: Scene3d | null;
 }
 
+
 /**
- * Check if a given object implements the ParentRequest interface.
+ * Type guard that checks whether `value` matches `ParentRequest`.
  */
 export function instanceOfParentRequest(value: object): value is ParentRequest {
     return true;

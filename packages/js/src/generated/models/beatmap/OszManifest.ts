@@ -33,8 +33,9 @@ export interface OszManifest {
     osuText?: string | null;
 }
 
+
 /**
- * Check if a given object implements the OszManifest interface.
+ * Type guard that checks whether `value` matches `OszManifest`.
  */
 export function instanceOfOszManifest(value: object): value is OszManifest {
     if (!('files' in value) || value['files'] === undefined) return false;

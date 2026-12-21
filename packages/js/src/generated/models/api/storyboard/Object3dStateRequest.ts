@@ -37,8 +37,9 @@ export interface Object3dStateRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the Object3dStateRequest interface.
+ * Type guard that checks whether `value` matches `Object3dStateRequest`.
  */
 export function instanceOfObject3dStateRequest(value: object): value is Object3dStateRequest {
     if (!('node' in value) || value['node'] === undefined) return false;

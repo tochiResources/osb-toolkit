@@ -25,8 +25,9 @@ export interface BoolResult {
     value: boolean;
 }
 
+
 /**
- * Check if a given object implements the BoolResult interface.
+ * Type guard that checks whether `value` matches `BoolResult`.
  */
 export function instanceOfBoolResult(value: object): value is BoolResult {
     if (!('value' in value) || value['value'] === undefined) return false;

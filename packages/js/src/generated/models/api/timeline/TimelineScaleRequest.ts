@@ -41,8 +41,9 @@ export interface TimelineScaleRequest {
     timeline: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineScaleRequest interface.
+ * Type guard that checks whether `value` matches `TimelineScaleRequest`.
  */
 export function instanceOfTimelineScaleRequest(value: object): value is TimelineScaleRequest {
     if (!('factor' in value) || value['factor'] === undefined) return false;

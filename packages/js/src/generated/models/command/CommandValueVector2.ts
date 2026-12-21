@@ -45,13 +45,14 @@ export const CommandValueVector2KindEnum = {
     Vector2: 'vector2',
 } as const;
 /**
- * The `CommandValueVector2KindEnum` string enum alias.
+ * The `CommandValueVector2KindEnum` enum values.
  */
 export type CommandValueVector2KindEnum = typeof CommandValueVector2KindEnum[keyof typeof CommandValueVector2KindEnum];
 
 
+
 /**
- * Check if a given object implements the CommandValueVector2 interface.
+ * Type guard that checks whether `value` matches `CommandValueVector2`.
  */
 export function instanceOfCommandValueVector2(value: object): value is CommandValueVector2 {
     if (!('kind' in value) || value['kind'] === undefined) return false;

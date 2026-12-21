@@ -46,8 +46,9 @@ export interface CubicBezierEasing {
     y2: number;
 }
 
+
 /**
- * Check if a given object implements the CubicBezierEasing interface.
+ * Type guard that checks whether `value` matches `CubicBezierEasing`.
  */
 export function instanceOfCubicBezierEasing(value: object): value is CubicBezierEasing {
     if (!('x1' in value) || value['x1'] === undefined) return false;
@@ -106,7 +107,6 @@ export function CubicBezierEasingToJSONTyped(value?: CubicBezierEasing | null, i
     };
 }
 
-
 /**
  * Creates a `CubicBezierEasing` from its control points and optional intensity.
  */
@@ -119,3 +119,4 @@ export function CubicBezierEasing(
 ): CubicBezierEasing {
     return { x1, y1, x2, y2, intensity: intensity ?? 2 };
 }
+

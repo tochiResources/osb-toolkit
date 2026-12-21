@@ -65,8 +65,9 @@ export interface OptimizeStats {
     triggersFlattened: number;
 }
 
+
 /**
- * Check if a given object implements the OptimizeStats interface.
+ * Type guard that checks whether `value` matches `OptimizeStats`.
  */
 export function instanceOfOptimizeStats(value: object): value is OptimizeStats {
     if (!('commandsAfter' in value) || value['commandsAfter'] === undefined) return false;

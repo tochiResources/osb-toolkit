@@ -41,8 +41,9 @@ export interface CommandMapCommandsRequest {
     valueScale?: number | null;
 }
 
+
 /**
- * Check if a given object implements the CommandMapCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandMapCommandsRequest`.
  */
 export function instanceOfCommandMapCommandsRequest(value: object): value is CommandMapCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

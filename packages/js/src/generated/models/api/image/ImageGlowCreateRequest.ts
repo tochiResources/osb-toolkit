@@ -37,8 +37,9 @@ export interface ImageGlowCreateRequest {
     radius: number;
 }
 
+
 /**
- * Check if a given object implements the ImageGlowCreateRequest interface.
+ * Type guard that checks whether `value` matches `ImageGlowCreateRequest`.
  */
 export function instanceOfImageGlowCreateRequest(value: object): value is ImageGlowCreateRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

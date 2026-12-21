@@ -167,8 +167,9 @@ export interface World {
     zDepth?: Array<Keyframe1>;
 }
 
+
 /**
- * Check if a given object implements the World interface.
+ * Type guard that checks whether `value` matches `World`.
  */
 export function instanceOfWorld(value: object): value is World {
     return true;

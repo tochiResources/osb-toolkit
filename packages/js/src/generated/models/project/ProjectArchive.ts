@@ -29,8 +29,9 @@ export interface ProjectArchive {
     path?: string | null;
 }
 
+
 /**
- * Check if a given object implements the ProjectArchive interface.
+ * Type guard that checks whether `value` matches `ProjectArchive`.
  */
 export function instanceOfProjectArchive(value: object): value is ProjectArchive {
     return true;

@@ -144,1297 +144,631 @@ import {
     PathRequestToJSON,
 } from '../../models/api/curve/PathRequest';
 
-export interface ApiImageAPIBevelRequest {
-    /**
-     * 
-     */
-    imageBevelRequest: ImageBevelRequest;
-}
-
-export interface ApiImageAPIBlurRequest {
-    /**
-     * 
-     */
-    imageAdjustRequest: ImageAdjustRequest;
-}
-
-export interface ApiImageAPIBrightnessRequest {
-    /**
-     * 
-     */
-    imageAdjustRequest: ImageAdjustRequest;
-}
-
-export interface ApiImageAPIContrastRequest {
-    /**
-     * 
-     */
-    imageAdjustRequest: ImageAdjustRequest;
-}
-
-export interface ApiImageAPICreateBevelRequest {
-    /**
-     * 
-     */
-    imageBevelCreateRequest: ImageBevelCreateRequest;
-}
-
-export interface ApiImageAPICreateColorRequest {
-    /**
-     * 
-     */
-    imageColorCreateRequest: ImageColorCreateRequest;
-}
-
-export interface ApiImageAPICreateDropShadowRequest {
-    /**
-     * 
-     */
-    imageDropShadowCreateRequest: ImageDropShadowCreateRequest;
-}
-
-export interface ApiImageAPICreateGlowRequest {
-    /**
-     * 
-     */
-    imageGlowCreateRequest: ImageGlowCreateRequest;
-}
-
-export interface ApiImageAPICreateGradientMapRequest {
-    /**
-     * 
-     */
-    imageGradientMapCreateRequest: ImageGradientMapCreateRequest;
-}
-
-export interface ApiImageAPICreateOutlineRequest {
-    /**
-     * 
-     */
-    imageOutlineCreateRequest: ImageOutlineCreateRequest;
-}
-
-export interface ApiImageAPICreatePatternRequest {
-    /**
-     * 
-     */
-    imagePatternCreateRequest: ImagePatternCreateRequest;
-}
-
-export interface ApiImageAPIDropShadowRequest {
-    /**
-     * 
-     */
-    imageDropShadowRequest: ImageDropShadowRequest;
-}
-
-export interface ApiImageAPIGlowRequest {
-    /**
-     * 
-     */
-    imageGlowRequest: ImageGlowRequest;
-}
-
-export interface ApiImageAPIGradientMapRequest {
-    /**
-     * 
-     */
-    imageGradientMapRequest: ImageGradientMapRequest;
-}
-
-export interface ApiImageAPIGrayscaleRequest {
-    /**
-     * 
-     */
-    imageFilterRequest: ImageFilterRequest;
-}
-
-export interface ApiImageAPIInfoRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiImageAPIInvertRequest {
-    /**
-     * 
-     */
-    imageFilterRequest: ImageFilterRequest;
-}
-
-export interface ApiImageAPIOutlineRequest {
-    /**
-     * 
-     */
-    imageOutlineRequest: ImageOutlineRequest;
-}
-
-export interface ApiImageAPIPatternRequest {
-    /**
-     * 
-     */
-    imagePatternRequest: ImagePatternRequest;
-}
-
-export interface ApiImageAPIPixelateRequest {
-    /**
-     * 
-     */
-    imageAdjustRequest: ImageAdjustRequest;
-}
-
-export interface ApiImageAPIProcessRequest {
-    /**
-     * 
-     */
-    imageProcessRequest: ImageProcessRequest;
-}
-
-export interface ApiImageAPIResizeRequest {
-    /**
-     * 
-     */
-    imageResizeRequest: ImageResizeRequest;
-}
-
-export interface ApiImageAPISharpenRequest {
-    /**
-     * 
-     */
-    imageAdjustRequest: ImageAdjustRequest;
-}
-
 /**
  * 
  */
-export class ImageAPI extends runtime.BaseAPI {
+export class ImageAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for bevel without sending the request
+     * Bevel an image\'s alpha edges and write the result.
+     * @summary Bevel an image\'s alpha edges and write the result.
+     * @param imageBevelRequest 
      */
-    protected async _bevelRequestOpts(requestParameters: ApiImageAPIBevelRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageBevelRequest'] == null) {
+    bevel(
+        imageBevelRequest: ImageBevelRequest
+    ): ImageInfo {
+        if (imageBevelRequest == null) {
             throw new runtime.RequiredError(
                 'imageBevelRequest',
                 'Required parameter "imageBevelRequest" was null or undefined when calling bevel().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.bevel`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageBevelRequest: imageBevelRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.bevel`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageBevelRequestToJSON(requestParameters['imageBevelRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Bevel an image\'s alpha edges and write the result.
-     * Bevel an image\'s alpha edges and write the result.
+     * Gaussian-blur an image by a sigma and write the result.
+     * @summary Gaussian-blur an image by a sigma and write the result.
+     * @param imageAdjustRequest 
      */
-    protected async _bevelRaw(requestParameters: ApiImageAPIBevelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._bevelRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Bevel an image\'s alpha edges and write the result.
-     * Bevel an image\'s alpha edges and write the result.
-     */
-    async bevel(imageBevelRequest: ImageBevelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._bevelRaw({ imageBevelRequest: imageBevelRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for blur without sending the request
-     */
-    protected async _blurRequestOpts(requestParameters: ApiImageAPIBlurRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageAdjustRequest'] == null) {
+    blur(
+        imageAdjustRequest: ImageAdjustRequest
+    ): ImageInfo {
+        if (imageAdjustRequest == null) {
             throw new runtime.RequiredError(
                 'imageAdjustRequest',
                 'Required parameter "imageAdjustRequest" was null or undefined when calling blur().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.blur`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageAdjustRequest: imageAdjustRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.blur`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageAdjustRequestToJSON(requestParameters['imageAdjustRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Gaussian-blur an image by a sigma and write the result.
-     * Gaussian-blur an image by a sigma and write the result.
+     * Change an image\'s brightness (`-1..=1`) and write the result.
+     * @summary Change an image\'s brightness (`-1..=1`) and write the result.
+     * @param imageAdjustRequest 
      */
-    protected async _blurRaw(requestParameters: ApiImageAPIBlurRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._blurRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Gaussian-blur an image by a sigma and write the result.
-     * Gaussian-blur an image by a sigma and write the result.
-     */
-    async blur(imageAdjustRequest: ImageAdjustRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._blurRaw({ imageAdjustRequest: imageAdjustRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for brightness without sending the request
-     */
-    protected async _brightnessRequestOpts(requestParameters: ApiImageAPIBrightnessRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageAdjustRequest'] == null) {
+    brightness(
+        imageAdjustRequest: ImageAdjustRequest
+    ): ImageInfo {
+        if (imageAdjustRequest == null) {
             throw new runtime.RequiredError(
                 'imageAdjustRequest',
                 'Required parameter "imageAdjustRequest" was null or undefined when calling brightness().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.brightness`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageAdjustRequest: imageAdjustRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.brightness`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageAdjustRequestToJSON(requestParameters['imageAdjustRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Change an image\'s brightness (`-1..=1`) and write the result.
-     * Change an image\'s brightness (`-1..=1`) and write the result.
+     * Change an image\'s contrast (`-1..=1`) and write the result.
+     * @summary Change an image\'s contrast (`-1..=1`) and write the result.
+     * @param imageAdjustRequest 
      */
-    protected async _brightnessRaw(requestParameters: ApiImageAPIBrightnessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._brightnessRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Change an image\'s brightness (`-1..=1`) and write the result.
-     * Change an image\'s brightness (`-1..=1`) and write the result.
-     */
-    async brightness(imageAdjustRequest: ImageAdjustRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._brightnessRaw({ imageAdjustRequest: imageAdjustRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for contrast without sending the request
-     */
-    protected async _contrastRequestOpts(requestParameters: ApiImageAPIContrastRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageAdjustRequest'] == null) {
+    contrast(
+        imageAdjustRequest: ImageAdjustRequest
+    ): ImageInfo {
+        if (imageAdjustRequest == null) {
             throw new runtime.RequiredError(
                 'imageAdjustRequest',
                 'Required parameter "imageAdjustRequest" was null or undefined when calling contrast().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.contrast`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageAdjustRequest: imageAdjustRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.contrast`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageAdjustRequestToJSON(requestParameters['imageAdjustRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Change an image\'s contrast (`-1..=1`) and write the result.
-     * Change an image\'s contrast (`-1..=1`) and write the result.
+     * Create a reusable bevel effect.
+     * @summary Create a reusable bevel effect.
+     * @param imageBevelCreateRequest 
      */
-    protected async _contrastRaw(requestParameters: ApiImageAPIContrastRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._contrastRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Change an image\'s contrast (`-1..=1`) and write the result.
-     * Change an image\'s contrast (`-1..=1`) and write the result.
-     */
-    async contrast(imageAdjustRequest: ImageAdjustRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._contrastRaw({ imageAdjustRequest: imageAdjustRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createBevel without sending the request
-     */
-    protected async _createBevelRequestOpts(requestParameters: ApiImageAPICreateBevelRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageBevelCreateRequest'] == null) {
+    createBevel(
+        imageBevelCreateRequest: ImageBevelCreateRequest
+    ): ImageBevel {
+        if (imageBevelCreateRequest == null) {
             throw new runtime.RequiredError(
                 'imageBevelCreateRequest',
                 'Required parameter "imageBevelCreateRequest" was null or undefined when calling createBevel().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.createBevel`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageBevelCreateRequest: imageBevelCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.createBevel`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageBevelCreateRequestToJSON(requestParameters['imageBevelCreateRequest']),
-        };
+        });
+        return ImageBevelFromJSON(response.json());
     }
 
     /**
-     * Create a reusable bevel effect.
-     * Create a reusable bevel effect.
+     * Create an 8-bit RGBA image color.
+     * @summary Create an 8-bit RGBA image color.
+     * @param imageColorCreateRequest 
      */
-    protected async _createBevelRaw(requestParameters: ApiImageAPICreateBevelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageBevel>> {
-        const requestOptions = await this._createBevelRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageBevelFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a reusable bevel effect.
-     * Create a reusable bevel effect.
-     */
-    async createBevel(imageBevelCreateRequest: ImageBevelCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageBevel> {
-        const response = await this._createBevelRaw({ imageBevelCreateRequest: imageBevelCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createColor without sending the request
-     */
-    protected async _createColorRequestOpts(requestParameters: ApiImageAPICreateColorRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageColorCreateRequest'] == null) {
+    createColor(
+        imageColorCreateRequest: ImageColorCreateRequest
+    ): ImageColor {
+        if (imageColorCreateRequest == null) {
             throw new runtime.RequiredError(
                 'imageColorCreateRequest',
                 'Required parameter "imageColorCreateRequest" was null or undefined when calling createColor().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.createColor`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageColorCreateRequest: imageColorCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.createColor`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageColorCreateRequestToJSON(requestParameters['imageColorCreateRequest']),
-        };
+        });
+        return ImageColorFromJSON(response.json());
     }
 
     /**
-     * Create an 8-bit RGBA image color.
-     * Create an 8-bit RGBA image color.
+     * Create a reusable drop-shadow effect.
+     * @summary Create a reusable drop-shadow effect.
+     * @param imageDropShadowCreateRequest 
      */
-    protected async _createColorRaw(requestParameters: ApiImageAPICreateColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageColor>> {
-        const requestOptions = await this._createColorRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageColorFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an 8-bit RGBA image color.
-     * Create an 8-bit RGBA image color.
-     */
-    async createColor(imageColorCreateRequest: ImageColorCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageColor> {
-        const response = await this._createColorRaw({ imageColorCreateRequest: imageColorCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createDropShadow without sending the request
-     */
-    protected async _createDropShadowRequestOpts(requestParameters: ApiImageAPICreateDropShadowRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageDropShadowCreateRequest'] == null) {
+    createDropShadow(
+        imageDropShadowCreateRequest: ImageDropShadowCreateRequest
+    ): ImageDropShadow {
+        if (imageDropShadowCreateRequest == null) {
             throw new runtime.RequiredError(
                 'imageDropShadowCreateRequest',
                 'Required parameter "imageDropShadowCreateRequest" was null or undefined when calling createDropShadow().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.createDropShadow`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageDropShadowCreateRequest: imageDropShadowCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.createDropShadow`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageDropShadowCreateRequestToJSON(requestParameters['imageDropShadowCreateRequest']),
-        };
+        });
+        return ImageDropShadowFromJSON(response.json());
     }
 
     /**
-     * Create a reusable drop-shadow effect.
-     * Create a reusable drop-shadow effect.
+     * Create a reusable glow effect.
+     * @summary Create a reusable glow effect.
+     * @param imageGlowCreateRequest 
      */
-    protected async _createDropShadowRaw(requestParameters: ApiImageAPICreateDropShadowRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageDropShadow>> {
-        const requestOptions = await this._createDropShadowRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageDropShadowFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a reusable drop-shadow effect.
-     * Create a reusable drop-shadow effect.
-     */
-    async createDropShadow(imageDropShadowCreateRequest: ImageDropShadowCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageDropShadow> {
-        const response = await this._createDropShadowRaw({ imageDropShadowCreateRequest: imageDropShadowCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGlow without sending the request
-     */
-    protected async _createGlowRequestOpts(requestParameters: ApiImageAPICreateGlowRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageGlowCreateRequest'] == null) {
+    createGlow(
+        imageGlowCreateRequest: ImageGlowCreateRequest
+    ): ImageGlow {
+        if (imageGlowCreateRequest == null) {
             throw new runtime.RequiredError(
                 'imageGlowCreateRequest',
                 'Required parameter "imageGlowCreateRequest" was null or undefined when calling createGlow().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.createGlow`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageGlowCreateRequest: imageGlowCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.createGlow`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageGlowCreateRequestToJSON(requestParameters['imageGlowCreateRequest']),
-        };
+        });
+        return ImageGlowFromJSON(response.json());
     }
 
     /**
-     * Create a reusable glow effect.
-     * Create a reusable glow effect.
+     * Create a reusable gradient-map effect.
+     * @summary Create a reusable gradient-map effect.
+     * @param imageGradientMapCreateRequest 
      */
-    protected async _createGlowRaw(requestParameters: ApiImageAPICreateGlowRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageGlow>> {
-        const requestOptions = await this._createGlowRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageGlowFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a reusable glow effect.
-     * Create a reusable glow effect.
-     */
-    async createGlow(imageGlowCreateRequest: ImageGlowCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageGlow> {
-        const response = await this._createGlowRaw({ imageGlowCreateRequest: imageGlowCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGradientMap without sending the request
-     */
-    protected async _createGradientMapRequestOpts(requestParameters: ApiImageAPICreateGradientMapRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageGradientMapCreateRequest'] == null) {
+    createGradientMap(
+        imageGradientMapCreateRequest: ImageGradientMapCreateRequest
+    ): ImageGradientMap {
+        if (imageGradientMapCreateRequest == null) {
             throw new runtime.RequiredError(
                 'imageGradientMapCreateRequest',
                 'Required parameter "imageGradientMapCreateRequest" was null or undefined when calling createGradientMap().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.createGradientMap`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageGradientMapCreateRequest: imageGradientMapCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.createGradientMap`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageGradientMapCreateRequestToJSON(requestParameters['imageGradientMapCreateRequest']),
-        };
+        });
+        return ImageGradientMapFromJSON(response.json());
     }
 
     /**
-     * Create a reusable gradient-map effect.
-     * Create a reusable gradient-map effect.
+     * Create a reusable outline effect.
+     * @summary Create a reusable outline effect.
+     * @param imageOutlineCreateRequest 
      */
-    protected async _createGradientMapRaw(requestParameters: ApiImageAPICreateGradientMapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageGradientMap>> {
-        const requestOptions = await this._createGradientMapRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageGradientMapFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a reusable gradient-map effect.
-     * Create a reusable gradient-map effect.
-     */
-    async createGradientMap(imageGradientMapCreateRequest: ImageGradientMapCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageGradientMap> {
-        const response = await this._createGradientMapRaw({ imageGradientMapCreateRequest: imageGradientMapCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createOutline without sending the request
-     */
-    protected async _createOutlineRequestOpts(requestParameters: ApiImageAPICreateOutlineRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageOutlineCreateRequest'] == null) {
+    createOutline(
+        imageOutlineCreateRequest: ImageOutlineCreateRequest
+    ): ImageOutline {
+        if (imageOutlineCreateRequest == null) {
             throw new runtime.RequiredError(
                 'imageOutlineCreateRequest',
                 'Required parameter "imageOutlineCreateRequest" was null or undefined when calling createOutline().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.createOutline`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageOutlineCreateRequest: imageOutlineCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.createOutline`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageOutlineCreateRequestToJSON(requestParameters['imageOutlineCreateRequest']),
-        };
+        });
+        return ImageOutlineFromJSON(response.json());
     }
 
     /**
-     * Create a reusable outline effect.
-     * Create a reusable outline effect.
+     * Create a reusable pattern effect.
+     * @summary Create a reusable pattern effect.
+     * @param imagePatternCreateRequest 
      */
-    protected async _createOutlineRaw(requestParameters: ApiImageAPICreateOutlineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageOutline>> {
-        const requestOptions = await this._createOutlineRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageOutlineFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a reusable outline effect.
-     * Create a reusable outline effect.
-     */
-    async createOutline(imageOutlineCreateRequest: ImageOutlineCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageOutline> {
-        const response = await this._createOutlineRaw({ imageOutlineCreateRequest: imageOutlineCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createPattern without sending the request
-     */
-    protected async _createPatternRequestOpts(requestParameters: ApiImageAPICreatePatternRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imagePatternCreateRequest'] == null) {
+    createPattern(
+        imagePatternCreateRequest: ImagePatternCreateRequest
+    ): ImagePattern {
+        if (imagePatternCreateRequest == null) {
             throw new runtime.RequiredError(
                 'imagePatternCreateRequest',
                 'Required parameter "imagePatternCreateRequest" was null or undefined when calling createPattern().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.createPattern`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imagePatternCreateRequest: imagePatternCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.createPattern`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImagePatternCreateRequestToJSON(requestParameters['imagePatternCreateRequest']),
-        };
+        });
+        return ImagePatternFromJSON(response.json());
     }
 
     /**
-     * Create a reusable pattern effect.
-     * Create a reusable pattern effect.
+     * Draw a drop shadow behind an image and write the result.
+     * @summary Draw a drop shadow behind an image and write the result.
+     * @param imageDropShadowRequest 
      */
-    protected async _createPatternRaw(requestParameters: ApiImageAPICreatePatternRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImagePattern>> {
-        const requestOptions = await this._createPatternRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImagePatternFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a reusable pattern effect.
-     * Create a reusable pattern effect.
-     */
-    async createPattern(imagePatternCreateRequest: ImagePatternCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImagePattern> {
-        const response = await this._createPatternRaw({ imagePatternCreateRequest: imagePatternCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for dropShadow without sending the request
-     */
-    protected async _dropShadowRequestOpts(requestParameters: ApiImageAPIDropShadowRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageDropShadowRequest'] == null) {
+    dropShadow(
+        imageDropShadowRequest: ImageDropShadowRequest
+    ): ImageInfo {
+        if (imageDropShadowRequest == null) {
             throw new runtime.RequiredError(
                 'imageDropShadowRequest',
                 'Required parameter "imageDropShadowRequest" was null or undefined when calling dropShadow().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.dropShadow`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageDropShadowRequest: imageDropShadowRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.dropShadow`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageDropShadowRequestToJSON(requestParameters['imageDropShadowRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Draw a drop shadow behind an image and write the result.
-     * Draw a drop shadow behind an image and write the result.
+     * Draw a glow behind an image and write the result.
+     * @summary Draw a glow behind an image and write the result.
+     * @param imageGlowRequest 
      */
-    protected async _dropShadowRaw(requestParameters: ApiImageAPIDropShadowRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._dropShadowRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Draw a drop shadow behind an image and write the result.
-     * Draw a drop shadow behind an image and write the result.
-     */
-    async dropShadow(imageDropShadowRequest: ImageDropShadowRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._dropShadowRaw({ imageDropShadowRequest: imageDropShadowRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for glow without sending the request
-     */
-    protected async _glowRequestOpts(requestParameters: ApiImageAPIGlowRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageGlowRequest'] == null) {
+    glow(
+        imageGlowRequest: ImageGlowRequest
+    ): ImageInfo {
+        if (imageGlowRequest == null) {
             throw new runtime.RequiredError(
                 'imageGlowRequest',
                 'Required parameter "imageGlowRequest" was null or undefined when calling glow().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.glow`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageGlowRequest: imageGlowRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.glow`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageGlowRequestToJSON(requestParameters['imageGlowRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Draw a glow behind an image and write the result.
-     * Draw a glow behind an image and write the result.
+     * Remap an image\'s luminance between two colors and write the result.
+     * @summary Remap an image\'s luminance between two colors and write the result.
+     * @param imageGradientMapRequest 
      */
-    protected async _glowRaw(requestParameters: ApiImageAPIGlowRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._glowRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Draw a glow behind an image and write the result.
-     * Draw a glow behind an image and write the result.
-     */
-    async glow(imageGlowRequest: ImageGlowRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._glowRaw({ imageGlowRequest: imageGlowRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for gradientMap without sending the request
-     */
-    protected async _gradientMapRequestOpts(requestParameters: ApiImageAPIGradientMapRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageGradientMapRequest'] == null) {
+    gradientMap(
+        imageGradientMapRequest: ImageGradientMapRequest
+    ): ImageInfo {
+        if (imageGradientMapRequest == null) {
             throw new runtime.RequiredError(
                 'imageGradientMapRequest',
                 'Required parameter "imageGradientMapRequest" was null or undefined when calling gradientMap().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.gradientMap`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageGradientMapRequest: imageGradientMapRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.gradientMap`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageGradientMapRequestToJSON(requestParameters['imageGradientMapRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Remap an image\'s luminance between two colors and write the result.
-     * Remap an image\'s luminance between two colors and write the result.
+     * Convert an image to grayscale and write the result.
+     * @summary Convert an image to grayscale and write the result.
+     * @param imageFilterRequest 
      */
-    protected async _gradientMapRaw(requestParameters: ApiImageAPIGradientMapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._gradientMapRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Remap an image\'s luminance between two colors and write the result.
-     * Remap an image\'s luminance between two colors and write the result.
-     */
-    async gradientMap(imageGradientMapRequest: ImageGradientMapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._gradientMapRaw({ imageGradientMapRequest: imageGradientMapRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for grayscale without sending the request
-     */
-    protected async _grayscaleRequestOpts(requestParameters: ApiImageAPIGrayscaleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageFilterRequest'] == null) {
+    grayscale(
+        imageFilterRequest: ImageFilterRequest
+    ): ImageInfo {
+        if (imageFilterRequest == null) {
             throw new runtime.RequiredError(
                 'imageFilterRequest',
                 'Required parameter "imageFilterRequest" was null or undefined when calling grayscale().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.grayscale`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageFilterRequest: imageFilterRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.grayscale`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageFilterRequestToJSON(requestParameters['imageFilterRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Convert an image to grayscale and write the result.
-     * Convert an image to grayscale and write the result.
+     * Read an image\'s dimensions and format metadata from a file path.
+     * @summary Read an image\'s dimensions and format metadata from a file path.
+     * @param pathRequest 
      */
-    protected async _grayscaleRaw(requestParameters: ApiImageAPIGrayscaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._grayscaleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Convert an image to grayscale and write the result.
-     * Convert an image to grayscale and write the result.
-     */
-    async grayscale(imageFilterRequest: ImageFilterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._grayscaleRaw({ imageFilterRequest: imageFilterRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for info without sending the request
-     */
-    protected async _infoRequestOpts(requestParameters: ApiImageAPIInfoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    info(
+        pathRequest: PathRequest
+    ): ImageInfo {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling info().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.info`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.info`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Read an image\'s dimensions and format metadata from a file path.
-     * Read an image\'s dimensions and format metadata from a file path.
+     * Invert an image\'s colors and write the result.
+     * @summary Invert an image\'s colors and write the result.
+     * @param imageFilterRequest 
      */
-    protected async _infoRaw(requestParameters: ApiImageAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._infoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Read an image\'s dimensions and format metadata from a file path.
-     * Read an image\'s dimensions and format metadata from a file path.
-     */
-    async info(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._infoRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for invert without sending the request
-     */
-    protected async _invertRequestOpts(requestParameters: ApiImageAPIInvertRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageFilterRequest'] == null) {
+    invert(
+        imageFilterRequest: ImageFilterRequest
+    ): ImageInfo {
+        if (imageFilterRequest == null) {
             throw new runtime.RequiredError(
                 'imageFilterRequest',
                 'Required parameter "imageFilterRequest" was null or undefined when calling invert().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.invert`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageFilterRequest: imageFilterRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.invert`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageFilterRequestToJSON(requestParameters['imageFilterRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Invert an image\'s colors and write the result.
-     * Invert an image\'s colors and write the result.
+     * Draw an outline behind an image and write the result.
+     * @summary Draw an outline behind an image and write the result.
+     * @param imageOutlineRequest 
      */
-    protected async _invertRaw(requestParameters: ApiImageAPIInvertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._invertRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Invert an image\'s colors and write the result.
-     * Invert an image\'s colors and write the result.
-     */
-    async invert(imageFilterRequest: ImageFilterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._invertRaw({ imageFilterRequest: imageFilterRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for outline without sending the request
-     */
-    protected async _outlineRequestOpts(requestParameters: ApiImageAPIOutlineRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageOutlineRequest'] == null) {
+    outline(
+        imageOutlineRequest: ImageOutlineRequest
+    ): ImageInfo {
+        if (imageOutlineRequest == null) {
             throw new runtime.RequiredError(
                 'imageOutlineRequest',
                 'Required parameter "imageOutlineRequest" was null or undefined when calling outline().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.outline`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageOutlineRequest: imageOutlineRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.outline`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageOutlineRequestToJSON(requestParameters['imageOutlineRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Draw an outline behind an image and write the result.
-     * Draw an outline behind an image and write the result.
+     * Overlay a repeating pattern on an image and write the result.
+     * @summary Overlay a repeating pattern on an image and write the result.
+     * @param imagePatternRequest 
      */
-    protected async _outlineRaw(requestParameters: ApiImageAPIOutlineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._outlineRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Draw an outline behind an image and write the result.
-     * Draw an outline behind an image and write the result.
-     */
-    async outline(imageOutlineRequest: ImageOutlineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._outlineRaw({ imageOutlineRequest: imageOutlineRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for pattern without sending the request
-     */
-    protected async _patternRequestOpts(requestParameters: ApiImageAPIPatternRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imagePatternRequest'] == null) {
+    pattern(
+        imagePatternRequest: ImagePatternRequest
+    ): ImageInfo {
+        if (imagePatternRequest == null) {
             throw new runtime.RequiredError(
                 'imagePatternRequest',
                 'Required parameter "imagePatternRequest" was null or undefined when calling pattern().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.pattern`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imagePatternRequest: imagePatternRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.pattern`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImagePatternRequestToJSON(requestParameters['imagePatternRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Overlay a repeating pattern on an image and write the result.
-     * Overlay a repeating pattern on an image and write the result.
+     * Pixelate an image with a block size and write the result.
+     * @summary Pixelate an image with a block size and write the result.
+     * @param imageAdjustRequest 
      */
-    protected async _patternRaw(requestParameters: ApiImageAPIPatternRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._patternRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Overlay a repeating pattern on an image and write the result.
-     * Overlay a repeating pattern on an image and write the result.
-     */
-    async pattern(imagePatternRequest: ImagePatternRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._patternRaw({ imagePatternRequest: imagePatternRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for pixelate without sending the request
-     */
-    protected async _pixelateRequestOpts(requestParameters: ApiImageAPIPixelateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageAdjustRequest'] == null) {
+    pixelate(
+        imageAdjustRequest: ImageAdjustRequest
+    ): ImageInfo {
+        if (imageAdjustRequest == null) {
             throw new runtime.RequiredError(
                 'imageAdjustRequest',
                 'Required parameter "imageAdjustRequest" was null or undefined when calling pixelate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.pixelate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageAdjustRequest: imageAdjustRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.pixelate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageAdjustRequestToJSON(requestParameters['imageAdjustRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Pixelate an image with a block size and write the result.
-     * Pixelate an image with a block size and write the result.
+     * Apply image filters, transforms and effects and write the result to an output path.
+     * @summary Apply image filters, transforms and effects and write the result to an output path.
+     * @param imageProcessRequest 
      */
-    protected async _pixelateRaw(requestParameters: ApiImageAPIPixelateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._pixelateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Pixelate an image with a block size and write the result.
-     * Pixelate an image with a block size and write the result.
-     */
-    async pixelate(imageAdjustRequest: ImageAdjustRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._pixelateRaw({ imageAdjustRequest: imageAdjustRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for process without sending the request
-     */
-    protected async _processRequestOpts(requestParameters: ApiImageAPIProcessRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageProcessRequest'] == null) {
+    process(
+        imageProcessRequest: ImageProcessRequest
+    ): ImageInfo {
+        if (imageProcessRequest == null) {
             throw new runtime.RequiredError(
                 'imageProcessRequest',
                 'Required parameter "imageProcessRequest" was null or undefined when calling process().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.process`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageProcessRequest: imageProcessRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.process`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageProcessRequestToJSON(requestParameters['imageProcessRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Apply image filters, transforms and effects and write the result to an output path.
-     * Apply image filters, transforms and effects and write the result to an output path.
+     * Resize an image and write the result.
+     * @summary Resize an image and write the result.
+     * @param imageResizeRequest 
      */
-    protected async _processRaw(requestParameters: ApiImageAPIProcessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._processRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Apply image filters, transforms and effects and write the result to an output path.
-     * Apply image filters, transforms and effects and write the result to an output path.
-     */
-    async process(imageProcessRequest: ImageProcessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._processRaw({ imageProcessRequest: imageProcessRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for resize without sending the request
-     */
-    protected async _resizeRequestOpts(requestParameters: ApiImageAPIResizeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageResizeRequest'] == null) {
+    resize(
+        imageResizeRequest: ImageResizeRequest
+    ): ImageInfo {
+        if (imageResizeRequest == null) {
             throw new runtime.RequiredError(
                 'imageResizeRequest',
                 'Required parameter "imageResizeRequest" was null or undefined when calling resize().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.resize`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageResizeRequest: imageResizeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.resize`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageResizeRequestToJSON(requestParameters['imageResizeRequest']),
-        };
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
     /**
-     * Resize an image and write the result.
-     * Resize an image and write the result.
+     * Unsharp-mask an image by a sigma and write the result.
+     * @summary Unsharp-mask an image by a sigma and write the result.
+     * @param imageAdjustRequest 
      */
-    protected async _resizeRaw(requestParameters: ApiImageAPIResizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._resizeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Resize an image and write the result.
-     * Resize an image and write the result.
-     */
-    async resize(imageResizeRequest: ImageResizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._resizeRaw({ imageResizeRequest: imageResizeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for sharpen without sending the request
-     */
-    protected async _sharpenRequestOpts(requestParameters: ApiImageAPISharpenRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['imageAdjustRequest'] == null) {
+    sharpen(
+        imageAdjustRequest: ImageAdjustRequest
+    ): ImageInfo {
+        if (imageAdjustRequest == null) {
             throw new runtime.RequiredError(
                 'imageAdjustRequest',
                 'Required parameter "imageAdjustRequest" was null or undefined when calling sharpen().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Image.sharpen`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { imageAdjustRequest: imageAdjustRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Image.sharpen`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImageAdjustRequestToJSON(requestParameters['imageAdjustRequest']),
-        };
-    }
-
-    /**
-     * Unsharp-mask an image by a sigma and write the result.
-     * Unsharp-mask an image by a sigma and write the result.
-     */
-    protected async _sharpenRaw(requestParameters: ApiImageAPISharpenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._sharpenRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Unsharp-mask an image by a sigma and write the result.
-     * Unsharp-mask an image by a sigma and write the result.
-     */
-    async sharpen(imageAdjustRequest: ImageAdjustRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._sharpenRaw({ imageAdjustRequest: imageAdjustRequest }, initOverrides);
-        return await response.value();
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
 }

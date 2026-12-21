@@ -45,8 +45,9 @@ export interface ImageDropShadow {
     offsetY: number;
 }
 
+
 /**
- * Check if a given object implements the ImageDropShadow interface.
+ * Type guard that checks whether `value` matches `ImageDropShadow`.
  */
 export function instanceOfImageDropShadow(value: object): value is ImageDropShadow {
     if (!('blur' in value) || value['blur'] === undefined) return false;

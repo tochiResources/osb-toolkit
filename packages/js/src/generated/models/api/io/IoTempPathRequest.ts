@@ -25,8 +25,9 @@ export interface IoTempPathRequest {
     prefix?: string | null;
 }
 
+
 /**
- * Check if a given object implements the IoTempPathRequest interface.
+ * Type guard that checks whether `value` matches `IoTempPathRequest`.
  */
 export function instanceOfIoTempPathRequest(value: object): value is IoTempPathRequest {
     return true;

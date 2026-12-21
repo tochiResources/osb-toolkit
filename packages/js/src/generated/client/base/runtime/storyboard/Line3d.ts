@@ -44,7 +44,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Set the 3d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
-    async configure(options: Line3dConfigureOptions): Promise<Line3dInfo> {
+    configure(options: Line3dConfigureOptions): Line3dInfo {
         return new Line3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Line3dAPI['configure']>[0]);
     }
 
@@ -55,7 +55,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's end point at a time.
      */
-    async endAt(time: number): Promise<Vector3>;
+    endAt(time: number): Vector3;
     /**
      * Sample the 3d line's end point at a time.
      *
@@ -63,7 +63,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's end point at a time.
      */
-    async endAt(options: Object3dTimeOptions): Promise<Vector3>;
+    endAt(options: Object3dTimeOptions): Vector3;
     /**
      * Sample the 3d line's end point at a time.
      *
@@ -71,7 +71,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's end point at a time.
      */
-    async endAt(...args: unknown[]): Promise<Vector3> {
+    endAt(...args: unknown[]): Vector3 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -80,7 +80,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`endAt: unsupported arguments`);
               })();
-        return (await new Line3dAPI(this.configuration).endAt({ ...options, object: this.value } as Parameters<Line3dAPI['endAt']>[0])).value;
+        return new Line3dAPI(this.configuration).endAt({ ...options, object: this.value } as Parameters<Line3dAPI['endAt']>[0]).value;
     }
 
     /**
@@ -88,7 +88,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d line's identity, sprite, endpoint and thickness information.
      */
-    async info(): Promise<Line3dInfo> {
+    info(): Line3dInfo {
         return new Line3dAPI(this.configuration).info({ object: this.value } as Parameters<Line3dAPI['info']>[0]);
     }
 
@@ -99,7 +99,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's start point at a time.
      */
-    async startAt(time: number): Promise<Vector3>;
+    startAt(time: number): Vector3;
     /**
      * Sample the 3d line's start point at a time.
      *
@@ -107,7 +107,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's start point at a time.
      */
-    async startAt(options: Object3dTimeOptions): Promise<Vector3>;
+    startAt(options: Object3dTimeOptions): Vector3;
     /**
      * Sample the 3d line's start point at a time.
      *
@@ -115,7 +115,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's start point at a time.
      */
-    async startAt(...args: unknown[]): Promise<Vector3> {
+    startAt(...args: unknown[]): Vector3 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -124,7 +124,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`startAt: unsupported arguments`);
               })();
-        return (await new Line3dAPI(this.configuration).startAt({ ...options, object: this.value } as Parameters<Line3dAPI['startAt']>[0])).value;
+        return new Line3dAPI(this.configuration).startAt({ ...options, object: this.value } as Parameters<Line3dAPI['startAt']>[0]).value;
     }
 
     /**
@@ -134,7 +134,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's full sprite and line state at a time.
      */
-    async stateAt(time: number): Promise<Line3dState>;
+    stateAt(time: number): Line3dState;
     /**
      * Sample the 3d line's full sprite and line state at a time.
      *
@@ -142,7 +142,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's full sprite and line state at a time.
      */
-    async stateAt(options: Object3dStateOptions): Promise<Line3dState>;
+    stateAt(options: Object3dStateOptions): Line3dState;
     /**
      * Sample the 3d line's full sprite and line state at a time.
      *
@@ -150,7 +150,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's full sprite and line state at a time.
      */
-    async stateAt(...args: unknown[]): Promise<Line3dState> {
+    stateAt(...args: unknown[]): Line3dState {
         const options: Object3dStateOptions =
             args.length === 1 && isObject3dStateOptions(args[0])
             ? args[0]
@@ -169,7 +169,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's thickness at a time.
      */
-    async thicknessAt(time: number): Promise<number>;
+    thicknessAt(time: number): number;
     /**
      * Sample the 3d line's thickness at a time.
      *
@@ -177,7 +177,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's thickness at a time.
      */
-    async thicknessAt(options: Object3dTimeOptions): Promise<number>;
+    thicknessAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3d line's thickness at a time.
      *
@@ -185,7 +185,7 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d line's thickness at a time.
      */
-    async thicknessAt(...args: unknown[]): Promise<number> {
+    thicknessAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -194,6 +194,6 @@ export abstract class Line3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`thicknessAt: unsupported arguments`);
               })();
-        return (await new Line3dAPI(this.configuration).thicknessAt({ ...options, object: this.value } as Parameters<Line3dAPI['thicknessAt']>[0])).value;
+        return new Line3dAPI(this.configuration).thicknessAt({ ...options, object: this.value } as Parameters<Line3dAPI['thicknessAt']>[0]).value;
     }
 }

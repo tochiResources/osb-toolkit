@@ -69,8 +69,9 @@ export interface TimelineContext {
     startTime?: number | null;
 }
 
+
 /**
- * Check if a given object implements the TimelineContext interface.
+ * Type guard that checks whether `value` matches `TimelineContext`.
  */
 export function instanceOfTimelineContext(value: object): value is TimelineContext {
     return true;

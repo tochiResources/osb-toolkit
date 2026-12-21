@@ -59,8 +59,9 @@ export interface MaskLayerRequest {
     storyboard: Storyboard;
 }
 
+
 /**
- * Check if a given object implements the MaskLayerRequest interface.
+ * Type guard that checks whether `value` matches `MaskLayerRequest`.
  */
 export function instanceOfMaskLayerRequest(value: object): value is MaskLayerRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

@@ -37,8 +37,9 @@ export interface GroupClearRequest {
     toTime?: number | null;
 }
 
+
 /**
- * Check if a given object implements the GroupClearRequest interface.
+ * Type guard that checks whether `value` matches `GroupClearRequest`.
  */
 export function instanceOfGroupClearRequest(value: object): value is GroupClearRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

@@ -28,7 +28,7 @@ export abstract class Keyframe {
      *
      * @returns The aligned keyframe channel or command list
      */
-    static async alignKeyframes(): Promise<KeyframeTransformValue>;
+    static alignKeyframes(): KeyframeTransformValue;
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
@@ -36,7 +36,7 @@ export abstract class Keyframe {
      *
      * @returns The aligned keyframe channel or command list
      */
-    static async alignKeyframes(beat: number | null): Promise<KeyframeTransformValue>;
+    static alignKeyframes(beat: number | null): KeyframeTransformValue;
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
@@ -45,7 +45,7 @@ export abstract class Keyframe {
      *
      * @returns The aligned keyframe channel or command list
      */
-    static async alignKeyframes(beat: number | null, options?: Omit<KeyframeAlignKeyframesOptions, 'beat'>): Promise<KeyframeTransformValue>;
+    static alignKeyframes(beat: number | null, options?: Omit<KeyframeAlignKeyframesOptions, 'beat'>): KeyframeTransformValue;
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
@@ -53,7 +53,7 @@ export abstract class Keyframe {
      *
      * @returns The aligned keyframe channel or command list
      */
-    static async alignKeyframes(options: KeyframeAlignKeyframesOptions): Promise<KeyframeTransformValue>;
+    static alignKeyframes(options: KeyframeAlignKeyframesOptions): KeyframeTransformValue;
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
@@ -61,7 +61,7 @@ export abstract class Keyframe {
      *
      * @returns The aligned keyframe channel or command list
      */
-    static async alignKeyframes(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static alignKeyframes(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeAlignKeyframesOptions =
             args.length === 1 && isKeyframeAlignKeyframesOptions(args[0])
             ? args[0]
@@ -74,7 +74,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`alignKeyframes: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).alignKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).alignKeyframes(options).value;
     }
 
     /**
@@ -84,7 +84,7 @@ export abstract class Keyframe {
      *
      * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    static async call(name: string): Promise<unknown>;
+    static call(name: string): unknown;
     /**
      * Dispatch a raw keyframe helper by name.
      *
@@ -93,7 +93,7 @@ export abstract class Keyframe {
      *
      * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    static async call(name: string, input: unknown): Promise<unknown>;
+    static call(name: string, input: unknown): unknown;
     /**
      * Dispatch a raw keyframe helper by name.
      *
@@ -101,7 +101,7 @@ export abstract class Keyframe {
      *
      * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    static async call(options: HelperOptions): Promise<unknown>;
+    static call(options: HelperOptions): unknown;
     /**
      * Dispatch a raw keyframe helper by name.
      *
@@ -109,7 +109,7 @@ export abstract class Keyframe {
      *
      * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    static async call(...args: unknown[]): Promise<unknown> {
+    static call(...args: unknown[]): unknown {
         const options: HelperOptions =
             args.length === 1 && isHelperOptions(args[0])
             ? args[0]
@@ -120,7 +120,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).call(options)).value;
+        return new KeyframeAPI(this.configuration).call(options).value;
     }
 
     /**
@@ -130,7 +130,7 @@ export abstract class Keyframe {
      *
      * @returns The re-eased keyframe channel or command list
      */
-    static async easeKeyframes(easing: CommandEasing): Promise<KeyframeTransformValue>;
+    static easeKeyframes(easing: CommandEasing): KeyframeTransformValue;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
@@ -139,7 +139,7 @@ export abstract class Keyframe {
      *
      * @returns The re-eased keyframe channel or command list
      */
-    static async easeKeyframes(easing: CommandEasing, options?: Omit<KeyframeEaseKeyframesOptions, 'easing'>): Promise<KeyframeTransformValue>;
+    static easeKeyframes(easing: CommandEasing, options?: Omit<KeyframeEaseKeyframesOptions, 'easing'>): KeyframeTransformValue;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
@@ -147,7 +147,7 @@ export abstract class Keyframe {
      *
      * @returns The re-eased keyframe channel or command list
      */
-    static async easeKeyframes(options: KeyframeEaseKeyframesOptions): Promise<KeyframeTransformValue>;
+    static easeKeyframes(options: KeyframeEaseKeyframesOptions): KeyframeTransformValue;
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
@@ -155,7 +155,7 @@ export abstract class Keyframe {
      *
      * @returns The re-eased keyframe channel or command list
      */
-    static async easeKeyframes(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static easeKeyframes(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeEaseKeyframesOptions =
             args.length === 1 && isKeyframeEaseKeyframesOptions(args[0])
             ? args[0]
@@ -166,7 +166,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`easeKeyframes: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).easeKeyframes(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<KeyframeAPI['easeKeyframes']>[0])).value;
+        return new KeyframeAPI(this.configuration).easeKeyframes(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<KeyframeAPI['easeKeyframes']>[0]).value;
     }
 
     /**
@@ -174,7 +174,7 @@ export abstract class Keyframe {
      *
      * @returns The flattened keyframe channel or command list
      */
-    static async flatten(): Promise<KeyframeTransformValue>;
+    static flatten(): KeyframeTransformValue;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
@@ -182,7 +182,7 @@ export abstract class Keyframe {
      *
      * @returns The flattened keyframe channel or command list
      */
-    static async flatten(axis: ChannelAxis | null): Promise<KeyframeTransformValue>;
+    static flatten(axis: ChannelAxis | null): KeyframeTransformValue;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
@@ -191,7 +191,7 @@ export abstract class Keyframe {
      *
      * @returns The flattened keyframe channel or command list
      */
-    static async flatten(axis: ChannelAxis | null, options?: Omit<KeyframeFlattenOptions, 'axis'>): Promise<KeyframeTransformValue>;
+    static flatten(axis: ChannelAxis | null, options?: Omit<KeyframeFlattenOptions, 'axis'>): KeyframeTransformValue;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
@@ -199,7 +199,7 @@ export abstract class Keyframe {
      *
      * @returns The flattened keyframe channel or command list
      */
-    static async flatten(options: KeyframeFlattenOptions): Promise<KeyframeTransformValue>;
+    static flatten(options: KeyframeFlattenOptions): KeyframeTransformValue;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
@@ -207,7 +207,7 @@ export abstract class Keyframe {
      *
      * @returns The flattened keyframe channel or command list
      */
-    static async flatten(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static flatten(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeFlattenOptions =
             args.length === 1 && isKeyframeFlattenOptions(args[0])
             ? args[0]
@@ -220,7 +220,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`flatten: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).flatten(options)).value;
+        return new KeyframeAPI(this.configuration).flatten(options).value;
     }
 
     /**
@@ -228,7 +228,7 @@ export abstract class Keyframe {
      *
      * @returns The looped keyframe channel or command list
      */
-    static async loopKeyframes(): Promise<KeyframeTransformValue>;
+    static loopKeyframes(): KeyframeTransformValue;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
@@ -236,7 +236,7 @@ export abstract class Keyframe {
      *
      * @returns The looped keyframe channel or command list
      */
-    static async loopKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
+    static loopKeyframes(channel: Channel2d | null): KeyframeTransformValue;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
@@ -245,7 +245,7 @@ export abstract class Keyframe {
      *
      * @returns The looped keyframe channel or command list
      */
-    static async loopKeyframes(channel: Channel2d | null, options?: Omit<KeyframeLoopKeyframesOptions, 'channel'>): Promise<KeyframeTransformValue>;
+    static loopKeyframes(channel: Channel2d | null, options?: Omit<KeyframeLoopKeyframesOptions, 'channel'>): KeyframeTransformValue;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
@@ -253,7 +253,7 @@ export abstract class Keyframe {
      *
      * @returns The looped keyframe channel or command list
      */
-    static async loopKeyframes(options: KeyframeLoopKeyframesOptions): Promise<KeyframeTransformValue>;
+    static loopKeyframes(options: KeyframeLoopKeyframesOptions): KeyframeTransformValue;
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
@@ -261,7 +261,7 @@ export abstract class Keyframe {
      *
      * @returns The looped keyframe channel or command list
      */
-    static async loopKeyframes(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static loopKeyframes(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeLoopKeyframesOptions =
             args.length === 1 && isKeyframeLoopKeyframesOptions(args[0])
             ? args[0]
@@ -274,7 +274,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`loopKeyframes: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).loopKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).loopKeyframes(options).value;
     }
 
     /**
@@ -284,7 +284,7 @@ export abstract class Keyframe {
      *
      * @returns The merged keyframe channel or command list
      */
-    static async mergeKeyframes(other: Channel2d): Promise<KeyframeTransformValue>;
+    static mergeKeyframes(other: Channel2d): KeyframeTransformValue;
     /**
      * Blend a second keyframe channel into the first by the requested amount.
      *
@@ -293,7 +293,7 @@ export abstract class Keyframe {
      *
      * @returns The merged keyframe channel or command list
      */
-    static async mergeKeyframes(other: Channel2d, options?: Omit<KeyframeMergeKeyframesOptions, 'other'>): Promise<KeyframeTransformValue>;
+    static mergeKeyframes(other: Channel2d, options?: Omit<KeyframeMergeKeyframesOptions, 'other'>): KeyframeTransformValue;
     /**
      * Blend a second keyframe channel into the first by the requested amount.
      *
@@ -301,7 +301,7 @@ export abstract class Keyframe {
      *
      * @returns The merged keyframe channel or command list
      */
-    static async mergeKeyframes(options: KeyframeMergeKeyframesOptions): Promise<KeyframeTransformValue>;
+    static mergeKeyframes(options: KeyframeMergeKeyframesOptions): KeyframeTransformValue;
     /**
      * Blend a second keyframe channel into the first by the requested amount.
      *
@@ -309,7 +309,7 @@ export abstract class Keyframe {
      *
      * @returns The merged keyframe channel or command list
      */
-    static async mergeKeyframes(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static mergeKeyframes(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeMergeKeyframesOptions =
             args.length === 1 && isKeyframeMergeKeyframesOptions(args[0])
             ? args[0]
@@ -320,7 +320,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`mergeKeyframes: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).mergeKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).mergeKeyframes(options).value;
     }
 
     /**
@@ -328,7 +328,7 @@ export abstract class Keyframe {
      *
      * @returns The mirrored keyframe channel or command list
      */
-    static async mirror(): Promise<KeyframeTransformValue>;
+    static mirror(): KeyframeTransformValue;
     /**
      * Reflect keyframe values about a pivot value.
      *
@@ -336,7 +336,7 @@ export abstract class Keyframe {
      *
      * @returns The mirrored keyframe channel or command list
      */
-    static async mirror(axis: ChannelAxis | null): Promise<KeyframeTransformValue>;
+    static mirror(axis: ChannelAxis | null): KeyframeTransformValue;
     /**
      * Reflect keyframe values about a pivot value.
      *
@@ -345,7 +345,7 @@ export abstract class Keyframe {
      *
      * @returns The mirrored keyframe channel or command list
      */
-    static async mirror(axis: ChannelAxis | null, options?: Omit<KeyframeMirrorOptions, 'axis'>): Promise<KeyframeTransformValue>;
+    static mirror(axis: ChannelAxis | null, options?: Omit<KeyframeMirrorOptions, 'axis'>): KeyframeTransformValue;
     /**
      * Reflect keyframe values about a pivot value.
      *
@@ -353,7 +353,7 @@ export abstract class Keyframe {
      *
      * @returns The mirrored keyframe channel or command list
      */
-    static async mirror(options: KeyframeMirrorOptions): Promise<KeyframeTransformValue>;
+    static mirror(options: KeyframeMirrorOptions): KeyframeTransformValue;
     /**
      * Reflect keyframe values about a pivot value.
      *
@@ -361,7 +361,7 @@ export abstract class Keyframe {
      *
      * @returns The mirrored keyframe channel or command list
      */
-    static async mirror(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static mirror(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeMirrorOptions =
             args.length === 1 && isKeyframeMirrorOptions(args[0])
             ? args[0]
@@ -374,7 +374,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`mirror: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).mirror(options)).value;
+        return new KeyframeAPI(this.configuration).mirror(options).value;
     }
 
     /**
@@ -382,7 +382,7 @@ export abstract class Keyframe {
      *
      * @returns The offset keyframe channel or command list
      */
-    static async offsetKeyframes(): Promise<KeyframeTransformValue>;
+    static offsetKeyframes(): KeyframeTransformValue;
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
@@ -390,7 +390,7 @@ export abstract class Keyframe {
      *
      * @returns The offset keyframe channel or command list
      */
-    static async offsetKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
+    static offsetKeyframes(channel: Channel2d | null): KeyframeTransformValue;
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
@@ -399,7 +399,7 @@ export abstract class Keyframe {
      *
      * @returns The offset keyframe channel or command list
      */
-    static async offsetKeyframes(channel: Channel2d | null, options?: Omit<KeyframeOffsetKeyframesOptions, 'channel'>): Promise<KeyframeTransformValue>;
+    static offsetKeyframes(channel: Channel2d | null, options?: Omit<KeyframeOffsetKeyframesOptions, 'channel'>): KeyframeTransformValue;
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
@@ -407,7 +407,7 @@ export abstract class Keyframe {
      *
      * @returns The offset keyframe channel or command list
      */
-    static async offsetKeyframes(options: KeyframeOffsetKeyframesOptions): Promise<KeyframeTransformValue>;
+    static offsetKeyframes(options: KeyframeOffsetKeyframesOptions): KeyframeTransformValue;
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      *
@@ -415,7 +415,7 @@ export abstract class Keyframe {
      *
      * @returns The offset keyframe channel or command list
      */
-    static async offsetKeyframes(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static offsetKeyframes(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeOffsetKeyframesOptions =
             args.length === 1 && isKeyframeOffsetKeyframesOptions(args[0])
             ? args[0]
@@ -428,7 +428,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`offsetKeyframes: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).offsetKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).offsetKeyframes(options).value;
     }
 
     /**
@@ -436,7 +436,7 @@ export abstract class Keyframe {
      *
      * @returns The generated pulse channel
      */
-    static async pulse(): Promise<Channel2d>;
+    static pulse(): Channel2d;
     /**
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
@@ -444,7 +444,7 @@ export abstract class Keyframe {
      *
      * @returns The generated pulse channel
      */
-    static async pulse(amplitude: number | null): Promise<Channel2d>;
+    static pulse(amplitude: number | null): Channel2d;
     /**
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
@@ -453,7 +453,7 @@ export abstract class Keyframe {
      *
      * @returns The generated pulse channel
      */
-    static async pulse(amplitude: number | null, options?: Omit<KeyframePulseOptions, 'amplitude'>): Promise<Channel2d>;
+    static pulse(amplitude: number | null, options?: Omit<KeyframePulseOptions, 'amplitude'>): Channel2d;
     /**
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
@@ -461,7 +461,7 @@ export abstract class Keyframe {
      *
      * @returns The generated pulse channel
      */
-    static async pulse(options: KeyframePulseOptions): Promise<Channel2d>;
+    static pulse(options: KeyframePulseOptions): Channel2d;
     /**
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
@@ -469,7 +469,7 @@ export abstract class Keyframe {
      *
      * @returns The generated pulse channel
      */
-    static async pulse(...args: unknown[]): Promise<Channel2d> {
+    static pulse(...args: unknown[]): Channel2d {
         const options: KeyframePulseOptions =
             args.length === 1 && isKeyframePulseOptions(args[0])
             ? args[0]
@@ -482,7 +482,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`pulse: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).pulse(options)).value;
+        return new KeyframeAPI(this.configuration).pulse(options).value;
     }
 
     /**
@@ -490,7 +490,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(): Promise<KeyframeTransformValue>;
+    static randomize(): KeyframeTransformValue;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
@@ -498,7 +498,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(axis: ChannelAxis | null): Promise<KeyframeTransformValue>;
+    static randomize(axis: ChannelAxis | null): KeyframeTransformValue;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
@@ -507,7 +507,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(axis: ChannelAxis | null, options?: Omit<KeyframeRandomizeOptions, 'axis'>): Promise<KeyframeTransformValue>;
+    static randomize(axis: ChannelAxis | null, options?: Omit<KeyframeRandomizeOptions, 'axis'>): KeyframeTransformValue;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
@@ -515,7 +515,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(options: KeyframeRandomizeOptions): Promise<KeyframeTransformValue>;
+    static randomize(options: KeyframeRandomizeOptions): KeyframeTransformValue;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
@@ -523,7 +523,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static randomize(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeRandomizeOptions =
             args.length === 1 && isKeyframeRandomizeOptions(args[0])
             ? args[0]
@@ -536,7 +536,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`randomize: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).randomize(options)).value;
+        return new KeyframeAPI(this.configuration).randomize(options).value;
     }
 
     /**
@@ -544,7 +544,7 @@ export abstract class Keyframe {
      *
      * @returns The repeated keyframe channel or command list
      */
-    static async repeatKeyframes(): Promise<KeyframeTransformValue>;
+    static repeatKeyframes(): KeyframeTransformValue;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
@@ -552,7 +552,7 @@ export abstract class Keyframe {
      *
      * @returns The repeated keyframe channel or command list
      */
-    static async repeatKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
+    static repeatKeyframes(channel: Channel2d | null): KeyframeTransformValue;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
@@ -561,7 +561,7 @@ export abstract class Keyframe {
      *
      * @returns The repeated keyframe channel or command list
      */
-    static async repeatKeyframes(channel: Channel2d | null, options?: Omit<KeyframeRepeatKeyframesOptions, 'channel'>): Promise<KeyframeTransformValue>;
+    static repeatKeyframes(channel: Channel2d | null, options?: Omit<KeyframeRepeatKeyframesOptions, 'channel'>): KeyframeTransformValue;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
@@ -569,7 +569,7 @@ export abstract class Keyframe {
      *
      * @returns The repeated keyframe channel or command list
      */
-    static async repeatKeyframes(options: KeyframeRepeatKeyframesOptions): Promise<KeyframeTransformValue>;
+    static repeatKeyframes(options: KeyframeRepeatKeyframesOptions): KeyframeTransformValue;
     /**
      * Repeat a keyframe channel several times across a time span.
      *
@@ -577,7 +577,7 @@ export abstract class Keyframe {
      *
      * @returns The repeated keyframe channel or command list
      */
-    static async repeatKeyframes(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static repeatKeyframes(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeRepeatKeyframesOptions =
             args.length === 1 && isKeyframeRepeatKeyframesOptions(args[0])
             ? args[0]
@@ -590,7 +590,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`repeatKeyframes: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).repeatKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).repeatKeyframes(options).value;
     }
 
     /**
@@ -598,7 +598,7 @@ export abstract class Keyframe {
      *
      * @returns The resampled keyframe channel or command list
      */
-    static async resampleKeyframes(): Promise<KeyframeTransformValue>;
+    static resampleKeyframes(): KeyframeTransformValue;
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
@@ -606,7 +606,7 @@ export abstract class Keyframe {
      *
      * @returns The resampled keyframe channel or command list
      */
-    static async resampleKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
+    static resampleKeyframes(channel: Channel2d | null): KeyframeTransformValue;
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
@@ -615,7 +615,7 @@ export abstract class Keyframe {
      *
      * @returns The resampled keyframe channel or command list
      */
-    static async resampleKeyframes(channel: Channel2d | null, options?: Omit<KeyframeResampleKeyframesOptions, 'channel'>): Promise<KeyframeTransformValue>;
+    static resampleKeyframes(channel: Channel2d | null, options?: Omit<KeyframeResampleKeyframesOptions, 'channel'>): KeyframeTransformValue;
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
@@ -623,7 +623,7 @@ export abstract class Keyframe {
      *
      * @returns The resampled keyframe channel or command list
      */
-    static async resampleKeyframes(options: KeyframeResampleKeyframesOptions): Promise<KeyframeTransformValue>;
+    static resampleKeyframes(options: KeyframeResampleKeyframesOptions): KeyframeTransformValue;
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      *
@@ -631,7 +631,7 @@ export abstract class Keyframe {
      *
      * @returns The resampled keyframe channel or command list
      */
-    static async resampleKeyframes(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static resampleKeyframes(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeResampleKeyframesOptions =
             args.length === 1 && isKeyframeResampleKeyframesOptions(args[0])
             ? args[0]
@@ -644,7 +644,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`resampleKeyframes: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).resampleKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).resampleKeyframes(options).value;
     }
 
     /**
@@ -652,7 +652,7 @@ export abstract class Keyframe {
      *
      * @returns The reversed keyframe channel or command list
      */
-    static async reverseKeyframes(): Promise<KeyframeTransformValue>;
+    static reverseKeyframes(): KeyframeTransformValue;
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
@@ -660,7 +660,7 @@ export abstract class Keyframe {
      *
      * @returns The reversed keyframe channel or command list
      */
-    static async reverseKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
+    static reverseKeyframes(channel: Channel2d | null): KeyframeTransformValue;
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
@@ -669,7 +669,7 @@ export abstract class Keyframe {
      *
      * @returns The reversed keyframe channel or command list
      */
-    static async reverseKeyframes(channel: Channel2d | null, options?: Omit<KeyframeReverseKeyframesOptions, 'channel'>): Promise<KeyframeTransformValue>;
+    static reverseKeyframes(channel: Channel2d | null, options?: Omit<KeyframeReverseKeyframesOptions, 'channel'>): KeyframeTransformValue;
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
@@ -677,7 +677,7 @@ export abstract class Keyframe {
      *
      * @returns The reversed keyframe channel or command list
      */
-    static async reverseKeyframes(options: KeyframeReverseKeyframesOptions): Promise<KeyframeTransformValue>;
+    static reverseKeyframes(options: KeyframeReverseKeyframesOptions): KeyframeTransformValue;
     /**
      * Reverse keyframe timing within a time range while preserving values.
      *
@@ -685,7 +685,7 @@ export abstract class Keyframe {
      *
      * @returns The reversed keyframe channel or command list
      */
-    static async reverseKeyframes(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static reverseKeyframes(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeReverseKeyframesOptions =
             args.length === 1 && isKeyframeReverseKeyframesOptions(args[0])
             ? args[0]
@@ -698,7 +698,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`reverseKeyframes: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).reverseKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).reverseKeyframes(options).value;
     }
 
     /**
@@ -708,7 +708,7 @@ export abstract class Keyframe {
      *
      * @returns The scaled keyframe channel or command list
      */
-    static async scaleKeyframes(factor: number): Promise<KeyframeTransformValue>;
+    static scaleKeyframes(factor: number): KeyframeTransformValue;
     /**
      * Multiply keyframe values by a scaling factor.
      *
@@ -717,7 +717,7 @@ export abstract class Keyframe {
      *
      * @returns The scaled keyframe channel or command list
      */
-    static async scaleKeyframes(factor: number, options?: Omit<KeyframeScaleKeyframesOptions, 'factor'>): Promise<KeyframeTransformValue>;
+    static scaleKeyframes(factor: number, options?: Omit<KeyframeScaleKeyframesOptions, 'factor'>): KeyframeTransformValue;
     /**
      * Multiply keyframe values by a scaling factor.
      *
@@ -725,7 +725,7 @@ export abstract class Keyframe {
      *
      * @returns The scaled keyframe channel or command list
      */
-    static async scaleKeyframes(options: KeyframeScaleKeyframesOptions): Promise<KeyframeTransformValue>;
+    static scaleKeyframes(options: KeyframeScaleKeyframesOptions): KeyframeTransformValue;
     /**
      * Multiply keyframe values by a scaling factor.
      *
@@ -733,7 +733,7 @@ export abstract class Keyframe {
      *
      * @returns The scaled keyframe channel or command list
      */
-    static async scaleKeyframes(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static scaleKeyframes(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeScaleKeyframesOptions =
             args.length === 1 && isKeyframeScaleKeyframesOptions(args[0])
             ? args[0]
@@ -744,7 +744,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`scaleKeyframes: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).scaleKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).scaleKeyframes(options).value;
     }
 
     /**
@@ -752,7 +752,7 @@ export abstract class Keyframe {
      *
      * @returns The seeded scattered 3D points
      */
-    static async scatter(): Promise<Vector3[]>;
+    static scatter(): Vector3[];
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
@@ -760,7 +760,7 @@ export abstract class Keyframe {
      *
      * @returns The seeded scattered 3D points
      */
-    static async scatter(count: number | null): Promise<Vector3[]>;
+    static scatter(count: number | null): Vector3[];
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
@@ -769,7 +769,7 @@ export abstract class Keyframe {
      *
      * @returns The seeded scattered 3D points
      */
-    static async scatter(count: number | null, options?: Omit<KeyframeScatterOptions, 'count'>): Promise<Vector3[]>;
+    static scatter(count: number | null, options?: Omit<KeyframeScatterOptions, 'count'>): Vector3[];
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
@@ -777,7 +777,7 @@ export abstract class Keyframe {
      *
      * @returns The seeded scattered 3D points
      */
-    static async scatter(options: KeyframeScatterOptions): Promise<Vector3[]>;
+    static scatter(options: KeyframeScatterOptions): Vector3[];
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
@@ -785,7 +785,7 @@ export abstract class Keyframe {
      *
      * @returns The seeded scattered 3D points
      */
-    static async scatter(...args: unknown[]): Promise<Vector3[]> {
+    static scatter(...args: unknown[]): Vector3[] {
         const options: KeyframeScatterOptions =
             args.length === 1 && isKeyframeScatterOptions(args[0])
             ? args[0]
@@ -798,7 +798,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`scatter: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).scatter(options)).value;
+        return new KeyframeAPI(this.configuration).scatter(options).value;
     }
 
     /**
@@ -806,7 +806,7 @@ export abstract class Keyframe {
      *
      * @returns The simplified keyframe channel or command list
      */
-    static async simplifyKeyframes(): Promise<KeyframeTransformValue>;
+    static simplifyKeyframes(): KeyframeTransformValue;
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
@@ -814,7 +814,7 @@ export abstract class Keyframe {
      *
      * @returns The simplified keyframe channel or command list
      */
-    static async simplifyKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
+    static simplifyKeyframes(channel: Channel2d | null): KeyframeTransformValue;
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
@@ -823,7 +823,7 @@ export abstract class Keyframe {
      *
      * @returns The simplified keyframe channel or command list
      */
-    static async simplifyKeyframes(channel: Channel2d | null, options?: Omit<KeyframeSimplifyKeyframesOptions, 'channel'>): Promise<KeyframeTransformValue>;
+    static simplifyKeyframes(channel: Channel2d | null, options?: Omit<KeyframeSimplifyKeyframesOptions, 'channel'>): KeyframeTransformValue;
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
@@ -831,7 +831,7 @@ export abstract class Keyframe {
      *
      * @returns The simplified keyframe channel or command list
      */
-    static async simplifyKeyframes(options: KeyframeSimplifyKeyframesOptions): Promise<KeyframeTransformValue>;
+    static simplifyKeyframes(options: KeyframeSimplifyKeyframesOptions): KeyframeTransformValue;
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
@@ -839,7 +839,7 @@ export abstract class Keyframe {
      *
      * @returns The simplified keyframe channel or command list
      */
-    static async simplifyKeyframes(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static simplifyKeyframes(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeSimplifyKeyframesOptions =
             args.length === 1 && isKeyframeSimplifyKeyframesOptions(args[0])
             ? args[0]
@@ -852,7 +852,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`simplifyKeyframes: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).simplifyKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).simplifyKeyframes(options).value;
     }
 
     /**
@@ -860,7 +860,7 @@ export abstract class Keyframe {
      *
      * @returns The smoothed keyframe channel or command list
      */
-    static async smoothKeyframes(): Promise<KeyframeTransformValue>;
+    static smoothKeyframes(): KeyframeTransformValue;
     /**
      * Smooth keyframe values with a moving-average window.
      *
@@ -868,7 +868,7 @@ export abstract class Keyframe {
      *
      * @returns The smoothed keyframe channel or command list
      */
-    static async smoothKeyframes(channel: Channel2d | null): Promise<KeyframeTransformValue>;
+    static smoothKeyframes(channel: Channel2d | null): KeyframeTransformValue;
     /**
      * Smooth keyframe values with a moving-average window.
      *
@@ -877,7 +877,7 @@ export abstract class Keyframe {
      *
      * @returns The smoothed keyframe channel or command list
      */
-    static async smoothKeyframes(channel: Channel2d | null, options?: Omit<KeyframeSmoothKeyframesOptions, 'channel'>): Promise<KeyframeTransformValue>;
+    static smoothKeyframes(channel: Channel2d | null, options?: Omit<KeyframeSmoothKeyframesOptions, 'channel'>): KeyframeTransformValue;
     /**
      * Smooth keyframe values with a moving-average window.
      *
@@ -885,7 +885,7 @@ export abstract class Keyframe {
      *
      * @returns The smoothed keyframe channel or command list
      */
-    static async smoothKeyframes(options: KeyframeSmoothKeyframesOptions): Promise<KeyframeTransformValue>;
+    static smoothKeyframes(options: KeyframeSmoothKeyframesOptions): KeyframeTransformValue;
     /**
      * Smooth keyframe values with a moving-average window.
      *
@@ -893,7 +893,7 @@ export abstract class Keyframe {
      *
      * @returns The smoothed keyframe channel or command list
      */
-    static async smoothKeyframes(...args: unknown[]): Promise<KeyframeTransformValue> {
+    static smoothKeyframes(...args: unknown[]): KeyframeTransformValue {
         const options: KeyframeSmoothKeyframesOptions =
             args.length === 1 && isKeyframeSmoothKeyframesOptions(args[0])
             ? args[0]
@@ -906,7 +906,7 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`smoothKeyframes: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).smoothKeyframes(options)).value;
+        return new KeyframeAPI(this.configuration).smoothKeyframes(options).value;
     }
 
     /**
@@ -917,7 +917,7 @@ export abstract class Keyframe {
      *
      * @returns The stagger offset in milliseconds
      */
-    static async stagger(index: number, step: number): Promise<number>;
+    static stagger(index: number, step: number): number;
     /**
      * Return the stagger offset for an element index and step.
      *
@@ -925,7 +925,7 @@ export abstract class Keyframe {
      *
      * @returns The stagger offset in milliseconds
      */
-    static async stagger(options: KeyframeStaggerOptions): Promise<number>;
+    static stagger(options: KeyframeStaggerOptions): number;
     /**
      * Return the stagger offset for an element index and step.
      *
@@ -933,7 +933,7 @@ export abstract class Keyframe {
      *
      * @returns The stagger offset in milliseconds
      */
-    static async stagger(...args: unknown[]): Promise<number> {
+    static stagger(...args: unknown[]): number {
         const options: KeyframeStaggerOptions =
             args.length === 1 && isKeyframeStaggerOptions(args[0])
             ? args[0]
@@ -942,6 +942,6 @@ export abstract class Keyframe {
             : (() => {
                   throw new TypeError(`stagger: unsupported arguments`);
               })();
-        return (await new KeyframeAPI(this.configuration).stagger(options)).value;
+        return new KeyframeAPI(this.configuration).stagger(options).value;
     }
 }

@@ -60,7 +60,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The depth index was recorded on the layer or group
      */
-    async addIndex(index: number): Promise<void>;
+    addIndex(index: number): void;
     /**
      * Record a depth index on the layer or group for ordering diagnostics and exports.
      *
@@ -68,7 +68,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The depth index was recorded on the layer or group
      */
-    async addIndex(options: GroupAddIndexOptions): Promise<void>;
+    addIndex(options: GroupAddIndexOptions): void;
     /**
      * Record a depth index on the layer or group for ordering diagnostics and exports.
      *
@@ -76,7 +76,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The depth index was recorded on the layer or group
      */
-    async addIndex(...args: unknown[]): Promise<void> {
+    addIndex(...args: unknown[]): void {
         const options: GroupAddIndexOptions =
             args.length === 1 && isGroupAddIndexOptions(args[0])
             ? args[0]
@@ -85,7 +85,7 @@ export abstract class Layer implements Disposable {
             : (() => {
                   throw new TypeError(`addIndex: unsupported arguments`);
               })();
-        await this.api.addIndex({ layer: this.handle, ...options });
+        this.api.addIndex({ layer: this.handle, ...options });
     }
 
     /**
@@ -95,7 +95,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group was moved to the requested osu! layer
      */
-    async changePosition(osbLayer: OsbLayer): Promise<void>;
+    changePosition(osbLayer: OsbLayer): void;
     /**
      * Move the layer or group to a different standard osu! layer.
      *
@@ -103,7 +103,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group was moved to the requested osu! layer
      */
-    async changePosition(options: GroupChangePositionOptions): Promise<void>;
+    changePosition(options: GroupChangePositionOptions): void;
     /**
      * Move the layer or group to a different standard osu! layer.
      *
@@ -111,7 +111,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group was moved to the requested osu! layer
      */
-    async changePosition(...args: unknown[]): Promise<void> {
+    changePosition(...args: unknown[]): void {
         const options: GroupChangePositionOptions =
             args.length === 1 && isGroupChangePositionOptions(args[0])
             ? args[0]
@@ -120,7 +120,7 @@ export abstract class Layer implements Disposable {
             : (() => {
                   throw new TypeError(`changePosition: unsupported arguments`);
               })();
-        await this.api.changePosition({ layer: this.handle, ...options });
+        this.api.changePosition({ layer: this.handle, ...options });
     }
 
     /**
@@ -128,8 +128,8 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer configuration was updated
      */
-    async configure(options: LayerConfigureOptions): Promise<void> {
-        await this.api.configure({ layer: this.handle, ...options });
+    configure(options: LayerConfigureOptions): void {
+        this.api.configure({ layer: this.handle, ...options });
     }
 
     /**
@@ -145,7 +145,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new animation handle on the layer or group
      */
-    async createAnimation(layer: Layer | OsbLayer | string, path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<Animation>;
+    createAnimation(layer: Layer | OsbLayer | string, path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Animation;
     /**
      * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
@@ -158,7 +158,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new animation handle on the layer or group
      */
-    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<Animation>;
+    createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Animation;
     /**
      * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
@@ -172,7 +172,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new animation handle on the layer or group
      */
-    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: Layer | OsbLayer | string | null): Promise<Animation>;
+    createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: Layer | OsbLayer | string | null): Animation;
     /**
      * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
@@ -180,7 +180,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new animation handle on the layer or group
      */
-    async createAnimation(options: CreateAnimationOptions): Promise<Animation>;
+    createAnimation(options: CreateAnimationOptions): Animation;
     /**
      * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
@@ -188,7 +188,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new animation handle on the layer or group
      */
-    async createAnimation(optionsOrPath?: CreateAnimationOptions | Layer | string, frames?: number | string, frameDelay?: number, loopType?: OsbLoopType | number, origin?: OsbOrigin | OsbLoopType, position?: Vector2 | OsbOrigin, layer?: Layer | OsbLayer | string | Vector2 | null): Promise<Animation> {
+    createAnimation(optionsOrPath?: CreateAnimationOptions | Layer | string, frames?: number | string, frameDelay?: number, loopType?: OsbLoopType | number, origin?: OsbOrigin | OsbLoopType, position?: Vector2 | OsbOrigin, layer?: Layer | OsbLayer | string | Vector2 | null): Animation {
         const firstValue = optionsOrPath as unknown;
         let options: CreateAnimationOptions;
         if (typeof firstValue === 'object' && firstValue !== null && 'handle' in firstValue && !('path' in firstValue)) {
@@ -198,7 +198,7 @@ export abstract class Layer implements Disposable {
         } else {
             options = isCreateAnimationOptions(firstValue) ? firstValue : ({ path: firstValue, frames: frames as number, frameDelay: frameDelay as number, loopType: loopType as OsbLoopType, origin: origin as OsbOrigin, position: position as Vector2, layer: layer as Layer | OsbLayer | string | null } as CreateAnimationOptions);
         }
-        const handle = await this.api.createAnimation((() => {
+        const handle = this.api.createAnimation((() => {
             const layerValue = (options as CreateAnimationOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as CreateAnimationOptions;
@@ -214,7 +214,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the cursor's sprites and commands
      */
-    async createGameplayCursor(): Promise<Group>;
+    createGameplayCursor(): Group;
     /**
      * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
      *
@@ -222,7 +222,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the cursor's sprites and commands
      */
-    async createGameplayCursor(beatmap: Beatmap | null): Promise<Group>;
+    createGameplayCursor(beatmap: Beatmap | null): Group;
     /**
      * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
      *
@@ -231,7 +231,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the cursor's sprites and commands
      */
-    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null): Promise<Group>;
+    createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null): Group;
     /**
      * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
      *
@@ -241,7 +241,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the cursor's sprites and commands
      */
-    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null): Promise<Group>;
+    createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null): Group;
     /**
      * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
      *
@@ -252,7 +252,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the cursor's sprites and commands
      */
-    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null): Promise<Group>;
+    createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null): Group;
     /**
      * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
      *
@@ -264,7 +264,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the cursor's sprites and commands
      */
-    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Group>;
+    createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null): Group;
     /**
      * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
      *
@@ -277,7 +277,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the cursor's sprites and commands
      */
-    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Group>;
+    createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Group;
     /**
      * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
      *
@@ -291,7 +291,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the cursor's sprites and commands
      */
-    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Group>;
+    createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Group;
     /**
      * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
      *
@@ -306,7 +306,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the cursor's sprites and commands
      */
-    async createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Group>;
+    createGameplayCursor(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Group;
     /**
      * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
      *
@@ -314,7 +314,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the cursor's sprites and commands
      */
-    async createGameplayCursor(options: LayerAutopilotCursorCreateOptions): Promise<Group>;
+    createGameplayCursor(options: LayerAutopilotCursorCreateOptions): Group;
     /**
      * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
      *
@@ -322,7 +322,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the cursor's sprites and commands
      */
-    async createGameplayCursor(...args: unknown[]): Promise<Group> {
+    createGameplayCursor(...args: unknown[]): Group {
         const options: LayerAutopilotCursorCreateOptions =
             args.length === 1 && isLayerAutopilotCursorCreateOptions(args[0])
             ? args[0]
@@ -347,7 +347,7 @@ export abstract class Layer implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplayCursor: unsupported arguments`);
               })();
-        const handle = await this.api.createGameplayCursor({ layer: this.handle, ...options });
+        const handle = this.api.createGameplayCursor({ layer: this.handle, ...options });
         return this.createGroupClient(handle.layer ?? this.handle);
     }
 
@@ -356,7 +356,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the gameplay's sprites and commands
      */
-    async createGameplayHitobjects(): Promise<Group>;
+    createGameplayHitobjects(): Group;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -364,7 +364,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the gameplay's sprites and commands
      */
-    async createGameplayHitobjects(beatmap: Beatmap | null): Promise<Group>;
+    createGameplayHitobjects(beatmap: Beatmap | null): Group;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -373,7 +373,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the gameplay's sprites and commands
      */
-    async createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Promise<Group>;
+    createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Group;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -383,7 +383,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the gameplay's sprites and commands
      */
-    async createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Group>;
+    createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Group;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -394,7 +394,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the gameplay's sprites and commands
      */
-    async createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Group>;
+    createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Group;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -406,7 +406,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the gameplay's sprites and commands
      */
-    async createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Group>;
+    createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Group;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -419,7 +419,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the gameplay's sprites and commands
      */
-    async createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Group>;
+    createGameplayHitobjects(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Group;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -427,7 +427,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the gameplay's sprites and commands
      */
-    async createGameplayHitobjects(options: LayerHitobjectsCreateOptions): Promise<Group>;
+    createGameplayHitobjects(options: LayerHitobjectsCreateOptions): Group;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -435,7 +435,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the gameplay's sprites and commands
      */
-    async createGameplayHitobjects(...args: unknown[]): Promise<Group> {
+    createGameplayHitobjects(...args: unknown[]): Group {
         const options: LayerHitobjectsCreateOptions =
             args.length === 1 && isLayerHitobjectsCreateOptions(args[0])
             ? args[0]
@@ -456,7 +456,7 @@ export abstract class Layer implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplayHitobjects: unsupported arguments`);
               })();
-        const handle = await this.api.createGameplayHitobjects({ layer: this.handle, ...options });
+        const handle = this.api.createGameplayHitobjects({ layer: this.handle, ...options });
         return this.createGroupClient(handle.layer ?? this.handle);
     }
 
@@ -465,7 +465,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the spinner sprites and commands
      */
-    async createGameplaySpinners(): Promise<Group>;
+    createGameplaySpinners(): Group;
     /**
      * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -473,7 +473,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the spinner sprites and commands
      */
-    async createGameplaySpinners(beatmap: Beatmap | null): Promise<Group>;
+    createGameplaySpinners(beatmap: Beatmap | null): Group;
     /**
      * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -482,7 +482,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the spinner sprites and commands
      */
-    async createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Promise<Group>;
+    createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Group;
     /**
      * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -492,7 +492,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the spinner sprites and commands
      */
-    async createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Group>;
+    createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Group;
     /**
      * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -503,7 +503,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the spinner sprites and commands
      */
-    async createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Group>;
+    createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Group;
     /**
      * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -515,7 +515,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the spinner sprites and commands
      */
-    async createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Group>;
+    createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Group;
     /**
      * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -528,7 +528,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the spinner sprites and commands
      */
-    async createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Group>;
+    createGameplaySpinners(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Group;
     /**
      * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -536,7 +536,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the spinner sprites and commands
      */
-    async createGameplaySpinners(options: LayerSpinnerCreateOptions): Promise<Group>;
+    createGameplaySpinners(options: LayerSpinnerCreateOptions): Group;
     /**
      * Create the beatmap's spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
      *
@@ -544,7 +544,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the spinner sprites and commands
      */
-    async createGameplaySpinners(...args: unknown[]): Promise<Group> {
+    createGameplaySpinners(...args: unknown[]): Group {
         const options: LayerSpinnerCreateOptions =
             args.length === 1 && isLayerSpinnerCreateOptions(args[0])
             ? args[0]
@@ -565,7 +565,7 @@ export abstract class Layer implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplaySpinners: unsupported arguments`);
               })();
-        const handle = await this.api.createGameplaySpinners({ layer: this.handle, ...options });
+        const handle = this.api.createGameplaySpinners({ layer: this.handle, ...options });
         return this.createGroupClient(handle.layer ?? this.handle);
     }
 
@@ -574,8 +574,8 @@ export abstract class Layer implements Disposable {
      *
      * @returns The created group handle inside the parent group
      */
-    async createGroup(): Promise<Group> {
-        const handle = await this.api.createGroup({ layer: this.handle });
+    createGroup(): Group {
+        const handle = this.api.createGroup({ layer: this.handle });
         return this.createGroupClient(handle.layer ?? this.handle);
     }
 
@@ -588,7 +588,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sample handle on the layer or group
      */
-    async createSample(layer: Layer | OsbLayer | string, path: string, time: number): Promise<Sample>;
+    createSample(layer: Layer | OsbLayer | string, path: string, time: number): Sample;
     /**
      * Create a sound sample on a layer or group and return its layer/sample handle.
      *
@@ -599,7 +599,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sample handle on the layer or group
      */
-    async createSample(layer: Layer | OsbLayer | string, path: string, time: number, volume: number | null): Promise<Sample>;
+    createSample(layer: Layer | OsbLayer | string, path: string, time: number, volume: number | null): Sample;
     /**
      * Create a sound sample on a layer or group and return its layer/sample handle.
      *
@@ -608,7 +608,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sample handle on the layer or group
      */
-    async createSample(path: string, time: number): Promise<Sample>;
+    createSample(path: string, time: number): Sample;
     /**
      * Create a sound sample on a layer or group and return its layer/sample handle.
      *
@@ -618,7 +618,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sample handle on the layer or group
      */
-    async createSample(path: string, time: number, volume: number | null): Promise<Sample>;
+    createSample(path: string, time: number, volume: number | null): Sample;
     /**
      * Create a sound sample on a layer or group and return its layer/sample handle.
      *
@@ -629,7 +629,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sample handle on the layer or group
      */
-    async createSample(path: string, time: number, volume: number | null, layer: Layer | OsbLayer | string | null): Promise<Sample>;
+    createSample(path: string, time: number, volume: number | null, layer: Layer | OsbLayer | string | null): Sample;
     /**
      * Create a sound sample on a layer or group and return its layer/sample handle.
      *
@@ -637,7 +637,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sample handle on the layer or group
      */
-    async createSample(options: CreateSampleOptions): Promise<Sample>;
+    createSample(options: CreateSampleOptions): Sample;
     /**
      * Create a sound sample on a layer or group and return its layer/sample handle.
      *
@@ -645,7 +645,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sample handle on the layer or group
      */
-    async createSample(optionsOrPath?: CreateSampleOptions | Layer | string, time?: number | string, volume?: number | null, layer?: Layer | OsbLayer | string | number | null): Promise<Sample> {
+    createSample(optionsOrPath?: CreateSampleOptions | Layer | string, time?: number | string, volume?: number | null, layer?: Layer | OsbLayer | string | number | null): Sample {
         const firstValue = optionsOrPath as unknown;
         let options: CreateSampleOptions;
         if (typeof firstValue === 'object' && firstValue !== null && 'handle' in firstValue && !('path' in firstValue)) {
@@ -655,7 +655,7 @@ export abstract class Layer implements Disposable {
         } else {
             options = isCreateSampleOptions(firstValue) ? firstValue : ({ path: firstValue, time: time as number, volume: volume as number | null, layer: layer as Layer | OsbLayer | string | null } as CreateSampleOptions);
         }
-        const handle = await this.api.createSample((() => {
+        const handle = this.api.createSample((() => {
             const layerValue = (options as CreateSampleOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as CreateSampleOptions;
@@ -675,7 +675,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sprite handle on the layer or group
      */
-    async createSprite(layer: Layer | OsbLayer | string, path: string, origin: OsbOrigin): Promise<Sprite>;
+    createSprite(layer: Layer | OsbLayer | string, path: string, origin: OsbOrigin): Sprite;
     /**
      * Create a sprite on a layer or group and return its layer/sprite handle.
      *
@@ -686,7 +686,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sprite handle on the layer or group
      */
-    async createSprite(layer: Layer | OsbLayer | string, path: string, origin: OsbOrigin, position: Vector2 | null): Promise<Sprite>;
+    createSprite(layer: Layer | OsbLayer | string, path: string, origin: OsbOrigin, position: Vector2 | null): Sprite;
     /**
      * Create a sprite on a layer or group and return its layer/sprite handle.
      *
@@ -695,7 +695,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sprite handle on the layer or group
      */
-    async createSprite(path: string, origin: OsbOrigin): Promise<Sprite>;
+    createSprite(path: string, origin: OsbOrigin): Sprite;
     /**
      * Create a sprite on a layer or group and return its layer/sprite handle.
      *
@@ -705,7 +705,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sprite handle on the layer or group
      */
-    async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null): Promise<Sprite>;
+    createSprite(path: string, origin: OsbOrigin, position: Vector2 | null): Sprite;
     /**
      * Create a sprite on a layer or group and return its layer/sprite handle.
      *
@@ -716,7 +716,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sprite handle on the layer or group
      */
-    async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null, layer: Layer | OsbLayer | string | null): Promise<Sprite>;
+    createSprite(path: string, origin: OsbOrigin, position: Vector2 | null, layer: Layer | OsbLayer | string | null): Sprite;
     /**
      * Create a sprite on a layer or group and return its layer/sprite handle.
      *
@@ -724,7 +724,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sprite handle on the layer or group
      */
-    async createSprite(options: CreateSpriteOptions): Promise<Sprite>;
+    createSprite(options: CreateSpriteOptions): Sprite;
     /**
      * Create a sprite on a layer or group and return its layer/sprite handle.
      *
@@ -732,7 +732,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The new sprite handle on the layer or group
      */
-    async createSprite(optionsOrPath?: CreateSpriteOptions | Layer | string, origin?: OsbOrigin | string, position?: Vector2 | string | null, layer?: Layer | OsbLayer | string | Vector2 | null): Promise<Sprite> {
+    createSprite(optionsOrPath?: CreateSpriteOptions | Layer | string, origin?: OsbOrigin | string, position?: Vector2 | string | null, layer?: Layer | OsbLayer | string | Vector2 | null): Sprite {
         const firstValue = optionsOrPath as unknown;
         let options: CreateSpriteOptions;
         if (typeof firstValue === 'object' && firstValue !== null && 'handle' in firstValue && !('path' in firstValue)) {
@@ -742,7 +742,7 @@ export abstract class Layer implements Disposable {
         } else {
             options = isCreateSpriteOptions(firstValue) ? firstValue : ({ path: firstValue, origin: origin as OsbOrigin, position: position as Vector2 | null, layer: layer as Layer | OsbLayer | string | null } as CreateSpriteOptions);
         }
-        const handle = await this.api.createSprite((() => {
+        const handle = this.api.createSprite((() => {
             const layerValue = (options as CreateSpriteOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as CreateSpriteOptions;
@@ -760,7 +760,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string): Promise<Group>;
+    createText(text: string): Group;
     /**
      * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
@@ -769,7 +769,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string, position: Vector2): Promise<Group>;
+    createText(text: string, position: Vector2): Group;
     /**
      * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
@@ -779,7 +779,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string, position: Vector2, unit: TextUnit): Promise<Group>;
+    createText(text: string, position: Vector2, unit: TextUnit): Group;
     /**
      * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
@@ -790,7 +790,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle): Promise<Group>;
+    createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle): Group;
     /**
      * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
@@ -802,7 +802,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle, options?: Omit<LayerTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Promise<Group>;
+    createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle, options?: Omit<LayerTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Group;
     /**
      * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
@@ -810,7 +810,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(options: LayerTextCreateOptions): Promise<Group>;
+    createText(options: LayerTextCreateOptions): Group;
     /**
      * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
@@ -818,7 +818,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(...args: unknown[]): Promise<Group> {
+    createText(...args: unknown[]): Group {
         const options: LayerTextCreateOptions =
             args.length === 1 && isLayerTextCreateOptions(args[0])
             ? args[0]
@@ -835,7 +835,7 @@ export abstract class Layer implements Disposable {
             : (() => {
                   throw new TypeError(`createText: unsupported arguments`);
               })();
-        const handle = await this.api.createText({ layer: this.handle, ...options });
+        const handle = this.api.createText({ layer: this.handle, ...options });
         return this.createGroupClient(handle.layer ?? this.handle);
     }
 
@@ -844,8 +844,8 @@ export abstract class Layer implements Disposable {
      *
      * @returns The remaining top-level layer count
      */
-    async discard(): Promise<number> {
-        return (await this.api.discard({ layer: this.handle })).layerCount;
+    discard(): number {
+        return this.api.discard({ layer: this.handle }).layerCount;
     }
 
     /**
@@ -855,8 +855,8 @@ export abstract class Layer implements Disposable {
      *
      * @returns Whether the sprite was discarded
      */
-    async discardSprite(sprite: number): Promise<boolean> {
-        return (await this.api.discardSprite({ layer: this.handle, sprite })).value;
+    discardSprite(sprite: number): boolean {
+        return this.api.discardSprite({ layer: this.handle, sprite }).value;
     }
 
     /**
@@ -864,8 +864,8 @@ export abstract class Layer implements Disposable {
      *
      * @returns The number of sprites removed
      */
-    async flush(): Promise<number> {
-        return (await this.api.flush({ layer: this.handle })).removed;
+    flush(): number {
+        return this.api.flush({ layer: this.handle }).removed;
     }
 
     /**
@@ -875,7 +875,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The animation handle
      */
-    async getAnimation(index: number): Promise<Animation>;
+    getAnimation(index: number): Animation;
     /**
      * Look up a animation on the layer by index.
      *
@@ -883,7 +883,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The animation handle
      */
-    async getAnimation(options: LayerObjectOptions): Promise<Animation>;
+    getAnimation(options: LayerObjectOptions): Animation;
     /**
      * Look up a animation on the layer by index.
      *
@@ -891,7 +891,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The animation handle
      */
-    async getAnimation(...args: unknown[]): Promise<Animation> {
+    getAnimation(...args: unknown[]): Animation {
         const options: LayerObjectOptions =
             args.length === 1 && isLayerObjectOptions(args[0])
             ? args[0]
@@ -900,7 +900,7 @@ export abstract class Layer implements Disposable {
             : (() => {
                   throw new TypeError(`getAnimation: unsupported arguments`);
               })();
-        const handle = await this.api.getAnimation({ layer: this.handle, ...options });
+        const handle = this.api.getAnimation({ layer: this.handle, ...options });
         return this.createAnimationClient(handle.layer ?? this.handle, handle.sprite ?? 0);
     }
 
@@ -911,7 +911,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The sample handle
      */
-    async getSample(index: number): Promise<Sample>;
+    getSample(index: number): Sample;
     /**
      * Look up a sample on the layer by index.
      *
@@ -919,7 +919,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The sample handle
      */
-    async getSample(options: LayerObjectOptions): Promise<Sample>;
+    getSample(options: LayerObjectOptions): Sample;
     /**
      * Look up a sample on the layer by index.
      *
@@ -927,7 +927,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The sample handle
      */
-    async getSample(...args: unknown[]): Promise<Sample> {
+    getSample(...args: unknown[]): Sample {
         const options: LayerObjectOptions =
             args.length === 1 && isLayerObjectOptions(args[0])
             ? args[0]
@@ -936,7 +936,7 @@ export abstract class Layer implements Disposable {
             : (() => {
                   throw new TypeError(`getSample: unsupported arguments`);
               })();
-        const handle = await this.api.getSample({ layer: this.handle, ...options });
+        const handle = this.api.getSample({ layer: this.handle, ...options });
         return this.createSampleClient(handle.layer ?? this.handle, handle.sample ?? 0);
     }
 
@@ -947,7 +947,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The sprite handle
      */
-    async getSprite(index: number): Promise<Sprite>;
+    getSprite(index: number): Sprite;
     /**
      * Look up a sprite (animations excluded) on the layer by index.
      *
@@ -955,7 +955,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The sprite handle
      */
-    async getSprite(options: LayerObjectOptions): Promise<Sprite>;
+    getSprite(options: LayerObjectOptions): Sprite;
     /**
      * Look up a sprite (animations excluded) on the layer by index.
      *
@@ -963,7 +963,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The sprite handle
      */
-    async getSprite(...args: unknown[]): Promise<Sprite> {
+    getSprite(...args: unknown[]): Sprite {
         const options: LayerObjectOptions =
             args.length === 1 && isLayerObjectOptions(args[0])
             ? args[0]
@@ -972,7 +972,7 @@ export abstract class Layer implements Disposable {
             : (() => {
                   throw new TypeError(`getSprite: unsupported arguments`);
               })();
-        const handle = await this.api.getSprite({ layer: this.handle, ...options });
+        const handle = this.api.getSprite({ layer: this.handle, ...options });
         return this.createSpriteClient(handle.layer ?? this.handle, handle.sprite ?? 0);
     }
 
@@ -981,7 +981,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group's indexes and bounds
      */
-    async indexes(): Promise<GroupIndexesResult> {
+    indexes(): GroupIndexesResult {
         return this.api.indexes({ layer: this.handle });
     }
 
@@ -990,8 +990,8 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group was moved to draw below its siblings
      */
-    async moveToBottom(): Promise<void> {
-        await this.api.moveToBottom({ layer: this.handle });
+    moveToBottom(): void {
+        this.api.moveToBottom({ layer: this.handle });
     }
 
     /**
@@ -999,8 +999,8 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group was moved to draw above its siblings
      */
-    async moveToTop(): Promise<void> {
-        await this.api.moveToTop({ layer: this.handle });
+    moveToTop(): void {
+        this.api.moveToTop({ layer: this.handle });
     }
 
     /**
@@ -1010,7 +1010,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group reverse-depth flag was updated
      */
-    async reverseDepth(value: boolean): Promise<void>;
+    reverseDepth(value: boolean): void;
     /**
      * Set whether the layer or group emits its children in reverse depth order.
      *
@@ -1018,7 +1018,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group reverse-depth flag was updated
      */
-    async reverseDepth(options: GroupReverseDepthOptions): Promise<void>;
+    reverseDepth(options: GroupReverseDepthOptions): void;
     /**
      * Set whether the layer or group emits its children in reverse depth order.
      *
@@ -1026,7 +1026,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group reverse-depth flag was updated
      */
-    async reverseDepth(...args: unknown[]): Promise<void> {
+    reverseDepth(...args: unknown[]): void {
         const options: GroupReverseDepthOptions =
             args.length === 1 && isGroupReverseDepthOptions(args[0])
             ? args[0]
@@ -1035,7 +1035,7 @@ export abstract class Layer implements Disposable {
             : (() => {
                   throw new TypeError(`reverseDepth: unsupported arguments`);
               })();
-        await this.api.reverseDepth({ layer: this.handle, ...options });
+        this.api.reverseDepth({ layer: this.handle, ...options });
     }
 
     /**
@@ -1043,7 +1043,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group's sound samples
      */
-    async samples(): Promise<SamplesResult> {
+    samples(): SamplesResult {
         return this.api.samples({ layer: this.handle });
     }
 
@@ -1052,7 +1052,7 @@ export abstract class Layer implements Disposable {
      *
      * @returns The layer or group's sprites
      */
-    async sprites(): Promise<SpritesResult> {
+    sprites(): SpritesResult {
         return this.api.sprites({ layer: this.handle });
     }
 }

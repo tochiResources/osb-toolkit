@@ -29,8 +29,9 @@ export interface AeCryptomatte {
     selection?: string;
 }
 
+
 /**
- * Check if a given object implements the AeCryptomatte interface.
+ * Type guard that checks whether `value` matches `AeCryptomatte`.
  */
 export function instanceOfAeCryptomatte(value: object): value is AeCryptomatte {
     return true;

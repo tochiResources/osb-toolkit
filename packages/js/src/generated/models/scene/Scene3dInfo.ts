@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { Object3dInfo as ParentModel } from '../storyboard/Object3dInfo';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -47,11 +48,7 @@ import {
  * @export
  * @interface Scene3dInfo
  */
-export interface Scene3dInfo extends Object3dInfo {
-    /**
-     * The object's zero-based index among its siblings.
-     */
-    readonly index: number;
+export interface Scene3dInfo extends ParentModel {
     /**
      * The root node information.
      */
@@ -72,8 +69,9 @@ export interface Scene3dInfo extends Object3dInfo {
 
 
 
+
 /**
- * Check if a given object implements the Scene3dInfo interface.
+ * Type guard that checks whether `value` matches `Scene3dInfo`.
  */
 export function instanceOfScene3dInfo(value: object): value is Scene3dInfo {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -127,12 +125,12 @@ export function Scene3dInfoToJSONTyped(value?: Scene3dInfo | null, ignoreDiscrim
     }
 
     return {
-        'index': value['index'],
         
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object3dInfoToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
+        'index': value['index'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],

@@ -69,8 +69,9 @@ export interface AeBakeFilter {
     includeOsbLayers?: Array<string>;
 }
 
+
 /**
- * Check if a given object implements the AeBakeFilter interface.
+ * Type guard that checks whether `value` matches `AeBakeFilter`.
  */
 export function instanceOfAeBakeFilter(value: object): value is AeBakeFilter {
     return true;

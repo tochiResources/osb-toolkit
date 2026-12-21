@@ -33,8 +33,9 @@ export interface ExtractAudioRequest {
     output: string;
 }
 
+
 /**
- * Check if a given object implements the ExtractAudioRequest interface.
+ * Type guard that checks whether `value` matches `ExtractAudioRequest`.
  */
 export function instanceOfExtractAudioRequest(value: object): value is ExtractAudioRequest {
     if (!('input' in value) || value['input'] === undefined) return false;

@@ -38,8 +38,9 @@ export interface ImageGradientMap {
     white: ImageColor;
 }
 
+
 /**
- * Check if a given object implements the ImageGradientMap interface.
+ * Type guard that checks whether `value` matches `ImageGradientMap`.
  */
 export function instanceOfImageGradientMap(value: object): value is ImageGradientMap {
     if (!('black' in value) || value['black'] === undefined) return false;

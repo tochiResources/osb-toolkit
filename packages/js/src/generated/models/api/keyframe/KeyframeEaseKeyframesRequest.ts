@@ -72,8 +72,9 @@ export interface KeyframeEaseKeyframesRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeEaseKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeEaseKeyframesRequest`.
  */
 export function instanceOfKeyframeEaseKeyframesRequest(value: object): value is KeyframeEaseKeyframesRequest {
     if (!('easing' in value) || value['easing'] === undefined) return false;

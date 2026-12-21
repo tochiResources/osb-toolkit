@@ -44,8 +44,9 @@ export interface MaskSpriteResult {
     sprite: StoryboardSprite;
 }
 
+
 /**
- * Check if a given object implements the MaskSpriteResult interface.
+ * Type guard that checks whether `value` matches `MaskSpriteResult`.
  */
 export function instanceOfMaskSpriteResult(value: object): value is MaskSpriteResult {
     if (!('report' in value) || value['report'] === undefined) return false;

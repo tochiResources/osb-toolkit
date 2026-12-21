@@ -41,8 +41,9 @@ export interface AeWriteDocumentRequest {
     path?: string | null;
 }
 
+
 /**
- * Check if a given object implements the AeWriteDocumentRequest interface.
+ * Type guard that checks whether `value` matches `AeWriteDocumentRequest`.
  */
 export function instanceOfAeWriteDocumentRequest(value: object): value is AeWriteDocumentRequest {
     if (!('document' in value) || value['document'] === undefined) return false;

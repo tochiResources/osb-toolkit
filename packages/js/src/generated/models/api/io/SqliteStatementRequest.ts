@@ -36,8 +36,9 @@ export interface SqliteStatementRequest {
     sql: string;
 }
 
+
 /**
- * Check if a given object implements the SqliteStatementRequest interface.
+ * Type guard that checks whether `value` matches `SqliteStatementRequest`.
  */
 export function instanceOfSqliteStatementRequest(value: object): value is SqliteStatementRequest {
     if (!('handle' in value) || value['handle'] === undefined) return false;

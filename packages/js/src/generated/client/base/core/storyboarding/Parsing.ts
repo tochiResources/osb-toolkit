@@ -28,7 +28,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static async parseGltf(bytes: number[]): Promise<Node3d>;
+    static parseGltf(bytes: number[]): Node3d;
     /**
      * Parse a glTF binary or text mesh into a 3D mesh node.
      *
@@ -37,7 +37,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static async parseGltf(bytes: number[], options?: Omit<ParseBytesOptions, 'bytes'>): Promise<Node3d>;
+    static parseGltf(bytes: number[], options?: Omit<ParseBytesOptions, 'bytes'>): Node3d;
     /**
      * Parse a glTF binary or text mesh into a 3D mesh node.
      *
@@ -45,7 +45,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static async parseGltf(options: ParseBytesOptions): Promise<Node3d>;
+    static parseGltf(options: ParseBytesOptions): Node3d;
     /**
      * Parse a glTF binary or text mesh into a 3D mesh node.
      *
@@ -53,7 +53,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static async parseGltf(...args: unknown[]): Promise<Node3d> {
+    static parseGltf(...args: unknown[]): Node3d {
         const options: ParseBytesOptions =
             args.length === 1 && isParseBytesOptions(args[0])
             ? args[0]
@@ -74,7 +74,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static async parseObj(text: string): Promise<Node3d>;
+    static parseObj(text: string): Node3d;
     /**
      * Parse Wavefront OBJ text into a 3D mesh node.
      *
@@ -83,7 +83,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static async parseObj(text: string, options?: Omit<ParseObjOptions, 'text'>): Promise<Node3d>;
+    static parseObj(text: string, options?: Omit<ParseObjOptions, 'text'>): Node3d;
     /**
      * Parse Wavefront OBJ text into a 3D mesh node.
      *
@@ -91,7 +91,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static async parseObj(options: ParseObjOptions): Promise<Node3d>;
+    static parseObj(options: ParseObjOptions): Node3d;
     /**
      * Parse Wavefront OBJ text into a 3D mesh node.
      *
@@ -99,7 +99,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static async parseObj(...args: unknown[]): Promise<Node3d> {
+    static parseObj(...args: unknown[]): Node3d {
         const options: ParseObjOptions =
             args.length === 1 && isParseObjOptions(args[0])
             ? args[0]
@@ -120,7 +120,7 @@ export abstract class Parsing {
      *
      * @returns The storyboard summary
      */
-    static async parseOsb(text: string): Promise<ParseOsbResult>;
+    static parseOsb(text: string): ParseOsbResult;
     /**
      * Parse .osb storyboard text into a sprite-count summary.
      *
@@ -128,7 +128,7 @@ export abstract class Parsing {
      *
      * @returns The storyboard summary
      */
-    static async parseOsb(options: TextRequestOptions): Promise<ParseOsbResult>;
+    static parseOsb(options: TextRequestOptions): ParseOsbResult;
     /**
      * Parse .osb storyboard text into a sprite-count summary.
      *
@@ -136,7 +136,7 @@ export abstract class Parsing {
      *
      * @returns The storyboard summary
      */
-    static async parseOsb(...args: unknown[]): Promise<ParseOsbResult> {
+    static parseOsb(...args: unknown[]): ParseOsbResult {
         const options: TextRequestOptions =
             args.length === 1 && isTextRequestOptions(args[0])
             ? args[0]
@@ -155,7 +155,7 @@ export abstract class Parsing {
      *
      * @returns The parsed beatmap
      */
-    static async parseOsu(text: string): Promise<Beatmap>;
+    static parseOsu(text: string): Beatmap;
     /**
      * Parse .osu beatmap text into the typed beatmap model.
      *
@@ -163,7 +163,7 @@ export abstract class Parsing {
      *
      * @returns The parsed beatmap
      */
-    static async parseOsu(options: TextRequestOptions): Promise<Beatmap>;
+    static parseOsu(options: TextRequestOptions): Beatmap;
     /**
      * Parse .osu beatmap text into the typed beatmap model.
      *
@@ -171,7 +171,7 @@ export abstract class Parsing {
      *
      * @returns The parsed beatmap
      */
-    static async parseOsu(...args: unknown[]): Promise<Beatmap> {
+    static parseOsu(...args: unknown[]): Beatmap {
         const options: TextRequestOptions =
             args.length === 1 && isTextRequestOptions(args[0])
             ? args[0]
@@ -190,7 +190,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static async parseStl(bytes: number[]): Promise<Node3d>;
+    static parseStl(bytes: number[]): Node3d;
     /**
      * Parse binary or text STL mesh data into a 3D mesh node.
      *
@@ -199,7 +199,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static async parseStl(bytes: number[], options?: Omit<ParseBytesOptions, 'bytes'>): Promise<Node3d>;
+    static parseStl(bytes: number[], options?: Omit<ParseBytesOptions, 'bytes'>): Node3d;
     /**
      * Parse binary or text STL mesh data into a 3D mesh node.
      *
@@ -207,7 +207,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static async parseStl(options: ParseBytesOptions): Promise<Node3d>;
+    static parseStl(options: ParseBytesOptions): Node3d;
     /**
      * Parse binary or text STL mesh data into a 3D mesh node.
      *
@@ -215,7 +215,7 @@ export abstract class Parsing {
      *
      * @returns The parsed mesh node
      */
-    static async parseStl(...args: unknown[]): Promise<Node3d> {
+    static parseStl(...args: unknown[]): Node3d {
         const options: ParseBytesOptions =
             args.length === 1 && isParseBytesOptions(args[0])
             ? args[0]
@@ -236,7 +236,7 @@ export abstract class Parsing {
      *
      * @returns The parsed storyboard
      */
-    static async parseStoryboard(text: string): Promise<Storyboard>;
+    static parseStoryboard(text: string): Storyboard;
     /**
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
      *
@@ -244,7 +244,7 @@ export abstract class Parsing {
      *
      * @returns The parsed storyboard
      */
-    static async parseStoryboard(options: TextRequestOptions): Promise<Storyboard>;
+    static parseStoryboard(options: TextRequestOptions): Storyboard;
     /**
      * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
      *
@@ -252,7 +252,7 @@ export abstract class Parsing {
      *
      * @returns The parsed storyboard
      */
-    static async parseStoryboard(...args: unknown[]): Promise<Storyboard> {
+    static parseStoryboard(...args: unknown[]): Storyboard {
         const options: TextRequestOptions =
             args.length === 1 && isTextRequestOptions(args[0])
             ? args[0]

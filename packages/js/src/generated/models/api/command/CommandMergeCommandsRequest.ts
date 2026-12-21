@@ -37,8 +37,9 @@ export interface CommandMergeCommandsRequest {
     tolerance?: number | null;
 }
 
+
 /**
- * Check if a given object implements the CommandMergeCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandMergeCommandsRequest`.
  */
 export function instanceOfCommandMergeCommandsRequest(value: object): value is CommandMergeCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

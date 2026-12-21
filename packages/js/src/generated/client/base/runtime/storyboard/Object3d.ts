@@ -49,7 +49,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns The sampled 3D object state
      */
-    async stateAt(time: number): Promise<Object3dState>;
+    stateAt(time: number): Object3dState;
     /**
      * Sample a 3D object node's world transform, opacity and depth state at a time.
      *
@@ -57,7 +57,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns The sampled 3D object state
      */
-    async stateAt(options: Object3dStateOptions): Promise<Object3dState>;
+    stateAt(options: Object3dStateOptions): Object3dState;
     /**
      * Sample a 3D object node's world transform, opacity and depth state at a time.
      *
@@ -65,7 +65,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns The sampled 3D object state
      */
-    async stateAt(...args: unknown[]): Promise<Object3dState> {
+    stateAt(...args: unknown[]): Object3dState {
         const options: Object3dStateOptions =
             args.length === 1 && isObject3dStateOptions(args[0])
             ? args[0]
@@ -84,7 +84,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Append a child object to a 3D parent object and return the updated object.
      */
-    async addChild(child: Node3dChild): Promise<Object3dRuntime>;
+    addChild(child: Node3dChild): Object3dRuntime;
     /**
      * Append a child object to a 3D parent object and return the updated object.
      *
@@ -92,7 +92,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Append a child object to a 3D parent object and return the updated object.
      */
-    async addChild(options: Object3dAddChildOptions): Promise<Object3dRuntime>;
+    addChild(options: Object3dAddChildOptions): Object3dRuntime;
     /**
      * Append a child object to a 3D parent object and return the updated object.
      *
@@ -100,7 +100,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Append a child object to a 3D parent object and return the updated object.
      */
-    async addChild(...args: unknown[]): Promise<Object3dRuntime> {
+    addChild(...args: unknown[]): Object3dRuntime {
         const options: Object3dAddChildOptions =
             args.length === 1 && isObject3dAddChildOptions(args[0])
             ? args[0]
@@ -109,7 +109,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`addChild: unsupported arguments`);
               })();
-        const value = await new Object3dAPI(this.configuration).addChild({ ...options, object: this.value } as Parameters<Object3dAPI['addChild']>[0]);
+        const value = new Object3dAPI(this.configuration).addChild({ ...options, object: this.value } as Parameters<Object3dAPI['addChild']>[0]);
         return this.createValueClient('Object3d', value) as Object3dRuntime;
     }
 
@@ -120,7 +120,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Append several children to a 3D parent object and return the updated object.
      */
-    async addChildren(children: Node3dChild[]): Promise<Object3dRuntime>;
+    addChildren(children: Node3dChild[]): Object3dRuntime;
     /**
      * Append several children to a 3D parent object and return the updated object.
      *
@@ -128,7 +128,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Append several children to a 3D parent object and return the updated object.
      */
-    async addChildren(options: Object3dAddChildrenOptions): Promise<Object3dRuntime>;
+    addChildren(options: Object3dAddChildrenOptions): Object3dRuntime;
     /**
      * Append several children to a 3D parent object and return the updated object.
      *
@@ -136,7 +136,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Append several children to a 3D parent object and return the updated object.
      */
-    async addChildren(...args: unknown[]): Promise<Object3dRuntime> {
+    addChildren(...args: unknown[]): Object3dRuntime {
         const options: Object3dAddChildrenOptions =
             args.length === 1 && isObject3dAddChildrenOptions(args[0])
             ? args[0]
@@ -145,7 +145,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`addChildren: unsupported arguments`);
               })();
-        const value = await new Object3dAPI(this.configuration).addChildren({ ...options, object: this.value } as Parameters<Object3dAPI['addChildren']>[0]);
+        const value = new Object3dAPI(this.configuration).addChildren({ ...options, object: this.value } as Parameters<Object3dAPI['addChildren']>[0]);
         return this.createValueClient('Object3d', value) as Object3dRuntime;
     }
 
@@ -156,7 +156,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local anchor at a time.
      */
-    async anchorAt(time: number): Promise<Vector3>;
+    anchorAt(time: number): Vector3;
     /**
      * Sample the 2D (3D) object's local anchor at a time.
      *
@@ -164,7 +164,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local anchor at a time.
      */
-    async anchorAt(options: Object3dTimeOptions): Promise<Vector3>;
+    anchorAt(options: Object3dTimeOptions): Vector3;
     /**
      * Sample the 2D (3D) object's local anchor at a time.
      *
@@ -172,7 +172,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local anchor at a time.
      */
-    async anchorAt(...args: unknown[]): Promise<Vector3> {
+    anchorAt(...args: unknown[]): Vector3 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -181,7 +181,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`anchorAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).anchorAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorAt']>[0])).value;
+        return new Object3dAPI(this.configuration).anchorAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorAt']>[0]).value;
     }
 
     /**
@@ -191,7 +191,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local X anchor at a time.
      */
-    async anchorXAt(time: number): Promise<number>;
+    anchorXAt(time: number): number;
     /**
      * Sample the 3D object's local X anchor at a time.
      *
@@ -199,7 +199,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local X anchor at a time.
      */
-    async anchorXAt(options: Object3dTimeOptions): Promise<number>;
+    anchorXAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3D object's local X anchor at a time.
      *
@@ -207,7 +207,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local X anchor at a time.
      */
-    async anchorXAt(...args: unknown[]): Promise<number> {
+    anchorXAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -216,7 +216,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`anchorXAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).anchorXAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorXAt']>[0])).value;
+        return new Object3dAPI(this.configuration).anchorXAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorXAt']>[0]).value;
     }
 
     /**
@@ -226,7 +226,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Y anchor at a time.
      */
-    async anchorYAt(time: number): Promise<number>;
+    anchorYAt(time: number): number;
     /**
      * Sample the 3D object's local Y anchor at a time.
      *
@@ -234,7 +234,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Y anchor at a time.
      */
-    async anchorYAt(options: Object3dTimeOptions): Promise<number>;
+    anchorYAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3D object's local Y anchor at a time.
      *
@@ -242,7 +242,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Y anchor at a time.
      */
-    async anchorYAt(...args: unknown[]): Promise<number> {
+    anchorYAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -251,7 +251,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`anchorYAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).anchorYAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorYAt']>[0])).value;
+        return new Object3dAPI(this.configuration).anchorYAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorYAt']>[0]).value;
     }
 
     /**
@@ -261,7 +261,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Z anchor at a time.
      */
-    async anchorZAt(time: number): Promise<number>;
+    anchorZAt(time: number): number;
     /**
      * Sample the 3D object's local Z anchor at a time.
      *
@@ -269,7 +269,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Z anchor at a time.
      */
-    async anchorZAt(options: Object3dTimeOptions): Promise<number>;
+    anchorZAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3D object's local Z anchor at a time.
      *
@@ -277,7 +277,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Z anchor at a time.
      */
-    async anchorZAt(...args: unknown[]): Promise<number> {
+    anchorZAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -286,7 +286,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`anchorZAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).anchorZAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorZAt']>[0])).value;
+        return new Object3dAPI(this.configuration).anchorZAt({ ...options, object: this.value } as Parameters<Object3dAPI['anchorZAt']>[0]).value;
     }
 
     /**
@@ -297,7 +297,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply a color command to the 2D (3D) object and its descendants.
      */
-    async color(time: number, color: Color4 | null): Promise<void>;
+    color(time: number, color: Color4 | null): void;
     /**
      * Apply a color command to the 2D (3D) object and its descendants.
      *
@@ -308,7 +308,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply a color command to the 2D (3D) object and its descendants.
      */
-    async color(startTime: number, endTime: number, startColor: Color4 | null, endColor: Color4 | null): Promise<void>;
+    color(startTime: number, endTime: number, startColor: Color4 | null, endColor: Color4 | null): void;
     /**
      * Apply a color command to the 2D (3D) object and its descendants.
      *
@@ -320,7 +320,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply a color command to the 2D (3D) object and its descendants.
      */
-    async color(easing: CommandEasing, startTime: number, endTime: number, startColor: Color4 | null, endColor: Color4 | null): Promise<void>;
+    color(easing: CommandEasing, startTime: number, endTime: number, startColor: Color4 | null, endColor: Color4 | null): void;
     /**
      * Apply a color command to the 2D (3D) object and its descendants.
      *
@@ -328,7 +328,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply a color command to the 2D (3D) object and its descendants.
      */
-    async color(options: Object3dColorOptions): Promise<void>;
+    color(options: Object3dColorOptions): void;
     /**
      * Apply a color command to the 2D (3D) object and its descendants.
      *
@@ -336,7 +336,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply a color command to the 2D (3D) object and its descendants.
      */
-    async color(...args: unknown[]): Promise<void> {
+    color(...args: unknown[]): void {
         const options: Object3dColorOptions =
             args.length === 1 && isObject3dColorOptions(args[0])
             ? args[0]
@@ -349,7 +349,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`color: unsupported arguments`);
               })();
-        await new Object3dAPI(this.configuration).color({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['color']>[0]), object: this.value } as Parameters<Object3dAPI['color']>[0]);
+        new Object3dAPI(this.configuration).color({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['color']>[0]), object: this.value } as Parameters<Object3dAPI['color']>[0]);
     }
 
     /**
@@ -359,7 +359,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's color at a time.
      */
-    async colorAt(time: number): Promise<Color4>;
+    colorAt(time: number): Color4;
     /**
      * Sample the 2D (3D) object's color at a time.
      *
@@ -367,7 +367,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's color at a time.
      */
-    async colorAt(options: Object3dTimeOptions): Promise<Color4>;
+    colorAt(options: Object3dTimeOptions): Color4;
     /**
      * Sample the 2D (3D) object's color at a time.
      *
@@ -375,7 +375,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's color at a time.
      */
-    async colorAt(...args: unknown[]): Promise<Color4> {
+    colorAt(...args: unknown[]): Color4 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -384,7 +384,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`colorAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).colorAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorAt']>[0])).value;
+        return new Object3dAPI(this.configuration).colorAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorAt']>[0]).value;
     }
 
     /**
@@ -394,7 +394,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
      */
-    async colorEasingAt(time: number): Promise<number>;
+    colorEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
      *
@@ -402,7 +402,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
      */
-    async colorEasingAt(options: Object3dTimeOptions): Promise<number>;
+    colorEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
      *
@@ -410,7 +410,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
      */
-    async colorEasingAt(...args: unknown[]): Promise<number> {
+    colorEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -419,7 +419,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`colorEasingAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).colorEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorEasingAt']>[0])).value;
+        return new Object3dAPI(this.configuration).colorEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorEasingAt']>[0]).value;
     }
 
     /**
@@ -430,7 +430,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
      */
-    async colorHsb(time: number, color: Color4 | null): Promise<void>;
+    colorHsb(time: number, color: Color4 | null): void;
     /**
      * Apply a color-HSB command to the 2D (3D) object and its descendants.
      *
@@ -441,7 +441,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
      */
-    async colorHsb(startTime: number, endTime: number, startColor: Color4 | null, endColor: Color4 | null): Promise<void>;
+    colorHsb(startTime: number, endTime: number, startColor: Color4 | null, endColor: Color4 | null): void;
     /**
      * Apply a color-HSB command to the 2D (3D) object and its descendants.
      *
@@ -453,7 +453,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
      */
-    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, startColor: Color4 | null, endColor: Color4 | null): Promise<void>;
+    colorHsb(easing: CommandEasing, startTime: number, endTime: number, startColor: Color4 | null, endColor: Color4 | null): void;
     /**
      * Apply a color-HSB command to the 2D (3D) object and its descendants.
      *
@@ -461,7 +461,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
      */
-    async colorHsb(options: Object3dColorOptions): Promise<void>;
+    colorHsb(options: Object3dColorOptions): void;
     /**
      * Apply a color-HSB command to the 2D (3D) object and its descendants.
      *
@@ -469,7 +469,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply a color-HSB command to the 2D (3D) object and its descendants.
      */
-    async colorHsb(...args: unknown[]): Promise<void> {
+    colorHsb(...args: unknown[]): void {
         const options: Object3dColorOptions =
             args.length === 1 && isObject3dColorOptions(args[0])
             ? args[0]
@@ -482,7 +482,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`colorHsb: unsupported arguments`);
               })();
-        await new Object3dAPI(this.configuration).colorHsb({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['colorHsb']>[0]), object: this.value } as Parameters<Object3dAPI['colorHsb']>[0]);
+        new Object3dAPI(this.configuration).colorHsb({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['colorHsb']>[0]), object: this.value } as Parameters<Object3dAPI['colorHsb']>[0]);
     }
 
     /**
@@ -492,7 +492,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's color-HSB value at a time.
      */
-    async colorHsbAt(time: number): Promise<Color4>;
+    colorHsbAt(time: number): Color4;
     /**
      * Sample the 2D (3D) object's color-HSB value at a time.
      *
@@ -500,7 +500,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's color-HSB value at a time.
      */
-    async colorHsbAt(options: Object3dTimeOptions): Promise<Color4>;
+    colorHsbAt(options: Object3dTimeOptions): Color4;
     /**
      * Sample the 2D (3D) object's color-HSB value at a time.
      *
@@ -508,7 +508,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's color-HSB value at a time.
      */
-    async colorHsbAt(...args: unknown[]): Promise<Color4> {
+    colorHsbAt(...args: unknown[]): Color4 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -517,7 +517,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`colorHsbAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).colorHsbAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorHsbAt']>[0])).value;
+        return new Object3dAPI(this.configuration).colorHsbAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorHsbAt']>[0]).value;
     }
 
     /**
@@ -527,7 +527,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
      */
-    async colorHsbEasingAt(time: number): Promise<number>;
+    colorHsbEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
      *
@@ -535,7 +535,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
      */
-    async colorHsbEasingAt(options: Object3dTimeOptions): Promise<number>;
+    colorHsbEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
      *
@@ -543,7 +543,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
      */
-    async colorHsbEasingAt(...args: unknown[]): Promise<number> {
+    colorHsbEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -552,7 +552,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`colorHsbEasingAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).colorHsbEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorHsbEasingAt']>[0])).value;
+        return new Object3dAPI(this.configuration).colorHsbEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['colorHsbEasingAt']>[0]).value;
     }
 
     /**
@@ -560,7 +560,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
-    async configure(options: Object3dConfigureOptions): Promise<Object3dInfo> {
+    configure(options: Object3dConfigureOptions): Object3dInfo {
         return new Object3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Object3dAPI['configure']>[0]);
     }
 
@@ -572,7 +572,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
      */
-    async fade(time: number, fade: number | null): Promise<void>;
+    fade(time: number, fade: number | null): void;
     /**
      * Apply an opacity fade command to the 2D (3D) object and its descendants.
      *
@@ -583,7 +583,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
      */
-    async fade(startTime: number, endTime: number, startFade: number | null, endFade: number | null): Promise<void>;
+    fade(startTime: number, endTime: number, startFade: number | null, endFade: number | null): void;
     /**
      * Apply an opacity fade command to the 2D (3D) object and its descendants.
      *
@@ -595,7 +595,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
      */
-    async fade(easing: CommandEasing, startTime: number, endTime: number, startFade: number | null, endFade: number | null): Promise<void>;
+    fade(easing: CommandEasing, startTime: number, endTime: number, startFade: number | null, endFade: number | null): void;
     /**
      * Apply an opacity fade command to the 2D (3D) object and its descendants.
      *
@@ -603,7 +603,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
      */
-    async fade(options: Object3dFadeOptions): Promise<void>;
+    fade(options: Object3dFadeOptions): void;
     /**
      * Apply an opacity fade command to the 2D (3D) object and its descendants.
      *
@@ -611,7 +611,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Apply an opacity fade command to the 2D (3D) object and its descendants.
      */
-    async fade(...args: unknown[]): Promise<void> {
+    fade(...args: unknown[]): void {
         const options: Object3dFadeOptions =
             args.length === 1 && isObject3dFadeOptions(args[0])
             ? args[0]
@@ -624,7 +624,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`fade: unsupported arguments`);
               })();
-        await new Object3dAPI(this.configuration).fade({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['fade']>[0]), object: this.value } as Parameters<Object3dAPI['fade']>[0]);
+        new Object3dAPI(this.configuration).fade({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object3dAPI['fade']>[0]), object: this.value } as Parameters<Object3dAPI['fade']>[0]);
     }
 
     /**
@@ -634,7 +634,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
      */
-    async fadeEasingAt(time: number): Promise<number>;
+    fadeEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
      *
@@ -642,7 +642,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
      */
-    async fadeEasingAt(options: Object3dTimeOptions): Promise<number>;
+    fadeEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
      *
@@ -650,7 +650,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
      */
-    async fadeEasingAt(...args: unknown[]): Promise<number> {
+    fadeEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -659,7 +659,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`fadeEasingAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).fadeEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['fadeEasingAt']>[0])).value;
+        return new Object3dAPI(this.configuration).fadeEasingAt({ ...options, object: this.value } as Parameters<Object3dAPI['fadeEasingAt']>[0]).value;
     }
 
     /**
@@ -669,7 +669,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return the child at an index of a 3D parent object, such as one unit of a text.
      */
-    async getChild(index: number): Promise<Node3d>;
+    getChild(index: number): Node3d;
     /**
      * Return the child at an index of a 3D parent object, such as one unit of a text.
      *
@@ -677,7 +677,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return the child at an index of a 3D parent object, such as one unit of a text.
      */
-    async getChild(options: Object3dGetChildOptions): Promise<Node3d>;
+    getChild(options: Object3dGetChildOptions): Node3d;
     /**
      * Return the child at an index of a 3D parent object, such as one unit of a text.
      *
@@ -685,7 +685,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return the child at an index of a 3D parent object, such as one unit of a text.
      */
-    async getChild(...args: unknown[]): Promise<Node3d> {
+    getChild(...args: unknown[]): Node3d {
         const options: Object3dGetChildOptions =
             args.length === 1 && isObject3dGetChildOptions(args[0])
             ? args[0]
@@ -694,7 +694,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`getChild: unsupported arguments`);
               })();
-        const value = await new Object3dAPI(this.configuration).getChild({ ...options, object: this.value } as Parameters<Object3dAPI['getChild']>[0]);
+        const value = new Object3dAPI(this.configuration).getChild({ ...options, object: this.value } as Parameters<Object3dAPI['getChild']>[0]);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -703,7 +703,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return the 2D (3D) object's identity, hierarchy and configuration information.
      */
-    async info(): Promise<Object3dInfo> {
+    info(): Object3dInfo {
         return new Object3dAPI(this.configuration).info({ object: this.value } as Parameters<Object3dAPI['info']>[0]);
     }
 
@@ -714,7 +714,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return whether the 2D (3D) object has active commands at a time.
      */
-    async isActive(time: number): Promise<boolean>;
+    isActive(time: number): boolean;
     /**
      * Return whether the 2D (3D) object has active commands at a time.
      *
@@ -722,7 +722,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return whether the 2D (3D) object has active commands at a time.
      */
-    async isActive(options: Object3dTimeOptions): Promise<boolean>;
+    isActive(options: Object3dTimeOptions): boolean;
     /**
      * Return whether the 2D (3D) object has active commands at a time.
      *
@@ -730,7 +730,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return whether the 2D (3D) object has active commands at a time.
      */
-    async isActive(...args: unknown[]): Promise<boolean> {
+    isActive(...args: unknown[]): boolean {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -739,7 +739,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`isActive: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).isActive({ ...options, object: this.value } as Parameters<Object3dAPI['isActive']>[0])).value;
+        return new Object3dAPI(this.configuration).isActive({ ...options, object: this.value } as Parameters<Object3dAPI['isActive']>[0]).value;
     }
 
     /**
@@ -749,7 +749,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's opacity at a time.
      */
-    async opacityAt(time: number): Promise<number>;
+    opacityAt(time: number): number;
     /**
      * Sample the 2D (3D) object's opacity at a time.
      *
@@ -757,7 +757,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's opacity at a time.
      */
-    async opacityAt(options: Object3dTimeOptions): Promise<number>;
+    opacityAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 2D (3D) object's opacity at a time.
      *
@@ -765,7 +765,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's opacity at a time.
      */
-    async opacityAt(...args: unknown[]): Promise<number> {
+    opacityAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -774,7 +774,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`opacityAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).opacityAt({ ...options, object: this.value } as Parameters<Object3dAPI['opacityAt']>[0])).value;
+        return new Object3dAPI(this.configuration).opacityAt({ ...options, object: this.value } as Parameters<Object3dAPI['opacityAt']>[0]).value;
     }
 
     /**
@@ -782,7 +782,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return the 2D (3D) object's parent in its scene tree, when present.
      */
-    async parent(): Promise<OptionalObject3dResult>;
+    parent(): OptionalObject3dResult;
     /**
      * Return the 2D (3D) object's parent in its scene tree, when present.
      *
@@ -790,7 +790,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return the 2D (3D) object's parent in its scene tree, when present.
      */
-    async parent(scene: Scene2d | null): Promise<OptionalObject3dResult>;
+    parent(scene: Scene2d | null): OptionalObject3dResult;
     /**
      * Return the 2D (3D) object's parent in its scene tree, when present.
      *
@@ -799,7 +799,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return the 2D (3D) object's parent in its scene tree, when present.
      */
-    async parent(scene: Scene2d | null, options?: Omit<ParentOptions, 'scene'>): Promise<OptionalObject3dResult>;
+    parent(scene: Scene2d | null, options?: Omit<ParentOptions, 'scene'>): OptionalObject3dResult;
     /**
      * Return the 2D (3D) object's parent in its scene tree, when present.
      *
@@ -807,7 +807,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return the 2D (3D) object's parent in its scene tree, when present.
      */
-    async parent(options: ParentOptions): Promise<OptionalObject3dResult>;
+    parent(options: ParentOptions): OptionalObject3dResult;
     /**
      * Return the 2D (3D) object's parent in its scene tree, when present.
      *
@@ -815,7 +815,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return the 2D (3D) object's parent in its scene tree, when present.
      */
-    async parent(...args: unknown[]): Promise<OptionalObject3dResult> {
+    parent(...args: unknown[]): OptionalObject3dResult {
         const options: ParentOptions =
             args.length === 1 && isParentOptions(args[0])
             ? args[0]
@@ -838,7 +838,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local position at a time.
      */
-    async positionAt(time: number): Promise<Vector3>;
+    positionAt(time: number): Vector3;
     /**
      * Sample the 2D (3D) object's local position at a time.
      *
@@ -846,7 +846,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local position at a time.
      */
-    async positionAt(options: Object3dTimeOptions): Promise<Vector3>;
+    positionAt(options: Object3dTimeOptions): Vector3;
     /**
      * Sample the 2D (3D) object's local position at a time.
      *
@@ -854,7 +854,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local position at a time.
      */
-    async positionAt(...args: unknown[]): Promise<Vector3> {
+    positionAt(...args: unknown[]): Vector3 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -863,7 +863,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`positionAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).positionAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionAt']>[0])).value;
+        return new Object3dAPI(this.configuration).positionAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionAt']>[0]).value;
     }
 
     /**
@@ -873,7 +873,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local X position at a time.
      */
-    async positionXAt(time: number): Promise<number>;
+    positionXAt(time: number): number;
     /**
      * Sample the 3D object's local X position at a time.
      *
@@ -881,7 +881,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local X position at a time.
      */
-    async positionXAt(options: Object3dTimeOptions): Promise<number>;
+    positionXAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3D object's local X position at a time.
      *
@@ -889,7 +889,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local X position at a time.
      */
-    async positionXAt(...args: unknown[]): Promise<number> {
+    positionXAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -898,7 +898,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`positionXAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).positionXAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionXAt']>[0])).value;
+        return new Object3dAPI(this.configuration).positionXAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionXAt']>[0]).value;
     }
 
     /**
@@ -908,7 +908,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Y position at a time.
      */
-    async positionYAt(time: number): Promise<number>;
+    positionYAt(time: number): number;
     /**
      * Sample the 3D object's local Y position at a time.
      *
@@ -916,7 +916,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Y position at a time.
      */
-    async positionYAt(options: Object3dTimeOptions): Promise<number>;
+    positionYAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3D object's local Y position at a time.
      *
@@ -924,7 +924,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Y position at a time.
      */
-    async positionYAt(...args: unknown[]): Promise<number> {
+    positionYAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -933,7 +933,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`positionYAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).positionYAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionYAt']>[0])).value;
+        return new Object3dAPI(this.configuration).positionYAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionYAt']>[0]).value;
     }
 
     /**
@@ -943,7 +943,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Z position at a time.
      */
-    async positionZAt(time: number): Promise<number>;
+    positionZAt(time: number): number;
     /**
      * Sample the 3D object's local Z position at a time.
      *
@@ -951,7 +951,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Z position at a time.
      */
-    async positionZAt(options: Object3dTimeOptions): Promise<number>;
+    positionZAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3D object's local Z position at a time.
      *
@@ -959,7 +959,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Z position at a time.
      */
-    async positionZAt(...args: unknown[]): Promise<number> {
+    positionZAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -968,7 +968,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`positionZAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).positionZAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionZAt']>[0])).value;
+        return new Object3dAPI(this.configuration).positionZAt({ ...options, object: this.value } as Parameters<Object3dAPI['positionZAt']>[0]).value;
     }
 
     /**
@@ -978,7 +978,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Remove a child by index from a 3D parent object and return the updated object.
      */
-    async removeChild(index: number): Promise<Object3dRuntime>;
+    removeChild(index: number): Object3dRuntime;
     /**
      * Remove a child by index from a 3D parent object and return the updated object.
      *
@@ -986,7 +986,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Remove a child by index from a 3D parent object and return the updated object.
      */
-    async removeChild(options: Object3dRemoveChildOptions): Promise<Object3dRuntime>;
+    removeChild(options: Object3dRemoveChildOptions): Object3dRuntime;
     /**
      * Remove a child by index from a 3D parent object and return the updated object.
      *
@@ -994,7 +994,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Remove a child by index from a 3D parent object and return the updated object.
      */
-    async removeChild(...args: unknown[]): Promise<Object3dRuntime> {
+    removeChild(...args: unknown[]): Object3dRuntime {
         const options: Object3dRemoveChildOptions =
             args.length === 1 && isObject3dRemoveChildOptions(args[0])
             ? args[0]
@@ -1003,7 +1003,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`removeChild: unsupported arguments`);
               })();
-        const value = await new Object3dAPI(this.configuration).removeChild({ ...options, object: this.value } as Parameters<Object3dAPI['removeChild']>[0]);
+        const value = new Object3dAPI(this.configuration).removeChild({ ...options, object: this.value } as Parameters<Object3dAPI['removeChild']>[0]);
         return this.createValueClient('Object3d', value) as Object3dRuntime;
     }
 
@@ -1014,7 +1014,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Remove several children by index from a 3D parent object and return the updated object.
      */
-    async removeChildren(indexes: number[]): Promise<Object3dRuntime>;
+    removeChildren(indexes: number[]): Object3dRuntime;
     /**
      * Remove several children by index from a 3D parent object and return the updated object.
      *
@@ -1022,7 +1022,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Remove several children by index from a 3D parent object and return the updated object.
      */
-    async removeChildren(options: Object3dRemoveChildrenOptions): Promise<Object3dRuntime>;
+    removeChildren(options: Object3dRemoveChildrenOptions): Object3dRuntime;
     /**
      * Remove several children by index from a 3D parent object and return the updated object.
      *
@@ -1030,7 +1030,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Remove several children by index from a 3D parent object and return the updated object.
      */
-    async removeChildren(...args: unknown[]): Promise<Object3dRuntime> {
+    removeChildren(...args: unknown[]): Object3dRuntime {
         const options: Object3dRemoveChildrenOptions =
             args.length === 1 && isObject3dRemoveChildrenOptions(args[0])
             ? args[0]
@@ -1039,7 +1039,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`removeChildren: unsupported arguments`);
               })();
-        const value = await new Object3dAPI(this.configuration).removeChildren({ ...options, object: this.value } as Parameters<Object3dAPI['removeChildren']>[0]);
+        const value = new Object3dAPI(this.configuration).removeChildren({ ...options, object: this.value } as Parameters<Object3dAPI['removeChildren']>[0]);
         return this.createValueClient('Object3d', value) as Object3dRuntime;
     }
 
@@ -1050,7 +1050,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local rotation at a time.
      */
-    async rotationAt(time: number): Promise<Vector3>;
+    rotationAt(time: number): Vector3;
     /**
      * Sample the 2D (3D) object's local rotation at a time.
      *
@@ -1058,7 +1058,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local rotation at a time.
      */
-    async rotationAt(options: Object3dTimeOptions): Promise<Vector3>;
+    rotationAt(options: Object3dTimeOptions): Vector3;
     /**
      * Sample the 2D (3D) object's local rotation at a time.
      *
@@ -1066,7 +1066,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local rotation at a time.
      */
-    async rotationAt(...args: unknown[]): Promise<Vector3> {
+    rotationAt(...args: unknown[]): Vector3 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1075,7 +1075,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`rotationAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).rotationAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationAt']>[0])).value;
+        return new Object3dAPI(this.configuration).rotationAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationAt']>[0]).value;
     }
 
     /**
@@ -1085,7 +1085,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local X rotation at a time.
      */
-    async rotationXAt(time: number): Promise<number>;
+    rotationXAt(time: number): number;
     /**
      * Sample the 3D object's local X rotation at a time.
      *
@@ -1093,7 +1093,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local X rotation at a time.
      */
-    async rotationXAt(options: Object3dTimeOptions): Promise<number>;
+    rotationXAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3D object's local X rotation at a time.
      *
@@ -1101,7 +1101,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local X rotation at a time.
      */
-    async rotationXAt(...args: unknown[]): Promise<number> {
+    rotationXAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1110,7 +1110,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`rotationXAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).rotationXAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationXAt']>[0])).value;
+        return new Object3dAPI(this.configuration).rotationXAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationXAt']>[0]).value;
     }
 
     /**
@@ -1120,7 +1120,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Y rotation at a time.
      */
-    async rotationYAt(time: number): Promise<number>;
+    rotationYAt(time: number): number;
     /**
      * Sample the 3D object's local Y rotation at a time.
      *
@@ -1128,7 +1128,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Y rotation at a time.
      */
-    async rotationYAt(options: Object3dTimeOptions): Promise<number>;
+    rotationYAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3D object's local Y rotation at a time.
      *
@@ -1136,7 +1136,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Y rotation at a time.
      */
-    async rotationYAt(...args: unknown[]): Promise<number> {
+    rotationYAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1145,7 +1145,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`rotationYAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).rotationYAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationYAt']>[0])).value;
+        return new Object3dAPI(this.configuration).rotationYAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationYAt']>[0]).value;
     }
 
     /**
@@ -1155,7 +1155,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Z rotation at a time.
      */
-    async rotationZAt(time: number): Promise<number>;
+    rotationZAt(time: number): number;
     /**
      * Sample the 3D object's local Z rotation at a time.
      *
@@ -1163,7 +1163,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Z rotation at a time.
      */
-    async rotationZAt(options: Object3dTimeOptions): Promise<number>;
+    rotationZAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3D object's local Z rotation at a time.
      *
@@ -1171,7 +1171,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Z rotation at a time.
      */
-    async rotationZAt(...args: unknown[]): Promise<number> {
+    rotationZAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1180,7 +1180,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`rotationZAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).rotationZAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationZAt']>[0])).value;
+        return new Object3dAPI(this.configuration).rotationZAt({ ...options, object: this.value } as Parameters<Object3dAPI['rotationZAt']>[0]).value;
     }
 
     /**
@@ -1190,7 +1190,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local scale at a time.
      */
-    async scaleAt(time: number): Promise<Vector3>;
+    scaleAt(time: number): Vector3;
     /**
      * Sample the 2D (3D) object's local scale at a time.
      *
@@ -1198,7 +1198,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local scale at a time.
      */
-    async scaleAt(options: Object3dTimeOptions): Promise<Vector3>;
+    scaleAt(options: Object3dTimeOptions): Vector3;
     /**
      * Sample the 2D (3D) object's local scale at a time.
      *
@@ -1206,7 +1206,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's local scale at a time.
      */
-    async scaleAt(...args: unknown[]): Promise<Vector3> {
+    scaleAt(...args: unknown[]): Vector3 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1215,7 +1215,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`scaleAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).scaleAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleAt']>[0])).value;
+        return new Object3dAPI(this.configuration).scaleAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleAt']>[0]).value;
     }
 
     /**
@@ -1225,7 +1225,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local X scale at a time.
      */
-    async scaleXAt(time: number): Promise<number>;
+    scaleXAt(time: number): number;
     /**
      * Sample the 3D object's local X scale at a time.
      *
@@ -1233,7 +1233,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local X scale at a time.
      */
-    async scaleXAt(options: Object3dTimeOptions): Promise<number>;
+    scaleXAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3D object's local X scale at a time.
      *
@@ -1241,7 +1241,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local X scale at a time.
      */
-    async scaleXAt(...args: unknown[]): Promise<number> {
+    scaleXAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1250,7 +1250,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`scaleXAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).scaleXAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleXAt']>[0])).value;
+        return new Object3dAPI(this.configuration).scaleXAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleXAt']>[0]).value;
     }
 
     /**
@@ -1260,7 +1260,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Y scale at a time.
      */
-    async scaleYAt(time: number): Promise<number>;
+    scaleYAt(time: number): number;
     /**
      * Sample the 3D object's local Y scale at a time.
      *
@@ -1268,7 +1268,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Y scale at a time.
      */
-    async scaleYAt(options: Object3dTimeOptions): Promise<number>;
+    scaleYAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3D object's local Y scale at a time.
      *
@@ -1276,7 +1276,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Y scale at a time.
      */
-    async scaleYAt(...args: unknown[]): Promise<number> {
+    scaleYAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1285,7 +1285,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`scaleYAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).scaleYAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleYAt']>[0])).value;
+        return new Object3dAPI(this.configuration).scaleYAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleYAt']>[0]).value;
     }
 
     /**
@@ -1295,7 +1295,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Z scale at a time.
      */
-    async scaleZAt(time: number): Promise<number>;
+    scaleZAt(time: number): number;
     /**
      * Sample the 3D object's local Z scale at a time.
      *
@@ -1303,7 +1303,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Z scale at a time.
      */
-    async scaleZAt(options: Object3dTimeOptions): Promise<number>;
+    scaleZAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3D object's local Z scale at a time.
      *
@@ -1311,7 +1311,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 3D object's local Z scale at a time.
      */
-    async scaleZAt(...args: unknown[]): Promise<number> {
+    scaleZAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1320,7 +1320,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`scaleZAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).scaleZAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleZAt']>[0])).value;
+        return new Object3dAPI(this.configuration).scaleZAt({ ...options, object: this.value } as Parameters<Object3dAPI['scaleZAt']>[0]).value;
     }
 
     /**
@@ -1330,7 +1330,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Set whether the 2D (3D) object is excluded from output.
      */
-    async setExclude(exclude: boolean): Promise<void>;
+    setExclude(exclude: boolean): void;
     /**
      * Set whether the 2D (3D) object is excluded from output.
      *
@@ -1338,7 +1338,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Set whether the 2D (3D) object is excluded from output.
      */
-    async setExclude(options: Object3dExcludeOptions): Promise<void>;
+    setExclude(options: Object3dExcludeOptions): void;
     /**
      * Set whether the 2D (3D) object is excluded from output.
      *
@@ -1346,7 +1346,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Set whether the 2D (3D) object is excluded from output.
      */
-    async setExclude(...args: unknown[]): Promise<void> {
+    setExclude(...args: unknown[]): void {
         const options: Object3dExcludeOptions =
             args.length === 1 && isObject3dExcludeOptions(args[0])
             ? args[0]
@@ -1355,7 +1355,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`setExclude: unsupported arguments`);
               })();
-        await new Object3dAPI(this.configuration).setExclude({ ...options, object: this.value } as Parameters<Object3dAPI['setExclude']>[0]);
+        new Object3dAPI(this.configuration).setExclude({ ...options, object: this.value } as Parameters<Object3dAPI['setExclude']>[0]);
     }
 
     /**
@@ -1363,7 +1363,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Return the 2D (3D) object subtree's keyframed time span.
      */
-    async timeRange(): Promise<TimeRangeResult> {
+    timeRange(): TimeRangeResult {
         return new Object3dAPI(this.configuration).timeRange({ object: this.value } as Parameters<Object3dAPI['timeRange']>[0]);
     }
 
@@ -1374,7 +1374,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world anchor at a time.
      */
-    async worldAnchorAt(time: number): Promise<Vector3>;
+    worldAnchorAt(time: number): Vector3;
     /**
      * Sample the 2D (3D) object's world anchor at a time.
      *
@@ -1382,7 +1382,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world anchor at a time.
      */
-    async worldAnchorAt(options: Object3dTimeOptions): Promise<Vector3>;
+    worldAnchorAt(options: Object3dTimeOptions): Vector3;
     /**
      * Sample the 2D (3D) object's world anchor at a time.
      *
@@ -1390,7 +1390,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world anchor at a time.
      */
-    async worldAnchorAt(...args: unknown[]): Promise<Vector3> {
+    worldAnchorAt(...args: unknown[]): Vector3 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1399,7 +1399,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`worldAnchorAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).worldAnchorAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldAnchorAt']>[0])).value;
+        return new Object3dAPI(this.configuration).worldAnchorAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldAnchorAt']>[0]).value;
     }
 
     /**
@@ -1409,7 +1409,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world color at a time.
      */
-    async worldColorAt(time: number): Promise<Color4>;
+    worldColorAt(time: number): Color4;
     /**
      * Sample the 2D (3D) object's world color at a time.
      *
@@ -1417,7 +1417,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world color at a time.
      */
-    async worldColorAt(options: Object3dTimeOptions): Promise<Color4>;
+    worldColorAt(options: Object3dTimeOptions): Color4;
     /**
      * Sample the 2D (3D) object's world color at a time.
      *
@@ -1425,7 +1425,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world color at a time.
      */
-    async worldColorAt(...args: unknown[]): Promise<Color4> {
+    worldColorAt(...args: unknown[]): Color4 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1434,7 +1434,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`worldColorAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).worldColorAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldColorAt']>[0])).value;
+        return new Object3dAPI(this.configuration).worldColorAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldColorAt']>[0]).value;
     }
 
     /**
@@ -1444,7 +1444,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world opacity at a time.
      */
-    async worldOpacityAt(time: number): Promise<number>;
+    worldOpacityAt(time: number): number;
     /**
      * Sample the 2D (3D) object's world opacity at a time.
      *
@@ -1452,7 +1452,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world opacity at a time.
      */
-    async worldOpacityAt(options: Object3dTimeOptions): Promise<number>;
+    worldOpacityAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 2D (3D) object's world opacity at a time.
      *
@@ -1460,7 +1460,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world opacity at a time.
      */
-    async worldOpacityAt(...args: unknown[]): Promise<number> {
+    worldOpacityAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1469,7 +1469,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`worldOpacityAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).worldOpacityAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldOpacityAt']>[0])).value;
+        return new Object3dAPI(this.configuration).worldOpacityAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldOpacityAt']>[0]).value;
     }
 
     /**
@@ -1479,7 +1479,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world position at a time.
      */
-    async worldPositionAt(time: number): Promise<Vector3>;
+    worldPositionAt(time: number): Vector3;
     /**
      * Sample the 2D (3D) object's world position at a time.
      *
@@ -1487,7 +1487,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world position at a time.
      */
-    async worldPositionAt(options: Object3dTimeOptions): Promise<Vector3>;
+    worldPositionAt(options: Object3dTimeOptions): Vector3;
     /**
      * Sample the 2D (3D) object's world position at a time.
      *
@@ -1495,7 +1495,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world position at a time.
      */
-    async worldPositionAt(...args: unknown[]): Promise<Vector3> {
+    worldPositionAt(...args: unknown[]): Vector3 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1504,7 +1504,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`worldPositionAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).worldPositionAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldPositionAt']>[0])).value;
+        return new Object3dAPI(this.configuration).worldPositionAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldPositionAt']>[0]).value;
     }
 
     /**
@@ -1514,7 +1514,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world rotation at a time.
      */
-    async worldRotationAt(time: number): Promise<Vector3>;
+    worldRotationAt(time: number): Vector3;
     /**
      * Sample the 2D (3D) object's world rotation at a time.
      *
@@ -1522,7 +1522,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world rotation at a time.
      */
-    async worldRotationAt(options: Object3dTimeOptions): Promise<Vector3>;
+    worldRotationAt(options: Object3dTimeOptions): Vector3;
     /**
      * Sample the 2D (3D) object's world rotation at a time.
      *
@@ -1530,7 +1530,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world rotation at a time.
      */
-    async worldRotationAt(...args: unknown[]): Promise<Vector3> {
+    worldRotationAt(...args: unknown[]): Vector3 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1539,7 +1539,7 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`worldRotationAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).worldRotationAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldRotationAt']>[0])).value;
+        return new Object3dAPI(this.configuration).worldRotationAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldRotationAt']>[0]).value;
     }
 
     /**
@@ -1549,7 +1549,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world scale at a time.
      */
-    async worldScaleAt(time: number): Promise<Vector3>;
+    worldScaleAt(time: number): Vector3;
     /**
      * Sample the 2D (3D) object's world scale at a time.
      *
@@ -1557,7 +1557,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world scale at a time.
      */
-    async worldScaleAt(options: Object3dTimeOptions): Promise<Vector3>;
+    worldScaleAt(options: Object3dTimeOptions): Vector3;
     /**
      * Sample the 2D (3D) object's world scale at a time.
      *
@@ -1565,7 +1565,7 @@ export abstract class Object3d implements Disposable {
      *
      * @returns Sample the 2D (3D) object's world scale at a time.
      */
-    async worldScaleAt(...args: unknown[]): Promise<Vector3> {
+    worldScaleAt(...args: unknown[]): Vector3 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1574,6 +1574,6 @@ export abstract class Object3d implements Disposable {
             : (() => {
                   throw new TypeError(`worldScaleAt: unsupported arguments`);
               })();
-        return (await new Object3dAPI(this.configuration).worldScaleAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldScaleAt']>[0])).value;
+        return new Object3dAPI(this.configuration).worldScaleAt({ ...options, object: this.value } as Parameters<Object3dAPI['worldScaleAt']>[0]).value;
     }
 }

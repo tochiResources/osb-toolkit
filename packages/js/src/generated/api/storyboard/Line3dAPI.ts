@@ -79,905 +79,442 @@ import {
     Vector3ResultToJSON,
 } from '../../models/api/core/Vector3Result';
 
-export interface ApiLine3dAPIAdditiveAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiLine3dAPIAnchorAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiLine3dAPIColorAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiLine3dAPIConfigureRequest {
-    /**
-     * 
-     */
-    line3dConfigureRequest: Line3dConfigureRequest;
-}
-
-export interface ApiLine3dAPIDofAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiLine3dAPIEndAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiLine3dAPIInfoRequest {
-    /**
-     * 
-     */
-    object3dRequest: Object3dRequest;
-}
-
-export interface ApiLine3dAPILodAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiLine3dAPIOpacityAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiLine3dAPIPositionAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiLine3dAPIRotationAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiLine3dAPIScaleAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiLine3dAPIStartAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiLine3dAPIStateAtRequest {
-    /**
-     * 
-     */
-    object3dStateRequest: Object3dStateRequest;
-}
-
-export interface ApiLine3dAPITexturePathAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiLine3dAPIThicknessAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
 /**
  * 
  */
-export class Line3dAPI extends runtime.BaseAPI {
+export class Line3dAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for additiveAt without sending the request
+     * Return whether the 3d line is additive at a time.
+     * @summary Return whether the 3d line is additive at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _additiveAtRequestOpts(requestParameters: ApiLine3dAPIAdditiveAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    additiveAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): BoolResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling additiveAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.additiveAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.additiveAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Return whether the 3d line is additive at a time.
-     * Return whether the 3d line is additive at a time.
+     * Sample the 3d line\'s local anchor at a time.
+     * @summary Sample the 3d line\'s local anchor at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _additiveAtRaw(requestParameters: ApiLine3dAPIAdditiveAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._additiveAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return whether the 3d line is additive at a time.
-     * Return whether the 3d line is additive at a time.
-     */
-    async additiveAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._additiveAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for anchorAt without sending the request
-     */
-    protected async _anchorAtRequestOpts(requestParameters: ApiLine3dAPIAnchorAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    anchorAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): Vector3Result {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling anchorAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.anchorAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.anchorAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d line\'s local anchor at a time.
-     * Sample the 3d line\'s local anchor at a time.
+     * Sample the 3d line\'s color at a time.
+     * @summary Sample the 3d line\'s color at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _anchorAtRaw(requestParameters: ApiLine3dAPIAnchorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._anchorAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d line\'s local anchor at a time.
-     * Sample the 3d line\'s local anchor at a time.
-     */
-    async anchorAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._anchorAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for colorAt without sending the request
-     */
-    protected async _colorAtRequestOpts(requestParameters: ApiLine3dAPIColorAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    colorAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): ColorResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling colorAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.colorAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.colorAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d line\'s color at a time.
-     * Sample the 3d line\'s color at a time.
+     * Set the 3d line\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * @summary Set the 3d line\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * @param line3dConfigureRequest 
      */
-    protected async _colorAtRaw(requestParameters: ApiLine3dAPIColorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._colorAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d line\'s color at a time.
-     * Sample the 3d line\'s color at a time.
-     */
-    async colorAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._colorAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configure without sending the request
-     */
-    protected async _configureRequestOpts(requestParameters: ApiLine3dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['line3dConfigureRequest'] == null) {
+    configure(
+        line3dConfigureRequest: Line3dConfigureRequest
+    ): Line3dInfo {
+        if (line3dConfigureRequest == null) {
             throw new runtime.RequiredError(
                 'line3dConfigureRequest',
                 'Required parameter "line3dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.configure`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { line3dConfigureRequest: line3dConfigureRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.configure`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Line3dConfigureRequestToJSON(requestParameters['line3dConfigureRequest']),
-        };
+        });
+        return Line3dInfoFromJSON(response.json());
     }
 
     /**
-     * Set the 3d line\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     * Set the 3d line\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * Return the 3d line\'s depth-of-field fallback information at a time.
+     * @summary Return the 3d line\'s depth-of-field fallback information at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _configureRaw(requestParameters: ApiLine3dAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Line3dInfo>> {
-        const requestOptions = await this._configureRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Line3dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the 3d line\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     * Set the 3d line\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     */
-    async configure(line3dConfigureRequest: Line3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Line3dInfo> {
-        const response = await this._configureRaw({ line3dConfigureRequest: line3dConfigureRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for dofAt without sending the request
-     */
-    protected async _dofAtRequestOpts(requestParameters: ApiLine3dAPIDofAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    dofAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): DOFSpriteInfo {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling dofAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.dofAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.dofAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return DOFSpriteInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 3d line\'s depth-of-field fallback information at a time.
-     * Return the 3d line\'s depth-of-field fallback information at a time.
+     * Sample the 3d line\'s end point at a time.
+     * @summary Sample the 3d line\'s end point at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _dofAtRaw(requestParameters: ApiLine3dAPIDofAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DOFSpriteInfo>> {
-        const requestOptions = await this._dofAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => DOFSpriteInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d line\'s depth-of-field fallback information at a time.
-     * Return the 3d line\'s depth-of-field fallback information at a time.
-     */
-    async dofAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DOFSpriteInfo> {
-        const response = await this._dofAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for endAt without sending the request
-     */
-    protected async _endAtRequestOpts(requestParameters: ApiLine3dAPIEndAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    endAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): Vector3Result {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling endAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.endAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.endAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d line\'s end point at a time.
-     * Sample the 3d line\'s end point at a time.
+     * Return the 3d line\'s identity, sprite, endpoint and thickness information.
+     * @summary Return the 3d line\'s identity, sprite, endpoint and thickness information.
+     * @param object3dRequest 
      */
-    protected async _endAtRaw(requestParameters: ApiLine3dAPIEndAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._endAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d line\'s end point at a time.
-     * Sample the 3d line\'s end point at a time.
-     */
-    async endAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._endAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for info without sending the request
-     */
-    protected async _infoRequestOpts(requestParameters: ApiLine3dAPIInfoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dRequest'] == null) {
+    info(
+        object3dRequest: Object3dRequest
+    ): Line3dInfo {
+        if (object3dRequest == null) {
             throw new runtime.RequiredError(
                 'object3dRequest',
                 'Required parameter "object3dRequest" was null or undefined when calling info().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.info`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dRequest: object3dRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.info`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dRequestToJSON(requestParameters['object3dRequest']),
-        };
+        });
+        return Line3dInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 3d line\'s identity, sprite, endpoint and thickness information.
-     * Return the 3d line\'s identity, sprite, endpoint and thickness information.
+     * Return the 3d line\'s level-of-detail fallback information at a time.
+     * @summary Return the 3d line\'s level-of-detail fallback information at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _infoRaw(requestParameters: ApiLine3dAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Line3dInfo>> {
-        const requestOptions = await this._infoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Line3dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d line\'s identity, sprite, endpoint and thickness information.
-     * Return the 3d line\'s identity, sprite, endpoint and thickness information.
-     */
-    async info(object3dRequest: Object3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Line3dInfo> {
-        const response = await this._infoRaw({ object3dRequest: object3dRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for lodAt without sending the request
-     */
-    protected async _lodAtRequestOpts(requestParameters: ApiLine3dAPILodAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    lodAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): LODSpriteInfo {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling lodAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.lodAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.lodAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return LODSpriteInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 3d line\'s level-of-detail fallback information at a time.
-     * Return the 3d line\'s level-of-detail fallback information at a time.
+     * Sample the 3d line\'s opacity at a time.
+     * @summary Sample the 3d line\'s opacity at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _lodAtRaw(requestParameters: ApiLine3dAPILodAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LODSpriteInfo>> {
-        const requestOptions = await this._lodAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LODSpriteInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d line\'s level-of-detail fallback information at a time.
-     * Return the 3d line\'s level-of-detail fallback information at a time.
-     */
-    async lodAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LODSpriteInfo> {
-        const response = await this._lodAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for opacityAt without sending the request
-     */
-    protected async _opacityAtRequestOpts(requestParameters: ApiLine3dAPIOpacityAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    opacityAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): ScalarResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling opacityAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.opacityAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.opacityAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d line\'s opacity at a time.
-     * Sample the 3d line\'s opacity at a time.
+     * Sample the 3d line\'s local position at a time.
+     * @summary Sample the 3d line\'s local position at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _opacityAtRaw(requestParameters: ApiLine3dAPIOpacityAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._opacityAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d line\'s opacity at a time.
-     * Sample the 3d line\'s opacity at a time.
-     */
-    async opacityAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._opacityAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for positionAt without sending the request
-     */
-    protected async _positionAtRequestOpts(requestParameters: ApiLine3dAPIPositionAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    positionAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): Vector3Result {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling positionAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.positionAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.positionAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d line\'s local position at a time.
-     * Sample the 3d line\'s local position at a time.
+     * Sample the 3d line\'s local rotation at a time.
+     * @summary Sample the 3d line\'s local rotation at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _positionAtRaw(requestParameters: ApiLine3dAPIPositionAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._positionAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d line\'s local position at a time.
-     * Sample the 3d line\'s local position at a time.
-     */
-    async positionAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._positionAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationAt without sending the request
-     */
-    protected async _rotationAtRequestOpts(requestParameters: ApiLine3dAPIRotationAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    rotationAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): Vector3Result {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling rotationAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.rotationAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.rotationAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d line\'s local rotation at a time.
-     * Sample the 3d line\'s local rotation at a time.
+     * Sample the 3d line\'s local scale at a time.
+     * @summary Sample the 3d line\'s local scale at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _rotationAtRaw(requestParameters: ApiLine3dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._rotationAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d line\'s local rotation at a time.
-     * Sample the 3d line\'s local rotation at a time.
-     */
-    async rotationAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._rotationAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scaleAt without sending the request
-     */
-    protected async _scaleAtRequestOpts(requestParameters: ApiLine3dAPIScaleAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    scaleAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): Vector3Result {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling scaleAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.scaleAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.scaleAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d line\'s local scale at a time.
-     * Sample the 3d line\'s local scale at a time.
+     * Sample the 3d line\'s start point at a time.
+     * @summary Sample the 3d line\'s start point at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _scaleAtRaw(requestParameters: ApiLine3dAPIScaleAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._scaleAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d line\'s local scale at a time.
-     * Sample the 3d line\'s local scale at a time.
-     */
-    async scaleAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._scaleAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for startAt without sending the request
-     */
-    protected async _startAtRequestOpts(requestParameters: ApiLine3dAPIStartAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    startAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): Vector3Result {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling startAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.startAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.startAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d line\'s start point at a time.
-     * Sample the 3d line\'s start point at a time.
+     * Sample the 3d line\'s full sprite and line state at a time.
+     * @summary Sample the 3d line\'s full sprite and line state at a time.
+     * @param object3dStateRequest 
      */
-    protected async _startAtRaw(requestParameters: ApiLine3dAPIStartAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._startAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d line\'s start point at a time.
-     * Sample the 3d line\'s start point at a time.
-     */
-    async startAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._startAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for stateAt without sending the request
-     */
-    protected async _stateAtRequestOpts(requestParameters: ApiLine3dAPIStateAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dStateRequest'] == null) {
+    stateAt(
+        object3dStateRequest: Object3dStateRequest
+    ): Line3dState {
+        if (object3dStateRequest == null) {
             throw new runtime.RequiredError(
                 'object3dStateRequest',
                 'Required parameter "object3dStateRequest" was null or undefined when calling stateAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.stateAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dStateRequest: object3dStateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.stateAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dStateRequestToJSON(requestParameters['object3dStateRequest']),
-        };
+        });
+        return Line3dStateFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d line\'s full sprite and line state at a time.
-     * Sample the 3d line\'s full sprite and line state at a time.
+     * Return the 3d line\'s active texture path at a time.
+     * @summary Return the 3d line\'s active texture path at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _stateAtRaw(requestParameters: ApiLine3dAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Line3dState>> {
-        const requestOptions = await this._stateAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Line3dStateFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d line\'s full sprite and line state at a time.
-     * Sample the 3d line\'s full sprite and line state at a time.
-     */
-    async stateAt(object3dStateRequest: Object3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Line3dState> {
-        const response = await this._stateAtRaw({ object3dStateRequest: object3dStateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for texturePathAt without sending the request
-     */
-    protected async _texturePathAtRequestOpts(requestParameters: ApiLine3dAPITexturePathAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    texturePathAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): StringResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling texturePathAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.texturePathAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.texturePathAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Return the 3d line\'s active texture path at a time.
-     * Return the 3d line\'s active texture path at a time.
+     * Sample the 3d line\'s thickness at a time.
+     * @summary Sample the 3d line\'s thickness at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _texturePathAtRaw(requestParameters: ApiLine3dAPITexturePathAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._texturePathAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d line\'s active texture path at a time.
-     * Return the 3d line\'s active texture path at a time.
-     */
-    async texturePathAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._texturePathAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for thicknessAt without sending the request
-     */
-    protected async _thicknessAtRequestOpts(requestParameters: ApiLine3dAPIThicknessAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    thicknessAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): ScalarResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling thicknessAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Line3d.thicknessAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Line3d.thicknessAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
-    }
-
-    /**
-     * Sample the 3d line\'s thickness at a time.
-     * Sample the 3d line\'s thickness at a time.
-     */
-    protected async _thicknessAtRaw(requestParameters: ApiLine3dAPIThicknessAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._thicknessAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d line\'s thickness at a time.
-     * Sample the 3d line\'s thickness at a time.
-     */
-    async thicknessAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._thicknessAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
 }

@@ -33,8 +33,9 @@ export interface AdapterRegisterRequest {
     adapter: AdapterDescriptor;
 }
 
+
 /**
- * Check if a given object implements the AdapterRegisterRequest interface.
+ * Type guard that checks whether `value` matches `AdapterRegisterRequest`.
  */
 export function instanceOfAdapterRegisterRequest(value: object): value is AdapterRegisterRequest {
     if (!('adapter' in value) || value['adapter'] === undefined) return false;

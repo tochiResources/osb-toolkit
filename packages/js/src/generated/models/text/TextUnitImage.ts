@@ -57,8 +57,9 @@ export interface TextUnitImage {
     text: string;
 }
 
+
 /**
- * Check if a given object implements the TextUnitImage interface.
+ * Type guard that checks whether `value` matches `TextUnitImage`.
  */
 export function instanceOfTextUnitImage(value: object): value is TextUnitImage {
     if (!('center' in value) || value['center'] === undefined) return false;

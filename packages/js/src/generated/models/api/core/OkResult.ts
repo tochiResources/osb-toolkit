@@ -25,8 +25,9 @@ export interface OkResult {
     ok: boolean;
 }
 
+
 /**
- * Check if a given object implements the OkResult interface.
+ * Type guard that checks whether `value` matches `OkResult`.
  */
 export function instanceOfOkResult(value: object): value is OkResult {
     if (!('ok' in value) || value['ok'] === undefined) return false;

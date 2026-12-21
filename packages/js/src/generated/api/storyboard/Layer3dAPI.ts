@@ -74,849 +74,415 @@ import {
     Object3dToJSON,
 } from '../../models/storyboard/Object3d';
 
-export interface ApiLayer3dAPICreateAnimationRequest {
-    /**
-     * 
-     */
-    layer3dSpriteCreateRequest: Layer3dSpriteCreateRequest;
-}
-
-export interface ApiLayer3dAPICreateGameplayCursor3dRequest {
-    /**
-     * 
-     */
-    layer3dAutopilotCursorCreateRequest: Layer3dAutopilotCursorCreateRequest;
-}
-
-export interface ApiLayer3dAPICreateGameplayHitobjects3dRequest {
-    /**
-     * 
-     */
-    layer3dHitobjectsCreateRequest: Layer3dHitobjectsCreateRequest;
-}
-
-export interface ApiLayer3dAPICreateGameplaySpinners3dRequest {
-    /**
-     * 
-     */
-    layer3dSpinnerCreateRequest: Layer3dSpinnerCreateRequest;
-}
-
-export interface ApiLayer3dAPICreateLineRequest {
-    /**
-     * 
-     */
-    layer3dLineCreateRequest: Layer3dLineCreateRequest;
-}
-
-export interface ApiLayer3dAPICreateLineExRequest {
-    /**
-     * 
-     */
-    layer3dLineExCreateRequest: Layer3dLineExCreateRequest;
-}
-
-export interface ApiLayer3dAPICreateMeshRequest {
-    /**
-     * 
-     */
-    layer3dMeshCreateRequest: Layer3dMeshCreateRequest;
-}
-
-export interface ApiLayer3dAPICreateSpriteRequest {
-    /**
-     * 
-     */
-    layer3dSpriteCreateRequest: Layer3dSpriteCreateRequest;
-}
-
-export interface ApiLayer3dAPICreateTextRequest {
-    /**
-     * 
-     */
-    layer3dTextCreateRequest: Layer3dTextCreateRequest;
-}
-
-export interface ApiLayer3dAPICreateTriangleRequest {
-    /**
-     * 
-     */
-    layer3dTriangleCreateRequest: Layer3dTriangleCreateRequest;
-}
-
-export interface ApiLayer3dAPIGetAnimationRequest {
-    /**
-     * 
-     */
-    layer3dObjectRequest: Layer3dObjectRequest;
-}
-
-export interface ApiLayer3dAPIGetLineRequest {
-    /**
-     * 
-     */
-    layer3dObjectRequest: Layer3dObjectRequest;
-}
-
-export interface ApiLayer3dAPIGetMeshRequest {
-    /**
-     * 
-     */
-    layer3dObjectRequest: Layer3dObjectRequest;
-}
-
-export interface ApiLayer3dAPIGetSpriteRequest {
-    /**
-     * 
-     */
-    layer3dObjectRequest: Layer3dObjectRequest;
-}
-
-export interface ApiLayer3dAPIGetTriangleRequest {
-    /**
-     * 
-     */
-    layer3dObjectRequest: Layer3dObjectRequest;
-}
-
 /**
  * 
  */
-export class Layer3dAPI extends runtime.BaseAPI {
+export class Layer3dAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for createAnimation without sending the request
+     * Create a 3D animation on the layer; the layer is assigned from this layer.
+     * @summary Create a 3D animation on the layer; the layer is assigned from this layer.
+     * @param layer3dSpriteCreateRequest 
      */
-    protected async _createAnimationRequestOpts(requestParameters: ApiLayer3dAPICreateAnimationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dSpriteCreateRequest'] == null) {
+    createAnimation(
+        layer3dSpriteCreateRequest: Layer3dSpriteCreateRequest
+    ): Object3d {
+        if (layer3dSpriteCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dSpriteCreateRequest',
                 'Required parameter "layer3dSpriteCreateRequest" was null or undefined when calling createAnimation().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.createAnimation`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dSpriteCreateRequest: layer3dSpriteCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.createAnimation`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dSpriteCreateRequestToJSON(requestParameters['layer3dSpriteCreateRequest']),
-        };
+        });
+        return Object3dFromJSON(response.json());
     }
 
     /**
-     * Create a 3D animation on the layer; the layer is assigned from this layer.
-     * Create a 3D animation on the layer; the layer is assigned from this layer.
+     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * @summary Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer3dAutopilotCursorCreateRequest 
      */
-    protected async _createAnimationRaw(requestParameters: ApiLayer3dAPICreateAnimationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._createAnimationRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a 3D animation on the layer; the layer is assigned from this layer.
-     * Create a 3D animation on the layer; the layer is assigned from this layer.
-     */
-    async createAnimation(layer3dSpriteCreateRequest: Layer3dSpriteCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._createAnimationRaw({ layer3dSpriteCreateRequest: layer3dSpriteCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGameplayCursor3d without sending the request
-     */
-    protected async _createGameplayCursor3dRequestOpts(requestParameters: ApiLayer3dAPICreateGameplayCursor3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dAutopilotCursorCreateRequest'] == null) {
+    createGameplayCursor3d(
+        layer3dAutopilotCursorCreateRequest: Layer3dAutopilotCursorCreateRequest
+    ): Node3d {
+        if (layer3dAutopilotCursorCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dAutopilotCursorCreateRequest',
                 'Required parameter "layer3dAutopilotCursorCreateRequest" was null or undefined when calling createGameplayCursor3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.createGameplayCursor3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dAutopilotCursorCreateRequest: layer3dAutopilotCursorCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.createGameplayCursor3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dAutopilotCursorCreateRequestToJSON(requestParameters['layer3dAutopilotCursorCreateRequest']),
-        };
+        });
+        return Node3dFromJSON(response.json());
     }
 
     /**
-     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
-     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * @summary Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer3dHitobjectsCreateRequest 
      */
-    protected async _createGameplayCursor3dRaw(requestParameters: ApiLayer3dAPICreateGameplayCursor3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
-        const requestOptions = await this._createGameplayCursor3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
-     * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
-     */
-    async createGameplayCursor3d(layer3dAutopilotCursorCreateRequest: Layer3dAutopilotCursorCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
-        const response = await this._createGameplayCursor3dRaw({ layer3dAutopilotCursorCreateRequest: layer3dAutopilotCursorCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGameplayHitobjects3d without sending the request
-     */
-    protected async _createGameplayHitobjects3dRequestOpts(requestParameters: ApiLayer3dAPICreateGameplayHitobjects3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dHitobjectsCreateRequest'] == null) {
+    createGameplayHitobjects3d(
+        layer3dHitobjectsCreateRequest: Layer3dHitobjectsCreateRequest
+    ): Node3d {
+        if (layer3dHitobjectsCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dHitobjectsCreateRequest',
                 'Required parameter "layer3dHitobjectsCreateRequest" was null or undefined when calling createGameplayHitobjects3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.createGameplayHitobjects3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dHitobjectsCreateRequest: layer3dHitobjectsCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.createGameplayHitobjects3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dHitobjectsCreateRequestToJSON(requestParameters['layer3dHitobjectsCreateRequest']),
-        };
+        });
+        return Node3dFromJSON(response.json());
     }
 
     /**
-     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
-     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap\'s spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * @summary Create the beatmap\'s spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer3dSpinnerCreateRequest 
      */
-    protected async _createGameplayHitobjects3dRaw(requestParameters: ApiLayer3dAPICreateGameplayHitobjects3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
-        const requestOptions = await this._createGameplayHitobjects3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
-     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
-     */
-    async createGameplayHitobjects3d(layer3dHitobjectsCreateRequest: Layer3dHitobjectsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
-        const response = await this._createGameplayHitobjects3dRaw({ layer3dHitobjectsCreateRequest: layer3dHitobjectsCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGameplaySpinners3d without sending the request
-     */
-    protected async _createGameplaySpinners3dRequestOpts(requestParameters: ApiLayer3dAPICreateGameplaySpinners3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dSpinnerCreateRequest'] == null) {
+    createGameplaySpinners3d(
+        layer3dSpinnerCreateRequest: Layer3dSpinnerCreateRequest
+    ): Node3d {
+        if (layer3dSpinnerCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dSpinnerCreateRequest',
                 'Required parameter "layer3dSpinnerCreateRequest" was null or undefined when calling createGameplaySpinners3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.createGameplaySpinners3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dSpinnerCreateRequest: layer3dSpinnerCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.createGameplaySpinners3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dSpinnerCreateRequestToJSON(requestParameters['layer3dSpinnerCreateRequest']),
-        };
+        });
+        return Node3dFromJSON(response.json());
     }
 
     /**
-     * Create the beatmap\'s spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
-     * Create the beatmap\'s spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create a 3D line on the layer; the layer is assigned from this layer.
+     * @summary Create a 3D line on the layer; the layer is assigned from this layer.
+     * @param layer3dLineCreateRequest 
      */
-    protected async _createGameplaySpinners3dRaw(requestParameters: ApiLayer3dAPICreateGameplaySpinners3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
-        const requestOptions = await this._createGameplaySpinners3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the beatmap\'s spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
-     * Create the beatmap\'s spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
-     */
-    async createGameplaySpinners3d(layer3dSpinnerCreateRequest: Layer3dSpinnerCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
-        const response = await this._createGameplaySpinners3dRaw({ layer3dSpinnerCreateRequest: layer3dSpinnerCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createLine without sending the request
-     */
-    protected async _createLineRequestOpts(requestParameters: ApiLayer3dAPICreateLineRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dLineCreateRequest'] == null) {
+    createLine(
+        layer3dLineCreateRequest: Layer3dLineCreateRequest
+    ): Object3d {
+        if (layer3dLineCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dLineCreateRequest',
                 'Required parameter "layer3dLineCreateRequest" was null or undefined when calling createLine().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.createLine`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dLineCreateRequest: layer3dLineCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.createLine`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dLineCreateRequestToJSON(requestParameters['layer3dLineCreateRequest']),
-        };
+        });
+        return Object3dFromJSON(response.json());
     }
 
     /**
-     * Create a 3D line on the layer; the layer is assigned from this layer.
-     * Create a 3D line on the layer; the layer is assigned from this layer.
+     * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     * @summary Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     * @param layer3dLineExCreateRequest 
      */
-    protected async _createLineRaw(requestParameters: ApiLayer3dAPICreateLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._createLineRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a 3D line on the layer; the layer is assigned from this layer.
-     * Create a 3D line on the layer; the layer is assigned from this layer.
-     */
-    async createLine(layer3dLineCreateRequest: Layer3dLineCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._createLineRaw({ layer3dLineCreateRequest: layer3dLineCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createLineEx without sending the request
-     */
-    protected async _createLineExRequestOpts(requestParameters: ApiLayer3dAPICreateLineExRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dLineExCreateRequest'] == null) {
+    createLineEx(
+        layer3dLineExCreateRequest: Layer3dLineExCreateRequest
+    ): Object3d {
+        if (layer3dLineExCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dLineExCreateRequest',
                 'Required parameter "layer3dLineExCreateRequest" was null or undefined when calling createLineEx().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.createLineEx`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dLineExCreateRequest: layer3dLineExCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.createLineEx`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dLineExCreateRequestToJSON(requestParameters['layer3dLineExCreateRequest']),
-        };
+        });
+        return Object3dFromJSON(response.json());
     }
 
     /**
-     * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
-     * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
+     * Create a 3D mesh on the layer; the layer is assigned from this layer.
+     * @summary Create a 3D mesh on the layer; the layer is assigned from this layer.
+     * @param layer3dMeshCreateRequest 
      */
-    protected async _createLineExRaw(requestParameters: ApiLayer3dAPICreateLineExRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._createLineExRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
-     * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
-     */
-    async createLineEx(layer3dLineExCreateRequest: Layer3dLineExCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._createLineExRaw({ layer3dLineExCreateRequest: layer3dLineExCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createMesh without sending the request
-     */
-    protected async _createMeshRequestOpts(requestParameters: ApiLayer3dAPICreateMeshRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dMeshCreateRequest'] == null) {
+    createMesh(
+        layer3dMeshCreateRequest: Layer3dMeshCreateRequest
+    ): Object3d {
+        if (layer3dMeshCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dMeshCreateRequest',
                 'Required parameter "layer3dMeshCreateRequest" was null or undefined when calling createMesh().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.createMesh`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dMeshCreateRequest: layer3dMeshCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.createMesh`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dMeshCreateRequestToJSON(requestParameters['layer3dMeshCreateRequest']),
-        };
+        });
+        return Object3dFromJSON(response.json());
     }
 
     /**
-     * Create a 3D mesh on the layer; the layer is assigned from this layer.
-     * Create a 3D mesh on the layer; the layer is assigned from this layer.
+     * Create a 3D sprite on the layer; the layer is assigned from this layer.
+     * @summary Create a 3D sprite on the layer; the layer is assigned from this layer.
+     * @param layer3dSpriteCreateRequest 
      */
-    protected async _createMeshRaw(requestParameters: ApiLayer3dAPICreateMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._createMeshRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a 3D mesh on the layer; the layer is assigned from this layer.
-     * Create a 3D mesh on the layer; the layer is assigned from this layer.
-     */
-    async createMesh(layer3dMeshCreateRequest: Layer3dMeshCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._createMeshRaw({ layer3dMeshCreateRequest: layer3dMeshCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSprite without sending the request
-     */
-    protected async _createSpriteRequestOpts(requestParameters: ApiLayer3dAPICreateSpriteRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dSpriteCreateRequest'] == null) {
+    createSprite(
+        layer3dSpriteCreateRequest: Layer3dSpriteCreateRequest
+    ): Object3d {
+        if (layer3dSpriteCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dSpriteCreateRequest',
                 'Required parameter "layer3dSpriteCreateRequest" was null or undefined when calling createSprite().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.createSprite`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dSpriteCreateRequest: layer3dSpriteCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.createSprite`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dSpriteCreateRequestToJSON(requestParameters['layer3dSpriteCreateRequest']),
-        };
+        });
+        return Object3dFromJSON(response.json());
     }
 
     /**
-     * Create a 3D sprite on the layer; the layer is assigned from this layer.
-     * Create a 3D sprite on the layer; the layer is assigned from this layer.
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     * @summary Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     * @param layer3dTextCreateRequest 
      */
-    protected async _createSpriteRaw(requestParameters: ApiLayer3dAPICreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._createSpriteRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a 3D sprite on the layer; the layer is assigned from this layer.
-     * Create a 3D sprite on the layer; the layer is assigned from this layer.
-     */
-    async createSprite(layer3dSpriteCreateRequest: Layer3dSpriteCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._createSpriteRaw({ layer3dSpriteCreateRequest: layer3dSpriteCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createText without sending the request
-     */
-    protected async _createTextRequestOpts(requestParameters: ApiLayer3dAPICreateTextRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dTextCreateRequest'] == null) {
+    createText(
+        layer3dTextCreateRequest: Layer3dTextCreateRequest
+    ): Node3d {
+        if (layer3dTextCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dTextCreateRequest',
                 'Required parameter "layer3dTextCreateRequest" was null or undefined when calling createText().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.createText`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dTextCreateRequest: layer3dTextCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.createText`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dTextCreateRequestToJSON(requestParameters['layer3dTextCreateRequest']),
-        };
+        });
+        return Node3dFromJSON(response.json());
     }
 
     /**
-     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
-     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     * Create a 3D triangle on the layer; the layer is assigned from this layer.
+     * @summary Create a 3D triangle on the layer; the layer is assigned from this layer.
+     * @param layer3dTriangleCreateRequest 
      */
-    protected async _createTextRaw(requestParameters: ApiLayer3dAPICreateTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
-        const requestOptions = await this._createTextRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
-     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
-     */
-    async createText(layer3dTextCreateRequest: Layer3dTextCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
-        const response = await this._createTextRaw({ layer3dTextCreateRequest: layer3dTextCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createTriangle without sending the request
-     */
-    protected async _createTriangleRequestOpts(requestParameters: ApiLayer3dAPICreateTriangleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dTriangleCreateRequest'] == null) {
+    createTriangle(
+        layer3dTriangleCreateRequest: Layer3dTriangleCreateRequest
+    ): Object3d {
+        if (layer3dTriangleCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dTriangleCreateRequest',
                 'Required parameter "layer3dTriangleCreateRequest" was null or undefined when calling createTriangle().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.createTriangle`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dTriangleCreateRequest: layer3dTriangleCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.createTriangle`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dTriangleCreateRequestToJSON(requestParameters['layer3dTriangleCreateRequest']),
-        };
+        });
+        return Object3dFromJSON(response.json());
     }
 
     /**
-     * Create a 3D triangle on the layer; the layer is assigned from this layer.
-     * Create a 3D triangle on the layer; the layer is assigned from this layer.
+     * Look up a 3D animation created on the layer by index or name.
+     * @summary Look up a 3D animation created on the layer by index or name.
+     * @param layer3dObjectRequest 
      */
-    protected async _createTriangleRaw(requestParameters: ApiLayer3dAPICreateTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._createTriangleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a 3D triangle on the layer; the layer is assigned from this layer.
-     * Create a 3D triangle on the layer; the layer is assigned from this layer.
-     */
-    async createTriangle(layer3dTriangleCreateRequest: Layer3dTriangleCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._createTriangleRaw({ layer3dTriangleCreateRequest: layer3dTriangleCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getAnimation without sending the request
-     */
-    protected async _getAnimationRequestOpts(requestParameters: ApiLayer3dAPIGetAnimationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dObjectRequest'] == null) {
+    getAnimation(
+        layer3dObjectRequest: Layer3dObjectRequest
+    ): Object3d {
+        if (layer3dObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dObjectRequest',
                 'Required parameter "layer3dObjectRequest" was null or undefined when calling getAnimation().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.getAnimation`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dObjectRequest: layer3dObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.getAnimation`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dObjectRequestToJSON(requestParameters['layer3dObjectRequest']),
-        };
+        });
+        return Object3dFromJSON(response.json());
     }
 
     /**
-     * Look up a 3D animation created on the layer by index or name.
-     * Look up a 3D animation created on the layer by index or name.
+     * Look up a 3D line created on the layer by index or name.
+     * @summary Look up a 3D line created on the layer by index or name.
+     * @param layer3dObjectRequest 
      */
-    protected async _getAnimationRaw(requestParameters: ApiLayer3dAPIGetAnimationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._getAnimationRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a 3D animation created on the layer by index or name.
-     * Look up a 3D animation created on the layer by index or name.
-     */
-    async getAnimation(layer3dObjectRequest: Layer3dObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._getAnimationRaw({ layer3dObjectRequest: layer3dObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getLine without sending the request
-     */
-    protected async _getLineRequestOpts(requestParameters: ApiLayer3dAPIGetLineRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dObjectRequest'] == null) {
+    getLine(
+        layer3dObjectRequest: Layer3dObjectRequest
+    ): Object3d {
+        if (layer3dObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dObjectRequest',
                 'Required parameter "layer3dObjectRequest" was null or undefined when calling getLine().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.getLine`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dObjectRequest: layer3dObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.getLine`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dObjectRequestToJSON(requestParameters['layer3dObjectRequest']),
-        };
+        });
+        return Object3dFromJSON(response.json());
     }
 
     /**
-     * Look up a 3D line created on the layer by index or name.
-     * Look up a 3D line created on the layer by index or name.
+     * Look up a 3D mesh created on the layer by index or name.
+     * @summary Look up a 3D mesh created on the layer by index or name.
+     * @param layer3dObjectRequest 
      */
-    protected async _getLineRaw(requestParameters: ApiLayer3dAPIGetLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._getLineRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a 3D line created on the layer by index or name.
-     * Look up a 3D line created on the layer by index or name.
-     */
-    async getLine(layer3dObjectRequest: Layer3dObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._getLineRaw({ layer3dObjectRequest: layer3dObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getMesh without sending the request
-     */
-    protected async _getMeshRequestOpts(requestParameters: ApiLayer3dAPIGetMeshRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dObjectRequest'] == null) {
+    getMesh(
+        layer3dObjectRequest: Layer3dObjectRequest
+    ): Object3d {
+        if (layer3dObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dObjectRequest',
                 'Required parameter "layer3dObjectRequest" was null or undefined when calling getMesh().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.getMesh`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dObjectRequest: layer3dObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.getMesh`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dObjectRequestToJSON(requestParameters['layer3dObjectRequest']),
-        };
+        });
+        return Object3dFromJSON(response.json());
     }
 
     /**
-     * Look up a 3D mesh created on the layer by index or name.
-     * Look up a 3D mesh created on the layer by index or name.
+     * Look up a 3D sprite created on the layer by index or name.
+     * @summary Look up a 3D sprite created on the layer by index or name.
+     * @param layer3dObjectRequest 
      */
-    protected async _getMeshRaw(requestParameters: ApiLayer3dAPIGetMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._getMeshRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a 3D mesh created on the layer by index or name.
-     * Look up a 3D mesh created on the layer by index or name.
-     */
-    async getMesh(layer3dObjectRequest: Layer3dObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._getMeshRaw({ layer3dObjectRequest: layer3dObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getSprite without sending the request
-     */
-    protected async _getSpriteRequestOpts(requestParameters: ApiLayer3dAPIGetSpriteRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dObjectRequest'] == null) {
+    getSprite(
+        layer3dObjectRequest: Layer3dObjectRequest
+    ): Object3d {
+        if (layer3dObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dObjectRequest',
                 'Required parameter "layer3dObjectRequest" was null or undefined when calling getSprite().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.getSprite`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dObjectRequest: layer3dObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.getSprite`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dObjectRequestToJSON(requestParameters['layer3dObjectRequest']),
-        };
+        });
+        return Object3dFromJSON(response.json());
     }
 
     /**
-     * Look up a 3D sprite created on the layer by index or name.
-     * Look up a 3D sprite created on the layer by index or name.
+     * Look up a 3D triangle created on the layer by index or name.
+     * @summary Look up a 3D triangle created on the layer by index or name.
+     * @param layer3dObjectRequest 
      */
-    protected async _getSpriteRaw(requestParameters: ApiLayer3dAPIGetSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._getSpriteRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a 3D sprite created on the layer by index or name.
-     * Look up a 3D sprite created on the layer by index or name.
-     */
-    async getSprite(layer3dObjectRequest: Layer3dObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._getSpriteRaw({ layer3dObjectRequest: layer3dObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getTriangle without sending the request
-     */
-    protected async _getTriangleRequestOpts(requestParameters: ApiLayer3dAPIGetTriangleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer3dObjectRequest'] == null) {
+    getTriangle(
+        layer3dObjectRequest: Layer3dObjectRequest
+    ): Object3d {
+        if (layer3dObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layer3dObjectRequest',
                 'Required parameter "layer3dObjectRequest" was null or undefined when calling getTriangle().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer3d.getTriangle`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer3dObjectRequest: layer3dObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer3d.getTriangle`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer3dObjectRequestToJSON(requestParameters['layer3dObjectRequest']),
-        };
-    }
-
-    /**
-     * Look up a 3D triangle created on the layer by index or name.
-     * Look up a 3D triangle created on the layer by index or name.
-     */
-    protected async _getTriangleRaw(requestParameters: ApiLayer3dAPIGetTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
-        const requestOptions = await this._getTriangleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a 3D triangle created on the layer by index or name.
-     * Look up a 3D triangle created on the layer by index or name.
-     */
-    async getTriangle(layer3dObjectRequest: Layer3dObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
-        const response = await this._getTriangleRaw({ layer3dObjectRequest: layer3dObjectRequest }, initOverrides);
-        return await response.value();
+        });
+        return Object3dFromJSON(response.json());
     }
 
 }

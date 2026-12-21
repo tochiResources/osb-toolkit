@@ -29,8 +29,9 @@ export interface AeReportLoss {
     detail: string;
 }
 
+
 /**
- * Check if a given object implements the AeReportLoss interface.
+ * Type guard that checks whether `value` matches `AeReportLoss`.
  */
 export function instanceOfAeReportLoss(value: object): value is AeReportLoss {
     if (!('category' in value) || value['category'] === undefined) return false;

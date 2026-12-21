@@ -29,8 +29,9 @@ export interface MathHypotRequest {
     b: number;
 }
 
+
 /**
- * Check if a given object implements the MathHypotRequest interface.
+ * Type guard that checks whether `value` matches `MathHypotRequest`.
  */
 export function instanceOfMathHypotRequest(value: object): value is MathHypotRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

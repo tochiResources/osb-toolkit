@@ -54,8 +54,9 @@ export interface Triangle2d {
 
 
 
+
 /**
- * Check if a given object implements the Triangle2d interface.
+ * Type guard that checks whether `value` matches `Triangle2d`.
  */
 export function instanceOfTriangle2d(value: object): value is Triangle2d {
     if (!('origin' in value) || value['origin'] === undefined) return false;

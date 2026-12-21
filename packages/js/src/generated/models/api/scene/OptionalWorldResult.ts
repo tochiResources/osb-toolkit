@@ -33,8 +33,9 @@ export interface OptionalWorldResult {
     world?: World | null;
 }
 
+
 /**
- * Check if a given object implements the OptionalWorldResult interface.
+ * Type guard that checks whether `value` matches `OptionalWorldResult`.
  */
 export function instanceOfOptionalWorldResult(value: object): value is OptionalWorldResult {
     return true;

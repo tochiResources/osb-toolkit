@@ -33,8 +33,9 @@ export interface TimelineClipListResult {
     value: Array<TimelineClipItem>;
 }
 
+
 /**
- * Check if a given object implements the TimelineClipListResult interface.
+ * Type guard that checks whether `value` matches `TimelineClipListResult`.
  */
 export function instanceOfTimelineClipListResult(value: object): value is TimelineClipListResult {
     if (!('value' in value) || value['value'] === undefined) return false;

@@ -34,121 +34,64 @@ import {
     MaskSpriteResultToJSON,
 } from '../../models/api/storyboard/MaskSpriteResult';
 
-export interface ApiMaskAPILayerRequest {
-    /**
-     * 
-     */
-    maskLayerRequest: MaskLayerRequest;
-}
-
-export interface ApiMaskAPISpriteRequest {
-    /**
-     * 
-     */
-    maskSpriteRequest: MaskSpriteRequest;
-}
-
 /**
  * 
  */
-export class MaskAPI extends runtime.BaseAPI {
+export class MaskAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for layer without sending the request
+     * Mask every sprite of a storyboard layer.
+     * @summary Mask every sprite of a storyboard layer.
+     * @param maskLayerRequest 
      */
-    protected async _layerRequestOpts(requestParameters: ApiMaskAPILayerRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['maskLayerRequest'] == null) {
+    layer(
+        maskLayerRequest: MaskLayerRequest
+    ): MaskLayerResult {
+        if (maskLayerRequest == null) {
             throw new runtime.RequiredError(
                 'maskLayerRequest',
                 'Required parameter "maskLayerRequest" was null or undefined when calling layer().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Mask.layer`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { maskLayerRequest: maskLayerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Mask.layer`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MaskLayerRequestToJSON(requestParameters['maskLayerRequest']),
-        };
+        });
+        return MaskLayerResultFromJSON(response.json());
     }
 
     /**
-     * Mask every sprite of a storyboard layer.
-     * Mask every sprite of a storyboard layer.
+     * Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
+     * @summary Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
+     * @param maskSpriteRequest 
      */
-    protected async _layerRaw(requestParameters: ApiMaskAPILayerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MaskLayerResult>> {
-        const requestOptions = await this._layerRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MaskLayerResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Mask every sprite of a storyboard layer.
-     * Mask every sprite of a storyboard layer.
-     */
-    async layer(maskLayerRequest: MaskLayerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MaskLayerResult> {
-        const response = await this._layerRaw({ maskLayerRequest: maskLayerRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for sprite without sending the request
-     */
-    protected async _spriteRequestOpts(requestParameters: ApiMaskAPISpriteRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['maskSpriteRequest'] == null) {
+    sprite(
+        maskSpriteRequest: MaskSpriteRequest
+    ): MaskSpriteResult {
+        if (maskSpriteRequest == null) {
             throw new runtime.RequiredError(
                 'maskSpriteRequest',
                 'Required parameter "maskSpriteRequest" was null or undefined when calling sprite().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Mask.sprite`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { maskSpriteRequest: maskSpriteRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Mask.sprite`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MaskSpriteRequestToJSON(requestParameters['maskSpriteRequest']),
-        };
-    }
-
-    /**
-     * Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
-     * Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
-     */
-    protected async _spriteRaw(requestParameters: ApiMaskAPISpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MaskSpriteResult>> {
-        const requestOptions = await this._spriteRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MaskSpriteResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
-     * Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
-     */
-    async sprite(maskSpriteRequest: MaskSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MaskSpriteResult> {
-        const response = await this._spriteRaw({ maskSpriteRequest: maskSpriteRequest }, initOverrides);
-        return await response.value();
+        });
+        return MaskSpriteResultFromJSON(response.json());
     }
 
 }

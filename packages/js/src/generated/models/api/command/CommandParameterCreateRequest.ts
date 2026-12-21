@@ -54,8 +54,9 @@ export interface CommandParameterCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the CommandParameterCreateRequest interface.
+ * Type guard that checks whether `value` matches `CommandParameterCreateRequest`.
  */
 export function instanceOfCommandParameterCreateRequest(value: object): value is CommandParameterCreateRequest {
     if (!('parameter' in value) || value['parameter'] === undefined) return false;

@@ -63,8 +63,9 @@ export interface AeProject {
     items: Array<AeItem>;
 }
 
+
 /**
- * Check if a given object implements the AeProject interface.
+ * Type guard that checks whether `value` matches `AeProject`.
  */
 export function instanceOfAeProject(value: object): value is AeProject {
     if (!('items' in value) || value['items'] === undefined) return false;

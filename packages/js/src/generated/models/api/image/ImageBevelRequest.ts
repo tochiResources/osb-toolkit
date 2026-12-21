@@ -49,8 +49,9 @@ export interface ImageBevelRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the ImageBevelRequest interface.
+ * Type guard that checks whether `value` matches `ImageBevelRequest`.
  */
 export function instanceOfImageBevelRequest(value: object): value is ImageBevelRequest {
     if (!('highlight' in value) || value['highlight'] === undefined) return false;

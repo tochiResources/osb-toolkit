@@ -25,8 +25,9 @@ export interface FrameIndexResult {
     frame: number;
 }
 
+
 /**
- * Check if a given object implements the FrameIndexResult interface.
+ * Type guard that checks whether `value` matches `FrameIndexResult`.
  */
 export function instanceOfFrameIndexResult(value: object): value is FrameIndexResult {
     if (!('frame' in value) || value['frame'] === undefined) return false;

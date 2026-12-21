@@ -30,7 +30,7 @@ export abstract class ImageGen {
      *
      * @returns The packed atlas
      */
-    static async packAtlas(paths: string[], output: string, maxWidth: number): Promise<AtlasResult>;
+    static packAtlas(paths: string[], output: string, maxWidth: number): AtlasResult;
     /**
      * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
@@ -41,7 +41,7 @@ export abstract class ImageGen {
      *
      * @returns The packed atlas
      */
-    static async packAtlas(paths: string[], output: string, maxWidth: number, options?: Omit<AtlasOptions, 'paths' | 'output' | 'maxWidth'>): Promise<AtlasResult>;
+    static packAtlas(paths: string[], output: string, maxWidth: number, options?: Omit<AtlasOptions, 'paths' | 'output' | 'maxWidth'>): AtlasResult;
     /**
      * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
@@ -49,7 +49,7 @@ export abstract class ImageGen {
      *
      * @returns The packed atlas
      */
-    static async packAtlas(options: AtlasOptions): Promise<AtlasResult>;
+    static packAtlas(options: AtlasOptions): AtlasResult;
     /**
      * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
@@ -57,7 +57,7 @@ export abstract class ImageGen {
      *
      * @returns The packed atlas
      */
-    static async packAtlas(...args: unknown[]): Promise<AtlasResult> {
+    static packAtlas(...args: unknown[]): AtlasResult {
         const options: AtlasOptions =
             args.length === 1 && isAtlasOptions(args[0])
             ? args[0]
@@ -81,7 +81,7 @@ export abstract class ImageGen {
      *
      * @returns The rendered image's metadata
      */
-    static async renderShapes(width: number, height: number, shapes: Shape[], output: string): Promise<ImageInfo>;
+    static renderShapes(width: number, height: number, shapes: Shape[], output: string): ImageInfo;
     /**
      * Render vector shapes into an image and return its dimensions and metadata.
      *
@@ -93,7 +93,7 @@ export abstract class ImageGen {
      *
      * @returns The rendered image's metadata
      */
-    static async renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null): Promise<ImageInfo>;
+    static renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null): ImageInfo;
     /**
      * Render vector shapes into an image and return its dimensions and metadata.
      *
@@ -106,7 +106,7 @@ export abstract class ImageGen {
      *
      * @returns The rendered image's metadata
      */
-    static async renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null, options?: Omit<RenderShapesOptions, 'width' | 'height' | 'shapes' | 'output' | 'background'>): Promise<ImageInfo>;
+    static renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null, options?: Omit<RenderShapesOptions, 'width' | 'height' | 'shapes' | 'output' | 'background'>): ImageInfo;
     /**
      * Render vector shapes into an image and return its dimensions and metadata.
      *
@@ -114,7 +114,7 @@ export abstract class ImageGen {
      *
      * @returns The rendered image's metadata
      */
-    static async renderShapes(options: RenderShapesOptions): Promise<ImageInfo>;
+    static renderShapes(options: RenderShapesOptions): ImageInfo;
     /**
      * Render vector shapes into an image and return its dimensions and metadata.
      *
@@ -122,7 +122,7 @@ export abstract class ImageGen {
      *
      * @returns The rendered image's metadata
      */
-    static async renderShapes(...args: unknown[]): Promise<ImageInfo> {
+    static renderShapes(...args: unknown[]): ImageInfo {
         const options: RenderShapesOptions =
             args.length === 1 && isRenderShapesOptions(args[0])
             ? args[0]

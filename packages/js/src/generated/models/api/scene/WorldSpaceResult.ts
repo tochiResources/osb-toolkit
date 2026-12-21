@@ -52,8 +52,9 @@ export interface WorldSpaceResult {
     size: Vector3;
 }
 
+
 /**
- * Check if a given object implements the WorldSpaceResult interface.
+ * Type guard that checks whether `value` matches `WorldSpaceResult`.
  */
 export function instanceOfWorldSpaceResult(value: object): value is WorldSpaceResult {
     if (!('identity' in value) || value['identity'] === undefined) return false;

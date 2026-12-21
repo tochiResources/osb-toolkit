@@ -55,8 +55,9 @@ export interface MaskSpriteRequest {
     sprite: StoryboardSprite;
 }
 
+
 /**
- * Check if a given object implements the MaskSpriteRequest interface.
+ * Type guard that checks whether `value` matches `MaskSpriteRequest`.
  */
 export function instanceOfMaskSpriteRequest(value: object): value is MaskSpriteRequest {
     if (!('mask' in value) || value['mask'] === undefined) return false;

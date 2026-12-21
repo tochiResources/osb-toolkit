@@ -33,8 +33,9 @@ export interface Matrix4FromQuaternionRequest {
     quaternion: Quaternion;
 }
 
+
 /**
- * Check if a given object implements the Matrix4FromQuaternionRequest interface.
+ * Type guard that checks whether `value` matches `Matrix4FromQuaternionRequest`.
  */
 export function instanceOfMatrix4FromQuaternionRequest(value: object): value is Matrix4FromQuaternionRequest {
     if (!('quaternion' in value) || value['quaternion'] === undefined) return false;

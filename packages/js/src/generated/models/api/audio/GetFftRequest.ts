@@ -72,8 +72,9 @@ export interface GetFftRequest {
 
 
 
+
 /**
- * Check if a given object implements the GetFftRequest interface.
+ * Type guard that checks whether `value` matches `GetFftRequest`.
  */
 export function instanceOfGetFftRequest(value: object): value is GetFftRequest {
     if (!('magnitudes' in value) || value['magnitudes'] === undefined) return false;

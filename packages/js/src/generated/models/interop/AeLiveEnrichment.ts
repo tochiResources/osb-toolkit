@@ -55,8 +55,9 @@ export interface AeLiveEnrichment {
 
 
 
+
 /**
- * Check if a given object implements the AeLiveEnrichment interface.
+ * Type guard that checks whether `value` matches `AeLiveEnrichment`.
  */
 export function instanceOfAeLiveEnrichment(value: object): value is AeLiveEnrichment {
     return true;

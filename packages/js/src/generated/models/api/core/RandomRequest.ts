@@ -29,8 +29,9 @@ export interface RandomRequest {
     min: number;
 }
 
+
 /**
- * Check if a given object implements the RandomRequest interface.
+ * Type guard that checks whether `value` matches `RandomRequest`.
  */
 export function instanceOfRandomRequest(value: object): value is RandomRequest {
     if (!('max' in value) || value['max'] === undefined) return false;

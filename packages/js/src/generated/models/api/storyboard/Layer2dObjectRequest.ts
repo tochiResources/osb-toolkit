@@ -41,8 +41,9 @@ export interface Layer2dObjectRequest {
     name?: string | null;
 }
 
+
 /**
- * Check if a given object implements the Layer2dObjectRequest interface.
+ * Type guard that checks whether `value` matches `Layer2dObjectRequest`.
  */
 export function instanceOfLayer2dObjectRequest(value: object): value is Layer2dObjectRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

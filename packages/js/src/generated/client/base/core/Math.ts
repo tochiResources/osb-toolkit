@@ -54,7 +54,7 @@ export abstract class Math {
      *
      * @returns Return the absolute value.
      */
-    static async abs(value: number): Promise<number>;
+    static abs(value: number): number;
     /**
      * Return the absolute value.
      *
@@ -62,7 +62,7 @@ export abstract class Math {
      *
      * @returns Return the absolute value.
      */
-    static async abs(options: MathAbsOptions): Promise<number>;
+    static abs(options: MathAbsOptions): number;
     /**
      * Return the absolute value.
      *
@@ -70,7 +70,7 @@ export abstract class Math {
      *
      * @returns Return the absolute value.
      */
-    static async abs(...args: unknown[]): Promise<number> {
+    static abs(...args: unknown[]): number {
         const options: MathAbsOptions =
             args.length === 1 && isMathAbsOptions(args[0])
             ? args[0]
@@ -79,7 +79,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`abs: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).abs(options)).value;
+        return new MathAPI(this.configuration).abs(options).value;
     }
 
     /**
@@ -89,7 +89,7 @@ export abstract class Math {
      *
      * @returns Return the arccosine in radians.
      */
-    static async acos(value: number): Promise<number>;
+    static acos(value: number): number;
     /**
      * Return the arccosine in radians.
      *
@@ -97,7 +97,7 @@ export abstract class Math {
      *
      * @returns Return the arccosine in radians.
      */
-    static async acos(options: MathAcosOptions): Promise<number>;
+    static acos(options: MathAcosOptions): number;
     /**
      * Return the arccosine in radians.
      *
@@ -105,7 +105,7 @@ export abstract class Math {
      *
      * @returns Return the arccosine in radians.
      */
-    static async acos(...args: unknown[]): Promise<number> {
+    static acos(...args: unknown[]): number {
         const options: MathAcosOptions =
             args.length === 1 && isMathAcosOptions(args[0])
             ? args[0]
@@ -114,7 +114,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`acos: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).acos(options)).value;
+        return new MathAPI(this.configuration).acos(options).value;
     }
 
     /**
@@ -124,7 +124,7 @@ export abstract class Math {
      *
      * @returns Return the arcsine in radians.
      */
-    static async asin(value: number): Promise<number>;
+    static asin(value: number): number;
     /**
      * Return the arcsine in radians.
      *
@@ -132,7 +132,7 @@ export abstract class Math {
      *
      * @returns Return the arcsine in radians.
      */
-    static async asin(options: MathAsinOptions): Promise<number>;
+    static asin(options: MathAsinOptions): number;
     /**
      * Return the arcsine in radians.
      *
@@ -140,7 +140,7 @@ export abstract class Math {
      *
      * @returns Return the arcsine in radians.
      */
-    static async asin(...args: unknown[]): Promise<number> {
+    static asin(...args: unknown[]): number {
         const options: MathAsinOptions =
             args.length === 1 && isMathAsinOptions(args[0])
             ? args[0]
@@ -149,7 +149,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`asin: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).asin(options)).value;
+        return new MathAPI(this.configuration).asin(options).value;
     }
 
     /**
@@ -159,7 +159,7 @@ export abstract class Math {
      *
      * @returns Return the arctangent in radians.
      */
-    static async atan(value: number): Promise<number>;
+    static atan(value: number): number;
     /**
      * Return the arctangent in radians.
      *
@@ -167,7 +167,7 @@ export abstract class Math {
      *
      * @returns Return the arctangent in radians.
      */
-    static async atan(options: MathAtanOptions): Promise<number>;
+    static atan(options: MathAtanOptions): number;
     /**
      * Return the arctangent in radians.
      *
@@ -175,7 +175,7 @@ export abstract class Math {
      *
      * @returns Return the arctangent in radians.
      */
-    static async atan(...args: unknown[]): Promise<number> {
+    static atan(...args: unknown[]): number {
         const options: MathAtanOptions =
             args.length === 1 && isMathAtanOptions(args[0])
             ? args[0]
@@ -184,7 +184,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`atan: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).atan(options)).value;
+        return new MathAPI(this.configuration).atan(options).value;
     }
 
     /**
@@ -195,7 +195,7 @@ export abstract class Math {
      *
      * @returns Return the four-quadrant arctangent of `y / x`.
      */
-    static async atan2(y: number, x: number): Promise<number>;
+    static atan2(y: number, x: number): number;
     /**
      * Return the four-quadrant arctangent of `y / x`.
      *
@@ -203,7 +203,7 @@ export abstract class Math {
      *
      * @returns Return the four-quadrant arctangent of `y / x`.
      */
-    static async atan2(options: MathAtan2Options): Promise<number>;
+    static atan2(options: MathAtan2Options): number;
     /**
      * Return the four-quadrant arctangent of `y / x`.
      *
@@ -211,7 +211,7 @@ export abstract class Math {
      *
      * @returns Return the four-quadrant arctangent of `y / x`.
      */
-    static async atan2(...args: unknown[]): Promise<number> {
+    static atan2(...args: unknown[]): number {
         const options: MathAtan2Options =
             args.length === 1 && isMathAtan2Options(args[0])
             ? args[0]
@@ -220,7 +220,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`atan2: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).atan2(options)).value;
+        return new MathAPI(this.configuration).atan2(options).value;
     }
 
     /**
@@ -230,7 +230,7 @@ export abstract class Math {
      *
      * @returns Round up to the nearest integer.
      */
-    static async ceil(value: number): Promise<number>;
+    static ceil(value: number): number;
     /**
      * Round up to the nearest integer.
      *
@@ -238,7 +238,7 @@ export abstract class Math {
      *
      * @returns Round up to the nearest integer.
      */
-    static async ceil(options: MathCeilOptions): Promise<number>;
+    static ceil(options: MathCeilOptions): number;
     /**
      * Round up to the nearest integer.
      *
@@ -246,7 +246,7 @@ export abstract class Math {
      *
      * @returns Round up to the nearest integer.
      */
-    static async ceil(...args: unknown[]): Promise<number> {
+    static ceil(...args: unknown[]): number {
         const options: MathCeilOptions =
             args.length === 1 && isMathCeilOptions(args[0])
             ? args[0]
@@ -255,7 +255,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`ceil: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).ceil(options)).value;
+        return new MathAPI(this.configuration).ceil(options).value;
     }
 
     /**
@@ -267,7 +267,7 @@ export abstract class Math {
      *
      * @returns Clamp a value to the inclusive range `min..=max`.
      */
-    static async clamp(value: number, min: number, max: number): Promise<number>;
+    static clamp(value: number, min: number, max: number): number;
     /**
      * Clamp a value to the inclusive range `min..=max`.
      *
@@ -275,7 +275,7 @@ export abstract class Math {
      *
      * @returns Clamp a value to the inclusive range `min..=max`.
      */
-    static async clamp(options: MathClampOptions): Promise<number>;
+    static clamp(options: MathClampOptions): number;
     /**
      * Clamp a value to the inclusive range `min..=max`.
      *
@@ -283,7 +283,7 @@ export abstract class Math {
      *
      * @returns Clamp a value to the inclusive range `min..=max`.
      */
-    static async clamp(...args: unknown[]): Promise<number> {
+    static clamp(...args: unknown[]): number {
         const options: MathClampOptions =
             args.length === 1 && isMathClampOptions(args[0])
             ? args[0]
@@ -292,7 +292,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`clamp: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).clamp(options)).value;
+        return new MathAPI(this.configuration).clamp(options).value;
     }
 
     /**
@@ -302,7 +302,7 @@ export abstract class Math {
      *
      * @returns Clamp a value to the interval `0.0..=1.0`.
      */
-    static async clamp01(value: number): Promise<number>;
+    static clamp01(value: number): number;
     /**
      * Clamp a value to the interval `0.0..=1.0`.
      *
@@ -310,7 +310,7 @@ export abstract class Math {
      *
      * @returns Clamp a value to the interval `0.0..=1.0`.
      */
-    static async clamp01(options: MathClamp01Options): Promise<number>;
+    static clamp01(options: MathClamp01Options): number;
     /**
      * Clamp a value to the interval `0.0..=1.0`.
      *
@@ -318,7 +318,7 @@ export abstract class Math {
      *
      * @returns Clamp a value to the interval `0.0..=1.0`.
      */
-    static async clamp01(...args: unknown[]): Promise<number> {
+    static clamp01(...args: unknown[]): number {
         const options: MathClamp01Options =
             args.length === 1 && isMathClamp01Options(args[0])
             ? args[0]
@@ -327,7 +327,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`clamp01: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).clamp01(options)).value;
+        return new MathAPI(this.configuration).clamp01(options).value;
     }
 
     /**
@@ -337,7 +337,7 @@ export abstract class Math {
      *
      * @returns Return the cosine of an angle in radians.
      */
-    static async cos(value: number): Promise<number>;
+    static cos(value: number): number;
     /**
      * Return the cosine of an angle in radians.
      *
@@ -345,7 +345,7 @@ export abstract class Math {
      *
      * @returns Return the cosine of an angle in radians.
      */
-    static async cos(options: MathCosOptions): Promise<number>;
+    static cos(options: MathCosOptions): number;
     /**
      * Return the cosine of an angle in radians.
      *
@@ -353,7 +353,7 @@ export abstract class Math {
      *
      * @returns Return the cosine of an angle in radians.
      */
-    static async cos(...args: unknown[]): Promise<number> {
+    static cos(...args: unknown[]): number {
         const options: MathCosOptions =
             args.length === 1 && isMathCosOptions(args[0])
             ? args[0]
@@ -362,7 +362,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`cos: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).cos(options)).value;
+        return new MathAPI(this.configuration).cos(options).value;
     }
 
     /**
@@ -372,7 +372,7 @@ export abstract class Math {
      *
      * @returns Convert radians to degrees.
      */
-    static async degrees(radians: number): Promise<number>;
+    static degrees(radians: number): number;
     /**
      * Convert radians to degrees.
      *
@@ -380,7 +380,7 @@ export abstract class Math {
      *
      * @returns Convert radians to degrees.
      */
-    static async degrees(options: MathDegreesOptions): Promise<number>;
+    static degrees(options: MathDegreesOptions): number;
     /**
      * Convert radians to degrees.
      *
@@ -388,7 +388,7 @@ export abstract class Math {
      *
      * @returns Convert radians to degrees.
      */
-    static async degrees(...args: unknown[]): Promise<number> {
+    static degrees(...args: unknown[]): number {
         const options: MathDegreesOptions =
             args.length === 1 && isMathDegreesOptions(args[0])
             ? args[0]
@@ -397,7 +397,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`degrees: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).degrees(options)).value;
+        return new MathAPI(this.configuration).degrees(options).value;
     }
 
     /**
@@ -407,7 +407,7 @@ export abstract class Math {
      *
      * @returns Return `e` raised to the value.
      */
-    static async exp(value: number): Promise<number>;
+    static exp(value: number): number;
     /**
      * Return `e` raised to the value.
      *
@@ -415,7 +415,7 @@ export abstract class Math {
      *
      * @returns Return `e` raised to the value.
      */
-    static async exp(options: MathExpOptions): Promise<number>;
+    static exp(options: MathExpOptions): number;
     /**
      * Return `e` raised to the value.
      *
@@ -423,7 +423,7 @@ export abstract class Math {
      *
      * @returns Return `e` raised to the value.
      */
-    static async exp(...args: unknown[]): Promise<number> {
+    static exp(...args: unknown[]): number {
         const options: MathExpOptions =
             args.length === 1 && isMathExpOptions(args[0])
             ? args[0]
@@ -432,7 +432,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`exp: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).exp(options)).value;
+        return new MathAPI(this.configuration).exp(options).value;
     }
 
     /**
@@ -442,7 +442,7 @@ export abstract class Math {
      *
      * @returns Round down to the nearest integer.
      */
-    static async floor(value: number): Promise<number>;
+    static floor(value: number): number;
     /**
      * Round down to the nearest integer.
      *
@@ -450,7 +450,7 @@ export abstract class Math {
      *
      * @returns Round down to the nearest integer.
      */
-    static async floor(options: MathFloorOptions): Promise<number>;
+    static floor(options: MathFloorOptions): number;
     /**
      * Round down to the nearest integer.
      *
@@ -458,7 +458,7 @@ export abstract class Math {
      *
      * @returns Round down to the nearest integer.
      */
-    static async floor(...args: unknown[]): Promise<number> {
+    static floor(...args: unknown[]): number {
         const options: MathFloorOptions =
             args.length === 1 && isMathFloorOptions(args[0])
             ? args[0]
@@ -467,7 +467,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`floor: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).floor(options)).value;
+        return new MathAPI(this.configuration).floor(options).value;
     }
 
     /**
@@ -478,7 +478,7 @@ export abstract class Math {
      *
      * @returns Return the Euclidean distance from the origin to the point `(a, b)`.
      */
-    static async hypot(a: number, b: number): Promise<number>;
+    static hypot(a: number, b: number): number;
     /**
      * Return the Euclidean distance from the origin to the point `(a, b)`.
      *
@@ -486,7 +486,7 @@ export abstract class Math {
      *
      * @returns Return the Euclidean distance from the origin to the point `(a, b)`.
      */
-    static async hypot(options: MathHypotOptions): Promise<number>;
+    static hypot(options: MathHypotOptions): number;
     /**
      * Return the Euclidean distance from the origin to the point `(a, b)`.
      *
@@ -494,7 +494,7 @@ export abstract class Math {
      *
      * @returns Return the Euclidean distance from the origin to the point `(a, b)`.
      */
-    static async hypot(...args: unknown[]): Promise<number> {
+    static hypot(...args: unknown[]): number {
         const options: MathHypotOptions =
             args.length === 1 && isMathHypotOptions(args[0])
             ? args[0]
@@ -503,7 +503,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`hypot: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).hypot(options)).value;
+        return new MathAPI(this.configuration).hypot(options).value;
     }
 
     /**
@@ -515,7 +515,7 @@ export abstract class Math {
      *
      * @returns Linearly interpolate between two scalars by `t`.
      */
-    static async lerp(a: number, b: number, t: number): Promise<number>;
+    static lerp(a: number, b: number, t: number): number;
     /**
      * Linearly interpolate between two scalars by `t`.
      *
@@ -523,7 +523,7 @@ export abstract class Math {
      *
      * @returns Linearly interpolate between two scalars by `t`.
      */
-    static async lerp(options: MathLerpOptions): Promise<number>;
+    static lerp(options: MathLerpOptions): number;
     /**
      * Linearly interpolate between two scalars by `t`.
      *
@@ -531,7 +531,7 @@ export abstract class Math {
      *
      * @returns Linearly interpolate between two scalars by `t`.
      */
-    static async lerp(...args: unknown[]): Promise<number> {
+    static lerp(...args: unknown[]): number {
         const options: MathLerpOptions =
             args.length === 1 && isMathLerpOptions(args[0])
             ? args[0]
@@ -540,7 +540,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`lerp: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).lerp(options)).value;
+        return new MathAPI(this.configuration).lerp(options).value;
     }
 
     /**
@@ -550,7 +550,7 @@ export abstract class Math {
      *
      * @returns Return the natural logarithm.
      */
-    static async log(value: number): Promise<number>;
+    static log(value: number): number;
     /**
      * Return the natural logarithm.
      *
@@ -558,7 +558,7 @@ export abstract class Math {
      *
      * @returns Return the natural logarithm.
      */
-    static async log(options: MathLogOptions): Promise<number>;
+    static log(options: MathLogOptions): number;
     /**
      * Return the natural logarithm.
      *
@@ -566,7 +566,7 @@ export abstract class Math {
      *
      * @returns Return the natural logarithm.
      */
-    static async log(...args: unknown[]): Promise<number> {
+    static log(...args: unknown[]): number {
         const options: MathLogOptions =
             args.length === 1 && isMathLogOptions(args[0])
             ? args[0]
@@ -575,7 +575,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`log: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).log(options)).value;
+        return new MathAPI(this.configuration).log(options).value;
     }
 
     /**
@@ -585,7 +585,7 @@ export abstract class Math {
      *
      * @returns Return the base-10 logarithm.
      */
-    static async log10(value: number): Promise<number>;
+    static log10(value: number): number;
     /**
      * Return the base-10 logarithm.
      *
@@ -593,7 +593,7 @@ export abstract class Math {
      *
      * @returns Return the base-10 logarithm.
      */
-    static async log10(options: MathLog10Options): Promise<number>;
+    static log10(options: MathLog10Options): number;
     /**
      * Return the base-10 logarithm.
      *
@@ -601,7 +601,7 @@ export abstract class Math {
      *
      * @returns Return the base-10 logarithm.
      */
-    static async log10(...args: unknown[]): Promise<number> {
+    static log10(...args: unknown[]): number {
         const options: MathLog10Options =
             args.length === 1 && isMathLog10Options(args[0])
             ? args[0]
@@ -610,7 +610,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`log10: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).log10(options)).value;
+        return new MathAPI(this.configuration).log10(options).value;
     }
 
     /**
@@ -620,7 +620,7 @@ export abstract class Math {
      *
      * @returns Return the base-2 logarithm.
      */
-    static async log2(value: number): Promise<number>;
+    static log2(value: number): number;
     /**
      * Return the base-2 logarithm.
      *
@@ -628,7 +628,7 @@ export abstract class Math {
      *
      * @returns Return the base-2 logarithm.
      */
-    static async log2(options: MathLog2Options): Promise<number>;
+    static log2(options: MathLog2Options): number;
     /**
      * Return the base-2 logarithm.
      *
@@ -636,7 +636,7 @@ export abstract class Math {
      *
      * @returns Return the base-2 logarithm.
      */
-    static async log2(...args: unknown[]): Promise<number> {
+    static log2(...args: unknown[]): number {
         const options: MathLog2Options =
             args.length === 1 && isMathLog2Options(args[0])
             ? args[0]
@@ -645,7 +645,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`log2: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).log2(options)).value;
+        return new MathAPI(this.configuration).log2(options).value;
     }
 
     /**
@@ -659,7 +659,7 @@ export abstract class Math {
      *
      * @returns Remap a value from one range to another.
      */
-    static async mapRange(value: number, inMin: number, inMax: number, outMin: number, outMax: number): Promise<number>;
+    static mapRange(value: number, inMin: number, inMax: number, outMin: number, outMax: number): number;
     /**
      * Remap a value from one range to another.
      *
@@ -667,7 +667,7 @@ export abstract class Math {
      *
      * @returns Remap a value from one range to another.
      */
-    static async mapRange(options: MathMapRangeOptions): Promise<number>;
+    static mapRange(options: MathMapRangeOptions): number;
     /**
      * Remap a value from one range to another.
      *
@@ -675,7 +675,7 @@ export abstract class Math {
      *
      * @returns Remap a value from one range to another.
      */
-    static async mapRange(...args: unknown[]): Promise<number> {
+    static mapRange(...args: unknown[]): number {
         const options: MathMapRangeOptions =
             args.length === 1 && isMathMapRangeOptions(args[0])
             ? args[0]
@@ -684,7 +684,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`mapRange: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).mapRange(options)).value;
+        return new MathAPI(this.configuration).mapRange(options).value;
     }
 
     /**
@@ -695,7 +695,7 @@ export abstract class Math {
      *
      * @returns Return the larger of two scalars.
      */
-    static async max(a: number, b: number): Promise<number>;
+    static max(a: number, b: number): number;
     /**
      * Return the larger of two scalars.
      *
@@ -703,7 +703,7 @@ export abstract class Math {
      *
      * @returns Return the larger of two scalars.
      */
-    static async max(options: MathMaxOptions): Promise<number>;
+    static max(options: MathMaxOptions): number;
     /**
      * Return the larger of two scalars.
      *
@@ -711,7 +711,7 @@ export abstract class Math {
      *
      * @returns Return the larger of two scalars.
      */
-    static async max(...args: unknown[]): Promise<number> {
+    static max(...args: unknown[]): number {
         const options: MathMaxOptions =
             args.length === 1 && isMathMaxOptions(args[0])
             ? args[0]
@@ -720,7 +720,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`max: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).max(options)).value;
+        return new MathAPI(this.configuration).max(options).value;
     }
 
     /**
@@ -731,7 +731,7 @@ export abstract class Math {
      *
      * @returns Return the smaller of two scalars.
      */
-    static async min(a: number, b: number): Promise<number>;
+    static min(a: number, b: number): number;
     /**
      * Return the smaller of two scalars.
      *
@@ -739,7 +739,7 @@ export abstract class Math {
      *
      * @returns Return the smaller of two scalars.
      */
-    static async min(options: MathMinOptions): Promise<number>;
+    static min(options: MathMinOptions): number;
     /**
      * Return the smaller of two scalars.
      *
@@ -747,7 +747,7 @@ export abstract class Math {
      *
      * @returns Return the smaller of two scalars.
      */
-    static async min(...args: unknown[]): Promise<number> {
+    static min(...args: unknown[]): number {
         const options: MathMinOptions =
             args.length === 1 && isMathMinOptions(args[0])
             ? args[0]
@@ -756,7 +756,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`min: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).min(options)).value;
+        return new MathAPI(this.configuration).min(options).value;
     }
 
     /**
@@ -767,7 +767,7 @@ export abstract class Math {
      *
      * @returns Raise `a` to the power `b`.
      */
-    static async pow(a: number, b: number): Promise<number>;
+    static pow(a: number, b: number): number;
     /**
      * Raise `a` to the power `b`.
      *
@@ -775,7 +775,7 @@ export abstract class Math {
      *
      * @returns Raise `a` to the power `b`.
      */
-    static async pow(options: MathPowOptions): Promise<number>;
+    static pow(options: MathPowOptions): number;
     /**
      * Raise `a` to the power `b`.
      *
@@ -783,7 +783,7 @@ export abstract class Math {
      *
      * @returns Raise `a` to the power `b`.
      */
-    static async pow(...args: unknown[]): Promise<number> {
+    static pow(...args: unknown[]): number {
         const options: MathPowOptions =
             args.length === 1 && isMathPowOptions(args[0])
             ? args[0]
@@ -792,7 +792,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`pow: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).pow(options)).value;
+        return new MathAPI(this.configuration).pow(options).value;
     }
 
     /**
@@ -802,7 +802,7 @@ export abstract class Math {
      *
      * @returns Convert degrees to radians.
      */
-    static async radians(degrees: number): Promise<number>;
+    static radians(degrees: number): number;
     /**
      * Convert degrees to radians.
      *
@@ -810,7 +810,7 @@ export abstract class Math {
      *
      * @returns Convert degrees to radians.
      */
-    static async radians(options: MathRadiansOptions): Promise<number>;
+    static radians(options: MathRadiansOptions): number;
     /**
      * Convert degrees to radians.
      *
@@ -818,7 +818,7 @@ export abstract class Math {
      *
      * @returns Convert degrees to radians.
      */
-    static async radians(...args: unknown[]): Promise<number> {
+    static radians(...args: unknown[]): number {
         const options: MathRadiansOptions =
             args.length === 1 && isMathRadiansOptions(args[0])
             ? args[0]
@@ -827,7 +827,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`radians: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).radians(options)).value;
+        return new MathAPI(this.configuration).radians(options).value;
     }
 
     /**
@@ -837,7 +837,7 @@ export abstract class Math {
      *
      * @returns Round to the nearest integer.
      */
-    static async round(value: number): Promise<number>;
+    static round(value: number): number;
     /**
      * Round to the nearest integer.
      *
@@ -845,7 +845,7 @@ export abstract class Math {
      *
      * @returns Round to the nearest integer.
      */
-    static async round(options: MathRoundOptions): Promise<number>;
+    static round(options: MathRoundOptions): number;
     /**
      * Round to the nearest integer.
      *
@@ -853,7 +853,7 @@ export abstract class Math {
      *
      * @returns Round to the nearest integer.
      */
-    static async round(...args: unknown[]): Promise<number> {
+    static round(...args: unknown[]): number {
         const options: MathRoundOptions =
             args.length === 1 && isMathRoundOptions(args[0])
             ? args[0]
@@ -862,7 +862,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`round: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).round(options)).value;
+        return new MathAPI(this.configuration).round(options).value;
     }
 
     /**
@@ -873,7 +873,7 @@ export abstract class Math {
      *
      * @returns Round a value to the requested number of decimal digits.
      */
-    static async roundTo(value: number, digits: number): Promise<number>;
+    static roundTo(value: number, digits: number): number;
     /**
      * Round a value to the requested number of decimal digits.
      *
@@ -881,7 +881,7 @@ export abstract class Math {
      *
      * @returns Round a value to the requested number of decimal digits.
      */
-    static async roundTo(options: MathRoundToOptions): Promise<number>;
+    static roundTo(options: MathRoundToOptions): number;
     /**
      * Round a value to the requested number of decimal digits.
      *
@@ -889,7 +889,7 @@ export abstract class Math {
      *
      * @returns Round a value to the requested number of decimal digits.
      */
-    static async roundTo(...args: unknown[]): Promise<number> {
+    static roundTo(...args: unknown[]): number {
         const options: MathRoundToOptions =
             args.length === 1 && isMathRoundToOptions(args[0])
             ? args[0]
@@ -898,7 +898,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`roundTo: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).roundTo(options)).value;
+        return new MathAPI(this.configuration).roundTo(options).value;
     }
 
     /**
@@ -908,7 +908,7 @@ export abstract class Math {
      *
      * @returns Return the sign of a value (`-1`, `0` or `1`).
      */
-    static async sign(value: number): Promise<number>;
+    static sign(value: number): number;
     /**
      * Return the sign of a value (`-1`, `0` or `1`).
      *
@@ -916,7 +916,7 @@ export abstract class Math {
      *
      * @returns Return the sign of a value (`-1`, `0` or `1`).
      */
-    static async sign(options: MathSignOptions): Promise<number>;
+    static sign(options: MathSignOptions): number;
     /**
      * Return the sign of a value (`-1`, `0` or `1`).
      *
@@ -924,7 +924,7 @@ export abstract class Math {
      *
      * @returns Return the sign of a value (`-1`, `0` or `1`).
      */
-    static async sign(...args: unknown[]): Promise<number> {
+    static sign(...args: unknown[]): number {
         const options: MathSignOptions =
             args.length === 1 && isMathSignOptions(args[0])
             ? args[0]
@@ -933,7 +933,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`sign: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).sign(options)).value;
+        return new MathAPI(this.configuration).sign(options).value;
     }
 
     /**
@@ -943,7 +943,7 @@ export abstract class Math {
      *
      * @returns Return the sine of an angle in radians.
      */
-    static async sin(value: number): Promise<number>;
+    static sin(value: number): number;
     /**
      * Return the sine of an angle in radians.
      *
@@ -951,7 +951,7 @@ export abstract class Math {
      *
      * @returns Return the sine of an angle in radians.
      */
-    static async sin(options: MathSinOptions): Promise<number>;
+    static sin(options: MathSinOptions): number;
     /**
      * Return the sine of an angle in radians.
      *
@@ -959,7 +959,7 @@ export abstract class Math {
      *
      * @returns Return the sine of an angle in radians.
      */
-    static async sin(...args: unknown[]): Promise<number> {
+    static sin(...args: unknown[]): number {
         const options: MathSinOptions =
             args.length === 1 && isMathSinOptions(args[0])
             ? args[0]
@@ -968,7 +968,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`sin: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).sin(options)).value;
+        return new MathAPI(this.configuration).sin(options).value;
     }
 
     /**
@@ -980,7 +980,7 @@ export abstract class Math {
      *
      * @returns Evaluate a smooth Hermite interpolation between two edges.
      */
-    static async smoothstep(edge0: number, edge1: number, x: number): Promise<number>;
+    static smoothstep(edge0: number, edge1: number, x: number): number;
     /**
      * Evaluate a smooth Hermite interpolation between two edges.
      *
@@ -988,7 +988,7 @@ export abstract class Math {
      *
      * @returns Evaluate a smooth Hermite interpolation between two edges.
      */
-    static async smoothstep(options: MathSmoothstepOptions): Promise<number>;
+    static smoothstep(options: MathSmoothstepOptions): number;
     /**
      * Evaluate a smooth Hermite interpolation between two edges.
      *
@@ -996,7 +996,7 @@ export abstract class Math {
      *
      * @returns Evaluate a smooth Hermite interpolation between two edges.
      */
-    static async smoothstep(...args: unknown[]): Promise<number> {
+    static smoothstep(...args: unknown[]): number {
         const options: MathSmoothstepOptions =
             args.length === 1 && isMathSmoothstepOptions(args[0])
             ? args[0]
@@ -1005,7 +1005,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`smoothstep: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).smoothstep(options)).value;
+        return new MathAPI(this.configuration).smoothstep(options).value;
     }
 
     /**
@@ -1015,7 +1015,7 @@ export abstract class Math {
      *
      * @returns Return the square root.
      */
-    static async sqrt(value: number): Promise<number>;
+    static sqrt(value: number): number;
     /**
      * Return the square root.
      *
@@ -1023,7 +1023,7 @@ export abstract class Math {
      *
      * @returns Return the square root.
      */
-    static async sqrt(options: MathSqrtOptions): Promise<number>;
+    static sqrt(options: MathSqrtOptions): number;
     /**
      * Return the square root.
      *
@@ -1031,7 +1031,7 @@ export abstract class Math {
      *
      * @returns Return the square root.
      */
-    static async sqrt(...args: unknown[]): Promise<number> {
+    static sqrt(...args: unknown[]): number {
         const options: MathSqrtOptions =
             args.length === 1 && isMathSqrtOptions(args[0])
             ? args[0]
@@ -1040,7 +1040,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`sqrt: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).sqrt(options)).value;
+        return new MathAPI(this.configuration).sqrt(options).value;
     }
 
     /**
@@ -1050,7 +1050,7 @@ export abstract class Math {
      *
      * @returns Return the tangent of an angle in radians.
      */
-    static async tan(value: number): Promise<number>;
+    static tan(value: number): number;
     /**
      * Return the tangent of an angle in radians.
      *
@@ -1058,7 +1058,7 @@ export abstract class Math {
      *
      * @returns Return the tangent of an angle in radians.
      */
-    static async tan(options: MathTanOptions): Promise<number>;
+    static tan(options: MathTanOptions): number;
     /**
      * Return the tangent of an angle in radians.
      *
@@ -1066,7 +1066,7 @@ export abstract class Math {
      *
      * @returns Return the tangent of an angle in radians.
      */
-    static async tan(...args: unknown[]): Promise<number> {
+    static tan(...args: unknown[]): number {
         const options: MathTanOptions =
             args.length === 1 && isMathTanOptions(args[0])
             ? args[0]
@@ -1075,7 +1075,7 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`tan: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).tan(options)).value;
+        return new MathAPI(this.configuration).tan(options).value;
     }
 
     /**
@@ -1085,7 +1085,7 @@ export abstract class Math {
      *
      * @returns Truncate toward zero.
      */
-    static async trunc(value: number): Promise<number>;
+    static trunc(value: number): number;
     /**
      * Truncate toward zero.
      *
@@ -1093,7 +1093,7 @@ export abstract class Math {
      *
      * @returns Truncate toward zero.
      */
-    static async trunc(options: MathTruncOptions): Promise<number>;
+    static trunc(options: MathTruncOptions): number;
     /**
      * Truncate toward zero.
      *
@@ -1101,7 +1101,7 @@ export abstract class Math {
      *
      * @returns Truncate toward zero.
      */
-    static async trunc(...args: unknown[]): Promise<number> {
+    static trunc(...args: unknown[]): number {
         const options: MathTruncOptions =
             args.length === 1 && isMathTruncOptions(args[0])
             ? args[0]
@@ -1110,6 +1110,6 @@ export abstract class Math {
             : (() => {
                   throw new TypeError(`trunc: unsupported arguments`);
               })();
-        return (await new MathAPI(this.configuration).trunc(options)).value;
+        return new MathAPI(this.configuration).trunc(options).value;
     }
 }

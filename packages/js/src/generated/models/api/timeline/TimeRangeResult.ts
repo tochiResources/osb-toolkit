@@ -29,8 +29,9 @@ export interface TimeRangeResult {
     start?: number | null;
 }
 
+
 /**
- * Check if a given object implements the TimeRangeResult interface.
+ * Type guard that checks whether `value` matches `TimeRangeResult`.
  */
 export function instanceOfTimeRangeResult(value: object): value is TimeRangeResult {
     return true;

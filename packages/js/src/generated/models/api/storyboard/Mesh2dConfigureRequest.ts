@@ -166,8 +166,9 @@ export interface Mesh2dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Mesh2dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Mesh2dConfigureRequest`.
  */
 export function instanceOfMesh2dConfigureRequest(value: object): value is Mesh2dConfigureRequest {
     return true;

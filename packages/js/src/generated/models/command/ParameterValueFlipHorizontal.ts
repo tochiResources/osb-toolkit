@@ -25,8 +25,9 @@ export interface ParameterValueFlipHorizontal {
     flipHorizontal: number;
 }
 
+
 /**
- * Check if a given object implements the ParameterValueFlipHorizontal interface.
+ * Type guard that checks whether `value` matches `ParameterValueFlipHorizontal`.
  */
 export function instanceOfParameterValueFlipHorizontal(value: object): value is ParameterValueFlipHorizontal {
     if (!('flipHorizontal' in value) || value['flipHorizontal'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface Vector3NormalizeRequest {
     value: Vector3;
 }
 
+
 /**
- * Check if a given object implements the Vector3NormalizeRequest interface.
+ * Type guard that checks whether `value` matches `Vector3NormalizeRequest`.
  */
 export function instanceOfVector3NormalizeRequest(value: object): value is Vector3NormalizeRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

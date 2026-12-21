@@ -45,8 +45,9 @@ export interface GeneratedSpriteOutput {
     uv: Array<Array<number>>;
 }
 
+
 /**
- * Check if a given object implements the GeneratedSpriteOutput interface.
+ * Type guard that checks whether `value` matches `GeneratedSpriteOutput`.
  */
 export function instanceOfGeneratedSpriteOutput(value: object): value is GeneratedSpriteOutput {
     if (!('index' in value) || value['index'] === undefined) return false;

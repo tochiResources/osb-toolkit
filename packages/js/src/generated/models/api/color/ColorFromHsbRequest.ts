@@ -37,8 +37,9 @@ export interface ColorFromHsbRequest {
     saturation: number;
 }
 
+
 /**
- * Check if a given object implements the ColorFromHsbRequest interface.
+ * Type guard that checks whether `value` matches `ColorFromHsbRequest`.
  */
 export function instanceOfColorFromHsbRequest(value: object): value is ColorFromHsbRequest {
     if (!('alpha' in value) || value['alpha'] === undefined) return false;

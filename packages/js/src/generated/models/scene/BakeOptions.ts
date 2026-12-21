@@ -65,8 +65,9 @@ export interface BakeOptions {
     tolerance2d?: number | null;
 }
 
+
 /**
- * Check if a given object implements the BakeOptions interface.
+ * Type guard that checks whether `value` matches `BakeOptions`.
  */
 export function instanceOfBakeOptions(value: object): value is BakeOptions {
     return true;

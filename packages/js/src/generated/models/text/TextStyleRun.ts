@@ -71,8 +71,9 @@ export interface TextStyleRun {
 
 
 
+
 /**
- * Check if a given object implements the TextStyleRun interface.
+ * Type guard that checks whether `value` matches `TextStyleRun`.
  */
 export function instanceOfTextStyleRun(value: object): value is TextStyleRun {
     if (!('length' in value) || value['length'] === undefined) return false;

@@ -37,8 +37,9 @@ export interface IoWriteBufferRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the IoWriteBufferRequest interface.
+ * Type guard that checks whether `value` matches `IoWriteBufferRequest`.
  */
 export function instanceOfIoWriteBufferRequest(value: object): value is IoWriteBufferRequest {
     if (!('buffer' in value) || value['buffer'] === undefined) return false;

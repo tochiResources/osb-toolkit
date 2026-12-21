@@ -124,8 +124,9 @@ export interface WorldCreateRequest {
     zDepth?: Array<Keyframe1>;
 }
 
+
 /**
- * Check if a given object implements the WorldCreateRequest interface.
+ * Type guard that checks whether `value` matches `WorldCreateRequest`.
  */
 export function instanceOfWorldCreateRequest(value: object): value is WorldCreateRequest {
     return true;

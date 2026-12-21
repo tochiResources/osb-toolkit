@@ -33,8 +33,9 @@ export interface AssetManifest {
     entries: Array<AssetManifestEntry>;
 }
 
+
 /**
- * Check if a given object implements the AssetManifest interface.
+ * Type guard that checks whether `value` matches `AssetManifest`.
  */
 export function instanceOfAssetManifest(value: object): value is AssetManifest {
     if (!('entries' in value) || value['entries'] === undefined) return false;

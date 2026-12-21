@@ -33,8 +33,9 @@ export interface Object2dRequest {
     object: Object2d;
 }
 
+
 /**
- * Check if a given object implements the Object2dRequest interface.
+ * Type guard that checks whether `value` matches `Object2dRequest`.
  */
 export function instanceOfObject2dRequest(value: object): value is Object2dRequest {
     if (!('object' in value) || value['object'] === undefined) return false;

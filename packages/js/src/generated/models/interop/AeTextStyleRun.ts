@@ -125,8 +125,9 @@ export interface AeTextStyleRun {
     verticalScale?: number | null;
 }
 
+
 /**
- * Check if a given object implements the AeTextStyleRun interface.
+ * Type guard that checks whether `value` matches `AeTextStyleRun`.
  */
 export function instanceOfAeTextStyleRun(value: object): value is AeTextStyleRun {
     return true;

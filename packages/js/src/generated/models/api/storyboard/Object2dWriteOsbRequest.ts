@@ -44,8 +44,9 @@ export interface Object2dWriteOsbRequest {
     object?: Object2d | null;
 }
 
+
 /**
- * Check if a given object implements the Object2dWriteOsbRequest interface.
+ * Type guard that checks whether `value` matches `Object2dWriteOsbRequest`.
  */
 export function instanceOfObject2dWriteOsbRequest(value: object): value is Object2dWriteOsbRequest {
     return true;

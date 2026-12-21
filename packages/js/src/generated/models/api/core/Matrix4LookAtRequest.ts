@@ -41,8 +41,9 @@ export interface Matrix4LookAtRequest {
     up: Vector3;
 }
 
+
 /**
- * Check if a given object implements the Matrix4LookAtRequest interface.
+ * Type guard that checks whether `value` matches `Matrix4LookAtRequest`.
  */
 export function instanceOfMatrix4LookAtRequest(value: object): value is Matrix4LookAtRequest {
     if (!('eye' in value) || value['eye'] === undefined) return false;

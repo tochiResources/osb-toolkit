@@ -44,8 +44,9 @@ export interface QuaternionRotateVectorRequest {
     vector: Vector3;
 }
 
+
 /**
- * Check if a given object implements the QuaternionRotateVectorRequest interface.
+ * Type guard that checks whether `value` matches `QuaternionRotateVectorRequest`.
  */
 export function instanceOfQuaternionRotateVectorRequest(value: object): value is QuaternionRotateVectorRequest {
     if (!('quaternion' in value) || value['quaternion'] === undefined) return false;

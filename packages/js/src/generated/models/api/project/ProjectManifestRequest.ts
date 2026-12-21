@@ -33,8 +33,9 @@ export interface ProjectManifestRequest {
     manifest: ProjectManifest;
 }
 
+
 /**
- * Check if a given object implements the ProjectManifestRequest interface.
+ * Type guard that checks whether `value` matches `ProjectManifestRequest`.
  */
 export function instanceOfProjectManifestRequest(value: object): value is ProjectManifestRequest {
     if (!('manifest' in value) || value['manifest'] === undefined) return false;

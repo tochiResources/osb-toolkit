@@ -33,8 +33,9 @@ export interface MathSmoothstepRequest {
     x: number;
 }
 
+
 /**
- * Check if a given object implements the MathSmoothstepRequest interface.
+ * Type guard that checks whether `value` matches `MathSmoothstepRequest`.
  */
 export function instanceOfMathSmoothstepRequest(value: object): value is MathSmoothstepRequest {
     if (!('edge0' in value) || value['edge0'] === undefined) return false;

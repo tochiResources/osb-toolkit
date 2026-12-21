@@ -29,8 +29,9 @@ export interface Scene2dTimeRangeResult {
     start?: number | null;
 }
 
+
 /**
- * Check if a given object implements the Scene2dTimeRangeResult interface.
+ * Type guard that checks whether `value` matches `Scene2dTimeRangeResult`.
  */
 export function instanceOfScene2dTimeRangeResult(value: object): value is Scene2dTimeRangeResult {
     return true;

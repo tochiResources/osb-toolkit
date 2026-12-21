@@ -30,8 +30,9 @@ export interface TextKernRun {
     length: number;
 }
 
+
 /**
- * Check if a given object implements the TextKernRun interface.
+ * Type guard that checks whether `value` matches `TextKernRun`.
  */
 export function instanceOfTextKernRun(value: object): value is TextKernRun {
     if (!('amount' in value) || value['amount'] === undefined) return false;

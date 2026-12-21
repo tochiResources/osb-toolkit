@@ -44,8 +44,9 @@ export interface Object3dAddChildrenRequest {
     object: Object3d;
 }
 
+
 /**
- * Check if a given object implements the Object3dAddChildrenRequest interface.
+ * Type guard that checks whether `value` matches `Object3dAddChildrenRequest`.
  */
 export function instanceOfObject3dAddChildrenRequest(value: object): value is Object3dAddChildrenRequest {
     if (!('children' in value) || value['children'] === undefined) return false;

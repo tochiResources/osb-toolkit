@@ -25,8 +25,9 @@ export interface MathRoundRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathRoundRequest interface.
+ * Type guard that checks whether `value` matches `MathRoundRequest`.
  */
 export function instanceOfMathRoundRequest(value: object): value is MathRoundRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

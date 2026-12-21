@@ -25,8 +25,9 @@ export interface Mesh3dCreateRequest {
     name?: string | null;
 }
 
+
 /**
- * Check if a given object implements the Mesh3dCreateRequest interface.
+ * Type guard that checks whether `value` matches `Mesh3dCreateRequest`.
  */
 export function instanceOfMesh3dCreateRequest(value: object): value is Mesh3dCreateRequest {
     return true;

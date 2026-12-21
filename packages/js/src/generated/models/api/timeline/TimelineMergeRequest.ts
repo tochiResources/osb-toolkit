@@ -37,8 +37,9 @@ export interface TimelineMergeRequest {
     timeline: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineMergeRequest interface.
+ * Type guard that checks whether `value` matches `TimelineMergeRequest`.
  */
 export function instanceOfTimelineMergeRequest(value: object): value is TimelineMergeRequest {
     if (!('other' in value) || value['other'] === undefined) return false;

@@ -55,8 +55,9 @@ export interface SpriteCommandsResult {
     triggers: Array<StoryboardTrigger>;
 }
 
+
 /**
- * Check if a given object implements the SpriteCommandsResult interface.
+ * Type guard that checks whether `value` matches `SpriteCommandsResult`.
  */
 export function instanceOfSpriteCommandsResult(value: object): value is SpriteCommandsResult {
     if (!('commands' in value) || value['commands'] === undefined) return false;

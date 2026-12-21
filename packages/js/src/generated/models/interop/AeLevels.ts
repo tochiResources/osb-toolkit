@@ -29,8 +29,9 @@ export interface AeLevels {
     header?: Array<number>;
 }
 
+
 /**
- * Check if a given object implements the AeLevels interface.
+ * Type guard that checks whether `value` matches `AeLevels`.
  */
 export function instanceOfAeLevels(value: object): value is AeLevels {
     return true;

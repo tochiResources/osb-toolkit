@@ -29,8 +29,9 @@ export interface IoListEntriesRequest {
     recursive?: boolean | null;
 }
 
+
 /**
- * Check if a given object implements the IoListEntriesRequest interface.
+ * Type guard that checks whether `value` matches `IoListEntriesRequest`.
  */
 export function instanceOfIoListEntriesRequest(value: object): value is IoListEntriesRequest {
     if (!('path' in value) || value['path'] === undefined) return false;

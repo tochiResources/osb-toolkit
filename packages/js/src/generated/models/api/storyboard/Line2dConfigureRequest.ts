@@ -148,8 +148,9 @@ export interface Line2dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Line2dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Line2dConfigureRequest`.
  */
 export function instanceOfLine2dConfigureRequest(value: object): value is Line2dConfigureRequest {
     return true;

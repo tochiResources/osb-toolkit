@@ -29,8 +29,9 @@ export interface MaskPoint {
     y: number;
 }
 
+
 /**
- * Check if a given object implements the MaskPoint interface.
+ * Type guard that checks whether `value` matches `MaskPoint`.
  */
 export function instanceOfMaskPoint(value: object): value is MaskPoint {
     if (!('x' in value) || value['x'] === undefined) return false;

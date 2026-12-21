@@ -33,8 +33,9 @@ export interface KeyframesResult {
     keyframes: Array<ChannelKeyframe>;
 }
 
+
 /**
- * Check if a given object implements the KeyframesResult interface.
+ * Type guard that checks whether `value` matches `KeyframesResult`.
  */
 export function instanceOfKeyframesResult(value: object): value is KeyframesResult {
     if (!('keyframes' in value) || value['keyframes'] === undefined) return false;

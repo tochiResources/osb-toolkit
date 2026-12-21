@@ -45,8 +45,9 @@ export interface OptimizeReduceCommandsResult {
     storyboard: Storyboard;
 }
 
+
 /**
- * Check if a given object implements the OptimizeReduceCommandsResult interface.
+ * Type guard that checks whether `value` matches `OptimizeReduceCommandsResult`.
  */
 export function instanceOfOptimizeReduceCommandsResult(value: object): value is OptimizeReduceCommandsResult {
     if (!('channelsReduced' in value) || value['channelsReduced'] === undefined) return false;

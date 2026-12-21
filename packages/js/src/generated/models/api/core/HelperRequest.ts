@@ -29,8 +29,9 @@ export interface HelperRequest {
     name: string;
 }
 
+
 /**
- * Check if a given object implements the HelperRequest interface.
+ * Type guard that checks whether `value` matches `HelperRequest`.
  */
 export function instanceOfHelperRequest(value: object): value is HelperRequest {
     if (!('name' in value) || value['name'] === undefined) return false;

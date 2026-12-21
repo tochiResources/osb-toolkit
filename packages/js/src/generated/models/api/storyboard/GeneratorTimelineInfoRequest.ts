@@ -29,8 +29,9 @@ export interface GeneratorTimelineInfoRequest {
     timeline?: number | null;
 }
 
+
 /**
- * Check if a given object implements the GeneratorTimelineInfoRequest interface.
+ * Type guard that checks whether `value` matches `GeneratorTimelineInfoRequest`.
  */
 export function instanceOfGeneratorTimelineInfoRequest(value: object): value is GeneratorTimelineInfoRequest {
     return true;

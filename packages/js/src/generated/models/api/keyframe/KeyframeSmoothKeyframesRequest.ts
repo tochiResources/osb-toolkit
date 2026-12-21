@@ -61,8 +61,9 @@ export interface KeyframeSmoothKeyframesRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeSmoothKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeSmoothKeyframesRequest`.
  */
 export function instanceOfKeyframeSmoothKeyframesRequest(value: object): value is KeyframeSmoothKeyframesRequest {
     return true;

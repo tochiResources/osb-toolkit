@@ -71,8 +71,9 @@ export interface GeneratorContextRequest {
 
 
 
+
 /**
- * Check if a given object implements the GeneratorContextRequest interface.
+ * Type guard that checks whether `value` matches `GeneratorContextRequest`.
  */
 export function instanceOfGeneratorContextRequest(value: object): value is GeneratorContextRequest {
     return true;

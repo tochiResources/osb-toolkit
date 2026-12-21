@@ -37,8 +37,9 @@ export interface Vector3CrossRequest {
     b: Vector3;
 }
 
+
 /**
- * Check if a given object implements the Vector3CrossRequest interface.
+ * Type guard that checks whether `value` matches `Vector3CrossRequest`.
  */
 export function instanceOfVector3CrossRequest(value: object): value is Vector3CrossRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

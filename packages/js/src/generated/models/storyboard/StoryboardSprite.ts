@@ -150,8 +150,9 @@ export interface StoryboardSprite {
 
 
 
+
 /**
- * Check if a given object implements the StoryboardSprite interface.
+ * Type guard that checks whether `value` matches `StoryboardSprite`.
  */
 export function instanceOfStoryboardSprite(value: object): value is StoryboardSprite {
     if (!('additive' in value) || value['additive'] === undefined) return false;
@@ -229,7 +230,6 @@ export function StoryboardSpriteToJSONTyped(value?: StoryboardSprite | null, ign
     }
 
     return {
-        'index': value['index'],
         
         'additive': value['additive'],
         'anchor': Vector2ToJSON(value['anchor']),
@@ -244,6 +244,7 @@ export function StoryboardSpriteToJSONTyped(value?: StoryboardSprite | null, ign
         'commandSplitThreshold': value['commandSplitThreshold'],
         'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
         'exclude': value['exclude'],
+        'index': value['index'],
         'loops': ((value['loops'] as Array<any>).map(StoryboardLoopToJSON)),
         'name': value['name'],
         'origin': OsbOriginToJSON(value['origin']),

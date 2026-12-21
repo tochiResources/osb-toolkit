@@ -37,8 +37,9 @@ export interface SqliteFileColumns {
     path?: string | null;
 }
 
+
 /**
- * Check if a given object implements the SqliteFileColumns interface.
+ * Type guard that checks whether `value` matches `SqliteFileColumns`.
  */
 export function instanceOfSqliteFileColumns(value: object): value is SqliteFileColumns {
     return true;

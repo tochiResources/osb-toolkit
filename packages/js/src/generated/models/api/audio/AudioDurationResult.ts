@@ -25,8 +25,9 @@ export interface AudioDurationResult {
     audioDuration: number;
 }
 
+
 /**
- * Check if a given object implements the AudioDurationResult interface.
+ * Type guard that checks whether `value` matches `AudioDurationResult`.
  */
 export function instanceOfAudioDurationResult(value: object): value is AudioDurationResult {
     if (!('audioDuration' in value) || value['audioDuration'] === undefined) return false;

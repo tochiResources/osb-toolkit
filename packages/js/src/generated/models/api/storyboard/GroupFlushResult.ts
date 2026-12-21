@@ -25,8 +25,9 @@ export interface GroupFlushResult {
     removed: number;
 }
 
+
 /**
- * Check if a given object implements the GroupFlushResult interface.
+ * Type guard that checks whether `value` matches `GroupFlushResult`.
  */
 export function instanceOfGroupFlushResult(value: object): value is GroupFlushResult {
     if (!('removed' in value) || value['removed'] === undefined) return false;

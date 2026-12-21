@@ -94,13 +94,13 @@ describe('shared global host IO', () => {
       expect(imported.osuText).toContain('[Metadata]');
       expect(existsSync(p(extracted, 'beatmap.osu'))).toBe(true);
 
-      await expect(
+      expect(() =>
         Media.extractFrames({
           input: p(root, 'missing.mp4'),
           outputDir: framesDir,
           count: 1,
         })
-      ).rejects.toThrow();
+      ).toThrow();
       expect(existsSync(framesDir)).toBe(true);
 
       writeFileSync(p(mapsetDir, 'dot.png'), readFileSync(firstImage));
@@ -194,13 +194,13 @@ describe('shared global host IO', () => {
       expect(imported.files).toEqual(['beatmap.osu']);
       expect(io.readTextSync('/virtual/extracted/beatmap.osu')).toContain('[Metadata]');
 
-      await expect(
+      expect(() =>
         Media.extractFrames({
           input: '/virtual/missing.mp4',
           outputDir: '/virtual/frames',
           count: 1,
         })
-      ).rejects.toThrow();
+      ).toThrow();
       expect(io.isDirSync('/virtual/frames')).toBe(true);
 
       io.writeTextSync('/virtual/mapset/notes.txt', 'mapset text');

@@ -44,8 +44,9 @@ export interface WorldAddCameraRequest {
     world: World;
 }
 
+
 /**
- * Check if a given object implements the WorldAddCameraRequest interface.
+ * Type guard that checks whether `value` matches `WorldAddCameraRequest`.
  */
 export function instanceOfWorldAddCameraRequest(value: object): value is WorldAddCameraRequest {
     if (!('camera' in value) || value['camera'] === undefined) return false;

@@ -34,8 +34,9 @@ export interface TextFont {
     path?: string | null;
 }
 
+
 /**
- * Check if a given object implements the TextFont interface.
+ * Type guard that checks whether `value` matches `TextFont`.
  */
 export function instanceOfTextFont(value: object): value is TextFont {
     return true;

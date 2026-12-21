@@ -41,8 +41,9 @@ export interface Layer3dObjectRequest {
     name?: string | null;
 }
 
+
 /**
- * Check if a given object implements the Layer3dObjectRequest interface.
+ * Type guard that checks whether `value` matches `Layer3dObjectRequest`.
  */
 export function instanceOfLayer3dObjectRequest(value: object): value is Layer3dObjectRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

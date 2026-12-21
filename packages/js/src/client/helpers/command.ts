@@ -17,7 +17,7 @@ export abstract class CommandHelpers {
    * Calls any command helper by name with a raw input object.
    */
 
-  static call<T = unknown>(name: string, input?: unknown): Promise<T> {
+  static call<T = unknown>(name: string, input?: unknown): T {
     return callHelper<T>(`command.${name}`, input);
   }
 
@@ -28,7 +28,7 @@ export abstract class CommandHelpers {
   static selectCommands(
     commands: StoryboardCommand[],
     selector: CommandSelector = {}
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.selectCommands', { commands, ...selector });
   }
 
@@ -36,7 +36,7 @@ export abstract class CommandHelpers {
    * Moves a command set in time by `delta` ms.
    */
 
-  static shiftCommands(commands: StoryboardCommand[], delta: number): Promise<StoryboardCommand[]> {
+  static shiftCommands(commands: StoryboardCommand[], delta: number): StoryboardCommand[] {
     return callHelper('command.shiftCommands', { commands, delta });
   }
 
@@ -48,7 +48,7 @@ export abstract class CommandHelpers {
     commands: StoryboardCommand[],
     factor: number,
     anchor: number = 0
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.scaleCommands', { commands, factor, anchor });
   }
 
@@ -60,7 +60,7 @@ export abstract class CommandHelpers {
     commands: StoryboardCommand[],
     start: number,
     end: number
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.reverseCommands', { commands, start, end });
   }
 
@@ -71,7 +71,7 @@ export abstract class CommandHelpers {
   static mergeCommands(
     commands: StoryboardCommand[],
     tolerance: number = 0
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.mergeCommands', { commands, tolerance });
   }
 
@@ -79,7 +79,7 @@ export abstract class CommandHelpers {
    * Splits commands spanning `at` into two linear pieces.
    */
 
-  static splitCommands(commands: StoryboardCommand[], at: number): Promise<StoryboardCommand[]> {
+  static splitCommands(commands: StoryboardCommand[], at: number): StoryboardCommand[] {
     return callHelper('command.splitCommands', { commands, at });
   }
 
@@ -94,7 +94,7 @@ export abstract class CommandHelpers {
       mode?: 'mean' | 'first' | 'last' | 'value';
       value?: number;
     } = {}
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.flattenCommands', { commands, ...options });
   }
 
@@ -105,7 +105,7 @@ export abstract class CommandHelpers {
   static randomizeCommands(
     commands: StoryboardCommand[],
     options: { min?: number; max?: number; seed?: number } = {}
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.randomizeCommands', { commands, ...options });
   }
 
@@ -116,7 +116,7 @@ export abstract class CommandHelpers {
   static filterCommands(
     commands: StoryboardCommand[],
     selector: CommandSelector = {}
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.filterCommands', { commands, ...selector });
   }
 
@@ -127,7 +127,7 @@ export abstract class CommandHelpers {
   static removeCommands(
     commands: StoryboardCommand[],
     selector: CommandSelector = {}
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.removeCommands', { commands, ...selector });
   }
 
@@ -138,7 +138,7 @@ export abstract class CommandHelpers {
   static mapCommands(
     commands: StoryboardCommand[],
     options: { valueScale?: number; valueOffset?: number } = {}
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.mapCommands', { commands, ...options });
   }
 
@@ -149,7 +149,7 @@ export abstract class CommandHelpers {
   static duplicateCommands(
     commands: StoryboardCommand[],
     options: { offset?: number; count?: number } = {}
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.duplicateCommands', { commands, ...options });
   }
 
@@ -160,7 +160,7 @@ export abstract class CommandHelpers {
   static alignCommands(
     commands: StoryboardCommand[],
     options: { beat?: number; offset?: number; subdivision?: number; valueStep?: number } = {}
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.alignCommands', { commands, ...options });
   }
 
@@ -171,7 +171,7 @@ export abstract class CommandHelpers {
   static quantizeCommands(
     commands: StoryboardCommand[],
     options: { timeStep?: number; valueStep?: number } = {}
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.quantizeCommands', { commands, ...options });
   }
 
@@ -182,7 +182,7 @@ export abstract class CommandHelpers {
   static setEasing(
     commands: StoryboardCommand[],
     easing: EasingValue
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.setEasing', { commands, easing });
   }
 
@@ -195,7 +195,7 @@ export abstract class CommandHelpers {
     kind: StoryboardCommandKind,
     easing: EasingValue,
     samples: number = 8
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.applyEasing', { commands, kind, easing, samples });
   }
 
@@ -211,7 +211,7 @@ export abstract class CommandHelpers {
     x2: number,
     y2: number,
     samples: number = 8
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper('command.applyBezier', { commands, kind, x1, y1, x2, y2, samples });
   }
 }

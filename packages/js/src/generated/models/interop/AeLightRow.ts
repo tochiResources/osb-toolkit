@@ -61,8 +61,9 @@ export interface AeLightRow {
     shadowDiffusion?: number | null;
 }
 
+
 /**
- * Check if a given object implements the AeLightRow interface.
+ * Type guard that checks whether `value` matches `AeLightRow`.
  */
 export function instanceOfAeLightRow(value: object): value is AeLightRow {
     return true;

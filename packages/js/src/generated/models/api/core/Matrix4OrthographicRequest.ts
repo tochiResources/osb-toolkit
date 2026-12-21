@@ -45,8 +45,9 @@ export interface Matrix4OrthographicRequest {
     top: number;
 }
 
+
 /**
- * Check if a given object implements the Matrix4OrthographicRequest interface.
+ * Type guard that checks whether `value` matches `Matrix4OrthographicRequest`.
  */
 export function instanceOfMatrix4OrthographicRequest(value: object): value is Matrix4OrthographicRequest {
     if (!('bottom' in value) || value['bottom'] === undefined) return false;

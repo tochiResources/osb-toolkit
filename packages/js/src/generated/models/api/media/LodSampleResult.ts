@@ -41,8 +41,9 @@ export interface LodSampleResult {
     ratio: number;
 }
 
+
 /**
- * Check if a given object implements the LodSampleResult interface.
+ * Type guard that checks whether `value` matches `LodSampleResult`.
  */
 export function instanceOfLodSampleResult(value: object): value is LodSampleResult {
     if (!('detailScale' in value) || value['detailScale'] === undefined) return false;

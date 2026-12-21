@@ -53,8 +53,9 @@ export interface WorldSpace {
     size?: Vector3 | null;
 }
 
+
 /**
- * Check if a given object implements the WorldSpace interface.
+ * Type guard that checks whether `value` matches `WorldSpace`.
  */
 export function instanceOfWorldSpace(value: object): value is WorldSpace {
     return true;

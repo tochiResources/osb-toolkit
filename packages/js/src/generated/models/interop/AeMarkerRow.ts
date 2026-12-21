@@ -49,8 +49,9 @@ export interface AeMarkerRow {
     value?: string | null;
 }
 
+
 /**
- * Check if a given object implements the AeMarkerRow interface.
+ * Type guard that checks whether `value` matches `AeMarkerRow`.
  */
 export function instanceOfAeMarkerRow(value: object): value is AeMarkerRow {
     return true;

@@ -58,8 +58,9 @@ export interface AdapterDescriptor {
     version: string;
 }
 
+
 /**
- * Check if a given object implements the AdapterDescriptor interface.
+ * Type guard that checks whether `value` matches `AdapterDescriptor`.
  */
 export function instanceOfAdapterDescriptor(value: object): value is AdapterDescriptor {
     if (!('id' in value) || value['id'] === undefined) return false;
@@ -110,13 +111,13 @@ export function AdapterDescriptorToJSONTyped(value?: AdapterDescriptor | null, i
     }
 
     return {
-        'official': value['official'] == null ? undefined : value['official'],
         
         'capabilities': value['capabilities'] == null ? undefined : ((value['capabilities'] as Array<any>).map(AdapterCapabilityToJSON)),
         'description': value['description'],
         'extensionKey': value['extensionKey'],
         'id': value['id'],
         'name': value['name'],
+        'official': value['official'],
         'version': value['version'],
     };
 }

@@ -29,8 +29,9 @@ export interface SqliteMigration {
     version: number;
 }
 
+
 /**
- * Check if a given object implements the SqliteMigration interface.
+ * Type guard that checks whether `value` matches `SqliteMigration`.
  */
 export function instanceOfSqliteMigration(value: object): value is SqliteMigration {
     if (!('sql' in value) || value['sql'] === undefined) return false;

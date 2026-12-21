@@ -37,6 +37,18 @@ export function writeFileSync(path: string, text: string, encoding: 'utf8'): voi
   writeFile(path, path.endsWith('.ts') ? pruneUnusedImports(text) : text, encoding);
 }
 
+/**
+ * Whether a generated TypeScript client method remains asynchronous. The bridge
+ * is synchronous except for the file IO async/default split and the two media
+ * operations whose host ffmpeg/WebCodecs work is asynchronous.
+ */
+export function tsAsyncOperation(tag: string, op: Operation): boolean {
+  return (
+    tag === 'IO' ||
+    (tag === 'Media' && (op.name === 'info' || op.name === 'exportStoryboardVideo'))
+  );
+}
+
 export type TsTypeMapper = (type: string) => string;
 
 export const identityType: TsTypeMapper = type => type;

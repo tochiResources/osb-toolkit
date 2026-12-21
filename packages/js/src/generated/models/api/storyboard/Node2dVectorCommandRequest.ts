@@ -67,8 +67,9 @@ export interface Node2dVectorCommandRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the Node2dVectorCommandRequest interface.
+ * Type guard that checks whether `value` matches `Node2dVectorCommandRequest`.
  */
 export function instanceOfNode2dVectorCommandRequest(value: object): value is Node2dVectorCommandRequest {
     if (!('start' in value) || value['start'] === undefined) return false;

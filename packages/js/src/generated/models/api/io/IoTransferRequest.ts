@@ -29,8 +29,9 @@ export interface IoTransferRequest {
     to: string;
 }
 
+
 /**
- * Check if a given object implements the IoTransferRequest interface.
+ * Type guard that checks whether `value` matches `IoTransferRequest`.
  */
 export function instanceOfIoTransferRequest(value: object): value is IoTransferRequest {
     if (!('from' in value) || value['from'] === undefined) return false;

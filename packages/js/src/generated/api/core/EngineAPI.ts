@@ -22,45 +22,24 @@ import {
 /**
  * 
  */
-export class EngineAPI extends runtime.BaseAPI {
+export class EngineAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for version without sending the request
+     * Return the native osbTK engine version string.
+     * @summary Return the native osbTK engine version string.
      */
-    protected async _versionRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/Engine.version`;
-
-        return {
-            path: urlPath,
+    version(
+        
+    ): VersionResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Engine.version`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
-    }
-
-    /**
-     * Return the native osbTK engine version string.
-     * Return the native osbTK engine version string.
-     */
-    protected async _versionRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<VersionResult>> {
-        const requestOptions = await this._versionRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => VersionResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the native osbTK engine version string.
-     * Return the native osbTK engine version string.
-     */
-    async version(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<VersionResult> {
-        const response = await this._versionRaw(initOverrides);
-        return await response.value();
+            headers: {
+                
+            },
+        });
+        return VersionResultFromJSON(response.json());
     }
 
 }

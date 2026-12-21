@@ -69,513 +69,253 @@ import {
     WorldTimeRequestToJSON,
 } from '../../models/api/scene/WorldTimeRequest';
 
-export interface ApiWorldAPIActiveCameraRequest {
-    /**
-     * 
-     */
-    worldTimeRequest: WorldTimeRequest;
-}
-
-export interface ApiWorldAPIActiveSceneRequest {
-    /**
-     * 
-     */
-    worldTimeRequest: WorldTimeRequest;
-}
-
-export interface ApiWorldAPIActiveTimelineRequest {
-    /**
-     * 
-     */
-    worldTimeRequest: WorldTimeRequest;
-}
-
-export interface ApiWorldAPIAddCameraRequest {
-    /**
-     * 
-     */
-    worldAddCameraRequest: WorldAddCameraRequest;
-}
-
-export interface ApiWorldAPIAddSceneRequest {
-    /**
-     * 
-     */
-    worldAddSceneRequest: WorldAddSceneRequest;
-}
-
-export interface ApiWorldAPIAddTimelineRequest {
-    /**
-     * 
-     */
-    worldAddTimelineRequest: WorldAddTimelineRequest;
-}
-
-export interface ApiWorldAPIGenerateRequest {
-    /**
-     * 
-     */
-    worldGenerateRequest: WorldGenerateRequest;
-}
-
-export interface ApiWorldAPISpaceRequest {
-    /**
-     * 
-     */
-    worldRequest: WorldRequest;
-}
-
-export interface ApiWorldAPITimeRangeRequest {
-    /**
-     * 
-     */
-    worldRequest: WorldRequest;
-}
-
 /**
  * 
  */
-export class WorldAPI extends runtime.BaseAPI {
+export class WorldAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for activeCamera without sending the request
+     * Select the active world camera: the active-command camera with the largest index.
+     * @summary Select the active world camera: the active-command camera with the largest index.
+     * @param worldTimeRequest 
      */
-    protected async _activeCameraRequestOpts(requestParameters: ApiWorldAPIActiveCameraRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldTimeRequest'] == null) {
+    activeCamera(
+        worldTimeRequest: WorldTimeRequest
+    ): ActiveItemResult {
+        if (worldTimeRequest == null) {
             throw new runtime.RequiredError(
                 'worldTimeRequest',
                 'Required parameter "worldTimeRequest" was null or undefined when calling activeCamera().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/World.activeCamera`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldTimeRequest: worldTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/World.activeCamera`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldTimeRequestToJSON(requestParameters['worldTimeRequest']),
-        };
+        });
+        return ActiveItemResultFromJSON(response.json());
     }
 
     /**
-     * Select the active world camera: the active-command camera with the largest index.
-     * Select the active world camera: the active-command camera with the largest index.
+     * Select the active world scene: the active-command scene with the largest index.
+     * @summary Select the active world scene: the active-command scene with the largest index.
+     * @param worldTimeRequest 
      */
-    protected async _activeCameraRaw(requestParameters: ApiWorldAPIActiveCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ActiveItemResult>> {
-        const requestOptions = await this._activeCameraRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ActiveItemResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Select the active world camera: the active-command camera with the largest index.
-     * Select the active world camera: the active-command camera with the largest index.
-     */
-    async activeCamera(worldTimeRequest: WorldTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActiveItemResult> {
-        const response = await this._activeCameraRaw({ worldTimeRequest: worldTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for activeScene without sending the request
-     */
-    protected async _activeSceneRequestOpts(requestParameters: ApiWorldAPIActiveSceneRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldTimeRequest'] == null) {
+    activeScene(
+        worldTimeRequest: WorldTimeRequest
+    ): ActiveItemResult {
+        if (worldTimeRequest == null) {
             throw new runtime.RequiredError(
                 'worldTimeRequest',
                 'Required parameter "worldTimeRequest" was null or undefined when calling activeScene().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/World.activeScene`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldTimeRequest: worldTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/World.activeScene`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldTimeRequestToJSON(requestParameters['worldTimeRequest']),
-        };
+        });
+        return ActiveItemResultFromJSON(response.json());
     }
 
     /**
-     * Select the active world scene: the active-command scene with the largest index.
-     * Select the active world scene: the active-command scene with the largest index.
+     * Select the active world timeline: the active-command timeline with the largest index.
+     * @summary Select the active world timeline: the active-command timeline with the largest index.
+     * @param worldTimeRequest 
      */
-    protected async _activeSceneRaw(requestParameters: ApiWorldAPIActiveSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ActiveItemResult>> {
-        const requestOptions = await this._activeSceneRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ActiveItemResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Select the active world scene: the active-command scene with the largest index.
-     * Select the active world scene: the active-command scene with the largest index.
-     */
-    async activeScene(worldTimeRequest: WorldTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActiveItemResult> {
-        const response = await this._activeSceneRaw({ worldTimeRequest: worldTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for activeTimeline without sending the request
-     */
-    protected async _activeTimelineRequestOpts(requestParameters: ApiWorldAPIActiveTimelineRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldTimeRequest'] == null) {
+    activeTimeline(
+        worldTimeRequest: WorldTimeRequest
+    ): ActiveItemResult {
+        if (worldTimeRequest == null) {
             throw new runtime.RequiredError(
                 'worldTimeRequest',
                 'Required parameter "worldTimeRequest" was null or undefined when calling activeTimeline().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/World.activeTimeline`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldTimeRequest: worldTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/World.activeTimeline`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldTimeRequestToJSON(requestParameters['worldTimeRequest']),
-        };
+        });
+        return ActiveItemResultFromJSON(response.json());
     }
 
     /**
-     * Select the active world timeline: the active-command timeline with the largest index.
-     * Select the active world timeline: the active-command timeline with the largest index.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
+     * @summary Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
+     * @param worldAddCameraRequest 
      */
-    protected async _activeTimelineRaw(requestParameters: ApiWorldAPIActiveTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ActiveItemResult>> {
-        const requestOptions = await this._activeTimelineRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ActiveItemResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Select the active world timeline: the active-command timeline with the largest index.
-     * Select the active world timeline: the active-command timeline with the largest index.
-     */
-    async activeTimeline(worldTimeRequest: WorldTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActiveItemResult> {
-        const response = await this._activeTimelineRaw({ worldTimeRequest: worldTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for addCamera without sending the request
-     */
-    protected async _addCameraRequestOpts(requestParameters: ApiWorldAPIAddCameraRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldAddCameraRequest'] == null) {
+    addCamera(
+        worldAddCameraRequest: WorldAddCameraRequest
+    ): World {
+        if (worldAddCameraRequest == null) {
             throw new runtime.RequiredError(
                 'worldAddCameraRequest',
                 'Required parameter "worldAddCameraRequest" was null or undefined when calling addCamera().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/World.addCamera`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldAddCameraRequest: worldAddCameraRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/World.addCamera`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldAddCameraRequestToJSON(requestParameters['worldAddCameraRequest']),
-        };
+        });
+        return WorldFromJSON(response.json());
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
+     * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
+     * @summary Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
+     * @param worldAddSceneRequest 
      */
-    protected async _addCameraRaw(requestParameters: ApiWorldAPIAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
-        const requestOptions = await this._addCameraRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
-    }
-
-    /**
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
-     */
-    async addCamera(worldAddCameraRequest: WorldAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
-        const response = await this._addCameraRaw({ worldAddCameraRequest: worldAddCameraRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for addScene without sending the request
-     */
-    protected async _addSceneRequestOpts(requestParameters: ApiWorldAPIAddSceneRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldAddSceneRequest'] == null) {
+    addScene(
+        worldAddSceneRequest: WorldAddSceneRequest
+    ): World {
+        if (worldAddSceneRequest == null) {
             throw new runtime.RequiredError(
                 'worldAddSceneRequest',
                 'Required parameter "worldAddSceneRequest" was null or undefined when calling addScene().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/World.addScene`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldAddSceneRequest: worldAddSceneRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/World.addScene`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldAddSceneRequestToJSON(requestParameters['worldAddSceneRequest']),
-        };
+        });
+        return WorldFromJSON(response.json());
     }
 
     /**
-     * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
-     * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
+     * Add a timeline context to a world; timelines may only belong to worlds and scenes.
+     * @summary Add a timeline context to a world; timelines may only belong to worlds and scenes.
+     * @param worldAddTimelineRequest 
      */
-    protected async _addSceneRaw(requestParameters: ApiWorldAPIAddSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
-        const requestOptions = await this._addSceneRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
-    }
-
-    /**
-     * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
-     * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
-     */
-    async addScene(worldAddSceneRequest: WorldAddSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
-        const response = await this._addSceneRaw({ worldAddSceneRequest: worldAddSceneRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for addTimeline without sending the request
-     */
-    protected async _addTimelineRequestOpts(requestParameters: ApiWorldAPIAddTimelineRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldAddTimelineRequest'] == null) {
+    addTimeline(
+        worldAddTimelineRequest: WorldAddTimelineRequest
+    ): World {
+        if (worldAddTimelineRequest == null) {
             throw new runtime.RequiredError(
                 'worldAddTimelineRequest',
                 'Required parameter "worldAddTimelineRequest" was null or undefined when calling addTimeline().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/World.addTimeline`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldAddTimelineRequest: worldAddTimelineRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/World.addTimeline`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldAddTimelineRequestToJSON(requestParameters['worldAddTimelineRequest']),
-        };
+        });
+        return WorldFromJSON(response.json());
     }
 
     /**
-     * Add a timeline context to a world; timelines may only belong to worlds and scenes.
-     * Add a timeline context to a world; timelines may only belong to worlds and scenes.
+     * Bake a world\'s active scene or world elements through its active camera and world space into a storyboard model.
+     * @summary Bake a world\'s active scene or world elements through its active camera and world space into a storyboard model.
+     * @param worldGenerateRequest 
      */
-    protected async _addTimelineRaw(requestParameters: ApiWorldAPIAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
-        const requestOptions = await this._addTimelineRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
-    }
-
-    /**
-     * Add a timeline context to a world; timelines may only belong to worlds and scenes.
-     * Add a timeline context to a world; timelines may only belong to worlds and scenes.
-     */
-    async addTimeline(worldAddTimelineRequest: WorldAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
-        const response = await this._addTimelineRaw({ worldAddTimelineRequest: worldAddTimelineRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for generate without sending the request
-     */
-    protected async _generateRequestOpts(requestParameters: ApiWorldAPIGenerateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldGenerateRequest'] == null) {
+    generate(
+        worldGenerateRequest: WorldGenerateRequest
+    ): Storyboard {
+        if (worldGenerateRequest == null) {
             throw new runtime.RequiredError(
                 'worldGenerateRequest',
                 'Required parameter "worldGenerateRequest" was null or undefined when calling generate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/World.generate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldGenerateRequest: worldGenerateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/World.generate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldGenerateRequestToJSON(requestParameters['worldGenerateRequest']),
-        };
+        });
+        return StoryboardFromJSON(response.json());
     }
 
     /**
-     * Bake a world\'s active scene or world elements through its active camera and world space into a storyboard model.
-     * Bake a world\'s active scene or world elements through its active camera and world space into a storyboard model.
+     * Resolve the world\'s initial space scale, size and transform matrices.
+     * @summary Resolve the world\'s initial space scale, size and transform matrices.
+     * @param worldRequest 
      */
-    protected async _generateRaw(requestParameters: ApiWorldAPIGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Storyboard>> {
-        const requestOptions = await this._generateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardFromJSON(jsonValue));
-    }
-
-    /**
-     * Bake a world\'s active scene or world elements through its active camera and world space into a storyboard model.
-     * Bake a world\'s active scene or world elements through its active camera and world space into a storyboard model.
-     */
-    async generate(worldGenerateRequest: WorldGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
-        const response = await this._generateRaw({ worldGenerateRequest: worldGenerateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for space without sending the request
-     */
-    protected async _spaceRequestOpts(requestParameters: ApiWorldAPISpaceRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldRequest'] == null) {
+    space(
+        worldRequest: WorldRequest
+    ): WorldSpaceResult {
+        if (worldRequest == null) {
             throw new runtime.RequiredError(
                 'worldRequest',
                 'Required parameter "worldRequest" was null or undefined when calling space().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/World.space`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldRequest: worldRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/World.space`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldRequestToJSON(requestParameters['worldRequest']),
-        };
+        });
+        return WorldSpaceResultFromJSON(response.json());
     }
 
     /**
-     * Resolve the world\'s initial space scale, size and transform matrices.
-     * Resolve the world\'s initial space scale, size and transform matrices.
+     * Return the keyframed time span across a world\'s scenes, cameras, timelines and world elements.
+     * @summary Return the keyframed time span across a world\'s scenes, cameras, timelines and world elements.
+     * @param worldRequest 
      */
-    protected async _spaceRaw(requestParameters: ApiWorldAPISpaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WorldSpaceResult>> {
-        const requestOptions = await this._spaceRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldSpaceResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Resolve the world\'s initial space scale, size and transform matrices.
-     * Resolve the world\'s initial space scale, size and transform matrices.
-     */
-    async space(worldRequest: WorldRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorldSpaceResult> {
-        const response = await this._spaceRaw({ worldRequest: worldRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for timeRange without sending the request
-     */
-    protected async _timeRangeRequestOpts(requestParameters: ApiWorldAPITimeRangeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldRequest'] == null) {
+    timeRange(
+        worldRequest: WorldRequest
+    ): TimeRangeResult {
+        if (worldRequest == null) {
             throw new runtime.RequiredError(
                 'worldRequest',
                 'Required parameter "worldRequest" was null or undefined when calling timeRange().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/World.timeRange`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldRequest: worldRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/World.timeRange`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldRequestToJSON(requestParameters['worldRequest']),
-        };
-    }
-
-    /**
-     * Return the keyframed time span across a world\'s scenes, cameras, timelines and world elements.
-     * Return the keyframed time span across a world\'s scenes, cameras, timelines and world elements.
-     */
-    protected async _timeRangeRaw(requestParameters: ApiWorldAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimeRangeResult>> {
-        const requestOptions = await this._timeRangeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimeRangeResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the keyframed time span across a world\'s scenes, cameras, timelines and world elements.
-     * Return the keyframed time span across a world\'s scenes, cameras, timelines and world elements.
-     */
-    async timeRange(worldRequest: WorldRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimeRangeResult> {
-        const response = await this._timeRangeRaw({ worldRequest: worldRequest }, initOverrides);
-        return await response.value();
+        });
+        return TimeRangeResultFromJSON(response.json());
     }
 
 }

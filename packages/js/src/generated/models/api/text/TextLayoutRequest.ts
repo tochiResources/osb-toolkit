@@ -48,8 +48,9 @@ export interface TextLayoutRequest {
     text: string;
 }
 
+
 /**
- * Check if a given object implements the TextLayoutRequest interface.
+ * Type guard that checks whether `value` matches `TextLayoutRequest`.
  */
 export function instanceOfTextLayoutRequest(value: object): value is TextLayoutRequest {
     if (!('atlas' in value) || value['atlas'] === undefined) return false;

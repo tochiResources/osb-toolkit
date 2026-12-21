@@ -199,4947 +199,2380 @@ import {
     StringResultToJSON,
 } from '../../models/api/core/StringResult';
 
-export interface ApiIOAPIExistsRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIAbsoluteRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIAbsoluteSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIAppendRequest {
-    /**
-     * 
-     */
-    ioWriteRequest: IoWriteRequest;
-}
-
-export interface ApiIOAPIAppendBlobRequest {
-    /**
-     * 
-     */
-    ioWriteBlobRequest: IoWriteBlobRequest;
-}
-
-export interface ApiIOAPIAppendBlobSyncRequest {
-    /**
-     * 
-     */
-    ioWriteBlobRequest: IoWriteBlobRequest;
-}
-
-export interface ApiIOAPIAppendBufferRequest {
-    /**
-     * 
-     */
-    ioWriteBufferRequest: IoWriteBufferRequest;
-}
-
-export interface ApiIOAPIAppendBufferSyncRequest {
-    /**
-     * 
-     */
-    ioWriteBufferRequest: IoWriteBufferRequest;
-}
-
-export interface ApiIOAPIAppendStringRequest {
-    /**
-     * 
-     */
-    ioWriteTextRequest: IoWriteTextRequest;
-}
-
-export interface ApiIOAPIAppendStringSyncRequest {
-    /**
-     * 
-     */
-    ioWriteTextRequest: IoWriteTextRequest;
-}
-
-export interface ApiIOAPIAppendSyncRequest {
-    /**
-     * 
-     */
-    ioWriteRequest: IoWriteRequest;
-}
-
-export interface ApiIOAPICancelStreamRequest {
-    /**
-     * 
-     */
-    ioStreamIdRequest: IoStreamIdRequest;
-}
-
-export interface ApiIOAPICancelStreamSyncRequest {
-    /**
-     * 
-     */
-    ioStreamIdRequest: IoStreamIdRequest;
-}
-
-export interface ApiIOAPICloseReadStreamRequest {
-    /**
-     * 
-     */
-    ioStreamIdRequest: IoStreamIdRequest;
-}
-
-export interface ApiIOAPICloseReadStreamSyncRequest {
-    /**
-     * 
-     */
-    ioStreamIdRequest: IoStreamIdRequest;
-}
-
-export interface ApiIOAPICloseWriteStreamRequest {
-    /**
-     * 
-     */
-    ioStreamIdRequest: IoStreamIdRequest;
-}
-
-export interface ApiIOAPICloseWriteStreamSyncRequest {
-    /**
-     * 
-     */
-    ioStreamIdRequest: IoStreamIdRequest;
-}
-
-export interface ApiIOAPICopyRequest {
-    /**
-     * 
-     */
-    ioTransferRequest: IoTransferRequest;
-}
-
-export interface ApiIOAPICopySyncRequest {
-    /**
-     * 
-     */
-    ioTransferRequest: IoTransferRequest;
-}
-
-export interface ApiIOAPICreateDirAllRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPICreateDirAllSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPICreateTempDirRequest {
-    /**
-     * 
-     */
-    ioCreateTempDirRequest: IoCreateTempDirRequest;
-}
-
-export interface ApiIOAPICreateTempDirSyncRequest {
-    /**
-     * 
-     */
-    ioCreateTempDirRequest: IoCreateTempDirRequest;
-}
-
-export interface ApiIOAPIExistsSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIExportOsbOperationRequest {
-    /**
-     * 
-     */
-    exportOsbRequest: ExportOsbRequest;
-}
-
-export interface ApiIOAPIExportOsuOperationRequest {
-    /**
-     * 
-     */
-    exportOsuRequest: ExportOsuRequest;
-}
-
-export interface ApiIOAPIExportOszRequest {
-    /**
-     * 
-     */
-    oszExportRequest: OszExportRequest;
-}
-
-export interface ApiIOAPIExportStoryboardOperationRequest {
-    /**
-     * 
-     */
-    exportStoryboardRequest: ExportStoryboardRequest;
-}
-
-export interface ApiIOAPIFileSizeRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIFileSizeSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIImportOsbRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIImportOsuRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIImportOszRequest {
-    /**
-     * 
-     */
-    oszImportRequest: OszImportRequest;
-}
-
-export interface ApiIOAPIInjectOsuEventsOperationRequest {
-    /**
-     * 
-     */
-    injectOsuEventsRequest: InjectOsuEventsRequest;
-}
-
-export interface ApiIOAPIIsDirRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIIsDirSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIIsFileRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIIsFileSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIListRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIListEntriesRequest {
-    /**
-     * 
-     */
-    ioListEntriesRequest: IoListEntriesRequest;
-}
-
-export interface ApiIOAPIListEntriesSyncRequest {
-    /**
-     * 
-     */
-    ioListEntriesRequest: IoListEntriesRequest;
-}
-
-export interface ApiIOAPIListSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIModifiedTimeRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIModifiedTimeSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIOpenReadStreamRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIOpenReadStreamSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIOpenWriteStreamRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIOpenWriteStreamSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIReadRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIReadBlobRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIReadBlobSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIReadBufferRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIReadBufferSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIReadStreamChunkRequest {
-    /**
-     * 
-     */
-    ioReadStreamChunkRequest: IoReadStreamChunkRequest;
-}
-
-export interface ApiIOAPIReadStreamChunkSyncRequest {
-    /**
-     * 
-     */
-    ioReadStreamChunkRequest: IoReadStreamChunkRequest;
-}
-
-export interface ApiIOAPIReadStringRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIReadStringSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIReadSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIRemoveDirRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIRemoveDirAllRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIRemoveDirAllSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIRemoveDirSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIRemoveFileRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIRemoveFileSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIRenameRequest {
-    /**
-     * 
-     */
-    ioTransferRequest: IoTransferRequest;
-}
-
-export interface ApiIOAPIRenameSyncRequest {
-    /**
-     * 
-     */
-    ioTransferRequest: IoTransferRequest;
-}
-
-export interface ApiIOAPISetModifiedTimeRequest {
-    /**
-     * 
-     */
-    ioSetModifiedRequest: IoSetModifiedRequest;
-}
-
-export interface ApiIOAPISetModifiedTimeSyncRequest {
-    /**
-     * 
-     */
-    ioSetModifiedRequest: IoSetModifiedRequest;
-}
-
-export interface ApiIOAPIStatRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIStatSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPITempPathRequest {
-    /**
-     * 
-     */
-    ioTempPathRequest: IoTempPathRequest;
-}
-
-export interface ApiIOAPITempPathSyncRequest {
-    /**
-     * 
-     */
-    ioTempPathRequest: IoTempPathRequest;
-}
-
-export interface ApiIOAPITouchRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPITouchSyncRequest {
-    /**
-     * 
-     */
-    pathRequest: PathRequest;
-}
-
-export interface ApiIOAPIWriteRequest {
-    /**
-     * 
-     */
-    ioWriteRequest: IoWriteRequest;
-}
-
-export interface ApiIOAPIWriteBlobRequest {
-    /**
-     * 
-     */
-    ioWriteBlobRequest: IoWriteBlobRequest;
-}
-
-export interface ApiIOAPIWriteBlobSyncRequest {
-    /**
-     * 
-     */
-    ioWriteBlobRequest: IoWriteBlobRequest;
-}
-
-export interface ApiIOAPIWriteBufferRequest {
-    /**
-     * 
-     */
-    ioWriteBufferRequest: IoWriteBufferRequest;
-}
-
-export interface ApiIOAPIWriteBufferSyncRequest {
-    /**
-     * 
-     */
-    ioWriteBufferRequest: IoWriteBufferRequest;
-}
-
-export interface ApiIOAPIWriteStreamChunkRequest {
-    /**
-     * 
-     */
-    ioWriteStreamChunkRequest: IoWriteStreamChunkRequest;
-}
-
-export interface ApiIOAPIWriteStreamChunkSyncRequest {
-    /**
-     * 
-     */
-    ioWriteStreamChunkRequest: IoWriteStreamChunkRequest;
-}
-
-export interface ApiIOAPIWriteStringRequest {
-    /**
-     * 
-     */
-    ioWriteTextRequest: IoWriteTextRequest;
-}
-
-export interface ApiIOAPIWriteStringSyncRequest {
-    /**
-     * 
-     */
-    ioWriteTextRequest: IoWriteTextRequest;
-}
-
-export interface ApiIOAPIWriteSyncRequest {
-    /**
-     * 
-     */
-    ioWriteRequest: IoWriteRequest;
-}
-
 /**
  * 
  */
-export class IOAPI extends runtime.BaseAPI {
+export class IOAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for _exists without sending the request
+     * Whether a path exists.
+     * @summary Whether a path exists.
+     * @param pathRequest 
      */
-    protected async __existsRequestOpts(requestParameters: ApiIOAPIExistsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    _exists(
+        pathRequest: PathRequest
+    ): BoolResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling _exists().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.exists`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.exists`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Whether a path exists.
-     * Whether a path exists.
+     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
+     * @summary Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
+     * @param pathRequest 
      */
-    protected async __existsRaw(requestParameters: ApiIOAPIExistsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this.__existsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Whether a path exists.
-     * Whether a path exists.
-     */
-    async _exists(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this.__existsRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for absolute without sending the request
-     */
-    protected async _absoluteRequestOpts(requestParameters: ApiIOAPIAbsoluteRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    absolute(
+        pathRequest: PathRequest
+    ): StringResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling absolute().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.absolute`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.absolute`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
-     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
+     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of `IO.absolute`.
+     * @summary Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of `IO.absolute`.
+     * @param pathRequest 
      */
-    protected async _absoluteRaw(requestParameters: ApiIOAPIAbsoluteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._absoluteRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
-     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized.
-     */
-    async absolute(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._absoluteRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for absoluteSync without sending the request
-     */
-    protected async _absoluteSyncRequestOpts(requestParameters: ApiIOAPIAbsoluteSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    absoluteSync(
+        pathRequest: PathRequest
+    ): StringResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling absoluteSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.absoluteSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.absoluteSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of `IO.absolute`.
-     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of `IO.absolute`.
+     * Append bytes to a file, creating it when missing.
+     * @summary Append bytes to a file, creating it when missing.
+     * @param ioWriteRequest 
      */
-    protected async _absoluteSyncRaw(requestParameters: ApiIOAPIAbsoluteSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._absoluteSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of `IO.absolute`.
-     * Return the absolute, normalized form of a path. On the native file system the path must exist and symbolic links are resolved; in a memory file system or a JS host it is only normalized. Synchronous variant of `IO.absolute`.
-     */
-    async absoluteSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._absoluteSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for append without sending the request
-     */
-    protected async _appendRequestOpts(requestParameters: ApiIOAPIAppendRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteRequest'] == null) {
+    append(
+        ioWriteRequest: IoWriteRequest
+    ): OkResult {
+        if (ioWriteRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteRequest',
                 'Required parameter "ioWriteRequest" was null or undefined when calling append().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.append`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteRequest: ioWriteRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.append`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteRequestToJSON(requestParameters['ioWriteRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Append bytes to a file, creating it when missing.
-     * Append bytes to a file, creating it when missing.
+     * Append a binary payload to a file, creating it when missing.
+     * @summary Append a binary payload to a file, creating it when missing.
+     * @param ioWriteBlobRequest 
      */
-    protected async _appendRaw(requestParameters: ApiIOAPIAppendRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._appendRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Append bytes to a file, creating it when missing.
-     * Append bytes to a file, creating it when missing.
-     */
-    async append(ioWriteRequest: IoWriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._appendRaw({ ioWriteRequest: ioWriteRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for appendBlob without sending the request
-     */
-    protected async _appendBlobRequestOpts(requestParameters: ApiIOAPIAppendBlobRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteBlobRequest'] == null) {
+    appendBlob(
+        ioWriteBlobRequest: IoWriteBlobRequest
+    ): OkResult {
+        if (ioWriteBlobRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteBlobRequest',
                 'Required parameter "ioWriteBlobRequest" was null or undefined when calling appendBlob().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.appendBlob`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteBlobRequest: ioWriteBlobRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.appendBlob`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteBlobRequestToJSON(requestParameters['ioWriteBlobRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Append a binary payload to a file, creating it when missing.
-     * Append a binary payload to a file, creating it when missing.
+     * Append a binary payload to a file, creating it when missing. Synchronous variant of `IO.appendBlob`.
+     * @summary Append a binary payload to a file, creating it when missing. Synchronous variant of `IO.appendBlob`.
+     * @param ioWriteBlobRequest 
      */
-    protected async _appendBlobRaw(requestParameters: ApiIOAPIAppendBlobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._appendBlobRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Append a binary payload to a file, creating it when missing.
-     * Append a binary payload to a file, creating it when missing.
-     */
-    async appendBlob(ioWriteBlobRequest: IoWriteBlobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._appendBlobRaw({ ioWriteBlobRequest: ioWriteBlobRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for appendBlobSync without sending the request
-     */
-    protected async _appendBlobSyncRequestOpts(requestParameters: ApiIOAPIAppendBlobSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteBlobRequest'] == null) {
+    appendBlobSync(
+        ioWriteBlobRequest: IoWriteBlobRequest
+    ): OkResult {
+        if (ioWriteBlobRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteBlobRequest',
                 'Required parameter "ioWriteBlobRequest" was null or undefined when calling appendBlobSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.appendBlobSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteBlobRequest: ioWriteBlobRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.appendBlobSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteBlobRequestToJSON(requestParameters['ioWriteBlobRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Append a binary payload to a file, creating it when missing. Synchronous variant of `IO.appendBlob`.
-     * Append a binary payload to a file, creating it when missing. Synchronous variant of `IO.appendBlob`.
+     * Append a byte buffer to a file, creating it when missing.
+     * @summary Append a byte buffer to a file, creating it when missing.
+     * @param ioWriteBufferRequest 
      */
-    protected async _appendBlobSyncRaw(requestParameters: ApiIOAPIAppendBlobSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._appendBlobSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Append a binary payload to a file, creating it when missing. Synchronous variant of `IO.appendBlob`.
-     * Append a binary payload to a file, creating it when missing. Synchronous variant of `IO.appendBlob`.
-     */
-    async appendBlobSync(ioWriteBlobRequest: IoWriteBlobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._appendBlobSyncRaw({ ioWriteBlobRequest: ioWriteBlobRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for appendBuffer without sending the request
-     */
-    protected async _appendBufferRequestOpts(requestParameters: ApiIOAPIAppendBufferRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteBufferRequest'] == null) {
+    appendBuffer(
+        ioWriteBufferRequest: IoWriteBufferRequest
+    ): OkResult {
+        if (ioWriteBufferRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteBufferRequest',
                 'Required parameter "ioWriteBufferRequest" was null or undefined when calling appendBuffer().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.appendBuffer`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteBufferRequest: ioWriteBufferRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.appendBuffer`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteBufferRequestToJSON(requestParameters['ioWriteBufferRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Append a byte buffer to a file, creating it when missing.
-     * Append a byte buffer to a file, creating it when missing.
+     * Append a byte buffer to a file, creating it when missing. Synchronous variant of `IO.appendBuffer`.
+     * @summary Append a byte buffer to a file, creating it when missing. Synchronous variant of `IO.appendBuffer`.
+     * @param ioWriteBufferRequest 
      */
-    protected async _appendBufferRaw(requestParameters: ApiIOAPIAppendBufferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._appendBufferRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Append a byte buffer to a file, creating it when missing.
-     * Append a byte buffer to a file, creating it when missing.
-     */
-    async appendBuffer(ioWriteBufferRequest: IoWriteBufferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._appendBufferRaw({ ioWriteBufferRequest: ioWriteBufferRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for appendBufferSync without sending the request
-     */
-    protected async _appendBufferSyncRequestOpts(requestParameters: ApiIOAPIAppendBufferSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteBufferRequest'] == null) {
+    appendBufferSync(
+        ioWriteBufferRequest: IoWriteBufferRequest
+    ): OkResult {
+        if (ioWriteBufferRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteBufferRequest',
                 'Required parameter "ioWriteBufferRequest" was null or undefined when calling appendBufferSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.appendBufferSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteBufferRequest: ioWriteBufferRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.appendBufferSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteBufferRequestToJSON(requestParameters['ioWriteBufferRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Append a byte buffer to a file, creating it when missing. Synchronous variant of `IO.appendBuffer`.
-     * Append a byte buffer to a file, creating it when missing. Synchronous variant of `IO.appendBuffer`.
+     * Append UTF-8 text to a file, creating it when missing.
+     * @summary Append UTF-8 text to a file, creating it when missing.
+     * @param ioWriteTextRequest 
      */
-    protected async _appendBufferSyncRaw(requestParameters: ApiIOAPIAppendBufferSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._appendBufferSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Append a byte buffer to a file, creating it when missing. Synchronous variant of `IO.appendBuffer`.
-     * Append a byte buffer to a file, creating it when missing. Synchronous variant of `IO.appendBuffer`.
-     */
-    async appendBufferSync(ioWriteBufferRequest: IoWriteBufferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._appendBufferSyncRaw({ ioWriteBufferRequest: ioWriteBufferRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for appendString without sending the request
-     */
-    protected async _appendStringRequestOpts(requestParameters: ApiIOAPIAppendStringRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteTextRequest'] == null) {
+    appendString(
+        ioWriteTextRequest: IoWriteTextRequest
+    ): OkResult {
+        if (ioWriteTextRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteTextRequest',
                 'Required parameter "ioWriteTextRequest" was null or undefined when calling appendString().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.appendString`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteTextRequest: ioWriteTextRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.appendString`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteTextRequestToJSON(requestParameters['ioWriteTextRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Append UTF-8 text to a file, creating it when missing.
-     * Append UTF-8 text to a file, creating it when missing.
+     * Append UTF-8 text to a file, creating it when missing. Synchronous variant of `IO.appendString`.
+     * @summary Append UTF-8 text to a file, creating it when missing. Synchronous variant of `IO.appendString`.
+     * @param ioWriteTextRequest 
      */
-    protected async _appendStringRaw(requestParameters: ApiIOAPIAppendStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._appendStringRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Append UTF-8 text to a file, creating it when missing.
-     * Append UTF-8 text to a file, creating it when missing.
-     */
-    async appendString(ioWriteTextRequest: IoWriteTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._appendStringRaw({ ioWriteTextRequest: ioWriteTextRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for appendStringSync without sending the request
-     */
-    protected async _appendStringSyncRequestOpts(requestParameters: ApiIOAPIAppendStringSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteTextRequest'] == null) {
+    appendStringSync(
+        ioWriteTextRequest: IoWriteTextRequest
+    ): OkResult {
+        if (ioWriteTextRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteTextRequest',
                 'Required parameter "ioWriteTextRequest" was null or undefined when calling appendStringSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.appendStringSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteTextRequest: ioWriteTextRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.appendStringSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteTextRequestToJSON(requestParameters['ioWriteTextRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Append UTF-8 text to a file, creating it when missing. Synchronous variant of `IO.appendString`.
-     * Append UTF-8 text to a file, creating it when missing. Synchronous variant of `IO.appendString`.
+     * Append bytes to a file, creating it when missing. Synchronous variant of `IO.append`.
+     * @summary Append bytes to a file, creating it when missing. Synchronous variant of `IO.append`.
+     * @param ioWriteRequest 
      */
-    protected async _appendStringSyncRaw(requestParameters: ApiIOAPIAppendStringSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._appendStringSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Append UTF-8 text to a file, creating it when missing. Synchronous variant of `IO.appendString`.
-     * Append UTF-8 text to a file, creating it when missing. Synchronous variant of `IO.appendString`.
-     */
-    async appendStringSync(ioWriteTextRequest: IoWriteTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._appendStringSyncRaw({ ioWriteTextRequest: ioWriteTextRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for appendSync without sending the request
-     */
-    protected async _appendSyncRequestOpts(requestParameters: ApiIOAPIAppendSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteRequest'] == null) {
+    appendSync(
+        ioWriteRequest: IoWriteRequest
+    ): OkResult {
+        if (ioWriteRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteRequest',
                 'Required parameter "ioWriteRequest" was null or undefined when calling appendSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.appendSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteRequest: ioWriteRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.appendSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteRequestToJSON(requestParameters['ioWriteRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Append bytes to a file, creating it when missing. Synchronous variant of `IO.append`.
-     * Append bytes to a file, creating it when missing. Synchronous variant of `IO.append`.
+     * Close and discard any open stream session without persisting a write stream\'s bytes.
+     * @summary Close and discard any open stream session without persisting a write stream\'s bytes.
+     * @param ioStreamIdRequest 
      */
-    protected async _appendSyncRaw(requestParameters: ApiIOAPIAppendSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._appendSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Append bytes to a file, creating it when missing. Synchronous variant of `IO.append`.
-     * Append bytes to a file, creating it when missing. Synchronous variant of `IO.append`.
-     */
-    async appendSync(ioWriteRequest: IoWriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._appendSyncRaw({ ioWriteRequest: ioWriteRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for cancelStream without sending the request
-     */
-    protected async _cancelStreamRequestOpts(requestParameters: ApiIOAPICancelStreamRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioStreamIdRequest'] == null) {
+    cancelStream(
+        ioStreamIdRequest: IoStreamIdRequest
+    ): OkResult {
+        if (ioStreamIdRequest == null) {
             throw new runtime.RequiredError(
                 'ioStreamIdRequest',
                 'Required parameter "ioStreamIdRequest" was null or undefined when calling cancelStream().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.cancelStream`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioStreamIdRequest: ioStreamIdRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.cancelStream`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoStreamIdRequestToJSON(requestParameters['ioStreamIdRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Close and discard any open stream session without persisting a write stream\'s bytes.
-     * Close and discard any open stream session without persisting a write stream\'s bytes.
+     * Close and discard any open stream session without persisting a write stream\'s bytes. Synchronous variant of `IO.cancelStream`.
+     * @summary Close and discard any open stream session without persisting a write stream\'s bytes. Synchronous variant of `IO.cancelStream`.
+     * @param ioStreamIdRequest 
      */
-    protected async _cancelStreamRaw(requestParameters: ApiIOAPICancelStreamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._cancelStreamRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Close and discard any open stream session without persisting a write stream\'s bytes.
-     * Close and discard any open stream session without persisting a write stream\'s bytes.
-     */
-    async cancelStream(ioStreamIdRequest: IoStreamIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._cancelStreamRaw({ ioStreamIdRequest: ioStreamIdRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for cancelStreamSync without sending the request
-     */
-    protected async _cancelStreamSyncRequestOpts(requestParameters: ApiIOAPICancelStreamSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioStreamIdRequest'] == null) {
+    cancelStreamSync(
+        ioStreamIdRequest: IoStreamIdRequest
+    ): OkResult {
+        if (ioStreamIdRequest == null) {
             throw new runtime.RequiredError(
                 'ioStreamIdRequest',
                 'Required parameter "ioStreamIdRequest" was null or undefined when calling cancelStreamSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.cancelStreamSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioStreamIdRequest: ioStreamIdRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.cancelStreamSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoStreamIdRequestToJSON(requestParameters['ioStreamIdRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Close and discard any open stream session without persisting a write stream\'s bytes. Synchronous variant of `IO.cancelStream`.
-     * Close and discard any open stream session without persisting a write stream\'s bytes. Synchronous variant of `IO.cancelStream`.
+     * Close and release an open read stream session.
+     * @summary Close and release an open read stream session.
+     * @param ioStreamIdRequest 
      */
-    protected async _cancelStreamSyncRaw(requestParameters: ApiIOAPICancelStreamSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._cancelStreamSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Close and discard any open stream session without persisting a write stream\'s bytes. Synchronous variant of `IO.cancelStream`.
-     * Close and discard any open stream session without persisting a write stream\'s bytes. Synchronous variant of `IO.cancelStream`.
-     */
-    async cancelStreamSync(ioStreamIdRequest: IoStreamIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._cancelStreamSyncRaw({ ioStreamIdRequest: ioStreamIdRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for closeReadStream without sending the request
-     */
-    protected async _closeReadStreamRequestOpts(requestParameters: ApiIOAPICloseReadStreamRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioStreamIdRequest'] == null) {
+    closeReadStream(
+        ioStreamIdRequest: IoStreamIdRequest
+    ): OkResult {
+        if (ioStreamIdRequest == null) {
             throw new runtime.RequiredError(
                 'ioStreamIdRequest',
                 'Required parameter "ioStreamIdRequest" was null or undefined when calling closeReadStream().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.closeReadStream`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioStreamIdRequest: ioStreamIdRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.closeReadStream`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoStreamIdRequestToJSON(requestParameters['ioStreamIdRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Close and release an open read stream session.
-     * Close and release an open read stream session.
+     * Close and release an open read stream session. Synchronous variant of `IO.closeReadStream`.
+     * @summary Close and release an open read stream session. Synchronous variant of `IO.closeReadStream`.
+     * @param ioStreamIdRequest 
      */
-    protected async _closeReadStreamRaw(requestParameters: ApiIOAPICloseReadStreamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._closeReadStreamRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Close and release an open read stream session.
-     * Close and release an open read stream session.
-     */
-    async closeReadStream(ioStreamIdRequest: IoStreamIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._closeReadStreamRaw({ ioStreamIdRequest: ioStreamIdRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for closeReadStreamSync without sending the request
-     */
-    protected async _closeReadStreamSyncRequestOpts(requestParameters: ApiIOAPICloseReadStreamSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioStreamIdRequest'] == null) {
+    closeReadStreamSync(
+        ioStreamIdRequest: IoStreamIdRequest
+    ): OkResult {
+        if (ioStreamIdRequest == null) {
             throw new runtime.RequiredError(
                 'ioStreamIdRequest',
                 'Required parameter "ioStreamIdRequest" was null or undefined when calling closeReadStreamSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.closeReadStreamSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioStreamIdRequest: ioStreamIdRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.closeReadStreamSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoStreamIdRequestToJSON(requestParameters['ioStreamIdRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Close and release an open read stream session. Synchronous variant of `IO.closeReadStream`.
-     * Close and release an open read stream session. Synchronous variant of `IO.closeReadStream`.
+     * Close an open write stream, persisting its bytes and returning the write result.
+     * @summary Close an open write stream, persisting its bytes and returning the write result.
+     * @param ioStreamIdRequest 
      */
-    protected async _closeReadStreamSyncRaw(requestParameters: ApiIOAPICloseReadStreamSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._closeReadStreamSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Close and release an open read stream session. Synchronous variant of `IO.closeReadStream`.
-     * Close and release an open read stream session. Synchronous variant of `IO.closeReadStream`.
-     */
-    async closeReadStreamSync(ioStreamIdRequest: IoStreamIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._closeReadStreamSyncRaw({ ioStreamIdRequest: ioStreamIdRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for closeWriteStream without sending the request
-     */
-    protected async _closeWriteStreamRequestOpts(requestParameters: ApiIOAPICloseWriteStreamRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioStreamIdRequest'] == null) {
+    closeWriteStream(
+        ioStreamIdRequest: IoStreamIdRequest
+    ): IoWriteResult {
+        if (ioStreamIdRequest == null) {
             throw new runtime.RequiredError(
                 'ioStreamIdRequest',
                 'Required parameter "ioStreamIdRequest" was null or undefined when calling closeWriteStream().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.closeWriteStream`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioStreamIdRequest: ioStreamIdRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.closeWriteStream`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoStreamIdRequestToJSON(requestParameters['ioStreamIdRequest']),
-        };
+        });
+        return IoWriteResultFromJSON(response.json());
     }
 
     /**
-     * Close an open write stream, persisting its bytes and returning the write result.
-     * Close an open write stream, persisting its bytes and returning the write result.
+     * Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of `IO.closeWriteStream`.
+     * @summary Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of `IO.closeWriteStream`.
+     * @param ioStreamIdRequest 
      */
-    protected async _closeWriteStreamRaw(requestParameters: ApiIOAPICloseWriteStreamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoWriteResult>> {
-        const requestOptions = await this._closeWriteStreamRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoWriteResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Close an open write stream, persisting its bytes and returning the write result.
-     * Close an open write stream, persisting its bytes and returning the write result.
-     */
-    async closeWriteStream(ioStreamIdRequest: IoStreamIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoWriteResult> {
-        const response = await this._closeWriteStreamRaw({ ioStreamIdRequest: ioStreamIdRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for closeWriteStreamSync without sending the request
-     */
-    protected async _closeWriteStreamSyncRequestOpts(requestParameters: ApiIOAPICloseWriteStreamSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioStreamIdRequest'] == null) {
+    closeWriteStreamSync(
+        ioStreamIdRequest: IoStreamIdRequest
+    ): IoWriteResult {
+        if (ioStreamIdRequest == null) {
             throw new runtime.RequiredError(
                 'ioStreamIdRequest',
                 'Required parameter "ioStreamIdRequest" was null or undefined when calling closeWriteStreamSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.closeWriteStreamSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioStreamIdRequest: ioStreamIdRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.closeWriteStreamSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoStreamIdRequestToJSON(requestParameters['ioStreamIdRequest']),
-        };
+        });
+        return IoWriteResultFromJSON(response.json());
     }
 
     /**
-     * Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of `IO.closeWriteStream`.
-     * Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of `IO.closeWriteStream`.
+     * Copy a file from one path to another.
+     * @summary Copy a file from one path to another.
+     * @param ioTransferRequest 
      */
-    protected async _closeWriteStreamSyncRaw(requestParameters: ApiIOAPICloseWriteStreamSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoWriteResult>> {
-        const requestOptions = await this._closeWriteStreamSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoWriteResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of `IO.closeWriteStream`.
-     * Close an open write stream, persisting its bytes and returning the write result. Synchronous variant of `IO.closeWriteStream`.
-     */
-    async closeWriteStreamSync(ioStreamIdRequest: IoStreamIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoWriteResult> {
-        const response = await this._closeWriteStreamSyncRaw({ ioStreamIdRequest: ioStreamIdRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for copy without sending the request
-     */
-    protected async _copyRequestOpts(requestParameters: ApiIOAPICopyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioTransferRequest'] == null) {
+    copy(
+        ioTransferRequest: IoTransferRequest
+    ): OkResult {
+        if (ioTransferRequest == null) {
             throw new runtime.RequiredError(
                 'ioTransferRequest',
                 'Required parameter "ioTransferRequest" was null or undefined when calling copy().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.copy`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioTransferRequest: ioTransferRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.copy`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoTransferRequestToJSON(requestParameters['ioTransferRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Copy a file from one path to another.
-     * Copy a file from one path to another.
+     * Copy a file from one path to another. Synchronous variant of `IO.copy`.
+     * @summary Copy a file from one path to another. Synchronous variant of `IO.copy`.
+     * @param ioTransferRequest 
      */
-    protected async _copyRaw(requestParameters: ApiIOAPICopyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._copyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Copy a file from one path to another.
-     * Copy a file from one path to another.
-     */
-    async copy(ioTransferRequest: IoTransferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._copyRaw({ ioTransferRequest: ioTransferRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for copySync without sending the request
-     */
-    protected async _copySyncRequestOpts(requestParameters: ApiIOAPICopySyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioTransferRequest'] == null) {
+    copySync(
+        ioTransferRequest: IoTransferRequest
+    ): OkResult {
+        if (ioTransferRequest == null) {
             throw new runtime.RequiredError(
                 'ioTransferRequest',
                 'Required parameter "ioTransferRequest" was null or undefined when calling copySync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.copySync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioTransferRequest: ioTransferRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.copySync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoTransferRequestToJSON(requestParameters['ioTransferRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Copy a file from one path to another. Synchronous variant of `IO.copy`.
-     * Copy a file from one path to another. Synchronous variant of `IO.copy`.
+     * Create a directory and any missing parents.
+     * @summary Create a directory and any missing parents.
+     * @param pathRequest 
      */
-    protected async _copySyncRaw(requestParameters: ApiIOAPICopySyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._copySyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Copy a file from one path to another. Synchronous variant of `IO.copy`.
-     * Copy a file from one path to another. Synchronous variant of `IO.copy`.
-     */
-    async copySync(ioTransferRequest: IoTransferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._copySyncRaw({ ioTransferRequest: ioTransferRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createDirAll without sending the request
-     */
-    protected async _createDirAllRequestOpts(requestParameters: ApiIOAPICreateDirAllRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    createDirAll(
+        pathRequest: PathRequest
+    ): OkResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling createDirAll().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.createDirAll`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.createDirAll`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Create a directory and any missing parents.
-     * Create a directory and any missing parents.
+     * Create a directory and any missing parents. Synchronous variant of `IO.createDirAll`.
+     * @summary Create a directory and any missing parents. Synchronous variant of `IO.createDirAll`.
+     * @param pathRequest 
      */
-    protected async _createDirAllRaw(requestParameters: ApiIOAPICreateDirAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._createDirAllRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a directory and any missing parents.
-     * Create a directory and any missing parents.
-     */
-    async createDirAll(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._createDirAllRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createDirAllSync without sending the request
-     */
-    protected async _createDirAllSyncRequestOpts(requestParameters: ApiIOAPICreateDirAllSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    createDirAllSync(
+        pathRequest: PathRequest
+    ): OkResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling createDirAllSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.createDirAllSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.createDirAllSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Create a directory and any missing parents. Synchronous variant of `IO.createDirAll`.
-     * Create a directory and any missing parents. Synchronous variant of `IO.createDirAll`.
+     * Create and return a unique temporary directory inside the temporary directory.
+     * @summary Create and return a unique temporary directory inside the temporary directory.
+     * @param ioCreateTempDirRequest 
      */
-    protected async _createDirAllSyncRaw(requestParameters: ApiIOAPICreateDirAllSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._createDirAllSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a directory and any missing parents. Synchronous variant of `IO.createDirAll`.
-     * Create a directory and any missing parents. Synchronous variant of `IO.createDirAll`.
-     */
-    async createDirAllSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._createDirAllSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createTempDir without sending the request
-     */
-    protected async _createTempDirRequestOpts(requestParameters: ApiIOAPICreateTempDirRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioCreateTempDirRequest'] == null) {
+    createTempDir(
+        ioCreateTempDirRequest: IoCreateTempDirRequest
+    ): StringResult {
+        if (ioCreateTempDirRequest == null) {
             throw new runtime.RequiredError(
                 'ioCreateTempDirRequest',
                 'Required parameter "ioCreateTempDirRequest" was null or undefined when calling createTempDir().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.createTempDir`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioCreateTempDirRequest: ioCreateTempDirRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.createTempDir`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoCreateTempDirRequestToJSON(requestParameters['ioCreateTempDirRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Create and return a unique temporary directory inside the temporary directory.
-     * Create and return a unique temporary directory inside the temporary directory.
+     * Create and return a unique temporary directory inside the temporary directory. Synchronous variant of `IO.createTempDir`.
+     * @summary Create and return a unique temporary directory inside the temporary directory. Synchronous variant of `IO.createTempDir`.
+     * @param ioCreateTempDirRequest 
      */
-    protected async _createTempDirRaw(requestParameters: ApiIOAPICreateTempDirRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._createTempDirRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Create and return a unique temporary directory inside the temporary directory.
-     * Create and return a unique temporary directory inside the temporary directory.
-     */
-    async createTempDir(ioCreateTempDirRequest: IoCreateTempDirRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._createTempDirRaw({ ioCreateTempDirRequest: ioCreateTempDirRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createTempDirSync without sending the request
-     */
-    protected async _createTempDirSyncRequestOpts(requestParameters: ApiIOAPICreateTempDirSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioCreateTempDirRequest'] == null) {
+    createTempDirSync(
+        ioCreateTempDirRequest: IoCreateTempDirRequest
+    ): StringResult {
+        if (ioCreateTempDirRequest == null) {
             throw new runtime.RequiredError(
                 'ioCreateTempDirRequest',
                 'Required parameter "ioCreateTempDirRequest" was null or undefined when calling createTempDirSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.createTempDirSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioCreateTempDirRequest: ioCreateTempDirRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.createTempDirSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoCreateTempDirRequestToJSON(requestParameters['ioCreateTempDirRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Create and return a unique temporary directory inside the temporary directory. Synchronous variant of `IO.createTempDir`.
-     * Create and return a unique temporary directory inside the temporary directory. Synchronous variant of `IO.createTempDir`.
+     * Detect the host environment the filesystem bridge is running in.
+     * @summary Detect the host environment the filesystem bridge is running in.
      */
-    protected async _createTempDirSyncRaw(requestParameters: ApiIOAPICreateTempDirSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._createTempDirSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Create and return a unique temporary directory inside the temporary directory. Synchronous variant of `IO.createTempDir`.
-     * Create and return a unique temporary directory inside the temporary directory. Synchronous variant of `IO.createTempDir`.
-     */
-    async createTempDirSync(ioCreateTempDirRequest: IoCreateTempDirRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._createTempDirSyncRaw({ ioCreateTempDirRequest: ioCreateTempDirRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for environment without sending the request
-     */
-    protected async _environmentRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/IO.environment`;
-
-        return {
-            path: urlPath,
+    environment(
+        
+    ): StringResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.environment`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Detect the host environment the filesystem bridge is running in.
-     * Detect the host environment the filesystem bridge is running in.
+     * Detect the host environment the filesystem bridge is running in. Synchronous variant of `IO.environment`.
+     * @summary Detect the host environment the filesystem bridge is running in. Synchronous variant of `IO.environment`.
      */
-    protected async _environmentRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._environmentRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Detect the host environment the filesystem bridge is running in.
-     * Detect the host environment the filesystem bridge is running in.
-     */
-    async environment(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._environmentRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for environmentSync without sending the request
-     */
-    protected async _environmentSyncRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/IO.environmentSync`;
-
-        return {
-            path: urlPath,
+    environmentSync(
+        
+    ): StringResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.environmentSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Detect the host environment the filesystem bridge is running in. Synchronous variant of `IO.environment`.
-     * Detect the host environment the filesystem bridge is running in. Synchronous variant of `IO.environment`.
+     * Whether a path exists. Synchronous variant of `IO.exists`.
+     * @summary Whether a path exists. Synchronous variant of `IO.exists`.
+     * @param pathRequest 
      */
-    protected async _environmentSyncRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._environmentSyncRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Detect the host environment the filesystem bridge is running in. Synchronous variant of `IO.environment`.
-     * Detect the host environment the filesystem bridge is running in. Synchronous variant of `IO.environment`.
-     */
-    async environmentSync(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._environmentSyncRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for existsSync without sending the request
-     */
-    protected async _existsSyncRequestOpts(requestParameters: ApiIOAPIExistsSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    existsSync(
+        pathRequest: PathRequest
+    ): BoolResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling existsSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.existsSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.existsSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Whether a path exists. Synchronous variant of `IO.exists`.
-     * Whether a path exists. Synchronous variant of `IO.exists`.
+     * Re-export .osb storyboard text using the requested writer settings.
+     * @summary Re-export .osb storyboard text using the requested writer settings.
+     * @param exportOsbRequest 
      */
-    protected async _existsSyncRaw(requestParameters: ApiIOAPIExistsSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._existsSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Whether a path exists. Synchronous variant of `IO.exists`.
-     * Whether a path exists. Synchronous variant of `IO.exists`.
-     */
-    async existsSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._existsSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for exportOsb without sending the request
-     */
-    protected async _exportOsbRequestOpts(requestParameters: ApiIOAPIExportOsbOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['exportOsbRequest'] == null) {
+    exportOsb(
+        exportOsbRequest: ExportOsbRequest
+    ): StringResult {
+        if (exportOsbRequest == null) {
             throw new runtime.RequiredError(
                 'exportOsbRequest',
                 'Required parameter "exportOsbRequest" was null or undefined when calling exportOsb().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.exportOsb`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { exportOsbRequest: exportOsbRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.exportOsb`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ExportOsbRequestToJSON(requestParameters['exportOsbRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Re-export .osb storyboard text using the requested writer settings.
-     * Re-export .osb storyboard text using the requested writer settings.
+     * Serialize a beatmap model back to .osu text.
+     * @summary Serialize a beatmap model back to .osu text.
+     * @param exportOsuRequest 
      */
-    protected async _exportOsbRaw(requestParameters: ApiIOAPIExportOsbOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._exportOsbRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Re-export .osb storyboard text using the requested writer settings.
-     * Re-export .osb storyboard text using the requested writer settings.
-     */
-    async exportOsb(exportOsbRequest: ExportOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._exportOsbRaw({ exportOsbRequest: exportOsbRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for exportOsu without sending the request
-     */
-    protected async _exportOsuRequestOpts(requestParameters: ApiIOAPIExportOsuOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['exportOsuRequest'] == null) {
+    exportOsu(
+        exportOsuRequest: ExportOsuRequest
+    ): ExportOsuResult {
+        if (exportOsuRequest == null) {
             throw new runtime.RequiredError(
                 'exportOsuRequest',
                 'Required parameter "exportOsuRequest" was null or undefined when calling exportOsu().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.exportOsu`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { exportOsuRequest: exportOsuRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.exportOsu`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ExportOsuRequestToJSON(requestParameters['exportOsuRequest']),
-        };
+        });
+        return ExportOsuResultFromJSON(response.json());
     }
 
     /**
-     * Serialize a beatmap model back to .osu text.
-     * Serialize a beatmap model back to .osu text.
+     * Pack the listed files into an .osz archive and return its manifest.
+     * @summary Pack the listed files into an .osz archive and return its manifest.
+     * @param oszExportRequest 
      */
-    protected async _exportOsuRaw(requestParameters: ApiIOAPIExportOsuOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ExportOsuResult>> {
-        const requestOptions = await this._exportOsuRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ExportOsuResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Serialize a beatmap model back to .osu text.
-     * Serialize a beatmap model back to .osu text.
-     */
-    async exportOsu(exportOsuRequest: ExportOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ExportOsuResult> {
-        const response = await this._exportOsuRaw({ exportOsuRequest: exportOsuRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for exportOsz without sending the request
-     */
-    protected async _exportOszRequestOpts(requestParameters: ApiIOAPIExportOszRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['oszExportRequest'] == null) {
+    exportOsz(
+        oszExportRequest: OszExportRequest
+    ): OszManifest {
+        if (oszExportRequest == null) {
             throw new runtime.RequiredError(
                 'oszExportRequest',
                 'Required parameter "oszExportRequest" was null or undefined when calling exportOsz().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.exportOsz`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { oszExportRequest: oszExportRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.exportOsz`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OszExportRequestToJSON(requestParameters['oszExportRequest']),
-        };
+        });
+        return OszManifestFromJSON(response.json());
     }
 
     /**
-     * Pack the listed files into an .osz archive and return its manifest.
-     * Pack the listed files into an .osz archive and return its manifest.
+     * Export a storyboard model to .osb text using the requested writer settings.
+     * @summary Export a storyboard model to .osb text using the requested writer settings.
+     * @param exportStoryboardRequest 
      */
-    protected async _exportOszRaw(requestParameters: ApiIOAPIExportOszRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OszManifest>> {
-        const requestOptions = await this._exportOszRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OszManifestFromJSON(jsonValue));
-    }
-
-    /**
-     * Pack the listed files into an .osz archive and return its manifest.
-     * Pack the listed files into an .osz archive and return its manifest.
-     */
-    async exportOsz(oszExportRequest: OszExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OszManifest> {
-        const response = await this._exportOszRaw({ oszExportRequest: oszExportRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for exportStoryboard without sending the request
-     */
-    protected async _exportStoryboardRequestOpts(requestParameters: ApiIOAPIExportStoryboardOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['exportStoryboardRequest'] == null) {
+    exportStoryboard(
+        exportStoryboardRequest: ExportStoryboardRequest
+    ): StringResult {
+        if (exportStoryboardRequest == null) {
             throw new runtime.RequiredError(
                 'exportStoryboardRequest',
                 'Required parameter "exportStoryboardRequest" was null or undefined when calling exportStoryboard().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.exportStoryboard`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { exportStoryboardRequest: exportStoryboardRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.exportStoryboard`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ExportStoryboardRequestToJSON(requestParameters['exportStoryboardRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Export a storyboard model to .osb text using the requested writer settings.
-     * Export a storyboard model to .osb text using the requested writer settings.
+     * Return the size of a file in bytes.
+     * @summary Return the size of a file in bytes.
+     * @param pathRequest 
      */
-    protected async _exportStoryboardRaw(requestParameters: ApiIOAPIExportStoryboardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._exportStoryboardRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Export a storyboard model to .osb text using the requested writer settings.
-     * Export a storyboard model to .osb text using the requested writer settings.
-     */
-    async exportStoryboard(exportStoryboardRequest: ExportStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._exportStoryboardRaw({ exportStoryboardRequest: exportStoryboardRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fileSize without sending the request
-     */
-    protected async _fileSizeRequestOpts(requestParameters: ApiIOAPIFileSizeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    fileSize(
+        pathRequest: PathRequest
+    ): ScalarResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling fileSize().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.fileSize`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.fileSize`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the size of a file in bytes.
-     * Return the size of a file in bytes.
+     * Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.
+     * @summary Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.
+     * @param pathRequest 
      */
-    protected async _fileSizeRaw(requestParameters: ApiIOAPIFileSizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._fileSizeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the size of a file in bytes.
-     * Return the size of a file in bytes.
-     */
-    async fileSize(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._fileSizeRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fileSizeSync without sending the request
-     */
-    protected async _fileSizeSyncRequestOpts(requestParameters: ApiIOAPIFileSizeSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    fileSizeSync(
+        pathRequest: PathRequest
+    ): ScalarResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling fileSizeSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.fileSizeSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.fileSizeSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.
-     * Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.
+     * Read a .osb storyboard file and parse it into the typed storyboard model.
+     * @summary Read a .osb storyboard file and parse it into the typed storyboard model.
+     * @param pathRequest 
      */
-    protected async _fileSizeSyncRaw(requestParameters: ApiIOAPIFileSizeSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._fileSizeSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.
-     * Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.
-     */
-    async fileSizeSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._fileSizeSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for importOsb without sending the request
-     */
-    protected async _importOsbRequestOpts(requestParameters: ApiIOAPIImportOsbRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    importOsb(
+        pathRequest: PathRequest
+    ): Storyboard {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling importOsb().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.importOsb`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.importOsb`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return StoryboardFromJSON(response.json());
     }
 
     /**
-     * Read a .osb storyboard file and parse it into the typed storyboard model.
-     * Read a .osb storyboard file and parse it into the typed storyboard model.
+     * Read a .osu beatmap file and parse it into the typed beatmap model.
+     * @summary Read a .osu beatmap file and parse it into the typed beatmap model.
+     * @param pathRequest 
      */
-    protected async _importOsbRaw(requestParameters: ApiIOAPIImportOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Storyboard>> {
-        const requestOptions = await this._importOsbRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a .osb storyboard file and parse it into the typed storyboard model.
-     * Read a .osb storyboard file and parse it into the typed storyboard model.
-     */
-    async importOsb(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
-        const response = await this._importOsbRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for importOsu without sending the request
-     */
-    protected async _importOsuRequestOpts(requestParameters: ApiIOAPIImportOsuRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    importOsu(
+        pathRequest: PathRequest
+    ): Beatmap {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling importOsu().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.importOsu`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.importOsu`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return BeatmapFromJSON(response.json());
     }
 
     /**
-     * Read a .osu beatmap file and parse it into the typed beatmap model.
-     * Read a .osu beatmap file and parse it into the typed beatmap model.
+     * Extract an .osz archive into a directory and return its manifest.
+     * @summary Extract an .osz archive into a directory and return its manifest.
+     * @param oszImportRequest 
      */
-    protected async _importOsuRaw(requestParameters: ApiIOAPIImportOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
-        const requestOptions = await this._importOsuRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BeatmapFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a .osu beatmap file and parse it into the typed beatmap model.
-     * Read a .osu beatmap file and parse it into the typed beatmap model.
-     */
-    async importOsu(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
-        const response = await this._importOsuRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for importOsz without sending the request
-     */
-    protected async _importOszRequestOpts(requestParameters: ApiIOAPIImportOszRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['oszImportRequest'] == null) {
+    importOsz(
+        oszImportRequest: OszImportRequest
+    ): OszManifest {
+        if (oszImportRequest == null) {
             throw new runtime.RequiredError(
                 'oszImportRequest',
                 'Required parameter "oszImportRequest" was null or undefined when calling importOsz().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.importOsz`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { oszImportRequest: oszImportRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.importOsz`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OszImportRequestToJSON(requestParameters['oszImportRequest']),
-        };
+        });
+        return OszManifestFromJSON(response.json());
     }
 
     /**
-     * Extract an .osz archive into a directory and return its manifest.
-     * Extract an .osz archive into a directory and return its manifest.
+     * Write a storyboard\'s events (optionally only the given osu! layers) at the end of a `.osu` file\'s [Events] section, keeping its other events and sections.
+     * @summary Write a storyboard\'s events (optionally only the given osu! layers) at the end of a `.osu` file\'s [Events] section, keeping its other events and sections.
+     * @param injectOsuEventsRequest 
      */
-    protected async _importOszRaw(requestParameters: ApiIOAPIImportOszRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OszManifest>> {
-        const requestOptions = await this._importOszRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OszManifestFromJSON(jsonValue));
-    }
-
-    /**
-     * Extract an .osz archive into a directory and return its manifest.
-     * Extract an .osz archive into a directory and return its manifest.
-     */
-    async importOsz(oszImportRequest: OszImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OszManifest> {
-        const response = await this._importOszRaw({ oszImportRequest: oszImportRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for injectOsuEvents without sending the request
-     */
-    protected async _injectOsuEventsRequestOpts(requestParameters: ApiIOAPIInjectOsuEventsOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['injectOsuEventsRequest'] == null) {
+    injectOsuEvents(
+        injectOsuEventsRequest: InjectOsuEventsRequest
+    ): StringResult {
+        if (injectOsuEventsRequest == null) {
             throw new runtime.RequiredError(
                 'injectOsuEventsRequest',
                 'Required parameter "injectOsuEventsRequest" was null or undefined when calling injectOsuEvents().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.injectOsuEvents`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { injectOsuEventsRequest: injectOsuEventsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.injectOsuEvents`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: InjectOsuEventsRequestToJSON(requestParameters['injectOsuEventsRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Write a storyboard\'s events (optionally only the given osu! layers) at the end of a `.osu` file\'s [Events] section, keeping its other events and sections.
-     * Write a storyboard\'s events (optionally only the given osu! layers) at the end of a `.osu` file\'s [Events] section, keeping its other events and sections.
+     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
+     * @summary Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
      */
-    protected async _injectOsuEventsRaw(requestParameters: ApiIOAPIInjectOsuEventsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._injectOsuEventsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write a storyboard\'s events (optionally only the given osu! layers) at the end of a `.osu` file\'s [Events] section, keeping its other events and sections.
-     * Write a storyboard\'s events (optionally only the given osu! layers) at the end of a `.osu` file\'s [Events] section, keeping its other events and sections.
-     */
-    async injectOsuEvents(injectOsuEventsRequest: InjectOsuEventsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._injectOsuEventsRaw({ injectOsuEventsRequest: injectOsuEventsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for installGlobalHost without sending the request
-     */
-    protected async _installGlobalHostRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/IO.installGlobalHost`;
-
-        return {
-            path: urlPath,
+    installGlobalHost(
+        
+    ): StringResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.installGlobalHost`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
-     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
+     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of `IO.installGlobalHost`.
+     * @summary Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of `IO.installGlobalHost`.
      */
-    protected async _installGlobalHostRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._installGlobalHostRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
-     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
-     */
-    async installGlobalHost(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._installGlobalHostRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for installGlobalHostSync without sending the request
-     */
-    protected async _installGlobalHostSyncRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/IO.installGlobalHostSync`;
-
-        return {
-            path: urlPath,
+    installGlobalHostSync(
+        
+    ): StringResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.installGlobalHostSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of `IO.installGlobalHost`.
-     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of `IO.installGlobalHost`.
+     * Whether a path is a directory.
+     * @summary Whether a path is a directory.
+     * @param pathRequest 
      */
-    protected async _installGlobalHostSyncRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._installGlobalHostSyncRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of `IO.installGlobalHost`.
-     * Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment. Synchronous variant of `IO.installGlobalHost`.
-     */
-    async installGlobalHostSync(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._installGlobalHostSyncRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for isDir without sending the request
-     */
-    protected async _isDirRequestOpts(requestParameters: ApiIOAPIIsDirRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    isDir(
+        pathRequest: PathRequest
+    ): BoolResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling isDir().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.isDir`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.isDir`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Whether a path is a directory.
-     * Whether a path is a directory.
+     * Whether a path is a directory. Synchronous variant of `IO.isDir`.
+     * @summary Whether a path is a directory. Synchronous variant of `IO.isDir`.
+     * @param pathRequest 
      */
-    protected async _isDirRaw(requestParameters: ApiIOAPIIsDirRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._isDirRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Whether a path is a directory.
-     * Whether a path is a directory.
-     */
-    async isDir(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._isDirRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for isDirSync without sending the request
-     */
-    protected async _isDirSyncRequestOpts(requestParameters: ApiIOAPIIsDirSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    isDirSync(
+        pathRequest: PathRequest
+    ): BoolResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling isDirSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.isDirSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.isDirSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Whether a path is a directory. Synchronous variant of `IO.isDir`.
-     * Whether a path is a directory. Synchronous variant of `IO.isDir`.
+     * Whether a path is a regular file.
+     * @summary Whether a path is a regular file.
+     * @param pathRequest 
      */
-    protected async _isDirSyncRaw(requestParameters: ApiIOAPIIsDirSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._isDirSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Whether a path is a directory. Synchronous variant of `IO.isDir`.
-     * Whether a path is a directory. Synchronous variant of `IO.isDir`.
-     */
-    async isDirSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._isDirSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for isFile without sending the request
-     */
-    protected async _isFileRequestOpts(requestParameters: ApiIOAPIIsFileRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    isFile(
+        pathRequest: PathRequest
+    ): BoolResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling isFile().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.isFile`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.isFile`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Whether a path is a regular file.
-     * Whether a path is a regular file.
+     * Whether a path is a regular file. Synchronous variant of `IO.isFile`.
+     * @summary Whether a path is a regular file. Synchronous variant of `IO.isFile`.
+     * @param pathRequest 
      */
-    protected async _isFileRaw(requestParameters: ApiIOAPIIsFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._isFileRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Whether a path is a regular file.
-     * Whether a path is a regular file.
-     */
-    async isFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._isFileRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for isFileSync without sending the request
-     */
-    protected async _isFileSyncRequestOpts(requestParameters: ApiIOAPIIsFileSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    isFileSync(
+        pathRequest: PathRequest
+    ): BoolResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling isFileSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.isFileSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.isFileSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Whether a path is a regular file. Synchronous variant of `IO.isFile`.
-     * Whether a path is a regular file. Synchronous variant of `IO.isFile`.
+     * List a directory\'s entry names, sorted.
+     * @summary List a directory\'s entry names, sorted.
+     * @param pathRequest 
      */
-    protected async _isFileSyncRaw(requestParameters: ApiIOAPIIsFileSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._isFileSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Whether a path is a regular file. Synchronous variant of `IO.isFile`.
-     * Whether a path is a regular file. Synchronous variant of `IO.isFile`.
-     */
-    async isFileSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._isFileSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for list without sending the request
-     */
-    protected async _listRequestOpts(requestParameters: ApiIOAPIListRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    list(
+        pathRequest: PathRequest
+    ): IoListResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling list().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.list`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.list`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoListResultFromJSON(response.json());
     }
 
     /**
-     * List a directory\'s entry names, sorted.
-     * List a directory\'s entry names, sorted.
+     * List a directory\'s entries with their stats, sorted by path; with `recursive`, everything below it.
+     * @summary List a directory\'s entries with their stats, sorted by path; with `recursive`, everything below it.
+     * @param ioListEntriesRequest 
      */
-    protected async _listRaw(requestParameters: ApiIOAPIListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoListResult>> {
-        const requestOptions = await this._listRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * List a directory\'s entry names, sorted.
-     * List a directory\'s entry names, sorted.
-     */
-    async list(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoListResult> {
-        const response = await this._listRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for listEntries without sending the request
-     */
-    protected async _listEntriesRequestOpts(requestParameters: ApiIOAPIListEntriesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioListEntriesRequest'] == null) {
+    listEntries(
+        ioListEntriesRequest: IoListEntriesRequest
+    ): IoListEntriesResult {
+        if (ioListEntriesRequest == null) {
             throw new runtime.RequiredError(
                 'ioListEntriesRequest',
                 'Required parameter "ioListEntriesRequest" was null or undefined when calling listEntries().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.listEntries`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioListEntriesRequest: ioListEntriesRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.listEntries`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoListEntriesRequestToJSON(requestParameters['ioListEntriesRequest']),
-        };
+        });
+        return IoListEntriesResultFromJSON(response.json());
     }
 
     /**
-     * List a directory\'s entries with their stats, sorted by path; with `recursive`, everything below it.
-     * List a directory\'s entries with their stats, sorted by path; with `recursive`, everything below it.
+     * List a directory\'s entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`.
+     * @summary List a directory\'s entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`.
+     * @param ioListEntriesRequest 
      */
-    protected async _listEntriesRaw(requestParameters: ApiIOAPIListEntriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoListEntriesResult>> {
-        const requestOptions = await this._listEntriesRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoListEntriesResultFromJSON(jsonValue));
-    }
-
-    /**
-     * List a directory\'s entries with their stats, sorted by path; with `recursive`, everything below it.
-     * List a directory\'s entries with their stats, sorted by path; with `recursive`, everything below it.
-     */
-    async listEntries(ioListEntriesRequest: IoListEntriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoListEntriesResult> {
-        const response = await this._listEntriesRaw({ ioListEntriesRequest: ioListEntriesRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for listEntriesSync without sending the request
-     */
-    protected async _listEntriesSyncRequestOpts(requestParameters: ApiIOAPIListEntriesSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioListEntriesRequest'] == null) {
+    listEntriesSync(
+        ioListEntriesRequest: IoListEntriesRequest
+    ): IoListEntriesResult {
+        if (ioListEntriesRequest == null) {
             throw new runtime.RequiredError(
                 'ioListEntriesRequest',
                 'Required parameter "ioListEntriesRequest" was null or undefined when calling listEntriesSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.listEntriesSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioListEntriesRequest: ioListEntriesRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.listEntriesSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoListEntriesRequestToJSON(requestParameters['ioListEntriesRequest']),
-        };
+        });
+        return IoListEntriesResultFromJSON(response.json());
     }
 
     /**
-     * List a directory\'s entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`.
-     * List a directory\'s entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`.
+     * List a directory\'s entry names, sorted. Synchronous variant of `IO.list`.
+     * @summary List a directory\'s entry names, sorted. Synchronous variant of `IO.list`.
+     * @param pathRequest 
      */
-    protected async _listEntriesSyncRaw(requestParameters: ApiIOAPIListEntriesSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoListEntriesResult>> {
-        const requestOptions = await this._listEntriesSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoListEntriesResultFromJSON(jsonValue));
-    }
-
-    /**
-     * List a directory\'s entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`.
-     * List a directory\'s entries with their stats, sorted by path; with `recursive`, everything below it. Synchronous variant of `IO.listEntries`.
-     */
-    async listEntriesSync(ioListEntriesRequest: IoListEntriesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoListEntriesResult> {
-        const response = await this._listEntriesSyncRaw({ ioListEntriesRequest: ioListEntriesRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for listSync without sending the request
-     */
-    protected async _listSyncRequestOpts(requestParameters: ApiIOAPIListSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    listSync(
+        pathRequest: PathRequest
+    ): IoListResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling listSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.listSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.listSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoListResultFromJSON(response.json());
     }
 
     /**
-     * List a directory\'s entry names, sorted. Synchronous variant of `IO.list`.
-     * List a directory\'s entry names, sorted. Synchronous variant of `IO.list`.
+     * Return when a file or directory was last modified, in milliseconds since the Unix epoch.
+     * @summary Return when a file or directory was last modified, in milliseconds since the Unix epoch.
+     * @param pathRequest 
      */
-    protected async _listSyncRaw(requestParameters: ApiIOAPIListSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoListResult>> {
-        const requestOptions = await this._listSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * List a directory\'s entry names, sorted. Synchronous variant of `IO.list`.
-     * List a directory\'s entry names, sorted. Synchronous variant of `IO.list`.
-     */
-    async listSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoListResult> {
-        const response = await this._listSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for modifiedTime without sending the request
-     */
-    protected async _modifiedTimeRequestOpts(requestParameters: ApiIOAPIModifiedTimeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    modifiedTime(
+        pathRequest: PathRequest
+    ): ScalarResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling modifiedTime().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.modifiedTime`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.modifiedTime`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return when a file or directory was last modified, in milliseconds since the Unix epoch.
-     * Return when a file or directory was last modified, in milliseconds since the Unix epoch.
+     * Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of `IO.modifiedTime`.
+     * @summary Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of `IO.modifiedTime`.
+     * @param pathRequest 
      */
-    protected async _modifiedTimeRaw(requestParameters: ApiIOAPIModifiedTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._modifiedTimeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return when a file or directory was last modified, in milliseconds since the Unix epoch.
-     * Return when a file or directory was last modified, in milliseconds since the Unix epoch.
-     */
-    async modifiedTime(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._modifiedTimeRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for modifiedTimeSync without sending the request
-     */
-    protected async _modifiedTimeSyncRequestOpts(requestParameters: ApiIOAPIModifiedTimeSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    modifiedTimeSync(
+        pathRequest: PathRequest
+    ): ScalarResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling modifiedTimeSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.modifiedTimeSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.modifiedTimeSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of `IO.modifiedTime`.
-     * Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of `IO.modifiedTime`.
+     * Open a chunked read stream over a file and return its session handle.
+     * @summary Open a chunked read stream over a file and return its session handle.
+     * @param pathRequest 
      */
-    protected async _modifiedTimeSyncRaw(requestParameters: ApiIOAPIModifiedTimeSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._modifiedTimeSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of `IO.modifiedTime`.
-     * Return when a file or directory was last modified, in milliseconds since the Unix epoch. Synchronous variant of `IO.modifiedTime`.
-     */
-    async modifiedTimeSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._modifiedTimeSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for openReadStream without sending the request
-     */
-    protected async _openReadStreamRequestOpts(requestParameters: ApiIOAPIOpenReadStreamRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    openReadStream(
+        pathRequest: PathRequest
+    ): IoStreamHandle {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling openReadStream().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.openReadStream`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.openReadStream`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoStreamHandleFromJSON(response.json());
     }
 
     /**
-     * Open a chunked read stream over a file and return its session handle.
-     * Open a chunked read stream over a file and return its session handle.
+     * Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`.
+     * @summary Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`.
+     * @param pathRequest 
      */
-    protected async _openReadStreamRaw(requestParameters: ApiIOAPIOpenReadStreamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoStreamHandle>> {
-        const requestOptions = await this._openReadStreamRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoStreamHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Open a chunked read stream over a file and return its session handle.
-     * Open a chunked read stream over a file and return its session handle.
-     */
-    async openReadStream(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoStreamHandle> {
-        const response = await this._openReadStreamRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for openReadStreamSync without sending the request
-     */
-    protected async _openReadStreamSyncRequestOpts(requestParameters: ApiIOAPIOpenReadStreamSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    openReadStreamSync(
+        pathRequest: PathRequest
+    ): IoStreamHandle {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling openReadStreamSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.openReadStreamSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.openReadStreamSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoStreamHandleFromJSON(response.json());
     }
 
     /**
-     * Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`.
-     * Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`.
+     * Open a chunked write stream targeting a file and return its session handle.
+     * @summary Open a chunked write stream targeting a file and return its session handle.
+     * @param pathRequest 
      */
-    protected async _openReadStreamSyncRaw(requestParameters: ApiIOAPIOpenReadStreamSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoStreamHandle>> {
-        const requestOptions = await this._openReadStreamSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoStreamHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`.
-     * Open a chunked read stream over a file and return its session handle. Synchronous variant of `IO.openReadStream`.
-     */
-    async openReadStreamSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoStreamHandle> {
-        const response = await this._openReadStreamSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for openWriteStream without sending the request
-     */
-    protected async _openWriteStreamRequestOpts(requestParameters: ApiIOAPIOpenWriteStreamRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    openWriteStream(
+        pathRequest: PathRequest
+    ): IoStreamHandle {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling openWriteStream().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.openWriteStream`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.openWriteStream`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoStreamHandleFromJSON(response.json());
     }
 
     /**
-     * Open a chunked write stream targeting a file and return its session handle.
-     * Open a chunked write stream targeting a file and return its session handle.
+     * Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.
+     * @summary Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.
+     * @param pathRequest 
      */
-    protected async _openWriteStreamRaw(requestParameters: ApiIOAPIOpenWriteStreamRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoStreamHandle>> {
-        const requestOptions = await this._openWriteStreamRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoStreamHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Open a chunked write stream targeting a file and return its session handle.
-     * Open a chunked write stream targeting a file and return its session handle.
-     */
-    async openWriteStream(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoStreamHandle> {
-        const response = await this._openWriteStreamRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for openWriteStreamSync without sending the request
-     */
-    protected async _openWriteStreamSyncRequestOpts(requestParameters: ApiIOAPIOpenWriteStreamSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    openWriteStreamSync(
+        pathRequest: PathRequest
+    ): IoStreamHandle {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling openWriteStreamSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.openWriteStreamSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.openWriteStreamSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoStreamHandleFromJSON(response.json());
     }
 
     /**
-     * Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.
-     * Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.
+     * Read a file into a byte array.
+     * @summary Read a file into a byte array.
+     * @param pathRequest 
      */
-    protected async _openWriteStreamSyncRaw(requestParameters: ApiIOAPIOpenWriteStreamSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoStreamHandle>> {
-        const requestOptions = await this._openWriteStreamSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoStreamHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.
-     * Open a chunked write stream targeting a file and return its session handle. Synchronous variant of `IO.openWriteStream`.
-     */
-    async openWriteStreamSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoStreamHandle> {
-        const response = await this._openWriteStreamSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for read without sending the request
-     */
-    protected async _readRequestOpts(requestParameters: ApiIOAPIReadRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    read(
+        pathRequest: PathRequest
+    ): IoReadResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling read().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.read`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.read`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoReadResultFromJSON(response.json());
     }
 
     /**
-     * Read a file into a byte array.
-     * Read a file into a byte array.
+     * Read a file as a binary payload with a media type inferred from its extension.
+     * @summary Read a file as a binary payload with a media type inferred from its extension.
+     * @param pathRequest 
      */
-    protected async _readRaw(requestParameters: ApiIOAPIReadRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoReadResult>> {
-        const requestOptions = await this._readRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoReadResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a file into a byte array.
-     * Read a file into a byte array.
-     */
-    async read(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoReadResult> {
-        const response = await this._readRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for readBlob without sending the request
-     */
-    protected async _readBlobRequestOpts(requestParameters: ApiIOAPIReadBlobRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    readBlob(
+        pathRequest: PathRequest
+    ): IoBlob {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling readBlob().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.readBlob`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.readBlob`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoBlobFromJSON(response.json());
     }
 
     /**
-     * Read a file as a binary payload with a media type inferred from its extension.
-     * Read a file as a binary payload with a media type inferred from its extension.
+     * Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`.
+     * @summary Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`.
+     * @param pathRequest 
      */
-    protected async _readBlobRaw(requestParameters: ApiIOAPIReadBlobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoBlob>> {
-        const requestOptions = await this._readBlobRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoBlobFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a file as a binary payload with a media type inferred from its extension.
-     * Read a file as a binary payload with a media type inferred from its extension.
-     */
-    async readBlob(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoBlob> {
-        const response = await this._readBlobRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for readBlobSync without sending the request
-     */
-    protected async _readBlobSyncRequestOpts(requestParameters: ApiIOAPIReadBlobSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    readBlobSync(
+        pathRequest: PathRequest
+    ): IoBlob {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling readBlobSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.readBlobSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.readBlobSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoBlobFromJSON(response.json());
     }
 
     /**
-     * Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`.
-     * Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`.
+     * Read a file into an owned byte buffer.
+     * @summary Read a file into an owned byte buffer.
+     * @param pathRequest 
      */
-    protected async _readBlobSyncRaw(requestParameters: ApiIOAPIReadBlobSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoBlob>> {
-        const requestOptions = await this._readBlobSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoBlobFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`.
-     * Read a file as a binary payload with a media type inferred from its extension. Synchronous variant of `IO.readBlob`.
-     */
-    async readBlobSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoBlob> {
-        const response = await this._readBlobSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for readBuffer without sending the request
-     */
-    protected async _readBufferRequestOpts(requestParameters: ApiIOAPIReadBufferRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    readBuffer(
+        pathRequest: PathRequest
+    ): IoBuffer {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling readBuffer().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.readBuffer`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.readBuffer`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoBufferFromJSON(response.json());
     }
 
     /**
-     * Read a file into an owned byte buffer.
-     * Read a file into an owned byte buffer.
+     * Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.
+     * @summary Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.
+     * @param pathRequest 
      */
-    protected async _readBufferRaw(requestParameters: ApiIOAPIReadBufferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoBuffer>> {
-        const requestOptions = await this._readBufferRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoBufferFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a file into an owned byte buffer.
-     * Read a file into an owned byte buffer.
-     */
-    async readBuffer(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoBuffer> {
-        const response = await this._readBufferRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for readBufferSync without sending the request
-     */
-    protected async _readBufferSyncRequestOpts(requestParameters: ApiIOAPIReadBufferSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    readBufferSync(
+        pathRequest: PathRequest
+    ): IoBuffer {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling readBufferSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.readBufferSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.readBufferSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoBufferFromJSON(response.json());
     }
 
     /**
-     * Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.
-     * Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.
+     * Read the next chunk from an open read stream.
+     * @summary Read the next chunk from an open read stream.
+     * @param ioReadStreamChunkRequest 
      */
-    protected async _readBufferSyncRaw(requestParameters: ApiIOAPIReadBufferSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoBuffer>> {
-        const requestOptions = await this._readBufferSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoBufferFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.
-     * Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.
-     */
-    async readBufferSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoBuffer> {
-        const response = await this._readBufferSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for readStreamChunk without sending the request
-     */
-    protected async _readStreamChunkRequestOpts(requestParameters: ApiIOAPIReadStreamChunkRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioReadStreamChunkRequest'] == null) {
+    readStreamChunk(
+        ioReadStreamChunkRequest: IoReadStreamChunkRequest
+    ): IoStreamChunk {
+        if (ioReadStreamChunkRequest == null) {
             throw new runtime.RequiredError(
                 'ioReadStreamChunkRequest',
                 'Required parameter "ioReadStreamChunkRequest" was null or undefined when calling readStreamChunk().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.readStreamChunk`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioReadStreamChunkRequest: ioReadStreamChunkRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.readStreamChunk`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoReadStreamChunkRequestToJSON(requestParameters['ioReadStreamChunkRequest']),
-        };
+        });
+        return IoStreamChunkFromJSON(response.json());
     }
 
     /**
-     * Read the next chunk from an open read stream.
-     * Read the next chunk from an open read stream.
+     * Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`.
+     * @summary Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`.
+     * @param ioReadStreamChunkRequest 
      */
-    protected async _readStreamChunkRaw(requestParameters: ApiIOAPIReadStreamChunkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoStreamChunk>> {
-        const requestOptions = await this._readStreamChunkRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoStreamChunkFromJSON(jsonValue));
-    }
-
-    /**
-     * Read the next chunk from an open read stream.
-     * Read the next chunk from an open read stream.
-     */
-    async readStreamChunk(ioReadStreamChunkRequest: IoReadStreamChunkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoStreamChunk> {
-        const response = await this._readStreamChunkRaw({ ioReadStreamChunkRequest: ioReadStreamChunkRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for readStreamChunkSync without sending the request
-     */
-    protected async _readStreamChunkSyncRequestOpts(requestParameters: ApiIOAPIReadStreamChunkSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioReadStreamChunkRequest'] == null) {
+    readStreamChunkSync(
+        ioReadStreamChunkRequest: IoReadStreamChunkRequest
+    ): IoStreamChunk {
+        if (ioReadStreamChunkRequest == null) {
             throw new runtime.RequiredError(
                 'ioReadStreamChunkRequest',
                 'Required parameter "ioReadStreamChunkRequest" was null or undefined when calling readStreamChunkSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.readStreamChunkSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioReadStreamChunkRequest: ioReadStreamChunkRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.readStreamChunkSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoReadStreamChunkRequestToJSON(requestParameters['ioReadStreamChunkRequest']),
-        };
+        });
+        return IoStreamChunkFromJSON(response.json());
     }
 
     /**
-     * Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`.
-     * Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`.
+     * Read a file into a UTF-8 string.
+     * @summary Read a file into a UTF-8 string.
+     * @param pathRequest 
      */
-    protected async _readStreamChunkSyncRaw(requestParameters: ApiIOAPIReadStreamChunkSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoStreamChunk>> {
-        const requestOptions = await this._readStreamChunkSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoStreamChunkFromJSON(jsonValue));
-    }
-
-    /**
-     * Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`.
-     * Read the next chunk from an open read stream. Synchronous variant of `IO.readStreamChunk`.
-     */
-    async readStreamChunkSync(ioReadStreamChunkRequest: IoReadStreamChunkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoStreamChunk> {
-        const response = await this._readStreamChunkSyncRaw({ ioReadStreamChunkRequest: ioReadStreamChunkRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for readString without sending the request
-     */
-    protected async _readStringRequestOpts(requestParameters: ApiIOAPIReadStringRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    readString(
+        pathRequest: PathRequest
+    ): StringResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling readString().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.readString`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.readString`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Read a file into a UTF-8 string.
-     * Read a file into a UTF-8 string.
+     * Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.
+     * @summary Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.
+     * @param pathRequest 
      */
-    protected async _readStringRaw(requestParameters: ApiIOAPIReadStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._readStringRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a file into a UTF-8 string.
-     * Read a file into a UTF-8 string.
-     */
-    async readString(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._readStringRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for readStringSync without sending the request
-     */
-    protected async _readStringSyncRequestOpts(requestParameters: ApiIOAPIReadStringSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    readStringSync(
+        pathRequest: PathRequest
+    ): StringResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling readStringSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.readStringSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.readStringSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.
-     * Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.
+     * Read a file into a byte array. Synchronous variant of `IO.read`.
+     * @summary Read a file into a byte array. Synchronous variant of `IO.read`.
+     * @param pathRequest 
      */
-    protected async _readStringSyncRaw(requestParameters: ApiIOAPIReadStringSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._readStringSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.
-     * Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.
-     */
-    async readStringSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._readStringSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for readSync without sending the request
-     */
-    protected async _readSyncRequestOpts(requestParameters: ApiIOAPIReadSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    readSync(
+        pathRequest: PathRequest
+    ): IoReadResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling readSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.readSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.readSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoReadResultFromJSON(response.json());
     }
 
     /**
-     * Read a file into a byte array. Synchronous variant of `IO.read`.
-     * Read a file into a byte array. Synchronous variant of `IO.read`.
+     * Remove an empty directory.
+     * @summary Remove an empty directory.
+     * @param pathRequest 
      */
-    protected async _readSyncRaw(requestParameters: ApiIOAPIReadSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoReadResult>> {
-        const requestOptions = await this._readSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoReadResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a file into a byte array. Synchronous variant of `IO.read`.
-     * Read a file into a byte array. Synchronous variant of `IO.read`.
-     */
-    async readSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoReadResult> {
-        const response = await this._readSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for removeDir without sending the request
-     */
-    protected async _removeDirRequestOpts(requestParameters: ApiIOAPIRemoveDirRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    removeDir(
+        pathRequest: PathRequest
+    ): OkResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling removeDir().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.removeDir`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.removeDir`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Remove an empty directory.
-     * Remove an empty directory.
+     * Remove a directory and everything inside it.
+     * @summary Remove a directory and everything inside it.
+     * @param pathRequest 
      */
-    protected async _removeDirRaw(requestParameters: ApiIOAPIRemoveDirRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._removeDirRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Remove an empty directory.
-     * Remove an empty directory.
-     */
-    async removeDir(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._removeDirRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for removeDirAll without sending the request
-     */
-    protected async _removeDirAllRequestOpts(requestParameters: ApiIOAPIRemoveDirAllRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    removeDirAll(
+        pathRequest: PathRequest
+    ): OkResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling removeDirAll().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.removeDirAll`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.removeDirAll`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Remove a directory and everything inside it.
-     * Remove a directory and everything inside it.
+     * Remove a directory and everything inside it. Synchronous variant of `IO.removeDirAll`.
+     * @summary Remove a directory and everything inside it. Synchronous variant of `IO.removeDirAll`.
+     * @param pathRequest 
      */
-    protected async _removeDirAllRaw(requestParameters: ApiIOAPIRemoveDirAllRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._removeDirAllRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Remove a directory and everything inside it.
-     * Remove a directory and everything inside it.
-     */
-    async removeDirAll(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._removeDirAllRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for removeDirAllSync without sending the request
-     */
-    protected async _removeDirAllSyncRequestOpts(requestParameters: ApiIOAPIRemoveDirAllSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    removeDirAllSync(
+        pathRequest: PathRequest
+    ): OkResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling removeDirAllSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.removeDirAllSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.removeDirAllSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Remove a directory and everything inside it. Synchronous variant of `IO.removeDirAll`.
-     * Remove a directory and everything inside it. Synchronous variant of `IO.removeDirAll`.
+     * Remove an empty directory. Synchronous variant of `IO.removeDir`.
+     * @summary Remove an empty directory. Synchronous variant of `IO.removeDir`.
+     * @param pathRequest 
      */
-    protected async _removeDirAllSyncRaw(requestParameters: ApiIOAPIRemoveDirAllSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._removeDirAllSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Remove a directory and everything inside it. Synchronous variant of `IO.removeDirAll`.
-     * Remove a directory and everything inside it. Synchronous variant of `IO.removeDirAll`.
-     */
-    async removeDirAllSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._removeDirAllSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for removeDirSync without sending the request
-     */
-    protected async _removeDirSyncRequestOpts(requestParameters: ApiIOAPIRemoveDirSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    removeDirSync(
+        pathRequest: PathRequest
+    ): OkResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling removeDirSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.removeDirSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.removeDirSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Remove an empty directory. Synchronous variant of `IO.removeDir`.
-     * Remove an empty directory. Synchronous variant of `IO.removeDir`.
+     * Remove a file.
+     * @summary Remove a file.
+     * @param pathRequest 
      */
-    protected async _removeDirSyncRaw(requestParameters: ApiIOAPIRemoveDirSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._removeDirSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Remove an empty directory. Synchronous variant of `IO.removeDir`.
-     * Remove an empty directory. Synchronous variant of `IO.removeDir`.
-     */
-    async removeDirSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._removeDirSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for removeFile without sending the request
-     */
-    protected async _removeFileRequestOpts(requestParameters: ApiIOAPIRemoveFileRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    removeFile(
+        pathRequest: PathRequest
+    ): OkResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling removeFile().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.removeFile`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.removeFile`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Remove a file.
-     * Remove a file.
+     * Remove a file. Synchronous variant of `IO.removeFile`.
+     * @summary Remove a file. Synchronous variant of `IO.removeFile`.
+     * @param pathRequest 
      */
-    protected async _removeFileRaw(requestParameters: ApiIOAPIRemoveFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._removeFileRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Remove a file.
-     * Remove a file.
-     */
-    async removeFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._removeFileRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for removeFileSync without sending the request
-     */
-    protected async _removeFileSyncRequestOpts(requestParameters: ApiIOAPIRemoveFileSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    removeFileSync(
+        pathRequest: PathRequest
+    ): OkResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling removeFileSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.removeFileSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.removeFileSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Remove a file. Synchronous variant of `IO.removeFile`.
-     * Remove a file. Synchronous variant of `IO.removeFile`.
+     * Rename or move a file from one path to another.
+     * @summary Rename or move a file from one path to another.
+     * @param ioTransferRequest 
      */
-    protected async _removeFileSyncRaw(requestParameters: ApiIOAPIRemoveFileSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._removeFileSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Remove a file. Synchronous variant of `IO.removeFile`.
-     * Remove a file. Synchronous variant of `IO.removeFile`.
-     */
-    async removeFileSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._removeFileSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rename without sending the request
-     */
-    protected async _renameRequestOpts(requestParameters: ApiIOAPIRenameRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioTransferRequest'] == null) {
+    rename(
+        ioTransferRequest: IoTransferRequest
+    ): OkResult {
+        if (ioTransferRequest == null) {
             throw new runtime.RequiredError(
                 'ioTransferRequest',
                 'Required parameter "ioTransferRequest" was null or undefined when calling rename().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.rename`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioTransferRequest: ioTransferRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.rename`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoTransferRequestToJSON(requestParameters['ioTransferRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Rename or move a file from one path to another.
-     * Rename or move a file from one path to another.
+     * Rename or move a file from one path to another. Synchronous variant of `IO.rename`.
+     * @summary Rename or move a file from one path to another. Synchronous variant of `IO.rename`.
+     * @param ioTransferRequest 
      */
-    protected async _renameRaw(requestParameters: ApiIOAPIRenameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._renameRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Rename or move a file from one path to another.
-     * Rename or move a file from one path to another.
-     */
-    async rename(ioTransferRequest: IoTransferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._renameRaw({ ioTransferRequest: ioTransferRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for renameSync without sending the request
-     */
-    protected async _renameSyncRequestOpts(requestParameters: ApiIOAPIRenameSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioTransferRequest'] == null) {
+    renameSync(
+        ioTransferRequest: IoTransferRequest
+    ): OkResult {
+        if (ioTransferRequest == null) {
             throw new runtime.RequiredError(
                 'ioTransferRequest',
                 'Required parameter "ioTransferRequest" was null or undefined when calling renameSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.renameSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioTransferRequest: ioTransferRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.renameSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoTransferRequestToJSON(requestParameters['ioTransferRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Rename or move a file from one path to another. Synchronous variant of `IO.rename`.
-     * Rename or move a file from one path to another. Synchronous variant of `IO.rename`.
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+     * @summary Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+     * @param ioSetModifiedRequest 
      */
-    protected async _renameSyncRaw(requestParameters: ApiIOAPIRenameSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._renameSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Rename or move a file from one path to another. Synchronous variant of `IO.rename`.
-     * Rename or move a file from one path to another. Synchronous variant of `IO.rename`.
-     */
-    async renameSync(ioTransferRequest: IoTransferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._renameSyncRaw({ ioTransferRequest: ioTransferRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setModifiedTime without sending the request
-     */
-    protected async _setModifiedTimeRequestOpts(requestParameters: ApiIOAPISetModifiedTimeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioSetModifiedRequest'] == null) {
+    setModifiedTime(
+        ioSetModifiedRequest: IoSetModifiedRequest
+    ): OkResult {
+        if (ioSetModifiedRequest == null) {
             throw new runtime.RequiredError(
                 'ioSetModifiedRequest',
                 'Required parameter "ioSetModifiedRequest" was null or undefined when calling setModifiedTime().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.setModifiedTime`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioSetModifiedRequest: ioSetModifiedRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.setModifiedTime`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoSetModifiedRequestToJSON(requestParameters['ioSetModifiedRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
-     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
+     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.
+     * @summary Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.
+     * @param ioSetModifiedRequest 
      */
-    protected async _setModifiedTimeRaw(requestParameters: ApiIOAPISetModifiedTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._setModifiedTimeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
-     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now).
-     */
-    async setModifiedTime(ioSetModifiedRequest: IoSetModifiedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._setModifiedTimeRaw({ ioSetModifiedRequest: ioSetModifiedRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setModifiedTimeSync without sending the request
-     */
-    protected async _setModifiedTimeSyncRequestOpts(requestParameters: ApiIOAPISetModifiedTimeSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioSetModifiedRequest'] == null) {
+    setModifiedTimeSync(
+        ioSetModifiedRequest: IoSetModifiedRequest
+    ): OkResult {
+        if (ioSetModifiedRequest == null) {
             throw new runtime.RequiredError(
                 'ioSetModifiedRequest',
                 'Required parameter "ioSetModifiedRequest" was null or undefined when calling setModifiedTimeSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.setModifiedTimeSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioSetModifiedRequest: ioSetModifiedRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.setModifiedTimeSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoSetModifiedRequestToJSON(requestParameters['ioSetModifiedRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.
-     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.
+     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
+     * @summary Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
+     * @param pathRequest 
      */
-    protected async _setModifiedTimeSyncRaw(requestParameters: ApiIOAPISetModifiedTimeSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._setModifiedTimeSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.
-     * Set when a file was last modified, in milliseconds since the Unix epoch (default: now). Synchronous variant of `IO.setModifiedTime`.
-     */
-    async setModifiedTimeSync(ioSetModifiedRequest: IoSetModifiedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._setModifiedTimeSyncRaw({ ioSetModifiedRequest: ioSetModifiedRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for stat without sending the request
-     */
-    protected async _statRequestOpts(requestParameters: ApiIOAPIStatRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    stat(
+        pathRequest: PathRequest
+    ): IoStat {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling stat().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.stat`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.stat`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoStatFromJSON(response.json());
     }
 
     /**
-     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
-     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
+     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of `IO.stat`.
+     * @summary Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of `IO.stat`.
+     * @param pathRequest 
      */
-    protected async _statRaw(requestParameters: ApiIOAPIStatRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoStat>> {
-        const requestOptions = await this._statRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoStatFromJSON(jsonValue));
-    }
-
-    /**
-     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
-     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted.
-     */
-    async stat(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoStat> {
-        const response = await this._statRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for statSync without sending the request
-     */
-    protected async _statSyncRequestOpts(requestParameters: ApiIOAPIStatSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    statSync(
+        pathRequest: PathRequest
+    ): IoStat {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling statSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.statSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.statSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return IoStatFromJSON(response.json());
     }
 
     /**
-     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of `IO.stat`.
-     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of `IO.stat`.
+     * Return the temporary directory used by the active filesystem context.
+     * @summary Return the temporary directory used by the active filesystem context.
      */
-    protected async _statSyncRaw(requestParameters: ApiIOAPIStatSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoStat>> {
-        const requestOptions = await this._statSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoStatFromJSON(jsonValue));
-    }
-
-    /**
-     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of `IO.stat`.
-     * Return what a path is (file, directory or symbolic link), its size in bytes and its modified, created and accessed times in milliseconds since the Unix epoch. Times the file system does not record are omitted. Synchronous variant of `IO.stat`.
-     */
-    async statSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoStat> {
-        const response = await this._statSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for tempDir without sending the request
-     */
-    protected async _tempDirRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/IO.tempDir`;
-
-        return {
-            path: urlPath,
+    tempDir(
+        
+    ): StringResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.tempDir`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Return the temporary directory used by the active filesystem context.
-     * Return the temporary directory used by the active filesystem context.
+     * Return the temporary directory used by the active filesystem context. Synchronous variant of `IO.tempDir`.
+     * @summary Return the temporary directory used by the active filesystem context. Synchronous variant of `IO.tempDir`.
      */
-    protected async _tempDirRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._tempDirRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the temporary directory used by the active filesystem context.
-     * Return the temporary directory used by the active filesystem context.
-     */
-    async tempDir(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._tempDirRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for tempDirSync without sending the request
-     */
-    protected async _tempDirSyncRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/IO.tempDirSync`;
-
-        return {
-            path: urlPath,
+    tempDirSync(
+        
+    ): StringResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.tempDirSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Return the temporary directory used by the active filesystem context. Synchronous variant of `IO.tempDir`.
-     * Return the temporary directory used by the active filesystem context. Synchronous variant of `IO.tempDir`.
+     * Return a unique path inside the temporary directory (not created).
+     * @summary Return a unique path inside the temporary directory (not created).
+     * @param ioTempPathRequest 
      */
-    protected async _tempDirSyncRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._tempDirSyncRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the temporary directory used by the active filesystem context. Synchronous variant of `IO.tempDir`.
-     * Return the temporary directory used by the active filesystem context. Synchronous variant of `IO.tempDir`.
-     */
-    async tempDirSync(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._tempDirSyncRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for tempPath without sending the request
-     */
-    protected async _tempPathRequestOpts(requestParameters: ApiIOAPITempPathRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioTempPathRequest'] == null) {
+    tempPath(
+        ioTempPathRequest: IoTempPathRequest
+    ): StringResult {
+        if (ioTempPathRequest == null) {
             throw new runtime.RequiredError(
                 'ioTempPathRequest',
                 'Required parameter "ioTempPathRequest" was null or undefined when calling tempPath().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.tempPath`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioTempPathRequest: ioTempPathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.tempPath`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoTempPathRequestToJSON(requestParameters['ioTempPathRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Return a unique path inside the temporary directory (not created).
-     * Return a unique path inside the temporary directory (not created).
+     * Return a unique path inside the temporary directory (not created). Synchronous variant of `IO.tempPath`.
+     * @summary Return a unique path inside the temporary directory (not created). Synchronous variant of `IO.tempPath`.
+     * @param ioTempPathRequest 
      */
-    protected async _tempPathRaw(requestParameters: ApiIOAPITempPathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._tempPathRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return a unique path inside the temporary directory (not created).
-     * Return a unique path inside the temporary directory (not created).
-     */
-    async tempPath(ioTempPathRequest: IoTempPathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._tempPathRaw({ ioTempPathRequest: ioTempPathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for tempPathSync without sending the request
-     */
-    protected async _tempPathSyncRequestOpts(requestParameters: ApiIOAPITempPathSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioTempPathRequest'] == null) {
+    tempPathSync(
+        ioTempPathRequest: IoTempPathRequest
+    ): StringResult {
+        if (ioTempPathRequest == null) {
             throw new runtime.RequiredError(
                 'ioTempPathRequest',
                 'Required parameter "ioTempPathRequest" was null or undefined when calling tempPathSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.tempPathSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioTempPathRequest: ioTempPathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.tempPathSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoTempPathRequestToJSON(requestParameters['ioTempPathRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Return a unique path inside the temporary directory (not created). Synchronous variant of `IO.tempPath`.
-     * Return a unique path inside the temporary directory (not created). Synchronous variant of `IO.tempPath`.
+     * Create a file when it is missing, then set its modification time to now.
+     * @summary Create a file when it is missing, then set its modification time to now.
+     * @param pathRequest 
      */
-    protected async _tempPathSyncRaw(requestParameters: ApiIOAPITempPathSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._tempPathSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return a unique path inside the temporary directory (not created). Synchronous variant of `IO.tempPath`.
-     * Return a unique path inside the temporary directory (not created). Synchronous variant of `IO.tempPath`.
-     */
-    async tempPathSync(ioTempPathRequest: IoTempPathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._tempPathSyncRaw({ ioTempPathRequest: ioTempPathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for touch without sending the request
-     */
-    protected async _touchRequestOpts(requestParameters: ApiIOAPITouchRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    touch(
+        pathRequest: PathRequest
+    ): OkResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling touch().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.touch`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.touch`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Create a file when it is missing, then set its modification time to now.
-     * Create a file when it is missing, then set its modification time to now.
+     * Create a file when it is missing, then set its modification time to now. Synchronous variant of `IO.touch`.
+     * @summary Create a file when it is missing, then set its modification time to now. Synchronous variant of `IO.touch`.
+     * @param pathRequest 
      */
-    protected async _touchRaw(requestParameters: ApiIOAPITouchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._touchRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a file when it is missing, then set its modification time to now.
-     * Create a file when it is missing, then set its modification time to now.
-     */
-    async touch(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._touchRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for touchSync without sending the request
-     */
-    protected async _touchSyncRequestOpts(requestParameters: ApiIOAPITouchSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['pathRequest'] == null) {
+    touchSync(
+        pathRequest: PathRequest
+    ): OkResult {
+        if (pathRequest == null) {
             throw new runtime.RequiredError(
                 'pathRequest',
                 'Required parameter "pathRequest" was null or undefined when calling touchSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.touchSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { pathRequest: pathRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.touchSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: PathRequestToJSON(requestParameters['pathRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Create a file when it is missing, then set its modification time to now. Synchronous variant of `IO.touch`.
-     * Create a file when it is missing, then set its modification time to now. Synchronous variant of `IO.touch`.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
+     * @summary Write bytes to a file and return whether the content was written, the written content and resolved path.
+     * @param ioWriteRequest 
      */
-    protected async _touchSyncRaw(requestParameters: ApiIOAPITouchSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._touchSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a file when it is missing, then set its modification time to now. Synchronous variant of `IO.touch`.
-     * Create a file when it is missing, then set its modification time to now. Synchronous variant of `IO.touch`.
-     */
-    async touchSync(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._touchSyncRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for write without sending the request
-     */
-    protected async _writeRequestOpts(requestParameters: ApiIOAPIWriteRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteRequest'] == null) {
+    write(
+        ioWriteRequest: IoWriteRequest
+    ): IoWriteResult {
+        if (ioWriteRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteRequest',
                 'Required parameter "ioWriteRequest" was null or undefined when calling write().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.write`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteRequest: ioWriteRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.write`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteRequestToJSON(requestParameters['ioWriteRequest']),
-        };
+        });
+        return IoWriteResultFromJSON(response.json());
     }
 
     /**
-     * Write bytes to a file and return whether the content was written, the written content and resolved path.
-     * Write bytes to a file and return whether the content was written, the written content and resolved path.
+     * Write a binary payload to a file and return the written bytes\' write result.
+     * @summary Write a binary payload to a file and return the written bytes\' write result.
+     * @param ioWriteBlobRequest 
      */
-    protected async _writeRaw(requestParameters: ApiIOAPIWriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoWriteResult>> {
-        const requestOptions = await this._writeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoWriteResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write bytes to a file and return whether the content was written, the written content and resolved path.
-     * Write bytes to a file and return whether the content was written, the written content and resolved path.
-     */
-    async write(ioWriteRequest: IoWriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoWriteResult> {
-        const response = await this._writeRaw({ ioWriteRequest: ioWriteRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeBlob without sending the request
-     */
-    protected async _writeBlobRequestOpts(requestParameters: ApiIOAPIWriteBlobRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteBlobRequest'] == null) {
+    writeBlob(
+        ioWriteBlobRequest: IoWriteBlobRequest
+    ): IoWriteResult {
+        if (ioWriteBlobRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteBlobRequest',
                 'Required parameter "ioWriteBlobRequest" was null or undefined when calling writeBlob().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.writeBlob`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteBlobRequest: ioWriteBlobRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.writeBlob`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteBlobRequestToJSON(requestParameters['ioWriteBlobRequest']),
-        };
+        });
+        return IoWriteResultFromJSON(response.json());
     }
 
     /**
-     * Write a binary payload to a file and return the written bytes\' write result.
-     * Write a binary payload to a file and return the written bytes\' write result.
+     * Write a binary payload to a file and return the written bytes\' write result. Synchronous variant of `IO.writeBlob`.
+     * @summary Write a binary payload to a file and return the written bytes\' write result. Synchronous variant of `IO.writeBlob`.
+     * @param ioWriteBlobRequest 
      */
-    protected async _writeBlobRaw(requestParameters: ApiIOAPIWriteBlobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoWriteResult>> {
-        const requestOptions = await this._writeBlobRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoWriteResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write a binary payload to a file and return the written bytes\' write result.
-     * Write a binary payload to a file and return the written bytes\' write result.
-     */
-    async writeBlob(ioWriteBlobRequest: IoWriteBlobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoWriteResult> {
-        const response = await this._writeBlobRaw({ ioWriteBlobRequest: ioWriteBlobRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeBlobSync without sending the request
-     */
-    protected async _writeBlobSyncRequestOpts(requestParameters: ApiIOAPIWriteBlobSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteBlobRequest'] == null) {
+    writeBlobSync(
+        ioWriteBlobRequest: IoWriteBlobRequest
+    ): IoWriteResult {
+        if (ioWriteBlobRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteBlobRequest',
                 'Required parameter "ioWriteBlobRequest" was null or undefined when calling writeBlobSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.writeBlobSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteBlobRequest: ioWriteBlobRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.writeBlobSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteBlobRequestToJSON(requestParameters['ioWriteBlobRequest']),
-        };
+        });
+        return IoWriteResultFromJSON(response.json());
     }
 
     /**
-     * Write a binary payload to a file and return the written bytes\' write result. Synchronous variant of `IO.writeBlob`.
-     * Write a binary payload to a file and return the written bytes\' write result. Synchronous variant of `IO.writeBlob`.
+     * Write a byte buffer to a file and return the written buffer\'s write result.
+     * @summary Write a byte buffer to a file and return the written buffer\'s write result.
+     * @param ioWriteBufferRequest 
      */
-    protected async _writeBlobSyncRaw(requestParameters: ApiIOAPIWriteBlobSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoWriteResult>> {
-        const requestOptions = await this._writeBlobSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoWriteResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write a binary payload to a file and return the written bytes\' write result. Synchronous variant of `IO.writeBlob`.
-     * Write a binary payload to a file and return the written bytes\' write result. Synchronous variant of `IO.writeBlob`.
-     */
-    async writeBlobSync(ioWriteBlobRequest: IoWriteBlobRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoWriteResult> {
-        const response = await this._writeBlobSyncRaw({ ioWriteBlobRequest: ioWriteBlobRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeBuffer without sending the request
-     */
-    protected async _writeBufferRequestOpts(requestParameters: ApiIOAPIWriteBufferRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteBufferRequest'] == null) {
+    writeBuffer(
+        ioWriteBufferRequest: IoWriteBufferRequest
+    ): IoWriteResult {
+        if (ioWriteBufferRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteBufferRequest',
                 'Required parameter "ioWriteBufferRequest" was null or undefined when calling writeBuffer().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.writeBuffer`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteBufferRequest: ioWriteBufferRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.writeBuffer`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteBufferRequestToJSON(requestParameters['ioWriteBufferRequest']),
-        };
+        });
+        return IoWriteResultFromJSON(response.json());
     }
 
     /**
-     * Write a byte buffer to a file and return the written buffer\'s write result.
-     * Write a byte buffer to a file and return the written buffer\'s write result.
+     * Write a byte buffer to a file and return the written buffer\'s write result. Synchronous variant of `IO.writeBuffer`.
+     * @summary Write a byte buffer to a file and return the written buffer\'s write result. Synchronous variant of `IO.writeBuffer`.
+     * @param ioWriteBufferRequest 
      */
-    protected async _writeBufferRaw(requestParameters: ApiIOAPIWriteBufferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoWriteResult>> {
-        const requestOptions = await this._writeBufferRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoWriteResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write a byte buffer to a file and return the written buffer\'s write result.
-     * Write a byte buffer to a file and return the written buffer\'s write result.
-     */
-    async writeBuffer(ioWriteBufferRequest: IoWriteBufferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoWriteResult> {
-        const response = await this._writeBufferRaw({ ioWriteBufferRequest: ioWriteBufferRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeBufferSync without sending the request
-     */
-    protected async _writeBufferSyncRequestOpts(requestParameters: ApiIOAPIWriteBufferSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteBufferRequest'] == null) {
+    writeBufferSync(
+        ioWriteBufferRequest: IoWriteBufferRequest
+    ): IoWriteResult {
+        if (ioWriteBufferRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteBufferRequest',
                 'Required parameter "ioWriteBufferRequest" was null or undefined when calling writeBufferSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.writeBufferSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteBufferRequest: ioWriteBufferRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.writeBufferSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteBufferRequestToJSON(requestParameters['ioWriteBufferRequest']),
-        };
+        });
+        return IoWriteResultFromJSON(response.json());
     }
 
     /**
-     * Write a byte buffer to a file and return the written buffer\'s write result. Synchronous variant of `IO.writeBuffer`.
-     * Write a byte buffer to a file and return the written buffer\'s write result. Synchronous variant of `IO.writeBuffer`.
+     * Append a chunk of bytes to an open write stream.
+     * @summary Append a chunk of bytes to an open write stream.
+     * @param ioWriteStreamChunkRequest 
      */
-    protected async _writeBufferSyncRaw(requestParameters: ApiIOAPIWriteBufferSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoWriteResult>> {
-        const requestOptions = await this._writeBufferSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoWriteResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write a byte buffer to a file and return the written buffer\'s write result. Synchronous variant of `IO.writeBuffer`.
-     * Write a byte buffer to a file and return the written buffer\'s write result. Synchronous variant of `IO.writeBuffer`.
-     */
-    async writeBufferSync(ioWriteBufferRequest: IoWriteBufferRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoWriteResult> {
-        const response = await this._writeBufferSyncRaw({ ioWriteBufferRequest: ioWriteBufferRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeStreamChunk without sending the request
-     */
-    protected async _writeStreamChunkRequestOpts(requestParameters: ApiIOAPIWriteStreamChunkRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteStreamChunkRequest'] == null) {
+    writeStreamChunk(
+        ioWriteStreamChunkRequest: IoWriteStreamChunkRequest
+    ): OkResult {
+        if (ioWriteStreamChunkRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteStreamChunkRequest',
                 'Required parameter "ioWriteStreamChunkRequest" was null or undefined when calling writeStreamChunk().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.writeStreamChunk`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteStreamChunkRequest: ioWriteStreamChunkRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.writeStreamChunk`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteStreamChunkRequestToJSON(requestParameters['ioWriteStreamChunkRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Append a chunk of bytes to an open write stream.
-     * Append a chunk of bytes to an open write stream.
+     * Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writeStreamChunk`.
+     * @summary Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writeStreamChunk`.
+     * @param ioWriteStreamChunkRequest 
      */
-    protected async _writeStreamChunkRaw(requestParameters: ApiIOAPIWriteStreamChunkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._writeStreamChunkRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Append a chunk of bytes to an open write stream.
-     * Append a chunk of bytes to an open write stream.
-     */
-    async writeStreamChunk(ioWriteStreamChunkRequest: IoWriteStreamChunkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._writeStreamChunkRaw({ ioWriteStreamChunkRequest: ioWriteStreamChunkRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeStreamChunkSync without sending the request
-     */
-    protected async _writeStreamChunkSyncRequestOpts(requestParameters: ApiIOAPIWriteStreamChunkSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteStreamChunkRequest'] == null) {
+    writeStreamChunkSync(
+        ioWriteStreamChunkRequest: IoWriteStreamChunkRequest
+    ): OkResult {
+        if (ioWriteStreamChunkRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteStreamChunkRequest',
                 'Required parameter "ioWriteStreamChunkRequest" was null or undefined when calling writeStreamChunkSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.writeStreamChunkSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteStreamChunkRequest: ioWriteStreamChunkRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.writeStreamChunkSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteStreamChunkRequestToJSON(requestParameters['ioWriteStreamChunkRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writeStreamChunk`.
-     * Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writeStreamChunk`.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
+     * @summary Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
+     * @param ioWriteTextRequest 
      */
-    protected async _writeStreamChunkSyncRaw(requestParameters: ApiIOAPIWriteStreamChunkSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._writeStreamChunkSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writeStreamChunk`.
-     * Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writeStreamChunk`.
-     */
-    async writeStreamChunkSync(ioWriteStreamChunkRequest: IoWriteStreamChunkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._writeStreamChunkSyncRaw({ ioWriteStreamChunkRequest: ioWriteStreamChunkRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeString without sending the request
-     */
-    protected async _writeStringRequestOpts(requestParameters: ApiIOAPIWriteStringRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteTextRequest'] == null) {
+    writeString(
+        ioWriteTextRequest: IoWriteTextRequest
+    ): IoWriteTextResult {
+        if (ioWriteTextRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteTextRequest',
                 'Required parameter "ioWriteTextRequest" was null or undefined when calling writeString().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.writeString`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteTextRequest: ioWriteTextRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.writeString`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteTextRequestToJSON(requestParameters['ioWriteTextRequest']),
-        };
+        });
+        return IoWriteTextResultFromJSON(response.json());
     }
 
     /**
-     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
-     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.writeString`.
+     * @summary Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.writeString`.
+     * @param ioWriteTextRequest 
      */
-    protected async _writeStringRaw(requestParameters: ApiIOAPIWriteStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoWriteTextResult>> {
-        const requestOptions = await this._writeStringRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoWriteTextResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
-     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
-     */
-    async writeString(ioWriteTextRequest: IoWriteTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoWriteTextResult> {
-        const response = await this._writeStringRaw({ ioWriteTextRequest: ioWriteTextRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeStringSync without sending the request
-     */
-    protected async _writeStringSyncRequestOpts(requestParameters: ApiIOAPIWriteStringSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteTextRequest'] == null) {
+    writeStringSync(
+        ioWriteTextRequest: IoWriteTextRequest
+    ): IoWriteTextResult {
+        if (ioWriteTextRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteTextRequest',
                 'Required parameter "ioWriteTextRequest" was null or undefined when calling writeStringSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.writeStringSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteTextRequest: ioWriteTextRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.writeStringSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteTextRequestToJSON(requestParameters['ioWriteTextRequest']),
-        };
+        });
+        return IoWriteTextResultFromJSON(response.json());
     }
 
     /**
-     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.writeString`.
-     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.writeString`.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.write`.
+     * @summary Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.write`.
+     * @param ioWriteRequest 
      */
-    protected async _writeStringSyncRaw(requestParameters: ApiIOAPIWriteStringSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoWriteTextResult>> {
-        const requestOptions = await this._writeStringSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoWriteTextResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.writeString`.
-     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.writeString`.
-     */
-    async writeStringSync(ioWriteTextRequest: IoWriteTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoWriteTextResult> {
-        const response = await this._writeStringSyncRaw({ ioWriteTextRequest: ioWriteTextRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeSync without sending the request
-     */
-    protected async _writeSyncRequestOpts(requestParameters: ApiIOAPIWriteSyncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['ioWriteRequest'] == null) {
+    writeSync(
+        ioWriteRequest: IoWriteRequest
+    ): IoWriteResult {
+        if (ioWriteRequest == null) {
             throw new runtime.RequiredError(
                 'ioWriteRequest',
                 'Required parameter "ioWriteRequest" was null or undefined when calling writeSync().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/IO.writeSync`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { ioWriteRequest: ioWriteRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/IO.writeSync`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: IoWriteRequestToJSON(requestParameters['ioWriteRequest']),
-        };
-    }
-
-    /**
-     * Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.write`.
-     * Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.write`.
-     */
-    protected async _writeSyncRaw(requestParameters: ApiIOAPIWriteSyncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoWriteResult>> {
-        const requestOptions = await this._writeSyncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoWriteResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.write`.
-     * Write bytes to a file and return whether the content was written, the written content and resolved path. Synchronous variant of `IO.write`.
-     */
-    async writeSync(ioWriteRequest: IoWriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoWriteResult> {
-        const response = await this._writeSyncRaw({ ioWriteRequest: ioWriteRequest }, initOverrides);
-        return await response.value();
+        });
+        return IoWriteResultFromJSON(response.json());
     }
 
 }

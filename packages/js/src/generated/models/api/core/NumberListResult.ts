@@ -25,8 +25,9 @@ export interface NumberListResult {
     value: Array<number>;
 }
 
+
 /**
- * Check if a given object implements the NumberListResult interface.
+ * Type guard that checks whether `value` matches `NumberListResult`.
  */
 export function instanceOfNumberListResult(value: object): value is NumberListResult {
     if (!('value' in value) || value['value'] === undefined) return false;

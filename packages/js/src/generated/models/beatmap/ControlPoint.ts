@@ -79,8 +79,9 @@ export interface ControlPoint {
 
 
 
+
 /**
- * Check if a given object implements the ControlPoint interface.
+ * Type guard that checks whether `value` matches `ControlPoint`.
  */
 export function instanceOfControlPoint(value: object): value is ControlPoint {
     if (!('beatDuration' in value) || value['beatDuration'] === undefined) return false;

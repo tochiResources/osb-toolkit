@@ -45,8 +45,9 @@ export interface TextImage {
     width: number;
 }
 
+
 /**
- * Check if a given object implements the TextImage interface.
+ * Type guard that checks whether `value` matches `TextImage`.
  */
 export function instanceOfTextImage(value: object): value is TextImage {
     if (!('height' in value) || value['height'] === undefined) return false;

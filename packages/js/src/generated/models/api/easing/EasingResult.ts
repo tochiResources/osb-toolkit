@@ -25,8 +25,9 @@ export interface EasingResult {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the EasingResult interface.
+ * Type guard that checks whether `value` matches `EasingResult`.
  */
 export function instanceOfEasingResult(value: object): value is EasingResult {
     if (!('value' in value) || value['value'] === undefined) return false;

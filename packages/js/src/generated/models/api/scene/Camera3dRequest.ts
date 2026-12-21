@@ -33,8 +33,9 @@ export interface Camera3dRequest {
     camera: Camera3d;
 }
 
+
 /**
- * Check if a given object implements the Camera3dRequest interface.
+ * Type guard that checks whether `value` matches `Camera3dRequest`.
  */
 export function instanceOfCamera3dRequest(value: object): value is Camera3dRequest {
     if (!('camera' in value) || value['camera'] === undefined) return false;

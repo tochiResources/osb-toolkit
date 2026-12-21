@@ -41,8 +41,9 @@ export interface CommandLoopCreateRequest {
     startTime?: number | null;
 }
 
+
 /**
- * Check if a given object implements the CommandLoopCreateRequest interface.
+ * Type guard that checks whether `value` matches `CommandLoopCreateRequest`.
  */
 export function instanceOfCommandLoopCreateRequest(value: object): value is CommandLoopCreateRequest {
     if (!('count' in value) || value['count'] === undefined) return false;

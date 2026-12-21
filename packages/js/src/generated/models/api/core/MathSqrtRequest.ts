@@ -25,8 +25,9 @@ export interface MathSqrtRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathSqrtRequest interface.
+ * Type guard that checks whether `value` matches `MathSqrtRequest`.
  */
 export function instanceOfMathSqrtRequest(value: object): value is MathSqrtRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

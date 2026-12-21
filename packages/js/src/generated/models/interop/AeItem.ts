@@ -145,8 +145,9 @@ export interface AeItem {
 
 
 
+
 /**
- * Check if a given object implements the AeItem interface.
+ * Type guard that checks whether `value` matches `AeItem`.
  */
 export function instanceOfAeItem(value: object): value is AeItem {
     if (!('id' in value) || value['id'] === undefined) return false;

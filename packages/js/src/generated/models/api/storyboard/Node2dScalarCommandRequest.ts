@@ -60,8 +60,9 @@ export interface Node2dScalarCommandRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the Node2dScalarCommandRequest interface.
+ * Type guard that checks whether `value` matches `Node2dScalarCommandRequest`.
  */
 export function instanceOfNode2dScalarCommandRequest(value: object): value is Node2dScalarCommandRequest {
     if (!('start' in value) || value['start'] === undefined) return false;

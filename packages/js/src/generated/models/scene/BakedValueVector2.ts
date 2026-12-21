@@ -45,13 +45,14 @@ export const BakedValueVector2KindEnum = {
     Vector2: 'vector2',
 } as const;
 /**
- * The `BakedValueVector2KindEnum` string enum alias.
+ * The `BakedValueVector2KindEnum` enum values.
  */
 export type BakedValueVector2KindEnum = typeof BakedValueVector2KindEnum[keyof typeof BakedValueVector2KindEnum];
 
 
+
 /**
- * Check if a given object implements the BakedValueVector2 interface.
+ * Type guard that checks whether `value` matches `BakedValueVector2`.
  */
 export function instanceOfBakedValueVector2(value: object): value is BakedValueVector2 {
     if (!('kind' in value) || value['kind'] === undefined) return false;

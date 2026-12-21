@@ -32,7 +32,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL hue rotated
      */
-    static async adjustHue(color: Color4, degrees: number): Promise<Color4>;
+    static adjustHue(color: Color4, degrees: number): Color4;
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
@@ -40,7 +40,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL hue rotated
      */
-    static async adjustHue(options: ColorAdjustHueOptions): Promise<Color4>;
+    static adjustHue(options: ColorAdjustHueOptions): Color4;
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
@@ -48,7 +48,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL hue rotated
      */
-    static async adjustHue(...args: unknown[]): Promise<Color4> {
+    static adjustHue(...args: unknown[]): Color4 {
         const options: ColorAdjustHueOptions =
             args.length === 1 && isColorAdjustHueOptions(args[0])
             ? args[0]
@@ -57,7 +57,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`adjustHue: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).adjustHue(options)).value;
+        return new ColorAPI(this.configuration).adjustHue(options).value;
     }
 
     /**
@@ -68,7 +68,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(color: Color4, op: ColorApplyOp): Promise<Color4>;
+    static apply(color: Color4, op: ColorApplyOp): Color4;
     /**
      * Apply a named color operation to a single color.
      *
@@ -78,7 +78,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(color: Color4, op: ColorApplyOp, options?: Omit<ColorApplyOptions, 'color' | 'op'>): Promise<Color4>;
+    static apply(color: Color4, op: ColorApplyOp, options?: Omit<ColorApplyOptions, 'color' | 'op'>): Color4;
     /**
      * Apply a named color operation to a single color.
      *
@@ -86,7 +86,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(options: ColorApplyOptions): Promise<Color4>;
+    static apply(options: ColorApplyOptions): Color4;
     /**
      * Apply a named color operation to a single color.
      *
@@ -94,7 +94,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(...args: unknown[]): Promise<Color4> {
+    static apply(...args: unknown[]): Color4 {
         const options: ColorApplyOptions =
             args.length === 1 && isColorApplyOptions(args[0])
             ? args[0]
@@ -105,7 +105,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`apply: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).apply(options)).value;
+        return new ColorAPI(this.configuration).apply(options).value;
     }
 
     /**
@@ -116,7 +116,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(channel: Channel2d, op: ColorApplyOp): Promise<Channel2d>;
+    static applyChannel(channel: Channel2d, op: ColorApplyOp): Channel2d;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -126,7 +126,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(channel: Channel2d, op: ColorApplyOp, options?: Omit<ColorApplyChannelOptions, 'channel' | 'op'>): Promise<Channel2d>;
+    static applyChannel(channel: Channel2d, op: ColorApplyOp, options?: Omit<ColorApplyChannelOptions, 'channel' | 'op'>): Channel2d;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -134,7 +134,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(options: ColorApplyChannelOptions): Promise<Channel2d>;
+    static applyChannel(options: ColorApplyChannelOptions): Channel2d;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -142,7 +142,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(...args: unknown[]): Promise<Channel2d> {
+    static applyChannel(...args: unknown[]): Channel2d {
         const options: ColorApplyChannelOptions =
             args.length === 1 && isColorApplyChannelOptions(args[0])
             ? args[0]
@@ -153,7 +153,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`applyChannel: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).applyChannel(options)).value;
+        return new ColorAPI(this.configuration).applyChannel(options).value;
     }
 
     /**
@@ -163,7 +163,7 @@ export abstract class Color {
      *
      * @returns The color, color channel, or component tuple returned by the invoked color helper
      */
-    static async call(name: string): Promise<unknown>;
+    static call(name: string): unknown;
     /**
      * Dispatch a raw color helper by name.
      *
@@ -172,7 +172,7 @@ export abstract class Color {
      *
      * @returns The color, color channel, or component tuple returned by the invoked color helper
      */
-    static async call(name: string, input: unknown): Promise<unknown>;
+    static call(name: string, input: unknown): unknown;
     /**
      * Dispatch a raw color helper by name.
      *
@@ -180,7 +180,7 @@ export abstract class Color {
      *
      * @returns The color, color channel, or component tuple returned by the invoked color helper
      */
-    static async call(options: HelperOptions): Promise<unknown>;
+    static call(options: HelperOptions): unknown;
     /**
      * Dispatch a raw color helper by name.
      *
@@ -188,7 +188,7 @@ export abstract class Color {
      *
      * @returns The color, color channel, or component tuple returned by the invoked color helper
      */
-    static async call(...args: unknown[]): Promise<unknown> {
+    static call(...args: unknown[]): unknown {
         const options: HelperOptions =
             args.length === 1 && isHelperOptions(args[0])
             ? args[0]
@@ -199,7 +199,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).call(options)).value;
+        return new ColorAPI(this.configuration).call(options).value;
     }
 
     /**
@@ -209,7 +209,7 @@ export abstract class Color {
      *
      * @returns The complementary color, 180 degrees around the hue wheel
      */
-    static async complement(color: Color4): Promise<Color4>;
+    static complement(color: Color4): Color4;
     /**
      * Return the color with its HSL hue rotated by 180 degrees.
      *
@@ -217,7 +217,7 @@ export abstract class Color {
      *
      * @returns The complementary color, 180 degrees around the hue wheel
      */
-    static async complement(options: ColorComplementOptions): Promise<Color4>;
+    static complement(options: ColorComplementOptions): Color4;
     /**
      * Return the color with its HSL hue rotated by 180 degrees.
      *
@@ -225,7 +225,7 @@ export abstract class Color {
      *
      * @returns The complementary color, 180 degrees around the hue wheel
      */
-    static async complement(...args: unknown[]): Promise<Color4> {
+    static complement(...args: unknown[]): Color4 {
         const options: ColorComplementOptions =
             args.length === 1 && isColorComplementOptions(args[0])
             ? args[0]
@@ -234,7 +234,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`complement: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).complement(options)).value;
+        return new ColorAPI(this.configuration).complement(options).value;
     }
 
     /**
@@ -245,7 +245,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL lightness reduced
      */
-    static async darken(color: Color4, amount: number): Promise<Color4>;
+    static darken(color: Color4, amount: number): Color4;
     /**
      * Reduce a color's HSL lightness by the given amount.
      *
@@ -253,7 +253,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL lightness reduced
      */
-    static async darken(options: ColorDarkenOptions): Promise<Color4>;
+    static darken(options: ColorDarkenOptions): Color4;
     /**
      * Reduce a color's HSL lightness by the given amount.
      *
@@ -261,7 +261,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL lightness reduced
      */
-    static async darken(...args: unknown[]): Promise<Color4> {
+    static darken(...args: unknown[]): Color4 {
         const options: ColorDarkenOptions =
             args.length === 1 && isColorDarkenOptions(args[0])
             ? args[0]
@@ -270,7 +270,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`darken: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).darken(options)).value;
+        return new ColorAPI(this.configuration).darken(options).value;
     }
 
     /**
@@ -281,7 +281,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL saturation reduced
      */
-    static async desaturate(color: Color4, amount: number): Promise<Color4>;
+    static desaturate(color: Color4, amount: number): Color4;
     /**
      * Reduce a color's HSL saturation by the given amount.
      *
@@ -289,7 +289,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL saturation reduced
      */
-    static async desaturate(options: ColorDesaturateOptions): Promise<Color4>;
+    static desaturate(options: ColorDesaturateOptions): Color4;
     /**
      * Reduce a color's HSL saturation by the given amount.
      *
@@ -297,7 +297,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL saturation reduced
      */
-    static async desaturate(...args: unknown[]): Promise<Color4> {
+    static desaturate(...args: unknown[]): Color4 {
         const options: ColorDesaturateOptions =
             args.length === 1 && isColorDesaturateOptions(args[0])
             ? args[0]
@@ -306,7 +306,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`desaturate: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).desaturate(options)).value;
+        return new ColorAPI(this.configuration).desaturate(options).value;
     }
 
     /**
@@ -317,7 +317,7 @@ export abstract class Color {
      *
      * @returns The color with alpha set to the requested value
      */
-    static async fade(color: Color4, alpha: number): Promise<Color4>;
+    static fade(color: Color4, alpha: number): Color4;
     /**
      * Set a color's alpha channel to the given alpha value.
      *
@@ -325,7 +325,7 @@ export abstract class Color {
      *
      * @returns The color with alpha set to the requested value
      */
-    static async fade(options: ColorFadeOptions): Promise<Color4>;
+    static fade(options: ColorFadeOptions): Color4;
     /**
      * Set a color's alpha channel to the given alpha value.
      *
@@ -333,7 +333,7 @@ export abstract class Color {
      *
      * @returns The color with alpha set to the requested value
      */
-    static async fade(...args: unknown[]): Promise<Color4> {
+    static fade(...args: unknown[]): Color4 {
         const options: ColorFadeOptions =
             args.length === 1 && isColorFadeOptions(args[0])
             ? args[0]
@@ -342,7 +342,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`fade: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).fade(options)).value;
+        return new ColorAPI(this.configuration).fade(options).value;
     }
 
     /**
@@ -353,7 +353,7 @@ export abstract class Color {
      *
      * @returns The color with raised alpha
      */
-    static async fadeIn(color: Color4, amount: number): Promise<Color4>;
+    static fadeIn(color: Color4, amount: number): Color4;
     /**
      * Raise a color's alpha channel by the given amount.
      *
@@ -361,7 +361,7 @@ export abstract class Color {
      *
      * @returns The color with raised alpha
      */
-    static async fadeIn(options: ColorFadeInOptions): Promise<Color4>;
+    static fadeIn(options: ColorFadeInOptions): Color4;
     /**
      * Raise a color's alpha channel by the given amount.
      *
@@ -369,7 +369,7 @@ export abstract class Color {
      *
      * @returns The color with raised alpha
      */
-    static async fadeIn(...args: unknown[]): Promise<Color4> {
+    static fadeIn(...args: unknown[]): Color4 {
         const options: ColorFadeInOptions =
             args.length === 1 && isColorFadeInOptions(args[0])
             ? args[0]
@@ -378,7 +378,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`fadeIn: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).fadeIn(options)).value;
+        return new ColorAPI(this.configuration).fadeIn(options).value;
     }
 
     /**
@@ -389,7 +389,7 @@ export abstract class Color {
      *
      * @returns The color with lowered alpha
      */
-    static async fadeOut(color: Color4, amount: number): Promise<Color4>;
+    static fadeOut(color: Color4, amount: number): Color4;
     /**
      * Lower a color's alpha channel by the given amount.
      *
@@ -397,7 +397,7 @@ export abstract class Color {
      *
      * @returns The color with lowered alpha
      */
-    static async fadeOut(options: ColorFadeOutOptions): Promise<Color4>;
+    static fadeOut(options: ColorFadeOutOptions): Color4;
     /**
      * Lower a color's alpha channel by the given amount.
      *
@@ -405,7 +405,7 @@ export abstract class Color {
      *
      * @returns The color with lowered alpha
      */
-    static async fadeOut(...args: unknown[]): Promise<Color4> {
+    static fadeOut(...args: unknown[]): Color4 {
         const options: ColorFadeOutOptions =
             args.length === 1 && isColorFadeOutOptions(args[0])
             ? args[0]
@@ -414,7 +414,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`fadeOut: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).fadeOut(options)).value;
+        return new ColorAPI(this.configuration).fadeOut(options).value;
     }
 
     /**
@@ -427,7 +427,7 @@ export abstract class Color {
      *
      * @returns Build a color from hue/saturation/brightness/alpha components.
      */
-    static async fromHsb(hue: number, saturation: number, brightness: number, alpha: number): Promise<Color4>;
+    static fromHsb(hue: number, saturation: number, brightness: number, alpha: number): Color4;
     /**
      * Build a color from hue/saturation/brightness/alpha components.
      *
@@ -435,7 +435,7 @@ export abstract class Color {
      *
      * @returns Build a color from hue/saturation/brightness/alpha components.
      */
-    static async fromHsb(options: ColorFromHsbOptions): Promise<Color4>;
+    static fromHsb(options: ColorFromHsbOptions): Color4;
     /**
      * Build a color from hue/saturation/brightness/alpha components.
      *
@@ -443,7 +443,7 @@ export abstract class Color {
      *
      * @returns Build a color from hue/saturation/brightness/alpha components.
      */
-    static async fromHsb(...args: unknown[]): Promise<Color4> {
+    static fromHsb(...args: unknown[]): Color4 {
         const options: ColorFromHsbOptions =
             args.length === 1 && isColorFromHsbOptions(args[0])
             ? args[0]
@@ -452,7 +452,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`fromHsb: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).fromHsb(options)).value;
+        return new ColorAPI(this.configuration).fromHsb(options).value;
     }
 
     /**
@@ -462,7 +462,7 @@ export abstract class Color {
      *
      * @returns Build a color from an HSL vector `[h, s, l, a]`.
      */
-    static async fromHsl(hsl: Vector4): Promise<Color4>;
+    static fromHsl(hsl: Vector4): Color4;
     /**
      * Build a color from an HSL vector `[h, s, l, a]`.
      *
@@ -470,7 +470,7 @@ export abstract class Color {
      *
      * @returns Build a color from an HSL vector `[h, s, l, a]`.
      */
-    static async fromHsl(options: ColorFromHslOptions): Promise<Color4>;
+    static fromHsl(options: ColorFromHslOptions): Color4;
     /**
      * Build a color from an HSL vector `[h, s, l, a]`.
      *
@@ -478,7 +478,7 @@ export abstract class Color {
      *
      * @returns Build a color from an HSL vector `[h, s, l, a]`.
      */
-    static async fromHsl(...args: unknown[]): Promise<Color4> {
+    static fromHsl(...args: unknown[]): Color4 {
         const options: ColorFromHslOptions =
             args.length === 1 && isColorFromHslOptions(args[0])
             ? args[0]
@@ -487,7 +487,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`fromHsl: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).fromHsl(options)).value;
+        return new ColorAPI(this.configuration).fromHsl(options).value;
     }
 
     /**
@@ -497,7 +497,7 @@ export abstract class Color {
      *
      * @returns The color converted from the requested color space
      */
-    static async fromSpace(value: Vector4): Promise<Color4>;
+    static fromSpace(value: Vector4): Color4;
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
@@ -506,7 +506,7 @@ export abstract class Color {
      *
      * @returns The color converted from the requested color space
      */
-    static async fromSpace(value: Vector4, options?: Omit<ColorFromSpaceOptions, 'value'>): Promise<Color4>;
+    static fromSpace(value: Vector4, options?: Omit<ColorFromSpaceOptions, 'value'>): Color4;
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
@@ -514,7 +514,7 @@ export abstract class Color {
      *
      * @returns The color converted from the requested color space
      */
-    static async fromSpace(options: ColorFromSpaceOptions): Promise<Color4>;
+    static fromSpace(options: ColorFromSpaceOptions): Color4;
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
@@ -522,7 +522,7 @@ export abstract class Color {
      *
      * @returns The color converted from the requested color space
      */
-    static async fromSpace(...args: unknown[]): Promise<Color4> {
+    static fromSpace(...args: unknown[]): Color4 {
         const options: ColorFromSpaceOptions =
             args.length === 1 && isColorFromSpaceOptions(args[0])
             ? args[0]
@@ -533,7 +533,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`fromSpace: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).fromSpace(options)).value;
+        return new ColorAPI(this.configuration).fromSpace(options).value;
     }
 
     /**
@@ -544,7 +544,7 @@ export abstract class Color {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    static async gradient(stops: ColorStop[], t: number): Promise<Color4>;
+    static gradient(stops: ColorStop[], t: number): Color4;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
@@ -554,7 +554,7 @@ export abstract class Color {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    static async gradient(stops: ColorStop[], t: number, options?: Omit<ColorGradientOptions, 'stops' | 't'>): Promise<Color4>;
+    static gradient(stops: ColorStop[], t: number, options?: Omit<ColorGradientOptions, 'stops' | 't'>): Color4;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
@@ -562,7 +562,7 @@ export abstract class Color {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    static async gradient(options: ColorGradientOptions): Promise<Color4>;
+    static gradient(options: ColorGradientOptions): Color4;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
@@ -570,7 +570,7 @@ export abstract class Color {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    static async gradient(...args: unknown[]): Promise<Color4> {
+    static gradient(...args: unknown[]): Color4 {
         const options: ColorGradientOptions =
             args.length === 1 && isColorGradientOptions(args[0])
             ? args[0]
@@ -581,7 +581,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`gradient: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).gradient(options)).value;
+        return new ColorAPI(this.configuration).gradient(options).value;
     }
 
     /**
@@ -591,7 +591,7 @@ export abstract class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(stops: ColorStop[]): Promise<Channel2d>;
+    static gradientChannel(stops: ColorStop[]): Channel2d;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -600,7 +600,7 @@ export abstract class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(stops: ColorStop[], options?: Omit<ColorGradientChannelOptions, 'stops'>): Promise<Channel2d>;
+    static gradientChannel(stops: ColorStop[], options?: Omit<ColorGradientChannelOptions, 'stops'>): Channel2d;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -608,7 +608,7 @@ export abstract class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(options: ColorGradientChannelOptions): Promise<Channel2d>;
+    static gradientChannel(options: ColorGradientChannelOptions): Channel2d;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -616,7 +616,7 @@ export abstract class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(...args: unknown[]): Promise<Channel2d> {
+    static gradientChannel(...args: unknown[]): Channel2d {
         const options: ColorGradientChannelOptions =
             args.length === 1 && isColorGradientChannelOptions(args[0])
             ? args[0]
@@ -627,7 +627,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`gradientChannel: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).gradientChannel(options)).value;
+        return new ColorAPI(this.configuration).gradientChannel(options).value;
     }
 
     /**
@@ -637,7 +637,7 @@ export abstract class Color {
      *
      * @returns The color with HSL saturation removed
      */
-    static async grayscale(color: Color4): Promise<Color4>;
+    static grayscale(color: Color4): Color4;
     /**
      * Drop HSL saturation to zero while preserving lightness and alpha.
      *
@@ -645,7 +645,7 @@ export abstract class Color {
      *
      * @returns The color with HSL saturation removed
      */
-    static async grayscale(options: ColorGrayscaleOptions): Promise<Color4>;
+    static grayscale(options: ColorGrayscaleOptions): Color4;
     /**
      * Drop HSL saturation to zero while preserving lightness and alpha.
      *
@@ -653,7 +653,7 @@ export abstract class Color {
      *
      * @returns The color with HSL saturation removed
      */
-    static async grayscale(...args: unknown[]): Promise<Color4> {
+    static grayscale(...args: unknown[]): Color4 {
         const options: ColorGrayscaleOptions =
             args.length === 1 && isColorGrayscaleOptions(args[0])
             ? args[0]
@@ -662,7 +662,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`grayscale: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).grayscale(options)).value;
+        return new ColorAPI(this.configuration).grayscale(options).value;
     }
 
     /**
@@ -672,7 +672,7 @@ export abstract class Color {
      *
      * @returns The color with RGB channels inverted
      */
-    static async invert(color: Color4): Promise<Color4>;
+    static invert(color: Color4): Color4;
     /**
      * Invert RGB channels while keeping alpha unchanged.
      *
@@ -680,7 +680,7 @@ export abstract class Color {
      *
      * @returns The color with RGB channels inverted
      */
-    static async invert(options: ColorInvertOptions): Promise<Color4>;
+    static invert(options: ColorInvertOptions): Color4;
     /**
      * Invert RGB channels while keeping alpha unchanged.
      *
@@ -688,7 +688,7 @@ export abstract class Color {
      *
      * @returns The color with RGB channels inverted
      */
-    static async invert(...args: unknown[]): Promise<Color4> {
+    static invert(...args: unknown[]): Color4 {
         const options: ColorInvertOptions =
             args.length === 1 && isColorInvertOptions(args[0])
             ? args[0]
@@ -697,7 +697,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`invert: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).invert(options)).value;
+        return new ColorAPI(this.configuration).invert(options).value;
     }
 
     /**
@@ -709,7 +709,7 @@ export abstract class Color {
      *
      * @returns Linearly interpolate between two colors.
      */
-    static async lerp(a: Color4, b: Color4, t: number): Promise<Color4>;
+    static lerp(a: Color4, b: Color4, t: number): Color4;
     /**
      * Linearly interpolate between two colors.
      *
@@ -717,7 +717,7 @@ export abstract class Color {
      *
      * @returns Linearly interpolate between two colors.
      */
-    static async lerp(options: ColorLerpOptions): Promise<Color4>;
+    static lerp(options: ColorLerpOptions): Color4;
     /**
      * Linearly interpolate between two colors.
      *
@@ -725,7 +725,7 @@ export abstract class Color {
      *
      * @returns Linearly interpolate between two colors.
      */
-    static async lerp(...args: unknown[]): Promise<Color4> {
+    static lerp(...args: unknown[]): Color4 {
         const options: ColorLerpOptions =
             args.length === 1 && isColorLerpOptions(args[0])
             ? args[0]
@@ -734,7 +734,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`lerp: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).lerp(options)).value;
+        return new ColorAPI(this.configuration).lerp(options).value;
     }
 
     /**
@@ -745,7 +745,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL lightness raised
      */
-    static async lighten(color: Color4, amount: number): Promise<Color4>;
+    static lighten(color: Color4, amount: number): Color4;
     /**
      * Raise a color's HSL lightness by the given amount.
      *
@@ -753,7 +753,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL lightness raised
      */
-    static async lighten(options: ColorLightenOptions): Promise<Color4>;
+    static lighten(options: ColorLightenOptions): Color4;
     /**
      * Raise a color's HSL lightness by the given amount.
      *
@@ -761,7 +761,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL lightness raised
      */
-    static async lighten(...args: unknown[]): Promise<Color4> {
+    static lighten(...args: unknown[]): Color4 {
         const options: ColorLightenOptions =
             args.length === 1 && isColorLightenOptions(args[0])
             ? args[0]
@@ -770,7 +770,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`lighten: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).lighten(options)).value;
+        return new ColorAPI(this.configuration).lighten(options).value;
     }
 
     /**
@@ -781,7 +781,7 @@ export abstract class Color {
      *
      * @returns The blended color
      */
-    static async mix(color: Color4, other: Color4): Promise<Color4>;
+    static mix(color: Color4, other: Color4): Color4;
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      *
@@ -791,7 +791,7 @@ export abstract class Color {
      *
      * @returns The blended color
      */
-    static async mix(color: Color4, other: Color4, options?: Omit<ColorMixOptions, 'color' | 'other'>): Promise<Color4>;
+    static mix(color: Color4, other: Color4, options?: Omit<ColorMixOptions, 'color' | 'other'>): Color4;
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      *
@@ -799,7 +799,7 @@ export abstract class Color {
      *
      * @returns The blended color
      */
-    static async mix(options: ColorMixOptions): Promise<Color4>;
+    static mix(options: ColorMixOptions): Color4;
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      *
@@ -807,7 +807,7 @@ export abstract class Color {
      *
      * @returns The blended color
      */
-    static async mix(...args: unknown[]): Promise<Color4> {
+    static mix(...args: unknown[]): Color4 {
         const options: ColorMixOptions =
             args.length === 1 && isColorMixOptions(args[0])
             ? args[0]
@@ -818,7 +818,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`mix: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).mix(options)).value;
+        return new ColorAPI(this.configuration).mix(options).value;
     }
 
     /**
@@ -829,7 +829,7 @@ export abstract class Color {
      *
      * @returns Multiply a color RGB channels by a factor, preserving alpha.
      */
-    static async multiplyRgb(color: Color4, factor: number): Promise<Color4>;
+    static multiplyRgb(color: Color4, factor: number): Color4;
     /**
      * Multiply a color RGB channels by a factor, preserving alpha.
      *
@@ -837,7 +837,7 @@ export abstract class Color {
      *
      * @returns Multiply a color RGB channels by a factor, preserving alpha.
      */
-    static async multiplyRgb(options: ColorMultiplyRgbOptions): Promise<Color4>;
+    static multiplyRgb(options: ColorMultiplyRgbOptions): Color4;
     /**
      * Multiply a color RGB channels by a factor, preserving alpha.
      *
@@ -845,7 +845,7 @@ export abstract class Color {
      *
      * @returns Multiply a color RGB channels by a factor, preserving alpha.
      */
-    static async multiplyRgb(...args: unknown[]): Promise<Color4> {
+    static multiplyRgb(...args: unknown[]): Color4 {
         const options: ColorMultiplyRgbOptions =
             args.length === 1 && isColorMultiplyRgbOptions(args[0])
             ? args[0]
@@ -854,7 +854,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`multiplyRgb: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).multiplyRgb(options)).value;
+        return new ColorAPI(this.configuration).multiplyRgb(options).value;
     }
 
     /**
@@ -864,7 +864,7 @@ export abstract class Color {
      *
      * @returns Return a named color from the OpenTK palette.
      */
-    static async named(name: ColorName): Promise<Color4>;
+    static named(name: ColorName): Color4;
     /**
      * Return a named color from the OpenTK palette.
      *
@@ -872,7 +872,7 @@ export abstract class Color {
      *
      * @returns Return a named color from the OpenTK palette.
      */
-    static async named(options: ColorNamedOptions): Promise<Color4>;
+    static named(options: ColorNamedOptions): Color4;
     /**
      * Return a named color from the OpenTK palette.
      *
@@ -880,7 +880,7 @@ export abstract class Color {
      *
      * @returns Return a named color from the OpenTK palette.
      */
-    static async named(...args: unknown[]): Promise<Color4> {
+    static named(...args: unknown[]): Color4 {
         const options: ColorNamedOptions =
             args.length === 1 && isColorNamedOptions(args[0])
             ? args[0]
@@ -889,7 +889,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`named: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).named(options)).value;
+        return new ColorAPI(this.configuration).named(options).value;
     }
 
     /**
@@ -900,7 +900,7 @@ export abstract class Color {
      *
      * @returns The color with the component delta applied
      */
-    static async offset(color: Color4, delta: Vector4): Promise<Color4>;
+    static offset(color: Color4, delta: Vector4): Color4;
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
@@ -910,7 +910,7 @@ export abstract class Color {
      *
      * @returns The color with the component delta applied
      */
-    static async offset(color: Color4, delta: Vector4, options?: Omit<ColorOffsetOptions, 'color' | 'delta'>): Promise<Color4>;
+    static offset(color: Color4, delta: Vector4, options?: Omit<ColorOffsetOptions, 'color' | 'delta'>): Color4;
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
@@ -918,7 +918,7 @@ export abstract class Color {
      *
      * @returns The color with the component delta applied
      */
-    static async offset(options: ColorOffsetOptions): Promise<Color4>;
+    static offset(options: ColorOffsetOptions): Color4;
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
@@ -926,7 +926,7 @@ export abstract class Color {
      *
      * @returns The color with the component delta applied
      */
-    static async offset(...args: unknown[]): Promise<Color4> {
+    static offset(...args: unknown[]): Color4 {
         const options: ColorOffsetOptions =
             args.length === 1 && isColorOffsetOptions(args[0])
             ? args[0]
@@ -937,7 +937,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`offset: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).offset(options)).value;
+        return new ColorAPI(this.configuration).offset(options).value;
     }
 
     /**
@@ -948,7 +948,7 @@ export abstract class Color {
      *
      * @returns The color channel with the delta applied to every keyframe
      */
-    static async offsetChannel(channel: Channel2d, delta: Vector4): Promise<Channel2d>;
+    static offsetChannel(channel: Channel2d, delta: Vector4): Channel2d;
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      *
@@ -958,7 +958,7 @@ export abstract class Color {
      *
      * @returns The color channel with the delta applied to every keyframe
      */
-    static async offsetChannel(channel: Channel2d, delta: Vector4, options?: Omit<ColorOffsetChannelOptions, 'channel' | 'delta'>): Promise<Channel2d>;
+    static offsetChannel(channel: Channel2d, delta: Vector4, options?: Omit<ColorOffsetChannelOptions, 'channel' | 'delta'>): Channel2d;
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      *
@@ -966,7 +966,7 @@ export abstract class Color {
      *
      * @returns The color channel with the delta applied to every keyframe
      */
-    static async offsetChannel(options: ColorOffsetChannelOptions): Promise<Channel2d>;
+    static offsetChannel(options: ColorOffsetChannelOptions): Channel2d;
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      *
@@ -974,7 +974,7 @@ export abstract class Color {
      *
      * @returns The color channel with the delta applied to every keyframe
      */
-    static async offsetChannel(...args: unknown[]): Promise<Channel2d> {
+    static offsetChannel(...args: unknown[]): Channel2d {
         const options: ColorOffsetChannelOptions =
             args.length === 1 && isColorOffsetChannelOptions(args[0])
             ? args[0]
@@ -985,7 +985,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`offsetChannel: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).offsetChannel(options)).value;
+        return new ColorAPI(this.configuration).offsetChannel(options).value;
     }
 
     /**
@@ -996,7 +996,7 @@ export abstract class Color {
      *
      * @returns The color with increased alpha
      */
-    static async opacify(color: Color4, amount: number): Promise<Color4>;
+    static opacify(color: Color4, amount: number): Color4;
     /**
      * Increase a color's alpha channel by the given amount.
      *
@@ -1004,7 +1004,7 @@ export abstract class Color {
      *
      * @returns The color with increased alpha
      */
-    static async opacify(options: ColorOpacifyOptions): Promise<Color4>;
+    static opacify(options: ColorOpacifyOptions): Color4;
     /**
      * Increase a color's alpha channel by the given amount.
      *
@@ -1012,7 +1012,7 @@ export abstract class Color {
      *
      * @returns The color with increased alpha
      */
-    static async opacify(...args: unknown[]): Promise<Color4> {
+    static opacify(...args: unknown[]): Color4 {
         const options: ColorOpacifyOptions =
             args.length === 1 && isColorOpacifyOptions(args[0])
             ? args[0]
@@ -1021,7 +1021,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`opacify: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).opacify(options)).value;
+        return new ColorAPI(this.configuration).opacify(options).value;
     }
 
     /**
@@ -1031,7 +1031,7 @@ export abstract class Color {
      *
      * @returns The color with seeded jitter applied
      */
-    static async randomize(color: Color4): Promise<Color4>;
+    static randomize(color: Color4): Color4;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1040,7 +1040,7 @@ export abstract class Color {
      *
      * @returns The color with seeded jitter applied
      */
-    static async randomize(color: Color4, options?: Omit<ColorRandomizeOptions, 'color'>): Promise<Color4>;
+    static randomize(color: Color4, options?: Omit<ColorRandomizeOptions, 'color'>): Color4;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1048,7 +1048,7 @@ export abstract class Color {
      *
      * @returns The color with seeded jitter applied
      */
-    static async randomize(options: ColorRandomizeOptions): Promise<Color4>;
+    static randomize(options: ColorRandomizeOptions): Color4;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1056,7 +1056,7 @@ export abstract class Color {
      *
      * @returns The color with seeded jitter applied
      */
-    static async randomize(...args: unknown[]): Promise<Color4> {
+    static randomize(...args: unknown[]): Color4 {
         const options: ColorRandomizeOptions =
             args.length === 1 && isColorRandomizeOptions(args[0])
             ? args[0]
@@ -1067,7 +1067,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`randomize: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).randomize(options)).value;
+        return new ColorAPI(this.configuration).randomize(options).value;
     }
 
     /**
@@ -1077,7 +1077,7 @@ export abstract class Color {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    static async randomizeChannel(channel: Channel2d): Promise<Channel2d>;
+    static randomizeChannel(channel: Channel2d): Channel2d;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1086,7 +1086,7 @@ export abstract class Color {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    static async randomizeChannel(channel: Channel2d, options?: Omit<ColorRandomizeChannelOptions, 'channel'>): Promise<Channel2d>;
+    static randomizeChannel(channel: Channel2d, options?: Omit<ColorRandomizeChannelOptions, 'channel'>): Channel2d;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1094,7 +1094,7 @@ export abstract class Color {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    static async randomizeChannel(options: ColorRandomizeChannelOptions): Promise<Channel2d>;
+    static randomizeChannel(options: ColorRandomizeChannelOptions): Channel2d;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1102,7 +1102,7 @@ export abstract class Color {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    static async randomizeChannel(...args: unknown[]): Promise<Channel2d> {
+    static randomizeChannel(...args: unknown[]): Channel2d {
         const options: ColorRandomizeChannelOptions =
             args.length === 1 && isColorRandomizeChannelOptions(args[0])
             ? args[0]
@@ -1113,7 +1113,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`randomizeChannel: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).randomizeChannel(options)).value;
+        return new ColorAPI(this.configuration).randomizeChannel(options).value;
     }
 
     /**
@@ -1124,7 +1124,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL hue rotated
      */
-    static async rotateHue(color: Color4, degrees: number): Promise<Color4>;
+    static rotateHue(color: Color4, degrees: number): Color4;
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
@@ -1132,7 +1132,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL hue rotated
      */
-    static async rotateHue(options: ColorRotateHueOptions): Promise<Color4>;
+    static rotateHue(options: ColorRotateHueOptions): Color4;
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
@@ -1140,7 +1140,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL hue rotated
      */
-    static async rotateHue(...args: unknown[]): Promise<Color4> {
+    static rotateHue(...args: unknown[]): Color4 {
         const options: ColorRotateHueOptions =
             args.length === 1 && isColorRotateHueOptions(args[0])
             ? args[0]
@@ -1149,7 +1149,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`rotateHue: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).rotateHue(options)).value;
+        return new ColorAPI(this.configuration).rotateHue(options).value;
     }
 
     /**
@@ -1160,7 +1160,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL saturation raised
      */
-    static async saturate(color: Color4, amount: number): Promise<Color4>;
+    static saturate(color: Color4, amount: number): Color4;
     /**
      * Raise a color's HSL saturation by the given amount.
      *
@@ -1168,7 +1168,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL saturation raised
      */
-    static async saturate(options: ColorSaturateOptions): Promise<Color4>;
+    static saturate(options: ColorSaturateOptions): Color4;
     /**
      * Raise a color's HSL saturation by the given amount.
      *
@@ -1176,7 +1176,7 @@ export abstract class Color {
      *
      * @returns The color with its HSL saturation raised
      */
-    static async saturate(...args: unknown[]): Promise<Color4> {
+    static saturate(...args: unknown[]): Color4 {
         const options: ColorSaturateOptions =
             args.length === 1 && isColorSaturateOptions(args[0])
             ? args[0]
@@ -1185,7 +1185,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`saturate: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).saturate(options)).value;
+        return new ColorAPI(this.configuration).saturate(options).value;
     }
 
     /**
@@ -1196,7 +1196,7 @@ export abstract class Color {
      *
      * @returns The color with the component factors applied
      */
-    static async scale(color: Color4, factor: Vector4): Promise<Color4>;
+    static scale(color: Color4, factor: Vector4): Color4;
     /**
      * Multiply a color's components by a per-component factor in the chosen color space.
      *
@@ -1206,7 +1206,7 @@ export abstract class Color {
      *
      * @returns The color with the component factors applied
      */
-    static async scale(color: Color4, factor: Vector4, options?: Omit<ColorScaleOptions, 'color' | 'factor'>): Promise<Color4>;
+    static scale(color: Color4, factor: Vector4, options?: Omit<ColorScaleOptions, 'color' | 'factor'>): Color4;
     /**
      * Multiply a color's components by a per-component factor in the chosen color space.
      *
@@ -1214,7 +1214,7 @@ export abstract class Color {
      *
      * @returns The color with the component factors applied
      */
-    static async scale(options: ColorScaleOptions): Promise<Color4>;
+    static scale(options: ColorScaleOptions): Color4;
     /**
      * Multiply a color's components by a per-component factor in the chosen color space.
      *
@@ -1222,7 +1222,7 @@ export abstract class Color {
      *
      * @returns The color with the component factors applied
      */
-    static async scale(...args: unknown[]): Promise<Color4> {
+    static scale(...args: unknown[]): Color4 {
         const options: ColorScaleOptions =
             args.length === 1 && isColorScaleOptions(args[0])
             ? args[0]
@@ -1233,7 +1233,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).scale(options)).value;
+        return new ColorAPI(this.configuration).scale(options).value;
     }
 
     /**
@@ -1244,7 +1244,7 @@ export abstract class Color {
      *
      * @returns The color channel with the factors applied to every keyframe
      */
-    static async scaleChannel(channel: Channel2d, factor: Vector4): Promise<Channel2d>;
+    static scaleChannel(channel: Channel2d, factor: Vector4): Channel2d;
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      *
@@ -1254,7 +1254,7 @@ export abstract class Color {
      *
      * @returns The color channel with the factors applied to every keyframe
      */
-    static async scaleChannel(channel: Channel2d, factor: Vector4, options?: Omit<ColorScaleChannelOptions, 'channel' | 'factor'>): Promise<Channel2d>;
+    static scaleChannel(channel: Channel2d, factor: Vector4, options?: Omit<ColorScaleChannelOptions, 'channel' | 'factor'>): Channel2d;
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      *
@@ -1262,7 +1262,7 @@ export abstract class Color {
      *
      * @returns The color channel with the factors applied to every keyframe
      */
-    static async scaleChannel(options: ColorScaleChannelOptions): Promise<Channel2d>;
+    static scaleChannel(options: ColorScaleChannelOptions): Channel2d;
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      *
@@ -1270,7 +1270,7 @@ export abstract class Color {
      *
      * @returns The color channel with the factors applied to every keyframe
      */
-    static async scaleChannel(...args: unknown[]): Promise<Channel2d> {
+    static scaleChannel(...args: unknown[]): Channel2d {
         const options: ColorScaleChannelOptions =
             args.length === 1 && isColorScaleChannelOptions(args[0])
             ? args[0]
@@ -1281,7 +1281,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`scaleChannel: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).scaleChannel(options)).value;
+        return new ColorAPI(this.configuration).scaleChannel(options).value;
     }
 
     /**
@@ -1293,7 +1293,7 @@ export abstract class Color {
      *
      * @returns The color with the selected component replaced
      */
-    static async setComponent(color: Color4, component: number, value: number): Promise<Color4>;
+    static setComponent(color: Color4, component: number, value: number): Color4;
     /**
      * Replace one component of a color in the chosen color space.
      *
@@ -1304,7 +1304,7 @@ export abstract class Color {
      *
      * @returns The color with the selected component replaced
      */
-    static async setComponent(color: Color4, component: number, value: number, options?: Omit<ColorSetComponentOptions, 'color' | 'component' | 'value'>): Promise<Color4>;
+    static setComponent(color: Color4, component: number, value: number, options?: Omit<ColorSetComponentOptions, 'color' | 'component' | 'value'>): Color4;
     /**
      * Replace one component of a color in the chosen color space.
      *
@@ -1312,7 +1312,7 @@ export abstract class Color {
      *
      * @returns The color with the selected component replaced
      */
-    static async setComponent(options: ColorSetComponentOptions): Promise<Color4>;
+    static setComponent(options: ColorSetComponentOptions): Color4;
     /**
      * Replace one component of a color in the chosen color space.
      *
@@ -1320,7 +1320,7 @@ export abstract class Color {
      *
      * @returns The color with the selected component replaced
      */
-    static async setComponent(...args: unknown[]): Promise<Color4> {
+    static setComponent(...args: unknown[]): Color4 {
         const options: ColorSetComponentOptions =
             args.length === 1 && isColorSetComponentOptions(args[0])
             ? args[0]
@@ -1331,7 +1331,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`setComponent: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).setComponent(options)).value;
+        return new ColorAPI(this.configuration).setComponent(options).value;
     }
 
     /**
@@ -1341,7 +1341,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward black
      */
-    static async shade(color: Color4): Promise<Color4>;
+    static shade(color: Color4): Color4;
     /**
      * Mix a color toward black by the given weight.
      *
@@ -1350,7 +1350,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward black
      */
-    static async shade(color: Color4, options?: Omit<ColorShadeOptions, 'color'>): Promise<Color4>;
+    static shade(color: Color4, options?: Omit<ColorShadeOptions, 'color'>): Color4;
     /**
      * Mix a color toward black by the given weight.
      *
@@ -1358,7 +1358,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward black
      */
-    static async shade(options: ColorShadeOptions): Promise<Color4>;
+    static shade(options: ColorShadeOptions): Color4;
     /**
      * Mix a color toward black by the given weight.
      *
@@ -1366,7 +1366,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward black
      */
-    static async shade(...args: unknown[]): Promise<Color4> {
+    static shade(...args: unknown[]): Color4 {
         const options: ColorShadeOptions =
             args.length === 1 && isColorShadeOptions(args[0])
             ? args[0]
@@ -1377,7 +1377,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`shade: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).shade(options)).value;
+        return new ColorAPI(this.configuration).shade(options).value;
     }
 
     /**
@@ -1387,7 +1387,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward white
      */
-    static async tint(color: Color4): Promise<Color4>;
+    static tint(color: Color4): Color4;
     /**
      * Mix a color toward white by the given weight.
      *
@@ -1396,7 +1396,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward white
      */
-    static async tint(color: Color4, options?: Omit<ColorTintOptions, 'color'>): Promise<Color4>;
+    static tint(color: Color4, options?: Omit<ColorTintOptions, 'color'>): Color4;
     /**
      * Mix a color toward white by the given weight.
      *
@@ -1404,7 +1404,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward white
      */
-    static async tint(options: ColorTintOptions): Promise<Color4>;
+    static tint(options: ColorTintOptions): Color4;
     /**
      * Mix a color toward white by the given weight.
      *
@@ -1412,7 +1412,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward white
      */
-    static async tint(...args: unknown[]): Promise<Color4> {
+    static tint(...args: unknown[]): Color4 {
         const options: ColorTintOptions =
             args.length === 1 && isColorTintOptions(args[0])
             ? args[0]
@@ -1423,7 +1423,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`tint: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).tint(options)).value;
+        return new ColorAPI(this.configuration).tint(options).value;
     }
 
     /**
@@ -1433,7 +1433,7 @@ export abstract class Color {
      *
      * @returns Convert a color to its HSL vector `[h, s, l, a]`.
      */
-    static async toHsl(color: Color4): Promise<Vector4>;
+    static toHsl(color: Color4): Vector4;
     /**
      * Convert a color to its HSL vector `[h, s, l, a]`.
      *
@@ -1441,7 +1441,7 @@ export abstract class Color {
      *
      * @returns Convert a color to its HSL vector `[h, s, l, a]`.
      */
-    static async toHsl(options: ColorToHslOptions): Promise<Vector4>;
+    static toHsl(options: ColorToHslOptions): Vector4;
     /**
      * Convert a color to its HSL vector `[h, s, l, a]`.
      *
@@ -1449,7 +1449,7 @@ export abstract class Color {
      *
      * @returns Convert a color to its HSL vector `[h, s, l, a]`.
      */
-    static async toHsl(...args: unknown[]): Promise<Vector4> {
+    static toHsl(...args: unknown[]): Vector4 {
         const options: ColorToHslOptions =
             args.length === 1 && isColorToHslOptions(args[0])
             ? args[0]
@@ -1458,7 +1458,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`toHsl: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).toHsl(options)).value;
+        return new ColorAPI(this.configuration).toHsl(options).value;
     }
 
     /**
@@ -1468,7 +1468,7 @@ export abstract class Color {
      *
      * @returns Convert a color to 8-bit RGBA channels.
      */
-    static async toRgba8(color: Color4): Promise<RgbaColor>;
+    static toRgba8(color: Color4): RgbaColor;
     /**
      * Convert a color to 8-bit RGBA channels.
      *
@@ -1476,7 +1476,7 @@ export abstract class Color {
      *
      * @returns Convert a color to 8-bit RGBA channels.
      */
-    static async toRgba8(options: ColorToRgba8Options): Promise<RgbaColor>;
+    static toRgba8(options: ColorToRgba8Options): RgbaColor;
     /**
      * Convert a color to 8-bit RGBA channels.
      *
@@ -1484,7 +1484,7 @@ export abstract class Color {
      *
      * @returns Convert a color to 8-bit RGBA channels.
      */
-    static async toRgba8(...args: unknown[]): Promise<RgbaColor> {
+    static toRgba8(...args: unknown[]): RgbaColor {
         const options: ColorToRgba8Options =
             args.length === 1 && isColorToRgba8Options(args[0])
             ? args[0]
@@ -1493,7 +1493,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`toRgba8: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).toRgba8(options)).value;
+        return new ColorAPI(this.configuration).toRgba8(options).value;
     }
 
     /**
@@ -1503,7 +1503,7 @@ export abstract class Color {
      *
      * @returns The color components in the requested color space
      */
-    static async toSpace(color: Color4): Promise<number[]>;
+    static toSpace(color: Color4): number[];
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
@@ -1512,7 +1512,7 @@ export abstract class Color {
      *
      * @returns The color components in the requested color space
      */
-    static async toSpace(color: Color4, options?: Omit<ColorToSpaceOptions, 'color'>): Promise<number[]>;
+    static toSpace(color: Color4, options?: Omit<ColorToSpaceOptions, 'color'>): number[];
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
@@ -1520,7 +1520,7 @@ export abstract class Color {
      *
      * @returns The color components in the requested color space
      */
-    static async toSpace(options: ColorToSpaceOptions): Promise<number[]>;
+    static toSpace(options: ColorToSpaceOptions): number[];
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
@@ -1528,7 +1528,7 @@ export abstract class Color {
      *
      * @returns The color components in the requested color space
      */
-    static async toSpace(...args: unknown[]): Promise<number[]> {
+    static toSpace(...args: unknown[]): number[] {
         const options: ColorToSpaceOptions =
             args.length === 1 && isColorToSpaceOptions(args[0])
             ? args[0]
@@ -1539,7 +1539,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`toSpace: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).toSpace(options)).value;
+        return new ColorAPI(this.configuration).toSpace(options).value;
     }
 
     /**
@@ -1550,7 +1550,7 @@ export abstract class Color {
      *
      * @returns The color with decreased alpha
      */
-    static async transparentize(color: Color4, amount: number): Promise<Color4>;
+    static transparentize(color: Color4, amount: number): Color4;
     /**
      * Decrease a color's alpha channel by the given amount.
      *
@@ -1558,7 +1558,7 @@ export abstract class Color {
      *
      * @returns The color with decreased alpha
      */
-    static async transparentize(options: ColorTransparentizeOptions): Promise<Color4>;
+    static transparentize(options: ColorTransparentizeOptions): Color4;
     /**
      * Decrease a color's alpha channel by the given amount.
      *
@@ -1566,7 +1566,7 @@ export abstract class Color {
      *
      * @returns The color with decreased alpha
      */
-    static async transparentize(...args: unknown[]): Promise<Color4> {
+    static transparentize(...args: unknown[]): Color4 {
         const options: ColorTransparentizeOptions =
             args.length === 1 && isColorTransparentizeOptions(args[0])
             ? args[0]
@@ -1575,7 +1575,7 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`transparentize: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).transparentize(options)).value;
+        return new ColorAPI(this.configuration).transparentize(options).value;
     }
 
     /**
@@ -1586,7 +1586,7 @@ export abstract class Color {
      *
      * @returns The color with alpha set to the requested value
      */
-    static async withAlpha(color: Color4, alpha: number): Promise<Color4>;
+    static withAlpha(color: Color4, alpha: number): Color4;
     /**
      * Return a color with its alpha channel set to the given value.
      *
@@ -1594,7 +1594,7 @@ export abstract class Color {
      *
      * @returns The color with alpha set to the requested value
      */
-    static async withAlpha(options: ColorWithAlphaOptions): Promise<Color4>;
+    static withAlpha(options: ColorWithAlphaOptions): Color4;
     /**
      * Return a color with its alpha channel set to the given value.
      *
@@ -1602,7 +1602,7 @@ export abstract class Color {
      *
      * @returns The color with alpha set to the requested value
      */
-    static async withAlpha(...args: unknown[]): Promise<Color4> {
+    static withAlpha(...args: unknown[]): Color4 {
         const options: ColorWithAlphaOptions =
             args.length === 1 && isColorWithAlphaOptions(args[0])
             ? args[0]
@@ -1611,6 +1611,6 @@ export abstract class Color {
             : (() => {
                   throw new TypeError(`withAlpha: unsupported arguments`);
               })();
-        return (await new ColorAPI(this.configuration).withAlpha(options)).value;
+        return new ColorAPI(this.configuration).withAlpha(options).value;
     }
 }

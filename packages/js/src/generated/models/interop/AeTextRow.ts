@@ -161,8 +161,9 @@ export interface AeTextRow {
     tsume?: number | null;
 }
 
+
 /**
- * Check if a given object implements the AeTextRow interface.
+ * Type guard that checks whether `value` matches `AeTextRow`.
  */
 export function instanceOfAeTextRow(value: object): value is AeTextRow {
     return true;

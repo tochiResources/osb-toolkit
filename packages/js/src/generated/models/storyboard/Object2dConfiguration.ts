@@ -101,8 +101,9 @@ export interface Object2dConfiguration {
 
 
 
+
 /**
- * Check if a given object implements the Object2dConfiguration interface.
+ * Type guard that checks whether `value` matches `Object2dConfiguration`.
  */
 export function instanceOfObject2dConfiguration(value: object): value is Object2dConfiguration {
     return true;

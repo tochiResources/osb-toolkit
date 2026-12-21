@@ -12,7 +12,7 @@ export abstract class KeyframeHelpers {
    * Calls any keyframe helper by name with a raw input object.
    */
 
-  static call<T = unknown>(name: string, input?: unknown): Promise<T> {
+  static call<T = unknown>(name: string, input?: unknown): T {
     return callHelper<T>(name, input);
   }
 
@@ -20,7 +20,7 @@ export abstract class KeyframeHelpers {
    * Collapses an axis (or every axis) to a constant.
    */
 
-  static flatten(channel: Channel, options: FlattenOptions = {}): Promise<Channel> {
+  static flatten(channel: Channel, options: FlattenOptions = {}): Channel {
     return callHelper('keyframe.flatten', { channel, ...options });
   }
 
@@ -28,7 +28,7 @@ export abstract class KeyframeHelpers {
    * Multiplies every component by `factor`.
    */
 
-  static scaleKeyframes(channel: Channel, factor: number): Promise<Channel> {
+  static scaleKeyframes(channel: Channel, factor: number): Channel {
     return callHelper('keyframe.scaleKeyframes', { channel, factor });
   }
 
@@ -36,7 +36,7 @@ export abstract class KeyframeHelpers {
    * Adds a constant `delta` to every component.
    */
 
-  static offsetKeyframes(channel: Channel, delta: number): Promise<Channel> {
+  static offsetKeyframes(channel: Channel, delta: number): Channel {
     return callHelper('keyframe.offsetKeyframes', { channel, delta });
   }
 
@@ -44,7 +44,7 @@ export abstract class KeyframeHelpers {
    * Reflects an axis (or every axis) about `pivot`.
    */
 
-  static mirror(channel: Channel, options: { axis?: Axis; pivot?: number } = {}): Promise<Channel> {
+  static mirror(channel: Channel, options: { axis?: Axis; pivot?: number } = {}): Channel {
     return callHelper('keyframe.mirror', { channel, ...options });
   }
 
@@ -55,7 +55,7 @@ export abstract class KeyframeHelpers {
   static randomize(
     channel: Channel,
     options: { axis?: Axis; min?: number; max?: number; seed?: number; step?: number } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('keyframe.randomize', { channel, ...options });
   }
 
@@ -66,7 +66,7 @@ export abstract class KeyframeHelpers {
   static reverseKeyframes(
     channel: Channel,
     options: { start?: number; end?: number } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('keyframe.reverseKeyframes', { channel, ...options });
   }
 
@@ -80,18 +80,18 @@ export abstract class KeyframeHelpers {
     start: number,
     end: number,
     pingPong?: boolean
-  ): Promise<Channel>;
+  ): Channel;
   static repeatKeyframes(
     channel: Channel,
     options: { count: number; start: number; end: number; pingPong?: boolean }
-  ): Promise<Channel>;
+  ): Channel;
   static repeatKeyframes(
     channel: Channel,
     countOrOptions: number | { count: number; start: number; end: number; pingPong?: boolean },
     start?: number,
     end?: number,
     pingPong?: boolean
-  ): Promise<Channel> {
+  ): Channel {
     const options =
       typeof countOrOptions === 'number'
         ? { count: countOrOptions, start: start!, end: end!, pingPong }
@@ -106,7 +106,7 @@ export abstract class KeyframeHelpers {
   static resampleKeyframes(
     channel: Channel,
     options: { step?: number; count?: number } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('keyframe.resampleKeyframes', { channel, ...options });
   }
 
@@ -114,7 +114,7 @@ export abstract class KeyframeHelpers {
    * Moving-average smoothing over a window of neighbouring keyframes.
    */
 
-  static smoothKeyframes(channel: Channel, window: number = 3): Promise<Channel> {
+  static smoothKeyframes(channel: Channel, window: number = 3): Channel {
     return callHelper('keyframe.smoothKeyframes', { channel, window });
   }
 
@@ -125,7 +125,7 @@ export abstract class KeyframeHelpers {
   static simplifyKeyframes(
     channel: Channel,
     options: { tolerance?: number; decimals?: number } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('keyframe.simplifyKeyframes', { channel, ...options });
   }
 
@@ -136,7 +136,7 @@ export abstract class KeyframeHelpers {
   static alignKeyframes(
     channel: Channel,
     options: { beat?: number; offset?: number; subdivision?: number } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('keyframe.alignKeyframes', { channel, ...options });
   }
 
@@ -147,7 +147,7 @@ export abstract class KeyframeHelpers {
   static easeKeyframes(
     channel: Channel,
     options: { easing?: string; samples?: number } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('keyframe.easeKeyframes', { channel, ...options });
   }
 
@@ -155,7 +155,7 @@ export abstract class KeyframeHelpers {
    * Blends the channel toward `other` by `amount` (`0..=1`).
    */
 
-  static mergeKeyframes(channel: Channel, other: Channel, amount: number = 0.5): Promise<Channel> {
+  static mergeKeyframes(channel: Channel, other: Channel, amount: number = 0.5): Channel {
     return callHelper('keyframe.mergeKeyframes', { channel, other, amount });
   }
 
@@ -163,7 +163,7 @@ export abstract class KeyframeHelpers {
    * A stagger delay for element `index`: `index * step`.
    */
 
-  static stagger(index: number, step: number): Promise<number> {
+  static stagger(index: number, step: number): number {
     return callHelper('keyframe.stagger', { index, step });
   }
 
@@ -180,7 +180,7 @@ export abstract class KeyframeHelpers {
       step?: number;
       duration?: number;
     } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('keyframe.pulse', options);
   }
 
@@ -196,7 +196,7 @@ export abstract class KeyframeHelpers {
       max?: number[];
       spread?: number;
     } = {}
-  ): Promise<Vector3[]> {
+  ): Vector3[] {
     return callHelper('keyframe.scatter', options);
   }
 
@@ -212,7 +212,7 @@ export abstract class KeyframeHelpers {
     kind: StoryboardCommandKind,
     name: string,
     options: unknown = {}
-  ): Promise<StoryboardCommand[]> {
+  ): StoryboardCommand[] {
     return callHelper(name, { commands, kind, ...(options as object) });
   }
 }

@@ -121,18 +121,18 @@ describe('generated OpenAPI documentation', { timeout: SOURCE_SCAN_TIMEOUT }, ()
     expect(easing).not.toMatch(/@returns The .* helper result/i);
     expect(easing).not.toMatch(/@param options A `.*` request\./);
     expect(easing).toContain(
-      'async composeEasing(options: EasingComposeEasingOptions): Promise<number>'
+      'composeEasing(options: EasingComposeEasingOptions): number'
     );
     expect(easing).toContain(
-      'async mirrorEasing(options: EasingMirrorEasingOptions): Promise<number>'
+      'mirrorEasing(options: EasingMirrorEasingOptions): number'
     );
     expect(easing).toContain(
-      'async pingPongEasing(options: EasingPingPongEasingOptions): Promise<number>'
+      'pingPongEasing(options: EasingPingPongEasingOptions): number'
     );
     expect(easing).toContain('@returns The composed easing value');
     const command = readFileSync(tsClientFile('Command', true), 'utf8');
-    expect(command).toContain('async call(options: HelperOptions): Promise<StoryboardCommand[]>');
+    expect(command).toContain('call(options: HelperOptions): StoryboardCommand[]');
     const helpers = readFileSync(tsClientFile('Helpers', true), 'utf8');
-    expect(helpers).toContain('async commands(name: string): Promise<StoryboardCommand[]>');
+    expect(helpers).toContain('commands(name: string): StoryboardCommand[]');
   });
 });

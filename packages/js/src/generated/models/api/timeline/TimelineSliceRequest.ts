@@ -41,8 +41,9 @@ export interface TimelineSliceRequest {
     timeline: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineSliceRequest interface.
+ * Type guard that checks whether `value` matches `TimelineSliceRequest`.
  */
 export function instanceOfTimelineSliceRequest(value: object): value is TimelineSliceRequest {
     if (!('start' in value) || value['start'] === undefined) return false;

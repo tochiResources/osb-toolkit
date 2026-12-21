@@ -16,7 +16,7 @@ import { Sprite, SpriteImpl } from '../generated/client/runtime/storyboard/Sprit
 export type { Disposable } from '../generated/bridge';
 
 /** A callback that authors against a live generator before it is disposed. */
-export type StoryboardCallback<T> = (generator: Generator) => T | Promise<T>;
+export type StoryboardCallback<T> = (generator: Generator) => T;
 
 function generatorOptions(
   options: StoryboardOptions,
@@ -57,21 +57,38 @@ function resolveStoryboardArguments<T>(
   return { options, callback };
 }
 
-async function createScopedStoryboard<T>(
+function isPromiseLike<T>(value: unknown): value is PromiseLike<T> {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof (value as PromiseLike<T>).then === 'function'
+  );
+}
+
+function createScopedStoryboard<T>(
   configuration: Configuration | undefined,
   first: StoryboardArgument<T>,
   second?: StoryboardCallback<T> | number,
   third?: StoryboardCallback<T>
-): Promise<T> {
+): T {
   const { options, callback } = resolveStoryboardArguments(first, second, third);
   resolveFilesystem(options.filesystem);
   const generator = new Generator(generatorOptions(options, configuration));
-  try {
-    return await callback(generator);
-  } finally {
+  const dispose = (): void => {
     if (options.dispose !== false) {
       generator.dispose();
     }
+  };
+  try {
+    const result = callback(generator);
+    if (isPromiseLike<T>(result)) {
+      return Promise.resolve(result).finally(dispose) as unknown as T;
+    }
+    dispose();
+    return result;
+  } catch (error) {
+    dispose();
+    throw error;
   }
 }
 
@@ -82,22 +99,22 @@ async function createScopedStoryboard<T>(
  * value) can escape the scope; pass `options` (or `width`/`height`) to set the
  * global generator options such as the storyboard resolution.
  */
-export function createStoryboard<T>(callback: StoryboardCallback<T>): Promise<T>;
-export function createStoryboard<T>(width: number, callback: StoryboardCallback<T>): Promise<T>;
+export function createStoryboard<T>(callback: StoryboardCallback<T>): T;
+export function createStoryboard<T>(width: number, callback: StoryboardCallback<T>): T;
 export function createStoryboard<T>(
   width: number,
   height: number,
   callback: StoryboardCallback<T>
-): Promise<T>;
+): T;
 export function createStoryboard<T>(
   options: StoryboardOptions,
   callback: StoryboardCallback<T>
-): Promise<T>;
-export async function createStoryboard<T>(
+): T;
+export function createStoryboard<T>(
   first: StoryboardArgument<T>,
   second?: StoryboardCallback<T> | number,
   third?: StoryboardCallback<T>
-): Promise<T> {
+): T {
   return createScopedStoryboard(undefined, first, second, third);
 }
 
@@ -107,7 +124,7 @@ export function createStoryboardWithConfiguration<T>(
   first: StoryboardArgument<T>,
   second?: StoryboardCallback<T> | number,
   third?: StoryboardCallback<T>
-): Promise<T> {
+): T {
   return createScopedStoryboard(configuration, first, second, third);
 }
 
@@ -159,7 +176,7 @@ export abstract class EffectGenerator extends GeneratorBase {
 }
 
 /** Runs an effect's `generate()` against a fresh generator. */
-export async function run(effect: EffectGenerator): Promise<EffectGenerator> {
-  await effect.generate();
+export function run(effect: EffectGenerator): EffectGenerator {
+  effect.generate();
   return effect;
 }

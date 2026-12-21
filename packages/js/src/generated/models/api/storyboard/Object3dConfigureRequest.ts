@@ -112,8 +112,9 @@ export interface Object3dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Object3dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Object3dConfigureRequest`.
  */
 export function instanceOfObject3dConfigureRequest(value: object): value is Object3dConfigureRequest {
     return true;

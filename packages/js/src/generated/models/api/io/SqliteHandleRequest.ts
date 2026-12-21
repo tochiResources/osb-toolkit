@@ -25,8 +25,9 @@ export interface SqliteHandleRequest {
     handle: number;
 }
 
+
 /**
- * Check if a given object implements the SqliteHandleRequest interface.
+ * Type guard that checks whether `value` matches `SqliteHandleRequest`.
  */
 export function instanceOfSqliteHandleRequest(value: object): value is SqliteHandleRequest {
     if (!('handle' in value) || value['handle'] === undefined) return false;

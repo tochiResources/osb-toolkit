@@ -45,8 +45,9 @@ export interface LoopDetectRequest {
     tolerance: number;
 }
 
+
 /**
- * Check if a given object implements the LoopDetectRequest interface.
+ * Type guard that checks whether `value` matches `LoopDetectRequest`.
  */
 export function instanceOfLoopDetectRequest(value: object): value is LoopDetectRequest {
     if (!('maxPeriod' in value) || value['maxPeriod'] === undefined) return false;

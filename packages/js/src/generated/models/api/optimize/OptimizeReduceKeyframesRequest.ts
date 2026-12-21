@@ -55,8 +55,9 @@ export interface OptimizeReduceKeyframesRequest {
     sampling?: KeyframeSampling | null;
 }
 
+
 /**
- * Check if a given object implements the OptimizeReduceKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `OptimizeReduceKeyframesRequest`.
  */
 export function instanceOfOptimizeReduceKeyframesRequest(value: object): value is OptimizeReduceKeyframesRequest {
     if (!('keyframes' in value) || value['keyframes'] === undefined) return false;

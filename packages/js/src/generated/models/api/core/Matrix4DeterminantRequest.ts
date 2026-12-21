@@ -33,8 +33,9 @@ export interface Matrix4DeterminantRequest {
     value: Matrix4;
 }
 
+
 /**
- * Check if a given object implements the Matrix4DeterminantRequest interface.
+ * Type guard that checks whether `value` matches `Matrix4DeterminantRequest`.
  */
 export function instanceOfMatrix4DeterminantRequest(value: object): value is Matrix4DeterminantRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

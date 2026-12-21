@@ -37,8 +37,9 @@ export interface MaskReport {
     reasons: Array<string>;
 }
 
+
 /**
- * Check if a given object implements the MaskReport interface.
+ * Type guard that checks whether `value` matches `MaskReport`.
  */
 export function instanceOfMaskReport(value: object): value is MaskReport {
     if (!('changed' in value) || value['changed'] === undefined) return false;

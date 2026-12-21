@@ -25,8 +25,9 @@ export interface MathCeilRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathCeilRequest interface.
+ * Type guard that checks whether `value` matches `MathCeilRequest`.
  */
 export function instanceOfMathCeilRequest(value: object): value is MathCeilRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

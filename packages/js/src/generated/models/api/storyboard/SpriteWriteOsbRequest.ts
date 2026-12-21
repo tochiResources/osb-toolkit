@@ -41,8 +41,9 @@ export interface SpriteWriteOsbRequest {
     sprite: number;
 }
 
+
 /**
- * Check if a given object implements the SpriteWriteOsbRequest interface.
+ * Type guard that checks whether `value` matches `SpriteWriteOsbRequest`.
  */
 export function instanceOfSpriteWriteOsbRequest(value: object): value is SpriteWriteOsbRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

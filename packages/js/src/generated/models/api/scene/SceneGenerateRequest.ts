@@ -45,8 +45,9 @@ export interface SceneGenerateRequest {
     scene: Scene;
 }
 
+
 /**
- * Check if a given object implements the SceneGenerateRequest interface.
+ * Type guard that checks whether `value` matches `SceneGenerateRequest`.
  */
 export function instanceOfSceneGenerateRequest(value: object): value is SceneGenerateRequest {
     if (!('scene' in value) || value['scene'] === undefined) return false;

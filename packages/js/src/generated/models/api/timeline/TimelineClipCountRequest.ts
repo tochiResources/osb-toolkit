@@ -33,8 +33,9 @@ export interface TimelineClipCountRequest {
     timeline: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineClipCountRequest interface.
+ * Type guard that checks whether `value` matches `TimelineClipCountRequest`.
  */
 export function instanceOfTimelineClipCountRequest(value: object): value is TimelineClipCountRequest {
     if (!('timeline' in value) || value['timeline'] === undefined) return false;

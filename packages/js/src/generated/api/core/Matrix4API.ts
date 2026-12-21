@@ -109,905 +109,442 @@ import {
     Vector4ResultToJSON,
 } from '../../models/api/core/Vector4Result';
 
-export interface ApiMatrix4APIDeterminantRequest {
-    /**
-     * 
-     */
-    matrix4DeterminantRequest: Matrix4DeterminantRequest;
-}
-
-export interface ApiMatrix4APIFromEulerRequest {
-    /**
-     * 
-     */
-    matrix4FromEulerRequest: Matrix4FromEulerRequest;
-}
-
-export interface ApiMatrix4APIFromQuaternionRequest {
-    /**
-     * 
-     */
-    matrix4FromQuaternionRequest: Matrix4FromQuaternionRequest;
-}
-
-export interface ApiMatrix4APIIdentityRequest {
-    /**
-     * 
-     */
-    body: object;
-}
-
-export interface ApiMatrix4APILookAtRequest {
-    /**
-     * 
-     */
-    matrix4LookAtRequest: Matrix4LookAtRequest;
-}
-
-export interface ApiMatrix4APIMultiplyRequest {
-    /**
-     * 
-     */
-    matrix4MultiplyRequest: Matrix4MultiplyRequest;
-}
-
-export interface ApiMatrix4APIOrthographicRequest {
-    /**
-     * 
-     */
-    matrix4OrthographicRequest: Matrix4OrthographicRequest;
-}
-
-export interface ApiMatrix4APIPerspectiveRequest {
-    /**
-     * 
-     */
-    matrix4PerspectiveRequest: Matrix4PerspectiveRequest;
-}
-
-export interface ApiMatrix4APIRotationXRequest {
-    /**
-     * 
-     */
-    matrix4RotationXRequest: Matrix4RotationXRequest;
-}
-
-export interface ApiMatrix4APIRotationYRequest {
-    /**
-     * 
-     */
-    matrix4RotationYRequest: Matrix4RotationYRequest;
-}
-
-export interface ApiMatrix4APIRotationZRequest {
-    /**
-     * 
-     */
-    matrix4RotationZRequest: Matrix4RotationZRequest;
-}
-
-export interface ApiMatrix4APIScaleRequest {
-    /**
-     * 
-     */
-    matrix4ScaleRequest: Matrix4ScaleRequest;
-}
-
-export interface ApiMatrix4APITransformPointRequest {
-    /**
-     * 
-     */
-    matrix4TransformPointRequest: Matrix4TransformPointRequest;
-}
-
-export interface ApiMatrix4APITransformVectorRequest {
-    /**
-     * 
-     */
-    matrix4TransformVectorRequest: Matrix4TransformVectorRequest;
-}
-
-export interface ApiMatrix4APITranslationRequest {
-    /**
-     * 
-     */
-    matrix4TranslationRequest: Matrix4TranslationRequest;
-}
-
-export interface ApiMatrix4APITransposeRequest {
-    /**
-     * 
-     */
-    matrix4TransposeRequest: Matrix4TransposeRequest;
-}
-
 /**
  * 
  */
-export class Matrix4API extends runtime.BaseAPI {
+export class Matrix4API {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for determinant without sending the request
+     * Compute the determinant of a 4x4 matrix.
+     * @summary Compute the determinant of a 4x4 matrix.
+     * @param matrix4DeterminantRequest 
      */
-    protected async _determinantRequestOpts(requestParameters: ApiMatrix4APIDeterminantRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4DeterminantRequest'] == null) {
+    determinant(
+        matrix4DeterminantRequest: Matrix4DeterminantRequest
+    ): ScalarResult {
+        if (matrix4DeterminantRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4DeterminantRequest',
                 'Required parameter "matrix4DeterminantRequest" was null or undefined when calling determinant().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.determinant`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4DeterminantRequest: matrix4DeterminantRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.determinant`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4DeterminantRequestToJSON(requestParameters['matrix4DeterminantRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Compute the determinant of a 4x4 matrix.
-     * Compute the determinant of a 4x4 matrix.
+     * Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+     * @summary Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+     * @param matrix4FromEulerRequest 
      */
-    protected async _determinantRaw(requestParameters: ApiMatrix4APIDeterminantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._determinantRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Compute the determinant of a 4x4 matrix.
-     * Compute the determinant of a 4x4 matrix.
-     */
-    async determinant(matrix4DeterminantRequest: Matrix4DeterminantRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._determinantRaw({ matrix4DeterminantRequest: matrix4DeterminantRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fromEuler without sending the request
-     */
-    protected async _fromEulerRequestOpts(requestParameters: ApiMatrix4APIFromEulerRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4FromEulerRequest'] == null) {
+    fromEuler(
+        matrix4FromEulerRequest: Matrix4FromEulerRequest
+    ): Matrix4Result {
+        if (matrix4FromEulerRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4FromEulerRequest',
                 'Required parameter "matrix4FromEulerRequest" was null or undefined when calling fromEuler().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.fromEuler`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4FromEulerRequest: matrix4FromEulerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.fromEuler`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4FromEulerRequestToJSON(requestParameters['matrix4FromEulerRequest']),
-        };
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
     /**
-     * Build a rotation matrix from intrinsic XYZ Euler angles (radians).
-     * Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+     * Convert a quaternion to a rotation matrix.
+     * @summary Convert a quaternion to a rotation matrix.
+     * @param matrix4FromQuaternionRequest 
      */
-    protected async _fromEulerRaw(requestParameters: ApiMatrix4APIFromEulerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._fromEulerRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a rotation matrix from intrinsic XYZ Euler angles (radians).
-     * Build a rotation matrix from intrinsic XYZ Euler angles (radians).
-     */
-    async fromEuler(matrix4FromEulerRequest: Matrix4FromEulerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._fromEulerRaw({ matrix4FromEulerRequest: matrix4FromEulerRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fromQuaternion without sending the request
-     */
-    protected async _fromQuaternionRequestOpts(requestParameters: ApiMatrix4APIFromQuaternionRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4FromQuaternionRequest'] == null) {
+    fromQuaternion(
+        matrix4FromQuaternionRequest: Matrix4FromQuaternionRequest
+    ): Matrix4Result {
+        if (matrix4FromQuaternionRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4FromQuaternionRequest',
                 'Required parameter "matrix4FromQuaternionRequest" was null or undefined when calling fromQuaternion().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.fromQuaternion`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4FromQuaternionRequest: matrix4FromQuaternionRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.fromQuaternion`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4FromQuaternionRequestToJSON(requestParameters['matrix4FromQuaternionRequest']),
-        };
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
     /**
-     * Convert a quaternion to a rotation matrix.
-     * Convert a quaternion to a rotation matrix.
+     * Return the 4x4 identity matrix.
+     * @summary Return the 4x4 identity matrix.
+     * @param body 
      */
-    protected async _fromQuaternionRaw(requestParameters: ApiMatrix4APIFromQuaternionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._fromQuaternionRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Convert a quaternion to a rotation matrix.
-     * Convert a quaternion to a rotation matrix.
-     */
-    async fromQuaternion(matrix4FromQuaternionRequest: Matrix4FromQuaternionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._fromQuaternionRaw({ matrix4FromQuaternionRequest: matrix4FromQuaternionRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for identity without sending the request
-     */
-    protected async _identityRequestOpts(requestParameters: ApiMatrix4APIIdentityRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['body'] == null) {
+    identity(
+        body: object
+    ): Matrix4Result {
+        if (body == null) {
             throw new runtime.RequiredError(
                 'body',
                 'Required parameter "body" was null or undefined when calling identity().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.identity`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { body: body, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.identity`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: requestParameters['body'] as any,
-        };
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
     /**
-     * Return the 4x4 identity matrix.
-     * Return the 4x4 identity matrix.
+     * Build a right-handed look-at view matrix.
+     * @summary Build a right-handed look-at view matrix.
+     * @param matrix4LookAtRequest 
      */
-    protected async _identityRaw(requestParameters: ApiMatrix4APIIdentityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._identityRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 4x4 identity matrix.
-     * Return the 4x4 identity matrix.
-     */
-    async identity(body: object, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._identityRaw({ body: body }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for lookAt without sending the request
-     */
-    protected async _lookAtRequestOpts(requestParameters: ApiMatrix4APILookAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4LookAtRequest'] == null) {
+    lookAt(
+        matrix4LookAtRequest: Matrix4LookAtRequest
+    ): Matrix4Result {
+        if (matrix4LookAtRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4LookAtRequest',
                 'Required parameter "matrix4LookAtRequest" was null or undefined when calling lookAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.lookAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4LookAtRequest: matrix4LookAtRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.lookAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4LookAtRequestToJSON(requestParameters['matrix4LookAtRequest']),
-        };
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
     /**
-     * Build a right-handed look-at view matrix.
-     * Build a right-handed look-at view matrix.
+     * Multiply two 4x4 matrices.
+     * @summary Multiply two 4x4 matrices.
+     * @param matrix4MultiplyRequest 
      */
-    protected async _lookAtRaw(requestParameters: ApiMatrix4APILookAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._lookAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a right-handed look-at view matrix.
-     * Build a right-handed look-at view matrix.
-     */
-    async lookAt(matrix4LookAtRequest: Matrix4LookAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._lookAtRaw({ matrix4LookAtRequest: matrix4LookAtRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for multiply without sending the request
-     */
-    protected async _multiplyRequestOpts(requestParameters: ApiMatrix4APIMultiplyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4MultiplyRequest'] == null) {
+    multiply(
+        matrix4MultiplyRequest: Matrix4MultiplyRequest
+    ): Matrix4Result {
+        if (matrix4MultiplyRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4MultiplyRequest',
                 'Required parameter "matrix4MultiplyRequest" was null or undefined when calling multiply().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.multiply`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4MultiplyRequest: matrix4MultiplyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.multiply`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4MultiplyRequestToJSON(requestParameters['matrix4MultiplyRequest']),
-        };
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
     /**
-     * Multiply two 4x4 matrices.
-     * Multiply two 4x4 matrices.
+     * Build a right-handed orthographic projection matrix.
+     * @summary Build a right-handed orthographic projection matrix.
+     * @param matrix4OrthographicRequest 
      */
-    protected async _multiplyRaw(requestParameters: ApiMatrix4APIMultiplyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._multiplyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Multiply two 4x4 matrices.
-     * Multiply two 4x4 matrices.
-     */
-    async multiply(matrix4MultiplyRequest: Matrix4MultiplyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._multiplyRaw({ matrix4MultiplyRequest: matrix4MultiplyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for orthographic without sending the request
-     */
-    protected async _orthographicRequestOpts(requestParameters: ApiMatrix4APIOrthographicRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4OrthographicRequest'] == null) {
+    orthographic(
+        matrix4OrthographicRequest: Matrix4OrthographicRequest
+    ): Matrix4Result {
+        if (matrix4OrthographicRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4OrthographicRequest',
                 'Required parameter "matrix4OrthographicRequest" was null or undefined when calling orthographic().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.orthographic`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4OrthographicRequest: matrix4OrthographicRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.orthographic`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4OrthographicRequestToJSON(requestParameters['matrix4OrthographicRequest']),
-        };
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
     /**
-     * Build a right-handed orthographic projection matrix.
-     * Build a right-handed orthographic projection matrix.
+     * Build a right-handed perspective projection matrix.
+     * @summary Build a right-handed perspective projection matrix.
+     * @param matrix4PerspectiveRequest 
      */
-    protected async _orthographicRaw(requestParameters: ApiMatrix4APIOrthographicRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._orthographicRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a right-handed orthographic projection matrix.
-     * Build a right-handed orthographic projection matrix.
-     */
-    async orthographic(matrix4OrthographicRequest: Matrix4OrthographicRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._orthographicRaw({ matrix4OrthographicRequest: matrix4OrthographicRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for perspective without sending the request
-     */
-    protected async _perspectiveRequestOpts(requestParameters: ApiMatrix4APIPerspectiveRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4PerspectiveRequest'] == null) {
+    perspective(
+        matrix4PerspectiveRequest: Matrix4PerspectiveRequest
+    ): Matrix4Result {
+        if (matrix4PerspectiveRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4PerspectiveRequest',
                 'Required parameter "matrix4PerspectiveRequest" was null or undefined when calling perspective().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.perspective`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4PerspectiveRequest: matrix4PerspectiveRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.perspective`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4PerspectiveRequestToJSON(requestParameters['matrix4PerspectiveRequest']),
-        };
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
     /**
-     * Build a right-handed perspective projection matrix.
-     * Build a right-handed perspective projection matrix.
+     * Build a rotation matrix around the X axis (radians).
+     * @summary Build a rotation matrix around the X axis (radians).
+     * @param matrix4RotationXRequest 
      */
-    protected async _perspectiveRaw(requestParameters: ApiMatrix4APIPerspectiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._perspectiveRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a right-handed perspective projection matrix.
-     * Build a right-handed perspective projection matrix.
-     */
-    async perspective(matrix4PerspectiveRequest: Matrix4PerspectiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._perspectiveRaw({ matrix4PerspectiveRequest: matrix4PerspectiveRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationX without sending the request
-     */
-    protected async _rotationXRequestOpts(requestParameters: ApiMatrix4APIRotationXRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4RotationXRequest'] == null) {
+    rotationX(
+        matrix4RotationXRequest: Matrix4RotationXRequest
+    ): Matrix4Result {
+        if (matrix4RotationXRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4RotationXRequest',
                 'Required parameter "matrix4RotationXRequest" was null or undefined when calling rotationX().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.rotationX`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4RotationXRequest: matrix4RotationXRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.rotationX`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4RotationXRequestToJSON(requestParameters['matrix4RotationXRequest']),
-        };
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
     /**
-     * Build a rotation matrix around the X axis (radians).
-     * Build a rotation matrix around the X axis (radians).
+     * Build a rotation matrix around the Y axis (radians).
+     * @summary Build a rotation matrix around the Y axis (radians).
+     * @param matrix4RotationYRequest 
      */
-    protected async _rotationXRaw(requestParameters: ApiMatrix4APIRotationXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._rotationXRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a rotation matrix around the X axis (radians).
-     * Build a rotation matrix around the X axis (radians).
-     */
-    async rotationX(matrix4RotationXRequest: Matrix4RotationXRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._rotationXRaw({ matrix4RotationXRequest: matrix4RotationXRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationY without sending the request
-     */
-    protected async _rotationYRequestOpts(requestParameters: ApiMatrix4APIRotationYRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4RotationYRequest'] == null) {
+    rotationY(
+        matrix4RotationYRequest: Matrix4RotationYRequest
+    ): Matrix4Result {
+        if (matrix4RotationYRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4RotationYRequest',
                 'Required parameter "matrix4RotationYRequest" was null or undefined when calling rotationY().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.rotationY`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4RotationYRequest: matrix4RotationYRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.rotationY`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4RotationYRequestToJSON(requestParameters['matrix4RotationYRequest']),
-        };
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
     /**
-     * Build a rotation matrix around the Y axis (radians).
-     * Build a rotation matrix around the Y axis (radians).
+     * Build a rotation matrix around the Z axis (radians).
+     * @summary Build a rotation matrix around the Z axis (radians).
+     * @param matrix4RotationZRequest 
      */
-    protected async _rotationYRaw(requestParameters: ApiMatrix4APIRotationYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._rotationYRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a rotation matrix around the Y axis (radians).
-     * Build a rotation matrix around the Y axis (radians).
-     */
-    async rotationY(matrix4RotationYRequest: Matrix4RotationYRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._rotationYRaw({ matrix4RotationYRequest: matrix4RotationYRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationZ without sending the request
-     */
-    protected async _rotationZRequestOpts(requestParameters: ApiMatrix4APIRotationZRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4RotationZRequest'] == null) {
+    rotationZ(
+        matrix4RotationZRequest: Matrix4RotationZRequest
+    ): Matrix4Result {
+        if (matrix4RotationZRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4RotationZRequest',
                 'Required parameter "matrix4RotationZRequest" was null or undefined when calling rotationZ().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.rotationZ`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4RotationZRequest: matrix4RotationZRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.rotationZ`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4RotationZRequestToJSON(requestParameters['matrix4RotationZRequest']),
-        };
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
     /**
-     * Build a rotation matrix around the Z axis (radians).
-     * Build a rotation matrix around the Z axis (radians).
+     * Build a scale matrix.
+     * @summary Build a scale matrix.
+     * @param matrix4ScaleRequest 
      */
-    protected async _rotationZRaw(requestParameters: ApiMatrix4APIRotationZRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._rotationZRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a rotation matrix around the Z axis (radians).
-     * Build a rotation matrix around the Z axis (radians).
-     */
-    async rotationZ(matrix4RotationZRequest: Matrix4RotationZRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._rotationZRaw({ matrix4RotationZRequest: matrix4RotationZRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scale without sending the request
-     */
-    protected async _scaleRequestOpts(requestParameters: ApiMatrix4APIScaleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4ScaleRequest'] == null) {
+    scale(
+        matrix4ScaleRequest: Matrix4ScaleRequest
+    ): Matrix4Result {
+        if (matrix4ScaleRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4ScaleRequest',
                 'Required parameter "matrix4ScaleRequest" was null or undefined when calling scale().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.scale`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4ScaleRequest: matrix4ScaleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.scale`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4ScaleRequestToJSON(requestParameters['matrix4ScaleRequest']),
-        };
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
     /**
-     * Build a scale matrix.
-     * Build a scale matrix.
+     * Project a 3D point through a 4x4 matrix.
+     * @summary Project a 3D point through a 4x4 matrix.
+     * @param matrix4TransformPointRequest 
      */
-    protected async _scaleRaw(requestParameters: ApiMatrix4APIScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._scaleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a scale matrix.
-     * Build a scale matrix.
-     */
-    async scale(matrix4ScaleRequest: Matrix4ScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._scaleRaw({ matrix4ScaleRequest: matrix4ScaleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for transformPoint without sending the request
-     */
-    protected async _transformPointRequestOpts(requestParameters: ApiMatrix4APITransformPointRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4TransformPointRequest'] == null) {
+    transformPoint(
+        matrix4TransformPointRequest: Matrix4TransformPointRequest
+    ): Vector3Result {
+        if (matrix4TransformPointRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4TransformPointRequest',
                 'Required parameter "matrix4TransformPointRequest" was null or undefined when calling transformPoint().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.transformPoint`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4TransformPointRequest: matrix4TransformPointRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.transformPoint`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4TransformPointRequestToJSON(requestParameters['matrix4TransformPointRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Project a 3D point through a 4x4 matrix.
-     * Project a 3D point through a 4x4 matrix.
+     * Transform a 4D vector by a 4x4 matrix.
+     * @summary Transform a 4D vector by a 4x4 matrix.
+     * @param matrix4TransformVectorRequest 
      */
-    protected async _transformPointRaw(requestParameters: ApiMatrix4APITransformPointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._transformPointRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Project a 3D point through a 4x4 matrix.
-     * Project a 3D point through a 4x4 matrix.
-     */
-    async transformPoint(matrix4TransformPointRequest: Matrix4TransformPointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._transformPointRaw({ matrix4TransformPointRequest: matrix4TransformPointRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for transformVector without sending the request
-     */
-    protected async _transformVectorRequestOpts(requestParameters: ApiMatrix4APITransformVectorRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4TransformVectorRequest'] == null) {
+    transformVector(
+        matrix4TransformVectorRequest: Matrix4TransformVectorRequest
+    ): Vector4Result {
+        if (matrix4TransformVectorRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4TransformVectorRequest',
                 'Required parameter "matrix4TransformVectorRequest" was null or undefined when calling transformVector().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.transformVector`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4TransformVectorRequest: matrix4TransformVectorRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.transformVector`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4TransformVectorRequestToJSON(requestParameters['matrix4TransformVectorRequest']),
-        };
+        });
+        return Vector4ResultFromJSON(response.json());
     }
 
     /**
-     * Transform a 4D vector by a 4x4 matrix.
-     * Transform a 4D vector by a 4x4 matrix.
+     * Build a translation matrix.
+     * @summary Build a translation matrix.
+     * @param matrix4TranslationRequest 
      */
-    protected async _transformVectorRaw(requestParameters: ApiMatrix4APITransformVectorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector4Result>> {
-        const requestOptions = await this._transformVectorRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Transform a 4D vector by a 4x4 matrix.
-     * Transform a 4D vector by a 4x4 matrix.
-     */
-    async transformVector(matrix4TransformVectorRequest: Matrix4TransformVectorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector4Result> {
-        const response = await this._transformVectorRaw({ matrix4TransformVectorRequest: matrix4TransformVectorRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for translation without sending the request
-     */
-    protected async _translationRequestOpts(requestParameters: ApiMatrix4APITranslationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4TranslationRequest'] == null) {
+    translation(
+        matrix4TranslationRequest: Matrix4TranslationRequest
+    ): Matrix4Result {
+        if (matrix4TranslationRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4TranslationRequest',
                 'Required parameter "matrix4TranslationRequest" was null or undefined when calling translation().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.translation`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4TranslationRequest: matrix4TranslationRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.translation`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4TranslationRequestToJSON(requestParameters['matrix4TranslationRequest']),
-        };
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
     /**
-     * Build a translation matrix.
-     * Build a translation matrix.
+     * Transpose a 4x4 matrix.
+     * @summary Transpose a 4x4 matrix.
+     * @param matrix4TransposeRequest 
      */
-    protected async _translationRaw(requestParameters: ApiMatrix4APITranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._translationRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a translation matrix.
-     * Build a translation matrix.
-     */
-    async translation(matrix4TranslationRequest: Matrix4TranslationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._translationRaw({ matrix4TranslationRequest: matrix4TranslationRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for transpose without sending the request
-     */
-    protected async _transposeRequestOpts(requestParameters: ApiMatrix4APITransposeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['matrix4TransposeRequest'] == null) {
+    transpose(
+        matrix4TransposeRequest: Matrix4TransposeRequest
+    ): Matrix4Result {
+        if (matrix4TransposeRequest == null) {
             throw new runtime.RequiredError(
                 'matrix4TransposeRequest',
                 'Required parameter "matrix4TransposeRequest" was null or undefined when calling transpose().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Matrix4.transpose`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { matrix4TransposeRequest: matrix4TransposeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Matrix4.transpose`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Matrix4TransposeRequestToJSON(requestParameters['matrix4TransposeRequest']),
-        };
-    }
-
-    /**
-     * Transpose a 4x4 matrix.
-     * Transpose a 4x4 matrix.
-     */
-    protected async _transposeRaw(requestParameters: ApiMatrix4APITransposeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._transposeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Transpose a 4x4 matrix.
-     * Transpose a 4x4 matrix.
-     */
-    async transpose(matrix4TransposeRequest: Matrix4TransposeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._transposeRaw({ matrix4TransposeRequest: matrix4TransposeRequest }, initOverrides);
-        return await response.value();
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
 }

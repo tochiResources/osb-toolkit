@@ -37,8 +37,9 @@ export interface Object3dGetChildRequest {
     object: Object3d;
 }
 
+
 /**
- * Check if a given object implements the Object3dGetChildRequest interface.
+ * Type guard that checks whether `value` matches `Object3dGetChildRequest`.
  */
 export function instanceOfObject3dGetChildRequest(value: object): value is Object3dGetChildRequest {
     if (!('index' in value) || value['index'] === undefined) return false;

@@ -29,8 +29,9 @@ export interface ImportEstimateComposition {
     name: string;
 }
 
+
 /**
- * Check if a given object implements the ImportEstimateComposition interface.
+ * Type guard that checks whether `value` matches `ImportEstimateComposition`.
  */
 export function instanceOfImportEstimateComposition(value: object): value is ImportEstimateComposition {
     if (!('layers' in value) || value['layers'] === undefined) return false;

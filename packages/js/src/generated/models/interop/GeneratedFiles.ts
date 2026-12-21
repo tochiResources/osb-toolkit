@@ -33,8 +33,9 @@ export interface GeneratedFiles {
     files: Array<GeneratedFile>;
 }
 
+
 /**
- * Check if a given object implements the GeneratedFiles interface.
+ * Type guard that checks whether `value` matches `GeneratedFiles`.
  */
 export function instanceOfGeneratedFiles(value: object): value is GeneratedFiles {
     if (!('files' in value) || value['files'] === undefined) return false;

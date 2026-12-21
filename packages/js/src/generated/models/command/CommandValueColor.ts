@@ -45,13 +45,14 @@ export const CommandValueColorKindEnum = {
     Color: 'color',
 } as const;
 /**
- * The `CommandValueColorKindEnum` string enum alias.
+ * The `CommandValueColorKindEnum` enum values.
  */
 export type CommandValueColorKindEnum = typeof CommandValueColorKindEnum[keyof typeof CommandValueColorKindEnum];
 
 
+
 /**
- * Check if a given object implements the CommandValueColor interface.
+ * Type guard that checks whether `value` matches `CommandValueColor`.
  */
 export function instanceOfCommandValueColor(value: object): value is CommandValueColor {
     if (!('kind' in value) || value['kind'] === undefined) return false;

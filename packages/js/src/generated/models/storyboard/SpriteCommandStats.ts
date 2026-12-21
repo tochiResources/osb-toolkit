@@ -105,8 +105,9 @@ export interface SpriteCommandStats {
     triggerCount: number;
 }
 
+
 /**
- * Check if a given object implements the SpriteCommandStats interface.
+ * Type guard that checks whether `value` matches `SpriteCommandStats`.
  */
 export function instanceOfSpriteCommandStats(value: object): value is SpriteCommandStats {
     if (!('byKind' in value) || value['byKind'] === undefined) return false;

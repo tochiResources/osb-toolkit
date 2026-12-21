@@ -31,8 +31,8 @@ export abstract class Audio implements Disposable {
      *
      * @returns The loaded audio duration
      */
-    async audioDuration(): Promise<number> {
-        return (await this.api.audioDuration()).audioDuration;
+    audioDuration(): number {
+        return this.api.audioDuration().audioDuration;
     }
 
     /**
@@ -42,7 +42,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(path: string): Promise<FftResult>;
+    fft(path: string): FftResult;
     /**
      * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
@@ -51,7 +51,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(path: string, options?: Omit<FftOptions, 'path'>): Promise<FftResult>;
+    fft(path: string, options?: Omit<FftOptions, 'path'>): FftResult;
     /**
      * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
@@ -59,7 +59,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(options: FftOptions): Promise<FftResult>;
+    fft(options: FftOptions): FftResult;
     /**
      * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
@@ -67,7 +67,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async fft(...args: unknown[]): Promise<FftResult> {
+    fft(...args: unknown[]): FftResult {
         const options: FftOptions =
             args.length === 1 && isFftOptions(args[0])
             ? args[0]
@@ -89,7 +89,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number): Promise<FftResult>;
+    getFft(time: number, magnitudes: number): FftResult;
     /**
      * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
@@ -99,7 +99,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null): Promise<FftResult>;
+    getFft(time: number, magnitudes: number, cutoff: number | null): FftResult;
     /**
      * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
@@ -110,7 +110,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null): Promise<FftResult>;
+    getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null): FftResult;
     /**
      * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
@@ -122,7 +122,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, options?: Omit<GetFftOptions, 'time' | 'magnitudes' | 'cutoff' | 'easing'>): Promise<FftResult>;
+    getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, options?: Omit<GetFftOptions, 'time' | 'magnitudes' | 'cutoff' | 'easing'>): FftResult;
     /**
      * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
@@ -130,7 +130,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(options: GetFftOptions): Promise<FftResult>;
+    getFft(options: GetFftOptions): FftResult;
     /**
      * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
@@ -138,7 +138,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(...args: unknown[]): Promise<FftResult> {
+    getFft(...args: unknown[]): FftResult {
         const options: GetFftOptions =
             args.length === 1 && isGetFftOptions(args[0])
             ? args[0]
@@ -161,7 +161,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT frequency in hertz
      */
-    async getFftFrequency(): Promise<number>;
+    getFftFrequency(): number;
     /**
      * Return the dominant or custom FFT frequency in hertz.
      *
@@ -169,7 +169,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT frequency in hertz
      */
-    async getFftFrequency(customFrequency: number | null): Promise<number>;
+    getFftFrequency(customFrequency: number | null): number;
     /**
      * Return the dominant or custom FFT frequency in hertz.
      *
@@ -178,7 +178,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT frequency in hertz
      */
-    async getFftFrequency(customFrequency: number | null, options?: Omit<FftFrequencyOptions, 'customFrequency'>): Promise<number>;
+    getFftFrequency(customFrequency: number | null, options?: Omit<FftFrequencyOptions, 'customFrequency'>): number;
     /**
      * Return the dominant or custom FFT frequency in hertz.
      *
@@ -186,7 +186,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT frequency in hertz
      */
-    async getFftFrequency(options: FftFrequencyOptions): Promise<number>;
+    getFftFrequency(options: FftFrequencyOptions): number;
     /**
      * Return the dominant or custom FFT frequency in hertz.
      *
@@ -194,7 +194,7 @@ export abstract class Audio implements Disposable {
      *
      * @returns The FFT frequency in hertz
      */
-    async getFftFrequency(...args: unknown[]): Promise<number> {
+    getFftFrequency(...args: unknown[]): number {
         const options: FftFrequencyOptions =
             args.length === 1 && isFftFrequencyOptions(args[0])
             ? args[0]
@@ -207,6 +207,6 @@ export abstract class Audio implements Disposable {
             : (() => {
                   throw new TypeError(`getFftFrequency: unsupported arguments`);
               })();
-        return (await this.api.getFftFrequency(options)).value;
+        return this.api.getFftFrequency(options).value;
     }
 }

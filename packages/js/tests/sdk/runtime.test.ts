@@ -242,7 +242,7 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
     const sb = new Generator();
     try {
       const audio = await sb.createAudio();
-      await expect(audio.fft({ path: 'does-not-exist.wav' })).rejects.toThrow();
+      expect(() => audio.fft({ path: 'does-not-exist.wav' })).toThrow();
     } finally {
       sb.dispose();
     }
@@ -252,9 +252,12 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
     const sb = new Generator();
     try {
       const audio = await sb.createAudio();
-      const error = await audio
-        .fft({ path: 'does-not-exist.wav' })
-        .catch((value: unknown) => value);
+      let error: unknown;
+      try {
+        audio.fft({ path: 'does-not-exist.wav' });
+      } catch (value) {
+        error = value;
+      }
       expect(error).toBeInstanceOf(TochiResError);
       expect(error).toBeInstanceOf(ResponseError);
       expect(error).toMatchObject({

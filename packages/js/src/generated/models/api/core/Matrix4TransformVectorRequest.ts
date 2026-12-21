@@ -44,8 +44,9 @@ export interface Matrix4TransformVectorRequest {
     vector: Vector4;
 }
 
+
 /**
- * Check if a given object implements the Matrix4TransformVectorRequest interface.
+ * Type guard that checks whether `value` matches `Matrix4TransformVectorRequest`.
  */
 export function instanceOfMatrix4TransformVectorRequest(value: object): value is Matrix4TransformVectorRequest {
     if (!('matrix' in value) || value['matrix'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface MeshFacesResult {
     faces: Array<MeshFace>;
 }
 
+
 /**
- * Check if a given object implements the MeshFacesResult interface.
+ * Type guard that checks whether `value` matches `MeshFacesResult`.
  */
 export function instanceOfMeshFacesResult(value: object): value is MeshFacesResult {
     if (!('faces' in value) || value['faces'] === undefined) return false;

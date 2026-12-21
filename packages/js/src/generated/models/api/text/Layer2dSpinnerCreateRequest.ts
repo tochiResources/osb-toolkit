@@ -72,8 +72,9 @@ export interface Layer2dSpinnerCreateRequest {
     layer: Layer2d;
 }
 
+
 /**
- * Check if a given object implements the Layer2dSpinnerCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer2dSpinnerCreateRequest`.
  */
 export function instanceOfLayer2dSpinnerCreateRequest(value: object): value is Layer2dSpinnerCreateRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

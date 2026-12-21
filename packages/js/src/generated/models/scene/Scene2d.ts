@@ -63,8 +63,9 @@ export interface Scene2d {
     timelines?: Array<TimelineContext>;
 }
 
+
 /**
- * Check if a given object implements the Scene2d interface.
+ * Type guard that checks whether `value` matches `Scene2d`.
  */
 export function instanceOfScene2d(value: object): value is Scene2d {
     return true;

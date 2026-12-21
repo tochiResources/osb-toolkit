@@ -28,7 +28,7 @@ export abstract class Orientation {
      *
      * @returns The resolved screen rotation and scale
      */
-    static async resolve(orientation: SpriteOrientation, context: ProjectionContext): Promise<ResolvedSpriteOutput>;
+    static resolve(orientation: SpriteOrientation, context: ProjectionContext): ResolvedSpriteOutput;
     /**
      * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
      *
@@ -36,7 +36,7 @@ export abstract class Orientation {
      *
      * @returns The resolved screen rotation and scale
      */
-    static async resolve(options: OrientationResolveOptions): Promise<ResolvedSpriteOutput>;
+    static resolve(options: OrientationResolveOptions): ResolvedSpriteOutput;
     /**
      * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
      *
@@ -44,7 +44,7 @@ export abstract class Orientation {
      *
      * @returns The resolved screen rotation and scale
      */
-    static async resolve(...args: unknown[]): Promise<ResolvedSpriteOutput> {
+    static resolve(...args: unknown[]): ResolvedSpriteOutput {
         const options: OrientationResolveOptions =
             args.length === 1 && isOrientationResolveOptions(args[0])
             ? args[0]

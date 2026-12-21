@@ -37,8 +37,9 @@ export interface Box2FromCenterSizeRequest {
     size: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Box2FromCenterSizeRequest interface.
+ * Type guard that checks whether `value` matches `Box2FromCenterSizeRequest`.
  */
 export function instanceOfBox2FromCenterSizeRequest(value: object): value is Box2FromCenterSizeRequest {
     if (!('center' in value) || value['center'] === undefined) return false;

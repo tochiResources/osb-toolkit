@@ -47,8 +47,9 @@ export interface AdapterCapability {
 
 
 
+
 /**
- * Check if a given object implements the AdapterCapability interface.
+ * Type guard that checks whether `value` matches `AdapterCapability`.
  */
 export function instanceOfAdapterCapability(value: object): value is AdapterCapability {
     if (!('direction' in value) || value['direction'] === undefined) return false;

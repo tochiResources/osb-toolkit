@@ -41,8 +41,9 @@ export interface AssetCopyPlanRequest {
     projectRoot: string;
 }
 
+
 /**
- * Check if a given object implements the AssetCopyPlanRequest interface.
+ * Type guard that checks whether `value` matches `AssetCopyPlanRequest`.
  */
 export function instanceOfAssetCopyPlanRequest(value: object): value is AssetCopyPlanRequest {
     if (!('entries' in value) || value['entries'] === undefined) return false;

@@ -64,8 +64,9 @@ export interface Object2dFadeRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the Object2dFadeRequest interface.
+ * Type guard that checks whether `value` matches `Object2dFadeRequest`.
  */
 export function instanceOfObject2dFadeRequest(value: object): value is Object2dFadeRequest {
     if (!('startTime' in value) || value['startTime'] === undefined) return false;

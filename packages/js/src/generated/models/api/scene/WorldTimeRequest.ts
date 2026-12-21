@@ -37,8 +37,9 @@ export interface WorldTimeRequest {
     world: World;
 }
 
+
 /**
- * Check if a given object implements the WorldTimeRequest interface.
+ * Type guard that checks whether `value` matches `WorldTimeRequest`.
  */
 export function instanceOfWorldTimeRequest(value: object): value is WorldTimeRequest {
     if (!('world' in value) || value['world'] === undefined) return false;

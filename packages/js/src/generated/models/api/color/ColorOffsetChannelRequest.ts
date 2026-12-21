@@ -57,8 +57,9 @@ export interface ColorOffsetChannelRequest {
 
 
 
+
 /**
- * Check if a given object implements the ColorOffsetChannelRequest interface.
+ * Type guard that checks whether `value` matches `ColorOffsetChannelRequest`.
  */
 export function instanceOfColorOffsetChannelRequest(value: object): value is ColorOffsetChannelRequest {
     if (!('channel' in value) || value['channel'] === undefined) return false;

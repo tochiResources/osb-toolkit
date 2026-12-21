@@ -33,8 +33,9 @@ export interface ProjectArchiveListing {
     entries: Array<ArchiveEntryInfo>;
 }
 
+
 /**
- * Check if a given object implements the ProjectArchiveListing interface.
+ * Type guard that checks whether `value` matches `ProjectArchiveListing`.
  */
 export function instanceOfProjectArchiveListing(value: object): value is ProjectArchiveListing {
     if (!('entries' in value) || value['entries'] === undefined) return false;

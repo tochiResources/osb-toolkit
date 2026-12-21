@@ -69,8 +69,9 @@ export interface BakeOutput {
 
 
 
+
 /**
- * Check if a given object implements the BakeOutput interface.
+ * Type guard that checks whether `value` matches `BakeOutput`.
  */
 export function instanceOfBakeOutput(value: object): value is BakeOutput {
     if (!('frameCount' in value) || value['frameCount'] === undefined) return false;

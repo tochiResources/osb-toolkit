@@ -37,8 +37,9 @@ export interface ImageResizeRequest {
     width?: number | null;
 }
 
+
 /**
- * Check if a given object implements the ImageResizeRequest interface.
+ * Type guard that checks whether `value` matches `ImageResizeRequest`.
  */
 export function instanceOfImageResizeRequest(value: object): value is ImageResizeRequest {
     if (!('output' in value) || value['output'] === undefined) return false;

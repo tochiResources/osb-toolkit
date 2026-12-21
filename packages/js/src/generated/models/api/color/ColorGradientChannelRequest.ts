@@ -62,8 +62,9 @@ export interface ColorGradientChannelRequest {
 
 
 
+
 /**
- * Check if a given object implements the ColorGradientChannelRequest interface.
+ * Type guard that checks whether `value` matches `ColorGradientChannelRequest`.
  */
 export function instanceOfColorGradientChannelRequest(value: object): value is ColorGradientChannelRequest {
     if (!('stops' in value) || value['stops'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface SpriteExcludeRequest {
     sprite: number;
 }
 
+
 /**
- * Check if a given object implements the SpriteExcludeRequest interface.
+ * Type guard that checks whether `value` matches `SpriteExcludeRequest`.
  */
 export function instanceOfSpriteExcludeRequest(value: object): value is SpriteExcludeRequest {
     if (!('exclude' in value) || value['exclude'] === undefined) return false;

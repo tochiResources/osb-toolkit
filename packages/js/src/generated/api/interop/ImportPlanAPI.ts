@@ -59,289 +59,145 @@ import {
     StringResultToJSON,
 } from '../../models/api/core/StringResult';
 
-export interface ApiImportPlanAPIBakeAeProjectRequest {
-    /**
-     * 
-     */
-    importPlanFromAeProjectRequest: ImportPlanFromAeProjectRequest;
-}
-
-export interface ApiImportPlanAPIBaseNameRequest {
-    /**
-     * 
-     */
-    importPlanBaseNameRequest: ImportPlanBaseNameRequest;
-}
-
-export interface ApiImportPlanAPICreateRequest {
-    /**
-     * 
-     */
-    importPlanCreateRequest: ImportPlanCreateRequest;
-}
-
-export interface ApiImportPlanAPIEstimateRequest {
-    /**
-     * 
-     */
-    importPlanEstimateRequest: ImportPlanEstimateRequest;
-}
-
-export interface ApiImportPlanAPIFromAeProjectRequest {
-    /**
-     * 
-     */
-    importPlanFromAeProjectRequest: ImportPlanFromAeProjectRequest;
-}
-
 /**
  * 
  */
-export class ImportPlanAPI extends runtime.BaseAPI {
+export class ImportPlanAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for bakeAeProject without sending the request
+     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     * @summary Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     * @param importPlanFromAeProjectRequest 
      */
-    protected async _bakeAeProjectRequestOpts(requestParameters: ApiImportPlanAPIBakeAeProjectRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['importPlanFromAeProjectRequest'] == null) {
+    bakeAeProject(
+        importPlanFromAeProjectRequest: ImportPlanFromAeProjectRequest
+    ): AeBakeResult {
+        if (importPlanFromAeProjectRequest == null) {
             throw new runtime.RequiredError(
                 'importPlanFromAeProjectRequest',
                 'Required parameter "importPlanFromAeProjectRequest" was null or undefined when calling bakeAeProject().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/ImportPlan.bakeAeProject`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { importPlanFromAeProjectRequest: importPlanFromAeProjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/ImportPlan.bakeAeProject`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImportPlanFromAeProjectRequestToJSON(requestParameters['importPlanFromAeProjectRequest']),
-        };
+        });
+        return AeBakeResultFromJSON(response.json());
     }
 
     /**
-     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
-     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
+     * The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
+     * @summary The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
+     * @param importPlanBaseNameRequest 
      */
-    protected async _bakeAeProjectRaw(requestParameters: ApiImportPlanAPIBakeAeProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AeBakeResult>> {
-        const requestOptions = await this._bakeAeProjectRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AeBakeResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
-     * Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.
-     */
-    async bakeAeProject(importPlanFromAeProjectRequest: ImportPlanFromAeProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AeBakeResult> {
-        const response = await this._bakeAeProjectRaw({ importPlanFromAeProjectRequest: importPlanFromAeProjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for baseName without sending the request
-     */
-    protected async _baseNameRequestOpts(requestParameters: ApiImportPlanAPIBaseNameRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['importPlanBaseNameRequest'] == null) {
+    baseName(
+        importPlanBaseNameRequest: ImportPlanBaseNameRequest
+    ): StringResult {
+        if (importPlanBaseNameRequest == null) {
             throw new runtime.RequiredError(
                 'importPlanBaseNameRequest',
                 'Required parameter "importPlanBaseNameRequest" was null or undefined when calling baseName().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/ImportPlan.baseName`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { importPlanBaseNameRequest: importPlanBaseNameRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/ImportPlan.baseName`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImportPlanBaseNameRequestToJSON(requestParameters['importPlanBaseNameRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
-     * The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
+     * Plan a storyboard\'s import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
+     * @summary Plan a storyboard\'s import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
+     * @param importPlanCreateRequest 
      */
-    protected async _baseNameRaw(requestParameters: ApiImportPlanAPIBaseNameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._baseNameRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
-     * The storyboard base name for a mapset folder and optional beatmap metadata: `<mapsetId> <artist> - <title>`.
-     */
-    async baseName(importPlanBaseNameRequest: ImportPlanBaseNameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._baseNameRaw({ importPlanBaseNameRequest: importPlanBaseNameRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for create without sending the request
-     */
-    protected async _createRequestOpts(requestParameters: ApiImportPlanAPICreateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['importPlanCreateRequest'] == null) {
+    create(
+        importPlanCreateRequest: ImportPlanCreateRequest
+    ): ImportPlan {
+        if (importPlanCreateRequest == null) {
             throw new runtime.RequiredError(
                 'importPlanCreateRequest',
                 'Required parameter "importPlanCreateRequest" was null or undefined when calling create().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/ImportPlan.create`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { importPlanCreateRequest: importPlanCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/ImportPlan.create`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImportPlanCreateRequestToJSON(requestParameters['importPlanCreateRequest']),
-        };
+        });
+        return ImportPlanFromJSON(response.json());
     }
 
     /**
-     * Plan a storyboard\'s import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
-     * Plan a storyboard\'s import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
+     * Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
+     * @summary Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
+     * @param importPlanEstimateRequest 
      */
-    protected async _createRaw(requestParameters: ApiImportPlanAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImportPlan>> {
-        const requestOptions = await this._createRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImportPlanFromJSON(jsonValue));
-    }
-
-    /**
-     * Plan a storyboard\'s import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
-     * Plan a storyboard\'s import into After Effects: one host layer per sprite, animation or sample with cleaned commands, visibility windows, optional sprite reuse, the widescreen and negative-time shifts, and one composition per osu! layer.
-     */
-    async create(importPlanCreateRequest: ImportPlanCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImportPlan> {
-        const response = await this._createRaw({ importPlanCreateRequest: importPlanCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for estimate without sending the request
-     */
-    protected async _estimateRequestOpts(requestParameters: ApiImportPlanAPIEstimateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['importPlanEstimateRequest'] == null) {
+    estimate(
+        importPlanEstimateRequest: ImportPlanEstimateRequest
+    ): ImportEstimate {
+        if (importPlanEstimateRequest == null) {
             throw new runtime.RequiredError(
                 'importPlanEstimateRequest',
                 'Required parameter "importPlanEstimateRequest" was null or undefined when calling estimate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/ImportPlan.estimate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { importPlanEstimateRequest: importPlanEstimateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/ImportPlan.estimate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImportPlanEstimateRequestToJSON(requestParameters['importPlanEstimateRequest']),
-        };
+        });
+        return ImportEstimateFromJSON(response.json());
     }
 
     /**
-     * Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
-     * Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
+     * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
+     * @summary Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
+     * @param importPlanFromAeProjectRequest 
      */
-    protected async _estimateRaw(requestParameters: ApiImportPlanAPIEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImportEstimate>> {
-        const requestOptions = await this._estimateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImportEstimateFromJSON(jsonValue));
-    }
-
-    /**
-     * Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
-     * Estimate how long a host takes to materialize an import plan at a layers-per-composition cap.
-     */
-    async estimate(importPlanEstimateRequest: ImportPlanEstimateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImportEstimate> {
-        const response = await this._estimateRaw({ importPlanEstimateRequest: importPlanEstimateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fromAeProject without sending the request
-     */
-    protected async _fromAeProjectRequestOpts(requestParameters: ApiImportPlanAPIFromAeProjectRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['importPlanFromAeProjectRequest'] == null) {
+    fromAeProject(
+        importPlanFromAeProjectRequest: ImportPlanFromAeProjectRequest
+    ): Storyboard {
+        if (importPlanFromAeProjectRequest == null) {
             throw new runtime.RequiredError(
                 'importPlanFromAeProjectRequest',
                 'Required parameter "importPlanFromAeProjectRequest" was null or undefined when calling fromAeProject().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/ImportPlan.fromAeProject`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { importPlanFromAeProjectRequest: importPlanFromAeProjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/ImportPlan.fromAeProject`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ImportPlanFromAeProjectRequestToJSON(requestParameters['importPlanFromAeProjectRequest']),
-        };
-    }
-
-    /**
-     * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
-     * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
-     */
-    protected async _fromAeProjectRaw(requestParameters: ApiImportPlanAPIFromAeProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Storyboard>> {
-        const requestOptions = await this._fromAeProjectRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardFromJSON(jsonValue));
-    }
-
-    /**
-     * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
-     * Bake an After Effects project into a storyboard: each supported, visible layer becomes a sprite, animation or sample, with commands from its keyframes (optionally clipped to its in/out points and post-processed with generate options).
-     */
-    async fromAeProject(importPlanFromAeProjectRequest: ImportPlanFromAeProjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
-        const response = await this._fromAeProjectRaw({ importPlanFromAeProjectRequest: importPlanFromAeProjectRequest }, initOverrides);
-        return await response.value();
+        });
+        return StoryboardFromJSON(response.json());
     }
 
 }

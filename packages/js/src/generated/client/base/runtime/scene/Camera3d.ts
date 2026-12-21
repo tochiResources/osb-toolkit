@@ -53,7 +53,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns The linearized depth
      */
-    async linearizeZ(camera: Camera3dState, z: number): Promise<number>;
+    linearizeZ(camera: Camera3dState, z: number): number;
     /**
      * Linearize a normalized device depth value through the camera's clip planes.
      *
@@ -61,7 +61,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns The linearized depth
      */
-    async linearizeZ(options: Camera3dLinearizeZOptions): Promise<number>;
+    linearizeZ(options: Camera3dLinearizeZOptions): number;
     /**
      * Linearize a normalized device depth value through the camera's clip planes.
      *
@@ -69,7 +69,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns The linearized depth
      */
-    async linearizeZ(...args: unknown[]): Promise<number> {
+    linearizeZ(...args: unknown[]): number {
         const options: Camera3dLinearizeZOptions =
             args.length === 1 && isCamera3dLinearizeZOptions(args[0])
             ? args[0]
@@ -78,7 +78,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`linearizeZ: unsupported arguments`);
               })();
-        return (await new Camera3dAPI(this.configuration).linearizeZ(options)).value;
+        return new Camera3dAPI(this.configuration).linearizeZ(options).value;
     }
 
     /**
@@ -88,7 +88,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns The sampled 3D camera
      */
-    async stateAt(time: number): Promise<Camera3dState>;
+    stateAt(time: number): Camera3dState;
     /**
      * Sample a 3D camera's projection and view state at a time.
      *
@@ -96,7 +96,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns The sampled 3D camera
      */
-    async stateAt(options: Camera3dStateOptions): Promise<Camera3dState>;
+    stateAt(options: Camera3dStateOptions): Camera3dState;
     /**
      * Sample a 3D camera's projection and view state at a time.
      *
@@ -104,7 +104,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns The sampled 3D camera
      */
-    async stateAt(...args: unknown[]): Promise<Camera3dState> {
+    stateAt(...args: unknown[]): Camera3dState {
         const options: Camera3dStateOptions =
             args.length === 1 && isCamera3dStateOptions(args[0])
             ? args[0]
@@ -125,7 +125,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns The projected screen-space point `(x, y, depth, w)`
      */
-    async toScreenSpace(camera: Camera3dState, transform: Matrix4, point: Vector3): Promise<Vector4>;
+    toScreenSpace(camera: Camera3dState, transform: Matrix4, point: Vector3): Vector4;
     /**
      * Project a 3D point through the camera into screen-space x, y, depth and w.
      *
@@ -133,7 +133,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns The projected screen-space point `(x, y, depth, w)`
      */
-    async toScreenSpace(options: Camera3dToScreenSpaceOptions): Promise<Vector4>;
+    toScreenSpace(options: Camera3dToScreenSpaceOptions): Vector4;
     /**
      * Project a 3D point through the camera into screen-space x, y, depth and w.
      *
@@ -141,7 +141,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns The projected screen-space point `(x, y, depth, w)`
      */
-    async toScreenSpace(...args: unknown[]): Promise<Vector4> {
+    toScreenSpace(...args: unknown[]): Vector4 {
         const options: Camera3dToScreenSpaceOptions =
             args.length === 1 && isCamera3dToScreenSpaceOptions(args[0])
             ? args[0]
@@ -160,7 +160,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's anchor at a time.
      */
-    async anchorAt(time: number): Promise<Vector3>;
+    anchorAt(time: number): Vector3;
     /**
      * Sample the 3d camera's anchor at a time.
      *
@@ -168,7 +168,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's anchor at a time.
      */
-    async anchorAt(options: Camera3dTimeOptions): Promise<Vector3>;
+    anchorAt(options: Camera3dTimeOptions): Vector3;
     /**
      * Sample the 3d camera's anchor at a time.
      *
@@ -176,7 +176,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's anchor at a time.
      */
-    async anchorAt(...args: unknown[]): Promise<Vector3> {
+    anchorAt(...args: unknown[]): Vector3 {
         const options: Camera3dTimeOptions =
             args.length === 1 && isCamera3dTimeOptions(args[0])
             ? args[0]
@@ -185,7 +185,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorAt: unsupported arguments`);
               })();
-        return (await new Camera3dAPI(this.configuration).anchorAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['anchorAt']>[0])).value;
+        return new Camera3dAPI(this.configuration).anchorAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['anchorAt']>[0]).value;
     }
 
     /**
@@ -195,7 +195,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's color at a time.
      */
-    async colorAt(time: number): Promise<Color4>;
+    colorAt(time: number): Color4;
     /**
      * Sample the 3d camera's color at a time.
      *
@@ -203,7 +203,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's color at a time.
      */
-    async colorAt(options: Camera3dTimeOptions): Promise<Color4>;
+    colorAt(options: Camera3dTimeOptions): Color4;
     /**
      * Sample the 3d camera's color at a time.
      *
@@ -211,7 +211,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's color at a time.
      */
-    async colorAt(...args: unknown[]): Promise<Color4> {
+    colorAt(...args: unknown[]): Color4 {
         const options: Camera3dTimeOptions =
             args.length === 1 && isCamera3dTimeOptions(args[0])
             ? args[0]
@@ -220,7 +220,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`colorAt: unsupported arguments`);
               })();
-        return (await new Camera3dAPI(this.configuration).colorAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['colorAt']>[0])).value;
+        return new Camera3dAPI(this.configuration).colorAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['colorAt']>[0]).value;
     }
 
     /**
@@ -228,7 +228,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
-    async configure(options: Camera3dConfigureOptions): Promise<Camera3dInfo> {
+    configure(options: Camera3dConfigureOptions): Camera3dInfo {
         return new Camera3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Camera3dAPI['configure']>[0]);
     }
 
@@ -239,7 +239,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample depth-of-field opacity and blur for a 3d camera distance.
      */
-    async dofAt(distance: number): Promise<WorldDofResult>;
+    dofAt(distance: number): WorldDofResult;
     /**
      * Sample depth-of-field opacity and blur for a 3d camera distance.
      *
@@ -247,7 +247,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample depth-of-field opacity and blur for a 3d camera distance.
      */
-    async dofAt(options: Camera3dDistanceOptions): Promise<WorldDofResult>;
+    dofAt(options: Camera3dDistanceOptions): WorldDofResult;
     /**
      * Sample depth-of-field opacity and blur for a 3d camera distance.
      *
@@ -255,7 +255,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample depth-of-field opacity and blur for a 3d camera distance.
      */
-    async dofAt(...args: unknown[]): Promise<WorldDofResult> {
+    dofAt(...args: unknown[]): WorldDofResult {
         const options: Camera3dDistanceOptions =
             args.length === 1 && isCamera3dDistanceOptions(args[0])
             ? args[0]
@@ -272,7 +272,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Return the 3d camera's identity, transform and projection information.
      */
-    async info(): Promise<Camera3dInfo> {
+    info(): Camera3dInfo {
         return new Camera3dAPI(this.configuration).info({ camera: this.value } as Parameters<Camera3dAPI['info']>[0]);
     }
 
@@ -283,7 +283,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Select the 3d camera LOD level for a distance.
      */
-    async lodAt(distance: number): Promise<LodSampleResult>;
+    lodAt(distance: number): LodSampleResult;
     /**
      * Select the 3d camera LOD level for a distance.
      *
@@ -291,7 +291,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Select the 3d camera LOD level for a distance.
      */
-    async lodAt(options: Camera3dDistanceOptions): Promise<LodSampleResult>;
+    lodAt(options: Camera3dDistanceOptions): LodSampleResult;
     /**
      * Select the 3d camera LOD level for a distance.
      *
@@ -299,7 +299,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Select the 3d camera LOD level for a distance.
      */
-    async lodAt(...args: unknown[]): Promise<LodSampleResult> {
+    lodAt(...args: unknown[]): LodSampleResult {
         const options: Camera3dDistanceOptions =
             args.length === 1 && isCamera3dDistanceOptions(args[0])
             ? args[0]
@@ -318,7 +318,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's opacity at a time.
      */
-    async opacityAt(time: number): Promise<number>;
+    opacityAt(time: number): number;
     /**
      * Sample the 3d camera's opacity at a time.
      *
@@ -326,7 +326,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's opacity at a time.
      */
-    async opacityAt(options: Camera3dTimeOptions): Promise<number>;
+    opacityAt(options: Camera3dTimeOptions): number;
     /**
      * Sample the 3d camera's opacity at a time.
      *
@@ -334,7 +334,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's opacity at a time.
      */
-    async opacityAt(...args: unknown[]): Promise<number> {
+    opacityAt(...args: unknown[]): number {
         const options: Camera3dTimeOptions =
             args.length === 1 && isCamera3dTimeOptions(args[0])
             ? args[0]
@@ -343,7 +343,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`opacityAt: unsupported arguments`);
               })();
-        return (await new Camera3dAPI(this.configuration).opacityAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['opacityAt']>[0])).value;
+        return new Camera3dAPI(this.configuration).opacityAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['opacityAt']>[0]).value;
     }
 
     /**
@@ -353,7 +353,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's position at a time.
      */
-    async positionAt(time: number): Promise<Vector3>;
+    positionAt(time: number): Vector3;
     /**
      * Sample the 3d camera's position at a time.
      *
@@ -361,7 +361,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's position at a time.
      */
-    async positionAt(options: Camera3dTimeOptions): Promise<Vector3>;
+    positionAt(options: Camera3dTimeOptions): Vector3;
     /**
      * Sample the 3d camera's position at a time.
      *
@@ -369,7 +369,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's position at a time.
      */
-    async positionAt(...args: unknown[]): Promise<Vector3> {
+    positionAt(...args: unknown[]): Vector3 {
         const options: Camera3dTimeOptions =
             args.length === 1 && isCamera3dTimeOptions(args[0])
             ? args[0]
@@ -378,7 +378,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`positionAt: unsupported arguments`);
               })();
-        return (await new Camera3dAPI(this.configuration).positionAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['positionAt']>[0])).value;
+        return new Camera3dAPI(this.configuration).positionAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['positionAt']>[0]).value;
     }
 
     /**
@@ -388,7 +388,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's rotation at a time.
      */
-    async rotationAt(time: number): Promise<Vector3>;
+    rotationAt(time: number): Vector3;
     /**
      * Sample the 3d camera's rotation at a time.
      *
@@ -396,7 +396,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's rotation at a time.
      */
-    async rotationAt(options: Camera3dTimeOptions): Promise<Vector3>;
+    rotationAt(options: Camera3dTimeOptions): Vector3;
     /**
      * Sample the 3d camera's rotation at a time.
      *
@@ -404,7 +404,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's rotation at a time.
      */
-    async rotationAt(...args: unknown[]): Promise<Vector3> {
+    rotationAt(...args: unknown[]): Vector3 {
         const options: Camera3dTimeOptions =
             args.length === 1 && isCamera3dTimeOptions(args[0])
             ? args[0]
@@ -413,7 +413,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotationAt: unsupported arguments`);
               })();
-        return (await new Camera3dAPI(this.configuration).rotationAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['rotationAt']>[0])).value;
+        return new Camera3dAPI(this.configuration).rotationAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['rotationAt']>[0]).value;
     }
 
     /**
@@ -423,7 +423,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's world position at a time.
      */
-    async worldPositionAt(time: number): Promise<Vector3>;
+    worldPositionAt(time: number): Vector3;
     /**
      * Sample the 3d camera's world position at a time.
      *
@@ -431,7 +431,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's world position at a time.
      */
-    async worldPositionAt(options: Camera3dTimeOptions): Promise<Vector3>;
+    worldPositionAt(options: Camera3dTimeOptions): Vector3;
     /**
      * Sample the 3d camera's world position at a time.
      *
@@ -439,7 +439,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's world position at a time.
      */
-    async worldPositionAt(...args: unknown[]): Promise<Vector3> {
+    worldPositionAt(...args: unknown[]): Vector3 {
         const options: Camera3dTimeOptions =
             args.length === 1 && isCamera3dTimeOptions(args[0])
             ? args[0]
@@ -448,7 +448,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`worldPositionAt: unsupported arguments`);
               })();
-        return (await new Camera3dAPI(this.configuration).worldPositionAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['worldPositionAt']>[0])).value;
+        return new Camera3dAPI(this.configuration).worldPositionAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['worldPositionAt']>[0]).value;
     }
 
     /**
@@ -458,7 +458,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's world rotation at a time.
      */
-    async worldRotationAt(time: number): Promise<Vector3>;
+    worldRotationAt(time: number): Vector3;
     /**
      * Sample the 3d camera's world rotation at a time.
      *
@@ -466,7 +466,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's world rotation at a time.
      */
-    async worldRotationAt(options: Camera3dTimeOptions): Promise<Vector3>;
+    worldRotationAt(options: Camera3dTimeOptions): Vector3;
     /**
      * Sample the 3d camera's world rotation at a time.
      *
@@ -474,7 +474,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's world rotation at a time.
      */
-    async worldRotationAt(...args: unknown[]): Promise<Vector3> {
+    worldRotationAt(...args: unknown[]): Vector3 {
         const options: Camera3dTimeOptions =
             args.length === 1 && isCamera3dTimeOptions(args[0])
             ? args[0]
@@ -483,7 +483,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`worldRotationAt: unsupported arguments`);
               })();
-        return (await new Camera3dAPI(this.configuration).worldRotationAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['worldRotationAt']>[0])).value;
+        return new Camera3dAPI(this.configuration).worldRotationAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['worldRotationAt']>[0]).value;
     }
 
     /**
@@ -493,7 +493,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's depth at a time.
      */
-    async zDepthAt(time: number): Promise<number>;
+    zDepthAt(time: number): number;
     /**
      * Sample the 3d camera's depth at a time.
      *
@@ -501,7 +501,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's depth at a time.
      */
-    async zDepthAt(options: Camera3dTimeOptions): Promise<number>;
+    zDepthAt(options: Camera3dTimeOptions): number;
     /**
      * Sample the 3d camera's depth at a time.
      *
@@ -509,7 +509,7 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
      *
      * @returns Sample the 3d camera's depth at a time.
      */
-    async zDepthAt(...args: unknown[]): Promise<number> {
+    zDepthAt(...args: unknown[]): number {
         const options: Camera3dTimeOptions =
             args.length === 1 && isCamera3dTimeOptions(args[0])
             ? args[0]
@@ -518,6 +518,6 @@ export abstract class Camera3d extends Node3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`zDepthAt: unsupported arguments`);
               })();
-        return (await new Camera3dAPI(this.configuration).zDepthAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['zDepthAt']>[0])).value;
+        return new Camera3dAPI(this.configuration).zDepthAt({ ...options, camera: this.value } as Parameters<Camera3dAPI['zDepthAt']>[0]).value;
     }
 }

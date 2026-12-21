@@ -29,8 +29,9 @@ export interface MathMinRequest {
     b: number;
 }
 
+
 /**
- * Check if a given object implements the MathMinRequest interface.
+ * Type guard that checks whether `value` matches `MathMinRequest`.
  */
 export function instanceOfMathMinRequest(value: object): value is MathMinRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

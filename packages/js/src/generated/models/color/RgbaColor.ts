@@ -37,8 +37,9 @@ export interface RgbaColor {
     r: number;
 }
 
+
 /**
- * Check if a given object implements the RgbaColor interface.
+ * Type guard that checks whether `value` matches `RgbaColor`.
  */
 export function instanceOfRgbaColor(value: object): value is RgbaColor {
     if (!('a' in value) || value['a'] === undefined) return false;

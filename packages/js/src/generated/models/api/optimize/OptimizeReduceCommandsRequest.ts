@@ -60,8 +60,9 @@ export interface OptimizeReduceCommandsRequest {
     timeStep?: number | null;
 }
 
+
 /**
- * Check if a given object implements the OptimizeReduceCommandsRequest interface.
+ * Type guard that checks whether `value` matches `OptimizeReduceCommandsRequest`.
  */
 export function instanceOfOptimizeReduceCommandsRequest(value: object): value is OptimizeReduceCommandsRequest {
     if (!('storyboard' in value) || value['storyboard'] === undefined) return false;

@@ -29,8 +29,9 @@ export interface SqliteUserVersionRequest {
     version: number;
 }
 
+
 /**
- * Check if a given object implements the SqliteUserVersionRequest interface.
+ * Type guard that checks whether `value` matches `SqliteUserVersionRequest`.
  */
 export function instanceOfSqliteUserVersionRequest(value: object): value is SqliteUserVersionRequest {
     if (!('handle' in value) || value['handle'] === undefined) return false;

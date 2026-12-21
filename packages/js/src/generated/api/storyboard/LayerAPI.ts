@@ -134,1297 +134,631 @@ import {
     SpritesResultToJSON,
 } from '../../models/api/storyboard/SpritesResult';
 
-export interface ApiLayerAPIAddIndexRequest {
-    /**
-     * 
-     */
-    groupAddIndexRequest: GroupAddIndexRequest;
-}
-
-export interface ApiLayerAPIChangePositionRequest {
-    /**
-     * 
-     */
-    groupChangePositionRequest: GroupChangePositionRequest;
-}
-
-export interface ApiLayerAPIConfigureRequest {
-    /**
-     * 
-     */
-    layerConfigureRequest: LayerConfigureRequest;
-}
-
-export interface ApiLayerAPICreateAnimationOperationRequest {
-    /**
-     * 
-     */
-    createAnimationRequest: CreateAnimationRequest;
-}
-
-export interface ApiLayerAPICreateGameplayCursorRequest {
-    /**
-     * 
-     */
-    layerAutopilotCursorCreateRequest: LayerAutopilotCursorCreateRequest;
-}
-
-export interface ApiLayerAPICreateGameplayHitobjectsRequest {
-    /**
-     * 
-     */
-    layerHitobjectsCreateRequest: LayerHitobjectsCreateRequest;
-}
-
-export interface ApiLayerAPICreateGameplaySpinnersRequest {
-    /**
-     * 
-     */
-    layerSpinnerCreateRequest: LayerSpinnerCreateRequest;
-}
-
-export interface ApiLayerAPICreateGroupRequest {
-    /**
-     * 
-     */
-    groupRequest: GroupRequest;
-}
-
-export interface ApiLayerAPICreateSampleOperationRequest {
-    /**
-     * 
-     */
-    createSampleRequest: CreateSampleRequest;
-}
-
-export interface ApiLayerAPICreateSpriteOperationRequest {
-    /**
-     * 
-     */
-    createSpriteRequest: CreateSpriteRequest;
-}
-
-export interface ApiLayerAPICreateTextRequest {
-    /**
-     * 
-     */
-    layerTextCreateRequest: LayerTextCreateRequest;
-}
-
-export interface ApiLayerAPIDiscardRequest {
-    /**
-     * 
-     */
-    groupRequest: GroupRequest;
-}
-
-export interface ApiLayerAPIDiscardSpriteRequest {
-    /**
-     * 
-     */
-    handleRequest: HandleRequest;
-}
-
-export interface ApiLayerAPIFlushRequest {
-    /**
-     * 
-     */
-    groupRequest: GroupRequest;
-}
-
-export interface ApiLayerAPIGetAnimationRequest {
-    /**
-     * 
-     */
-    layerObjectRequest: LayerObjectRequest;
-}
-
-export interface ApiLayerAPIGetSampleRequest {
-    /**
-     * 
-     */
-    layerObjectRequest: LayerObjectRequest;
-}
-
-export interface ApiLayerAPIGetSpriteRequest {
-    /**
-     * 
-     */
-    layerObjectRequest: LayerObjectRequest;
-}
-
-export interface ApiLayerAPIIndexesRequest {
-    /**
-     * 
-     */
-    groupRequest: GroupRequest;
-}
-
-export interface ApiLayerAPIMoveToBottomRequest {
-    /**
-     * 
-     */
-    groupRequest: GroupRequest;
-}
-
-export interface ApiLayerAPIMoveToTopRequest {
-    /**
-     * 
-     */
-    groupRequest: GroupRequest;
-}
-
-export interface ApiLayerAPIReverseDepthRequest {
-    /**
-     * 
-     */
-    groupReverseDepthRequest: GroupReverseDepthRequest;
-}
-
-export interface ApiLayerAPISamplesRequest {
-    /**
-     * 
-     */
-    groupRequest: GroupRequest;
-}
-
-export interface ApiLayerAPISpritesRequest {
-    /**
-     * 
-     */
-    groupRequest: GroupRequest;
-}
-
 /**
  * 
  */
-export class LayerAPI extends runtime.BaseAPI {
+export class LayerAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for addIndex without sending the request
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
+     * @summary Record a depth index on the layer or group for ordering diagnostics and exports.
+     * @param groupAddIndexRequest 
      */
-    protected async _addIndexRequestOpts(requestParameters: ApiLayerAPIAddIndexRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['groupAddIndexRequest'] == null) {
+    addIndex(
+        groupAddIndexRequest: GroupAddIndexRequest
+    ): OkResult {
+        if (groupAddIndexRequest == null) {
             throw new runtime.RequiredError(
                 'groupAddIndexRequest',
                 'Required parameter "groupAddIndexRequest" was null or undefined when calling addIndex().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.addIndex`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { groupAddIndexRequest: groupAddIndexRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.addIndex`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GroupAddIndexRequestToJSON(requestParameters['groupAddIndexRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Record a depth index on the layer or group for ordering diagnostics and exports.
-     * Record a depth index on the layer or group for ordering diagnostics and exports.
+     * Move the layer or group to a different standard osu! layer.
+     * @summary Move the layer or group to a different standard osu! layer.
+     * @param groupChangePositionRequest 
      */
-    protected async _addIndexRaw(requestParameters: ApiLayerAPIAddIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._addIndexRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Record a depth index on the layer or group for ordering diagnostics and exports.
-     * Record a depth index on the layer or group for ordering diagnostics and exports.
-     */
-    async addIndex(groupAddIndexRequest: GroupAddIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._addIndexRaw({ groupAddIndexRequest: groupAddIndexRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for changePosition without sending the request
-     */
-    protected async _changePositionRequestOpts(requestParameters: ApiLayerAPIChangePositionRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['groupChangePositionRequest'] == null) {
+    changePosition(
+        groupChangePositionRequest: GroupChangePositionRequest
+    ): OkResult {
+        if (groupChangePositionRequest == null) {
             throw new runtime.RequiredError(
                 'groupChangePositionRequest',
                 'Required parameter "groupChangePositionRequest" was null or undefined when calling changePosition().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.changePosition`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { groupChangePositionRequest: groupChangePositionRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.changePosition`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GroupChangePositionRequestToJSON(requestParameters['groupChangePositionRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Move the layer or group to a different standard osu! layer.
-     * Move the layer or group to a different standard osu! layer.
+     * Set the layer\'s or group\'s static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+     * @summary Set the layer\'s or group\'s static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+     * @param layerConfigureRequest 
      */
-    protected async _changePositionRaw(requestParameters: ApiLayerAPIChangePositionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._changePositionRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Move the layer or group to a different standard osu! layer.
-     * Move the layer or group to a different standard osu! layer.
-     */
-    async changePosition(groupChangePositionRequest: GroupChangePositionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._changePositionRaw({ groupChangePositionRequest: groupChangePositionRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configure without sending the request
-     */
-    protected async _configureRequestOpts(requestParameters: ApiLayerAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerConfigureRequest'] == null) {
+    configure(
+        layerConfigureRequest: LayerConfigureRequest
+    ): OkResult {
+        if (layerConfigureRequest == null) {
             throw new runtime.RequiredError(
                 'layerConfigureRequest',
                 'Required parameter "layerConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.configure`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerConfigureRequest: layerConfigureRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.configure`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerConfigureRequestToJSON(requestParameters['layerConfigureRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Set the layer\'s or group\'s static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
-     * Set the layer\'s or group\'s static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
+     * @summary Create an animation sprite on a layer or group and return its layer/sprite handle.
+     * @param createAnimationRequest 
      */
-    protected async _configureRaw(requestParameters: ApiLayerAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._configureRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the layer\'s or group\'s static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
-     * Set the layer\'s or group\'s static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
-     */
-    async configure(layerConfigureRequest: LayerConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._configureRaw({ layerConfigureRequest: layerConfigureRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createAnimation without sending the request
-     */
-    protected async _createAnimationRequestOpts(requestParameters: ApiLayerAPICreateAnimationOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['createAnimationRequest'] == null) {
+    createAnimation(
+        createAnimationRequest: CreateAnimationRequest
+    ): Handle {
+        if (createAnimationRequest == null) {
             throw new runtime.RequiredError(
                 'createAnimationRequest',
                 'Required parameter "createAnimationRequest" was null or undefined when calling createAnimation().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.createAnimation`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { createAnimationRequest: createAnimationRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.createAnimation`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CreateAnimationRequestToJSON(requestParameters['createAnimationRequest']),
-        };
+        });
+        return HandleFromJSON(response.json());
     }
 
     /**
-     * Create an animation sprite on a layer or group and return its layer/sprite handle.
-     * Create an animation sprite on a layer or group and return its layer/sprite handle.
+     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     * @summary Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     * @param layerAutopilotCursorCreateRequest 
      */
-    protected async _createAnimationRaw(requestParameters: ApiLayerAPICreateAnimationOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Handle>> {
-        const requestOptions = await this._createAnimationRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => HandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an animation sprite on a layer or group and return its layer/sprite handle.
-     * Create an animation sprite on a layer or group and return its layer/sprite handle.
-     */
-    async createAnimation(createAnimationRequest: CreateAnimationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Handle> {
-        const response = await this._createAnimationRaw({ createAnimationRequest: createAnimationRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGameplayCursor without sending the request
-     */
-    protected async _createGameplayCursorRequestOpts(requestParameters: ApiLayerAPICreateGameplayCursorRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerAutopilotCursorCreateRequest'] == null) {
+    createGameplayCursor(
+        layerAutopilotCursorCreateRequest: LayerAutopilotCursorCreateRequest
+    ): LayerHandle {
+        if (layerAutopilotCursorCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layerAutopilotCursorCreateRequest',
                 'Required parameter "layerAutopilotCursorCreateRequest" was null or undefined when calling createGameplayCursor().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.createGameplayCursor`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerAutopilotCursorCreateRequest: layerAutopilotCursorCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.createGameplayCursor`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerAutopilotCursorCreateRequestToJSON(requestParameters['layerAutopilotCursorCreateRequest']),
-        };
+        });
+        return LayerHandleFromJSON(response.json());
     }
 
     /**
-     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
-     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     * @summary Create the beatmap\'s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     * @param layerHitobjectsCreateRequest 
      */
-    protected async _createGameplayCursorRaw(requestParameters: ApiLayerAPICreateGameplayCursorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
-        const requestOptions = await this._createGameplayCursorRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
-     * Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this layer as a sprite group from an explicit replay, generated auto/autopilot replay or the enabled mods, using the shared gameplay options and skin. Used textures are written under `directory`.
-     */
-    async createGameplayCursor(layerAutopilotCursorCreateRequest: LayerAutopilotCursorCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
-        const response = await this._createGameplayCursorRaw({ layerAutopilotCursorCreateRequest: layerAutopilotCursorCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGameplayHitobjects without sending the request
-     */
-    protected async _createGameplayHitobjectsRequestOpts(requestParameters: ApiLayerAPICreateGameplayHitobjectsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerHitobjectsCreateRequest'] == null) {
+    createGameplayHitobjects(
+        layerHitobjectsCreateRequest: LayerHitobjectsCreateRequest
+    ): LayerHandle {
+        if (layerHitobjectsCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layerHitobjectsCreateRequest',
                 'Required parameter "layerHitobjectsCreateRequest" was null or undefined when calling createGameplayHitobjects().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.createGameplayHitobjects`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerHitobjectsCreateRequest: layerHitobjectsCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.createGameplayHitobjects`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerHitobjectsCreateRequestToJSON(requestParameters['layerHitobjectsCreateRequest']),
-        };
+        });
+        return LayerHandleFromJSON(response.json());
     }
 
     /**
-     * Create the beatmap\'s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
-     * Create the beatmap\'s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     * Create the beatmap\'s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     * @summary Create the beatmap\'s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     * @param layerSpinnerCreateRequest 
      */
-    protected async _createGameplayHitobjectsRaw(requestParameters: ApiLayerAPICreateGameplayHitobjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
-        const requestOptions = await this._createGameplayHitobjectsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the beatmap\'s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
-     * Create the beatmap\'s hit objects (circles, sliders and spinners) on this layer as a sprite group: one sprite or animation per gameplay part with its move/scale/rotate/fade/color/parameter commands, using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
-     */
-    async createGameplayHitobjects(layerHitobjectsCreateRequest: LayerHitobjectsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
-        const response = await this._createGameplayHitobjectsRaw({ layerHitobjectsCreateRequest: layerHitobjectsCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGameplaySpinners without sending the request
-     */
-    protected async _createGameplaySpinnersRequestOpts(requestParameters: ApiLayerAPICreateGameplaySpinnersRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerSpinnerCreateRequest'] == null) {
+    createGameplaySpinners(
+        layerSpinnerCreateRequest: LayerSpinnerCreateRequest
+    ): LayerHandle {
+        if (layerSpinnerCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layerSpinnerCreateRequest',
                 'Required parameter "layerSpinnerCreateRequest" was null or undefined when calling createGameplaySpinners().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.createGameplaySpinners`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerSpinnerCreateRequest: layerSpinnerCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.createGameplaySpinners`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerSpinnerCreateRequestToJSON(requestParameters['layerSpinnerCreateRequest']),
-        };
+        });
+        return LayerHandleFromJSON(response.json());
     }
 
     /**
-     * Create the beatmap\'s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
-     * Create the beatmap\'s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
+     * Create a nested child group under this layer or group and return its handle.
+     * @summary Create a nested child group under this layer or group and return its handle.
+     * @param groupRequest 
      */
-    protected async _createGameplaySpinnersRaw(requestParameters: ApiLayerAPICreateGameplaySpinnersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
-        const requestOptions = await this._createGameplaySpinnersRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the beatmap\'s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
-     * Create the beatmap\'s spinners on this layer as a sprite group using the shared gameplay options, skin and enabled mods. Used skin textures are written under `directory`.
-     */
-    async createGameplaySpinners(layerSpinnerCreateRequest: LayerSpinnerCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
-        const response = await this._createGameplaySpinnersRaw({ layerSpinnerCreateRequest: layerSpinnerCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGroup without sending the request
-     */
-    protected async _createGroupRequestOpts(requestParameters: ApiLayerAPICreateGroupRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['groupRequest'] == null) {
+    createGroup(
+        groupRequest: GroupRequest
+    ): LayerHandle {
+        if (groupRequest == null) {
             throw new runtime.RequiredError(
                 'groupRequest',
                 'Required parameter "groupRequest" was null or undefined when calling createGroup().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.createGroup`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { groupRequest: groupRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.createGroup`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GroupRequestToJSON(requestParameters['groupRequest']),
-        };
+        });
+        return LayerHandleFromJSON(response.json());
     }
 
     /**
-     * Create a nested child group under this layer or group and return its handle.
-     * Create a nested child group under this layer or group and return its handle.
+     * Create a sound sample on a layer or group and return its layer/sample handle.
+     * @summary Create a sound sample on a layer or group and return its layer/sample handle.
+     * @param createSampleRequest 
      */
-    protected async _createGroupRaw(requestParameters: ApiLayerAPICreateGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
-        const requestOptions = await this._createGroupRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a nested child group under this layer or group and return its handle.
-     * Create a nested child group under this layer or group and return its handle.
-     */
-    async createGroup(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
-        const response = await this._createGroupRaw({ groupRequest: groupRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSample without sending the request
-     */
-    protected async _createSampleRequestOpts(requestParameters: ApiLayerAPICreateSampleOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['createSampleRequest'] == null) {
+    createSample(
+        createSampleRequest: CreateSampleRequest
+    ): SampleHandle {
+        if (createSampleRequest == null) {
             throw new runtime.RequiredError(
                 'createSampleRequest',
                 'Required parameter "createSampleRequest" was null or undefined when calling createSample().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.createSample`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { createSampleRequest: createSampleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.createSample`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CreateSampleRequestToJSON(requestParameters['createSampleRequest']),
-        };
+        });
+        return SampleHandleFromJSON(response.json());
     }
 
     /**
-     * Create a sound sample on a layer or group and return its layer/sample handle.
-     * Create a sound sample on a layer or group and return its layer/sample handle.
+     * Create a sprite on a layer or group and return its layer/sprite handle.
+     * @summary Create a sprite on a layer or group and return its layer/sprite handle.
+     * @param createSpriteRequest 
      */
-    protected async _createSampleRaw(requestParameters: ApiLayerAPICreateSampleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleHandle>> {
-        const requestOptions = await this._createSampleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SampleHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a sound sample on a layer or group and return its layer/sample handle.
-     * Create a sound sample on a layer or group and return its layer/sample handle.
-     */
-    async createSample(createSampleRequest: CreateSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleHandle> {
-        const response = await this._createSampleRaw({ createSampleRequest: createSampleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSprite without sending the request
-     */
-    protected async _createSpriteRequestOpts(requestParameters: ApiLayerAPICreateSpriteOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['createSpriteRequest'] == null) {
+    createSprite(
+        createSpriteRequest: CreateSpriteRequest
+    ): Handle {
+        if (createSpriteRequest == null) {
             throw new runtime.RequiredError(
                 'createSpriteRequest',
                 'Required parameter "createSpriteRequest" was null or undefined when calling createSprite().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.createSprite`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { createSpriteRequest: createSpriteRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.createSprite`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CreateSpriteRequestToJSON(requestParameters['createSpriteRequest']),
-        };
+        });
+        return HandleFromJSON(response.json());
     }
 
     /**
-     * Create a sprite on a layer or group and return its layer/sprite handle.
-     * Create a sprite on a layer or group and return its layer/sprite handle.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group\'s sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+     * @summary Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group\'s sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+     * @param layerTextCreateRequest 
      */
-    protected async _createSpriteRaw(requestParameters: ApiLayerAPICreateSpriteOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Handle>> {
-        const requestOptions = await this._createSpriteRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => HandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a sprite on a layer or group and return its layer/sprite handle.
-     * Create a sprite on a layer or group and return its layer/sprite handle.
-     */
-    async createSprite(createSpriteRequest: CreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Handle> {
-        const response = await this._createSpriteRaw({ createSpriteRequest: createSpriteRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createText without sending the request
-     */
-    protected async _createTextRequestOpts(requestParameters: ApiLayerAPICreateTextRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerTextCreateRequest'] == null) {
+    createText(
+        layerTextCreateRequest: LayerTextCreateRequest
+    ): LayerHandle {
+        if (layerTextCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layerTextCreateRequest',
                 'Required parameter "layerTextCreateRequest" was null or undefined when calling createText().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.createText`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerTextCreateRequest: layerTextCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.createText`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerTextCreateRequestToJSON(requestParameters['layerTextCreateRequest']),
-        };
+        });
+        return LayerHandleFromJSON(response.json());
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group\'s sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group\'s sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
+     * @summary Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
+     * @param groupRequest 
      */
-    protected async _createTextRaw(requestParameters: ApiLayerAPICreateTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
-        const requestOptions = await this._createTextRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group\'s sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group\'s sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
-     */
-    async createText(layerTextCreateRequest: LayerTextCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
-        const response = await this._createTextRaw({ layerTextCreateRequest: layerTextCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for discard without sending the request
-     */
-    protected async _discardRequestOpts(requestParameters: ApiLayerAPIDiscardRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['groupRequest'] == null) {
+    discard(
+        groupRequest: GroupRequest
+    ): GroupDiscardResult {
+        if (groupRequest == null) {
             throw new runtime.RequiredError(
                 'groupRequest',
                 'Required parameter "groupRequest" was null or undefined when calling discard().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.discard`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { groupRequest: groupRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.discard`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GroupRequestToJSON(requestParameters['groupRequest']),
-        };
+        });
+        return GroupDiscardResultFromJSON(response.json());
     }
 
     /**
-     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
-     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
+     * Exclude a sprite from storyboard output and report whether it existed.
+     * @summary Exclude a sprite from storyboard output and report whether it existed.
+     * @param handleRequest 
      */
-    protected async _discardRaw(requestParameters: ApiLayerAPIDiscardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GroupDiscardResult>> {
-        const requestOptions = await this._discardRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => GroupDiscardResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
-     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
-     */
-    async discard(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GroupDiscardResult> {
-        const response = await this._discardRaw({ groupRequest: groupRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for discardSprite without sending the request
-     */
-    protected async _discardSpriteRequestOpts(requestParameters: ApiLayerAPIDiscardSpriteRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['handleRequest'] == null) {
+    discardSprite(
+        handleRequest: HandleRequest
+    ): BoolResult {
+        if (handleRequest == null) {
             throw new runtime.RequiredError(
                 'handleRequest',
                 'Required parameter "handleRequest" was null or undefined when calling discardSprite().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.discardSprite`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { handleRequest: handleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.discardSprite`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: HandleRequestToJSON(requestParameters['handleRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Exclude a sprite from storyboard output and report whether it existed.
-     * Exclude a sprite from storyboard output and report whether it existed.
+     * Flush zero-duration sprites from the layer or group and return the removed count.
+     * @summary Flush zero-duration sprites from the layer or group and return the removed count.
+     * @param groupRequest 
      */
-    protected async _discardSpriteRaw(requestParameters: ApiLayerAPIDiscardSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._discardSpriteRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Exclude a sprite from storyboard output and report whether it existed.
-     * Exclude a sprite from storyboard output and report whether it existed.
-     */
-    async discardSprite(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._discardSpriteRaw({ handleRequest: handleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for flush without sending the request
-     */
-    protected async _flushRequestOpts(requestParameters: ApiLayerAPIFlushRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['groupRequest'] == null) {
+    flush(
+        groupRequest: GroupRequest
+    ): GroupFlushResult {
+        if (groupRequest == null) {
             throw new runtime.RequiredError(
                 'groupRequest',
                 'Required parameter "groupRequest" was null or undefined when calling flush().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.flush`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { groupRequest: groupRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.flush`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GroupRequestToJSON(requestParameters['groupRequest']),
-        };
+        });
+        return GroupFlushResultFromJSON(response.json());
     }
 
     /**
-     * Flush zero-duration sprites from the layer or group and return the removed count.
-     * Flush zero-duration sprites from the layer or group and return the removed count.
+     * Look up a animation on the layer by index.
+     * @summary Look up a animation on the layer by index.
+     * @param layerObjectRequest 
      */
-    protected async _flushRaw(requestParameters: ApiLayerAPIFlushRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GroupFlushResult>> {
-        const requestOptions = await this._flushRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => GroupFlushResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Flush zero-duration sprites from the layer or group and return the removed count.
-     * Flush zero-duration sprites from the layer or group and return the removed count.
-     */
-    async flush(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GroupFlushResult> {
-        const response = await this._flushRaw({ groupRequest: groupRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getAnimation without sending the request
-     */
-    protected async _getAnimationRequestOpts(requestParameters: ApiLayerAPIGetAnimationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerObjectRequest'] == null) {
+    getAnimation(
+        layerObjectRequest: LayerObjectRequest
+    ): Handle {
+        if (layerObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layerObjectRequest',
                 'Required parameter "layerObjectRequest" was null or undefined when calling getAnimation().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.getAnimation`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerObjectRequest: layerObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.getAnimation`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerObjectRequestToJSON(requestParameters['layerObjectRequest']),
-        };
+        });
+        return HandleFromJSON(response.json());
     }
 
     /**
-     * Look up a animation on the layer by index.
-     * Look up a animation on the layer by index.
+     * Look up a sample on the layer by index.
+     * @summary Look up a sample on the layer by index.
+     * @param layerObjectRequest 
      */
-    protected async _getAnimationRaw(requestParameters: ApiLayerAPIGetAnimationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Handle>> {
-        const requestOptions = await this._getAnimationRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => HandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a animation on the layer by index.
-     * Look up a animation on the layer by index.
-     */
-    async getAnimation(layerObjectRequest: LayerObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Handle> {
-        const response = await this._getAnimationRaw({ layerObjectRequest: layerObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getSample without sending the request
-     */
-    protected async _getSampleRequestOpts(requestParameters: ApiLayerAPIGetSampleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerObjectRequest'] == null) {
+    getSample(
+        layerObjectRequest: LayerObjectRequest
+    ): SampleHandle {
+        if (layerObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layerObjectRequest',
                 'Required parameter "layerObjectRequest" was null or undefined when calling getSample().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.getSample`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerObjectRequest: layerObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.getSample`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerObjectRequestToJSON(requestParameters['layerObjectRequest']),
-        };
+        });
+        return SampleHandleFromJSON(response.json());
     }
 
     /**
-     * Look up a sample on the layer by index.
-     * Look up a sample on the layer by index.
+     * Look up a sprite (animations excluded) on the layer by index.
+     * @summary Look up a sprite (animations excluded) on the layer by index.
+     * @param layerObjectRequest 
      */
-    protected async _getSampleRaw(requestParameters: ApiLayerAPIGetSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleHandle>> {
-        const requestOptions = await this._getSampleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SampleHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a sample on the layer by index.
-     * Look up a sample on the layer by index.
-     */
-    async getSample(layerObjectRequest: LayerObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleHandle> {
-        const response = await this._getSampleRaw({ layerObjectRequest: layerObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getSprite without sending the request
-     */
-    protected async _getSpriteRequestOpts(requestParameters: ApiLayerAPIGetSpriteRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerObjectRequest'] == null) {
+    getSprite(
+        layerObjectRequest: LayerObjectRequest
+    ): Handle {
+        if (layerObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layerObjectRequest',
                 'Required parameter "layerObjectRequest" was null or undefined when calling getSprite().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.getSprite`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerObjectRequest: layerObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.getSprite`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerObjectRequestToJSON(requestParameters['layerObjectRequest']),
-        };
+        });
+        return HandleFromJSON(response.json());
     }
 
     /**
-     * Look up a sprite (animations excluded) on the layer by index.
-     * Look up a sprite (animations excluded) on the layer by index.
+     * Return the layer or group\'s recorded depth indexes with their lowest and highest bounds.
+     * @summary Return the layer or group\'s recorded depth indexes with their lowest and highest bounds.
+     * @param groupRequest 
      */
-    protected async _getSpriteRaw(requestParameters: ApiLayerAPIGetSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Handle>> {
-        const requestOptions = await this._getSpriteRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => HandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a sprite (animations excluded) on the layer by index.
-     * Look up a sprite (animations excluded) on the layer by index.
-     */
-    async getSprite(layerObjectRequest: LayerObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Handle> {
-        const response = await this._getSpriteRaw({ layerObjectRequest: layerObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for indexes without sending the request
-     */
-    protected async _indexesRequestOpts(requestParameters: ApiLayerAPIIndexesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['groupRequest'] == null) {
+    indexes(
+        groupRequest: GroupRequest
+    ): GroupIndexesResult {
+        if (groupRequest == null) {
             throw new runtime.RequiredError(
                 'groupRequest',
                 'Required parameter "groupRequest" was null or undefined when calling indexes().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.indexes`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { groupRequest: groupRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.indexes`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GroupRequestToJSON(requestParameters['groupRequest']),
-        };
+        });
+        return GroupIndexesResultFromJSON(response.json());
     }
 
     /**
-     * Return the layer or group\'s recorded depth indexes with their lowest and highest bounds.
-     * Return the layer or group\'s recorded depth indexes with their lowest and highest bounds.
+     * Move the layer or group first among its siblings so it draws below them.
+     * @summary Move the layer or group first among its siblings so it draws below them.
+     * @param groupRequest 
      */
-    protected async _indexesRaw(requestParameters: ApiLayerAPIIndexesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GroupIndexesResult>> {
-        const requestOptions = await this._indexesRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => GroupIndexesResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the layer or group\'s recorded depth indexes with their lowest and highest bounds.
-     * Return the layer or group\'s recorded depth indexes with their lowest and highest bounds.
-     */
-    async indexes(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GroupIndexesResult> {
-        const response = await this._indexesRaw({ groupRequest: groupRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for moveToBottom without sending the request
-     */
-    protected async _moveToBottomRequestOpts(requestParameters: ApiLayerAPIMoveToBottomRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['groupRequest'] == null) {
+    moveToBottom(
+        groupRequest: GroupRequest
+    ): OkResult {
+        if (groupRequest == null) {
             throw new runtime.RequiredError(
                 'groupRequest',
                 'Required parameter "groupRequest" was null or undefined when calling moveToBottom().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.moveToBottom`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { groupRequest: groupRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.moveToBottom`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GroupRequestToJSON(requestParameters['groupRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Move the layer or group first among its siblings so it draws below them.
-     * Move the layer or group first among its siblings so it draws below them.
+     * Move the layer or group last among its siblings so it draws above them.
+     * @summary Move the layer or group last among its siblings so it draws above them.
+     * @param groupRequest 
      */
-    protected async _moveToBottomRaw(requestParameters: ApiLayerAPIMoveToBottomRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._moveToBottomRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Move the layer or group first among its siblings so it draws below them.
-     * Move the layer or group first among its siblings so it draws below them.
-     */
-    async moveToBottom(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._moveToBottomRaw({ groupRequest: groupRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for moveToTop without sending the request
-     */
-    protected async _moveToTopRequestOpts(requestParameters: ApiLayerAPIMoveToTopRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['groupRequest'] == null) {
+    moveToTop(
+        groupRequest: GroupRequest
+    ): OkResult {
+        if (groupRequest == null) {
             throw new runtime.RequiredError(
                 'groupRequest',
                 'Required parameter "groupRequest" was null or undefined when calling moveToTop().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.moveToTop`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { groupRequest: groupRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.moveToTop`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GroupRequestToJSON(requestParameters['groupRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Move the layer or group last among its siblings so it draws above them.
-     * Move the layer or group last among its siblings so it draws above them.
+     * Set whether the layer or group emits its children in reverse depth order.
+     * @summary Set whether the layer or group emits its children in reverse depth order.
+     * @param groupReverseDepthRequest 
      */
-    protected async _moveToTopRaw(requestParameters: ApiLayerAPIMoveToTopRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._moveToTopRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Move the layer or group last among its siblings so it draws above them.
-     * Move the layer or group last among its siblings so it draws above them.
-     */
-    async moveToTop(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._moveToTopRaw({ groupRequest: groupRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for reverseDepth without sending the request
-     */
-    protected async _reverseDepthRequestOpts(requestParameters: ApiLayerAPIReverseDepthRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['groupReverseDepthRequest'] == null) {
+    reverseDepth(
+        groupReverseDepthRequest: GroupReverseDepthRequest
+    ): OkResult {
+        if (groupReverseDepthRequest == null) {
             throw new runtime.RequiredError(
                 'groupReverseDepthRequest',
                 'Required parameter "groupReverseDepthRequest" was null or undefined when calling reverseDepth().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.reverseDepth`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { groupReverseDepthRequest: groupReverseDepthRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.reverseDepth`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GroupReverseDepthRequestToJSON(requestParameters['groupReverseDepthRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Set whether the layer or group emits its children in reverse depth order.
-     * Set whether the layer or group emits its children in reverse depth order.
+     * Return the sound samples attached to the layer or group.
+     * @summary Return the sound samples attached to the layer or group.
+     * @param groupRequest 
      */
-    protected async _reverseDepthRaw(requestParameters: ApiLayerAPIReverseDepthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._reverseDepthRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Set whether the layer or group emits its children in reverse depth order.
-     * Set whether the layer or group emits its children in reverse depth order.
-     */
-    async reverseDepth(groupReverseDepthRequest: GroupReverseDepthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._reverseDepthRaw({ groupReverseDepthRequest: groupReverseDepthRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for samples without sending the request
-     */
-    protected async _samplesRequestOpts(requestParameters: ApiLayerAPISamplesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['groupRequest'] == null) {
+    samples(
+        groupRequest: GroupRequest
+    ): SamplesResult {
+        if (groupRequest == null) {
             throw new runtime.RequiredError(
                 'groupRequest',
                 'Required parameter "groupRequest" was null or undefined when calling samples().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.samples`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { groupRequest: groupRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.samples`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GroupRequestToJSON(requestParameters['groupRequest']),
-        };
+        });
+        return SamplesResultFromJSON(response.json());
     }
 
     /**
-     * Return the sound samples attached to the layer or group.
-     * Return the sound samples attached to the layer or group.
+     * Return the sprites attached to the layer or group.
+     * @summary Return the sprites attached to the layer or group.
+     * @param groupRequest 
      */
-    protected async _samplesRaw(requestParameters: ApiLayerAPISamplesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SamplesResult>> {
-        const requestOptions = await this._samplesRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SamplesResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the sound samples attached to the layer or group.
-     * Return the sound samples attached to the layer or group.
-     */
-    async samples(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SamplesResult> {
-        const response = await this._samplesRaw({ groupRequest: groupRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for sprites without sending the request
-     */
-    protected async _spritesRequestOpts(requestParameters: ApiLayerAPISpritesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['groupRequest'] == null) {
+    sprites(
+        groupRequest: GroupRequest
+    ): SpritesResult {
+        if (groupRequest == null) {
             throw new runtime.RequiredError(
                 'groupRequest',
                 'Required parameter "groupRequest" was null or undefined when calling sprites().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.sprites`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { groupRequest: groupRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer.sprites`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GroupRequestToJSON(requestParameters['groupRequest']),
-        };
-    }
-
-    /**
-     * Return the sprites attached to the layer or group.
-     * Return the sprites attached to the layer or group.
-     */
-    protected async _spritesRaw(requestParameters: ApiLayerAPISpritesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpritesResult>> {
-        const requestOptions = await this._spritesRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SpritesResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the sprites attached to the layer or group.
-     * Return the sprites attached to the layer or group.
-     */
-    async sprites(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpritesResult> {
-        const response = await this._spritesRaw({ groupRequest: groupRequest }, initOverrides);
-        return await response.value();
+        });
+        return SpritesResultFromJSON(response.json());
     }
 
 }

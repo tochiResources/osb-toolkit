@@ -41,8 +41,9 @@ export interface SpriteSwitchTextureRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the SpriteSwitchTextureRequest interface.
+ * Type guard that checks whether `value` matches `SpriteSwitchTextureRequest`.
  */
 export function instanceOfSpriteSwitchTextureRequest(value: object): value is SpriteSwitchTextureRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

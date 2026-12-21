@@ -78,8 +78,9 @@ export interface KeyframeSampling {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeSampling interface.
+ * Type guard that checks whether `value` matches `KeyframeSampling`.
  */
 export function instanceOfKeyframeSampling(value: object): value is KeyframeSampling {
     return true;

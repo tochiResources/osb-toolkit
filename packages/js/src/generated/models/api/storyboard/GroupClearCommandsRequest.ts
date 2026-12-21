@@ -51,8 +51,9 @@ export interface GroupClearCommandsRequest {
 
 
 
+
 /**
- * Check if a given object implements the GroupClearCommandsRequest interface.
+ * Type guard that checks whether `value` matches `GroupClearCommandsRequest`.
  */
 export function instanceOfGroupClearCommandsRequest(value: object): value is GroupClearCommandsRequest {
     if (!('kind' in value) || value['kind'] === undefined) return false;

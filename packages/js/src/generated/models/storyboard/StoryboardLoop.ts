@@ -58,8 +58,9 @@ export interface StoryboardLoop {
 
 
 
+
 /**
- * Check if a given object implements the StoryboardLoop interface.
+ * Type guard that checks whether `value` matches `StoryboardLoop`.
  */
 export function instanceOfStoryboardLoop(value: object): value is StoryboardLoop {
     if (!('commands' in value) || value['commands'] === undefined) return false;

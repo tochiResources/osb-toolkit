@@ -182,8 +182,9 @@ export interface Mesh3dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Mesh3dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Mesh3dConfigureRequest`.
  */
 export function instanceOfMesh3dConfigureRequest(value: object): value is Mesh3dConfigureRequest {
     return true;

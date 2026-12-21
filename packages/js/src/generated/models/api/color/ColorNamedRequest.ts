@@ -35,8 +35,9 @@ export interface ColorNamedRequest {
 
 
 
+
 /**
- * Check if a given object implements the ColorNamedRequest interface.
+ * Type guard that checks whether `value` matches `ColorNamedRequest`.
  */
 export function instanceOfColorNamedRequest(value: object): value is ColorNamedRequest {
     if (!('name' in value) || value['name'] === undefined) return false;

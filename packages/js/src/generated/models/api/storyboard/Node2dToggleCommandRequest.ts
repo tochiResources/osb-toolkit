@@ -41,8 +41,9 @@ export interface Node2dToggleCommandRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the Node2dToggleCommandRequest interface.
+ * Type guard that checks whether `value` matches `Node2dToggleCommandRequest`.
  */
 export function instanceOfNode2dToggleCommandRequest(value: object): value is Node2dToggleCommandRequest {
     if (!('startTime' in value) || value['startTime'] === undefined) return false;

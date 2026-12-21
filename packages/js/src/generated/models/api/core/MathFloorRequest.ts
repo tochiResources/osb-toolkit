@@ -25,8 +25,9 @@ export interface MathFloorRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathFloorRequest interface.
+ * Type guard that checks whether `value` matches `MathFloorRequest`.
  */
 export function instanceOfMathFloorRequest(value: object): value is MathFloorRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

@@ -34,8 +34,9 @@ export interface GeneratorGenerateRequest {
     options?: GenerateOptions | null;
 }
 
+
 /**
- * Check if a given object implements the GeneratorGenerateRequest interface.
+ * Type guard that checks whether `value` matches `GeneratorGenerateRequest`.
  */
 export function instanceOfGeneratorGenerateRequest(value: object): value is GeneratorGenerateRequest {
     return true;

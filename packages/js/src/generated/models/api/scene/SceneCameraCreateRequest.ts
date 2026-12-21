@@ -29,8 +29,9 @@ export interface SceneCameraCreateRequest {
     name?: string | null;
 }
 
+
 /**
- * Check if a given object implements the SceneCameraCreateRequest interface.
+ * Type guard that checks whether `value` matches `SceneCameraCreateRequest`.
  */
 export function instanceOfSceneCameraCreateRequest(value: object): value is SceneCameraCreateRequest {
     return true;

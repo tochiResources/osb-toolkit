@@ -49,8 +49,9 @@ export interface Node2dTriggerRequest {
     startTime?: number;
 }
 
+
 /**
- * Check if a given object implements the Node2dTriggerRequest interface.
+ * Type guard that checks whether `value` matches `Node2dTriggerRequest`.
  */
 export function instanceOfNode2dTriggerRequest(value: object): value is Node2dTriggerRequest {
     return true;

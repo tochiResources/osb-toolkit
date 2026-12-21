@@ -94,8 +94,9 @@ export interface SamplingRotateRequest {
 
 
 
+
 /**
- * Check if a given object implements the SamplingRotateRequest interface.
+ * Type guard that checks whether `value` matches `SamplingRotateRequest`.
  */
 export function instanceOfSamplingRotateRequest(value: object): value is SamplingRotateRequest {
     return true;

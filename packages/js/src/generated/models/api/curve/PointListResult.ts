@@ -33,8 +33,9 @@ export interface PointListResult {
     points: Array<Vector2>;
 }
 
+
 /**
- * Check if a given object implements the PointListResult interface.
+ * Type guard that checks whether `value` matches `PointListResult`.
  */
 export function instanceOfPointListResult(value: object): value is PointListResult {
     if (!('points' in value) || value['points'] === undefined) return false;

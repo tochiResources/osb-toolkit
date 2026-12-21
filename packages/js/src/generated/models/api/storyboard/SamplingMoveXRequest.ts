@@ -94,8 +94,9 @@ export interface SamplingMoveXRequest {
 
 
 
+
 /**
- * Check if a given object implements the SamplingMoveXRequest interface.
+ * Type guard that checks whether `value` matches `SamplingMoveXRequest`.
  */
 export function instanceOfSamplingMoveXRequest(value: object): value is SamplingMoveXRequest {
     return true;

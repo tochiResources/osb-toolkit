@@ -39,216 +39,108 @@ import {
     BoolResultToJSON,
 } from '../../models/api/core/BoolResult';
 
-export interface ApiAdapterAPIGetRequest {
-    /**
-     * 
-     */
-    adapterIdRequest: AdapterIdRequest;
-}
-
-export interface ApiAdapterAPIRegisterRequest {
-    /**
-     * 
-     */
-    adapterRegisterRequest: AdapterRegisterRequest;
-}
-
-export interface ApiAdapterAPIUnregisterRequest {
-    /**
-     * 
-     */
-    adapterIdRequest: AdapterIdRequest;
-}
-
 /**
  * 
  */
-export class AdapterAPI extends runtime.BaseAPI {
+export class AdapterAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for get without sending the request
+     * Get an adapter by id.
+     * @summary Get an adapter by id.
+     * @param adapterIdRequest 
      */
-    protected async _getRequestOpts(requestParameters: ApiAdapterAPIGetRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['adapterIdRequest'] == null) {
+    get(
+        adapterIdRequest: AdapterIdRequest
+    ): AdapterDescriptor {
+        if (adapterIdRequest == null) {
             throw new runtime.RequiredError(
                 'adapterIdRequest',
                 'Required parameter "adapterIdRequest" was null or undefined when calling get().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Adapter.get`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { adapterIdRequest: adapterIdRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Adapter.get`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AdapterIdRequestToJSON(requestParameters['adapterIdRequest']),
-        };
+        });
+        return AdapterDescriptorFromJSON(response.json());
     }
 
     /**
-     * Get an adapter by id.
-     * Get an adapter by id.
+     * List the registered adapters: the official `osb`, `ae`, `storybrew` and `aebrew` adapters, then the host-registered ones.
+     * @summary List the registered adapters: the official `osb`, `ae`, `storybrew` and `aebrew` adapters, then the host-registered ones.
      */
-    protected async _getRaw(requestParameters: ApiAdapterAPIGetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdapterDescriptor>> {
-        const requestOptions = await this._getRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AdapterDescriptorFromJSON(jsonValue));
-    }
-
-    /**
-     * Get an adapter by id.
-     * Get an adapter by id.
-     */
-    async get(adapterIdRequest: AdapterIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdapterDescriptor> {
-        const response = await this._getRaw({ adapterIdRequest: adapterIdRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for list without sending the request
-     */
-    protected async _listRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/Adapter.list`;
-
-        return {
-            path: urlPath,
+    list(
+        
+    ): AdapterList {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Adapter.list`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return AdapterListFromJSON(response.json());
     }
 
     /**
-     * List the registered adapters: the official `osb`, `ae`, `storybrew` and `aebrew` adapters, then the host-registered ones.
-     * List the registered adapters: the official `osb`, `ae`, `storybrew` and `aebrew` adapters, then the host-registered ones.
+     * Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced.
+     * @summary Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced.
+     * @param adapterRegisterRequest 
      */
-    protected async _listRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdapterList>> {
-        const requestOptions = await this._listRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AdapterListFromJSON(jsonValue));
-    }
-
-    /**
-     * List the registered adapters: the official `osb`, `ae`, `storybrew` and `aebrew` adapters, then the host-registered ones.
-     * List the registered adapters: the official `osb`, `ae`, `storybrew` and `aebrew` adapters, then the host-registered ones.
-     */
-    async list(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdapterList> {
-        const response = await this._listRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for register without sending the request
-     */
-    protected async _registerRequestOpts(requestParameters: ApiAdapterAPIRegisterRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['adapterRegisterRequest'] == null) {
+    register(
+        adapterRegisterRequest: AdapterRegisterRequest
+    ): AdapterDescriptor {
+        if (adapterRegisterRequest == null) {
             throw new runtime.RequiredError(
                 'adapterRegisterRequest',
                 'Required parameter "adapterRegisterRequest" was null or undefined when calling register().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Adapter.register`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { adapterRegisterRequest: adapterRegisterRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Adapter.register`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AdapterRegisterRequestToJSON(requestParameters['adapterRegisterRequest']),
-        };
+        });
+        return AdapterDescriptorFromJSON(response.json());
     }
 
     /**
-     * Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced.
-     * Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced.
+     * Remove a host adapter. Returns whether one was removed; official adapters cannot be removed.
+     * @summary Remove a host adapter. Returns whether one was removed; official adapters cannot be removed.
+     * @param adapterIdRequest 
      */
-    protected async _registerRaw(requestParameters: ApiAdapterAPIRegisterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AdapterDescriptor>> {
-        const requestOptions = await this._registerRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AdapterDescriptorFromJSON(jsonValue));
-    }
-
-    /**
-     * Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced.
-     * Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced.
-     */
-    async register(adapterRegisterRequest: AdapterRegisterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AdapterDescriptor> {
-        const response = await this._registerRaw({ adapterRegisterRequest: adapterRegisterRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for unregister without sending the request
-     */
-    protected async _unregisterRequestOpts(requestParameters: ApiAdapterAPIUnregisterRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['adapterIdRequest'] == null) {
+    unregister(
+        adapterIdRequest: AdapterIdRequest
+    ): BoolResult {
+        if (adapterIdRequest == null) {
             throw new runtime.RequiredError(
                 'adapterIdRequest',
                 'Required parameter "adapterIdRequest" was null or undefined when calling unregister().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Adapter.unregister`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { adapterIdRequest: adapterIdRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Adapter.unregister`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AdapterIdRequestToJSON(requestParameters['adapterIdRequest']),
-        };
-    }
-
-    /**
-     * Remove a host adapter. Returns whether one was removed; official adapters cannot be removed.
-     * Remove a host adapter. Returns whether one was removed; official adapters cannot be removed.
-     */
-    protected async _unregisterRaw(requestParameters: ApiAdapterAPIUnregisterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._unregisterRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Remove a host adapter. Returns whether one was removed; official adapters cannot be removed.
-     * Remove a host adapter. Returns whether one was removed; official adapters cannot be removed.
-     */
-    async unregister(adapterIdRequest: AdapterIdRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._unregisterRaw({ adapterIdRequest: adapterIdRequest }, initOverrides);
-        return await response.value();
+        });
+        return BoolResultFromJSON(response.json());
     }
 
 }

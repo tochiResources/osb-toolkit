@@ -54,8 +54,9 @@ export interface CommandRemoveCommandsRequest {
 
 
 
+
 /**
- * Check if a given object implements the CommandRemoveCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandRemoveCommandsRequest`.
  */
 export function instanceOfCommandRemoveCommandsRequest(value: object): value is CommandRemoveCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

@@ -45,8 +45,9 @@ export interface TextLine {
     text: string;
 }
 
+
 /**
- * Check if a given object implements the TextLine interface.
+ * Type guard that checks whether `value` matches `TextLine`.
  */
 export function instanceOfTextLine(value: object): value is TextLine {
     if (!('baseline' in value) || value['baseline'] === undefined) return false;

@@ -45,8 +45,9 @@ export interface ControlPointConfigureRequest {
     volume?: number | null;
 }
 
+
 /**
- * Check if a given object implements the ControlPointConfigureRequest interface.
+ * Type guard that checks whether `value` matches `ControlPointConfigureRequest`.
  */
 export function instanceOfControlPointConfigureRequest(value: object): value is ControlPointConfigureRequest {
     return true;

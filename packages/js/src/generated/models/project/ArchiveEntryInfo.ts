@@ -29,8 +29,9 @@ export interface ArchiveEntryInfo {
     size: number;
 }
 
+
 /**
- * Check if a given object implements the ArchiveEntryInfo interface.
+ * Type guard that checks whether `value` matches `ArchiveEntryInfo`.
  */
 export function instanceOfArchiveEntryInfo(value: object): value is ArchiveEntryInfo {
     if (!('path' in value) || value['path'] === undefined) return false;

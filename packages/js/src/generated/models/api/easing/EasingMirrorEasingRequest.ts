@@ -39,8 +39,9 @@ export interface EasingMirrorEasingRequest {
 
 
 
+
 /**
- * Check if a given object implements the EasingMirrorEasingRequest interface.
+ * Type guard that checks whether `value` matches `EasingMirrorEasingRequest`.
  */
 export function instanceOfEasingMirrorEasingRequest(value: object): value is EasingMirrorEasingRequest {
     if (!('easing' in value) || value['easing'] === undefined) return false;

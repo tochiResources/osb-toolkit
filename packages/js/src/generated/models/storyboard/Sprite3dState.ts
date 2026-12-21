@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Node3dState } from './Node3dState';
 import { mapValues } from '../../runtime';
+import type { Node3dState as ParentModel } from './Node3dState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -62,7 +62,7 @@ import {
  * @export
  * @interface Sprite3dState
  */
-export interface Sprite3dState extends Node3dState {
+export interface Sprite3dState extends ParentModel {
     /**
      * Whether the sprite composites additively.
      */
@@ -83,8 +83,9 @@ export interface Sprite3dState extends Node3dState {
 
 
 
+
 /**
- * Check if a given object implements the Sprite3dState interface.
+ * Type guard that checks whether `value` matches `Sprite3dState`.
  */
 export function instanceOfSprite3dState(value: object): value is Sprite3dState {
     return true;

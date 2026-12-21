@@ -73,8 +73,9 @@ export interface Sprite2d {
 
 
 
+
 /**
- * Check if a given object implements the Sprite2d interface.
+ * Type guard that checks whether `value` matches `Sprite2d`.
  */
 export function instanceOfSprite2d(value: object): value is Sprite2d {
     if (!('origin' in value) || value['origin'] === undefined) return false;

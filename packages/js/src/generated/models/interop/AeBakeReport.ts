@@ -70,8 +70,9 @@ export interface AeBakeReport {
     unsupported?: Array<string>;
 }
 
+
 /**
- * Check if a given object implements the AeBakeReport interface.
+ * Type guard that checks whether `value` matches `AeBakeReport`.
  */
 export function instanceOfAeBakeReport(value: object): value is AeBakeReport {
     return true;

@@ -54,8 +54,9 @@ export interface PatternFill {
 
 
 
+
 /**
- * Check if a given object implements the PatternFill interface.
+ * Type guard that checks whether `value` matches `PatternFill`.
  */
 export function instanceOfPatternFill(value: object): value is PatternFill {
     if (!('color' in value) || value['color'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface LoopDetectionOutput {
     phase: number;
 }
 
+
 /**
- * Check if a given object implements the LoopDetectionOutput interface.
+ * Type guard that checks whether `value` matches `LoopDetectionOutput`.
  */
 export function instanceOfLoopDetectionOutput(value: object): value is LoopDetectionOutput {
     if (!('error' in value) || value['error'] === undefined) return false;

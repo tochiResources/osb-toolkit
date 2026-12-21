@@ -49,8 +49,9 @@ export interface AeReport {
     total: number;
 }
 
+
 /**
- * Check if a given object implements the AeReport interface.
+ * Type guard that checks whether `value` matches `AeReport`.
  */
 export function instanceOfAeReport(value: object): value is AeReport {
     if (!('lossless' in value) || value['lossless'] === undefined) return false;

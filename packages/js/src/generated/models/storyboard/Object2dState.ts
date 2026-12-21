@@ -76,8 +76,9 @@ export interface Object2dState {
     scale?: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Object2dState interface.
+ * Type guard that checks whether `value` matches `Object2dState`.
  */
 export function instanceOfObject2dState(value: object): value is Object2dState {
     return true;

@@ -69,8 +69,9 @@ export interface StoryboardLayer {
 
 
 
+
 /**
- * Check if a given object implements the StoryboardLayer interface.
+ * Type guard that checks whether `value` matches `StoryboardLayer`.
  */
 export function instanceOfStoryboardLayer(value: object): value is StoryboardLayer {
     if (!('identifier' in value) || value['identifier'] === undefined) return false;
@@ -123,9 +124,9 @@ export function StoryboardLayerToJSONTyped(value?: StoryboardLayer | null, ignor
     }
 
     return {
-        'index': value['index'],
         
         'identifier': value['identifier'],
+        'index': value['index'],
         'osbLayer': OsbLayerToJSON(value['osbLayer']),
         'reverseDepth': value['reverseDepth'],
         'samples': ((value['samples'] as Array<any>).map(StoryboardSampleToJSON)),

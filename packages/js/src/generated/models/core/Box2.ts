@@ -37,8 +37,9 @@ export interface Box2 {
     min: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Box2 interface.
+ * Type guard that checks whether `value` matches `Box2`.
  */
 export function instanceOfBox2(value: object): value is Box2 {
     if (!('max' in value) || value['max'] === undefined) return false;
@@ -88,8 +89,6 @@ export function Box2ToJSONTyped(value?: Box2 | null, ignoreDiscriminator: boolea
         'min': Vector2ToJSON(value['min']),
     };
 }
-
-
 import { Vector2 as makeVector2 } from './Vector2';
 /** A 2D axis-aligned box with OpenTK-style instance helpers. */
 export type Box2Instance = Box2 & {
@@ -148,3 +147,4 @@ export namespace Box2 {
         return __createBox2(makeVector2(minX, minY), makeVector2(maxX, maxY));
     };
 }
+

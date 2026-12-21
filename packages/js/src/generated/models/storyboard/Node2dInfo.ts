@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { Object2dInfo as ParentModel } from './Object2dInfo';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -47,11 +48,7 @@ import {
  * @export
  * @interface Node2dInfo
  */
-export interface Node2dInfo extends Object2dInfo {
-    /**
-     * The object's zero-based index among its siblings.
-     */
-    readonly index: number;
+export interface Node2dInfo extends ParentModel {
     /**
      * The initial anchor offset.
      */
@@ -104,8 +101,9 @@ export interface Node2dInfo extends Object2dInfo {
 
 
 
+
 /**
- * Check if a given object implements the Node2dInfo interface.
+ * Type guard that checks whether `value` matches `Node2dInfo`.
  */
 export function instanceOfNode2dInfo(value: object): value is Node2dInfo {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -167,12 +165,12 @@ export function Node2dInfoToJSONTyped(value?: Node2dInfo | null, ignoreDiscrimin
     }
 
     return {
-        'index': value['index'],
         
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
+        'index': value['index'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],

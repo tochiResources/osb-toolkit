@@ -37,8 +37,9 @@ export interface Vector2MinRequest {
     b: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Vector2MinRequest interface.
+ * Type guard that checks whether `value` matches `Vector2MinRequest`.
  */
 export function instanceOfVector2MinRequest(value: object): value is Vector2MinRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

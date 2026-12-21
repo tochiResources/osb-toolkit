@@ -78,8 +78,9 @@ export interface Node2dOrientationRequest {
     startTime?: number;
 }
 
+
 /**
- * Check if a given object implements the Node2dOrientationRequest interface.
+ * Type guard that checks whether `value` matches `Node2dOrientationRequest`.
  */
 export function instanceOfNode2dOrientationRequest(value: object): value is Node2dOrientationRequest {
     return true;

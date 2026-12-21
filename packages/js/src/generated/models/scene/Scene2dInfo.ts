@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { Object2dInfo as ParentModel } from '../storyboard/Object2dInfo';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -40,11 +41,7 @@ import {
  * @export
  * @interface Scene2dInfo
  */
-export interface Scene2dInfo extends Object2dInfo {
-    /**
-     * The object's zero-based index among its siblings.
-     */
-    readonly index: number;
+export interface Scene2dInfo extends ParentModel {
     /**
      * The bake end time in milliseconds.
      */
@@ -69,8 +66,9 @@ export interface Scene2dInfo extends Object2dInfo {
 
 
 
+
 /**
- * Check if a given object implements the Scene2dInfo interface.
+ * Type guard that checks whether `value` matches `Scene2dInfo`.
  */
 export function instanceOfScene2dInfo(value: object): value is Scene2dInfo {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -125,12 +123,12 @@ export function Scene2dInfoToJSONTyped(value?: Scene2dInfo | null, ignoreDiscrim
     }
 
     return {
-        'index': value['index'],
         
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
+        'index': value['index'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],

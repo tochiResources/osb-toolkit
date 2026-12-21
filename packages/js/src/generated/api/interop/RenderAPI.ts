@@ -24,65 +24,37 @@ import {
     RenderPlanBakesRequestToJSON,
 } from '../../models/api/interop/RenderPlanBakesRequest';
 
-export interface ApiRenderAPIPlanBakesRequest {
-    /**
-     * 
-     */
-    renderPlanBakesRequest: RenderPlanBakesRequest;
-}
-
 /**
  * 
  */
-export class RenderAPI extends runtime.BaseAPI {
+export class RenderAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for planBakes without sending the request
+     * Classify an After Effects project\'s layers (native, bake, synthesize, skip) and plan each bake\'s frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.
+     * @summary Classify an After Effects project\'s layers (native, bake, synthesize, skip) and plan each bake\'s frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.
+     * @param renderPlanBakesRequest 
      */
-    protected async _planBakesRequestOpts(requestParameters: ApiRenderAPIPlanBakesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['renderPlanBakesRequest'] == null) {
+    planBakes(
+        renderPlanBakesRequest: RenderPlanBakesRequest
+    ): BakePlan {
+        if (renderPlanBakesRequest == null) {
             throw new runtime.RequiredError(
                 'renderPlanBakesRequest',
                 'Required parameter "renderPlanBakesRequest" was null or undefined when calling planBakes().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Render.planBakes`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { renderPlanBakesRequest: renderPlanBakesRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Render.planBakes`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: RenderPlanBakesRequestToJSON(requestParameters['renderPlanBakesRequest']),
-        };
-    }
-
-    /**
-     * Classify an After Effects project\'s layers (native, bake, synthesize, skip) and plan each bake\'s frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.
-     * Classify an After Effects project\'s layers (native, bake, synthesize, skip) and plan each bake\'s frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.
-     */
-    protected async _planBakesRaw(requestParameters: ApiRenderAPIPlanBakesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BakePlan>> {
-        const requestOptions = await this._planBakesRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BakePlanFromJSON(jsonValue));
-    }
-
-    /**
-     * Classify an After Effects project\'s layers (native, bake, synthesize, skip) and plan each bake\'s frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.
-     * Classify an After Effects project\'s layers (native, bake, synthesize, skip) and plan each bake\'s frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.
-     */
-    async planBakes(renderPlanBakesRequest: RenderPlanBakesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BakePlan> {
-        const response = await this._planBakesRaw({ renderPlanBakesRequest: renderPlanBakesRequest }, initOverrides);
-        return await response.value();
+        });
+        return BakePlanFromJSON(response.json());
     }
 
 }

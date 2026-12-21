@@ -32,7 +32,7 @@ export abstract class Text {
      *
      * @returns The text style
      */
-    static async createStyle(): Promise<TextStyle>;
+    static createStyle(): TextStyle;
     /**
      * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
      *
@@ -40,7 +40,7 @@ export abstract class Text {
      *
      * @returns The text style
      */
-    static async createStyle(size: number): Promise<TextStyle>;
+    static createStyle(size: number): TextStyle;
     /**
      * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
      *
@@ -49,7 +49,7 @@ export abstract class Text {
      *
      * @returns The text style
      */
-    static async createStyle(size: number, color: Color4): Promise<TextStyle>;
+    static createStyle(size: number, color: Color4): TextStyle;
     /**
      * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
      *
@@ -59,7 +59,7 @@ export abstract class Text {
      *
      * @returns The text style
      */
-    static async createStyle(size: number, color: Color4, font: TextFont): Promise<TextStyle>;
+    static createStyle(size: number, color: Color4, font: TextFont): TextStyle;
     /**
      * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
      *
@@ -70,7 +70,7 @@ export abstract class Text {
      *
      * @returns The text style
      */
-    static async createStyle(size: number, color: Color4, font: TextFont, options?: Omit<TextStyleCreateOptions, 'size' | 'color' | 'font'>): Promise<TextStyle>;
+    static createStyle(size: number, color: Color4, font: TextFont, options?: Omit<TextStyleCreateOptions, 'size' | 'color' | 'font'>): TextStyle;
     /**
      * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
      *
@@ -78,7 +78,7 @@ export abstract class Text {
      *
      * @returns The text style
      */
-    static async createStyle(options: TextStyleCreateOptions): Promise<TextStyle>;
+    static createStyle(options: TextStyleCreateOptions): TextStyle;
     /**
      * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
      *
@@ -86,7 +86,7 @@ export abstract class Text {
      *
      * @returns The text style
      */
-    static async createStyle(...args: unknown[]): Promise<TextStyle> {
+    static createStyle(...args: unknown[]): TextStyle {
         const options: TextStyleCreateOptions =
             args.length === 1 && isTextStyleCreateOptions(args[0])
             ? args[0]
@@ -114,7 +114,7 @@ export abstract class Text {
      *
      * @returns The laid-out glyphs
      */
-    static async layout(text: string, atlas: GlyphAtlas): Promise<TextLayoutResult>;
+    static layout(text: string, atlas: GlyphAtlas): TextLayoutResult;
     /**
      * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
@@ -124,7 +124,7 @@ export abstract class Text {
      *
      * @returns The laid-out glyphs
      */
-    static async layout(text: string, atlas: GlyphAtlas, options?: Omit<TextLayoutOptions, 'text' | 'atlas'>): Promise<TextLayoutResult>;
+    static layout(text: string, atlas: GlyphAtlas, options?: Omit<TextLayoutOptions, 'text' | 'atlas'>): TextLayoutResult;
     /**
      * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
@@ -132,7 +132,7 @@ export abstract class Text {
      *
      * @returns The laid-out glyphs
      */
-    static async layout(options: TextLayoutOptions): Promise<TextLayoutResult>;
+    static layout(options: TextLayoutOptions): TextLayoutResult;
     /**
      * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
@@ -140,7 +140,7 @@ export abstract class Text {
      *
      * @returns The laid-out glyphs
      */
-    static async layout(...args: unknown[]): Promise<TextLayoutResult> {
+    static layout(...args: unknown[]): TextLayoutResult {
         const options: TextLayoutOptions =
             args.length === 1 && isTextLayoutOptions(args[0])
             ? args[0]
@@ -161,7 +161,7 @@ export abstract class Text {
      *
      * @returns The measured layout
      */
-    static async measure(text: string): Promise<TextMetrics>;
+    static measure(text: string): TextMetrics;
     /**
      * Lay out a text and return its measured data (size, lines, baseline and every character's position and indices) without rendering.
      *
@@ -170,7 +170,7 @@ export abstract class Text {
      *
      * @returns The measured layout
      */
-    static async measure(text: string, style: TextStyle): Promise<TextMetrics>;
+    static measure(text: string, style: TextStyle): TextMetrics;
     /**
      * Lay out a text and return its measured data (size, lines, baseline and every character's position and indices) without rendering.
      *
@@ -178,7 +178,7 @@ export abstract class Text {
      *
      * @returns The measured layout
      */
-    static async measure(options: TextMeasureOptions): Promise<TextMetrics>;
+    static measure(options: TextMeasureOptions): TextMetrics;
     /**
      * Lay out a text and return its measured data (size, lines, baseline and every character's position and indices) without rendering.
      *
@@ -186,7 +186,7 @@ export abstract class Text {
      *
      * @returns The measured layout
      */
-    static async measure(...args: unknown[]): Promise<TextMetrics> {
+    static measure(...args: unknown[]): TextMetrics {
         const options: TextMeasureOptions =
             args.length === 1 && isTextMeasureOptions(args[0])
             ? args[0]
@@ -208,7 +208,7 @@ export abstract class Text {
      *
      * @returns A text node ready for a scene
      */
-    static async plane(text: string, atlas: GlyphAtlas): Promise<Node3d>;
+    static plane(text: string, atlas: GlyphAtlas): Node3d;
     /**
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
@@ -218,7 +218,7 @@ export abstract class Text {
      *
      * @returns A text node ready for a scene
      */
-    static async plane(text: string, atlas: GlyphAtlas, options?: Omit<TextLayoutOptions, 'text' | 'atlas'>): Promise<Node3d>;
+    static plane(text: string, atlas: GlyphAtlas, options?: Omit<TextLayoutOptions, 'text' | 'atlas'>): Node3d;
     /**
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
@@ -226,7 +226,7 @@ export abstract class Text {
      *
      * @returns A text node ready for a scene
      */
-    static async plane(options: TextLayoutOptions): Promise<Node3d>;
+    static plane(options: TextLayoutOptions): Node3d;
     /**
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
@@ -234,7 +234,7 @@ export abstract class Text {
      *
      * @returns A text node ready for a scene
      */
-    static async plane(...args: unknown[]): Promise<Node3d> {
+    static plane(...args: unknown[]): Node3d {
         const options: TextLayoutOptions =
             args.length === 1 && isTextLayoutOptions(args[0])
             ? args[0]
@@ -256,7 +256,7 @@ export abstract class Text {
      *
      * @returns The rendered image and its layout
      */
-    static async render(text: string, output: string): Promise<TextImage>;
+    static render(text: string, output: string): TextImage;
     /**
      * Render a whole text into one image with a font, style and image effects.
      *
@@ -266,7 +266,7 @@ export abstract class Text {
      *
      * @returns The rendered image and its layout
      */
-    static async render(text: string, output: string, style: TextStyle): Promise<TextImage>;
+    static render(text: string, output: string, style: TextStyle): TextImage;
     /**
      * Render a whole text into one image with a font, style and image effects.
      *
@@ -274,7 +274,7 @@ export abstract class Text {
      *
      * @returns The rendered image and its layout
      */
-    static async render(options: TextRenderOptions): Promise<TextImage>;
+    static render(options: TextRenderOptions): TextImage;
     /**
      * Render a whole text into one image with a font, style and image effects.
      *
@@ -282,7 +282,7 @@ export abstract class Text {
      *
      * @returns The rendered image and its layout
      */
-    static async render(...args: unknown[]): Promise<TextImage> {
+    static render(...args: unknown[]): TextImage {
         const options: TextRenderOptions =
             args.length === 1 && isTextRenderOptions(args[0])
             ? args[0]
@@ -304,7 +304,7 @@ export abstract class Text {
      *
      * @returns The rendered units and the layout
      */
-    static async renderUnits(text: string, directory: string): Promise<TextUnitsResult>;
+    static renderUnits(text: string, directory: string): TextUnitsResult;
     /**
      * Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
      *
@@ -314,7 +314,7 @@ export abstract class Text {
      *
      * @returns The rendered units and the layout
      */
-    static async renderUnits(text: string, directory: string, unit: TextUnit): Promise<TextUnitsResult>;
+    static renderUnits(text: string, directory: string, unit: TextUnit): TextUnitsResult;
     /**
      * Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
      *
@@ -325,7 +325,7 @@ export abstract class Text {
      *
      * @returns The rendered units and the layout
      */
-    static async renderUnits(text: string, directory: string, unit: TextUnit, style: TextStyle): Promise<TextUnitsResult>;
+    static renderUnits(text: string, directory: string, unit: TextUnit, style: TextStyle): TextUnitsResult;
     /**
      * Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
      *
@@ -337,7 +337,7 @@ export abstract class Text {
      *
      * @returns The rendered units and the layout
      */
-    static async renderUnits(text: string, directory: string, unit: TextUnit, style: TextStyle, options?: Omit<TextUnitsOptions, 'text' | 'directory' | 'unit' | 'style'>): Promise<TextUnitsResult>;
+    static renderUnits(text: string, directory: string, unit: TextUnit, style: TextStyle, options?: Omit<TextUnitsOptions, 'text' | 'directory' | 'unit' | 'style'>): TextUnitsResult;
     /**
      * Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
      *
@@ -345,7 +345,7 @@ export abstract class Text {
      *
      * @returns The rendered units and the layout
      */
-    static async renderUnits(options: TextUnitsOptions): Promise<TextUnitsResult>;
+    static renderUnits(options: TextUnitsOptions): TextUnitsResult;
     /**
      * Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
      *
@@ -353,7 +353,7 @@ export abstract class Text {
      *
      * @returns The rendered units and the layout
      */
-    static async renderUnits(...args: unknown[]): Promise<TextUnitsResult> {
+    static renderUnits(...args: unknown[]): TextUnitsResult {
         const options: TextUnitsOptions =
             args.length === 1 && isTextUnitsOptions(args[0])
             ? args[0]

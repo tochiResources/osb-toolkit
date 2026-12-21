@@ -54,8 +54,9 @@ export interface ImagePattern {
 
 
 
+
 /**
- * Check if a given object implements the ImagePattern interface.
+ * Type guard that checks whether `value` matches `ImagePattern`.
  */
 export function instanceOfImagePattern(value: object): value is ImagePattern {
     if (!('color' in value) || value['color'] === undefined) return false;

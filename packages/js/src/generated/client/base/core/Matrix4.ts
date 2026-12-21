@@ -28,7 +28,7 @@ export abstract class Matrix4 {
      *
      * @returns Compute the determinant of a 4x4 matrix.
      */
-    static async determinant(value: Matrix4Model): Promise<number>;
+    static determinant(value: Matrix4Model): number;
     /**
      * Compute the determinant of a 4x4 matrix.
      *
@@ -36,7 +36,7 @@ export abstract class Matrix4 {
      *
      * @returns Compute the determinant of a 4x4 matrix.
      */
-    static async determinant(options: Matrix4DeterminantOptions): Promise<number>;
+    static determinant(options: Matrix4DeterminantOptions): number;
     /**
      * Compute the determinant of a 4x4 matrix.
      *
@@ -44,7 +44,7 @@ export abstract class Matrix4 {
      *
      * @returns Compute the determinant of a 4x4 matrix.
      */
-    static async determinant(...args: unknown[]): Promise<number> {
+    static determinant(...args: unknown[]): number {
         const options: Matrix4DeterminantOptions =
             args.length === 1 && isMatrix4DeterminantOptions(args[0])
             ? args[0]
@@ -53,7 +53,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`determinant: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).determinant(options)).value;
+        return new Matrix4API(this.configuration).determinant(options).value;
     }
 
     /**
@@ -65,7 +65,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a rotation matrix from intrinsic XYZ Euler angles (radians).
      */
-    static async fromEuler(x: number, y: number, z: number): Promise<Matrix4Model>;
+    static fromEuler(x: number, y: number, z: number): Matrix4Model;
     /**
      * Build a rotation matrix from intrinsic XYZ Euler angles (radians).
      *
@@ -73,7 +73,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a rotation matrix from intrinsic XYZ Euler angles (radians).
      */
-    static async fromEuler(options: Matrix4FromEulerOptions): Promise<Matrix4Model>;
+    static fromEuler(options: Matrix4FromEulerOptions): Matrix4Model;
     /**
      * Build a rotation matrix from intrinsic XYZ Euler angles (radians).
      *
@@ -81,7 +81,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a rotation matrix from intrinsic XYZ Euler angles (radians).
      */
-    static async fromEuler(...args: unknown[]): Promise<Matrix4Model> {
+    static fromEuler(...args: unknown[]): Matrix4Model {
         const options: Matrix4FromEulerOptions =
             args.length === 1 && isMatrix4FromEulerOptions(args[0])
             ? args[0]
@@ -90,7 +90,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`fromEuler: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).fromEuler(options)).value;
+        return new Matrix4API(this.configuration).fromEuler(options).value;
     }
 
     /**
@@ -100,7 +100,7 @@ export abstract class Matrix4 {
      *
      * @returns Convert a quaternion to a rotation matrix.
      */
-    static async fromQuaternion(quaternion: Quaternion): Promise<Matrix4Model>;
+    static fromQuaternion(quaternion: Quaternion): Matrix4Model;
     /**
      * Convert a quaternion to a rotation matrix.
      *
@@ -108,7 +108,7 @@ export abstract class Matrix4 {
      *
      * @returns Convert a quaternion to a rotation matrix.
      */
-    static async fromQuaternion(options: Matrix4FromQuaternionOptions): Promise<Matrix4Model>;
+    static fromQuaternion(options: Matrix4FromQuaternionOptions): Matrix4Model;
     /**
      * Convert a quaternion to a rotation matrix.
      *
@@ -116,7 +116,7 @@ export abstract class Matrix4 {
      *
      * @returns Convert a quaternion to a rotation matrix.
      */
-    static async fromQuaternion(...args: unknown[]): Promise<Matrix4Model> {
+    static fromQuaternion(...args: unknown[]): Matrix4Model {
         const options: Matrix4FromQuaternionOptions =
             args.length === 1 && isMatrix4FromQuaternionOptions(args[0])
             ? args[0]
@@ -125,7 +125,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`fromQuaternion: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).fromQuaternion(options)).value;
+        return new Matrix4API(this.configuration).fromQuaternion(options).value;
     }
 
     /**
@@ -133,8 +133,8 @@ export abstract class Matrix4 {
      *
      * @returns Return the 4x4 identity matrix.
      */
-    static async identity(): Promise<Matrix4Model> {
-        return (await new Matrix4API(this.configuration).identity({})).value;
+    static identity(): Matrix4Model {
+        return new Matrix4API(this.configuration).identity({}).value;
     }
 
     /**
@@ -146,7 +146,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a right-handed look-at view matrix.
      */
-    static async lookAt(eye: Vector3, target: Vector3, up: Vector3): Promise<Matrix4Model>;
+    static lookAt(eye: Vector3, target: Vector3, up: Vector3): Matrix4Model;
     /**
      * Build a right-handed look-at view matrix.
      *
@@ -154,7 +154,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a right-handed look-at view matrix.
      */
-    static async lookAt(options: Matrix4LookAtOptions): Promise<Matrix4Model>;
+    static lookAt(options: Matrix4LookAtOptions): Matrix4Model;
     /**
      * Build a right-handed look-at view matrix.
      *
@@ -162,7 +162,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a right-handed look-at view matrix.
      */
-    static async lookAt(...args: unknown[]): Promise<Matrix4Model> {
+    static lookAt(...args: unknown[]): Matrix4Model {
         const options: Matrix4LookAtOptions =
             args.length === 1 && isMatrix4LookAtOptions(args[0])
             ? args[0]
@@ -171,7 +171,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`lookAt: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).lookAt(options)).value;
+        return new Matrix4API(this.configuration).lookAt(options).value;
     }
 
     /**
@@ -182,7 +182,7 @@ export abstract class Matrix4 {
      *
      * @returns Multiply two 4x4 matrices.
      */
-    static async multiply(a: Matrix4Model, b: Matrix4Model): Promise<Matrix4Model>;
+    static multiply(a: Matrix4Model, b: Matrix4Model): Matrix4Model;
     /**
      * Multiply two 4x4 matrices.
      *
@@ -190,7 +190,7 @@ export abstract class Matrix4 {
      *
      * @returns Multiply two 4x4 matrices.
      */
-    static async multiply(options: Matrix4MultiplyOptions): Promise<Matrix4Model>;
+    static multiply(options: Matrix4MultiplyOptions): Matrix4Model;
     /**
      * Multiply two 4x4 matrices.
      *
@@ -198,7 +198,7 @@ export abstract class Matrix4 {
      *
      * @returns Multiply two 4x4 matrices.
      */
-    static async multiply(...args: unknown[]): Promise<Matrix4Model> {
+    static multiply(...args: unknown[]): Matrix4Model {
         const options: Matrix4MultiplyOptions =
             args.length === 1 && isMatrix4MultiplyOptions(args[0])
             ? args[0]
@@ -207,7 +207,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`multiply: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).multiply(options)).value;
+        return new Matrix4API(this.configuration).multiply(options).value;
     }
 
     /**
@@ -222,7 +222,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a right-handed orthographic projection matrix.
      */
-    static async orthographic(left: number, right: number, bottom: number, top: number, near: number, far: number): Promise<Matrix4Model>;
+    static orthographic(left: number, right: number, bottom: number, top: number, near: number, far: number): Matrix4Model;
     /**
      * Build a right-handed orthographic projection matrix.
      *
@@ -230,7 +230,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a right-handed orthographic projection matrix.
      */
-    static async orthographic(options: Matrix4OrthographicOptions): Promise<Matrix4Model>;
+    static orthographic(options: Matrix4OrthographicOptions): Matrix4Model;
     /**
      * Build a right-handed orthographic projection matrix.
      *
@@ -238,7 +238,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a right-handed orthographic projection matrix.
      */
-    static async orthographic(...args: unknown[]): Promise<Matrix4Model> {
+    static orthographic(...args: unknown[]): Matrix4Model {
         const options: Matrix4OrthographicOptions =
             args.length === 1 && isMatrix4OrthographicOptions(args[0])
             ? args[0]
@@ -247,7 +247,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`orthographic: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).orthographic(options)).value;
+        return new Matrix4API(this.configuration).orthographic(options).value;
     }
 
     /**
@@ -260,7 +260,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a right-handed perspective projection matrix.
      */
-    static async perspective(fovY: number, aspect: number, near: number, far: number): Promise<Matrix4Model>;
+    static perspective(fovY: number, aspect: number, near: number, far: number): Matrix4Model;
     /**
      * Build a right-handed perspective projection matrix.
      *
@@ -268,7 +268,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a right-handed perspective projection matrix.
      */
-    static async perspective(options: Matrix4PerspectiveOptions): Promise<Matrix4Model>;
+    static perspective(options: Matrix4PerspectiveOptions): Matrix4Model;
     /**
      * Build a right-handed perspective projection matrix.
      *
@@ -276,7 +276,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a right-handed perspective projection matrix.
      */
-    static async perspective(...args: unknown[]): Promise<Matrix4Model> {
+    static perspective(...args: unknown[]): Matrix4Model {
         const options: Matrix4PerspectiveOptions =
             args.length === 1 && isMatrix4PerspectiveOptions(args[0])
             ? args[0]
@@ -285,7 +285,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`perspective: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).perspective(options)).value;
+        return new Matrix4API(this.configuration).perspective(options).value;
     }
 
     /**
@@ -295,7 +295,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a rotation matrix around the X axis (radians).
      */
-    static async rotationX(angle: number): Promise<Matrix4Model>;
+    static rotationX(angle: number): Matrix4Model;
     /**
      * Build a rotation matrix around the X axis (radians).
      *
@@ -303,7 +303,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a rotation matrix around the X axis (radians).
      */
-    static async rotationX(options: Matrix4RotationXOptions): Promise<Matrix4Model>;
+    static rotationX(options: Matrix4RotationXOptions): Matrix4Model;
     /**
      * Build a rotation matrix around the X axis (radians).
      *
@@ -311,7 +311,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a rotation matrix around the X axis (radians).
      */
-    static async rotationX(...args: unknown[]): Promise<Matrix4Model> {
+    static rotationX(...args: unknown[]): Matrix4Model {
         const options: Matrix4RotationXOptions =
             args.length === 1 && isMatrix4RotationXOptions(args[0])
             ? args[0]
@@ -320,7 +320,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`rotationX: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).rotationX(options)).value;
+        return new Matrix4API(this.configuration).rotationX(options).value;
     }
 
     /**
@@ -330,7 +330,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a rotation matrix around the Y axis (radians).
      */
-    static async rotationY(angle: number): Promise<Matrix4Model>;
+    static rotationY(angle: number): Matrix4Model;
     /**
      * Build a rotation matrix around the Y axis (radians).
      *
@@ -338,7 +338,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a rotation matrix around the Y axis (radians).
      */
-    static async rotationY(options: Matrix4RotationYOptions): Promise<Matrix4Model>;
+    static rotationY(options: Matrix4RotationYOptions): Matrix4Model;
     /**
      * Build a rotation matrix around the Y axis (radians).
      *
@@ -346,7 +346,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a rotation matrix around the Y axis (radians).
      */
-    static async rotationY(...args: unknown[]): Promise<Matrix4Model> {
+    static rotationY(...args: unknown[]): Matrix4Model {
         const options: Matrix4RotationYOptions =
             args.length === 1 && isMatrix4RotationYOptions(args[0])
             ? args[0]
@@ -355,7 +355,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`rotationY: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).rotationY(options)).value;
+        return new Matrix4API(this.configuration).rotationY(options).value;
     }
 
     /**
@@ -365,7 +365,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a rotation matrix around the Z axis (radians).
      */
-    static async rotationZ(angle: number): Promise<Matrix4Model>;
+    static rotationZ(angle: number): Matrix4Model;
     /**
      * Build a rotation matrix around the Z axis (radians).
      *
@@ -373,7 +373,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a rotation matrix around the Z axis (radians).
      */
-    static async rotationZ(options: Matrix4RotationZOptions): Promise<Matrix4Model>;
+    static rotationZ(options: Matrix4RotationZOptions): Matrix4Model;
     /**
      * Build a rotation matrix around the Z axis (radians).
      *
@@ -381,7 +381,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a rotation matrix around the Z axis (radians).
      */
-    static async rotationZ(...args: unknown[]): Promise<Matrix4Model> {
+    static rotationZ(...args: unknown[]): Matrix4Model {
         const options: Matrix4RotationZOptions =
             args.length === 1 && isMatrix4RotationZOptions(args[0])
             ? args[0]
@@ -390,7 +390,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`rotationZ: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).rotationZ(options)).value;
+        return new Matrix4API(this.configuration).rotationZ(options).value;
     }
 
     /**
@@ -400,7 +400,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a scale matrix.
      */
-    static async scale(scale: Vector3): Promise<Matrix4Model>;
+    static scale(scale: Vector3): Matrix4Model;
     /**
      * Build a scale matrix.
      *
@@ -408,7 +408,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a scale matrix.
      */
-    static async scale(options: Matrix4ScaleOptions): Promise<Matrix4Model>;
+    static scale(options: Matrix4ScaleOptions): Matrix4Model;
     /**
      * Build a scale matrix.
      *
@@ -416,7 +416,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a scale matrix.
      */
-    static async scale(...args: unknown[]): Promise<Matrix4Model> {
+    static scale(...args: unknown[]): Matrix4Model {
         const options: Matrix4ScaleOptions =
             args.length === 1 && isMatrix4ScaleOptions(args[0])
             ? args[0]
@@ -425,7 +425,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).scale(options)).value;
+        return new Matrix4API(this.configuration).scale(options).value;
     }
 
     /**
@@ -436,7 +436,7 @@ export abstract class Matrix4 {
      *
      * @returns Project a 3D point through a 4x4 matrix.
      */
-    static async transformPoint(matrix: Matrix4Model, point: Vector3): Promise<Vector3>;
+    static transformPoint(matrix: Matrix4Model, point: Vector3): Vector3;
     /**
      * Project a 3D point through a 4x4 matrix.
      *
@@ -444,7 +444,7 @@ export abstract class Matrix4 {
      *
      * @returns Project a 3D point through a 4x4 matrix.
      */
-    static async transformPoint(options: Matrix4TransformPointOptions): Promise<Vector3>;
+    static transformPoint(options: Matrix4TransformPointOptions): Vector3;
     /**
      * Project a 3D point through a 4x4 matrix.
      *
@@ -452,7 +452,7 @@ export abstract class Matrix4 {
      *
      * @returns Project a 3D point through a 4x4 matrix.
      */
-    static async transformPoint(...args: unknown[]): Promise<Vector3> {
+    static transformPoint(...args: unknown[]): Vector3 {
         const options: Matrix4TransformPointOptions =
             args.length === 1 && isMatrix4TransformPointOptions(args[0])
             ? args[0]
@@ -461,7 +461,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`transformPoint: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).transformPoint(options)).value;
+        return new Matrix4API(this.configuration).transformPoint(options).value;
     }
 
     /**
@@ -472,7 +472,7 @@ export abstract class Matrix4 {
      *
      * @returns Transform a 4D vector by a 4x4 matrix.
      */
-    static async transformVector(matrix: Matrix4Model, vector: Vector4): Promise<Vector4>;
+    static transformVector(matrix: Matrix4Model, vector: Vector4): Vector4;
     /**
      * Transform a 4D vector by a 4x4 matrix.
      *
@@ -480,7 +480,7 @@ export abstract class Matrix4 {
      *
      * @returns Transform a 4D vector by a 4x4 matrix.
      */
-    static async transformVector(options: Matrix4TransformVectorOptions): Promise<Vector4>;
+    static transformVector(options: Matrix4TransformVectorOptions): Vector4;
     /**
      * Transform a 4D vector by a 4x4 matrix.
      *
@@ -488,7 +488,7 @@ export abstract class Matrix4 {
      *
      * @returns Transform a 4D vector by a 4x4 matrix.
      */
-    static async transformVector(...args: unknown[]): Promise<Vector4> {
+    static transformVector(...args: unknown[]): Vector4 {
         const options: Matrix4TransformVectorOptions =
             args.length === 1 && isMatrix4TransformVectorOptions(args[0])
             ? args[0]
@@ -497,7 +497,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`transformVector: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).transformVector(options)).value;
+        return new Matrix4API(this.configuration).transformVector(options).value;
     }
 
     /**
@@ -507,7 +507,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a translation matrix.
      */
-    static async translation(translation: Vector3): Promise<Matrix4Model>;
+    static translation(translation: Vector3): Matrix4Model;
     /**
      * Build a translation matrix.
      *
@@ -515,7 +515,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a translation matrix.
      */
-    static async translation(options: Matrix4TranslationOptions): Promise<Matrix4Model>;
+    static translation(options: Matrix4TranslationOptions): Matrix4Model;
     /**
      * Build a translation matrix.
      *
@@ -523,7 +523,7 @@ export abstract class Matrix4 {
      *
      * @returns Build a translation matrix.
      */
-    static async translation(...args: unknown[]): Promise<Matrix4Model> {
+    static translation(...args: unknown[]): Matrix4Model {
         const options: Matrix4TranslationOptions =
             args.length === 1 && isMatrix4TranslationOptions(args[0])
             ? args[0]
@@ -532,7 +532,7 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`translation: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).translation(options)).value;
+        return new Matrix4API(this.configuration).translation(options).value;
     }
 
     /**
@@ -542,7 +542,7 @@ export abstract class Matrix4 {
      *
      * @returns Transpose a 4x4 matrix.
      */
-    static async transpose(value: Matrix4Model): Promise<Matrix4Model>;
+    static transpose(value: Matrix4Model): Matrix4Model;
     /**
      * Transpose a 4x4 matrix.
      *
@@ -550,7 +550,7 @@ export abstract class Matrix4 {
      *
      * @returns Transpose a 4x4 matrix.
      */
-    static async transpose(options: Matrix4TransposeOptions): Promise<Matrix4Model>;
+    static transpose(options: Matrix4TransposeOptions): Matrix4Model;
     /**
      * Transpose a 4x4 matrix.
      *
@@ -558,7 +558,7 @@ export abstract class Matrix4 {
      *
      * @returns Transpose a 4x4 matrix.
      */
-    static async transpose(...args: unknown[]): Promise<Matrix4Model> {
+    static transpose(...args: unknown[]): Matrix4Model {
         const options: Matrix4TransposeOptions =
             args.length === 1 && isMatrix4TransposeOptions(args[0])
             ? args[0]
@@ -567,6 +567,6 @@ export abstract class Matrix4 {
             : (() => {
                   throw new TypeError(`transpose: unsupported arguments`);
               })();
-        return (await new Matrix4API(this.configuration).transpose(options)).value;
+        return new Matrix4API(this.configuration).transpose(options).value;
     }
 }

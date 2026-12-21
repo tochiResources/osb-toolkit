@@ -37,8 +37,9 @@ export interface AeHueSaturation {
     ranges?: Array<AeHueSaturationRange>;
 }
 
+
 /**
- * Check if a given object implements the AeHueSaturation interface.
+ * Type guard that checks whether `value` matches `AeHueSaturation`.
  */
 export function instanceOfAeHueSaturation(value: object): value is AeHueSaturation {
     return true;

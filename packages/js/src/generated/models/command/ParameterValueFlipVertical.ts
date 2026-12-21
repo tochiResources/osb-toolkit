@@ -25,8 +25,9 @@ export interface ParameterValueFlipVertical {
     flipVertical: number;
 }
 
+
 /**
- * Check if a given object implements the ParameterValueFlipVertical interface.
+ * Type guard that checks whether `value` matches `ParameterValueFlipVertical`.
  */
 export function instanceOfParameterValueFlipVertical(value: object): value is ParameterValueFlipVertical {
     if (!('flipVertical' in value) || value['flipVertical'] === undefined) return false;

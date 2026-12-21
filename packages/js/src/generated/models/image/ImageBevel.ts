@@ -41,8 +41,9 @@ export interface ImageBevel {
     strength: number;
 }
 
+
 /**
- * Check if a given object implements the ImageBevel interface.
+ * Type guard that checks whether `value` matches `ImageBevel`.
  */
 export function instanceOfImageBevel(value: object): value is ImageBevel {
     if (!('highlight' in value) || value['highlight'] === undefined) return false;

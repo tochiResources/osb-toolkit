@@ -52,8 +52,9 @@ export interface TextUnitsResult {
     units: Array<TextUnitImage>;
 }
 
+
 /**
- * Check if a given object implements the TextUnitsResult interface.
+ * Type guard that checks whether `value` matches `TextUnitsResult`.
  */
 export function instanceOfTextUnitsResult(value: object): value is TextUnitsResult {
     if (!('metrics' in value) || value['metrics'] === undefined) return false;

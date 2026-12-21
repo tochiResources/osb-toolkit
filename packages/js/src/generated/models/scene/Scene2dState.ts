@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Object2dState } from '../storyboard/Object2dState';
 import { mapValues } from '../../runtime';
+import type { Object2dState as ParentModel } from '../storyboard/Object2dState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -34,11 +34,12 @@ import {
  * @export
  * @interface Scene2dState
  */
-export interface Scene2dState extends Object2dState {
+export interface Scene2dState extends ParentModel {
 }
 
+
 /**
- * Check if a given object implements the Scene2dState interface.
+ * Type guard that checks whether `value` matches `Scene2dState`.
  */
 export function instanceOfScene2dState(value: object): value is Scene2dState {
     return true;

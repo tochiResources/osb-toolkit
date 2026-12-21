@@ -33,8 +33,9 @@ export interface IoListEntriesResult {
     entries: Array<IoEntry>;
 }
 
+
 /**
- * Check if a given object implements the IoListEntriesResult interface.
+ * Type guard that checks whether `value` matches `IoListEntriesResult`.
  */
 export function instanceOfIoListEntriesResult(value: object): value is IoListEntriesResult {
     if (!('entries' in value) || value['entries'] === undefined) return false;

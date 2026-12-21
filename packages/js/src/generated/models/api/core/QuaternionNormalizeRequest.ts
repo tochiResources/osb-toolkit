@@ -33,8 +33,9 @@ export interface QuaternionNormalizeRequest {
     quaternion: Quaternion;
 }
 
+
 /**
- * Check if a given object implements the QuaternionNormalizeRequest interface.
+ * Type guard that checks whether `value` matches `QuaternionNormalizeRequest`.
  */
 export function instanceOfQuaternionNormalizeRequest(value: object): value is QuaternionNormalizeRequest {
     if (!('quaternion' in value) || value['quaternion'] === undefined) return false;

@@ -29,8 +29,9 @@ export interface AeCurvePoint {
     y?: number;
 }
 
+
 /**
- * Check if a given object implements the AeCurvePoint interface.
+ * Type guard that checks whether `value` matches `AeCurvePoint`.
  */
 export function instanceOfAeCurvePoint(value: object): value is AeCurvePoint {
     return true;

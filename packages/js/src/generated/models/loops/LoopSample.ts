@@ -29,8 +29,9 @@ export interface LoopSample {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the LoopSample interface.
+ * Type guard that checks whether `value` matches `LoopSample`.
  */
 export function instanceOfLoopSample(value: object): value is LoopSample {
     if (!('time' in value) || value['time'] === undefined) return false;

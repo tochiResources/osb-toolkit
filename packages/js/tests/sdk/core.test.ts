@@ -186,12 +186,12 @@ describe('@tochii/osb-sdk-js (core)', () => {
 
   it('disposes the runtime when a createStoryboard callback throws or rejects', async () => {
     let syncRuntime: Generator | undefined;
-    await expect(
+    expect(() =>
       createStoryboard(generator => {
         syncRuntime = generator;
         throw new Error('sync failure');
       })
-    ).rejects.toThrow('sync failure');
+    ).toThrow('sync failure');
     expect(syncRuntime?.isDisposed).toBe(true);
 
     let asyncGenerator: Generator | undefined;

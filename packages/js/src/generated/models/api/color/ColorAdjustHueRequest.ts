@@ -37,8 +37,9 @@ export interface ColorAdjustHueRequest {
     degrees: number;
 }
 
+
 /**
- * Check if a given object implements the ColorAdjustHueRequest interface.
+ * Type guard that checks whether `value` matches `ColorAdjustHueRequest`.
  */
 export function instanceOfColorAdjustHueRequest(value: object): value is ColorAdjustHueRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

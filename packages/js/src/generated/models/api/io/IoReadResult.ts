@@ -25,8 +25,9 @@ export interface IoReadResult {
     content: Array<number>;
 }
 
+
 /**
- * Check if a given object implements the IoReadResult interface.
+ * Type guard that checks whether `value` matches `IoReadResult`.
  */
 export function instanceOfIoReadResult(value: object): value is IoReadResult {
     if (!('content' in value) || value['content'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface Box2CenterRequest {
     value: Box2;
 }
 
+
 /**
- * Check if a given object implements the Box2CenterRequest interface.
+ * Type guard that checks whether `value` matches `Box2CenterRequest`.
  */
 export function instanceOfBox2CenterRequest(value: object): value is Box2CenterRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface FitResult {
     curves: Array<CurveSpec>;
 }
 
+
 /**
- * Check if a given object implements the FitResult interface.
+ * Type guard that checks whether `value` matches `FitResult`.
  */
 export function instanceOfFitResult(value: object): value is FitResult {
     if (!('curves' in value) || value['curves'] === undefined) return false;

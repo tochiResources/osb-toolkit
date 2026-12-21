@@ -33,8 +33,9 @@ export interface OptionalObject3dResult {
     object?: Object3d | null;
 }
 
+
 /**
- * Check if a given object implements the OptionalObject3dResult interface.
+ * Type guard that checks whether `value` matches `OptionalObject3dResult`.
  */
 export function instanceOfOptionalObject3dResult(value: object): value is OptionalObject3dResult {
     return true;

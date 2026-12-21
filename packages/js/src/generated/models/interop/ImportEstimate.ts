@@ -65,8 +65,9 @@ export interface ImportEstimate {
     samples: number;
 }
 
+
 /**
- * Check if a given object implements the ImportEstimate interface.
+ * Type guard that checks whether `value` matches `ImportEstimate`.
  */
 export function instanceOfImportEstimate(value: object): value is ImportEstimate {
     if (!('assets' in value) || value['assets'] === undefined) return false;

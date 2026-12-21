@@ -33,8 +33,9 @@ export interface TimelineContextRequest {
     timeline: TimelineContext;
 }
 
+
 /**
- * Check if a given object implements the TimelineContextRequest interface.
+ * Type guard that checks whether `value` matches `TimelineContextRequest`.
  */
 export function instanceOfTimelineContextRequest(value: object): value is TimelineContextRequest {
     if (!('timeline' in value) || value['timeline'] === undefined) return false;

@@ -45,8 +45,9 @@ export interface TimingTickRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the TimingTickRequest interface.
+ * Type guard that checks whether `value` matches `TimingTickRequest`.
  */
 export function instanceOfTimingTickRequest(value: object): value is TimingTickRequest {
     if (!('beatmap' in value) || value['beatmap'] === undefined) return false;

@@ -46,8 +46,9 @@ export interface SqliteSetDefaultsRequest {
     userVersion?: number | null;
 }
 
+
 /**
- * Check if a given object implements the SqliteSetDefaultsRequest interface.
+ * Type guard that checks whether `value` matches `SqliteSetDefaultsRequest`.
  */
 export function instanceOfSqliteSetDefaultsRequest(value: object): value is SqliteSetDefaultsRequest {
     return true;

@@ -49,8 +49,9 @@ export interface SampleConfigureRequest {
     sample: number;
 }
 
+
 /**
- * Check if a given object implements the SampleConfigureRequest interface.
+ * Type guard that checks whether `value` matches `SampleConfigureRequest`.
  */
 export function instanceOfSampleConfigureRequest(value: object): value is SampleConfigureRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

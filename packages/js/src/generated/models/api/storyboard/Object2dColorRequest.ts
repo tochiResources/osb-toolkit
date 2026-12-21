@@ -71,8 +71,9 @@ export interface Object2dColorRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the Object2dColorRequest interface.
+ * Type guard that checks whether `value` matches `Object2dColorRequest`.
  */
 export function instanceOfObject2dColorRequest(value: object): value is Object2dColorRequest {
     if (!('startTime' in value) || value['startTime'] === undefined) return false;

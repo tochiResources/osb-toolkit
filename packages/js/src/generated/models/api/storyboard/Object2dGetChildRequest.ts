@@ -37,8 +37,9 @@ export interface Object2dGetChildRequest {
     object: Object2d;
 }
 
+
 /**
- * Check if a given object implements the Object2dGetChildRequest interface.
+ * Type guard that checks whether `value` matches `Object2dGetChildRequest`.
  */
 export function instanceOfObject2dGetChildRequest(value: object): value is Object2dGetChildRequest {
     if (!('index' in value) || value['index'] === undefined) return false;

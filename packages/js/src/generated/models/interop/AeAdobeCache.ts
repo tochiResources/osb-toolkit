@@ -37,8 +37,9 @@ export interface AeAdobeCache {
     frames?: Array<AeAdobeCacheFrame>;
 }
 
+
 /**
- * Check if a given object implements the AeAdobeCache interface.
+ * Type guard that checks whether `value` matches `AeAdobeCache`.
  */
 export function instanceOfAeAdobeCache(value: object): value is AeAdobeCache {
     return true;

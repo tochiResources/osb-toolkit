@@ -31,7 +31,7 @@ export abstract class Mask {
      *
      * @returns The masked storyboard
      */
-    static async layer(storyboard: Storyboard, layer: string, mask: MaskModel): Promise<MaskLayerResult>;
+    static layer(storyboard: Storyboard, layer: string, mask: MaskModel): MaskLayerResult;
     /**
      * Mask every sprite of a storyboard layer.
      *
@@ -42,7 +42,7 @@ export abstract class Mask {
      *
      * @returns The masked storyboard
      */
-    static async layer(storyboard: Storyboard, layer: string, mask: MaskModel, options?: Omit<MaskLayerOptions, 'storyboard' | 'layer' | 'mask'>): Promise<MaskLayerResult>;
+    static layer(storyboard: Storyboard, layer: string, mask: MaskModel, options?: Omit<MaskLayerOptions, 'storyboard' | 'layer' | 'mask'>): MaskLayerResult;
     /**
      * Mask every sprite of a storyboard layer.
      *
@@ -50,7 +50,7 @@ export abstract class Mask {
      *
      * @returns The masked storyboard
      */
-    static async layer(options: MaskLayerOptions): Promise<MaskLayerResult>;
+    static layer(options: MaskLayerOptions): MaskLayerResult;
     /**
      * Mask every sprite of a storyboard layer.
      *
@@ -58,7 +58,7 @@ export abstract class Mask {
      *
      * @returns The masked storyboard
      */
-    static async layer(...args: unknown[]): Promise<MaskLayerResult> {
+    static layer(...args: unknown[]): MaskLayerResult {
         const options: MaskLayerOptions =
             args.length === 1 && isMaskLayerOptions(args[0])
             ? args[0]
@@ -80,7 +80,7 @@ export abstract class Mask {
      *
      * @returns The masked sprite
      */
-    static async sprite(sprite: StoryboardSprite, mask: MaskModel): Promise<MaskSpriteResult>;
+    static sprite(sprite: StoryboardSprite, mask: MaskModel): MaskSpriteResult;
     /**
      * Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
      *
@@ -90,7 +90,7 @@ export abstract class Mask {
      *
      * @returns The masked sprite
      */
-    static async sprite(sprite: StoryboardSprite, mask: MaskModel, options?: Omit<MaskSpriteOptions, 'sprite' | 'mask'>): Promise<MaskSpriteResult>;
+    static sprite(sprite: StoryboardSprite, mask: MaskModel, options?: Omit<MaskSpriteOptions, 'sprite' | 'mask'>): MaskSpriteResult;
     /**
      * Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
      *
@@ -98,7 +98,7 @@ export abstract class Mask {
      *
      * @returns The masked sprite
      */
-    static async sprite(options: MaskSpriteOptions): Promise<MaskSpriteResult>;
+    static sprite(options: MaskSpriteOptions): MaskSpriteResult;
     /**
      * Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling its fades. The report says when only a bake can clip it.
      *
@@ -106,7 +106,7 @@ export abstract class Mask {
      *
      * @returns The masked sprite
      */
-    static async sprite(...args: unknown[]): Promise<MaskSpriteResult> {
+    static sprite(...args: unknown[]): MaskSpriteResult {
         const options: MaskSpriteOptions =
             args.length === 1 && isMaskSpriteOptions(args[0])
             ? args[0]

@@ -37,8 +37,9 @@ export interface QuaternionMultiplyRequest {
     b: Quaternion;
 }
 
+
 /**
- * Check if a given object implements the QuaternionMultiplyRequest interface.
+ * Type guard that checks whether `value` matches `QuaternionMultiplyRequest`.
  */
 export function instanceOfQuaternionMultiplyRequest(value: object): value is QuaternionMultiplyRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

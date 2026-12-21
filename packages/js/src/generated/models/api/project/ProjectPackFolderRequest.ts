@@ -50,8 +50,9 @@ export interface ProjectPackFolderRequest {
     root: string;
 }
 
+
 /**
- * Check if a given object implements the ProjectPackFolderRequest interface.
+ * Type guard that checks whether `value` matches `ProjectPackFolderRequest`.
  */
 export function instanceOfProjectPackFolderRequest(value: object): value is ProjectPackFolderRequest {
     if (!('root' in value) || value['root'] === undefined) return false;

@@ -37,8 +37,9 @@ export interface Object2dTimeRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the Object2dTimeRequest interface.
+ * Type guard that checks whether `value` matches `Object2dTimeRequest`.
  */
 export function instanceOfObject2dTimeRequest(value: object): value is Object2dTimeRequest {
     if (!('object' in value) || value['object'] === undefined) return false;

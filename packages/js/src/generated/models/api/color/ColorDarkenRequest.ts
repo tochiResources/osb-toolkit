@@ -37,8 +37,9 @@ export interface ColorDarkenRequest {
     color: Color4;
 }
 
+
 /**
- * Check if a given object implements the ColorDarkenRequest interface.
+ * Type guard that checks whether `value` matches `ColorDarkenRequest`.
  */
 export function instanceOfColorDarkenRequest(value: object): value is ColorDarkenRequest {
     if (!('amount' in value) || value['amount'] === undefined) return false;

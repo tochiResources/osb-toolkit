@@ -42,8 +42,9 @@ export interface SqliteMigrateRequest {
     targetVersion?: number | null;
 }
 
+
 /**
- * Check if a given object implements the SqliteMigrateRequest interface.
+ * Type guard that checks whether `value` matches `SqliteMigrateRequest`.
  */
 export function instanceOfSqliteMigrateRequest(value: object): value is SqliteMigrateRequest {
     if (!('handle' in value) || value['handle'] === undefined) return false;

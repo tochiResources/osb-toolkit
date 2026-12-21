@@ -33,8 +33,9 @@ export interface HitObjectsResult {
     hitObjects: Array<HitObject>;
 }
 
+
 /**
- * Check if a given object implements the HitObjectsResult interface.
+ * Type guard that checks whether `value` matches `HitObjectsResult`.
  */
 export function instanceOfHitObjectsResult(value: object): value is HitObjectsResult {
     if (!('hitObjects' in value) || value['hitObjects'] === undefined) return false;

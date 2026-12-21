@@ -92,8 +92,9 @@ export interface Layer2dTextCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Layer2dTextCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer2dTextCreateRequest`.
  */
 export function instanceOfLayer2dTextCreateRequest(value: object): value is Layer2dTextCreateRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

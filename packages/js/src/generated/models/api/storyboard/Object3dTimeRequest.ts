@@ -37,8 +37,9 @@ export interface Object3dTimeRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the Object3dTimeRequest interface.
+ * Type guard that checks whether `value` matches `Object3dTimeRequest`.
  */
 export function instanceOfObject3dTimeRequest(value: object): value is Object3dTimeRequest {
     if (!('object' in value) || value['object'] === undefined) return false;

@@ -69,574 +69,277 @@ import {
     StoryboardVideoRequestToJSON,
 } from '../../models/api/media/StoryboardVideoRequest';
 
-export interface ApiMediaAPIEncodeVideoOperationRequest {
-    /**
-     * 
-     */
-    encodeVideoRequest: EncodeVideoRequest;
-}
-
-export interface ApiMediaAPIExportStoryboardFramesRequest {
-    /**
-     * 
-     */
-    storyboardVideoRequest: StoryboardVideoRequest;
-}
-
-export interface ApiMediaAPIExportStoryboardGIFRequest {
-    /**
-     * 
-     */
-    storyboardVideoRequest: StoryboardVideoRequest;
-}
-
-export interface ApiMediaAPIExportStoryboardVideoRequest {
-    /**
-     * 
-     */
-    storyboardVideoRequest: StoryboardVideoRequest;
-}
-
-export interface ApiMediaAPIExtractAudioOperationRequest {
-    /**
-     * 
-     */
-    extractAudioRequest: ExtractAudioRequest;
-}
-
-export interface ApiMediaAPIExtractFramesOperationRequest {
-    /**
-     * 
-     */
-    extractFramesRequest: ExtractFramesRequest;
-}
-
-export interface ApiMediaAPIInfoRequest {
-    /**
-     * 
-     */
-    mediaInfoRequest: MediaInfoRequest;
-}
-
-export interface ApiMediaAPISetToolsRequest {
-    /**
-     * 
-     */
-    mediaSetToolsRequest: MediaSetToolsRequest;
-}
-
 /**
  * 
  */
-export class MediaAPI extends runtime.BaseAPI {
+export class MediaAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for encodeVideo without sending the request
+     * Encode an image sequence into a video file and return its media metadata.
+     * @summary Encode an image sequence into a video file and return its media metadata.
+     * @param encodeVideoRequest 
      */
-    protected async _encodeVideoRequestOpts(requestParameters: ApiMediaAPIEncodeVideoOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['encodeVideoRequest'] == null) {
+    encodeVideo(
+        encodeVideoRequest: EncodeVideoRequest
+    ): MediaInfo {
+        if (encodeVideoRequest == null) {
             throw new runtime.RequiredError(
                 'encodeVideoRequest',
                 'Required parameter "encodeVideoRequest" was null or undefined when calling encodeVideo().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Media.encodeVideo`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { encodeVideoRequest: encodeVideoRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Media.encodeVideo`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: EncodeVideoRequestToJSON(requestParameters['encodeVideoRequest']),
-        };
+        });
+        return MediaInfoFromJSON(response.json());
     }
 
     /**
-     * Encode an image sequence into a video file and return its media metadata.
-     * Encode an image sequence into a video file and return its media metadata.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     * @summary Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     * @param storyboardVideoRequest 
      */
-    protected async _encodeVideoRaw(requestParameters: ApiMediaAPIEncodeVideoOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
-        const requestOptions = await this._encodeVideoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MediaInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Encode an image sequence into a video file and return its media metadata.
-     * Encode an image sequence into a video file and return its media metadata.
-     */
-    async encodeVideo(encodeVideoRequest: EncodeVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
-        const response = await this._encodeVideoRaw({ encodeVideoRequest: encodeVideoRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for exportStoryboardFrames without sending the request
-     */
-    protected async _exportStoryboardFramesRequestOpts(requestParameters: ApiMediaAPIExportStoryboardFramesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['storyboardVideoRequest'] == null) {
+    exportStoryboardFrames(
+        storyboardVideoRequest: StoryboardVideoRequest
+    ): FrameResult {
+        if (storyboardVideoRequest == null) {
             throw new runtime.RequiredError(
                 'storyboardVideoRequest',
                 'Required parameter "storyboardVideoRequest" was null or undefined when calling exportStoryboardFrames().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Media.exportStoryboardFrames`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { storyboardVideoRequest: storyboardVideoRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Media.exportStoryboardFrames`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: StoryboardVideoRequestToJSON(requestParameters['storyboardVideoRequest']),
-        };
+        });
+        return FrameResultFromJSON(response.json());
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
+     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     * @summary Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     * @param storyboardVideoRequest 
      */
-    protected async _exportStoryboardFramesRaw(requestParameters: ApiMediaAPIExportStoryboardFramesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FrameResult>> {
-        const requestOptions = await this._exportStoryboardFramesRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => FrameResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
-     */
-    async exportStoryboardFrames(storyboardVideoRequest: StoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FrameResult> {
-        const response = await this._exportStoryboardFramesRaw({ storyboardVideoRequest: storyboardVideoRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for exportStoryboardGIF without sending the request
-     */
-    protected async _exportStoryboardGIFRequestOpts(requestParameters: ApiMediaAPIExportStoryboardGIFRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['storyboardVideoRequest'] == null) {
+    exportStoryboardGIF(
+        storyboardVideoRequest: StoryboardVideoRequest
+    ): MediaInfo {
+        if (storyboardVideoRequest == null) {
             throw new runtime.RequiredError(
                 'storyboardVideoRequest',
                 'Required parameter "storyboardVideoRequest" was null or undefined when calling exportStoryboardGIF().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Media.exportStoryboardGIF`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { storyboardVideoRequest: storyboardVideoRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Media.exportStoryboardGIF`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: StoryboardVideoRequestToJSON(requestParameters['storyboardVideoRequest']),
-        };
+        });
+        return MediaInfoFromJSON(response.json());
     }
 
     /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
+     * Render storyboard text (and an optional beatmap model\'s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * @summary Render storyboard text (and an optional beatmap model\'s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * @param storyboardVideoRequest 
      */
-    protected async _exportStoryboardGIFRaw(requestParameters: ApiMediaAPIExportStoryboardGIFRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
-        const requestOptions = await this._exportStoryboardGIFRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MediaInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
-     * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
-     */
-    async exportStoryboardGIF(storyboardVideoRequest: StoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
-        const response = await this._exportStoryboardGIFRaw({ storyboardVideoRequest: storyboardVideoRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for exportStoryboardVideo without sending the request
-     */
-    protected async _exportStoryboardVideoRequestOpts(requestParameters: ApiMediaAPIExportStoryboardVideoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['storyboardVideoRequest'] == null) {
+    async exportStoryboardVideo(
+        storyboardVideoRequest: StoryboardVideoRequest
+    ): Promise<MediaInfo> {
+        if (storyboardVideoRequest == null) {
             throw new runtime.RequiredError(
                 'storyboardVideoRequest',
                 'Required parameter "storyboardVideoRequest" was null or undefined when calling exportStoryboardVideo().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Media.exportStoryboardVideo`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { storyboardVideoRequest: storyboardVideoRequest, };
+        const response = await runtime.requestAsync(this.configuration, {
+            path: `/bridge/Media.exportStoryboardVideo`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: StoryboardVideoRequestToJSON(requestParameters['storyboardVideoRequest']),
-        };
+        });
+        return MediaInfoFromJSON(response.json());
     }
 
     /**
-     * Render storyboard text (and an optional beatmap model\'s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
-     * Render storyboard text (and an optional beatmap model\'s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
+     * Extract the audio track from a media file to the requested output path.
+     * @summary Extract the audio track from a media file to the requested output path.
+     * @param extractAudioRequest 
      */
-    protected async _exportStoryboardVideoRaw(requestParameters: ApiMediaAPIExportStoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
-        const requestOptions = await this._exportStoryboardVideoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MediaInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Render storyboard text (and an optional beatmap model\'s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
-     * Render storyboard text (and an optional beatmap model\'s hit objects, skin and replay) into a video file and return its media metadata. With a beatmap, timing follows the beatmap audio timeline (preserving negative storyboard pre-roll by shifting command/loop/trigger/sample times and delaying the soundtrack), metadata and the background/preview-frame thumbnail are embedded, and audio defaults to the mapset audio. The container follows the output\'s extension; `codec`, `crf`, `videoBitrate`, `preset`, `pixelFormat`, `audioCodec` and `audioBitrate` tune the encode. Native SDKs (and the JavaScript SDK on Node) pipe the frames into the system `ffmpeg`; the JavaScript SDK in the browser encodes them with WebCodecs through Mediabunny (`.mp4`, `.mov`, `.webm` or `.mkv`).
-     */
-    async exportStoryboardVideo(storyboardVideoRequest: StoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
-        const response = await this._exportStoryboardVideoRaw({ storyboardVideoRequest: storyboardVideoRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for extractAudio without sending the request
-     */
-    protected async _extractAudioRequestOpts(requestParameters: ApiMediaAPIExtractAudioOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['extractAudioRequest'] == null) {
+    extractAudio(
+        extractAudioRequest: ExtractAudioRequest
+    ): OkResult {
+        if (extractAudioRequest == null) {
             throw new runtime.RequiredError(
                 'extractAudioRequest',
                 'Required parameter "extractAudioRequest" was null or undefined when calling extractAudio().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Media.extractAudio`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { extractAudioRequest: extractAudioRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Media.extractAudio`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ExtractAudioRequestToJSON(requestParameters['extractAudioRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Extract the audio track from a media file to the requested output path.
-     * Extract the audio track from a media file to the requested output path.
+     * Extract image frames from a video file and return the frame count.
+     * @summary Extract image frames from a video file and return the frame count.
+     * @param extractFramesRequest 
      */
-    protected async _extractAudioRaw(requestParameters: ApiMediaAPIExtractAudioOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._extractAudioRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Extract the audio track from a media file to the requested output path.
-     * Extract the audio track from a media file to the requested output path.
-     */
-    async extractAudio(extractAudioRequest: ExtractAudioRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._extractAudioRaw({ extractAudioRequest: extractAudioRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for extractFrames without sending the request
-     */
-    protected async _extractFramesRequestOpts(requestParameters: ApiMediaAPIExtractFramesOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['extractFramesRequest'] == null) {
+    extractFrames(
+        extractFramesRequest: ExtractFramesRequest
+    ): FrameResult {
+        if (extractFramesRequest == null) {
             throw new runtime.RequiredError(
                 'extractFramesRequest',
                 'Required parameter "extractFramesRequest" was null or undefined when calling extractFrames().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Media.extractFrames`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { extractFramesRequest: extractFramesRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Media.extractFrames`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ExtractFramesRequestToJSON(requestParameters['extractFramesRequest']),
-        };
+        });
+        return FrameResultFromJSON(response.json());
     }
 
     /**
-     * Extract image frames from a video file and return the frame count.
-     * Extract image frames from a video file and return the frame count.
+     * Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
+     * @summary Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
      */
-    protected async _extractFramesRaw(requestParameters: ApiMediaAPIExtractFramesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FrameResult>> {
-        const requestOptions = await this._extractFramesRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => FrameResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Extract image frames from a video file and return the frame count.
-     * Extract image frames from a video file and return the frame count.
-     */
-    async extractFrames(extractFramesRequest: ExtractFramesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FrameResult> {
-        const response = await this._extractFramesRaw({ extractFramesRequest: extractFramesRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for findTools without sending the request
-     */
-    protected async _findToolsRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/Media.findTools`;
-
-        return {
-            path: urlPath,
+    findTools(
+        
+    ): ResolvedMediaTools {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Media.findTools`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return ResolvedMediaToolsFromJSON(response.json());
     }
 
     /**
-     * Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
-     * Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
+     * Read a media file\'s container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     * @summary Read a media file\'s container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     * @param mediaInfoRequest 
      */
-    protected async _findToolsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResolvedMediaTools>> {
-        const requestOptions = await this._findToolsRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ResolvedMediaToolsFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
-     * Return the `ffmpeg`/`ffprobe` executables media operations would run now: the ones set with `Media.setTools`, else `ffprobe` next to `ffmpeg`, else the ones on `PATH`. A missing field means it was not found.
-     */
-    async findTools(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResolvedMediaTools> {
-        const response = await this._findToolsRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for info without sending the request
-     */
-    protected async _infoRequestOpts(requestParameters: ApiMediaAPIInfoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mediaInfoRequest'] == null) {
+    async info(
+        mediaInfoRequest: MediaInfoRequest
+    ): Promise<MediaInfo> {
+        if (mediaInfoRequest == null) {
             throw new runtime.RequiredError(
                 'mediaInfoRequest',
                 'Required parameter "mediaInfoRequest" was null or undefined when calling info().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Media.info`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mediaInfoRequest: mediaInfoRequest, };
+        const response = await runtime.requestAsync(this.configuration, {
+            path: `/bridge/Media.info`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MediaInfoRequestToJSON(requestParameters['mediaInfoRequest']),
-        };
+        });
+        return MediaInfoFromJSON(response.json());
     }
 
     /**
-     * Read a media file\'s container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
-     * Read a media file\'s container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
+     * Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+     * @summary Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
      */
-    protected async _infoRaw(requestParameters: ApiMediaAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
-        const requestOptions = await this._infoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MediaInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Read a media file\'s container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
-     * Read a media file\'s container, stream and duration metadata (with `ffprobe` natively, Mediabunny in the browser).
-     */
-    async info(mediaInfoRequest: MediaInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
-        const response = await this._infoRaw({ mediaInfoRequest: mediaInfoRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for resetTools without sending the request
-     */
-    protected async _resetToolsRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/Media.resetTools`;
-
-        return {
-            path: urlPath,
+    resetTools(
+        
+    ): MediaTools {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Media.resetTools`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return MediaToolsFromJSON(response.json());
     }
 
     /**
-     * Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
-     * Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
+     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request\'s own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     * @summary Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request\'s own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     * @param mediaSetToolsRequest 
      */
-    protected async _resetToolsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaTools>> {
-        const requestOptions = await this._resetToolsRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MediaToolsFromJSON(jsonValue));
-    }
-
-    /**
-     * Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
-     * Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are searched on `PATH` again.
-     */
-    async resetTools(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaTools> {
-        const response = await this._resetToolsRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setTools without sending the request
-     */
-    protected async _setToolsRequestOpts(requestParameters: ApiMediaAPISetToolsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mediaSetToolsRequest'] == null) {
+    setTools(
+        mediaSetToolsRequest: MediaSetToolsRequest
+    ): MediaTools {
+        if (mediaSetToolsRequest == null) {
             throw new runtime.RequiredError(
                 'mediaSetToolsRequest',
                 'Required parameter "mediaSetToolsRequest" was null or undefined when calling setTools().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Media.setTools`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mediaSetToolsRequest: mediaSetToolsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Media.setTools`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MediaSetToolsRequestToJSON(requestParameters['mediaSetToolsRequest']),
-        };
+        });
+        return MediaToolsFromJSON(response.json());
     }
 
     /**
-     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request\'s own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
-     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request\'s own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
+     * Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
+     * @summary Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
      */
-    protected async _setToolsRaw(requestParameters: ApiMediaAPISetToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaTools>> {
-        const requestOptions = await this._setToolsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MediaToolsFromJSON(jsonValue));
-    }
-
-    /**
-     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request\'s own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
-     * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request\'s own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
-     */
-    async setTools(mediaSetToolsRequest: MediaSetToolsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaTools> {
-        const response = await this._setToolsRaw({ mediaSetToolsRequest: mediaSetToolsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for tools without sending the request
-     */
-    protected async _toolsRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/Media.tools`;
-
-        return {
-            path: urlPath,
+    tools(
+        
+    ): MediaTools {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Media.tools`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
-    }
-
-    /**
-     * Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
-     * Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
-     */
-    protected async _toolsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaTools>> {
-        const requestOptions = await this._toolsRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MediaToolsFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
-     * Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset fields are searched on `PATH`).
-     */
-    async tools(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaTools> {
-        const response = await this._toolsRaw(initOverrides);
-        return await response.value();
+            headers: {
+                
+            },
+        });
+        return MediaToolsFromJSON(response.json());
     }
 
 }

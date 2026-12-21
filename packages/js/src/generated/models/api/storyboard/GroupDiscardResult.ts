@@ -25,8 +25,9 @@ export interface GroupDiscardResult {
     layerCount: number;
 }
 
+
 /**
- * Check if a given object implements the GroupDiscardResult interface.
+ * Type guard that checks whether `value` matches `GroupDiscardResult`.
  */
 export function instanceOfGroupDiscardResult(value: object): value is GroupDiscardResult {
     if (!('layerCount' in value) || value['layerCount'] === undefined) return false;

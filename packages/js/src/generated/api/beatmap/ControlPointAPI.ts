@@ -39,177 +39,91 @@ import {
     ScalarResultToJSON,
 } from '../../models/api/core/ScalarResult';
 
-export interface ApiControlPointAPIBpmRequest {
-    /**
-     * 
-     */
-    controlPointValueRequest: ControlPointValueRequest;
-}
-
-export interface ApiControlPointAPIConfigureRequest {
-    /**
-     * 
-     */
-    controlPointConfigureRequest: ControlPointConfigureRequest;
-}
-
-export interface ApiControlPointAPIIsInheritedRequest {
-    /**
-     * 
-     */
-    controlPointValueRequest: ControlPointValueRequest;
-}
-
 /**
  * 
  */
-export class ControlPointAPI extends runtime.BaseAPI {
+export class ControlPointAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for bpm without sending the request
+     * Return the control point\'s effective beats per minute.
+     * @summary Return the control point\'s effective beats per minute.
+     * @param controlPointValueRequest 
      */
-    protected async _bpmRequestOpts(requestParameters: ApiControlPointAPIBpmRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['controlPointValueRequest'] == null) {
+    bpm(
+        controlPointValueRequest: ControlPointValueRequest
+    ): ScalarResult {
+        if (controlPointValueRequest == null) {
             throw new runtime.RequiredError(
                 'controlPointValueRequest',
                 'Required parameter "controlPointValueRequest" was null or undefined when calling bpm().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/ControlPoint.bpm`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { controlPointValueRequest: controlPointValueRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/ControlPoint.bpm`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ControlPointValueRequestToJSON(requestParameters['controlPointValueRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the control point\'s effective beats per minute.
-     * Return the control point\'s effective beats per minute.
+     * Update the control point runtime value\'s fields and return it.
+     * @summary Update the control point runtime value\'s fields and return it.
+     * @param controlPointConfigureRequest 
      */
-    protected async _bpmRaw(requestParameters: ApiControlPointAPIBpmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._bpmRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the control point\'s effective beats per minute.
-     * Return the control point\'s effective beats per minute.
-     */
-    async bpm(controlPointValueRequest: ControlPointValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._bpmRaw({ controlPointValueRequest: controlPointValueRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configure without sending the request
-     */
-    protected async _configureRequestOpts(requestParameters: ApiControlPointAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['controlPointConfigureRequest'] == null) {
+    configure(
+        controlPointConfigureRequest: ControlPointConfigureRequest
+    ): ControlPoint {
+        if (controlPointConfigureRequest == null) {
             throw new runtime.RequiredError(
                 'controlPointConfigureRequest',
                 'Required parameter "controlPointConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/ControlPoint.configure`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { controlPointConfigureRequest: controlPointConfigureRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/ControlPoint.configure`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ControlPointConfigureRequestToJSON(requestParameters['controlPointConfigureRequest']),
-        };
+        });
+        return ControlPointFromJSON(response.json());
     }
 
     /**
-     * Update the control point runtime value\'s fields and return it.
-     * Update the control point runtime value\'s fields and return it.
+     * Return whether the control point is inherited rather than a red timing point.
+     * @summary Return whether the control point is inherited rather than a red timing point.
+     * @param controlPointValueRequest 
      */
-    protected async _configureRaw(requestParameters: ApiControlPointAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPoint>> {
-        const requestOptions = await this._configureRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ControlPointFromJSON(jsonValue));
-    }
-
-    /**
-     * Update the control point runtime value\'s fields and return it.
-     * Update the control point runtime value\'s fields and return it.
-     */
-    async configure(controlPointConfigureRequest: ControlPointConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
-        const response = await this._configureRaw({ controlPointConfigureRequest: controlPointConfigureRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for isInherited without sending the request
-     */
-    protected async _isInheritedRequestOpts(requestParameters: ApiControlPointAPIIsInheritedRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['controlPointValueRequest'] == null) {
+    isInherited(
+        controlPointValueRequest: ControlPointValueRequest
+    ): BoolResult {
+        if (controlPointValueRequest == null) {
             throw new runtime.RequiredError(
                 'controlPointValueRequest',
                 'Required parameter "controlPointValueRequest" was null or undefined when calling isInherited().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/ControlPoint.isInherited`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { controlPointValueRequest: controlPointValueRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/ControlPoint.isInherited`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ControlPointValueRequestToJSON(requestParameters['controlPointValueRequest']),
-        };
-    }
-
-    /**
-     * Return whether the control point is inherited rather than a red timing point.
-     * Return whether the control point is inherited rather than a red timing point.
-     */
-    protected async _isInheritedRaw(requestParameters: ApiControlPointAPIIsInheritedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._isInheritedRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return whether the control point is inherited rather than a red timing point.
-     * Return whether the control point is inherited rather than a red timing point.
-     */
-    async isInherited(controlPointValueRequest: ControlPointValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._isInheritedRaw({ controlPointValueRequest: controlPointValueRequest }, initOverrides);
-        return await response.value();
+        });
+        return BoolResultFromJSON(response.json());
     }
 
 }

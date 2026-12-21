@@ -57,8 +57,9 @@ export interface ColorOffsetRequest {
 
 
 
+
 /**
- * Check if a given object implements the ColorOffsetRequest interface.
+ * Type guard that checks whether `value` matches `ColorOffsetRequest`.
  */
 export function instanceOfColorOffsetRequest(value: object): value is ColorOffsetRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface GroupIndexesResult {
     lowest: number;
 }
 
+
 /**
- * Check if a given object implements the GroupIndexesResult interface.
+ * Type guard that checks whether `value` matches `GroupIndexesResult`.
  */
 export function instanceOfGroupIndexesResult(value: object): value is GroupIndexesResult {
     if (!('highest' in value) || value['highest'] === undefined) return false;

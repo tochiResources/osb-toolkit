@@ -35,8 +35,9 @@ export interface Camera3dCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Camera3dCreateRequest interface.
+ * Type guard that checks whether `value` matches `Camera3dCreateRequest`.
  */
 export function instanceOfCamera3dCreateRequest(value: object): value is Camera3dCreateRequest {
     return true;

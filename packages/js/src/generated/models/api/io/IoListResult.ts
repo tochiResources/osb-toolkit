@@ -25,8 +25,9 @@ export interface IoListResult {
     entries: Array<string>;
 }
 
+
 /**
- * Check if a given object implements the IoListResult interface.
+ * Type guard that checks whether `value` matches `IoListResult`.
  */
 export function instanceOfIoListResult(value: object): value is IoListResult {
     if (!('entries' in value) || value['entries'] === undefined) return false;

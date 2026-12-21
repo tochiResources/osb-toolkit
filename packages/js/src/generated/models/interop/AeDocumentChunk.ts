@@ -49,8 +49,9 @@ export interface AeDocumentChunk {
     pad?: number | null;
 }
 
+
 /**
- * Check if a given object implements the AeDocumentChunk interface.
+ * Type guard that checks whether `value` matches `AeDocumentChunk`.
  */
 export function instanceOfAeDocumentChunk(value: object): value is AeDocumentChunk {
     if (!('id' in value) || value['id'] === undefined) return false;

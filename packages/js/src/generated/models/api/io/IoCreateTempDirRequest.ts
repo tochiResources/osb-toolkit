@@ -25,8 +25,9 @@ export interface IoCreateTempDirRequest {
     prefix?: string | null;
 }
 
+
 /**
- * Check if a given object implements the IoCreateTempDirRequest interface.
+ * Type guard that checks whether `value` matches `IoCreateTempDirRequest`.
  */
 export function instanceOfIoCreateTempDirRequest(value: object): value is IoCreateTempDirRequest {
     return true;

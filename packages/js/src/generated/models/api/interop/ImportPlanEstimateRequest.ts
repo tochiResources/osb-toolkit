@@ -37,8 +37,9 @@ export interface ImportPlanEstimateRequest {
     plan: ImportPlan;
 }
 
+
 /**
- * Check if a given object implements the ImportPlanEstimateRequest interface.
+ * Type guard that checks whether `value` matches `ImportPlanEstimateRequest`.
  */
 export function instanceOfImportPlanEstimateRequest(value: object): value is ImportPlanEstimateRequest {
     if (!('plan' in value) || value['plan'] === undefined) return false;

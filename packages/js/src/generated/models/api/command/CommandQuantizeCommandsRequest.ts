@@ -41,8 +41,9 @@ export interface CommandQuantizeCommandsRequest {
     valueStep?: number | null;
 }
 
+
 /**
- * Check if a given object implements the CommandQuantizeCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandQuantizeCommandsRequest`.
  */
 export function instanceOfCommandQuantizeCommandsRequest(value: object): value is CommandQuantizeCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface ContourListResult {
     contours: Array<Array<Vector2>>;
 }
 
+
 /**
- * Check if a given object implements the ContourListResult interface.
+ * Type guard that checks whether `value` matches `ContourListResult`.
  */
 export function instanceOfContourListResult(value: object): value is ContourListResult {
     if (!('contours' in value) || value['contours'] === undefined) return false;

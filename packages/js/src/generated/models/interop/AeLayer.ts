@@ -355,8 +355,9 @@ export interface AeLayer {
 
 
 
+
 /**
- * Check if a given object implements the AeLayer interface.
+ * Type guard that checks whether `value` matches `AeLayer`.
  */
 export function instanceOfAeLayer(value: object): value is AeLayer {
     if (!('endTime' in value) || value['endTime'] === undefined) return false;

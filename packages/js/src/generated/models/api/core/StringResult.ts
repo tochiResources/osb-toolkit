@@ -25,8 +25,9 @@ export interface StringResult {
     value: string;
 }
 
+
 /**
- * Check if a given object implements the StringResult interface.
+ * Type guard that checks whether `value` matches `StringResult`.
  */
 export function instanceOfStringResult(value: object): value is StringResult {
     if (!('value' in value) || value['value'] === undefined) return false;

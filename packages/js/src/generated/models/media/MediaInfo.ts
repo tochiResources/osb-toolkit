@@ -45,8 +45,9 @@ export interface MediaInfo {
     width: number;
 }
 
+
 /**
- * Check if a given object implements the MediaInfo interface.
+ * Type guard that checks whether `value` matches `MediaInfo`.
  */
 export function instanceOfMediaInfo(value: object): value is MediaInfo {
     if (!('duration' in value) || value['duration'] === undefined) return false;

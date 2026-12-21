@@ -57,8 +57,9 @@ export interface AeMatteRow {
     mode?: string;
 }
 
+
 /**
- * Check if a given object implements the AeMatteRow interface.
+ * Type guard that checks whether `value` matches `AeMatteRow`.
  */
 export function instanceOfAeMatteRow(value: object): value is AeMatteRow {
     return true;

@@ -25,8 +25,9 @@ export interface GroupRequest {
     layer: number;
 }
 
+
 /**
- * Check if a given object implements the GroupRequest interface.
+ * Type guard that checks whether `value` matches `GroupRequest`.
  */
 export function instanceOfGroupRequest(value: object): value is GroupRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

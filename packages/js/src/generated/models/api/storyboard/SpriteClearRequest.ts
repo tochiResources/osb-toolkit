@@ -41,8 +41,9 @@ export interface SpriteClearRequest {
     toTime?: number | null;
 }
 
+
 /**
- * Check if a given object implements the SpriteClearRequest interface.
+ * Type guard that checks whether `value` matches `SpriteClearRequest`.
  */
 export function instanceOfSpriteClearRequest(value: object): value is SpriteClearRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

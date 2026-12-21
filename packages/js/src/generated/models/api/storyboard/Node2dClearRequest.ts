@@ -58,8 +58,9 @@ export interface Node2dClearRequest {
 
 
 
+
 /**
- * Check if a given object implements the Node2dClearRequest interface.
+ * Type guard that checks whether `value` matches `Node2dClearRequest`.
  */
 export function instanceOfNode2dClearRequest(value: object): value is Node2dClearRequest {
     return true;

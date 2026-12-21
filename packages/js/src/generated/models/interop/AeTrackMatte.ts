@@ -45,8 +45,9 @@ export interface AeTrackMatte {
     mode?: string;
 }
 
+
 /**
- * Check if a given object implements the AeTrackMatte interface.
+ * Type guard that checks whether `value` matches `AeTrackMatte`.
  */
 export function instanceOfAeTrackMatte(value: object): value is AeTrackMatte {
     return true;

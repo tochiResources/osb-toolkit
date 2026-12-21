@@ -37,8 +37,9 @@ export interface Vector2ScaleRequest {
     value: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Vector2ScaleRequest interface.
+ * Type guard that checks whether `value` matches `Vector2ScaleRequest`.
  */
 export function instanceOfVector2ScaleRequest(value: object): value is Vector2ScaleRequest {
     if (!('factor' in value) || value['factor'] === undefined) return false;

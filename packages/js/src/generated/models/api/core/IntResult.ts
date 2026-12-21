@@ -25,8 +25,9 @@ export interface IntResult {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the IntResult interface.
+ * Type guard that checks whether `value` matches `IntResult`.
  */
 export function instanceOfIntResult(value: object): value is IntResult {
     if (!('value' in value) || value['value'] === undefined) return false;

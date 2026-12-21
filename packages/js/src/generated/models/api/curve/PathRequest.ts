@@ -25,8 +25,9 @@ export interface PathRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the PathRequest interface.
+ * Type guard that checks whether `value` matches `PathRequest`.
  */
 export function instanceOfPathRequest(value: object): value is PathRequest {
     if (!('path' in value) || value['path'] === undefined) return false;

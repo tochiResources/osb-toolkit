@@ -29,4 +29,4 @@ export interface FlattenOptions {
 }
 
 /** A bridge executor bound to one helper namespace: `call('x.y', input)`. */
-export type Call = <T = unknown>(name: string, input?: unknown) => Promise<T>;
+export type Call = <T = unknown>(name: string, input?: unknown) => T;

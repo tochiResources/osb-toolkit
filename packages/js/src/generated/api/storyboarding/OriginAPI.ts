@@ -59,289 +59,145 @@ import {
     Vector3ResultToJSON,
 } from '../../models/api/core/Vector3Result';
 
-export interface ApiOriginAPICallRequest {
-    /**
-     * 
-     */
-    helperRequest: HelperRequest;
-}
-
-export interface ApiOriginAPIGetOriginVectorRequest {
-    /**
-     * 
-     */
-    originGetOriginVectorRequest: OriginGetOriginVectorRequest;
-}
-
-export interface ApiOriginAPIInScreenBoundsRequest {
-    /**
-     * 
-     */
-    originInScreenBoundsRequest: OriginInScreenBoundsRequest;
-}
-
-export interface ApiOriginAPIResolveAnchorRequest {
-    /**
-     * 
-     */
-    originResolveAnchorRequest: OriginResolveAnchorRequest;
-}
-
-export interface ApiOriginAPIResolveAnchor3dRequest {
-    /**
-     * 
-     */
-    originResolveAnchor3dRequest: OriginResolveAnchor3dRequest;
-}
-
 /**
  * 
  */
-export class OriginAPI extends runtime.BaseAPI {
+export class OriginAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for call without sending the request
+     * Dispatch a raw origin helper by name.
+     * @summary Dispatch a raw origin helper by name.
+     * @param helperRequest 
      */
-    protected async _callRequestOpts(requestParameters: ApiOriginAPICallRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['helperRequest'] == null) {
+    call(
+        helperRequest: HelperRequest
+    ): HelperResult {
+        if (helperRequest == null) {
             throw new runtime.RequiredError(
                 'helperRequest',
                 'Required parameter "helperRequest" was null or undefined when calling call().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Origin.call`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { helperRequest: helperRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Origin.call`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: HelperRequestToJSON(requestParameters['helperRequest']),
-        };
+        });
+        return HelperResultFromJSON(response.json());
     }
 
     /**
-     * Dispatch a raw origin helper by name.
-     * Dispatch a raw origin helper by name.
+     * Return an anchor origin\'s offset vector for an image size.
+     * @summary Return an anchor origin\'s offset vector for an image size.
+     * @param originGetOriginVectorRequest 
      */
-    protected async _callRaw(requestParameters: ApiOriginAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
-        const requestOptions = await this._callRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Dispatch a raw origin helper by name.
-     * Dispatch a raw origin helper by name.
-     */
-    async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
-        const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getOriginVector without sending the request
-     */
-    protected async _getOriginVectorRequestOpts(requestParameters: ApiOriginAPIGetOriginVectorRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['originGetOriginVectorRequest'] == null) {
+    getOriginVector(
+        originGetOriginVectorRequest: OriginGetOriginVectorRequest
+    ): Vector2Result {
+        if (originGetOriginVectorRequest == null) {
             throw new runtime.RequiredError(
                 'originGetOriginVectorRequest',
                 'Required parameter "originGetOriginVectorRequest" was null or undefined when calling getOriginVector().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Origin.getOriginVector`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { originGetOriginVectorRequest: originGetOriginVectorRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Origin.getOriginVector`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OriginGetOriginVectorRequestToJSON(requestParameters['originGetOriginVectorRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Return an anchor origin\'s offset vector for an image size.
-     * Return an anchor origin\'s offset vector for an image size.
+     * Check whether a rotated sprite\'s bounds intersect the screen.
+     * @summary Check whether a rotated sprite\'s bounds intersect the screen.
+     * @param originInScreenBoundsRequest 
      */
-    protected async _getOriginVectorRaw(requestParameters: ApiOriginAPIGetOriginVectorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._getOriginVectorRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return an anchor origin\'s offset vector for an image size.
-     * Return an anchor origin\'s offset vector for an image size.
-     */
-    async getOriginVector(originGetOriginVectorRequest: OriginGetOriginVectorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._getOriginVectorRaw({ originGetOriginVectorRequest: originGetOriginVectorRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for inScreenBounds without sending the request
-     */
-    protected async _inScreenBoundsRequestOpts(requestParameters: ApiOriginAPIInScreenBoundsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['originInScreenBoundsRequest'] == null) {
+    inScreenBounds(
+        originInScreenBoundsRequest: OriginInScreenBoundsRequest
+    ): BoolResult {
+        if (originInScreenBoundsRequest == null) {
             throw new runtime.RequiredError(
                 'originInScreenBoundsRequest',
                 'Required parameter "originInScreenBoundsRequest" was null or undefined when calling inScreenBounds().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Origin.inScreenBounds`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { originInScreenBoundsRequest: originInScreenBoundsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Origin.inScreenBounds`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OriginInScreenBoundsRequestToJSON(requestParameters['originInScreenBoundsRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Check whether a rotated sprite\'s bounds intersect the screen.
-     * Check whether a rotated sprite\'s bounds intersect the screen.
+     * Resolve a 2D anchor point relative to an image size and origin.
+     * @summary Resolve a 2D anchor point relative to an image size and origin.
+     * @param originResolveAnchorRequest 
      */
-    protected async _inScreenBoundsRaw(requestParameters: ApiOriginAPIInScreenBoundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._inScreenBoundsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Check whether a rotated sprite\'s bounds intersect the screen.
-     * Check whether a rotated sprite\'s bounds intersect the screen.
-     */
-    async inScreenBounds(originInScreenBoundsRequest: OriginInScreenBoundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._inScreenBoundsRaw({ originInScreenBoundsRequest: originInScreenBoundsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for resolveAnchor without sending the request
-     */
-    protected async _resolveAnchorRequestOpts(requestParameters: ApiOriginAPIResolveAnchorRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['originResolveAnchorRequest'] == null) {
+    resolveAnchor(
+        originResolveAnchorRequest: OriginResolveAnchorRequest
+    ): Vector2Result {
+        if (originResolveAnchorRequest == null) {
             throw new runtime.RequiredError(
                 'originResolveAnchorRequest',
                 'Required parameter "originResolveAnchorRequest" was null or undefined when calling resolveAnchor().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Origin.resolveAnchor`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { originResolveAnchorRequest: originResolveAnchorRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Origin.resolveAnchor`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OriginResolveAnchorRequestToJSON(requestParameters['originResolveAnchorRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Resolve a 2D anchor point relative to an image size and origin.
-     * Resolve a 2D anchor point relative to an image size and origin.
+     * Resolve a 3D anchor point relative to an image size and origin.
+     * @summary Resolve a 3D anchor point relative to an image size and origin.
+     * @param originResolveAnchor3dRequest 
      */
-    protected async _resolveAnchorRaw(requestParameters: ApiOriginAPIResolveAnchorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._resolveAnchorRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Resolve a 2D anchor point relative to an image size and origin.
-     * Resolve a 2D anchor point relative to an image size and origin.
-     */
-    async resolveAnchor(originResolveAnchorRequest: OriginResolveAnchorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._resolveAnchorRaw({ originResolveAnchorRequest: originResolveAnchorRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for resolveAnchor3d without sending the request
-     */
-    protected async _resolveAnchor3dRequestOpts(requestParameters: ApiOriginAPIResolveAnchor3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['originResolveAnchor3dRequest'] == null) {
+    resolveAnchor3d(
+        originResolveAnchor3dRequest: OriginResolveAnchor3dRequest
+    ): Vector3Result {
+        if (originResolveAnchor3dRequest == null) {
             throw new runtime.RequiredError(
                 'originResolveAnchor3dRequest',
                 'Required parameter "originResolveAnchor3dRequest" was null or undefined when calling resolveAnchor3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Origin.resolveAnchor3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { originResolveAnchor3dRequest: originResolveAnchor3dRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Origin.resolveAnchor3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OriginResolveAnchor3dRequestToJSON(requestParameters['originResolveAnchor3dRequest']),
-        };
-    }
-
-    /**
-     * Resolve a 3D anchor point relative to an image size and origin.
-     * Resolve a 3D anchor point relative to an image size and origin.
-     */
-    protected async _resolveAnchor3dRaw(requestParameters: ApiOriginAPIResolveAnchor3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._resolveAnchor3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Resolve a 3D anchor point relative to an image size and origin.
-     * Resolve a 3D anchor point relative to an image size and origin.
-     */
-    async resolveAnchor3d(originResolveAnchor3dRequest: OriginResolveAnchor3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._resolveAnchor3dRaw({ originResolveAnchor3dRequest: originResolveAnchor3dRequest }, initOverrides);
-        return await response.value();
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
 }

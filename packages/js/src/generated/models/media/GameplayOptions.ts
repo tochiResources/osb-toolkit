@@ -114,8 +114,9 @@ export interface GameplayOptions {
 
 
 
+
 /**
- * Check if a given object implements the GameplayOptions interface.
+ * Type guard that checks whether `value` matches `GameplayOptions`.
  */
 export function instanceOfGameplayOptions(value: object): value is GameplayOptions {
     return true;

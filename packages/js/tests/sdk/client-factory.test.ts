@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { IO as GeneratedIO } from '../../src/generated/client/libraries/io/IO';
-import { Configuration } from '../../src/generated/runtime';
+import { Configuration, jsonResponse } from '../../src/generated/runtime';
 import { createClient, createStoryboard, client, Generator, Helpers, IO } from '../../src/index';
 
 describe('handwritten client factory and context IO', () => {
@@ -36,12 +36,9 @@ describe('handwritten client factory and context IO', () => {
     let requests = 0;
     const configuration = new Configuration({
       basePath: 'http://osbtk.invalid/bridge',
-      fetchApi: async () => {
+      fetchApi: () => {
         requests += 1;
-        return new Response(JSON.stringify({ layer: 0 }), {
-          status: 200,
-          headers: { 'Content-Type': 'application/json' },
-        });
+        return jsonResponse({ layer: 0 });
       },
     });
     const created = createClient(configuration);
@@ -87,7 +84,7 @@ describe('handwritten client factory and context IO', () => {
     await createStoryboard(async generator => {
       const audio = await generator.createAudio();
       expect(audio).toBeDefined();
-      await expect(audio.fft({ path: 'does-not-exist.wav' })).rejects.toThrow();
+      expect(() => audio.fft({ path: 'does-not-exist.wav' })).toThrow();
     });
   });
 });

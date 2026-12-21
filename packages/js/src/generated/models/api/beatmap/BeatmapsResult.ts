@@ -37,8 +37,9 @@ export interface BeatmapsResult {
     count: number;
 }
 
+
 /**
- * Check if a given object implements the BeatmapsResult interface.
+ * Type guard that checks whether `value` matches `BeatmapsResult`.
  */
 export function instanceOfBeatmapsResult(value: object): value is BeatmapsResult {
     if (!('beatmaps' in value) || value['beatmaps'] === undefined) return false;

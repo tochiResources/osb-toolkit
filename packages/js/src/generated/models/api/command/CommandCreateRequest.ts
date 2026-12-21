@@ -69,8 +69,9 @@ export interface CommandCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the CommandCreateRequest interface.
+ * Type guard that checks whether `value` matches `CommandCreateRequest`.
  */
 export function instanceOfCommandCreateRequest(value: object): value is CommandCreateRequest {
     if (!('kind' in value) || value['kind'] === undefined) return false;

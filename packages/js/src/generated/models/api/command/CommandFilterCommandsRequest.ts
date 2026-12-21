@@ -54,8 +54,9 @@ export interface CommandFilterCommandsRequest {
 
 
 
+
 /**
- * Check if a given object implements the CommandFilterCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandFilterCommandsRequest`.
  */
 export function instanceOfCommandFilterCommandsRequest(value: object): value is CommandFilterCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

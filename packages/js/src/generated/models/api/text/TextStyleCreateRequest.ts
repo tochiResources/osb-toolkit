@@ -144,8 +144,9 @@ export interface TextStyleCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the TextStyleCreateRequest interface.
+ * Type guard that checks whether `value` matches `TextStyleCreateRequest`.
  */
 export function instanceOfTextStyleCreateRequest(value: object): value is TextStyleCreateRequest {
     return true;

@@ -71,8 +71,9 @@ export interface EncodeVideoRequest {
 
 
 
+
 /**
- * Check if a given object implements the EncodeVideoRequest interface.
+ * Type guard that checks whether `value` matches `EncodeVideoRequest`.
  */
 export function instanceOfEncodeVideoRequest(value: object): value is EncodeVideoRequest {
     if (!('fps' in value) || value['fps'] === undefined) return false;

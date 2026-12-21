@@ -49,13 +49,14 @@ export const SpriteOrientationFreeModeEnum = {
     Free: 'free',
 } as const;
 /**
- * The `SpriteOrientationFreeModeEnum` string enum alias.
+ * The `SpriteOrientationFreeModeEnum` enum values.
  */
 export type SpriteOrientationFreeModeEnum = typeof SpriteOrientationFreeModeEnum[keyof typeof SpriteOrientationFreeModeEnum];
 
 
+
 /**
- * Check if a given object implements the SpriteOrientationFree interface.
+ * Type guard that checks whether `value` matches `SpriteOrientationFree`.
  */
 export function instanceOfSpriteOrientationFree(value: object): value is SpriteOrientationFree {
     if (!('mode' in value) || value['mode'] === undefined) return false;

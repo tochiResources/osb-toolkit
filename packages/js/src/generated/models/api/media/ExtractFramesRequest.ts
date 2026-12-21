@@ -71,8 +71,9 @@ export interface ExtractFramesRequest {
 
 
 
+
 /**
- * Check if a given object implements the ExtractFramesRequest interface.
+ * Type guard that checks whether `value` matches `ExtractFramesRequest`.
  */
 export function instanceOfExtractFramesRequest(value: object): value is ExtractFramesRequest {
     if (!('input' in value) || value['input'] === undefined) return false;

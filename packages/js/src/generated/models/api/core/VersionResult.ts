@@ -25,8 +25,9 @@ export interface VersionResult {
     version: string;
 }
 
+
 /**
- * Check if a given object implements the VersionResult interface.
+ * Type guard that checks whether `value` matches `VersionResult`.
  */
 export function instanceOfVersionResult(value: object): value is VersionResult {
     if (!('version' in value) || value['version'] === undefined) return false;

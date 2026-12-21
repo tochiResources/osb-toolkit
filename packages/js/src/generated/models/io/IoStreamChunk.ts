@@ -29,8 +29,9 @@ export interface IoStreamChunk {
     done: boolean;
 }
 
+
 /**
- * Check if a given object implements the IoStreamChunk interface.
+ * Type guard that checks whether `value` matches `IoStreamChunk`.
  */
 export function instanceOfIoStreamChunk(value: object): value is IoStreamChunk {
     if (!('content' in value) || value['content'] === undefined) return false;

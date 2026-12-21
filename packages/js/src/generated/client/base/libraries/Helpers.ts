@@ -25,7 +25,7 @@ export abstract class Helpers {
      *
      * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
      */
-    static async call(name: string): Promise<unknown>;
+    static call(name: string): unknown;
     /**
      * Dispatch a shared motion-graphics helper by name with a raw input object.
      *
@@ -34,7 +34,7 @@ export abstract class Helpers {
      *
      * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
      */
-    static async call(name: string, input: unknown): Promise<unknown>;
+    static call(name: string, input: unknown): unknown;
     /**
      * Dispatch a shared motion-graphics helper by name with a raw input object.
      *
@@ -42,7 +42,7 @@ export abstract class Helpers {
      *
      * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
      */
-    static async call(options: HelperOptions): Promise<unknown>;
+    static call(options: HelperOptions): unknown;
     /**
      * Dispatch a shared motion-graphics helper by name with a raw input object.
      *
@@ -50,7 +50,7 @@ export abstract class Helpers {
      *
      * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
      */
-    static async call(...args: unknown[]): Promise<unknown> {
+    static call(...args: unknown[]): unknown {
         const options: HelperOptions =
             args.length === 1 && isHelperOptions(args[0])
             ? args[0]
@@ -61,7 +61,7 @@ export abstract class Helpers {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return (await new HelpersAPI(this.configuration).call(options)).value;
+        return new HelpersAPI(this.configuration).call(options).value;
     }
 
     /**
@@ -71,7 +71,7 @@ export abstract class Helpers {
      *
      * @returns The transformed command list
      */
-    static async commands(name: string): Promise<StoryboardCommand[]>;
+    static commands(name: string): StoryboardCommand[];
     /**
      * Dispatch a storyboard command helper such as select, shift or merge by name.
      *
@@ -80,7 +80,7 @@ export abstract class Helpers {
      *
      * @returns The transformed command list
      */
-    static async commands(name: string, input: unknown): Promise<StoryboardCommand[]>;
+    static commands(name: string, input: unknown): StoryboardCommand[];
     /**
      * Dispatch a storyboard command helper such as select, shift or merge by name.
      *
@@ -88,7 +88,7 @@ export abstract class Helpers {
      *
      * @returns The transformed command list
      */
-    static async commands(options: HelperOptions): Promise<StoryboardCommand[]>;
+    static commands(options: HelperOptions): StoryboardCommand[];
     /**
      * Dispatch a storyboard command helper such as select, shift or merge by name.
      *
@@ -96,7 +96,7 @@ export abstract class Helpers {
      *
      * @returns The transformed command list
      */
-    static async commands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static commands(...args: unknown[]): StoryboardCommand[] {
         const options: HelperOptions =
             args.length === 1 && isHelperOptions(args[0])
             ? args[0]
@@ -107,7 +107,7 @@ export abstract class Helpers {
             : (() => {
                   throw new TypeError(`commands: unsupported arguments`);
               })();
-        return (await new HelpersAPI(this.configuration).commands(options)).value;
+        return new HelpersAPI(this.configuration).commands(options).value;
     }
 
     /**
@@ -117,7 +117,7 @@ export abstract class Helpers {
      *
      * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    static async keyframes(name: string): Promise<unknown>;
+    static keyframes(name: string): unknown;
     /**
      * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      *
@@ -126,7 +126,7 @@ export abstract class Helpers {
      *
      * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    static async keyframes(name: string, input: unknown): Promise<unknown>;
+    static keyframes(name: string, input: unknown): unknown;
     /**
      * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      *
@@ -134,7 +134,7 @@ export abstract class Helpers {
      *
      * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    static async keyframes(options: HelperOptions): Promise<unknown>;
+    static keyframes(options: HelperOptions): unknown;
     /**
      * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      *
@@ -142,7 +142,7 @@ export abstract class Helpers {
      *
      * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    static async keyframes(...args: unknown[]): Promise<unknown> {
+    static keyframes(...args: unknown[]): unknown {
         const options: HelperOptions =
             args.length === 1 && isHelperOptions(args[0])
             ? args[0]
@@ -153,6 +153,6 @@ export abstract class Helpers {
             : (() => {
                   throw new TypeError(`keyframes: unsupported arguments`);
               })();
-        return (await new HelpersAPI(this.configuration).keyframes(options)).value;
+        return new HelpersAPI(this.configuration).keyframes(options).value;
     }
 }

@@ -37,8 +37,9 @@ export interface ImageGlow {
     radius: number;
 }
 
+
 /**
- * Check if a given object implements the ImageGlow interface.
+ * Type guard that checks whether `value` matches `ImageGlow`.
  */
 export function instanceOfImageGlow(value: object): value is ImageGlow {
     if (!('color' in value) || value['color'] === undefined) return false;

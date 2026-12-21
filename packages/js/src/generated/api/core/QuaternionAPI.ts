@@ -84,625 +84,307 @@ import {
     Vector3ResultToJSON,
 } from '../../models/api/core/Vector3Result';
 
-export interface ApiQuaternionAPIConjugateRequest {
-    /**
-     * 
-     */
-    quaternionConjugateRequest: QuaternionConjugateRequest;
-}
-
-export interface ApiQuaternionAPIDotRequest {
-    /**
-     * 
-     */
-    quaternionDotRequest: QuaternionDotRequest;
-}
-
-export interface ApiQuaternionAPIFromAxisAngleRequest {
-    /**
-     * 
-     */
-    quaternionFromAxisAngleRequest: QuaternionFromAxisAngleRequest;
-}
-
-export interface ApiQuaternionAPIFromEulerRequest {
-    /**
-     * 
-     */
-    quaternionFromEulerRequest: QuaternionFromEulerRequest;
-}
-
-export interface ApiQuaternionAPIIdentityRequest {
-    /**
-     * 
-     */
-    body: object;
-}
-
-export interface ApiQuaternionAPILengthRequest {
-    /**
-     * 
-     */
-    quaternionLengthRequest: QuaternionLengthRequest;
-}
-
-export interface ApiQuaternionAPIMultiplyRequest {
-    /**
-     * 
-     */
-    quaternionMultiplyRequest: QuaternionMultiplyRequest;
-}
-
-export interface ApiQuaternionAPINormalizeRequest {
-    /**
-     * 
-     */
-    quaternionNormalizeRequest: QuaternionNormalizeRequest;
-}
-
-export interface ApiQuaternionAPIRotateVectorRequest {
-    /**
-     * 
-     */
-    quaternionRotateVectorRequest: QuaternionRotateVectorRequest;
-}
-
-export interface ApiQuaternionAPISlerpRequest {
-    /**
-     * 
-     */
-    quaternionSlerpRequest: QuaternionSlerpRequest;
-}
-
-export interface ApiQuaternionAPIToMatrixRequest {
-    /**
-     * 
-     */
-    quaternionToMatrixRequest: QuaternionToMatrixRequest;
-}
-
 /**
  * 
  */
-export class QuaternionAPI extends runtime.BaseAPI {
+export class QuaternionAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for conjugate without sending the request
+     * Return the conjugate of a quaternion.
+     * @summary Return the conjugate of a quaternion.
+     * @param quaternionConjugateRequest 
      */
-    protected async _conjugateRequestOpts(requestParameters: ApiQuaternionAPIConjugateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['quaternionConjugateRequest'] == null) {
+    conjugate(
+        quaternionConjugateRequest: QuaternionConjugateRequest
+    ): QuaternionResult {
+        if (quaternionConjugateRequest == null) {
             throw new runtime.RequiredError(
                 'quaternionConjugateRequest',
                 'Required parameter "quaternionConjugateRequest" was null or undefined when calling conjugate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Quaternion.conjugate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { quaternionConjugateRequest: quaternionConjugateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Quaternion.conjugate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: QuaternionConjugateRequestToJSON(requestParameters['quaternionConjugateRequest']),
-        };
+        });
+        return QuaternionResultFromJSON(response.json());
     }
 
     /**
-     * Return the conjugate of a quaternion.
-     * Return the conjugate of a quaternion.
+     * Compute the dot product of two quaternions.
+     * @summary Compute the dot product of two quaternions.
+     * @param quaternionDotRequest 
      */
-    protected async _conjugateRaw(requestParameters: ApiQuaternionAPIConjugateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<QuaternionResult>> {
-        const requestOptions = await this._conjugateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => QuaternionResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the conjugate of a quaternion.
-     * Return the conjugate of a quaternion.
-     */
-    async conjugate(quaternionConjugateRequest: QuaternionConjugateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<QuaternionResult> {
-        const response = await this._conjugateRaw({ quaternionConjugateRequest: quaternionConjugateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for dot without sending the request
-     */
-    protected async _dotRequestOpts(requestParameters: ApiQuaternionAPIDotRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['quaternionDotRequest'] == null) {
+    dot(
+        quaternionDotRequest: QuaternionDotRequest
+    ): ScalarResult {
+        if (quaternionDotRequest == null) {
             throw new runtime.RequiredError(
                 'quaternionDotRequest',
                 'Required parameter "quaternionDotRequest" was null or undefined when calling dot().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Quaternion.dot`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { quaternionDotRequest: quaternionDotRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Quaternion.dot`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: QuaternionDotRequestToJSON(requestParameters['quaternionDotRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Compute the dot product of two quaternions.
-     * Compute the dot product of two quaternions.
+     * Build a quaternion from an axis and an angle (radians).
+     * @summary Build a quaternion from an axis and an angle (radians).
+     * @param quaternionFromAxisAngleRequest 
      */
-    protected async _dotRaw(requestParameters: ApiQuaternionAPIDotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._dotRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Compute the dot product of two quaternions.
-     * Compute the dot product of two quaternions.
-     */
-    async dot(quaternionDotRequest: QuaternionDotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._dotRaw({ quaternionDotRequest: quaternionDotRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fromAxisAngle without sending the request
-     */
-    protected async _fromAxisAngleRequestOpts(requestParameters: ApiQuaternionAPIFromAxisAngleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['quaternionFromAxisAngleRequest'] == null) {
+    fromAxisAngle(
+        quaternionFromAxisAngleRequest: QuaternionFromAxisAngleRequest
+    ): QuaternionResult {
+        if (quaternionFromAxisAngleRequest == null) {
             throw new runtime.RequiredError(
                 'quaternionFromAxisAngleRequest',
                 'Required parameter "quaternionFromAxisAngleRequest" was null or undefined when calling fromAxisAngle().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Quaternion.fromAxisAngle`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { quaternionFromAxisAngleRequest: quaternionFromAxisAngleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Quaternion.fromAxisAngle`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: QuaternionFromAxisAngleRequestToJSON(requestParameters['quaternionFromAxisAngleRequest']),
-        };
+        });
+        return QuaternionResultFromJSON(response.json());
     }
 
     /**
-     * Build a quaternion from an axis and an angle (radians).
-     * Build a quaternion from an axis and an angle (radians).
+     * Build a quaternion from intrinsic XYZ Euler angles (radians).
+     * @summary Build a quaternion from intrinsic XYZ Euler angles (radians).
+     * @param quaternionFromEulerRequest 
      */
-    protected async _fromAxisAngleRaw(requestParameters: ApiQuaternionAPIFromAxisAngleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<QuaternionResult>> {
-        const requestOptions = await this._fromAxisAngleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => QuaternionResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a quaternion from an axis and an angle (radians).
-     * Build a quaternion from an axis and an angle (radians).
-     */
-    async fromAxisAngle(quaternionFromAxisAngleRequest: QuaternionFromAxisAngleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<QuaternionResult> {
-        const response = await this._fromAxisAngleRaw({ quaternionFromAxisAngleRequest: quaternionFromAxisAngleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fromEuler without sending the request
-     */
-    protected async _fromEulerRequestOpts(requestParameters: ApiQuaternionAPIFromEulerRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['quaternionFromEulerRequest'] == null) {
+    fromEuler(
+        quaternionFromEulerRequest: QuaternionFromEulerRequest
+    ): QuaternionResult {
+        if (quaternionFromEulerRequest == null) {
             throw new runtime.RequiredError(
                 'quaternionFromEulerRequest',
                 'Required parameter "quaternionFromEulerRequest" was null or undefined when calling fromEuler().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Quaternion.fromEuler`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { quaternionFromEulerRequest: quaternionFromEulerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Quaternion.fromEuler`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: QuaternionFromEulerRequestToJSON(requestParameters['quaternionFromEulerRequest']),
-        };
+        });
+        return QuaternionResultFromJSON(response.json());
     }
 
     /**
-     * Build a quaternion from intrinsic XYZ Euler angles (radians).
-     * Build a quaternion from intrinsic XYZ Euler angles (radians).
+     * Return the identity quaternion.
+     * @summary Return the identity quaternion.
+     * @param body 
      */
-    protected async _fromEulerRaw(requestParameters: ApiQuaternionAPIFromEulerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<QuaternionResult>> {
-        const requestOptions = await this._fromEulerRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => QuaternionResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a quaternion from intrinsic XYZ Euler angles (radians).
-     * Build a quaternion from intrinsic XYZ Euler angles (radians).
-     */
-    async fromEuler(quaternionFromEulerRequest: QuaternionFromEulerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<QuaternionResult> {
-        const response = await this._fromEulerRaw({ quaternionFromEulerRequest: quaternionFromEulerRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for identity without sending the request
-     */
-    protected async _identityRequestOpts(requestParameters: ApiQuaternionAPIIdentityRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['body'] == null) {
+    identity(
+        body: object
+    ): QuaternionResult {
+        if (body == null) {
             throw new runtime.RequiredError(
                 'body',
                 'Required parameter "body" was null or undefined when calling identity().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Quaternion.identity`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { body: body, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Quaternion.identity`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: requestParameters['body'] as any,
-        };
+        });
+        return QuaternionResultFromJSON(response.json());
     }
 
     /**
-     * Return the identity quaternion.
-     * Return the identity quaternion.
+     * Return the length of a quaternion.
+     * @summary Return the length of a quaternion.
+     * @param quaternionLengthRequest 
      */
-    protected async _identityRaw(requestParameters: ApiQuaternionAPIIdentityRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<QuaternionResult>> {
-        const requestOptions = await this._identityRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => QuaternionResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the identity quaternion.
-     * Return the identity quaternion.
-     */
-    async identity(body: object, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<QuaternionResult> {
-        const response = await this._identityRaw({ body: body }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for length without sending the request
-     */
-    protected async _lengthRequestOpts(requestParameters: ApiQuaternionAPILengthRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['quaternionLengthRequest'] == null) {
+    length(
+        quaternionLengthRequest: QuaternionLengthRequest
+    ): ScalarResult {
+        if (quaternionLengthRequest == null) {
             throw new runtime.RequiredError(
                 'quaternionLengthRequest',
                 'Required parameter "quaternionLengthRequest" was null or undefined when calling length().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Quaternion.length`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { quaternionLengthRequest: quaternionLengthRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Quaternion.length`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: QuaternionLengthRequestToJSON(requestParameters['quaternionLengthRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the length of a quaternion.
-     * Return the length of a quaternion.
+     * Multiply two quaternions.
+     * @summary Multiply two quaternions.
+     * @param quaternionMultiplyRequest 
      */
-    protected async _lengthRaw(requestParameters: ApiQuaternionAPILengthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._lengthRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the length of a quaternion.
-     * Return the length of a quaternion.
-     */
-    async length(quaternionLengthRequest: QuaternionLengthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._lengthRaw({ quaternionLengthRequest: quaternionLengthRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for multiply without sending the request
-     */
-    protected async _multiplyRequestOpts(requestParameters: ApiQuaternionAPIMultiplyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['quaternionMultiplyRequest'] == null) {
+    multiply(
+        quaternionMultiplyRequest: QuaternionMultiplyRequest
+    ): QuaternionResult {
+        if (quaternionMultiplyRequest == null) {
             throw new runtime.RequiredError(
                 'quaternionMultiplyRequest',
                 'Required parameter "quaternionMultiplyRequest" was null or undefined when calling multiply().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Quaternion.multiply`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { quaternionMultiplyRequest: quaternionMultiplyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Quaternion.multiply`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: QuaternionMultiplyRequestToJSON(requestParameters['quaternionMultiplyRequest']),
-        };
+        });
+        return QuaternionResultFromJSON(response.json());
     }
 
     /**
-     * Multiply two quaternions.
-     * Multiply two quaternions.
+     * Normalize a quaternion to unit length.
+     * @summary Normalize a quaternion to unit length.
+     * @param quaternionNormalizeRequest 
      */
-    protected async _multiplyRaw(requestParameters: ApiQuaternionAPIMultiplyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<QuaternionResult>> {
-        const requestOptions = await this._multiplyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => QuaternionResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Multiply two quaternions.
-     * Multiply two quaternions.
-     */
-    async multiply(quaternionMultiplyRequest: QuaternionMultiplyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<QuaternionResult> {
-        const response = await this._multiplyRaw({ quaternionMultiplyRequest: quaternionMultiplyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for normalize without sending the request
-     */
-    protected async _normalizeRequestOpts(requestParameters: ApiQuaternionAPINormalizeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['quaternionNormalizeRequest'] == null) {
+    normalize(
+        quaternionNormalizeRequest: QuaternionNormalizeRequest
+    ): QuaternionResult {
+        if (quaternionNormalizeRequest == null) {
             throw new runtime.RequiredError(
                 'quaternionNormalizeRequest',
                 'Required parameter "quaternionNormalizeRequest" was null or undefined when calling normalize().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Quaternion.normalize`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { quaternionNormalizeRequest: quaternionNormalizeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Quaternion.normalize`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: QuaternionNormalizeRequestToJSON(requestParameters['quaternionNormalizeRequest']),
-        };
+        });
+        return QuaternionResultFromJSON(response.json());
     }
 
     /**
-     * Normalize a quaternion to unit length.
-     * Normalize a quaternion to unit length.
+     * Rotate a 3D vector by a quaternion.
+     * @summary Rotate a 3D vector by a quaternion.
+     * @param quaternionRotateVectorRequest 
      */
-    protected async _normalizeRaw(requestParameters: ApiQuaternionAPINormalizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<QuaternionResult>> {
-        const requestOptions = await this._normalizeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => QuaternionResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Normalize a quaternion to unit length.
-     * Normalize a quaternion to unit length.
-     */
-    async normalize(quaternionNormalizeRequest: QuaternionNormalizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<QuaternionResult> {
-        const response = await this._normalizeRaw({ quaternionNormalizeRequest: quaternionNormalizeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotateVector without sending the request
-     */
-    protected async _rotateVectorRequestOpts(requestParameters: ApiQuaternionAPIRotateVectorRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['quaternionRotateVectorRequest'] == null) {
+    rotateVector(
+        quaternionRotateVectorRequest: QuaternionRotateVectorRequest
+    ): Vector3Result {
+        if (quaternionRotateVectorRequest == null) {
             throw new runtime.RequiredError(
                 'quaternionRotateVectorRequest',
                 'Required parameter "quaternionRotateVectorRequest" was null or undefined when calling rotateVector().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Quaternion.rotateVector`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { quaternionRotateVectorRequest: quaternionRotateVectorRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Quaternion.rotateVector`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: QuaternionRotateVectorRequestToJSON(requestParameters['quaternionRotateVectorRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Rotate a 3D vector by a quaternion.
-     * Rotate a 3D vector by a quaternion.
+     * Spherically interpolate between two quaternions.
+     * @summary Spherically interpolate between two quaternions.
+     * @param quaternionSlerpRequest 
      */
-    protected async _rotateVectorRaw(requestParameters: ApiQuaternionAPIRotateVectorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._rotateVectorRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Rotate a 3D vector by a quaternion.
-     * Rotate a 3D vector by a quaternion.
-     */
-    async rotateVector(quaternionRotateVectorRequest: QuaternionRotateVectorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._rotateVectorRaw({ quaternionRotateVectorRequest: quaternionRotateVectorRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for slerp without sending the request
-     */
-    protected async _slerpRequestOpts(requestParameters: ApiQuaternionAPISlerpRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['quaternionSlerpRequest'] == null) {
+    slerp(
+        quaternionSlerpRequest: QuaternionSlerpRequest
+    ): QuaternionResult {
+        if (quaternionSlerpRequest == null) {
             throw new runtime.RequiredError(
                 'quaternionSlerpRequest',
                 'Required parameter "quaternionSlerpRequest" was null or undefined when calling slerp().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Quaternion.slerp`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { quaternionSlerpRequest: quaternionSlerpRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Quaternion.slerp`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: QuaternionSlerpRequestToJSON(requestParameters['quaternionSlerpRequest']),
-        };
+        });
+        return QuaternionResultFromJSON(response.json());
     }
 
     /**
-     * Spherically interpolate between two quaternions.
-     * Spherically interpolate between two quaternions.
+     * Convert a quaternion to a rotation matrix.
+     * @summary Convert a quaternion to a rotation matrix.
+     * @param quaternionToMatrixRequest 
      */
-    protected async _slerpRaw(requestParameters: ApiQuaternionAPISlerpRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<QuaternionResult>> {
-        const requestOptions = await this._slerpRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => QuaternionResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Spherically interpolate between two quaternions.
-     * Spherically interpolate between two quaternions.
-     */
-    async slerp(quaternionSlerpRequest: QuaternionSlerpRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<QuaternionResult> {
-        const response = await this._slerpRaw({ quaternionSlerpRequest: quaternionSlerpRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for toMatrix without sending the request
-     */
-    protected async _toMatrixRequestOpts(requestParameters: ApiQuaternionAPIToMatrixRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['quaternionToMatrixRequest'] == null) {
+    toMatrix(
+        quaternionToMatrixRequest: QuaternionToMatrixRequest
+    ): Matrix4Result {
+        if (quaternionToMatrixRequest == null) {
             throw new runtime.RequiredError(
                 'quaternionToMatrixRequest',
                 'Required parameter "quaternionToMatrixRequest" was null or undefined when calling toMatrix().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Quaternion.toMatrix`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { quaternionToMatrixRequest: quaternionToMatrixRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Quaternion.toMatrix`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: QuaternionToMatrixRequestToJSON(requestParameters['quaternionToMatrixRequest']),
-        };
-    }
-
-    /**
-     * Convert a quaternion to a rotation matrix.
-     * Convert a quaternion to a rotation matrix.
-     */
-    protected async _toMatrixRaw(requestParameters: ApiQuaternionAPIToMatrixRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Matrix4Result>> {
-        const requestOptions = await this._toMatrixRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Matrix4ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Convert a quaternion to a rotation matrix.
-     * Convert a quaternion to a rotation matrix.
-     */
-    async toMatrix(quaternionToMatrixRequest: QuaternionToMatrixRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Matrix4Result> {
-        const response = await this._toMatrixRaw({ quaternionToMatrixRequest: quaternionToMatrixRequest }, initOverrides);
-        return await response.value();
+        });
+        return Matrix4ResultFromJSON(response.json());
     }
 
 }

@@ -20,7 +20,7 @@ export abstract class Engine {
      *
      * @returns The runtime version
      */
-    static async version(): Promise<string> {
-        return (await new EngineAPI(this.configuration).version()).version;
+    static version(): string {
+        return new EngineAPI(this.configuration).version().version;
     }
 }

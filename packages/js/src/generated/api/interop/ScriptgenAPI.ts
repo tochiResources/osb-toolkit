@@ -39,177 +39,91 @@ import {
     ScriptgenStorybrewRequestToJSON,
 } from '../../models/api/interop/ScriptgenStorybrewRequest';
 
-export interface ApiScriptgenAPIAebrewRequest {
-    /**
-     * 
-     */
-    scriptgenAeBrewRequest: ScriptgenAeBrewRequest;
-}
-
-export interface ApiScriptgenAPISdkRequest {
-    /**
-     * 
-     */
-    scriptgenSdkRequest: ScriptgenSdkRequest;
-}
-
-export interface ApiScriptgenAPIStorybrewRequest {
-    /**
-     * 
-     */
-    scriptgenStorybrewRequest: ScriptgenStorybrewRequest;
-}
-
 /**
  * 
  */
-export class ScriptgenAPI extends runtime.BaseAPI {
+export class ScriptgenAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for aebrew without sending the request
+     * Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
+     * @summary Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
+     * @param scriptgenAeBrewRequest 
      */
-    protected async _aebrewRequestOpts(requestParameters: ApiScriptgenAPIAebrewRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['scriptgenAeBrewRequest'] == null) {
+    aebrew(
+        scriptgenAeBrewRequest: ScriptgenAeBrewRequest
+    ): GeneratedFiles {
+        if (scriptgenAeBrewRequest == null) {
             throw new runtime.RequiredError(
                 'scriptgenAeBrewRequest',
                 'Required parameter "scriptgenAeBrewRequest" was null or undefined when calling aebrew().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Scriptgen.aebrew`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { scriptgenAeBrewRequest: scriptgenAeBrewRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Scriptgen.aebrew`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ScriptgenAeBrewRequestToJSON(requestParameters['scriptgenAeBrewRequest']),
-        };
+        });
+        return GeneratedFilesFromJSON(response.json());
     }
 
     /**
-     * Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
-     * Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
+     * Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
+     * @summary Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
+     * @param scriptgenSdkRequest 
      */
-    protected async _aebrewRaw(requestParameters: ApiScriptgenAPIAebrewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GeneratedFiles>> {
-        const requestOptions = await this._aebrewRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => GeneratedFilesFromJSON(jsonValue));
-    }
-
-    /**
-     * Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
-     * Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
-     */
-    async aebrew(scriptgenAeBrewRequest: ScriptgenAeBrewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GeneratedFiles> {
-        const response = await this._aebrewRaw({ scriptgenAeBrewRequest: scriptgenAeBrewRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for sdk without sending the request
-     */
-    protected async _sdkRequestOpts(requestParameters: ApiScriptgenAPISdkRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['scriptgenSdkRequest'] == null) {
+    sdk(
+        scriptgenSdkRequest: ScriptgenSdkRequest
+    ): GeneratedFile {
+        if (scriptgenSdkRequest == null) {
             throw new runtime.RequiredError(
                 'scriptgenSdkRequest',
                 'Required parameter "scriptgenSdkRequest" was null or undefined when calling sdk().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Scriptgen.sdk`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { scriptgenSdkRequest: scriptgenSdkRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Scriptgen.sdk`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ScriptgenSdkRequestToJSON(requestParameters['scriptgenSdkRequest']),
-        };
+        });
+        return GeneratedFileFromJSON(response.json());
     }
 
     /**
-     * Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
-     * Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
+     * Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
+     * @summary Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
+     * @param scriptgenStorybrewRequest 
      */
-    protected async _sdkRaw(requestParameters: ApiScriptgenAPISdkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GeneratedFile>> {
-        const requestOptions = await this._sdkRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => GeneratedFileFromJSON(jsonValue));
-    }
-
-    /**
-     * Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
-     * Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
-     */
-    async sdk(scriptgenSdkRequest: ScriptgenSdkRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GeneratedFile> {
-        const response = await this._sdkRaw({ scriptgenSdkRequest: scriptgenSdkRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for storybrew without sending the request
-     */
-    protected async _storybrewRequestOpts(requestParameters: ApiScriptgenAPIStorybrewRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['scriptgenStorybrewRequest'] == null) {
+    storybrew(
+        scriptgenStorybrewRequest: ScriptgenStorybrewRequest
+    ): GeneratedFiles {
+        if (scriptgenStorybrewRequest == null) {
             throw new runtime.RequiredError(
                 'scriptgenStorybrewRequest',
                 'Required parameter "scriptgenStorybrewRequest" was null or undefined when calling storybrew().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Scriptgen.storybrew`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { scriptgenStorybrewRequest: scriptgenStorybrewRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Scriptgen.storybrew`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ScriptgenStorybrewRequestToJSON(requestParameters['scriptgenStorybrewRequest']),
-        };
-    }
-
-    /**
-     * Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
-     * Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
-     */
-    protected async _storybrewRaw(requestParameters: ApiScriptgenAPIStorybrewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GeneratedFiles>> {
-        const requestOptions = await this._storybrewRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => GeneratedFilesFromJSON(jsonValue));
-    }
-
-    /**
-     * Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
-     * Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
-     */
-    async storybrew(scriptgenStorybrewRequest: ScriptgenStorybrewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GeneratedFiles> {
-        const response = await this._storybrewRaw({ scriptgenStorybrewRequest: scriptgenStorybrewRequest }, initOverrides);
-        return await response.value();
+        });
+        return GeneratedFilesFromJSON(response.json());
     }
 
 }

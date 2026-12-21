@@ -61,8 +61,9 @@ export interface TimelineContextInfo {
     name?: string | null;
 }
 
+
 /**
- * Check if a given object implements the TimelineContextInfo interface.
+ * Type guard that checks whether `value` matches `TimelineContextInfo`.
  */
 export function instanceOfTimelineContextInfo(value: object): value is TimelineContextInfo {
     if (!('difficultyCount' in value) || value['difficultyCount'] === undefined) return false;

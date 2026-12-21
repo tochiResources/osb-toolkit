@@ -52,8 +52,9 @@ export interface TimelineContextAssignDifficultyRequest {
     timeline: TimelineContext;
 }
 
+
 /**
- * Check if a given object implements the TimelineContextAssignDifficultyRequest interface.
+ * Type guard that checks whether `value` matches `TimelineContextAssignDifficultyRequest`.
  */
 export function instanceOfTimelineContextAssignDifficultyRequest(value: object): value is TimelineContextAssignDifficultyRequest {
     if (!('beatmap' in value) || value['beatmap'] === undefined) return false;

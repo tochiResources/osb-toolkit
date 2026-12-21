@@ -37,8 +37,9 @@ export interface CurveOffsetRequest {
     distance: number;
 }
 
+
 /**
- * Check if a given object implements the CurveOffsetRequest interface.
+ * Type guard that checks whether `value` matches `CurveOffsetRequest`.
  */
 export function instanceOfCurveOffsetRequest(value: object): value is CurveOffsetRequest {
     if (!('curve' in value) || value['curve'] === undefined) return false;

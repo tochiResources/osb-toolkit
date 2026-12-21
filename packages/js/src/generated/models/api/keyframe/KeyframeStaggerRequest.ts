@@ -29,8 +29,9 @@ export interface KeyframeStaggerRequest {
     step: number;
 }
 
+
 /**
- * Check if a given object implements the KeyframeStaggerRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeStaggerRequest`.
  */
 export function instanceOfKeyframeStaggerRequest(value: object): value is KeyframeStaggerRequest {
     if (!('index' in value) || value['index'] === undefined) return false;

@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Sprite3dState } from './Sprite3dState';
 import { mapValues } from '../../runtime';
+import type { Sprite3dState as ParentModel } from './Sprite3dState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -62,7 +62,7 @@ import {
  * @export
  * @interface Triangle3dState
  */
-export interface Triangle3dState extends Sprite3dState {
+export interface Triangle3dState extends ParentModel {
     /**
      * The texture size used for scale conversion.
      */
@@ -75,8 +75,9 @@ export interface Triangle3dState extends Sprite3dState {
 
 
 
+
 /**
- * Check if a given object implements the Triangle3dState interface.
+ * Type guard that checks whether `value` matches `Triangle3dState`.
  */
 export function instanceOfTriangle3dState(value: object): value is Triangle3dState {
     return true;

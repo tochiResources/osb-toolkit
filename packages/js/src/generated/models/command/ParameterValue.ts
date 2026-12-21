@@ -42,6 +42,7 @@ import {
  */
 export type ParameterValue = ParameterValueAdditive | ParameterValueFlipHorizontal | ParameterValueFlipVertical;
 
+
 /**
  * Decodes JSON data into `ParameterValue`.
  */

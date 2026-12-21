@@ -15,30 +15,30 @@ import {
 describe('@tochii/osb-sdk-js (libraries)', () => {
   it('applies group transforms to descendant sprites', async () => {
     class Effect extends EffectGenerator {
-      async generate() {
-        const foreground = await this.getLayer('Foreground');
-        const group = await foreground.createGroup();
-        await group.move(OsbEasing.None, 0, 1000, { x: 0, y: 0 }, { x: 100, y: 0 });
-        await group.rotate(OsbEasing.None, 0, 1000, 0, Math.PI / 2);
-        await group.scale(OsbEasing.None, 0, 1000, 1, 2);
-        await group.fade(OsbEasing.None, 0, 1000, 1, 0.5);
-        const child = await group.createSprite('sb/dot.png', OsbOrigin.Centre, {
+      generate() {
+        const foreground = this.getLayer('Foreground');
+        const group = foreground.createGroup();
+        group.move(OsbEasing.None, 0, 1000, { x: 0, y: 0 }, { x: 100, y: 0 });
+        group.rotate(OsbEasing.None, 0, 1000, 0, Math.PI / 2);
+        group.scale(OsbEasing.None, 0, 1000, 1, 2);
+        group.fade(OsbEasing.None, 0, 1000, 1, 0.5);
+        const child = group.createSprite('sb/dot.png', OsbOrigin.Centre, {
           x: 10,
           y: 0,
         });
-        const mid = await child.stateAt(500);
+        const mid = child.stateAt(500);
         const quarterTurn = Math.PI / 4;
         expect(mid.position.x).toBeCloseTo(50 + 15 * Math.cos(quarterTurn), 4);
         expect(mid.position.y).toBeCloseTo(15 * Math.sin(quarterTurn), 4);
         expect(mid.rotation).toBeCloseTo(quarterTurn, 4);
         expect(mid.scale.x).toBeCloseTo(1.5, 4);
         expect(mid.opacity).toBeCloseTo(0.75, 4);
-        const groupState = await group.stateAt(500);
+        const groupState = group.stateAt(500);
         expect(groupState.position.x).toBeCloseTo(50, 4);
         expect(groupState.rotation).toBeCloseTo(quarterTurn, 4);
-        expect(await group.isActive(500)).toBe(true);
-        await group.clearAllCommands();
-        expect(await group.isActive(500)).toBe(false);
+        expect(group.isActive(500)).toBe(true);
+        group.clearAllCommands();
+        expect(group.isActive(500)).toBe(false);
         return super.generate();
       }
     }

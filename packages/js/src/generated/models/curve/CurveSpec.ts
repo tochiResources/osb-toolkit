@@ -54,8 +54,9 @@ export interface CurveSpec {
 
 
 
+
 /**
- * Check if a given object implements the CurveSpec interface.
+ * Type guard that checks whether `value` matches `CurveSpec`.
  */
 export function instanceOfCurveSpec(value: object): value is CurveSpec {
     if (!('kind' in value) || value['kind'] === undefined) return false;

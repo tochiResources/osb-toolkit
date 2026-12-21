@@ -41,8 +41,9 @@ export interface CommandScaleCommandsRequest {
     factor: number;
 }
 
+
 /**
- * Check if a given object implements the CommandScaleCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandScaleCommandsRequest`.
  */
 export function instanceOfCommandScaleCommandsRequest(value: object): value is CommandScaleCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

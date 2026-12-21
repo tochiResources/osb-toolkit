@@ -37,8 +37,9 @@ export interface Vector3ScaleRequest {
     value: Vector3;
 }
 
+
 /**
- * Check if a given object implements the Vector3ScaleRequest interface.
+ * Type guard that checks whether `value` matches `Vector3ScaleRequest`.
  */
 export function instanceOfVector3ScaleRequest(value: object): value is Vector3ScaleRequest {
     if (!('factor' in value) || value['factor'] === undefined) return false;

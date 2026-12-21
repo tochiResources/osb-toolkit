@@ -50,7 +50,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D animation on the layer; the layer is assigned from this layer.
      */
-    async createAnimation(texturePath: string): Promise<Animation2d>;
+    createAnimation(texturePath: string): Animation2d;
     /**
      * Create a 2D animation on the layer; the layer is assigned from this layer.
      *
@@ -59,7 +59,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D animation on the layer; the layer is assigned from this layer.
      */
-    async createAnimation(texturePath: string, origin: OsbOrigin | null): Promise<Animation2d>;
+    createAnimation(texturePath: string, origin: OsbOrigin | null): Animation2d;
     /**
      * Create a 2D animation on the layer; the layer is assigned from this layer.
      *
@@ -69,7 +69,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D animation on the layer; the layer is assigned from this layer.
      */
-    async createAnimation(texturePath: string, origin: OsbOrigin | null, name: string | null): Promise<Animation2d>;
+    createAnimation(texturePath: string, origin: OsbOrigin | null, name: string | null): Animation2d;
     /**
      * Create a 2D animation on the layer; the layer is assigned from this layer.
      *
@@ -80,7 +80,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D animation on the layer; the layer is assigned from this layer.
      */
-    async createAnimation(texturePath: string, origin: OsbOrigin | null, name: string | null, options?: Omit<Layer2dSpriteCreateOptions, 'texturePath' | 'origin' | 'name'>): Promise<Animation2d>;
+    createAnimation(texturePath: string, origin: OsbOrigin | null, name: string | null, options?: Omit<Layer2dSpriteCreateOptions, 'texturePath' | 'origin' | 'name'>): Animation2d;
     /**
      * Create a 2D animation on the layer; the layer is assigned from this layer.
      *
@@ -88,7 +88,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D animation on the layer; the layer is assigned from this layer.
      */
-    async createAnimation(options: Layer2dSpriteCreateOptions): Promise<Animation2d>;
+    createAnimation(options: Layer2dSpriteCreateOptions): Animation2d;
     /**
      * Create a 2D animation on the layer; the layer is assigned from this layer.
      *
@@ -96,7 +96,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D animation on the layer; the layer is assigned from this layer.
      */
-    async createAnimation(...args: unknown[]): Promise<Animation2d> {
+    createAnimation(...args: unknown[]): Animation2d {
         const options: Layer2dSpriteCreateOptions =
             args.length === 1 && isLayer2dSpriteCreateOptions(args[0])
             ? args[0]
@@ -111,7 +111,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createAnimation: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).createAnimation({ ...options, layer: this.value } as Parameters<Layer2dAPI['createAnimation']>[0]);
+        const value = new Layer2dAPI(this.configuration).createAnimation({ ...options, layer: this.value } as Parameters<Layer2dAPI['createAnimation']>[0]);
         return this.createValueClient('Animation2d', value) as Animation2d;
     }
 
@@ -120,7 +120,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor2d(): Promise<Node2d>;
+    createGameplayCursor2d(): Node2d;
     /**
      * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -128,7 +128,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor2d(beatmap: Beatmap | null): Promise<Node2d>;
+    createGameplayCursor2d(beatmap: Beatmap | null): Node2d;
     /**
      * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -137,7 +137,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null): Promise<Node2d>;
+    createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null): Node2d;
     /**
      * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -147,7 +147,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null): Promise<Node2d>;
+    createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null): Node2d;
     /**
      * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -158,7 +158,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null): Promise<Node2d>;
+    createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null): Node2d;
     /**
      * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -170,7 +170,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Node2d>;
+    createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null): Node2d;
     /**
      * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -183,7 +183,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Node2d>;
+    createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Node2d;
     /**
      * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -197,7 +197,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Node2d>;
+    createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Node2d;
     /**
      * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -212,7 +212,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Node2d>;
+    createGameplayCursor2d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Node2d;
     /**
      * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -220,7 +220,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor2d(options: Layer2dAutopilotCursorCreateOptions): Promise<Node2d>;
+    createGameplayCursor2d(options: Layer2dAutopilotCursorCreateOptions): Node2d;
     /**
      * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -228,7 +228,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor2d(...args: unknown[]): Promise<Node2d> {
+    createGameplayCursor2d(...args: unknown[]): Node2d {
         const options: Layer2dAutopilotCursorCreateOptions =
             args.length === 1 && isLayer2dAutopilotCursorCreateOptions(args[0])
             ? args[0]
@@ -253,7 +253,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplayCursor2d: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).createGameplayCursor2d({ ...options, layer: this.value } as Parameters<Layer2dAPI['createGameplayCursor2d']>[0]);
+        const value = new Layer2dAPI(this.configuration).createGameplayCursor2d({ ...options, layer: this.value } as Parameters<Layer2dAPI['createGameplayCursor2d']>[0]);
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -262,7 +262,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects2d(): Promise<Node2d>;
+    createGameplayHitobjects2d(): Node2d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -270,7 +270,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects2d(beatmap: Beatmap | null): Promise<Node2d>;
+    createGameplayHitobjects2d(beatmap: Beatmap | null): Node2d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -279,7 +279,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Promise<Node2d>;
+    createGameplayHitobjects2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Node2d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -289,7 +289,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Node2d>;
+    createGameplayHitobjects2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Node2d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -300,7 +300,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Node2d>;
+    createGameplayHitobjects2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Node2d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -312,7 +312,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Node2d>;
+    createGameplayHitobjects2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Node2d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -325,7 +325,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Node2d>;
+    createGameplayHitobjects2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Node2d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -333,7 +333,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects2d(options: Layer2dHitobjectsCreateOptions): Promise<Node2d>;
+    createGameplayHitobjects2d(options: Layer2dHitobjectsCreateOptions): Node2d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -341,7 +341,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects2d(...args: unknown[]): Promise<Node2d> {
+    createGameplayHitobjects2d(...args: unknown[]): Node2d {
         const options: Layer2dHitobjectsCreateOptions =
             args.length === 1 && isLayer2dHitobjectsCreateOptions(args[0])
             ? args[0]
@@ -362,7 +362,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplayHitobjects2d: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).createGameplayHitobjects2d({ ...options, layer: this.value } as Parameters<Layer2dAPI['createGameplayHitobjects2d']>[0]);
+        const value = new Layer2dAPI(this.configuration).createGameplayHitobjects2d({ ...options, layer: this.value } as Parameters<Layer2dAPI['createGameplayHitobjects2d']>[0]);
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -371,7 +371,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners2d(): Promise<Node2d>;
+    createGameplaySpinners2d(): Node2d;
     /**
      * Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -379,7 +379,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners2d(beatmap: Beatmap | null): Promise<Node2d>;
+    createGameplaySpinners2d(beatmap: Beatmap | null): Node2d;
     /**
      * Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -388,7 +388,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Promise<Node2d>;
+    createGameplaySpinners2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Node2d;
     /**
      * Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -398,7 +398,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Node2d>;
+    createGameplaySpinners2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Node2d;
     /**
      * Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -409,7 +409,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Node2d>;
+    createGameplaySpinners2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Node2d;
     /**
      * Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -421,7 +421,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Node2d>;
+    createGameplaySpinners2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Node2d;
     /**
      * Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -434,7 +434,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Node2d>;
+    createGameplaySpinners2d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Node2d;
     /**
      * Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -442,7 +442,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners2d(options: Layer2dSpinnerCreateOptions): Promise<Node2d>;
+    createGameplaySpinners2d(options: Layer2dSpinnerCreateOptions): Node2d;
     /**
      * Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -450,7 +450,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners2d(...args: unknown[]): Promise<Node2d> {
+    createGameplaySpinners2d(...args: unknown[]): Node2d {
         const options: Layer2dSpinnerCreateOptions =
             args.length === 1 && isLayer2dSpinnerCreateOptions(args[0])
             ? args[0]
@@ -471,7 +471,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplaySpinners2d: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).createGameplaySpinners2d({ ...options, layer: this.value } as Parameters<Layer2dAPI['createGameplaySpinners2d']>[0]);
+        const value = new Layer2dAPI(this.configuration).createGameplaySpinners2d({ ...options, layer: this.value } as Parameters<Layer2dAPI['createGameplaySpinners2d']>[0]);
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -482,7 +482,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D line on the layer; the layer is assigned from this layer.
      */
-    async createLine(texturePath: string): Promise<Line2d>;
+    createLine(texturePath: string): Line2d;
     /**
      * Create a 2D line on the layer; the layer is assigned from this layer.
      *
@@ -491,7 +491,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D line on the layer; the layer is assigned from this layer.
      */
-    async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Line2d>;
+    createLine(texturePath: string, bitmapSize: number[] | null): Line2d;
     /**
      * Create a 2D line on the layer; the layer is assigned from this layer.
      *
@@ -501,7 +501,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D line on the layer; the layer is assigned from this layer.
      */
-    async createLine(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Line2d>;
+    createLine(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Line2d;
     /**
      * Create a 2D line on the layer; the layer is assigned from this layer.
      *
@@ -512,7 +512,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D line on the layer; the layer is assigned from this layer.
      */
-    async createLine(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Promise<Line2d>;
+    createLine(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Line2d;
     /**
      * Create a 2D line on the layer; the layer is assigned from this layer.
      *
@@ -520,7 +520,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D line on the layer; the layer is assigned from this layer.
      */
-    async createLine(options: Layer2dLineCreateOptions): Promise<Line2d>;
+    createLine(options: Layer2dLineCreateOptions): Line2d;
     /**
      * Create a 2D line on the layer; the layer is assigned from this layer.
      *
@@ -528,7 +528,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D line on the layer; the layer is assigned from this layer.
      */
-    async createLine(...args: unknown[]): Promise<Line2d> {
+    createLine(...args: unknown[]): Line2d {
         const options: Layer2dLineCreateOptions =
             args.length === 1 && isLayer2dLineCreateOptions(args[0])
             ? args[0]
@@ -543,7 +543,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createLine: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).createLine({ ...options, layer: this.value } as Parameters<Layer2dAPI['createLine']>[0]);
+        const value = new Layer2dAPI(this.configuration).createLine({ ...options, layer: this.value } as Parameters<Layer2dAPI['createLine']>[0]);
         return this.createValueClient('Line2d', value) as Line2d;
     }
 
@@ -552,7 +552,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D mesh on the layer; the layer is assigned from this layer.
      */
-    async createMesh(): Promise<Mesh2d>;
+    createMesh(): Mesh2d;
     /**
      * Create a 2D mesh on the layer; the layer is assigned from this layer.
      *
@@ -560,7 +560,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D mesh on the layer; the layer is assigned from this layer.
      */
-    async createMesh(texturePath: string | null): Promise<Mesh2d>;
+    createMesh(texturePath: string | null): Mesh2d;
     /**
      * Create a 2D mesh on the layer; the layer is assigned from this layer.
      *
@@ -569,7 +569,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D mesh on the layer; the layer is assigned from this layer.
      */
-    async createMesh(texturePath: string | null, origin: OsbOrigin | null): Promise<Mesh2d>;
+    createMesh(texturePath: string | null, origin: OsbOrigin | null): Mesh2d;
     /**
      * Create a 2D mesh on the layer; the layer is assigned from this layer.
      *
@@ -579,7 +579,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D mesh on the layer; the layer is assigned from this layer.
      */
-    async createMesh(texturePath: string | null, origin: OsbOrigin | null, name: string | null): Promise<Mesh2d>;
+    createMesh(texturePath: string | null, origin: OsbOrigin | null, name: string | null): Mesh2d;
     /**
      * Create a 2D mesh on the layer; the layer is assigned from this layer.
      *
@@ -590,7 +590,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D mesh on the layer; the layer is assigned from this layer.
      */
-    async createMesh(texturePath: string | null, origin: OsbOrigin | null, name: string | null, options?: Omit<Layer2dMeshCreateOptions, 'texturePath' | 'origin' | 'name'>): Promise<Mesh2d>;
+    createMesh(texturePath: string | null, origin: OsbOrigin | null, name: string | null, options?: Omit<Layer2dMeshCreateOptions, 'texturePath' | 'origin' | 'name'>): Mesh2d;
     /**
      * Create a 2D mesh on the layer; the layer is assigned from this layer.
      *
@@ -598,7 +598,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D mesh on the layer; the layer is assigned from this layer.
      */
-    async createMesh(options: Layer2dMeshCreateOptions): Promise<Mesh2d>;
+    createMesh(options: Layer2dMeshCreateOptions): Mesh2d;
     /**
      * Create a 2D mesh on the layer; the layer is assigned from this layer.
      *
@@ -606,7 +606,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D mesh on the layer; the layer is assigned from this layer.
      */
-    async createMesh(...args: unknown[]): Promise<Mesh2d> {
+    createMesh(...args: unknown[]): Mesh2d {
         const options: Layer2dMeshCreateOptions =
             args.length === 1 && isLayer2dMeshCreateOptions(args[0])
             ? args[0]
@@ -623,7 +623,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createMesh: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).createMesh({ ...options, layer: this.value } as Parameters<Layer2dAPI['createMesh']>[0]);
+        const value = new Layer2dAPI(this.configuration).createMesh({ ...options, layer: this.value } as Parameters<Layer2dAPI['createMesh']>[0]);
         return this.createValueClient('Mesh2d', value) as Mesh2d;
     }
 
@@ -634,7 +634,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D sprite on the layer; the layer is assigned from this layer.
      */
-    async createSprite(texturePath: string): Promise<Sprite2d>;
+    createSprite(texturePath: string): Sprite2d;
     /**
      * Create a 2D sprite on the layer; the layer is assigned from this layer.
      *
@@ -643,7 +643,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D sprite on the layer; the layer is assigned from this layer.
      */
-    async createSprite(texturePath: string, origin: OsbOrigin | null): Promise<Sprite2d>;
+    createSprite(texturePath: string, origin: OsbOrigin | null): Sprite2d;
     /**
      * Create a 2D sprite on the layer; the layer is assigned from this layer.
      *
@@ -653,7 +653,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D sprite on the layer; the layer is assigned from this layer.
      */
-    async createSprite(texturePath: string, origin: OsbOrigin | null, name: string | null): Promise<Sprite2d>;
+    createSprite(texturePath: string, origin: OsbOrigin | null, name: string | null): Sprite2d;
     /**
      * Create a 2D sprite on the layer; the layer is assigned from this layer.
      *
@@ -664,7 +664,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D sprite on the layer; the layer is assigned from this layer.
      */
-    async createSprite(texturePath: string, origin: OsbOrigin | null, name: string | null, options?: Omit<Layer2dSpriteCreateOptions, 'texturePath' | 'origin' | 'name'>): Promise<Sprite2d>;
+    createSprite(texturePath: string, origin: OsbOrigin | null, name: string | null, options?: Omit<Layer2dSpriteCreateOptions, 'texturePath' | 'origin' | 'name'>): Sprite2d;
     /**
      * Create a 2D sprite on the layer; the layer is assigned from this layer.
      *
@@ -672,7 +672,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D sprite on the layer; the layer is assigned from this layer.
      */
-    async createSprite(options: Layer2dSpriteCreateOptions): Promise<Sprite2d>;
+    createSprite(options: Layer2dSpriteCreateOptions): Sprite2d;
     /**
      * Create a 2D sprite on the layer; the layer is assigned from this layer.
      *
@@ -680,7 +680,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D sprite on the layer; the layer is assigned from this layer.
      */
-    async createSprite(...args: unknown[]): Promise<Sprite2d> {
+    createSprite(...args: unknown[]): Sprite2d {
         const options: Layer2dSpriteCreateOptions =
             args.length === 1 && isLayer2dSpriteCreateOptions(args[0])
             ? args[0]
@@ -695,7 +695,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createSprite: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).createSprite({ ...options, layer: this.value } as Parameters<Layer2dAPI['createSprite']>[0]);
+        const value = new Layer2dAPI(this.configuration).createSprite({ ...options, layer: this.value } as Parameters<Layer2dAPI['createSprite']>[0]);
         return this.createValueClient('Sprite2d', value) as Sprite2d;
     }
 
@@ -706,7 +706,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(text: string): Promise<Node2d>;
+    createText(text: string): Node2d;
     /**
      * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      *
@@ -715,7 +715,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(text: string, position: Vector2): Promise<Node2d>;
+    createText(text: string, position: Vector2): Node2d;
     /**
      * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      *
@@ -725,7 +725,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(text: string, position: Vector2, unit: TextUnit): Promise<Node2d>;
+    createText(text: string, position: Vector2, unit: TextUnit): Node2d;
     /**
      * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      *
@@ -736,7 +736,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle): Promise<Node2d>;
+    createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle): Node2d;
     /**
      * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      *
@@ -748,7 +748,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle, options?: Omit<Layer2dTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Promise<Node2d>;
+    createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle, options?: Omit<Layer2dTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Node2d;
     /**
      * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      *
@@ -756,7 +756,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(options: Layer2dTextCreateOptions): Promise<Node2d>;
+    createText(options: Layer2dTextCreateOptions): Node2d;
     /**
      * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      *
@@ -764,7 +764,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(...args: unknown[]): Promise<Node2d> {
+    createText(...args: unknown[]): Node2d {
         const options: Layer2dTextCreateOptions =
             args.length === 1 && isLayer2dTextCreateOptions(args[0])
             ? args[0]
@@ -781,7 +781,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createText: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).createText({ ...options, layer: this.value } as Parameters<Layer2dAPI['createText']>[0]);
+        const value = new Layer2dAPI(this.configuration).createText({ ...options, layer: this.value } as Parameters<Layer2dAPI['createText']>[0]);
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -792,7 +792,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D triangle on the layer; the layer is assigned from this layer.
      */
-    async createTriangle(texturePath: string): Promise<Triangle2d>;
+    createTriangle(texturePath: string): Triangle2d;
     /**
      * Create a 2D triangle on the layer; the layer is assigned from this layer.
      *
@@ -801,7 +801,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D triangle on the layer; the layer is assigned from this layer.
      */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Triangle2d>;
+    createTriangle(texturePath: string, bitmapSize: number[] | null): Triangle2d;
     /**
      * Create a 2D triangle on the layer; the layer is assigned from this layer.
      *
@@ -811,7 +811,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D triangle on the layer; the layer is assigned from this layer.
      */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Triangle2d>;
+    createTriangle(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Triangle2d;
     /**
      * Create a 2D triangle on the layer; the layer is assigned from this layer.
      *
@@ -822,7 +822,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D triangle on the layer; the layer is assigned from this layer.
      */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Promise<Triangle2d>;
+    createTriangle(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Triangle2d;
     /**
      * Create a 2D triangle on the layer; the layer is assigned from this layer.
      *
@@ -830,7 +830,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D triangle on the layer; the layer is assigned from this layer.
      */
-    async createTriangle(options: Layer2dTriangleCreateOptions): Promise<Triangle2d>;
+    createTriangle(options: Layer2dTriangleCreateOptions): Triangle2d;
     /**
      * Create a 2D triangle on the layer; the layer is assigned from this layer.
      *
@@ -838,7 +838,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Create a 2D triangle on the layer; the layer is assigned from this layer.
      */
-    async createTriangle(...args: unknown[]): Promise<Triangle2d> {
+    createTriangle(...args: unknown[]): Triangle2d {
         const options: Layer2dTriangleCreateOptions =
             args.length === 1 && isLayer2dTriangleCreateOptions(args[0])
             ? args[0]
@@ -853,7 +853,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`createTriangle: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).createTriangle({ ...options, layer: this.value } as Parameters<Layer2dAPI['createTriangle']>[0]);
+        const value = new Layer2dAPI(this.configuration).createTriangle({ ...options, layer: this.value } as Parameters<Layer2dAPI['createTriangle']>[0]);
         return this.createValueClient('Triangle2d', value) as Triangle2d;
     }
 
@@ -862,7 +862,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D animation created on the layer by index or name.
      */
-    async getAnimation(): Promise<Animation2d>;
+    getAnimation(): Animation2d;
     /**
      * Look up a 2D animation created on the layer by index or name.
      *
@@ -870,7 +870,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D animation created on the layer by index or name.
      */
-    async getAnimation(index: number | null): Promise<Animation2d>;
+    getAnimation(index: number | null): Animation2d;
     /**
      * Look up a 2D animation created on the layer by index or name.
      *
@@ -879,7 +879,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D animation created on the layer by index or name.
      */
-    async getAnimation(index: number | null, options?: Omit<Layer2dObjectOptions, 'index'>): Promise<Animation2d>;
+    getAnimation(index: number | null, options?: Omit<Layer2dObjectOptions, 'index'>): Animation2d;
     /**
      * Look up a 2D animation created on the layer by index or name.
      *
@@ -887,7 +887,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D animation created on the layer by index or name.
      */
-    async getAnimation(options: Layer2dObjectOptions): Promise<Animation2d>;
+    getAnimation(options: Layer2dObjectOptions): Animation2d;
     /**
      * Look up a 2D animation created on the layer by index or name.
      *
@@ -895,7 +895,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D animation created on the layer by index or name.
      */
-    async getAnimation(...args: unknown[]): Promise<Animation2d> {
+    getAnimation(...args: unknown[]): Animation2d {
         const options: Layer2dObjectOptions =
             args.length === 1 && isLayer2dObjectOptions(args[0])
             ? args[0]
@@ -908,7 +908,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`getAnimation: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).getAnimation({ ...options, layer: this.value } as Parameters<Layer2dAPI['getAnimation']>[0]);
+        const value = new Layer2dAPI(this.configuration).getAnimation({ ...options, layer: this.value } as Parameters<Layer2dAPI['getAnimation']>[0]);
         return this.createValueClient('Animation2d', value) as Animation2d;
     }
 
@@ -917,7 +917,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D line created on the layer by index or name.
      */
-    async getLine(): Promise<Line2d>;
+    getLine(): Line2d;
     /**
      * Look up a 2D line created on the layer by index or name.
      *
@@ -925,7 +925,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D line created on the layer by index or name.
      */
-    async getLine(index: number | null): Promise<Line2d>;
+    getLine(index: number | null): Line2d;
     /**
      * Look up a 2D line created on the layer by index or name.
      *
@@ -934,7 +934,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D line created on the layer by index or name.
      */
-    async getLine(index: number | null, options?: Omit<Layer2dObjectOptions, 'index'>): Promise<Line2d>;
+    getLine(index: number | null, options?: Omit<Layer2dObjectOptions, 'index'>): Line2d;
     /**
      * Look up a 2D line created on the layer by index or name.
      *
@@ -942,7 +942,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D line created on the layer by index or name.
      */
-    async getLine(options: Layer2dObjectOptions): Promise<Line2d>;
+    getLine(options: Layer2dObjectOptions): Line2d;
     /**
      * Look up a 2D line created on the layer by index or name.
      *
@@ -950,7 +950,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D line created on the layer by index or name.
      */
-    async getLine(...args: unknown[]): Promise<Line2d> {
+    getLine(...args: unknown[]): Line2d {
         const options: Layer2dObjectOptions =
             args.length === 1 && isLayer2dObjectOptions(args[0])
             ? args[0]
@@ -963,7 +963,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`getLine: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).getLine({ ...options, layer: this.value } as Parameters<Layer2dAPI['getLine']>[0]);
+        const value = new Layer2dAPI(this.configuration).getLine({ ...options, layer: this.value } as Parameters<Layer2dAPI['getLine']>[0]);
         return this.createValueClient('Line2d', value) as Line2d;
     }
 
@@ -972,7 +972,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D mesh created on the layer by index or name.
      */
-    async getMesh(): Promise<Mesh2d>;
+    getMesh(): Mesh2d;
     /**
      * Look up a 2D mesh created on the layer by index or name.
      *
@@ -980,7 +980,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D mesh created on the layer by index or name.
      */
-    async getMesh(index: number | null): Promise<Mesh2d>;
+    getMesh(index: number | null): Mesh2d;
     /**
      * Look up a 2D mesh created on the layer by index or name.
      *
@@ -989,7 +989,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D mesh created on the layer by index or name.
      */
-    async getMesh(index: number | null, options?: Omit<Layer2dObjectOptions, 'index'>): Promise<Mesh2d>;
+    getMesh(index: number | null, options?: Omit<Layer2dObjectOptions, 'index'>): Mesh2d;
     /**
      * Look up a 2D mesh created on the layer by index or name.
      *
@@ -997,7 +997,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D mesh created on the layer by index or name.
      */
-    async getMesh(options: Layer2dObjectOptions): Promise<Mesh2d>;
+    getMesh(options: Layer2dObjectOptions): Mesh2d;
     /**
      * Look up a 2D mesh created on the layer by index or name.
      *
@@ -1005,7 +1005,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D mesh created on the layer by index or name.
      */
-    async getMesh(...args: unknown[]): Promise<Mesh2d> {
+    getMesh(...args: unknown[]): Mesh2d {
         const options: Layer2dObjectOptions =
             args.length === 1 && isLayer2dObjectOptions(args[0])
             ? args[0]
@@ -1018,7 +1018,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`getMesh: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).getMesh({ ...options, layer: this.value } as Parameters<Layer2dAPI['getMesh']>[0]);
+        const value = new Layer2dAPI(this.configuration).getMesh({ ...options, layer: this.value } as Parameters<Layer2dAPI['getMesh']>[0]);
         return this.createValueClient('Mesh2d', value) as Mesh2d;
     }
 
@@ -1027,7 +1027,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D sprite created on the layer by index or name.
      */
-    async getSprite(): Promise<Sprite2d>;
+    getSprite(): Sprite2d;
     /**
      * Look up a 2D sprite created on the layer by index or name.
      *
@@ -1035,7 +1035,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D sprite created on the layer by index or name.
      */
-    async getSprite(index: number | null): Promise<Sprite2d>;
+    getSprite(index: number | null): Sprite2d;
     /**
      * Look up a 2D sprite created on the layer by index or name.
      *
@@ -1044,7 +1044,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D sprite created on the layer by index or name.
      */
-    async getSprite(index: number | null, options?: Omit<Layer2dObjectOptions, 'index'>): Promise<Sprite2d>;
+    getSprite(index: number | null, options?: Omit<Layer2dObjectOptions, 'index'>): Sprite2d;
     /**
      * Look up a 2D sprite created on the layer by index or name.
      *
@@ -1052,7 +1052,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D sprite created on the layer by index or name.
      */
-    async getSprite(options: Layer2dObjectOptions): Promise<Sprite2d>;
+    getSprite(options: Layer2dObjectOptions): Sprite2d;
     /**
      * Look up a 2D sprite created on the layer by index or name.
      *
@@ -1060,7 +1060,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D sprite created on the layer by index or name.
      */
-    async getSprite(...args: unknown[]): Promise<Sprite2d> {
+    getSprite(...args: unknown[]): Sprite2d {
         const options: Layer2dObjectOptions =
             args.length === 1 && isLayer2dObjectOptions(args[0])
             ? args[0]
@@ -1073,7 +1073,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`getSprite: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).getSprite({ ...options, layer: this.value } as Parameters<Layer2dAPI['getSprite']>[0]);
+        const value = new Layer2dAPI(this.configuration).getSprite({ ...options, layer: this.value } as Parameters<Layer2dAPI['getSprite']>[0]);
         return this.createValueClient('Sprite2d', value) as Sprite2d;
     }
 
@@ -1082,7 +1082,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D triangle created on the layer by index or name.
      */
-    async getTriangle(): Promise<Triangle2d>;
+    getTriangle(): Triangle2d;
     /**
      * Look up a 2D triangle created on the layer by index or name.
      *
@@ -1090,7 +1090,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D triangle created on the layer by index or name.
      */
-    async getTriangle(index: number | null): Promise<Triangle2d>;
+    getTriangle(index: number | null): Triangle2d;
     /**
      * Look up a 2D triangle created on the layer by index or name.
      *
@@ -1099,7 +1099,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D triangle created on the layer by index or name.
      */
-    async getTriangle(index: number | null, options?: Omit<Layer2dObjectOptions, 'index'>): Promise<Triangle2d>;
+    getTriangle(index: number | null, options?: Omit<Layer2dObjectOptions, 'index'>): Triangle2d;
     /**
      * Look up a 2D triangle created on the layer by index or name.
      *
@@ -1107,7 +1107,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D triangle created on the layer by index or name.
      */
-    async getTriangle(options: Layer2dObjectOptions): Promise<Triangle2d>;
+    getTriangle(options: Layer2dObjectOptions): Triangle2d;
     /**
      * Look up a 2D triangle created on the layer by index or name.
      *
@@ -1115,7 +1115,7 @@ export abstract class Layer2d implements Disposable {
      *
      * @returns Look up a 2D triangle created on the layer by index or name.
      */
-    async getTriangle(...args: unknown[]): Promise<Triangle2d> {
+    getTriangle(...args: unknown[]): Triangle2d {
         const options: Layer2dObjectOptions =
             args.length === 1 && isLayer2dObjectOptions(args[0])
             ? args[0]
@@ -1128,7 +1128,7 @@ export abstract class Layer2d implements Disposable {
             : (() => {
                   throw new TypeError(`getTriangle: unsupported arguments`);
               })();
-        const value = await new Layer2dAPI(this.configuration).getTriangle({ ...options, layer: this.value } as Parameters<Layer2dAPI['getTriangle']>[0]);
+        const value = new Layer2dAPI(this.configuration).getTriangle({ ...options, layer: this.value } as Parameters<Layer2dAPI['getTriangle']>[0]);
         return this.createValueClient('Triangle2d', value) as Triangle2d;
     }
 }

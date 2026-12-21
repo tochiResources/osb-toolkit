@@ -10,7 +10,7 @@ export abstract class TimelineHelpers {
    * The timeline's total duration.
    */
 
-  static duration(tl: TimelineTree): Promise<number> {
+  static duration(tl: TimelineTree): number {
     return callHelper('timeline.durationOf', { timeline: tl });
   }
 
@@ -18,7 +18,7 @@ export abstract class TimelineHelpers {
    * The timeline's occupied `[start, end]` range, or `null`.
    */
 
-  static timeRange(tl: TimelineTree): Promise<{ start: number; end: number } | null> {
+  static timeRange(tl: TimelineTree): { start: number; end: number } | null {
     return callHelper('timeline.timeRangeOf', { timeline: tl });
   }
 
@@ -26,7 +26,7 @@ export abstract class TimelineHelpers {
    * Moves the timeline (and its children) in time.
    */
 
-  static shift(tl: TimelineTree, delta: number): Promise<TimelineTree> {
+  static shift(tl: TimelineTree, delta: number): TimelineTree {
     return callHelper('timeline.shiftTimeline', { timeline: tl, delta });
   }
 
@@ -34,7 +34,7 @@ export abstract class TimelineHelpers {
    * Scales the timeline (and its children) in time about `anchor`.
    */
 
-  static scale(tl: TimelineTree, factor: number, anchor: number = 0): Promise<TimelineTree> {
+  static scale(tl: TimelineTree, factor: number, anchor: number = 0): TimelineTree {
     return callHelper('timeline.scaleTimeline', { timeline: tl, factor, anchor });
   }
 
@@ -42,7 +42,7 @@ export abstract class TimelineHelpers {
    * Reverses the timeline (and its children) in time.
    */
 
-  static reverse(tl: TimelineTree, start: number = 0, end?: number): Promise<TimelineTree> {
+  static reverse(tl: TimelineTree, start: number = 0, end?: number): TimelineTree {
     return callHelper('timeline.reverseTimeline', { timeline: tl, start, end });
   }
 
@@ -54,7 +54,7 @@ export abstract class TimelineHelpers {
     tl: TimelineTree,
     count: number = 2,
     pingPong: boolean = false
-  ): Promise<TimelineTree> {
+  ): TimelineTree {
     return callHelper('timeline.repeatTimeline', { timeline: tl, count, pingPong });
   }
 
@@ -62,7 +62,7 @@ export abstract class TimelineHelpers {
    * Offsets each clip by `index * step`.
    */
 
-  static stagger(tl: TimelineTree, step: number): Promise<TimelineTree> {
+  static stagger(tl: TimelineTree, step: number): TimelineTree {
     return callHelper('timeline.staggerTimeline', { timeline: tl, step });
   }
 
@@ -70,7 +70,7 @@ export abstract class TimelineHelpers {
    * A sub-timeline over `[start, end]`, rebased to `0`.
    */
 
-  static slice(tl: TimelineTree, start: number, end?: number): Promise<TimelineTree> {
+  static slice(tl: TimelineTree, start: number, end?: number): TimelineTree {
     return callHelper('timeline.sliceTimeline', { timeline: tl, start, end });
   }
 
@@ -78,7 +78,7 @@ export abstract class TimelineHelpers {
    * Resolves the timeline tree to flat absolute-time clips.
    */
 
-  static flush(tl: TimelineTree): Promise<TimelineTree> {
+  static flush(tl: TimelineTree): TimelineTree {
     return callHelper('timeline.flushTimeline', { timeline: tl });
   }
 
@@ -86,7 +86,7 @@ export abstract class TimelineHelpers {
    * Overlays another timeline's clips and children.
    */
 
-  static merge(a: TimelineTree, b: TimelineTree): Promise<TimelineTree> {
+  static merge(a: TimelineTree, b: TimelineTree): TimelineTree {
     return callHelper('timeline.mergeTimelines', { timeline: a, other: b });
   }
 
@@ -94,7 +94,7 @@ export abstract class TimelineHelpers {
    * Adds a clip to the timeline.
    */
 
-  static add(tl: TimelineTree, channel: Channel2d, start: number = 0): Promise<TimelineTree> {
+  static add(tl: TimelineTree, channel: Channel2d, start: number = 0): TimelineTree {
     return callHelper('timeline.addToTimeline', { timeline: tl, channel, start });
   }
 
@@ -102,7 +102,7 @@ export abstract class TimelineHelpers {
    * Adds a nested child timeline (a group).
    */
 
-  static group(tl: TimelineTree, child: TimelineTree = { clips: [] }): Promise<TimelineTree> {
+  static group(tl: TimelineTree, child: TimelineTree = { clips: [] }): TimelineTree {
     return callHelper('timeline.addGroup', { timeline: tl, child });
   }
 
@@ -110,7 +110,7 @@ export abstract class TimelineHelpers {
    * Every clip in the tree, in the shared time coordinate.
    */
 
-  static allClips(tl: TimelineTree): Promise<TimelineClipItem[]> {
+  static allClips(tl: TimelineTree): TimelineClipItem[] {
     return callHelper('timeline.allClips', { timeline: tl });
   }
 
@@ -118,7 +118,7 @@ export abstract class TimelineHelpers {
    * The total clip count across the tree.
    */
 
-  static clipCount(tl: TimelineTree): Promise<number> {
+  static clipCount(tl: TimelineTree): number {
     return callHelper('timeline.clipCount', { timeline: tl });
   }
 }

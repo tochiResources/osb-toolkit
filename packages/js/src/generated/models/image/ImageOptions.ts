@@ -179,8 +179,9 @@ export interface ImageOptions {
     threshold?: number | null;
 }
 
+
 /**
- * Check if a given object implements the ImageOptions interface.
+ * Type guard that checks whether `value` matches `ImageOptions`.
  */
 export function instanceOfImageOptions(value: object): value is ImageOptions {
     return true;

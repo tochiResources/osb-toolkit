@@ -41,8 +41,9 @@ export interface GeneratorAssignMapsetRequest {
     timeline?: number | null;
 }
 
+
 /**
- * Check if a given object implements the GeneratorAssignMapsetRequest interface.
+ * Type guard that checks whether `value` matches `GeneratorAssignMapsetRequest`.
  */
 export function instanceOfGeneratorAssignMapsetRequest(value: object): value is GeneratorAssignMapsetRequest {
     if (!('mapset' in value) || value['mapset'] === undefined) return false;

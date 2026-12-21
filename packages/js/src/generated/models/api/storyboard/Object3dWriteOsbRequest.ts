@@ -44,8 +44,9 @@ export interface Object3dWriteOsbRequest {
     object?: Object3d | null;
 }
 
+
 /**
- * Check if a given object implements the Object3dWriteOsbRequest interface.
+ * Type guard that checks whether `value` matches `Object3dWriteOsbRequest`.
  */
 export function instanceOfObject3dWriteOsbRequest(value: object): value is Object3dWriteOsbRequest {
     return true;

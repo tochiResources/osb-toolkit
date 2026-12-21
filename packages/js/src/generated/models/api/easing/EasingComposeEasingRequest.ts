@@ -43,8 +43,9 @@ export interface EasingComposeEasingRequest {
 
 
 
+
 /**
- * Check if a given object implements the EasingComposeEasingRequest interface.
+ * Type guard that checks whether `value` matches `EasingComposeEasingRequest`.
  */
 export function instanceOfEasingComposeEasingRequest(value: object): value is EasingComposeEasingRequest {
     if (!('inner' in value) || value['inner'] === undefined) return false;

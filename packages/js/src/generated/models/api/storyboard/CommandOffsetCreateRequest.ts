@@ -37,8 +37,9 @@ export interface CommandOffsetCreateRequest {
     offset: number;
 }
 
+
 /**
- * Check if a given object implements the CommandOffsetCreateRequest interface.
+ * Type guard that checks whether `value` matches `CommandOffsetCreateRequest`.
  */
 export function instanceOfCommandOffsetCreateRequest(value: object): value is CommandOffsetCreateRequest {
     if (!('offset' in value) || value['offset'] === undefined) return false;

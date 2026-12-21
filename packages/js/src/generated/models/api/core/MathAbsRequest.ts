@@ -25,8 +25,9 @@ export interface MathAbsRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathAbsRequest interface.
+ * Type guard that checks whether `value` matches `MathAbsRequest`.
  */
 export function instanceOfMathAbsRequest(value: object): value is MathAbsRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

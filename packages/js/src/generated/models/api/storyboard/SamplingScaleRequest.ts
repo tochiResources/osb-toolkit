@@ -94,8 +94,9 @@ export interface SamplingScaleRequest {
 
 
 
+
 /**
- * Check if a given object implements the SamplingScaleRequest interface.
+ * Type guard that checks whether `value` matches `SamplingScaleRequest`.
  */
 export function instanceOfSamplingScaleRequest(value: object): value is SamplingScaleRequest {
     return true;

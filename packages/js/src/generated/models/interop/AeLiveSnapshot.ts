@@ -185,8 +185,9 @@ export interface AeLiveSnapshot {
     text?: Array<AeTextRow>;
 }
 
+
 /**
- * Check if a given object implements the AeLiveSnapshot interface.
+ * Type guard that checks whether `value` matches `AeLiveSnapshot`.
  */
 export function instanceOfAeLiveSnapshot(value: object): value is AeLiveSnapshot {
     return true;

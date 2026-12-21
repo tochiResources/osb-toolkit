@@ -32,7 +32,7 @@ export abstract class Command {
      *
      * @returns The command list aligned to the beat grid and value step
      */
-    static async alignCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static alignCommands(commands: StoryboardCommand[]): StoryboardCommand[];
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      *
@@ -41,7 +41,7 @@ export abstract class Command {
      *
      * @returns The command list aligned to the beat grid and value step
      */
-    static async alignCommands(commands: StoryboardCommand[], options?: Omit<CommandAlignCommandsOptions, 'commands'>): Promise<StoryboardCommand[]>;
+    static alignCommands(commands: StoryboardCommand[], options?: Omit<CommandAlignCommandsOptions, 'commands'>): StoryboardCommand[];
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      *
@@ -49,7 +49,7 @@ export abstract class Command {
      *
      * @returns The command list aligned to the beat grid and value step
      */
-    static async alignCommands(options: CommandAlignCommandsOptions): Promise<StoryboardCommand[]>;
+    static alignCommands(options: CommandAlignCommandsOptions): StoryboardCommand[];
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      *
@@ -57,7 +57,7 @@ export abstract class Command {
      *
      * @returns The command list aligned to the beat grid and value step
      */
-    static async alignCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static alignCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandAlignCommandsOptions =
             args.length === 1 && isCommandAlignCommandsOptions(args[0])
             ? args[0]
@@ -68,7 +68,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`alignCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).alignCommands(options)).value;
+        return new CommandAPI(this.configuration).alignCommands(options).value;
     }
 
     /**
@@ -83,7 +83,7 @@ export abstract class Command {
      *
      * @returns The command list re-eased with the cubic-bezier curve
      */
-    static async applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, y1: number, x2: number, y2: number): Promise<StoryboardCommand[]>;
+    static applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, y1: number, x2: number, y2: number): StoryboardCommand[];
     /**
      * Re-ease command spans using a cubic-bezier control curve.
      *
@@ -97,7 +97,7 @@ export abstract class Command {
      *
      * @returns The command list re-eased with the cubic-bezier curve
      */
-    static async applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, y1: number, x2: number, y2: number, options?: Omit<CommandApplyBezierOptions, 'commands' | 'kind' | 'x1' | 'y1' | 'x2' | 'y2'>): Promise<StoryboardCommand[]>;
+    static applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, y1: number, x2: number, y2: number, options?: Omit<CommandApplyBezierOptions, 'commands' | 'kind' | 'x1' | 'y1' | 'x2' | 'y2'>): StoryboardCommand[];
     /**
      * Re-ease command spans using a cubic-bezier control curve.
      *
@@ -105,7 +105,7 @@ export abstract class Command {
      *
      * @returns The command list re-eased with the cubic-bezier curve
      */
-    static async applyBezier(options: CommandApplyBezierOptions): Promise<StoryboardCommand[]>;
+    static applyBezier(options: CommandApplyBezierOptions): StoryboardCommand[];
     /**
      * Re-ease command spans using a cubic-bezier control curve.
      *
@@ -113,7 +113,7 @@ export abstract class Command {
      *
      * @returns The command list re-eased with the cubic-bezier curve
      */
-    static async applyBezier(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static applyBezier(...args: unknown[]): StoryboardCommand[] {
         const options: CommandApplyBezierOptions =
             args.length === 1 && isCommandApplyBezierOptions(args[0])
             ? args[0]
@@ -124,7 +124,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`applyBezier: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).applyBezier(options)).value;
+        return new CommandAPI(this.configuration).applyBezier(options).value;
     }
 
     /**
@@ -136,7 +136,7 @@ export abstract class Command {
      *
      * @returns The command list re-eased across the requested spans
      */
-    static async applyEasing(commands: StoryboardCommand[], kind: StoryboardCommandKind, easing: CommandEasing): Promise<StoryboardCommand[]>;
+    static applyEasing(commands: StoryboardCommand[], kind: StoryboardCommandKind, easing: CommandEasing): StoryboardCommand[];
     /**
      * Re-ease command spans using the requested easing function.
      *
@@ -147,7 +147,7 @@ export abstract class Command {
      *
      * @returns The command list re-eased across the requested spans
      */
-    static async applyEasing(commands: StoryboardCommand[], kind: StoryboardCommandKind, easing: CommandEasing, options?: Omit<CommandApplyEasingOptions, 'commands' | 'kind' | 'easing'>): Promise<StoryboardCommand[]>;
+    static applyEasing(commands: StoryboardCommand[], kind: StoryboardCommandKind, easing: CommandEasing, options?: Omit<CommandApplyEasingOptions, 'commands' | 'kind' | 'easing'>): StoryboardCommand[];
     /**
      * Re-ease command spans using the requested easing function.
      *
@@ -155,7 +155,7 @@ export abstract class Command {
      *
      * @returns The command list re-eased across the requested spans
      */
-    static async applyEasing(options: CommandApplyEasingOptions): Promise<StoryboardCommand[]>;
+    static applyEasing(options: CommandApplyEasingOptions): StoryboardCommand[];
     /**
      * Re-ease command spans using the requested easing function.
      *
@@ -163,7 +163,7 @@ export abstract class Command {
      *
      * @returns The command list re-eased across the requested spans
      */
-    static async applyEasing(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static applyEasing(...args: unknown[]): StoryboardCommand[] {
         const options: CommandApplyEasingOptions =
             args.length === 1 && isCommandApplyEasingOptions(args[0])
             ? args[0]
@@ -174,7 +174,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`applyEasing: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).applyEasing(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['applyEasing']>[0])).value;
+        return new CommandAPI(this.configuration).applyEasing(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['applyEasing']>[0]).value;
     }
 
     /**
@@ -184,7 +184,7 @@ export abstract class Command {
      *
      * @returns The transformed command list
      */
-    static async call(name: string): Promise<StoryboardCommand[]>;
+    static call(name: string): StoryboardCommand[];
     /**
      * Dispatch a raw storyboard command helper by name.
      *
@@ -193,7 +193,7 @@ export abstract class Command {
      *
      * @returns The transformed command list
      */
-    static async call(name: string, input: unknown): Promise<StoryboardCommand[]>;
+    static call(name: string, input: unknown): StoryboardCommand[];
     /**
      * Dispatch a raw storyboard command helper by name.
      *
@@ -201,7 +201,7 @@ export abstract class Command {
      *
      * @returns The transformed command list
      */
-    static async call(options: HelperOptions): Promise<StoryboardCommand[]>;
+    static call(options: HelperOptions): StoryboardCommand[];
     /**
      * Dispatch a raw storyboard command helper by name.
      *
@@ -209,7 +209,7 @@ export abstract class Command {
      *
      * @returns The transformed command list
      */
-    static async call(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static call(...args: unknown[]): StoryboardCommand[] {
         const options: HelperOptions =
             args.length === 1 && isHelperOptions(args[0])
             ? args[0]
@@ -220,7 +220,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).call(options)).value;
+        return new CommandAPI(this.configuration).call(options).value;
     }
 
     /**
@@ -231,7 +231,7 @@ export abstract class Command {
      *
      * @returns The new `anchor` command
      */
-    static async createAnchor(time: number, anchor: Vector2): Promise<StoryboardCommand>;
+    static createAnchor(time: number, anchor: Vector2): StoryboardCommand;
     /**
      * Build an `anchor` command from start and end anchor offsets.
      *
@@ -242,7 +242,7 @@ export abstract class Command {
      *
      * @returns The new `anchor` command
      */
-    static async createAnchor(startTime: number, endTime: number | null, startAnchor: Vector2, endAnchor: Vector2 | null): Promise<StoryboardCommand>;
+    static createAnchor(startTime: number, endTime: number | null, startAnchor: Vector2, endAnchor: Vector2 | null): StoryboardCommand;
     /**
      * Build an `anchor` command from start and end anchor offsets.
      *
@@ -254,7 +254,7 @@ export abstract class Command {
      *
      * @returns The new `anchor` command
      */
-    static async createAnchor(easing: CommandEasing, startTime: number, endTime: number | null, startAnchor: Vector2, endAnchor: Vector2 | null): Promise<StoryboardCommand>;
+    static createAnchor(easing: CommandEasing, startTime: number, endTime: number | null, startAnchor: Vector2, endAnchor: Vector2 | null): StoryboardCommand;
     /**
      * Build an `anchor` command from start and end anchor offsets.
      *
@@ -262,7 +262,7 @@ export abstract class Command {
      *
      * @returns The new `anchor` command
      */
-    static async createAnchor(options: CommandVectorCreateOptions): Promise<StoryboardCommand>;
+    static createAnchor(options: CommandVectorCreateOptions): StoryboardCommand;
     /**
      * Build an `anchor` command from start and end anchor offsets.
      *
@@ -270,7 +270,7 @@ export abstract class Command {
      *
      * @returns The new `anchor` command
      */
-    static async createAnchor(...args: unknown[]): Promise<StoryboardCommand> {
+    static createAnchor(...args: unknown[]): StoryboardCommand {
         const options: CommandVectorCreateOptions =
             args.length === 1 && isCommandVectorCreateOptions(args[0])
             ? args[0]
@@ -294,7 +294,7 @@ export abstract class Command {
      *
      * @returns The new `color` command
      */
-    static async createColor(time: number, color: Color4): Promise<StoryboardCommand>;
+    static createColor(time: number, color: Color4): StoryboardCommand;
     /**
      * Build a `color` command from start and end RGB colors.
      *
@@ -305,7 +305,7 @@ export abstract class Command {
      *
      * @returns The new `color` command
      */
-    static async createColor(startTime: number, endTime: number | null, startColor: Color4, endColor: Color4 | null): Promise<StoryboardCommand>;
+    static createColor(startTime: number, endTime: number | null, startColor: Color4, endColor: Color4 | null): StoryboardCommand;
     /**
      * Build a `color` command from start and end RGB colors.
      *
@@ -317,7 +317,7 @@ export abstract class Command {
      *
      * @returns The new `color` command
      */
-    static async createColor(easing: CommandEasing, startTime: number, endTime: number | null, startColor: Color4, endColor: Color4 | null): Promise<StoryboardCommand>;
+    static createColor(easing: CommandEasing, startTime: number, endTime: number | null, startColor: Color4, endColor: Color4 | null): StoryboardCommand;
     /**
      * Build a `color` command from start and end RGB colors.
      *
@@ -325,7 +325,7 @@ export abstract class Command {
      *
      * @returns The new `color` command
      */
-    static async createColor(options: CommandColorCreateOptions): Promise<StoryboardCommand>;
+    static createColor(options: CommandColorCreateOptions): StoryboardCommand;
     /**
      * Build a `color` command from start and end RGB colors.
      *
@@ -333,7 +333,7 @@ export abstract class Command {
      *
      * @returns The new `color` command
      */
-    static async createColor(...args: unknown[]): Promise<StoryboardCommand> {
+    static createColor(...args: unknown[]): StoryboardCommand {
         const options: CommandColorCreateOptions =
             args.length === 1 && isCommandColorCreateOptions(args[0])
             ? args[0]
@@ -357,7 +357,7 @@ export abstract class Command {
      *
      * @returns The new `colorHsb` command
      */
-    static async createColorHsb(time: number, color: Color4): Promise<StoryboardCommand>;
+    static createColorHsb(time: number, color: Color4): StoryboardCommand;
     /**
      * Build a `colorHsb` command from start and end HSB colors.
      *
@@ -368,7 +368,7 @@ export abstract class Command {
      *
      * @returns The new `colorHsb` command
      */
-    static async createColorHsb(startTime: number, endTime: number | null, startColor: Color4, endColor: Color4 | null): Promise<StoryboardCommand>;
+    static createColorHsb(startTime: number, endTime: number | null, startColor: Color4, endColor: Color4 | null): StoryboardCommand;
     /**
      * Build a `colorHsb` command from start and end HSB colors.
      *
@@ -380,7 +380,7 @@ export abstract class Command {
      *
      * @returns The new `colorHsb` command
      */
-    static async createColorHsb(easing: CommandEasing, startTime: number, endTime: number | null, startColor: Color4, endColor: Color4 | null): Promise<StoryboardCommand>;
+    static createColorHsb(easing: CommandEasing, startTime: number, endTime: number | null, startColor: Color4, endColor: Color4 | null): StoryboardCommand;
     /**
      * Build a `colorHsb` command from start and end HSB colors.
      *
@@ -388,7 +388,7 @@ export abstract class Command {
      *
      * @returns The new `colorHsb` command
      */
-    static async createColorHsb(options: CommandColorCreateOptions): Promise<StoryboardCommand>;
+    static createColorHsb(options: CommandColorCreateOptions): StoryboardCommand;
     /**
      * Build a `colorHsb` command from start and end HSB colors.
      *
@@ -396,7 +396,7 @@ export abstract class Command {
      *
      * @returns The new `colorHsb` command
      */
-    static async createColorHsb(...args: unknown[]): Promise<StoryboardCommand> {
+    static createColorHsb(...args: unknown[]): StoryboardCommand {
         const options: CommandColorCreateOptions =
             args.length === 1 && isCommandColorCreateOptions(args[0])
             ? args[0]
@@ -421,7 +421,7 @@ export abstract class Command {
      *
      * @returns The new command
      */
-    static async createCommand(kind: StoryboardCommandKind, time: number, value: CommandValue): Promise<StoryboardCommand>;
+    static createCommand(kind: StoryboardCommandKind, time: number, value: CommandValue): StoryboardCommand;
     /**
      * Build a storyboard command of any kind from typed start and end values.
      *
@@ -433,7 +433,7 @@ export abstract class Command {
      *
      * @returns The new command
      */
-    static async createCommand(kind: StoryboardCommandKind, startTime: number, endTime: number | null, startValue: CommandValue, endValue: CommandValue | null): Promise<StoryboardCommand>;
+    static createCommand(kind: StoryboardCommandKind, startTime: number, endTime: number | null, startValue: CommandValue, endValue: CommandValue | null): StoryboardCommand;
     /**
      * Build a storyboard command of any kind from typed start and end values.
      *
@@ -446,7 +446,7 @@ export abstract class Command {
      *
      * @returns The new command
      */
-    static async createCommand(kind: StoryboardCommandKind, easing: CommandEasing, startTime: number, endTime: number | null, startValue: CommandValue, endValue: CommandValue | null): Promise<StoryboardCommand>;
+    static createCommand(kind: StoryboardCommandKind, easing: CommandEasing, startTime: number, endTime: number | null, startValue: CommandValue, endValue: CommandValue | null): StoryboardCommand;
     /**
      * Build a storyboard command of any kind from typed start and end values.
      *
@@ -454,7 +454,7 @@ export abstract class Command {
      *
      * @returns The new command
      */
-    static async createCommand(options: CommandCreateOptions): Promise<StoryboardCommand>;
+    static createCommand(options: CommandCreateOptions): StoryboardCommand;
     /**
      * Build a storyboard command of any kind from typed start and end values.
      *
@@ -462,7 +462,7 @@ export abstract class Command {
      *
      * @returns The new command
      */
-    static async createCommand(...args: unknown[]): Promise<StoryboardCommand> {
+    static createCommand(...args: unknown[]): StoryboardCommand {
         const options: CommandCreateOptions =
             args.length === 1 && isCommandCreateOptions(args[0])
             ? args[0]
@@ -486,7 +486,7 @@ export abstract class Command {
      *
      * @returns The new `fade` command
      */
-    static async createFade(time: number, fade: number): Promise<StoryboardCommand>;
+    static createFade(time: number, fade: number): StoryboardCommand;
     /**
      * Build a `fade` command from start and end opacities.
      *
@@ -497,7 +497,7 @@ export abstract class Command {
      *
      * @returns The new `fade` command
      */
-    static async createFade(startTime: number, endTime: number | null, startFade: number, endFade: number | null): Promise<StoryboardCommand>;
+    static createFade(startTime: number, endTime: number | null, startFade: number, endFade: number | null): StoryboardCommand;
     /**
      * Build a `fade` command from start and end opacities.
      *
@@ -509,7 +509,7 @@ export abstract class Command {
      *
      * @returns The new `fade` command
      */
-    static async createFade(easing: CommandEasing, startTime: number, endTime: number | null, startFade: number, endFade: number | null): Promise<StoryboardCommand>;
+    static createFade(easing: CommandEasing, startTime: number, endTime: number | null, startFade: number, endFade: number | null): StoryboardCommand;
     /**
      * Build a `fade` command from start and end opacities.
      *
@@ -517,7 +517,7 @@ export abstract class Command {
      *
      * @returns The new `fade` command
      */
-    static async createFade(options: CommandScalarCreateOptions): Promise<StoryboardCommand>;
+    static createFade(options: CommandScalarCreateOptions): StoryboardCommand;
     /**
      * Build a `fade` command from start and end opacities.
      *
@@ -525,7 +525,7 @@ export abstract class Command {
      *
      * @returns The new `fade` command
      */
-    static async createFade(...args: unknown[]): Promise<StoryboardCommand> {
+    static createFade(...args: unknown[]): StoryboardCommand {
         const options: CommandScalarCreateOptions =
             args.length === 1 && isCommandScalarCreateOptions(args[0])
             ? args[0]
@@ -549,7 +549,7 @@ export abstract class Command {
      *
      * @returns The new `move` command
      */
-    static async createMove(time: number, position: Vector2): Promise<StoryboardCommand>;
+    static createMove(time: number, position: Vector2): StoryboardCommand;
     /**
      * Build a `move` command from start and end positions.
      *
@@ -560,7 +560,7 @@ export abstract class Command {
      *
      * @returns The new `move` command
      */
-    static async createMove(startTime: number, endTime: number | null, startPosition: Vector2, endPosition: Vector2 | null): Promise<StoryboardCommand>;
+    static createMove(startTime: number, endTime: number | null, startPosition: Vector2, endPosition: Vector2 | null): StoryboardCommand;
     /**
      * Build a `move` command from start and end positions.
      *
@@ -572,7 +572,7 @@ export abstract class Command {
      *
      * @returns The new `move` command
      */
-    static async createMove(easing: CommandEasing, startTime: number, endTime: number | null, startPosition: Vector2, endPosition: Vector2 | null): Promise<StoryboardCommand>;
+    static createMove(easing: CommandEasing, startTime: number, endTime: number | null, startPosition: Vector2, endPosition: Vector2 | null): StoryboardCommand;
     /**
      * Build a `move` command from start and end positions.
      *
@@ -580,7 +580,7 @@ export abstract class Command {
      *
      * @returns The new `move` command
      */
-    static async createMove(options: CommandVectorCreateOptions): Promise<StoryboardCommand>;
+    static createMove(options: CommandVectorCreateOptions): StoryboardCommand;
     /**
      * Build a `move` command from start and end positions.
      *
@@ -588,7 +588,7 @@ export abstract class Command {
      *
      * @returns The new `move` command
      */
-    static async createMove(...args: unknown[]): Promise<StoryboardCommand> {
+    static createMove(...args: unknown[]): StoryboardCommand {
         const options: CommandVectorCreateOptions =
             args.length === 1 && isCommandVectorCreateOptions(args[0])
             ? args[0]
@@ -612,7 +612,7 @@ export abstract class Command {
      *
      * @returns The new `moveX` command
      */
-    static async createMoveX(time: number, x: number): Promise<StoryboardCommand>;
+    static createMoveX(time: number, x: number): StoryboardCommand;
     /**
      * Build a `moveX` command from start and end X positions.
      *
@@ -623,7 +623,7 @@ export abstract class Command {
      *
      * @returns The new `moveX` command
      */
-    static async createMoveX(startTime: number, endTime: number | null, startX: number, endX: number | null): Promise<StoryboardCommand>;
+    static createMoveX(startTime: number, endTime: number | null, startX: number, endX: number | null): StoryboardCommand;
     /**
      * Build a `moveX` command from start and end X positions.
      *
@@ -635,7 +635,7 @@ export abstract class Command {
      *
      * @returns The new `moveX` command
      */
-    static async createMoveX(easing: CommandEasing, startTime: number, endTime: number | null, startX: number, endX: number | null): Promise<StoryboardCommand>;
+    static createMoveX(easing: CommandEasing, startTime: number, endTime: number | null, startX: number, endX: number | null): StoryboardCommand;
     /**
      * Build a `moveX` command from start and end X positions.
      *
@@ -643,7 +643,7 @@ export abstract class Command {
      *
      * @returns The new `moveX` command
      */
-    static async createMoveX(options: CommandScalarCreateOptions): Promise<StoryboardCommand>;
+    static createMoveX(options: CommandScalarCreateOptions): StoryboardCommand;
     /**
      * Build a `moveX` command from start and end X positions.
      *
@@ -651,7 +651,7 @@ export abstract class Command {
      *
      * @returns The new `moveX` command
      */
-    static async createMoveX(...args: unknown[]): Promise<StoryboardCommand> {
+    static createMoveX(...args: unknown[]): StoryboardCommand {
         const options: CommandScalarCreateOptions =
             args.length === 1 && isCommandScalarCreateOptions(args[0])
             ? args[0]
@@ -675,7 +675,7 @@ export abstract class Command {
      *
      * @returns The new `moveY` command
      */
-    static async createMoveY(time: number, y: number): Promise<StoryboardCommand>;
+    static createMoveY(time: number, y: number): StoryboardCommand;
     /**
      * Build a `moveY` command from start and end Y positions.
      *
@@ -686,7 +686,7 @@ export abstract class Command {
      *
      * @returns The new `moveY` command
      */
-    static async createMoveY(startTime: number, endTime: number | null, startY: number, endY: number | null): Promise<StoryboardCommand>;
+    static createMoveY(startTime: number, endTime: number | null, startY: number, endY: number | null): StoryboardCommand;
     /**
      * Build a `moveY` command from start and end Y positions.
      *
@@ -698,7 +698,7 @@ export abstract class Command {
      *
      * @returns The new `moveY` command
      */
-    static async createMoveY(easing: CommandEasing, startTime: number, endTime: number | null, startY: number, endY: number | null): Promise<StoryboardCommand>;
+    static createMoveY(easing: CommandEasing, startTime: number, endTime: number | null, startY: number, endY: number | null): StoryboardCommand;
     /**
      * Build a `moveY` command from start and end Y positions.
      *
@@ -706,7 +706,7 @@ export abstract class Command {
      *
      * @returns The new `moveY` command
      */
-    static async createMoveY(options: CommandScalarCreateOptions): Promise<StoryboardCommand>;
+    static createMoveY(options: CommandScalarCreateOptions): StoryboardCommand;
     /**
      * Build a `moveY` command from start and end Y positions.
      *
@@ -714,7 +714,7 @@ export abstract class Command {
      *
      * @returns The new `moveY` command
      */
-    static async createMoveY(...args: unknown[]): Promise<StoryboardCommand> {
+    static createMoveY(...args: unknown[]): StoryboardCommand {
         const options: CommandScalarCreateOptions =
             args.length === 1 && isCommandScalarCreateOptions(args[0])
             ? args[0]
@@ -738,7 +738,7 @@ export abstract class Command {
      *
      * @returns The new parameter command
      */
-    static async createParameter(time: number, parameter: ParameterType): Promise<StoryboardCommand>;
+    static createParameter(time: number, parameter: ParameterType): StoryboardCommand;
     /**
      * Build a `parameter` command (additive, flipH or flipV) over a time range.
      *
@@ -748,7 +748,7 @@ export abstract class Command {
      *
      * @returns The new parameter command
      */
-    static async createParameter(startTime: number, endTime: number | null, parameter: ParameterType): Promise<StoryboardCommand>;
+    static createParameter(startTime: number, endTime: number | null, parameter: ParameterType): StoryboardCommand;
     /**
      * Build a `parameter` command (additive, flipH or flipV) over a time range.
      *
@@ -759,7 +759,7 @@ export abstract class Command {
      *
      * @returns The new parameter command
      */
-    static async createParameter(easing: CommandEasing, startTime: number, endTime: number | null, parameter: ParameterType): Promise<StoryboardCommand>;
+    static createParameter(easing: CommandEasing, startTime: number, endTime: number | null, parameter: ParameterType): StoryboardCommand;
     /**
      * Build a `parameter` command (additive, flipH or flipV) over a time range.
      *
@@ -767,7 +767,7 @@ export abstract class Command {
      *
      * @returns The new parameter command
      */
-    static async createParameter(options: CommandParameterCreateOptions): Promise<StoryboardCommand>;
+    static createParameter(options: CommandParameterCreateOptions): StoryboardCommand;
     /**
      * Build a `parameter` command (additive, flipH or flipV) over a time range.
      *
@@ -775,7 +775,7 @@ export abstract class Command {
      *
      * @returns The new parameter command
      */
-    static async createParameter(...args: unknown[]): Promise<StoryboardCommand> {
+    static createParameter(...args: unknown[]): StoryboardCommand {
         const options: CommandParameterCreateOptions =
             args.length === 1 && isCommandParameterCreateOptions(args[0])
             ? args[0]
@@ -799,7 +799,7 @@ export abstract class Command {
      *
      * @returns The new `rotate` command
      */
-    static async createRotate(time: number, rotation: number): Promise<StoryboardCommand>;
+    static createRotate(time: number, rotation: number): StoryboardCommand;
     /**
      * Build a `rotate` command from start and end rotations in radians.
      *
@@ -810,7 +810,7 @@ export abstract class Command {
      *
      * @returns The new `rotate` command
      */
-    static async createRotate(startTime: number, endTime: number | null, startRotation: number, endRotation: number | null): Promise<StoryboardCommand>;
+    static createRotate(startTime: number, endTime: number | null, startRotation: number, endRotation: number | null): StoryboardCommand;
     /**
      * Build a `rotate` command from start and end rotations in radians.
      *
@@ -822,7 +822,7 @@ export abstract class Command {
      *
      * @returns The new `rotate` command
      */
-    static async createRotate(easing: CommandEasing, startTime: number, endTime: number | null, startRotation: number, endRotation: number | null): Promise<StoryboardCommand>;
+    static createRotate(easing: CommandEasing, startTime: number, endTime: number | null, startRotation: number, endRotation: number | null): StoryboardCommand;
     /**
      * Build a `rotate` command from start and end rotations in radians.
      *
@@ -830,7 +830,7 @@ export abstract class Command {
      *
      * @returns The new `rotate` command
      */
-    static async createRotate(options: CommandScalarCreateOptions): Promise<StoryboardCommand>;
+    static createRotate(options: CommandScalarCreateOptions): StoryboardCommand;
     /**
      * Build a `rotate` command from start and end rotations in radians.
      *
@@ -838,7 +838,7 @@ export abstract class Command {
      *
      * @returns The new `rotate` command
      */
-    static async createRotate(...args: unknown[]): Promise<StoryboardCommand> {
+    static createRotate(...args: unknown[]): StoryboardCommand {
         const options: CommandScalarCreateOptions =
             args.length === 1 && isCommandScalarCreateOptions(args[0])
             ? args[0]
@@ -862,7 +862,7 @@ export abstract class Command {
      *
      * @returns The new `scale` command
      */
-    static async createScale(time: number, scale: number): Promise<StoryboardCommand>;
+    static createScale(time: number, scale: number): StoryboardCommand;
     /**
      * Build a uniform `scale` command from start and end scales.
      *
@@ -873,7 +873,7 @@ export abstract class Command {
      *
      * @returns The new `scale` command
      */
-    static async createScale(startTime: number, endTime: number | null, startScale: number, endScale: number | null): Promise<StoryboardCommand>;
+    static createScale(startTime: number, endTime: number | null, startScale: number, endScale: number | null): StoryboardCommand;
     /**
      * Build a uniform `scale` command from start and end scales.
      *
@@ -885,7 +885,7 @@ export abstract class Command {
      *
      * @returns The new `scale` command
      */
-    static async createScale(easing: CommandEasing, startTime: number, endTime: number | null, startScale: number, endScale: number | null): Promise<StoryboardCommand>;
+    static createScale(easing: CommandEasing, startTime: number, endTime: number | null, startScale: number, endScale: number | null): StoryboardCommand;
     /**
      * Build a uniform `scale` command from start and end scales.
      *
@@ -893,7 +893,7 @@ export abstract class Command {
      *
      * @returns The new `scale` command
      */
-    static async createScale(options: CommandScalarCreateOptions): Promise<StoryboardCommand>;
+    static createScale(options: CommandScalarCreateOptions): StoryboardCommand;
     /**
      * Build a uniform `scale` command from start and end scales.
      *
@@ -901,7 +901,7 @@ export abstract class Command {
      *
      * @returns The new `scale` command
      */
-    static async createScale(...args: unknown[]): Promise<StoryboardCommand> {
+    static createScale(...args: unknown[]): StoryboardCommand {
         const options: CommandScalarCreateOptions =
             args.length === 1 && isCommandScalarCreateOptions(args[0])
             ? args[0]
@@ -925,7 +925,7 @@ export abstract class Command {
      *
      * @returns The new `scaleVec` command
      */
-    static async createScaleVec(time: number, scale: Vector2): Promise<StoryboardCommand>;
+    static createScaleVec(time: number, scale: Vector2): StoryboardCommand;
     /**
      * Build a `scaleVec` command from start and end per-axis scales.
      *
@@ -936,7 +936,7 @@ export abstract class Command {
      *
      * @returns The new `scaleVec` command
      */
-    static async createScaleVec(startTime: number, endTime: number | null, startScale: Vector2, endScale: Vector2 | null): Promise<StoryboardCommand>;
+    static createScaleVec(startTime: number, endTime: number | null, startScale: Vector2, endScale: Vector2 | null): StoryboardCommand;
     /**
      * Build a `scaleVec` command from start and end per-axis scales.
      *
@@ -948,7 +948,7 @@ export abstract class Command {
      *
      * @returns The new `scaleVec` command
      */
-    static async createScaleVec(easing: CommandEasing, startTime: number, endTime: number | null, startScale: Vector2, endScale: Vector2 | null): Promise<StoryboardCommand>;
+    static createScaleVec(easing: CommandEasing, startTime: number, endTime: number | null, startScale: Vector2, endScale: Vector2 | null): StoryboardCommand;
     /**
      * Build a `scaleVec` command from start and end per-axis scales.
      *
@@ -956,7 +956,7 @@ export abstract class Command {
      *
      * @returns The new `scaleVec` command
      */
-    static async createScaleVec(options: CommandVectorCreateOptions): Promise<StoryboardCommand>;
+    static createScaleVec(options: CommandVectorCreateOptions): StoryboardCommand;
     /**
      * Build a `scaleVec` command from start and end per-axis scales.
      *
@@ -964,7 +964,7 @@ export abstract class Command {
      *
      * @returns The new `scaleVec` command
      */
-    static async createScaleVec(...args: unknown[]): Promise<StoryboardCommand> {
+    static createScaleVec(...args: unknown[]): StoryboardCommand {
         const options: CommandVectorCreateOptions =
             args.length === 1 && isCommandVectorCreateOptions(args[0])
             ? args[0]
@@ -987,7 +987,7 @@ export abstract class Command {
      *
      * @returns The command list with duplicated copies appended
      */
-    static async duplicateCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static duplicateCommands(commands: StoryboardCommand[]): StoryboardCommand[];
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
@@ -996,7 +996,7 @@ export abstract class Command {
      *
      * @returns The command list with duplicated copies appended
      */
-    static async duplicateCommands(commands: StoryboardCommand[], options?: Omit<CommandDuplicateCommandsOptions, 'commands'>): Promise<StoryboardCommand[]>;
+    static duplicateCommands(commands: StoryboardCommand[], options?: Omit<CommandDuplicateCommandsOptions, 'commands'>): StoryboardCommand[];
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
@@ -1004,7 +1004,7 @@ export abstract class Command {
      *
      * @returns The command list with duplicated copies appended
      */
-    static async duplicateCommands(options: CommandDuplicateCommandsOptions): Promise<StoryboardCommand[]>;
+    static duplicateCommands(options: CommandDuplicateCommandsOptions): StoryboardCommand[];
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
@@ -1012,7 +1012,7 @@ export abstract class Command {
      *
      * @returns The command list with duplicated copies appended
      */
-    static async duplicateCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static duplicateCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandDuplicateCommandsOptions =
             args.length === 1 && isCommandDuplicateCommandsOptions(args[0])
             ? args[0]
@@ -1023,7 +1023,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`duplicateCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).duplicateCommands(options)).value;
+        return new CommandAPI(this.configuration).duplicateCommands(options).value;
     }
 
     /**
@@ -1033,7 +1033,7 @@ export abstract class Command {
      *
      * @returns The command list after filtering matches
      */
-    static async filterCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static filterCommands(commands: StoryboardCommand[]): StoryboardCommand[];
     /**
      * Keep only commands matching the kind or time range.
      *
@@ -1042,7 +1042,7 @@ export abstract class Command {
      *
      * @returns The command list after filtering matches
      */
-    static async filterCommands(commands: StoryboardCommand[], options?: Omit<CommandFilterCommandsOptions, 'commands'>): Promise<StoryboardCommand[]>;
+    static filterCommands(commands: StoryboardCommand[], options?: Omit<CommandFilterCommandsOptions, 'commands'>): StoryboardCommand[];
     /**
      * Keep only commands matching the kind or time range.
      *
@@ -1050,7 +1050,7 @@ export abstract class Command {
      *
      * @returns The command list after filtering matches
      */
-    static async filterCommands(options: CommandFilterCommandsOptions): Promise<StoryboardCommand[]>;
+    static filterCommands(options: CommandFilterCommandsOptions): StoryboardCommand[];
     /**
      * Keep only commands matching the kind or time range.
      *
@@ -1058,7 +1058,7 @@ export abstract class Command {
      *
      * @returns The command list after filtering matches
      */
-    static async filterCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static filterCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandFilterCommandsOptions =
             args.length === 1 && isCommandFilterCommandsOptions(args[0])
             ? args[0]
@@ -1069,7 +1069,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`filterCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).filterCommands(options)).value;
+        return new CommandAPI(this.configuration).filterCommands(options).value;
     }
 
     /**
@@ -1079,7 +1079,7 @@ export abstract class Command {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    static async flattenCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static flattenCommands(commands: StoryboardCommand[]): StoryboardCommand[];
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
@@ -1088,7 +1088,7 @@ export abstract class Command {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    static async flattenCommands(commands: StoryboardCommand[], options?: Omit<CommandFlattenCommandsOptions, 'commands'>): Promise<StoryboardCommand[]>;
+    static flattenCommands(commands: StoryboardCommand[], options?: Omit<CommandFlattenCommandsOptions, 'commands'>): StoryboardCommand[];
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
@@ -1096,7 +1096,7 @@ export abstract class Command {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    static async flattenCommands(options: CommandFlattenCommandsOptions): Promise<StoryboardCommand[]>;
+    static flattenCommands(options: CommandFlattenCommandsOptions): StoryboardCommand[];
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
@@ -1104,7 +1104,7 @@ export abstract class Command {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    static async flattenCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static flattenCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandFlattenCommandsOptions =
             args.length === 1 && isCommandFlattenCommandsOptions(args[0])
             ? args[0]
@@ -1115,7 +1115,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`flattenCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).flattenCommands(options)).value;
+        return new CommandAPI(this.configuration).flattenCommands(options).value;
     }
 
     /**
@@ -1125,7 +1125,7 @@ export abstract class Command {
      *
      * @returns The command list with scalar values mapped
      */
-    static async mapCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static mapCommands(commands: StoryboardCommand[]): StoryboardCommand[];
     /**
      * Map scalar command values through a scale and offset transform.
      *
@@ -1134,7 +1134,7 @@ export abstract class Command {
      *
      * @returns The command list with scalar values mapped
      */
-    static async mapCommands(commands: StoryboardCommand[], options?: Omit<CommandMapCommandsOptions, 'commands'>): Promise<StoryboardCommand[]>;
+    static mapCommands(commands: StoryboardCommand[], options?: Omit<CommandMapCommandsOptions, 'commands'>): StoryboardCommand[];
     /**
      * Map scalar command values through a scale and offset transform.
      *
@@ -1142,7 +1142,7 @@ export abstract class Command {
      *
      * @returns The command list with scalar values mapped
      */
-    static async mapCommands(options: CommandMapCommandsOptions): Promise<StoryboardCommand[]>;
+    static mapCommands(options: CommandMapCommandsOptions): StoryboardCommand[];
     /**
      * Map scalar command values through a scale and offset transform.
      *
@@ -1150,7 +1150,7 @@ export abstract class Command {
      *
      * @returns The command list with scalar values mapped
      */
-    static async mapCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static mapCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandMapCommandsOptions =
             args.length === 1 && isCommandMapCommandsOptions(args[0])
             ? args[0]
@@ -1161,7 +1161,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`mapCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).mapCommands(options)).value;
+        return new CommandAPI(this.configuration).mapCommands(options).value;
     }
 
     /**
@@ -1171,7 +1171,7 @@ export abstract class Command {
      *
      * @returns The command list with adjacent compatible commands merged
      */
-    static async mergeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static mergeCommands(commands: StoryboardCommand[]): StoryboardCommand[];
     /**
      * Merge adjacent continuous commands of the same kind within a tolerance.
      *
@@ -1180,7 +1180,7 @@ export abstract class Command {
      *
      * @returns The command list with adjacent compatible commands merged
      */
-    static async mergeCommands(commands: StoryboardCommand[], options?: Omit<CommandMergeCommandsOptions, 'commands'>): Promise<StoryboardCommand[]>;
+    static mergeCommands(commands: StoryboardCommand[], options?: Omit<CommandMergeCommandsOptions, 'commands'>): StoryboardCommand[];
     /**
      * Merge adjacent continuous commands of the same kind within a tolerance.
      *
@@ -1188,7 +1188,7 @@ export abstract class Command {
      *
      * @returns The command list with adjacent compatible commands merged
      */
-    static async mergeCommands(options: CommandMergeCommandsOptions): Promise<StoryboardCommand[]>;
+    static mergeCommands(options: CommandMergeCommandsOptions): StoryboardCommand[];
     /**
      * Merge adjacent continuous commands of the same kind within a tolerance.
      *
@@ -1196,7 +1196,7 @@ export abstract class Command {
      *
      * @returns The command list with adjacent compatible commands merged
      */
-    static async mergeCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static mergeCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandMergeCommandsOptions =
             args.length === 1 && isCommandMergeCommandsOptions(args[0])
             ? args[0]
@@ -1207,7 +1207,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`mergeCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).mergeCommands(options)).value;
+        return new CommandAPI(this.configuration).mergeCommands(options).value;
     }
 
     /**
@@ -1217,7 +1217,7 @@ export abstract class Command {
      *
      * @returns The command list quantized in time and value
      */
-    static async quantizeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static quantizeCommands(commands: StoryboardCommand[]): StoryboardCommand[];
     /**
      * Round command times and scalar values to the requested steps.
      *
@@ -1226,7 +1226,7 @@ export abstract class Command {
      *
      * @returns The command list quantized in time and value
      */
-    static async quantizeCommands(commands: StoryboardCommand[], options?: Omit<CommandQuantizeCommandsOptions, 'commands'>): Promise<StoryboardCommand[]>;
+    static quantizeCommands(commands: StoryboardCommand[], options?: Omit<CommandQuantizeCommandsOptions, 'commands'>): StoryboardCommand[];
     /**
      * Round command times and scalar values to the requested steps.
      *
@@ -1234,7 +1234,7 @@ export abstract class Command {
      *
      * @returns The command list quantized in time and value
      */
-    static async quantizeCommands(options: CommandQuantizeCommandsOptions): Promise<StoryboardCommand[]>;
+    static quantizeCommands(options: CommandQuantizeCommandsOptions): StoryboardCommand[];
     /**
      * Round command times and scalar values to the requested steps.
      *
@@ -1242,7 +1242,7 @@ export abstract class Command {
      *
      * @returns The command list quantized in time and value
      */
-    static async quantizeCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static quantizeCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandQuantizeCommandsOptions =
             args.length === 1 && isCommandQuantizeCommandsOptions(args[0])
             ? args[0]
@@ -1253,7 +1253,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`quantizeCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).quantizeCommands(options)).value;
+        return new CommandAPI(this.configuration).quantizeCommands(options).value;
     }
 
     /**
@@ -1263,7 +1263,7 @@ export abstract class Command {
      *
      * @returns The command list with seeded value jitter applied
      */
-    static async randomizeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static randomizeCommands(commands: StoryboardCommand[]): StoryboardCommand[];
     /**
      * Add seeded jitter to command endpoint values within a range.
      *
@@ -1272,7 +1272,7 @@ export abstract class Command {
      *
      * @returns The command list with seeded value jitter applied
      */
-    static async randomizeCommands(commands: StoryboardCommand[], options?: Omit<CommandRandomizeCommandsOptions, 'commands'>): Promise<StoryboardCommand[]>;
+    static randomizeCommands(commands: StoryboardCommand[], options?: Omit<CommandRandomizeCommandsOptions, 'commands'>): StoryboardCommand[];
     /**
      * Add seeded jitter to command endpoint values within a range.
      *
@@ -1280,7 +1280,7 @@ export abstract class Command {
      *
      * @returns The command list with seeded value jitter applied
      */
-    static async randomizeCommands(options: CommandRandomizeCommandsOptions): Promise<StoryboardCommand[]>;
+    static randomizeCommands(options: CommandRandomizeCommandsOptions): StoryboardCommand[];
     /**
      * Add seeded jitter to command endpoint values within a range.
      *
@@ -1288,7 +1288,7 @@ export abstract class Command {
      *
      * @returns The command list with seeded value jitter applied
      */
-    static async randomizeCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static randomizeCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandRandomizeCommandsOptions =
             args.length === 1 && isCommandRandomizeCommandsOptions(args[0])
             ? args[0]
@@ -1299,7 +1299,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`randomizeCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).randomizeCommands(options)).value;
+        return new CommandAPI(this.configuration).randomizeCommands(options).value;
     }
 
     /**
@@ -1309,7 +1309,7 @@ export abstract class Command {
      *
      * @returns The command list with matching commands removed
      */
-    static async removeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static removeCommands(commands: StoryboardCommand[]): StoryboardCommand[];
     /**
      * Remove commands matching the kind or time range.
      *
@@ -1318,7 +1318,7 @@ export abstract class Command {
      *
      * @returns The command list with matching commands removed
      */
-    static async removeCommands(commands: StoryboardCommand[], options?: Omit<CommandRemoveCommandsOptions, 'commands'>): Promise<StoryboardCommand[]>;
+    static removeCommands(commands: StoryboardCommand[], options?: Omit<CommandRemoveCommandsOptions, 'commands'>): StoryboardCommand[];
     /**
      * Remove commands matching the kind or time range.
      *
@@ -1326,7 +1326,7 @@ export abstract class Command {
      *
      * @returns The command list with matching commands removed
      */
-    static async removeCommands(options: CommandRemoveCommandsOptions): Promise<StoryboardCommand[]>;
+    static removeCommands(options: CommandRemoveCommandsOptions): StoryboardCommand[];
     /**
      * Remove commands matching the kind or time range.
      *
@@ -1334,7 +1334,7 @@ export abstract class Command {
      *
      * @returns The command list with matching commands removed
      */
-    static async removeCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static removeCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandRemoveCommandsOptions =
             args.length === 1 && isCommandRemoveCommandsOptions(args[0])
             ? args[0]
@@ -1345,7 +1345,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`removeCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).removeCommands(options)).value;
+        return new CommandAPI(this.configuration).removeCommands(options).value;
     }
 
     /**
@@ -1357,7 +1357,7 @@ export abstract class Command {
      *
      * @returns The reversed command list
      */
-    static async reverseCommands(commands: StoryboardCommand[], start: number, end: number): Promise<StoryboardCommand[]>;
+    static reverseCommands(commands: StoryboardCommand[], start: number, end: number): StoryboardCommand[];
     /**
      * Reverse command order and values in time about a span.
      *
@@ -1365,7 +1365,7 @@ export abstract class Command {
      *
      * @returns The reversed command list
      */
-    static async reverseCommands(options: CommandReverseCommandsOptions): Promise<StoryboardCommand[]>;
+    static reverseCommands(options: CommandReverseCommandsOptions): StoryboardCommand[];
     /**
      * Reverse command order and values in time about a span.
      *
@@ -1373,7 +1373,7 @@ export abstract class Command {
      *
      * @returns The reversed command list
      */
-    static async reverseCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static reverseCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandReverseCommandsOptions =
             args.length === 1 && isCommandReverseCommandsOptions(args[0])
             ? args[0]
@@ -1382,7 +1382,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`reverseCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).reverseCommands(options)).value;
+        return new CommandAPI(this.configuration).reverseCommands(options).value;
     }
 
     /**
@@ -1393,7 +1393,7 @@ export abstract class Command {
      *
      * @returns The commands with times scaled around the anchor
      */
-    static async scaleCommands(commands: StoryboardCommand[], factor: number): Promise<StoryboardCommand[]>;
+    static scaleCommands(commands: StoryboardCommand[], factor: number): StoryboardCommand[];
     /**
      * Scale command times about an anchor by a factor.
      *
@@ -1403,7 +1403,7 @@ export abstract class Command {
      *
      * @returns The commands with times scaled around the anchor
      */
-    static async scaleCommands(commands: StoryboardCommand[], factor: number, options?: Omit<CommandScaleCommandsOptions, 'commands' | 'factor'>): Promise<StoryboardCommand[]>;
+    static scaleCommands(commands: StoryboardCommand[], factor: number, options?: Omit<CommandScaleCommandsOptions, 'commands' | 'factor'>): StoryboardCommand[];
     /**
      * Scale command times about an anchor by a factor.
      *
@@ -1411,7 +1411,7 @@ export abstract class Command {
      *
      * @returns The commands with times scaled around the anchor
      */
-    static async scaleCommands(options: CommandScaleCommandsOptions): Promise<StoryboardCommand[]>;
+    static scaleCommands(options: CommandScaleCommandsOptions): StoryboardCommand[];
     /**
      * Scale command times about an anchor by a factor.
      *
@@ -1419,7 +1419,7 @@ export abstract class Command {
      *
      * @returns The commands with times scaled around the anchor
      */
-    static async scaleCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static scaleCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandScaleCommandsOptions =
             args.length === 1 && isCommandScaleCommandsOptions(args[0])
             ? args[0]
@@ -1430,7 +1430,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`scaleCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).scaleCommands(options)).value;
+        return new CommandAPI(this.configuration).scaleCommands(options).value;
     }
 
     /**
@@ -1440,7 +1440,7 @@ export abstract class Command {
      *
      * @returns The commands matching the kind and time filter
      */
-    static async selectCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static selectCommands(commands: StoryboardCommand[]): StoryboardCommand[];
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      *
@@ -1449,7 +1449,7 @@ export abstract class Command {
      *
      * @returns The commands matching the kind and time filter
      */
-    static async selectCommands(commands: StoryboardCommand[], options?: Omit<CommandSelectCommandsOptions, 'commands'>): Promise<StoryboardCommand[]>;
+    static selectCommands(commands: StoryboardCommand[], options?: Omit<CommandSelectCommandsOptions, 'commands'>): StoryboardCommand[];
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      *
@@ -1457,7 +1457,7 @@ export abstract class Command {
      *
      * @returns The commands matching the kind and time filter
      */
-    static async selectCommands(options: CommandSelectCommandsOptions): Promise<StoryboardCommand[]>;
+    static selectCommands(options: CommandSelectCommandsOptions): StoryboardCommand[];
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      *
@@ -1465,7 +1465,7 @@ export abstract class Command {
      *
      * @returns The commands matching the kind and time filter
      */
-    static async selectCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static selectCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandSelectCommandsOptions =
             args.length === 1 && isCommandSelectCommandsOptions(args[0])
             ? args[0]
@@ -1476,7 +1476,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`selectCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).selectCommands(options)).value;
+        return new CommandAPI(this.configuration).selectCommands(options).value;
     }
 
     /**
@@ -1487,7 +1487,7 @@ export abstract class Command {
      *
      * @returns The command list with the easing updated
      */
-    static async setEasing(commands: StoryboardCommand[], easing: CommandEasing): Promise<StoryboardCommand[]>;
+    static setEasing(commands: StoryboardCommand[], easing: CommandEasing): StoryboardCommand[];
     /**
      * Set the easing function on every command in the set.
      *
@@ -1495,7 +1495,7 @@ export abstract class Command {
      *
      * @returns The command list with the easing updated
      */
-    static async setEasing(options: CommandSetEasingOptions): Promise<StoryboardCommand[]>;
+    static setEasing(options: CommandSetEasingOptions): StoryboardCommand[];
     /**
      * Set the easing function on every command in the set.
      *
@@ -1503,7 +1503,7 @@ export abstract class Command {
      *
      * @returns The command list with the easing updated
      */
-    static async setEasing(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static setEasing(...args: unknown[]): StoryboardCommand[] {
         const options: CommandSetEasingOptions =
             args.length === 1 && isCommandSetEasingOptions(args[0])
             ? args[0]
@@ -1512,7 +1512,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`setEasing: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).setEasing(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['setEasing']>[0])).value;
+        return new CommandAPI(this.configuration).setEasing(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<CommandAPI['setEasing']>[0]).value;
     }
 
     /**
@@ -1523,7 +1523,7 @@ export abstract class Command {
      *
      * @returns The commands with start and end times shifted
      */
-    static async shiftCommands(commands: StoryboardCommand[], delta: number): Promise<StoryboardCommand[]>;
+    static shiftCommands(commands: StoryboardCommand[], delta: number): StoryboardCommand[];
     /**
      * Shift every command's start and end time by a delta in milliseconds.
      *
@@ -1531,7 +1531,7 @@ export abstract class Command {
      *
      * @returns The commands with start and end times shifted
      */
-    static async shiftCommands(options: CommandShiftCommandsOptions): Promise<StoryboardCommand[]>;
+    static shiftCommands(options: CommandShiftCommandsOptions): StoryboardCommand[];
     /**
      * Shift every command's start and end time by a delta in milliseconds.
      *
@@ -1539,7 +1539,7 @@ export abstract class Command {
      *
      * @returns The commands with start and end times shifted
      */
-    static async shiftCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static shiftCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandShiftCommandsOptions =
             args.length === 1 && isCommandShiftCommandsOptions(args[0])
             ? args[0]
@@ -1548,7 +1548,7 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`shiftCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).shiftCommands(options)).value;
+        return new CommandAPI(this.configuration).shiftCommands(options).value;
     }
 
     /**
@@ -1559,7 +1559,7 @@ export abstract class Command {
      *
      * @returns The command list split at the requested time
      */
-    static async splitCommands(commands: StoryboardCommand[], at: number): Promise<StoryboardCommand[]>;
+    static splitCommands(commands: StoryboardCommand[], at: number): StoryboardCommand[];
     /**
      * Split commands spanning a time into two linear pieces.
      *
@@ -1567,7 +1567,7 @@ export abstract class Command {
      *
      * @returns The command list split at the requested time
      */
-    static async splitCommands(options: CommandSplitCommandsOptions): Promise<StoryboardCommand[]>;
+    static splitCommands(options: CommandSplitCommandsOptions): StoryboardCommand[];
     /**
      * Split commands spanning a time into two linear pieces.
      *
@@ -1575,7 +1575,7 @@ export abstract class Command {
      *
      * @returns The command list split at the requested time
      */
-    static async splitCommands(...args: unknown[]): Promise<StoryboardCommand[]> {
+    static splitCommands(...args: unknown[]): StoryboardCommand[] {
         const options: CommandSplitCommandsOptions =
             args.length === 1 && isCommandSplitCommandsOptions(args[0])
             ? args[0]
@@ -1584,6 +1584,6 @@ export abstract class Command {
             : (() => {
                   throw new TypeError(`splitCommands: unsupported arguments`);
               })();
-        return (await new CommandAPI(this.configuration).splitCommands(options)).value;
+        return new CommandAPI(this.configuration).splitCommands(options).value;
     }
 }

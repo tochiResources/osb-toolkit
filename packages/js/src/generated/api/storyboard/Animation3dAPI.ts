@@ -64,513 +64,253 @@ import {
     StringResultToJSON,
 } from '../../models/api/core/StringResult';
 
-export interface ApiAnimation3dAPIAnimationFrameAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiAnimation3dAPIAnimationFrameTexturePathAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiAnimation3dAPIConfigureRequest {
-    /**
-     * 
-     */
-    animation3dConfigureRequest: Animation3dConfigureRequest;
-}
-
-export interface ApiAnimation3dAPIEndTimeRequest {
-    /**
-     * 
-     */
-    object3dRequest: Object3dRequest;
-}
-
-export interface ApiAnimation3dAPIFrameAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiAnimation3dAPIInfoRequest {
-    /**
-     * 
-     */
-    object3dRequest: Object3dRequest;
-}
-
-export interface ApiAnimation3dAPILoopDurationRequest {
-    /**
-     * 
-     */
-    object3dRequest: Object3dRequest;
-}
-
-export interface ApiAnimation3dAPIStateAtRequest {
-    /**
-     * 
-     */
-    object3dStateRequest: Object3dStateRequest;
-}
-
-export interface ApiAnimation3dAPITexturePathAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
 /**
  * 
  */
-export class Animation3dAPI extends runtime.BaseAPI {
+export class Animation3dAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for animationFrameAt without sending the request
+     * Return the 3d animation\'s active frame index at a time.
+     * @summary Return the 3d animation\'s active frame index at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _animationFrameAtRequestOpts(requestParameters: ApiAnimation3dAPIAnimationFrameAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    animationFrameAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): IntResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling animationFrameAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation3d.animationFrameAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation3d.animationFrameAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return IntResultFromJSON(response.json());
     }
 
     /**
-     * Return the 3d animation\'s active frame index at a time.
-     * Return the 3d animation\'s active frame index at a time.
+     * Return the 3d animation\'s active frame texture path at a time.
+     * @summary Return the 3d animation\'s active frame texture path at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _animationFrameAtRaw(requestParameters: ApiAnimation3dAPIAnimationFrameAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IntResult>> {
-        const requestOptions = await this._animationFrameAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IntResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d animation\'s active frame index at a time.
-     * Return the 3d animation\'s active frame index at a time.
-     */
-    async animationFrameAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IntResult> {
-        const response = await this._animationFrameAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for animationFrameTexturePathAt without sending the request
-     */
-    protected async _animationFrameTexturePathAtRequestOpts(requestParameters: ApiAnimation3dAPIAnimationFrameTexturePathAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    animationFrameTexturePathAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): OptionalStringResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling animationFrameTexturePathAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation3d.animationFrameTexturePathAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation3d.animationFrameTexturePathAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return OptionalStringResultFromJSON(response.json());
     }
 
     /**
-     * Return the 3d animation\'s active frame texture path at a time.
-     * Return the 3d animation\'s active frame texture path at a time.
+     * Set the 3d animation sprite\'s static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * @summary Set the 3d animation sprite\'s static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * @param animation3dConfigureRequest 
      */
-    protected async _animationFrameTexturePathAtRaw(requestParameters: ApiAnimation3dAPIAnimationFrameTexturePathAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptionalStringResult>> {
-        const requestOptions = await this._animationFrameTexturePathAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OptionalStringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d animation\'s active frame texture path at a time.
-     * Return the 3d animation\'s active frame texture path at a time.
-     */
-    async animationFrameTexturePathAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptionalStringResult> {
-        const response = await this._animationFrameTexturePathAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configure without sending the request
-     */
-    protected async _configureRequestOpts(requestParameters: ApiAnimation3dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['animation3dConfigureRequest'] == null) {
+    configure(
+        animation3dConfigureRequest: Animation3dConfigureRequest
+    ): Animation3dInfo {
+        if (animation3dConfigureRequest == null) {
             throw new runtime.RequiredError(
                 'animation3dConfigureRequest',
                 'Required parameter "animation3dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation3d.configure`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { animation3dConfigureRequest: animation3dConfigureRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation3d.configure`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Animation3dConfigureRequestToJSON(requestParameters['animation3dConfigureRequest']),
-        };
+        });
+        return Animation3dInfoFromJSON(response.json());
     }
 
     /**
-     * Set the 3d animation sprite\'s static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     * Set the 3d animation sprite\'s static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * Return the effective end time of the 3d animation sprite.
+     * @summary Return the effective end time of the 3d animation sprite.
+     * @param object3dRequest 
      */
-    protected async _configureRaw(requestParameters: ApiAnimation3dAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Animation3dInfo>> {
-        const requestOptions = await this._configureRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Animation3dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the 3d animation sprite\'s static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     * Set the 3d animation sprite\'s static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     */
-    async configure(animation3dConfigureRequest: Animation3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Animation3dInfo> {
-        const response = await this._configureRaw({ animation3dConfigureRequest: animation3dConfigureRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for endTime without sending the request
-     */
-    protected async _endTimeRequestOpts(requestParameters: ApiAnimation3dAPIEndTimeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dRequest'] == null) {
+    endTime(
+        object3dRequest: Object3dRequest
+    ): ScalarResult {
+        if (object3dRequest == null) {
             throw new runtime.RequiredError(
                 'object3dRequest',
                 'Required parameter "object3dRequest" was null or undefined when calling endTime().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation3d.endTime`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dRequest: object3dRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation3d.endTime`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dRequestToJSON(requestParameters['object3dRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the effective end time of the 3d animation sprite.
-     * Return the effective end time of the 3d animation sprite.
+     * Return the 3d animation frame active at a time.
+     * @summary Return the 3d animation frame active at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _endTimeRaw(requestParameters: ApiAnimation3dAPIEndTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._endTimeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the effective end time of the 3d animation sprite.
-     * Return the effective end time of the 3d animation sprite.
-     */
-    async endTime(object3dRequest: Object3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._endTimeRaw({ object3dRequest: object3dRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for frameAt without sending the request
-     */
-    protected async _frameAtRequestOpts(requestParameters: ApiAnimation3dAPIFrameAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    frameAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): IntResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling frameAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation3d.frameAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation3d.frameAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return IntResultFromJSON(response.json());
     }
 
     /**
-     * Return the 3d animation frame active at a time.
-     * Return the 3d animation frame active at a time.
+     * Return the 3d animation sprite\'s identity, animation and frame information.
+     * @summary Return the 3d animation sprite\'s identity, animation and frame information.
+     * @param object3dRequest 
      */
-    protected async _frameAtRaw(requestParameters: ApiAnimation3dAPIFrameAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IntResult>> {
-        const requestOptions = await this._frameAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IntResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d animation frame active at a time.
-     * Return the 3d animation frame active at a time.
-     */
-    async frameAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IntResult> {
-        const response = await this._frameAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for info without sending the request
-     */
-    protected async _infoRequestOpts(requestParameters: ApiAnimation3dAPIInfoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dRequest'] == null) {
+    info(
+        object3dRequest: Object3dRequest
+    ): Animation3dInfo {
+        if (object3dRequest == null) {
             throw new runtime.RequiredError(
                 'object3dRequest',
                 'Required parameter "object3dRequest" was null or undefined when calling info().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation3d.info`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dRequest: object3dRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation3d.info`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dRequestToJSON(requestParameters['object3dRequest']),
-        };
+        });
+        return Animation3dInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 3d animation sprite\'s identity, animation and frame information.
-     * Return the 3d animation sprite\'s identity, animation and frame information.
+     * Return one 3d animation loop duration in milliseconds.
+     * @summary Return one 3d animation loop duration in milliseconds.
+     * @param object3dRequest 
      */
-    protected async _infoRaw(requestParameters: ApiAnimation3dAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Animation3dInfo>> {
-        const requestOptions = await this._infoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Animation3dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d animation sprite\'s identity, animation and frame information.
-     * Return the 3d animation sprite\'s identity, animation and frame information.
-     */
-    async info(object3dRequest: Object3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Animation3dInfo> {
-        const response = await this._infoRaw({ object3dRequest: object3dRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for loopDuration without sending the request
-     */
-    protected async _loopDurationRequestOpts(requestParameters: ApiAnimation3dAPILoopDurationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dRequest'] == null) {
+    loopDuration(
+        object3dRequest: Object3dRequest
+    ): ScalarResult {
+        if (object3dRequest == null) {
             throw new runtime.RequiredError(
                 'object3dRequest',
                 'Required parameter "object3dRequest" was null or undefined when calling loopDuration().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation3d.loopDuration`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dRequest: object3dRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation3d.loopDuration`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dRequestToJSON(requestParameters['object3dRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return one 3d animation loop duration in milliseconds.
-     * Return one 3d animation loop duration in milliseconds.
+     * Sample the 3d animation sprite\'s state at a time.
+     * @summary Sample the 3d animation sprite\'s state at a time.
+     * @param object3dStateRequest 
      */
-    protected async _loopDurationRaw(requestParameters: ApiAnimation3dAPILoopDurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._loopDurationRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return one 3d animation loop duration in milliseconds.
-     * Return one 3d animation loop duration in milliseconds.
-     */
-    async loopDuration(object3dRequest: Object3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._loopDurationRaw({ object3dRequest: object3dRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for stateAt without sending the request
-     */
-    protected async _stateAtRequestOpts(requestParameters: ApiAnimation3dAPIStateAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dStateRequest'] == null) {
+    stateAt(
+        object3dStateRequest: Object3dStateRequest
+    ): Animation3dState {
+        if (object3dStateRequest == null) {
             throw new runtime.RequiredError(
                 'object3dStateRequest',
                 'Required parameter "object3dStateRequest" was null or undefined when calling stateAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation3d.stateAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dStateRequest: object3dStateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation3d.stateAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dStateRequestToJSON(requestParameters['object3dStateRequest']),
-        };
+        });
+        return Animation3dStateFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d animation sprite\'s state at a time.
-     * Sample the 3d animation sprite\'s state at a time.
+     * Return the 3d animation frame texture path active at a time.
+     * @summary Return the 3d animation frame texture path active at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _stateAtRaw(requestParameters: ApiAnimation3dAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Animation3dState>> {
-        const requestOptions = await this._stateAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Animation3dStateFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d animation sprite\'s state at a time.
-     * Sample the 3d animation sprite\'s state at a time.
-     */
-    async stateAt(object3dStateRequest: Object3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Animation3dState> {
-        const response = await this._stateAtRaw({ object3dStateRequest: object3dStateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for texturePathAt without sending the request
-     */
-    protected async _texturePathAtRequestOpts(requestParameters: ApiAnimation3dAPITexturePathAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    texturePathAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): StringResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling texturePathAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation3d.texturePathAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation3d.texturePathAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
-    }
-
-    /**
-     * Return the 3d animation frame texture path active at a time.
-     * Return the 3d animation frame texture path active at a time.
-     */
-    protected async _texturePathAtRaw(requestParameters: ApiAnimation3dAPITexturePathAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._texturePathAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d animation frame texture path active at a time.
-     * Return the 3d animation frame texture path active at a time.
-     */
-    async texturePathAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._texturePathAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
+        });
+        return StringResultFromJSON(response.json());
     }
 
 }

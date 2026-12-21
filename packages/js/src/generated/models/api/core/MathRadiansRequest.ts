@@ -25,8 +25,9 @@ export interface MathRadiansRequest {
     degrees: number;
 }
 
+
 /**
- * Check if a given object implements the MathRadiansRequest interface.
+ * Type guard that checks whether `value` matches `MathRadiansRequest`.
  */
 export function instanceOfMathRadiansRequest(value: object): value is MathRadiansRequest {
     if (!('degrees' in value) || value['degrees'] === undefined) return false;

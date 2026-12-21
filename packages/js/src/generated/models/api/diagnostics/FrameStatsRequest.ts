@@ -44,8 +44,9 @@ export interface FrameStatsRequest {
     storyboard: Storyboard;
 }
 
+
 /**
- * Check if a given object implements the FrameStatsRequest interface.
+ * Type guard that checks whether `value` matches `FrameStatsRequest`.
  */
 export function instanceOfFrameStatsRequest(value: object): value is FrameStatsRequest {
     if (!('storyboard' in value) || value['storyboard'] === undefined) return false;

@@ -44,216 +44,108 @@ import {
     ScalarResultToJSON,
 } from '../../models/api/core/ScalarResult';
 
-export interface ApiAudioAPIFftOperationRequest {
-    /**
-     * 
-     */
-    fftRequest: FftRequest;
-}
-
-export interface ApiAudioAPIGetFftOperationRequest {
-    /**
-     * 
-     */
-    getFftRequest: GetFftRequest;
-}
-
-export interface ApiAudioAPIGetFftFrequencyRequest {
-    /**
-     * 
-     */
-    fftFrequencyRequest: FftFrequencyRequest;
-}
-
 /**
  * 
  */
-export class AudioAPI extends runtime.BaseAPI {
+export class AudioAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for audioDuration without sending the request
+     * Return the duration of the runtime\'s loaded audio in milliseconds.
+     * @summary Return the duration of the runtime\'s loaded audio in milliseconds.
      */
-    protected async _audioDurationRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/Audio.audioDuration`;
-
-        return {
-            path: urlPath,
+    audioDuration(
+        
+    ): AudioDurationResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Audio.audioDuration`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return AudioDurationResultFromJSON(response.json());
     }
 
     /**
-     * Return the duration of the runtime\'s loaded audio in milliseconds.
-     * Return the duration of the runtime\'s loaded audio in milliseconds.
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+     * @summary Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+     * @param fftRequest 
      */
-    protected async _audioDurationRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AudioDurationResult>> {
-        const requestOptions = await this._audioDurationRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AudioDurationResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the duration of the runtime\'s loaded audio in milliseconds.
-     * Return the duration of the runtime\'s loaded audio in milliseconds.
-     */
-    async audioDuration(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AudioDurationResult> {
-        const response = await this._audioDurationRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fft without sending the request
-     */
-    protected async _fftRequestOpts(requestParameters: ApiAudioAPIFftOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['fftRequest'] == null) {
+    fft(
+        fftRequest: FftRequest
+    ): FftResult {
+        if (fftRequest == null) {
             throw new runtime.RequiredError(
                 'fftRequest',
                 'Required parameter "fftRequest" was null or undefined when calling fft().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Audio.fft`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { fftRequest: fftRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Audio.fft`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: FftRequestToJSON(requestParameters['fftRequest']),
-        };
+        });
+        return FftResultFromJSON(response.json());
     }
 
     /**
-     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+     * Sample FFT magnitudes from the runtime\'s loaded audio with optional cutoff and advanced options.
+     * @summary Sample FFT magnitudes from the runtime\'s loaded audio with optional cutoff and advanced options.
+     * @param getFftRequest 
      */
-    protected async _fftRaw(requestParameters: ApiAudioAPIFftOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FftResult>> {
-        const requestOptions = await this._fftRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => FftResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
-     */
-    async fft(fftRequest: FftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FftResult> {
-        const response = await this._fftRaw({ fftRequest: fftRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getFft without sending the request
-     */
-    protected async _getFftRequestOpts(requestParameters: ApiAudioAPIGetFftOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['getFftRequest'] == null) {
+    getFft(
+        getFftRequest: GetFftRequest
+    ): FftResult {
+        if (getFftRequest == null) {
             throw new runtime.RequiredError(
                 'getFftRequest',
                 'Required parameter "getFftRequest" was null or undefined when calling getFft().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Audio.getFft`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { getFftRequest: getFftRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Audio.getFft`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: GetFftRequestToJSON(requestParameters['getFftRequest']),
-        };
+        });
+        return FftResultFromJSON(response.json());
     }
 
     /**
-     * Sample FFT magnitudes from the runtime\'s loaded audio with optional cutoff and advanced options.
-     * Sample FFT magnitudes from the runtime\'s loaded audio with optional cutoff and advanced options.
+     * Return the dominant or custom FFT frequency in hertz.
+     * @summary Return the dominant or custom FFT frequency in hertz.
+     * @param fftFrequencyRequest 
      */
-    protected async _getFftRaw(requestParameters: ApiAudioAPIGetFftOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FftResult>> {
-        const requestOptions = await this._getFftRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => FftResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample FFT magnitudes from the runtime\'s loaded audio with optional cutoff and advanced options.
-     * Sample FFT magnitudes from the runtime\'s loaded audio with optional cutoff and advanced options.
-     */
-    async getFft(getFftRequest: GetFftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FftResult> {
-        const response = await this._getFftRaw({ getFftRequest: getFftRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getFftFrequency without sending the request
-     */
-    protected async _getFftFrequencyRequestOpts(requestParameters: ApiAudioAPIGetFftFrequencyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['fftFrequencyRequest'] == null) {
+    getFftFrequency(
+        fftFrequencyRequest: FftFrequencyRequest
+    ): ScalarResult {
+        if (fftFrequencyRequest == null) {
             throw new runtime.RequiredError(
                 'fftFrequencyRequest',
                 'Required parameter "fftFrequencyRequest" was null or undefined when calling getFftFrequency().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Audio.getFftFrequency`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { fftFrequencyRequest: fftFrequencyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Audio.getFftFrequency`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: FftFrequencyRequestToJSON(requestParameters['fftFrequencyRequest']),
-        };
-    }
-
-    /**
-     * Return the dominant or custom FFT frequency in hertz.
-     * Return the dominant or custom FFT frequency in hertz.
-     */
-    protected async _getFftFrequencyRaw(requestParameters: ApiAudioAPIGetFftFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._getFftFrequencyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the dominant or custom FFT frequency in hertz.
-     * Return the dominant or custom FFT frequency in hertz.
-     */
-    async getFftFrequency(fftFrequencyRequest: FftFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._getFftFrequencyRaw({ fftFrequencyRequest: fftFrequencyRequest }, initOverrides);
-        return await response.value();
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
 }

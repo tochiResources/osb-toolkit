@@ -45,8 +45,9 @@ export interface LayerConfigureRequest {
     reverseDepth?: boolean | null;
 }
 
+
 /**
- * Check if a given object implements the LayerConfigureRequest interface.
+ * Type guard that checks whether `value` matches `LayerConfigureRequest`.
  */
 export function instanceOfLayerConfigureRequest(value: object): value is LayerConfigureRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

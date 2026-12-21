@@ -32,396 +32,177 @@ import {
 /**
  * 
  */
-export class OsuPlayfieldAPI extends runtime.BaseAPI {
+export class OsuPlayfieldAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for getCentre without sending the request
+     * Return the storyboard centre (320, 240).
+     * @summary Return the storyboard centre (320, 240).
      */
-    protected async _getCentreRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/OsuPlayfield.getCentre`;
-
-        return {
-            path: urlPath,
+    getCentre(
+        
+    ): Vector2 {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/OsuPlayfield.getCentre`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
-    }
-
-    /**
-     * Return the storyboard centre (320, 240).
-     * Return the storyboard centre (320, 240).
-     */
-    protected async _getCentreRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2>> {
-        const requestOptions = await this._getCentreRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2FromJSON(jsonValue));
-    }
-
-    /**
-     * Return the storyboard centre (320, 240).
-     * Return the storyboard centre (320, 240).
-     */
-    async getCentre(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2> {
-        const response = await this._getCentreRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getHitobjectStackingOffset without sending the request
-     */
-    protected async _getHitobjectStackingOffsetRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/OsuPlayfield.getHitobjectStackingOffset`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return Vector2FromJSON(response.json());
     }
 
     /**
      * Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
-     * Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
+     * @summary Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
      */
-    protected async _getHitobjectStackingOffsetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._getHitobjectStackingOffsetRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
-     * Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
-     */
-    async getHitobjectStackingOffset(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._getHitobjectStackingOffsetRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getObjectRadius without sending the request
-     */
-    protected async _getObjectRadiusRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/OsuPlayfield.getObjectRadius`;
-
-        return {
-            path: urlPath,
+    getHitobjectStackingOffset(
+        
+    ): ScalarResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/OsuPlayfield.getHitobjectStackingOffset`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
      * Return the base osu! hit-object radius before circle-size scaling (64).
-     * Return the base osu! hit-object radius before circle-size scaling (64).
+     * @summary Return the base osu! hit-object radius before circle-size scaling (64).
      */
-    protected async _getObjectRadiusRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._getObjectRadiusRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the base osu! hit-object radius before circle-size scaling (64).
-     * Return the base osu! hit-object radius before circle-size scaling (64).
-     */
-    async getObjectRadius(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._getObjectRadiusRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getPlayfieldCentre without sending the request
-     */
-    protected async _getPlayfieldCentreRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/OsuPlayfield.getPlayfieldCentre`;
-
-        return {
-            path: urlPath,
+    getObjectRadius(
+        
+    ): ScalarResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/OsuPlayfield.getObjectRadius`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
      * Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192).
-     * Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192).
+     * @summary Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192).
      */
-    protected async _getPlayfieldCentreRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2>> {
-        const requestOptions = await this._getPlayfieldCentreRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2FromJSON(jsonValue));
-    }
-
-    /**
-     * Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192).
-     * Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192).
-     */
-    async getPlayfieldCentre(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2> {
-        const response = await this._getPlayfieldCentreRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getSize without sending the request
-     */
-    protected async _getSizeRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/OsuPlayfield.getSize`;
-
-        return {
-            path: urlPath,
+    getPlayfieldCentre(
+        
+    ): Vector2 {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/OsuPlayfield.getPlayfieldCentre`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return Vector2FromJSON(response.json());
     }
 
     /**
      * Return the osu! playfield (editor grid) size in osu! pixels (512x384).
-     * Return the osu! playfield (editor grid) size in osu! pixels (512x384).
+     * @summary Return the osu! playfield (editor grid) size in osu! pixels (512x384).
      */
-    protected async _getSizeRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2>> {
-        const requestOptions = await this._getSizeRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2FromJSON(jsonValue));
-    }
-
-    /**
-     * Return the osu! playfield (editor grid) size in osu! pixels (512x384).
-     * Return the osu! playfield (editor grid) size in osu! pixels (512x384).
-     */
-    async getSize(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2> {
-        const response = await this._getSizeRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getStoryboardBounds without sending the request
-     */
-    protected async _getStoryboardBoundsRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/OsuPlayfield.getStoryboardBounds`;
-
-        return {
-            path: urlPath,
+    getSize(
+        
+    ): Vector2 {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/OsuPlayfield.getSize`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return Vector2FromJSON(response.json());
     }
 
     /**
      * Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480).
-     * Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480).
+     * @summary Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480).
      */
-    protected async _getStoryboardBoundsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Box2>> {
-        const requestOptions = await this._getStoryboardBoundsRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Box2FromJSON(jsonValue));
-    }
-
-    /**
-     * Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480).
-     * Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480).
-     */
-    async getStoryboardBounds(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Box2> {
-        const response = await this._getStoryboardBoundsRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getStoryboardOffset without sending the request
-     */
-    protected async _getStoryboardOffsetRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/OsuPlayfield.getStoryboardOffset`;
-
-        return {
-            path: urlPath,
+    getStoryboardBounds(
+        
+    ): Box2 {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/OsuPlayfield.getStoryboardBounds`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return Box2FromJSON(response.json());
     }
 
     /**
      * Return the offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
-     * Return the offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
+     * @summary Return the offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
      */
-    protected async _getStoryboardOffsetRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2>> {
-        const requestOptions = await this._getStoryboardOffsetRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2FromJSON(jsonValue));
-    }
-
-    /**
-     * Return the offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
-     * Return the offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
-     */
-    async getStoryboardOffset(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2> {
-        const response = await this._getStoryboardOffsetRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getStoryboardSize without sending the request
-     */
-    protected async _getStoryboardSizeRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/OsuPlayfield.getStoryboardSize`;
-
-        return {
-            path: urlPath,
+    getStoryboardOffset(
+        
+    ): Vector2 {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/OsuPlayfield.getStoryboardOffset`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return Vector2FromJSON(response.json());
     }
 
     /**
      * Return the compact storyboard canvas size used for playfield conversion (640x480).
-     * Return the compact storyboard canvas size used for playfield conversion (640x480).
+     * @summary Return the compact storyboard canvas size used for playfield conversion (640x480).
      */
-    protected async _getStoryboardSizeRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2>> {
-        const requestOptions = await this._getStoryboardSizeRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2FromJSON(jsonValue));
-    }
-
-    /**
-     * Return the compact storyboard canvas size used for playfield conversion (640x480).
-     * Return the compact storyboard canvas size used for playfield conversion (640x480).
-     */
-    async getStoryboardSize(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2> {
-        const response = await this._getStoryboardSizeRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getStoryboardWidescreenBounds without sending the request
-     */
-    protected async _getStoryboardWidescreenBoundsRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/OsuPlayfield.getStoryboardWidescreenBounds`;
-
-        return {
-            path: urlPath,
+    getStoryboardSize(
+        
+    ): Vector2 {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/OsuPlayfield.getStoryboardSize`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return Vector2FromJSON(response.json());
     }
 
     /**
      * Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480).
-     * Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480).
+     * @summary Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480).
      */
-    protected async _getStoryboardWidescreenBoundsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Box2>> {
-        const requestOptions = await this._getStoryboardWidescreenBoundsRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Box2FromJSON(jsonValue));
-    }
-
-    /**
-     * Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480).
-     * Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480).
-     */
-    async getStoryboardWidescreenBounds(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Box2> {
-        const response = await this._getStoryboardWidescreenBoundsRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getStoryboardWidescreenSize without sending the request
-     */
-    protected async _getStoryboardWidescreenSizeRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/OsuPlayfield.getStoryboardWidescreenSize`;
-
-        return {
-            path: urlPath,
+    getStoryboardWidescreenBounds(
+        
+    ): Box2 {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/OsuPlayfield.getStoryboardWidescreenBounds`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return Box2FromJSON(response.json());
     }
 
     /**
      * Return the widescreen storyboard canvas size (854x480).
-     * Return the widescreen storyboard canvas size (854x480).
+     * @summary Return the widescreen storyboard canvas size (854x480).
      */
-    protected async _getStoryboardWidescreenSizeRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2>> {
-        const requestOptions = await this._getStoryboardWidescreenSizeRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2FromJSON(jsonValue));
-    }
-
-    /**
-     * Return the widescreen storyboard canvas size (854x480).
-     * Return the widescreen storyboard canvas size (854x480).
-     */
-    async getStoryboardWidescreenSize(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2> {
-        const response = await this._getStoryboardWidescreenSizeRaw(initOverrides);
-        return await response.value();
+    getStoryboardWidescreenSize(
+        
+    ): Vector2 {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/OsuPlayfield.getStoryboardWidescreenSize`,
+            method: 'POST',
+            headers: {
+                
+            },
+        });
+        return Vector2FromJSON(response.json());
     }
 
 }

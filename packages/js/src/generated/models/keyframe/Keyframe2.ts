@@ -29,8 +29,9 @@ export interface Keyframe2 {
     value: Array<number>;
 }
 
+
 /**
- * Check if a given object implements the Keyframe2 interface.
+ * Type guard that checks whether `value` matches `Keyframe2`.
  */
 export function instanceOfKeyframe2(value: object): value is Keyframe2 {
     if (!('time' in value) || value['time'] === undefined) return false;

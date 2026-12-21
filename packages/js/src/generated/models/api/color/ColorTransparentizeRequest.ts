@@ -37,8 +37,9 @@ export interface ColorTransparentizeRequest {
     color: Color4;
 }
 
+
 /**
- * Check if a given object implements the ColorTransparentizeRequest interface.
+ * Type guard that checks whether `value` matches `ColorTransparentizeRequest`.
  */
 export function instanceOfColorTransparentizeRequest(value: object): value is ColorTransparentizeRequest {
     if (!('amount' in value) || value['amount'] === undefined) return false;

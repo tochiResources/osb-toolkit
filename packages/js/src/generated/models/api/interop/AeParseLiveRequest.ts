@@ -56,8 +56,9 @@ export interface AeParseLiveRequest {
     snapshot: AeLiveSnapshot;
 }
 
+
 /**
- * Check if a given object implements the AeParseLiveRequest interface.
+ * Type guard that checks whether `value` matches `AeParseLiveRequest`.
  */
 export function instanceOfAeParseLiveRequest(value: object): value is AeParseLiveRequest {
     if (!('snapshot' in value) || value['snapshot'] === undefined) return false;

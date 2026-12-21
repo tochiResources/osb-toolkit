@@ -25,8 +25,9 @@ export interface FftResult {
     magnitudes: Array<number>;
 }
 
+
 /**
- * Check if a given object implements the FftResult interface.
+ * Type guard that checks whether `value` matches `FftResult`.
  */
 export function instanceOfFftResult(value: object): value is FftResult {
     if (!('magnitudes' in value) || value['magnitudes'] === undefined) return false;

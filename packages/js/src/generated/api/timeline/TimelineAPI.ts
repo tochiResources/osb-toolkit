@@ -119,961 +119,469 @@ import {
     TimelineTimeRangeRequestToJSON,
 } from '../../models/api/timeline/TimelineTimeRangeRequest';
 
-export interface ApiTimelineAPINewRequest {
-    /**
-     * 
-     */
-    body: object;
-}
-
-export interface ApiTimelineAPIAddRequest {
-    /**
-     * 
-     */
-    timelineAddRequest: TimelineAddRequest;
-}
-
-export interface ApiTimelineAPIAllClipsRequest {
-    /**
-     * 
-     */
-    timelineAllClipsRequest: TimelineAllClipsRequest;
-}
-
-export interface ApiTimelineAPICallRequest {
-    /**
-     * 
-     */
-    helperRequest: HelperRequest;
-}
-
-export interface ApiTimelineAPIChildCountRequest {
-    /**
-     * 
-     */
-    timelineChildCountRequest: TimelineChildCountRequest;
-}
-
-export interface ApiTimelineAPIClipCountRequest {
-    /**
-     * 
-     */
-    timelineClipCountRequest: TimelineClipCountRequest;
-}
-
-export interface ApiTimelineAPIDurationRequest {
-    /**
-     * 
-     */
-    timelineDurationRequest: TimelineDurationRequest;
-}
-
-export interface ApiTimelineAPIFlushRequest {
-    /**
-     * 
-     */
-    timelineFlushRequest: TimelineFlushRequest;
-}
-
-export interface ApiTimelineAPIGroupRequest {
-    /**
-     * 
-     */
-    timelineGroupRequest: TimelineGroupRequest;
-}
-
-export interface ApiTimelineAPIMergeRequest {
-    /**
-     * 
-     */
-    timelineMergeRequest: TimelineMergeRequest;
-}
-
-export interface ApiTimelineAPIRepeatRequest {
-    /**
-     * 
-     */
-    timelineRepeatRequest: TimelineRepeatRequest;
-}
-
-export interface ApiTimelineAPIReverseRequest {
-    /**
-     * 
-     */
-    timelineReverseRequest: TimelineReverseRequest;
-}
-
-export interface ApiTimelineAPIScaleRequest {
-    /**
-     * 
-     */
-    timelineScaleRequest: TimelineScaleRequest;
-}
-
-export interface ApiTimelineAPIShiftRequest {
-    /**
-     * 
-     */
-    timelineShiftRequest: TimelineShiftRequest;
-}
-
-export interface ApiTimelineAPISliceRequest {
-    /**
-     * 
-     */
-    timelineSliceRequest: TimelineSliceRequest;
-}
-
-export interface ApiTimelineAPIStaggerRequest {
-    /**
-     * 
-     */
-    timelineStaggerRequest: TimelineStaggerRequest;
-}
-
-export interface ApiTimelineAPITimeRangeRequest {
-    /**
-     * 
-     */
-    timelineTimeRangeRequest: TimelineTimeRangeRequest;
-}
-
 /**
  * 
  */
-export class TimelineAPI extends runtime.BaseAPI {
+export class TimelineAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for _new without sending the request
+     * Create an empty timeline model.
+     * @summary Create an empty timeline model.
+     * @param body 
      */
-    protected async __newRequestOpts(requestParameters: ApiTimelineAPINewRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['body'] == null) {
+    _new(
+        body: object
+    ): TimelineResult {
+        if (body == null) {
             throw new runtime.RequiredError(
                 'body',
                 'Required parameter "body" was null or undefined when calling _new().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.new`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { body: body, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.new`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: requestParameters['body'] as any,
-        };
+        });
+        return TimelineResultFromJSON(response.json());
     }
 
     /**
-     * Create an empty timeline model.
-     * Create an empty timeline model.
+     * Add a keyframe channel clip to a timeline at a start time.
+     * @summary Add a keyframe channel clip to a timeline at a start time.
+     * @param timelineAddRequest 
      */
-    protected async __newRaw(requestParameters: ApiTimelineAPINewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineResult>> {
-        const requestOptions = await this.__newRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an empty timeline model.
-     * Create an empty timeline model.
-     */
-    async _new(body: object, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineResult> {
-        const response = await this.__newRaw({ body: body }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for add without sending the request
-     */
-    protected async _addRequestOpts(requestParameters: ApiTimelineAPIAddRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineAddRequest'] == null) {
+    add(
+        timelineAddRequest: TimelineAddRequest
+    ): TimelineResult {
+        if (timelineAddRequest == null) {
             throw new runtime.RequiredError(
                 'timelineAddRequest',
                 'Required parameter "timelineAddRequest" was null or undefined when calling add().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.add`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineAddRequest: timelineAddRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.add`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineAddRequestToJSON(requestParameters['timelineAddRequest']),
-        };
+        });
+        return TimelineResultFromJSON(response.json());
     }
 
     /**
-     * Add a keyframe channel clip to a timeline at a start time.
-     * Add a keyframe channel clip to a timeline at a start time.
+     * Return every clip in a timeline tree in shared time coordinates.
+     * @summary Return every clip in a timeline tree in shared time coordinates.
+     * @param timelineAllClipsRequest 
      */
-    protected async _addRaw(requestParameters: ApiTimelineAPIAddRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineResult>> {
-        const requestOptions = await this._addRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Add a keyframe channel clip to a timeline at a start time.
-     * Add a keyframe channel clip to a timeline at a start time.
-     */
-    async add(timelineAddRequest: TimelineAddRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineResult> {
-        const response = await this._addRaw({ timelineAddRequest: timelineAddRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for allClips without sending the request
-     */
-    protected async _allClipsRequestOpts(requestParameters: ApiTimelineAPIAllClipsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineAllClipsRequest'] == null) {
+    allClips(
+        timelineAllClipsRequest: TimelineAllClipsRequest
+    ): TimelineClipListResult {
+        if (timelineAllClipsRequest == null) {
             throw new runtime.RequiredError(
                 'timelineAllClipsRequest',
                 'Required parameter "timelineAllClipsRequest" was null or undefined when calling allClips().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.allClips`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineAllClipsRequest: timelineAllClipsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.allClips`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineAllClipsRequestToJSON(requestParameters['timelineAllClipsRequest']),
-        };
+        });
+        return TimelineClipListResultFromJSON(response.json());
     }
 
     /**
-     * Return every clip in a timeline tree in shared time coordinates.
-     * Return every clip in a timeline tree in shared time coordinates.
+     * Dispatch a raw timeline helper by name.
+     * @summary Dispatch a raw timeline helper by name.
+     * @param helperRequest 
      */
-    protected async _allClipsRaw(requestParameters: ApiTimelineAPIAllClipsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineClipListResult>> {
-        const requestOptions = await this._allClipsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineClipListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return every clip in a timeline tree in shared time coordinates.
-     * Return every clip in a timeline tree in shared time coordinates.
-     */
-    async allClips(timelineAllClipsRequest: TimelineAllClipsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineClipListResult> {
-        const response = await this._allClipsRaw({ timelineAllClipsRequest: timelineAllClipsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for call without sending the request
-     */
-    protected async _callRequestOpts(requestParameters: ApiTimelineAPICallRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['helperRequest'] == null) {
+    call(
+        helperRequest: HelperRequest
+    ): HelperResult {
+        if (helperRequest == null) {
             throw new runtime.RequiredError(
                 'helperRequest',
                 'Required parameter "helperRequest" was null or undefined when calling call().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.call`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { helperRequest: helperRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.call`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: HelperRequestToJSON(requestParameters['helperRequest']),
-        };
+        });
+        return HelperResultFromJSON(response.json());
     }
 
     /**
-     * Dispatch a raw timeline helper by name.
-     * Dispatch a raw timeline helper by name.
+     * Return the number of direct child timelines.
+     * @summary Return the number of direct child timelines.
+     * @param timelineChildCountRequest 
      */
-    protected async _callRaw(requestParameters: ApiTimelineAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
-        const requestOptions = await this._callRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Dispatch a raw timeline helper by name.
-     * Dispatch a raw timeline helper by name.
-     */
-    async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
-        const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for childCount without sending the request
-     */
-    protected async _childCountRequestOpts(requestParameters: ApiTimelineAPIChildCountRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineChildCountRequest'] == null) {
+    childCount(
+        timelineChildCountRequest: TimelineChildCountRequest
+    ): ScalarResult {
+        if (timelineChildCountRequest == null) {
             throw new runtime.RequiredError(
                 'timelineChildCountRequest',
                 'Required parameter "timelineChildCountRequest" was null or undefined when calling childCount().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.childCount`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineChildCountRequest: timelineChildCountRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.childCount`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineChildCountRequestToJSON(requestParameters['timelineChildCountRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the number of direct child timelines.
-     * Return the number of direct child timelines.
+     * Return the total number of clips across a timeline tree.
+     * @summary Return the total number of clips across a timeline tree.
+     * @param timelineClipCountRequest 
      */
-    protected async _childCountRaw(requestParameters: ApiTimelineAPIChildCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._childCountRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the number of direct child timelines.
-     * Return the number of direct child timelines.
-     */
-    async childCount(timelineChildCountRequest: TimelineChildCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._childCountRaw({ timelineChildCountRequest: timelineChildCountRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for clipCount without sending the request
-     */
-    protected async _clipCountRequestOpts(requestParameters: ApiTimelineAPIClipCountRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineClipCountRequest'] == null) {
+    clipCount(
+        timelineClipCountRequest: TimelineClipCountRequest
+    ): ScalarResult {
+        if (timelineClipCountRequest == null) {
             throw new runtime.RequiredError(
                 'timelineClipCountRequest',
                 'Required parameter "timelineClipCountRequest" was null or undefined when calling clipCount().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.clipCount`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineClipCountRequest: timelineClipCountRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.clipCount`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineClipCountRequestToJSON(requestParameters['timelineClipCountRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the total number of clips across a timeline tree.
-     * Return the total number of clips across a timeline tree.
+     * Return a timeline tree\'s latest clip end time.
+     * @summary Return a timeline tree\'s latest clip end time.
+     * @param timelineDurationRequest 
      */
-    protected async _clipCountRaw(requestParameters: ApiTimelineAPIClipCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._clipCountRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the total number of clips across a timeline tree.
-     * Return the total number of clips across a timeline tree.
-     */
-    async clipCount(timelineClipCountRequest: TimelineClipCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._clipCountRaw({ timelineClipCountRequest: timelineClipCountRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for duration without sending the request
-     */
-    protected async _durationRequestOpts(requestParameters: ApiTimelineAPIDurationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineDurationRequest'] == null) {
+    duration(
+        timelineDurationRequest: TimelineDurationRequest
+    ): ScalarResult {
+        if (timelineDurationRequest == null) {
             throw new runtime.RequiredError(
                 'timelineDurationRequest',
                 'Required parameter "timelineDurationRequest" was null or undefined when calling duration().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.duration`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineDurationRequest: timelineDurationRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.duration`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineDurationRequestToJSON(requestParameters['timelineDurationRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return a timeline tree\'s latest clip end time.
-     * Return a timeline tree\'s latest clip end time.
+     * Flatten a timeline tree and resolve every clip to absolute time.
+     * @summary Flatten a timeline tree and resolve every clip to absolute time.
+     * @param timelineFlushRequest 
      */
-    protected async _durationRaw(requestParameters: ApiTimelineAPIDurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._durationRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return a timeline tree\'s latest clip end time.
-     * Return a timeline tree\'s latest clip end time.
-     */
-    async duration(timelineDurationRequest: TimelineDurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._durationRaw({ timelineDurationRequest: timelineDurationRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for flush without sending the request
-     */
-    protected async _flushRequestOpts(requestParameters: ApiTimelineAPIFlushRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineFlushRequest'] == null) {
+    flush(
+        timelineFlushRequest: TimelineFlushRequest
+    ): TimelineResult {
+        if (timelineFlushRequest == null) {
             throw new runtime.RequiredError(
                 'timelineFlushRequest',
                 'Required parameter "timelineFlushRequest" was null or undefined when calling flush().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.flush`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineFlushRequest: timelineFlushRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.flush`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineFlushRequestToJSON(requestParameters['timelineFlushRequest']),
-        };
+        });
+        return TimelineResultFromJSON(response.json());
     }
 
     /**
-     * Flatten a timeline tree and resolve every clip to absolute time.
-     * Flatten a timeline tree and resolve every clip to absolute time.
+     * Add a child timeline group and return the updated timeline.
+     * @summary Add a child timeline group and return the updated timeline.
+     * @param timelineGroupRequest 
      */
-    protected async _flushRaw(requestParameters: ApiTimelineAPIFlushRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineResult>> {
-        const requestOptions = await this._flushRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Flatten a timeline tree and resolve every clip to absolute time.
-     * Flatten a timeline tree and resolve every clip to absolute time.
-     */
-    async flush(timelineFlushRequest: TimelineFlushRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineResult> {
-        const response = await this._flushRaw({ timelineFlushRequest: timelineFlushRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for group without sending the request
-     */
-    protected async _groupRequestOpts(requestParameters: ApiTimelineAPIGroupRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineGroupRequest'] == null) {
+    group(
+        timelineGroupRequest: TimelineGroupRequest
+    ): TimelineResult {
+        if (timelineGroupRequest == null) {
             throw new runtime.RequiredError(
                 'timelineGroupRequest',
                 'Required parameter "timelineGroupRequest" was null or undefined when calling group().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.group`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineGroupRequest: timelineGroupRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.group`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineGroupRequestToJSON(requestParameters['timelineGroupRequest']),
-        };
+        });
+        return TimelineResultFromJSON(response.json());
     }
 
     /**
-     * Add a child timeline group and return the updated timeline.
-     * Add a child timeline group and return the updated timeline.
+     * Overlay another timeline\'s clips and children onto a timeline.
+     * @summary Overlay another timeline\'s clips and children onto a timeline.
+     * @param timelineMergeRequest 
      */
-    protected async _groupRaw(requestParameters: ApiTimelineAPIGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineResult>> {
-        const requestOptions = await this._groupRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Add a child timeline group and return the updated timeline.
-     * Add a child timeline group and return the updated timeline.
-     */
-    async group(timelineGroupRequest: TimelineGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineResult> {
-        const response = await this._groupRaw({ timelineGroupRequest: timelineGroupRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for merge without sending the request
-     */
-    protected async _mergeRequestOpts(requestParameters: ApiTimelineAPIMergeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineMergeRequest'] == null) {
+    merge(
+        timelineMergeRequest: TimelineMergeRequest
+    ): TimelineResult {
+        if (timelineMergeRequest == null) {
             throw new runtime.RequiredError(
                 'timelineMergeRequest',
                 'Required parameter "timelineMergeRequest" was null or undefined when calling merge().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.merge`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineMergeRequest: timelineMergeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.merge`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineMergeRequestToJSON(requestParameters['timelineMergeRequest']),
-        };
+        });
+        return TimelineResultFromJSON(response.json());
     }
 
     /**
-     * Overlay another timeline\'s clips and children onto a timeline.
-     * Overlay another timeline\'s clips and children onto a timeline.
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
+     * @summary Tile a timeline several times, optionally ping-ponging alternate copies.
+     * @param timelineRepeatRequest 
      */
-    protected async _mergeRaw(requestParameters: ApiTimelineAPIMergeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineResult>> {
-        const requestOptions = await this._mergeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Overlay another timeline\'s clips and children onto a timeline.
-     * Overlay another timeline\'s clips and children onto a timeline.
-     */
-    async merge(timelineMergeRequest: TimelineMergeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineResult> {
-        const response = await this._mergeRaw({ timelineMergeRequest: timelineMergeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for repeat without sending the request
-     */
-    protected async _repeatRequestOpts(requestParameters: ApiTimelineAPIRepeatRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineRepeatRequest'] == null) {
+    repeat(
+        timelineRepeatRequest: TimelineRepeatRequest
+    ): TimelineResult {
+        if (timelineRepeatRequest == null) {
             throw new runtime.RequiredError(
                 'timelineRepeatRequest',
                 'Required parameter "timelineRepeatRequest" was null or undefined when calling repeat().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.repeat`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineRepeatRequest: timelineRepeatRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.repeat`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineRepeatRequestToJSON(requestParameters['timelineRepeatRequest']),
-        };
+        });
+        return TimelineResultFromJSON(response.json());
     }
 
     /**
-     * Tile a timeline several times, optionally ping-ponging alternate copies.
-     * Tile a timeline several times, optionally ping-ponging alternate copies.
+     * Reverse a timeline in time about a start and end time.
+     * @summary Reverse a timeline in time about a start and end time.
+     * @param timelineReverseRequest 
      */
-    protected async _repeatRaw(requestParameters: ApiTimelineAPIRepeatRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineResult>> {
-        const requestOptions = await this._repeatRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Tile a timeline several times, optionally ping-ponging alternate copies.
-     * Tile a timeline several times, optionally ping-ponging alternate copies.
-     */
-    async repeat(timelineRepeatRequest: TimelineRepeatRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineResult> {
-        const response = await this._repeatRaw({ timelineRepeatRequest: timelineRepeatRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for reverse without sending the request
-     */
-    protected async _reverseRequestOpts(requestParameters: ApiTimelineAPIReverseRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineReverseRequest'] == null) {
+    reverse(
+        timelineReverseRequest: TimelineReverseRequest
+    ): TimelineResult {
+        if (timelineReverseRequest == null) {
             throw new runtime.RequiredError(
                 'timelineReverseRequest',
                 'Required parameter "timelineReverseRequest" was null or undefined when calling reverse().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.reverse`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineReverseRequest: timelineReverseRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.reverse`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineReverseRequestToJSON(requestParameters['timelineReverseRequest']),
-        };
+        });
+        return TimelineResultFromJSON(response.json());
     }
 
     /**
-     * Reverse a timeline in time about a start and end time.
-     * Reverse a timeline in time about a start and end time.
+     * Scale a timeline in time about an anchor by a factor.
+     * @summary Scale a timeline in time about an anchor by a factor.
+     * @param timelineScaleRequest 
      */
-    protected async _reverseRaw(requestParameters: ApiTimelineAPIReverseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineResult>> {
-        const requestOptions = await this._reverseRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Reverse a timeline in time about a start and end time.
-     * Reverse a timeline in time about a start and end time.
-     */
-    async reverse(timelineReverseRequest: TimelineReverseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineResult> {
-        const response = await this._reverseRaw({ timelineReverseRequest: timelineReverseRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scale without sending the request
-     */
-    protected async _scaleRequestOpts(requestParameters: ApiTimelineAPIScaleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineScaleRequest'] == null) {
+    scale(
+        timelineScaleRequest: TimelineScaleRequest
+    ): TimelineResult {
+        if (timelineScaleRequest == null) {
             throw new runtime.RequiredError(
                 'timelineScaleRequest',
                 'Required parameter "timelineScaleRequest" was null or undefined when calling scale().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.scale`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineScaleRequest: timelineScaleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.scale`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineScaleRequestToJSON(requestParameters['timelineScaleRequest']),
-        };
+        });
+        return TimelineResultFromJSON(response.json());
     }
 
     /**
-     * Scale a timeline in time about an anchor by a factor.
-     * Scale a timeline in time about an anchor by a factor.
+     * Shift a timeline and its children by a delta in milliseconds.
+     * @summary Shift a timeline and its children by a delta in milliseconds.
+     * @param timelineShiftRequest 
      */
-    protected async _scaleRaw(requestParameters: ApiTimelineAPIScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineResult>> {
-        const requestOptions = await this._scaleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Scale a timeline in time about an anchor by a factor.
-     * Scale a timeline in time about an anchor by a factor.
-     */
-    async scale(timelineScaleRequest: TimelineScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineResult> {
-        const response = await this._scaleRaw({ timelineScaleRequest: timelineScaleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for shift without sending the request
-     */
-    protected async _shiftRequestOpts(requestParameters: ApiTimelineAPIShiftRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineShiftRequest'] == null) {
+    shift(
+        timelineShiftRequest: TimelineShiftRequest
+    ): TimelineResult {
+        if (timelineShiftRequest == null) {
             throw new runtime.RequiredError(
                 'timelineShiftRequest',
                 'Required parameter "timelineShiftRequest" was null or undefined when calling shift().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.shift`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineShiftRequest: timelineShiftRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.shift`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineShiftRequestToJSON(requestParameters['timelineShiftRequest']),
-        };
+        });
+        return TimelineResultFromJSON(response.json());
     }
 
     /**
-     * Shift a timeline and its children by a delta in milliseconds.
-     * Shift a timeline and its children by a delta in milliseconds.
+     * Extract a sub-timeline over a time range and rebase it to zero.
+     * @summary Extract a sub-timeline over a time range and rebase it to zero.
+     * @param timelineSliceRequest 
      */
-    protected async _shiftRaw(requestParameters: ApiTimelineAPIShiftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineResult>> {
-        const requestOptions = await this._shiftRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Shift a timeline and its children by a delta in milliseconds.
-     * Shift a timeline and its children by a delta in milliseconds.
-     */
-    async shift(timelineShiftRequest: TimelineShiftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineResult> {
-        const response = await this._shiftRaw({ timelineShiftRequest: timelineShiftRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for slice without sending the request
-     */
-    protected async _sliceRequestOpts(requestParameters: ApiTimelineAPISliceRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineSliceRequest'] == null) {
+    slice(
+        timelineSliceRequest: TimelineSliceRequest
+    ): TimelineResult {
+        if (timelineSliceRequest == null) {
             throw new runtime.RequiredError(
                 'timelineSliceRequest',
                 'Required parameter "timelineSliceRequest" was null or undefined when calling slice().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.slice`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineSliceRequest: timelineSliceRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.slice`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineSliceRequestToJSON(requestParameters['timelineSliceRequest']),
-        };
+        });
+        return TimelineResultFromJSON(response.json());
     }
 
     /**
-     * Extract a sub-timeline over a time range and rebase it to zero.
-     * Extract a sub-timeline over a time range and rebase it to zero.
+     * Offset each clip in a timeline by an index times a step.
+     * @summary Offset each clip in a timeline by an index times a step.
+     * @param timelineStaggerRequest 
      */
-    protected async _sliceRaw(requestParameters: ApiTimelineAPISliceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineResult>> {
-        const requestOptions = await this._sliceRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Extract a sub-timeline over a time range and rebase it to zero.
-     * Extract a sub-timeline over a time range and rebase it to zero.
-     */
-    async slice(timelineSliceRequest: TimelineSliceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineResult> {
-        const response = await this._sliceRaw({ timelineSliceRequest: timelineSliceRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for stagger without sending the request
-     */
-    protected async _staggerRequestOpts(requestParameters: ApiTimelineAPIStaggerRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineStaggerRequest'] == null) {
+    stagger(
+        timelineStaggerRequest: TimelineStaggerRequest
+    ): TimelineResult {
+        if (timelineStaggerRequest == null) {
             throw new runtime.RequiredError(
                 'timelineStaggerRequest',
                 'Required parameter "timelineStaggerRequest" was null or undefined when calling stagger().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.stagger`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineStaggerRequest: timelineStaggerRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.stagger`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineStaggerRequestToJSON(requestParameters['timelineStaggerRequest']),
-        };
+        });
+        return TimelineResultFromJSON(response.json());
     }
 
     /**
-     * Offset each clip in a timeline by an index times a step.
-     * Offset each clip in a timeline by an index times a step.
+     * Return a timeline\'s occupied start and end time, or null when empty.
+     * @summary Return a timeline\'s occupied start and end time, or null when empty.
+     * @param timelineTimeRangeRequest 
      */
-    protected async _staggerRaw(requestParameters: ApiTimelineAPIStaggerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineResult>> {
-        const requestOptions = await this._staggerRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Offset each clip in a timeline by an index times a step.
-     * Offset each clip in a timeline by an index times a step.
-     */
-    async stagger(timelineStaggerRequest: TimelineStaggerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineResult> {
-        const response = await this._staggerRaw({ timelineStaggerRequest: timelineStaggerRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for timeRange without sending the request
-     */
-    protected async _timeRangeRequestOpts(requestParameters: ApiTimelineAPITimeRangeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineTimeRangeRequest'] == null) {
+    timeRange(
+        timelineTimeRangeRequest: TimelineTimeRangeRequest
+    ): OptionalTimeRangeResult {
+        if (timelineTimeRangeRequest == null) {
             throw new runtime.RequiredError(
                 'timelineTimeRangeRequest',
                 'Required parameter "timelineTimeRangeRequest" was null or undefined when calling timeRange().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Timeline.timeRange`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineTimeRangeRequest: timelineTimeRangeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Timeline.timeRange`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineTimeRangeRequestToJSON(requestParameters['timelineTimeRangeRequest']),
-        };
-    }
-
-    /**
-     * Return a timeline\'s occupied start and end time, or null when empty.
-     * Return a timeline\'s occupied start and end time, or null when empty.
-     */
-    protected async _timeRangeRaw(requestParameters: ApiTimelineAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptionalTimeRangeResult>> {
-        const requestOptions = await this._timeRangeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OptionalTimeRangeResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return a timeline\'s occupied start and end time, or null when empty.
-     * Return a timeline\'s occupied start and end time, or null when empty.
-     */
-    async timeRange(timelineTimeRangeRequest: TimelineTimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptionalTimeRangeResult> {
-        const response = await this._timeRangeRaw({ timelineTimeRangeRequest: timelineTimeRangeRequest }, initOverrides);
-        return await response.value();
+        });
+        return OptionalTimeRangeResultFromJSON(response.json());
     }
 
 }

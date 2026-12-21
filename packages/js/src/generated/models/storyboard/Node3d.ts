@@ -398,8 +398,9 @@ export interface Node3d {
 
 
 
+
 /**
- * Check if a given object implements the Node3d interface.
+ * Type guard that checks whether `value` matches `Node3d`.
  */
 export function instanceOfNode3d(value: object): value is Node3d {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -506,8 +507,6 @@ export function Node3dToJSONTyped(value?: Node3d | null, ignoreDiscriminator: bo
     }
 
     return {
-        'id': value['id'] === undefined ? undefined : value['id'] === null ? null : value['id'],
-        'index': value['index'],
         
         'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'additive': value['additive'],
@@ -531,6 +530,8 @@ export function Node3dToJSONTyped(value?: Node3d | null, ignoreDiscriminator: bo
         'frameDelay': value['frameDelay'],
         'frames': value['frames'],
         'has3d': value['has3d'],
+        'id': value['id'],
+        'index': value['index'],
         'inheritsColor': value['inheritsColor'],
         'inheritsOpacity': value['inheritsOpacity'],
         'inheritsRotation': value['inheritsRotation'],

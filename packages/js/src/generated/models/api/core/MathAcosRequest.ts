@@ -25,8 +25,9 @@ export interface MathAcosRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathAcosRequest interface.
+ * Type guard that checks whether `value` matches `MathAcosRequest`.
  */
 export function instanceOfMathAcosRequest(value: object): value is MathAcosRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

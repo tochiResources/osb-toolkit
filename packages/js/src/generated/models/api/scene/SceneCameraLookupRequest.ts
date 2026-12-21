@@ -52,8 +52,9 @@ export interface SceneCameraLookupRequest {
     scene3d?: Scene3d | null;
 }
 
+
 /**
- * Check if a given object implements the SceneCameraLookupRequest interface.
+ * Type guard that checks whether `value` matches `SceneCameraLookupRequest`.
  */
 export function instanceOfSceneCameraLookupRequest(value: object): value is SceneCameraLookupRequest {
     return true;

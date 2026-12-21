@@ -33,13 +33,14 @@ export const CommandValueNoneKindEnum = {
     None: 'none',
 } as const;
 /**
- * The `CommandValueNoneKindEnum` string enum alias.
+ * The `CommandValueNoneKindEnum` enum values.
  */
 export type CommandValueNoneKindEnum = typeof CommandValueNoneKindEnum[keyof typeof CommandValueNoneKindEnum];
 
 
+
 /**
- * Check if a given object implements the CommandValueNone interface.
+ * Type guard that checks whether `value` matches `CommandValueNone`.
  */
 export function instanceOfCommandValueNone(value: object): value is CommandValueNone {
     if (!('kind' in value) || value['kind'] === undefined) return false;

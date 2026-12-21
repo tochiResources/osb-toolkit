@@ -29,8 +29,9 @@ export interface BeatmapBreak {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the BeatmapBreak interface.
+ * Type guard that checks whether `value` matches `BeatmapBreak`.
  */
 export function instanceOfBeatmapBreak(value: object): value is BeatmapBreak {
     if (!('endTime' in value) || value['endTime'] === undefined) return false;

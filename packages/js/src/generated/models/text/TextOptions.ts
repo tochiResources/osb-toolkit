@@ -53,8 +53,9 @@ export interface TextOptions {
     tracking?: number | null;
 }
 
+
 /**
- * Check if a given object implements the TextOptions interface.
+ * Type guard that checks whether `value` matches `TextOptions`.
  */
 export function instanceOfTextOptions(value: object): value is TextOptions {
     return true;

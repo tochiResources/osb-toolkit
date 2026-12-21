@@ -47,8 +47,9 @@ export interface EasingStretchEasingRequest {
 
 
 
+
 /**
- * Check if a given object implements the EasingStretchEasingRequest interface.
+ * Type guard that checks whether `value` matches `EasingStretchEasingRequest`.
  */
 export function instanceOfEasingStretchEasingRequest(value: object): value is EasingStretchEasingRequest {
     if (!('easing' in value) || value['easing'] === undefined) return false;

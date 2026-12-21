@@ -83,8 +83,9 @@ export interface KeyframeFlattenRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeFlattenRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeFlattenRequest`.
  */
 export function instanceOfKeyframeFlattenRequest(value: object): value is KeyframeFlattenRequest {
     return true;

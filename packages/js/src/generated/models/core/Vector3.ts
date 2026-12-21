@@ -33,8 +33,9 @@ export interface Vector3 {
     z: number;
 }
 
+
 /**
- * Check if a given object implements the Vector3 interface.
+ * Type guard that checks whether `value` matches `Vector3`.
  */
 export function instanceOfVector3(value: object): value is Vector3 {
     if (!('x' in value) || value['x'] === undefined) return false;
@@ -87,8 +88,6 @@ export function Vector3ToJSONTyped(value?: Vector3 | null, ignoreDiscriminator: 
         'z': value['z'],
     };
 }
-
-
 import type { Vector2 as Vector2Type } from './Vector2';
 import { Vector2 as makeVector2 } from './Vector2';
 /** A 3D vector with OpenTK-style instance helpers. */
@@ -177,3 +176,4 @@ export namespace Vector3 {
         a.x + (b.x - a.x) * amount, a.y + (b.y - a.y) * amount, a.z + (b.z - a.z) * amount
     );
 }
+

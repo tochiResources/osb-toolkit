@@ -47,7 +47,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation's active frame index at a time.
      */
-    async animationFrameAt(time: number): Promise<IntResult>;
+    animationFrameAt(time: number): IntResult;
     /**
      * Return the 3d animation's active frame index at a time.
      *
@@ -55,7 +55,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation's active frame index at a time.
      */
-    async animationFrameAt(options: Object3dTimeOptions): Promise<IntResult>;
+    animationFrameAt(options: Object3dTimeOptions): IntResult;
     /**
      * Return the 3d animation's active frame index at a time.
      *
@@ -63,7 +63,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation's active frame index at a time.
      */
-    async animationFrameAt(...args: unknown[]): Promise<IntResult> {
+    animationFrameAt(...args: unknown[]): IntResult {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -82,7 +82,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation's active frame texture path at a time.
      */
-    async animationFrameTexturePathAt(time: number): Promise<OptionalStringResult>;
+    animationFrameTexturePathAt(time: number): OptionalStringResult;
     /**
      * Return the 3d animation's active frame texture path at a time.
      *
@@ -90,7 +90,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation's active frame texture path at a time.
      */
-    async animationFrameTexturePathAt(options: Object3dTimeOptions): Promise<OptionalStringResult>;
+    animationFrameTexturePathAt(options: Object3dTimeOptions): OptionalStringResult;
     /**
      * Return the 3d animation's active frame texture path at a time.
      *
@@ -98,7 +98,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation's active frame texture path at a time.
      */
-    async animationFrameTexturePathAt(...args: unknown[]): Promise<OptionalStringResult> {
+    animationFrameTexturePathAt(...args: unknown[]): OptionalStringResult {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -115,7 +115,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Set the 3d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
-    async configure(options: Animation3dConfigureOptions): Promise<Animation3dInfo> {
+    configure(options: Animation3dConfigureOptions): Animation3dInfo {
         return new Animation3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Animation3dAPI['configure']>[0]);
     }
 
@@ -124,8 +124,8 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the effective end time of the 3d animation sprite.
      */
-    async endTime(): Promise<number> {
-        return (await new Animation3dAPI(this.configuration).endTime({ object: this.value } as Parameters<Animation3dAPI['endTime']>[0])).value;
+    endTime(): number {
+        return new Animation3dAPI(this.configuration).endTime({ object: this.value } as Parameters<Animation3dAPI['endTime']>[0]).value;
     }
 
     /**
@@ -135,7 +135,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation frame active at a time.
      */
-    async frameAt(time: number): Promise<IntResult>;
+    frameAt(time: number): IntResult;
     /**
      * Return the 3d animation frame active at a time.
      *
@@ -143,7 +143,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation frame active at a time.
      */
-    async frameAt(options: Object3dTimeOptions): Promise<IntResult>;
+    frameAt(options: Object3dTimeOptions): IntResult;
     /**
      * Return the 3d animation frame active at a time.
      *
@@ -151,7 +151,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation frame active at a time.
      */
-    async frameAt(...args: unknown[]): Promise<IntResult> {
+    frameAt(...args: unknown[]): IntResult {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -168,7 +168,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d animation sprite's identity, animation and frame information.
      */
-    async info(): Promise<Animation3dInfo> {
+    info(): Animation3dInfo {
         return new Animation3dAPI(this.configuration).info({ object: this.value } as Parameters<Animation3dAPI['info']>[0]);
     }
 
@@ -177,8 +177,8 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return one 3d animation loop duration in milliseconds.
      */
-    async loopDuration(): Promise<number> {
-        return (await new Animation3dAPI(this.configuration).loopDuration({ object: this.value } as Parameters<Animation3dAPI['loopDuration']>[0])).value;
+    loopDuration(): number {
+        return new Animation3dAPI(this.configuration).loopDuration({ object: this.value } as Parameters<Animation3dAPI['loopDuration']>[0]).value;
     }
 
     /**
@@ -188,7 +188,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d animation sprite's state at a time.
      */
-    async stateAt(time: number): Promise<Animation3dState>;
+    stateAt(time: number): Animation3dState;
     /**
      * Sample the 3d animation sprite's state at a time.
      *
@@ -196,7 +196,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d animation sprite's state at a time.
      */
-    async stateAt(options: Object3dStateOptions): Promise<Animation3dState>;
+    stateAt(options: Object3dStateOptions): Animation3dState;
     /**
      * Sample the 3d animation sprite's state at a time.
      *
@@ -204,7 +204,7 @@ export abstract class Animation3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d animation sprite's state at a time.
      */
-    async stateAt(...args: unknown[]): Promise<Animation3dState> {
+    stateAt(...args: unknown[]): Animation3dState {
         const options: Object3dStateOptions =
             args.length === 1 && isObject3dStateOptions(args[0])
             ? args[0]

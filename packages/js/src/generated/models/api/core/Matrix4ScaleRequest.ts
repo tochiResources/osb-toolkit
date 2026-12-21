@@ -33,8 +33,9 @@ export interface Matrix4ScaleRequest {
     scale: Vector3;
 }
 
+
 /**
- * Check if a given object implements the Matrix4ScaleRequest interface.
+ * Type guard that checks whether `value` matches `Matrix4ScaleRequest`.
  */
 export function instanceOfMatrix4ScaleRequest(value: object): value is Matrix4ScaleRequest {
     if (!('scale' in value) || value['scale'] === undefined) return false;

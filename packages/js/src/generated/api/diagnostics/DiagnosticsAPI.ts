@@ -44,289 +44,145 @@ import {
     TextRequestToJSON,
 } from '../../models/api/text/TextRequest';
 
-export interface ApiDiagnosticsAPIDiagnoseBeatmapOperationRequest {
-    /**
-     * 
-     */
-    diagnoseBeatmapRequest: DiagnoseBeatmapRequest;
-}
-
-export interface ApiDiagnosticsAPIDiagnoseOsbRequest {
-    /**
-     * 
-     */
-    textRequest: TextRequest;
-}
-
-export interface ApiDiagnosticsAPIDiagnoseOsuRequest {
-    /**
-     * 
-     */
-    textRequest: TextRequest;
-}
-
-export interface ApiDiagnosticsAPIDiagnoseStoryboardOperationRequest {
-    /**
-     * 
-     */
-    diagnoseStoryboardRequest: DiagnoseStoryboardRequest;
-}
-
-export interface ApiDiagnosticsAPIFrameStatsOperationRequest {
-    /**
-     * 
-     */
-    frameStatsRequest: FrameStatsRequest;
-}
-
 /**
  * 
  */
-export class DiagnosticsAPI extends runtime.BaseAPI {
+export class DiagnosticsAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for diagnoseBeatmap without sending the request
+     * Diagnose a beatmap model for timing, structure and metadata issues.
+     * @summary Diagnose a beatmap model for timing, structure and metadata issues.
+     * @param diagnoseBeatmapRequest 
      */
-    protected async _diagnoseBeatmapRequestOpts(requestParameters: ApiDiagnosticsAPIDiagnoseBeatmapOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['diagnoseBeatmapRequest'] == null) {
+    diagnoseBeatmap(
+        diagnoseBeatmapRequest: DiagnoseBeatmapRequest
+    ): DiagnosticReport {
+        if (diagnoseBeatmapRequest == null) {
             throw new runtime.RequiredError(
                 'diagnoseBeatmapRequest',
                 'Required parameter "diagnoseBeatmapRequest" was null or undefined when calling diagnoseBeatmap().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Diagnostics.diagnoseBeatmap`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { diagnoseBeatmapRequest: diagnoseBeatmapRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Diagnostics.diagnoseBeatmap`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: DiagnoseBeatmapRequestToJSON(requestParameters['diagnoseBeatmapRequest']),
-        };
+        });
+        return DiagnosticReportFromJSON(response.json());
     }
 
     /**
-     * Diagnose a beatmap model for timing, structure and metadata issues.
-     * Diagnose a beatmap model for timing, structure and metadata issues.
+     * Diagnose .osb storyboard text for parse and authoring issues.
+     * @summary Diagnose .osb storyboard text for parse and authoring issues.
+     * @param textRequest 
      */
-    protected async _diagnoseBeatmapRaw(requestParameters: ApiDiagnosticsAPIDiagnoseBeatmapOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticReport>> {
-        const requestOptions = await this._diagnoseBeatmapRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => DiagnosticReportFromJSON(jsonValue));
-    }
-
-    /**
-     * Diagnose a beatmap model for timing, structure and metadata issues.
-     * Diagnose a beatmap model for timing, structure and metadata issues.
-     */
-    async diagnoseBeatmap(diagnoseBeatmapRequest: DiagnoseBeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticReport> {
-        const response = await this._diagnoseBeatmapRaw({ diagnoseBeatmapRequest: diagnoseBeatmapRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for diagnoseOsb without sending the request
-     */
-    protected async _diagnoseOsbRequestOpts(requestParameters: ApiDiagnosticsAPIDiagnoseOsbRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textRequest'] == null) {
+    diagnoseOsb(
+        textRequest: TextRequest
+    ): DiagnosticReport {
+        if (textRequest == null) {
             throw new runtime.RequiredError(
                 'textRequest',
                 'Required parameter "textRequest" was null or undefined when calling diagnoseOsb().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Diagnostics.diagnoseOsb`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textRequest: textRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Diagnostics.diagnoseOsb`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextRequestToJSON(requestParameters['textRequest']),
-        };
+        });
+        return DiagnosticReportFromJSON(response.json());
     }
 
     /**
-     * Diagnose .osb storyboard text for parse and authoring issues.
-     * Diagnose .osb storyboard text for parse and authoring issues.
+     * Diagnose .osu beatmap text for timing and structure issues.
+     * @summary Diagnose .osu beatmap text for timing and structure issues.
+     * @param textRequest 
      */
-    protected async _diagnoseOsbRaw(requestParameters: ApiDiagnosticsAPIDiagnoseOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticReport>> {
-        const requestOptions = await this._diagnoseOsbRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => DiagnosticReportFromJSON(jsonValue));
-    }
-
-    /**
-     * Diagnose .osb storyboard text for parse and authoring issues.
-     * Diagnose .osb storyboard text for parse and authoring issues.
-     */
-    async diagnoseOsb(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticReport> {
-        const response = await this._diagnoseOsbRaw({ textRequest: textRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for diagnoseOsu without sending the request
-     */
-    protected async _diagnoseOsuRequestOpts(requestParameters: ApiDiagnosticsAPIDiagnoseOsuRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textRequest'] == null) {
+    diagnoseOsu(
+        textRequest: TextRequest
+    ): DiagnosticReport {
+        if (textRequest == null) {
             throw new runtime.RequiredError(
                 'textRequest',
                 'Required parameter "textRequest" was null or undefined when calling diagnoseOsu().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Diagnostics.diagnoseOsu`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textRequest: textRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Diagnostics.diagnoseOsu`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextRequestToJSON(requestParameters['textRequest']),
-        };
+        });
+        return DiagnosticReportFromJSON(response.json());
     }
 
     /**
-     * Diagnose .osu beatmap text for timing and structure issues.
-     * Diagnose .osu beatmap text for timing and structure issues.
+     * Diagnose a storyboard model for command, timing and overlap issues.
+     * @summary Diagnose a storyboard model for command, timing and overlap issues.
+     * @param diagnoseStoryboardRequest 
      */
-    protected async _diagnoseOsuRaw(requestParameters: ApiDiagnosticsAPIDiagnoseOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticReport>> {
-        const requestOptions = await this._diagnoseOsuRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => DiagnosticReportFromJSON(jsonValue));
-    }
-
-    /**
-     * Diagnose .osu beatmap text for timing and structure issues.
-     * Diagnose .osu beatmap text for timing and structure issues.
-     */
-    async diagnoseOsu(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticReport> {
-        const response = await this._diagnoseOsuRaw({ textRequest: textRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for diagnoseStoryboard without sending the request
-     */
-    protected async _diagnoseStoryboardRequestOpts(requestParameters: ApiDiagnosticsAPIDiagnoseStoryboardOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['diagnoseStoryboardRequest'] == null) {
+    diagnoseStoryboard(
+        diagnoseStoryboardRequest: DiagnoseStoryboardRequest
+    ): DiagnosticReport {
+        if (diagnoseStoryboardRequest == null) {
             throw new runtime.RequiredError(
                 'diagnoseStoryboardRequest',
                 'Required parameter "diagnoseStoryboardRequest" was null or undefined when calling diagnoseStoryboard().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Diagnostics.diagnoseStoryboard`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { diagnoseStoryboardRequest: diagnoseStoryboardRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Diagnostics.diagnoseStoryboard`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: DiagnoseStoryboardRequestToJSON(requestParameters['diagnoseStoryboardRequest']),
-        };
+        });
+        return DiagnosticReportFromJSON(response.json());
     }
 
     /**
-     * Diagnose a storyboard model for command, timing and overlap issues.
-     * Diagnose a storyboard model for command, timing and overlap issues.
+     * Sample a storyboard model\'s frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     * @summary Sample a storyboard model\'s frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
+     * @param frameStatsRequest 
      */
-    protected async _diagnoseStoryboardRaw(requestParameters: ApiDiagnosticsAPIDiagnoseStoryboardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticReport>> {
-        const requestOptions = await this._diagnoseStoryboardRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => DiagnosticReportFromJSON(jsonValue));
-    }
-
-    /**
-     * Diagnose a storyboard model for command, timing and overlap issues.
-     * Diagnose a storyboard model for command, timing and overlap issues.
-     */
-    async diagnoseStoryboard(diagnoseStoryboardRequest: DiagnoseStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticReport> {
-        const response = await this._diagnoseStoryboardRaw({ diagnoseStoryboardRequest: diagnoseStoryboardRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for frameStats without sending the request
-     */
-    protected async _frameStatsRequestOpts(requestParameters: ApiDiagnosticsAPIFrameStatsOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['frameStatsRequest'] == null) {
+    frameStats(
+        frameStatsRequest: FrameStatsRequest
+    ): FrameStatsResult {
+        if (frameStatsRequest == null) {
             throw new runtime.RequiredError(
                 'frameStatsRequest',
                 'Required parameter "frameStatsRequest" was null or undefined when calling frameStats().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Diagnostics.frameStats`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { frameStatsRequest: frameStatsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Diagnostics.frameStats`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: FrameStatsRequestToJSON(requestParameters['frameStatsRequest']),
-        };
-    }
-
-    /**
-     * Sample a storyboard model\'s frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
-     * Sample a storyboard model\'s frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
-     */
-    protected async _frameStatsRaw(requestParameters: ApiDiagnosticsAPIFrameStatsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FrameStatsResult>> {
-        const requestOptions = await this._frameStatsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => FrameStatsResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample a storyboard model\'s frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
-     * Sample a storyboard model\'s frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
-     */
-    async frameStats(frameStatsRequest: FrameStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FrameStatsResult> {
-        const response = await this._frameStatsRaw({ frameStatsRequest: frameStatsRequest }, initOverrides);
-        return await response.value();
+        });
+        return FrameStatsResultFromJSON(response.json());
     }
 
 }

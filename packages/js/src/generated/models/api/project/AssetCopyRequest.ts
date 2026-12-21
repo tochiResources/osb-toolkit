@@ -33,8 +33,9 @@ export interface AssetCopyRequest {
     entries: Array<AssetCopyEntry>;
 }
 
+
 /**
- * Check if a given object implements the AssetCopyRequest interface.
+ * Type guard that checks whether `value` matches `AssetCopyRequest`.
  */
 export function instanceOfAssetCopyRequest(value: object): value is AssetCopyRequest {
     if (!('entries' in value) || value['entries'] === undefined) return false;

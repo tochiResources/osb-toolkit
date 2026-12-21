@@ -29,8 +29,9 @@ export interface AeBrewComposition {
     name: string;
 }
 
+
 /**
- * Check if a given object implements the AeBrewComposition interface.
+ * Type guard that checks whether `value` matches `AeBrewComposition`.
  */
 export function instanceOfAeBrewComposition(value: object): value is AeBrewComposition {
     if (!('id' in value) || value['id'] === undefined) return false;

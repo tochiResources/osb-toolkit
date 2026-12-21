@@ -33,8 +33,9 @@ export interface Matrix4TransposeRequest {
     value: Matrix4;
 }
 
+
 /**
- * Check if a given object implements the Matrix4TransposeRequest interface.
+ * Type guard that checks whether `value` matches `Matrix4TransposeRequest`.
  */
 export function instanceOfMatrix4TransposeRequest(value: object): value is Matrix4TransposeRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

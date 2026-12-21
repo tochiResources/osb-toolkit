@@ -70,8 +70,9 @@ export interface BakePlanOptions {
 
 
 
+
 /**
- * Check if a given object implements the BakePlanOptions interface.
+ * Type guard that checks whether `value` matches `BakePlanOptions`.
  */
 export function instanceOfBakePlanOptions(value: object): value is BakePlanOptions {
     return true;

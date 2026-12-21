@@ -37,8 +37,9 @@ export interface ExportOsbRequest {
     text: string;
 }
 
+
 /**
- * Check if a given object implements the ExportOsbRequest interface.
+ * Type guard that checks whether `value` matches `ExportOsbRequest`.
  */
 export function instanceOfExportOsbRequest(value: object): value is ExportOsbRequest {
     if (!('text' in value) || value['text'] === undefined) return false;

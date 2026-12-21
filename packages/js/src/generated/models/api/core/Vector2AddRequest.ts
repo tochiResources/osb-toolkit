@@ -37,8 +37,9 @@ export interface Vector2AddRequest {
     b: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Vector2AddRequest interface.
+ * Type guard that checks whether `value` matches `Vector2AddRequest`.
  */
 export function instanceOfVector2AddRequest(value: object): value is Vector2AddRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

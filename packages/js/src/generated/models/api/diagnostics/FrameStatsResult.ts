@@ -44,8 +44,9 @@ export interface FrameStatsResult {
     report: FrameStatsReport;
 }
 
+
 /**
- * Check if a given object implements the FrameStatsResult interface.
+ * Type guard that checks whether `value` matches `FrameStatsResult`.
  */
 export function instanceOfFrameStatsResult(value: object): value is FrameStatsResult {
     if (!('diagnostics' in value) || value['diagnostics'] === undefined) return false;

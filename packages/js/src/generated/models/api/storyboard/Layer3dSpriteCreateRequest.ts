@@ -108,8 +108,9 @@ export interface Layer3dSpriteCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Layer3dSpriteCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer3dSpriteCreateRequest`.
  */
 export function instanceOfLayer3dSpriteCreateRequest(value: object): value is Layer3dSpriteCreateRequest {
     if (!('texturePath' in value) || value['texturePath'] === undefined) return false;

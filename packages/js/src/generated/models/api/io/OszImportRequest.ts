@@ -29,8 +29,9 @@ export interface OszImportRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the OszImportRequest interface.
+ * Type guard that checks whether `value` matches `OszImportRequest`.
  */
 export function instanceOfOszImportRequest(value: object): value is OszImportRequest {
     if (!('outputDir' in value) || value['outputDir'] === undefined) return false;

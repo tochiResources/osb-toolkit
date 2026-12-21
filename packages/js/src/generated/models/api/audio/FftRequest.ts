@@ -71,8 +71,9 @@ export interface FftRequest {
 
 
 
+
 /**
- * Check if a given object implements the FftRequest interface.
+ * Type guard that checks whether `value` matches `FftRequest`.
  */
 export function instanceOfFftRequest(value: object): value is FftRequest {
     if (!('path' in value) || value['path'] === undefined) return false;

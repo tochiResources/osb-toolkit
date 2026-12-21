@@ -25,8 +25,9 @@ export interface Matrix4 {
     m: Array<number>;
 }
 
+
 /**
- * Check if a given object implements the Matrix4 interface.
+ * Type guard that checks whether `value` matches `Matrix4`.
  */
 export function instanceOfMatrix4(value: object): value is Matrix4 {
     if (!('m' in value) || value['m'] === undefined) return false;
@@ -73,8 +74,6 @@ export function Matrix4ToJSONTyped(value?: Matrix4 | null, ignoreDiscriminator: 
         'm': value['m'],
     };
 }
-
-
 import type { Vector4 as Vector4Type } from './Vector4';
 import { Vector4 as makeVector4 } from './Vector4';
 import type { Vector3 as Vector3Type } from './Vector3';
@@ -245,3 +244,4 @@ export namespace Matrix4 {
     export const TransformPoint = (a: Matrix4, point: Vector3Type): Vector3Type =>
         (a as Matrix4Instance).transformPoint(point);
 }
+

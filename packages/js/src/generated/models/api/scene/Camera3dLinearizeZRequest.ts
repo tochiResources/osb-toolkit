@@ -37,8 +37,9 @@ export interface Camera3dLinearizeZRequest {
     z: number;
 }
 
+
 /**
- * Check if a given object implements the Camera3dLinearizeZRequest interface.
+ * Type guard that checks whether `value` matches `Camera3dLinearizeZRequest`.
  */
 export function instanceOfCamera3dLinearizeZRequest(value: object): value is Camera3dLinearizeZRequest {
     if (!('camera' in value) || value['camera'] === undefined) return false;

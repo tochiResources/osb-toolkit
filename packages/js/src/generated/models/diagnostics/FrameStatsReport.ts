@@ -57,8 +57,9 @@ export interface FrameStatsReport {
     peakTextureMemory: FrameStats;
 }
 
+
 /**
- * Check if a given object implements the FrameStatsReport interface.
+ * Type guard that checks whether `value` matches `FrameStatsReport`.
  */
 export function instanceOfFrameStatsReport(value: object): value is FrameStatsReport {
     if (!('frames' in value) || value['frames'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface Matrix4Result {
     value: Matrix4;
 }
 
+
 /**
- * Check if a given object implements the Matrix4Result interface.
+ * Type guard that checks whether `value` matches `Matrix4Result`.
  */
 export function instanceOfMatrix4Result(value: object): value is Matrix4Result {
     if (!('value' in value) || value['value'] === undefined) return false;

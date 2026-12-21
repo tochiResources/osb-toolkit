@@ -51,8 +51,9 @@ export interface ObjParseOptions {
 
 
 
+
 /**
- * Check if a given object implements the ObjParseOptions interface.
+ * Type guard that checks whether `value` matches `ObjParseOptions`.
  */
 export function instanceOfObjParseOptions(value: object): value is ObjParseOptions {
     return true;

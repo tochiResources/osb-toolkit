@@ -269,8 +269,9 @@ export interface AeShape {
     zigzagSize?: number | null;
 }
 
+
 /**
- * Check if a given object implements the AeShape interface.
+ * Type guard that checks whether `value` matches `AeShape`.
  */
 export function instanceOfAeShape(value: object): value is AeShape {
     return true;

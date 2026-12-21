@@ -33,8 +33,9 @@ export interface Matrix4FromEulerRequest {
     z: number;
 }
 
+
 /**
- * Check if a given object implements the Matrix4FromEulerRequest interface.
+ * Type guard that checks whether `value` matches `Matrix4FromEulerRequest`.
  */
 export function instanceOfMatrix4FromEulerRequest(value: object): value is Matrix4FromEulerRequest {
     if (!('x' in value) || value['x'] === undefined) return false;

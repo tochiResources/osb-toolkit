@@ -69,8 +69,9 @@ export interface AeTextParagraphRun {
     startIndent?: number;
 }
 
+
 /**
- * Check if a given object implements the AeTextParagraphRun interface.
+ * Type guard that checks whether `value` matches `AeTextParagraphRun`.
  */
 export function instanceOfAeTextParagraphRun(value: object): value is AeTextParagraphRun {
     return true;

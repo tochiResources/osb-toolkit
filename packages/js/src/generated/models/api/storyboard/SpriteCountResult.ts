@@ -25,8 +25,9 @@ export interface SpriteCountResult {
     spriteCount: number;
 }
 
+
 /**
- * Check if a given object implements the SpriteCountResult interface.
+ * Type guard that checks whether `value` matches `SpriteCountResult`.
  */
 export function instanceOfSpriteCountResult(value: object): value is SpriteCountResult {
     if (!('spriteCount' in value) || value['spriteCount'] === undefined) return false;

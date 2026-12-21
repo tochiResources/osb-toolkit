@@ -37,8 +37,9 @@ export interface ColorSaturateRequest {
     color: Color4;
 }
 
+
 /**
- * Check if a given object implements the ColorSaturateRequest interface.
+ * Type guard that checks whether `value` matches `ColorSaturateRequest`.
  */
 export function instanceOfColorSaturateRequest(value: object): value is ColorSaturateRequest {
     if (!('amount' in value) || value['amount'] === undefined) return false;

@@ -162,8 +162,9 @@ export interface Beatmap {
     version: string;
 }
 
+
 /**
- * Check if a given object implements the Beatmap interface.
+ * Type guard that checks whether `value` matches `Beatmap`.
  */
 export function instanceOfBeatmap(value: object): value is Beatmap {
     if (!('approachRate' in value) || value['approachRate'] === undefined) return false;

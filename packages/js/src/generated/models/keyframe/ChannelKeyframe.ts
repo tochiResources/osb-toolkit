@@ -43,8 +43,9 @@ export interface ChannelKeyframe {
 
 
 
+
 /**
- * Check if a given object implements the ChannelKeyframe interface.
+ * Type guard that checks whether `value` matches `ChannelKeyframe`.
  */
 export function instanceOfChannelKeyframe(value: object): value is ChannelKeyframe {
     if (!('time' in value) || value['time'] === undefined) return false;

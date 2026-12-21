@@ -37,8 +37,9 @@ export interface Quaternion {
     z: number;
 }
 
+
 /**
- * Check if a given object implements the Quaternion interface.
+ * Type guard that checks whether `value` matches `Quaternion`.
  */
 export function instanceOfQuaternion(value: object): value is Quaternion {
     if (!('w' in value) || value['w'] === undefined) return false;
@@ -94,8 +95,6 @@ export function QuaternionToJSONTyped(value?: Quaternion | null, ignoreDiscrimin
         'z': value['z'],
     };
 }
-
-
 import type { Matrix4 as Matrix4Type } from './Matrix4';
 import { Matrix4 as makeMatrix4 } from './Matrix4';
 import type { Vector3 as Vector3Type } from './Vector3';
@@ -228,3 +227,4 @@ export namespace Quaternion {
     export const Transform = (q: Quaternion, v: Vector3Type): Vector3Type =>
         makeQuaternionFrom(q).transform(v);
 }
+

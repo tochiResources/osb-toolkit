@@ -25,8 +25,9 @@ export interface ExportOsuResult {
     text: string;
 }
 
+
 /**
- * Check if a given object implements the ExportOsuResult interface.
+ * Type guard that checks whether `value` matches `ExportOsuResult`.
  */
 export function instanceOfExportOsuResult(value: object): value is ExportOsuResult {
     if (!('text' in value) || value['text'] === undefined) return false;

@@ -53,8 +53,9 @@ export interface Transform2d {
     scale?: Channel2d | null;
 }
 
+
 /**
- * Check if a given object implements the Transform2d interface.
+ * Type guard that checks whether `value` matches `Transform2d`.
  */
 export function instanceOfTransform2d(value: object): value is Transform2d {
     return true;

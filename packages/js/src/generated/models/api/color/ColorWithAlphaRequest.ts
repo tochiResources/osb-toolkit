@@ -37,8 +37,9 @@ export interface ColorWithAlphaRequest {
     color: Color4;
 }
 
+
 /**
- * Check if a given object implements the ColorWithAlphaRequest interface.
+ * Type guard that checks whether `value` matches `ColorWithAlphaRequest`.
  */
 export function instanceOfColorWithAlphaRequest(value: object): value is ColorWithAlphaRequest {
     if (!('alpha' in value) || value['alpha'] === undefined) return false;

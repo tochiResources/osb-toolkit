@@ -177,7 +177,7 @@ export abstract class OsuPlayfield {
      *
      * @returns The storyboard centre (320, 240)
      */
-    static async getCentre(): Promise<Vector2> {
+    static getCentre(): Vector2 {
         return new OsuPlayfieldAPI(this.configuration).getCentre();
     }
 
@@ -186,8 +186,8 @@ export abstract class OsuPlayfield {
      *
      * @returns The base hit-object stacking offset (6.4)
      */
-    static async getHitobjectStackingOffset(): Promise<number> {
-        return (await new OsuPlayfieldAPI(this.configuration).getHitobjectStackingOffset()).value;
+    static getHitobjectStackingOffset(): number {
+        return new OsuPlayfieldAPI(this.configuration).getHitobjectStackingOffset().value;
     }
 
     /**
@@ -195,8 +195,8 @@ export abstract class OsuPlayfield {
      *
      * @returns The base hit-object radius (64)
      */
-    static async getObjectRadius(): Promise<number> {
-        return (await new OsuPlayfieldAPI(this.configuration).getObjectRadius()).value;
+    static getObjectRadius(): number {
+        return new OsuPlayfieldAPI(this.configuration).getObjectRadius().value;
     }
 
     /**
@@ -204,7 +204,7 @@ export abstract class OsuPlayfield {
      *
      * @returns The osu! playfield centre in playfield coordinates (256, 192)
      */
-    static async getPlayfieldCentre(): Promise<Vector2> {
+    static getPlayfieldCentre(): Vector2 {
         return new OsuPlayfieldAPI(this.configuration).getPlayfieldCentre();
     }
 
@@ -213,7 +213,7 @@ export abstract class OsuPlayfield {
      *
      * @returns The osu! playfield size (512x384)
      */
-    static async getSize(): Promise<Vector2> {
+    static getSize(): Vector2 {
         return new OsuPlayfieldAPI(this.configuration).getSize();
     }
 
@@ -222,7 +222,7 @@ export abstract class OsuPlayfield {
      *
      * @returns The compact storyboard bounds
      */
-    static async getStoryboardBounds(): Promise<Box2> {
+    static getStoryboardBounds(): Box2 {
         return new OsuPlayfieldAPI(this.configuration).getStoryboardBounds();
     }
 
@@ -231,7 +231,7 @@ export abstract class OsuPlayfield {
      *
      * @returns The playfield-to-storyboard offset (64, 56)
      */
-    static async getStoryboardOffset(): Promise<Vector2> {
+    static getStoryboardOffset(): Vector2 {
         return new OsuPlayfieldAPI(this.configuration).getStoryboardOffset();
     }
 
@@ -240,7 +240,7 @@ export abstract class OsuPlayfield {
      *
      * @returns The compact storyboard size (640x480)
      */
-    static async getStoryboardSize(): Promise<Vector2> {
+    static getStoryboardSize(): Vector2 {
         return new OsuPlayfieldAPI(this.configuration).getStoryboardSize();
     }
 
@@ -249,7 +249,7 @@ export abstract class OsuPlayfield {
      *
      * @returns The widescreen storyboard bounds
      */
-    static async getStoryboardWidescreenBounds(): Promise<Box2> {
+    static getStoryboardWidescreenBounds(): Box2 {
         return new OsuPlayfieldAPI(this.configuration).getStoryboardWidescreenBounds();
     }
 
@@ -258,7 +258,7 @@ export abstract class OsuPlayfield {
      *
      * @returns The widescreen storyboard size (854x480)
      */
-    static async getStoryboardWidescreenSize(): Promise<Vector2> {
+    static getStoryboardWidescreenSize(): Vector2 {
         return new OsuPlayfieldAPI(this.configuration).getStoryboardWidescreenSize();
     }
 }

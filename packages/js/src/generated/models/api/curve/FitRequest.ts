@@ -37,8 +37,9 @@ export interface FitRequest {
     tolerance: number;
 }
 
+
 /**
- * Check if a given object implements the FitRequest interface.
+ * Type guard that checks whether `value` matches `FitRequest`.
  */
 export function instanceOfFitRequest(value: object): value is FitRequest {
     if (!('points' in value) || value['points'] === undefined) return false;

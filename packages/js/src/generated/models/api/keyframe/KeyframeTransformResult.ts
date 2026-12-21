@@ -33,8 +33,9 @@ export interface KeyframeTransformResult {
     value: KeyframeTransformValue;
 }
 
+
 /**
- * Check if a given object implements the KeyframeTransformResult interface.
+ * Type guard that checks whether `value` matches `KeyframeTransformResult`.
  */
 export function instanceOfKeyframeTransformResult(value: object): value is KeyframeTransformResult {
     if (!('value' in value) || value['value'] === undefined) return false;

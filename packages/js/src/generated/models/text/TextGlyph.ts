@@ -73,8 +73,9 @@ export interface TextGlyph {
     word?: number | null;
 }
 
+
 /**
- * Check if a given object implements the TextGlyph interface.
+ * Type guard that checks whether `value` matches `TextGlyph`.
  */
 export function instanceOfTextGlyph(value: object): value is TextGlyph {
     if (!('advance' in value) || value['advance'] === undefined) return false;

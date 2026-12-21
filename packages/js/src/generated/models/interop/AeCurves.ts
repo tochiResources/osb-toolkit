@@ -33,8 +33,9 @@ export interface AeCurves {
     curves?: Array<Array<AeCurvePoint>>;
 }
 
+
 /**
- * Check if a given object implements the AeCurves interface.
+ * Type guard that checks whether `value` matches `AeCurves`.
  */
 export function instanceOfAeCurves(value: object): value is AeCurves {
     return true;

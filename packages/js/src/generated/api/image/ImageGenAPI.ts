@@ -34,121 +34,64 @@ import {
     RenderShapesRequestToJSON,
 } from '../../models/api/image/RenderShapesRequest';
 
-export interface ApiImageGenAPIPackAtlasRequest {
-    /**
-     * 
-     */
-    atlasRequest: AtlasRequest;
-}
-
-export interface ApiImageGenAPIRenderShapesOperationRequest {
-    /**
-     * 
-     */
-    renderShapesRequest: RenderShapesRequest;
-}
-
 /**
  * 
  */
-export class ImageGenAPI extends runtime.BaseAPI {
+export class ImageGenAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for packAtlas without sending the request
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
+     * @summary Pack frame images into a sprite atlas and return its frames and output metadata.
+     * @param atlasRequest 
      */
-    protected async _packAtlasRequestOpts(requestParameters: ApiImageGenAPIPackAtlasRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['atlasRequest'] == null) {
+    packAtlas(
+        atlasRequest: AtlasRequest
+    ): AtlasResult {
+        if (atlasRequest == null) {
             throw new runtime.RequiredError(
                 'atlasRequest',
                 'Required parameter "atlasRequest" was null or undefined when calling packAtlas().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/ImageGen.packAtlas`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { atlasRequest: atlasRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/ImageGen.packAtlas`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AtlasRequestToJSON(requestParameters['atlasRequest']),
-        };
+        });
+        return AtlasResultFromJSON(response.json());
     }
 
     /**
-     * Pack frame images into a sprite atlas and return its frames and output metadata.
-     * Pack frame images into a sprite atlas and return its frames and output metadata.
+     * Render vector shapes into an image and return its dimensions and metadata.
+     * @summary Render vector shapes into an image and return its dimensions and metadata.
+     * @param renderShapesRequest 
      */
-    protected async _packAtlasRaw(requestParameters: ApiImageGenAPIPackAtlasRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AtlasResult>> {
-        const requestOptions = await this._packAtlasRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AtlasResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Pack frame images into a sprite atlas and return its frames and output metadata.
-     * Pack frame images into a sprite atlas and return its frames and output metadata.
-     */
-    async packAtlas(atlasRequest: AtlasRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AtlasResult> {
-        const response = await this._packAtlasRaw({ atlasRequest: atlasRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for renderShapes without sending the request
-     */
-    protected async _renderShapesRequestOpts(requestParameters: ApiImageGenAPIRenderShapesOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['renderShapesRequest'] == null) {
+    renderShapes(
+        renderShapesRequest: RenderShapesRequest
+    ): ImageInfo {
+        if (renderShapesRequest == null) {
             throw new runtime.RequiredError(
                 'renderShapesRequest',
                 'Required parameter "renderShapesRequest" was null or undefined when calling renderShapes().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/ImageGen.renderShapes`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { renderShapesRequest: renderShapesRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/ImageGen.renderShapes`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: RenderShapesRequestToJSON(requestParameters['renderShapesRequest']),
-        };
-    }
-
-    /**
-     * Render vector shapes into an image and return its dimensions and metadata.
-     * Render vector shapes into an image and return its dimensions and metadata.
-     */
-    protected async _renderShapesRaw(requestParameters: ApiImageGenAPIRenderShapesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
-        const requestOptions = await this._renderShapesRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ImageInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Render vector shapes into an image and return its dimensions and metadata.
-     * Render vector shapes into an image and return its dimensions and metadata.
-     */
-    async renderShapes(renderShapesRequest: RenderShapesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
-        const response = await this._renderShapesRaw({ renderShapesRequest: renderShapesRequest }, initOverrides);
-        return await response.value();
+        });
+        return ImageInfoFromJSON(response.json());
     }
 
 }

@@ -25,8 +25,9 @@ export interface MathCosRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathCosRequest interface.
+ * Type guard that checks whether `value` matches `MathCosRequest`.
  */
 export function instanceOfMathCosRequest(value: object): value is MathCosRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

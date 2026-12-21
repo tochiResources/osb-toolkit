@@ -37,8 +37,9 @@ export interface PlacedGlyphOutput {
     sprite: string;
 }
 
+
 /**
- * Check if a given object implements the PlacedGlyphOutput interface.
+ * Type guard that checks whether `value` matches `PlacedGlyphOutput`.
  */
 export function instanceOfPlacedGlyphOutput(value: object): value is PlacedGlyphOutput {
     if (!('character' in value) || value['character'] === undefined) return false;

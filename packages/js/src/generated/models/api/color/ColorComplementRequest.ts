@@ -33,8 +33,9 @@ export interface ColorComplementRequest {
     color: Color4;
 }
 
+
 /**
- * Check if a given object implements the ColorComplementRequest interface.
+ * Type guard that checks whether `value` matches `ColorComplementRequest`.
  */
 export function instanceOfColorComplementRequest(value: object): value is ColorComplementRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

@@ -37,8 +37,9 @@ export interface GlyphAtlas {
     lineHeight?: number;
 }
 
+
 /**
- * Check if a given object implements the GlyphAtlas interface.
+ * Type guard that checks whether `value` matches `GlyphAtlas`.
  */
 export function instanceOfGlyphAtlas(value: object): value is GlyphAtlas {
     return true;

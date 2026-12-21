@@ -29,8 +29,9 @@ export interface IoSetModifiedRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the IoSetModifiedRequest interface.
+ * Type guard that checks whether `value` matches `IoSetModifiedRequest`.
  */
 export function instanceOfIoSetModifiedRequest(value: object): value is IoSetModifiedRequest {
     if (!('path' in value) || value['path'] === undefined) return false;

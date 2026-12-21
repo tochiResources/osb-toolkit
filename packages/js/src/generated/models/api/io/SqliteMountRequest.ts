@@ -43,8 +43,9 @@ export interface SqliteMountRequest {
     table?: string | null;
 }
 
+
 /**
- * Check if a given object implements the SqliteMountRequest interface.
+ * Type guard that checks whether `value` matches `SqliteMountRequest`.
  */
 export function instanceOfSqliteMountRequest(value: object): value is SqliteMountRequest {
     if (!('handle' in value) || value['handle'] === undefined) return false;

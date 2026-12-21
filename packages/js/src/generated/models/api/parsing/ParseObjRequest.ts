@@ -37,8 +37,9 @@ export interface ParseObjRequest {
     text: string;
 }
 
+
 /**
- * Check if a given object implements the ParseObjRequest interface.
+ * Type guard that checks whether `value` matches `ParseObjRequest`.
  */
 export function instanceOfParseObjRequest(value: object): value is ParseObjRequest {
     if (!('text' in value) || value['text'] === undefined) return false;

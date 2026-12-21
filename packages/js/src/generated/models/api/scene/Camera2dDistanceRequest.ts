@@ -37,8 +37,9 @@ export interface Camera2dDistanceRequest {
     distance: number;
 }
 
+
 /**
- * Check if a given object implements the Camera2dDistanceRequest interface.
+ * Type guard that checks whether `value` matches `Camera2dDistanceRequest`.
  */
 export function instanceOfCamera2dDistanceRequest(value: object): value is Camera2dDistanceRequest {
     if (!('camera' in value) || value['camera'] === undefined) return false;

@@ -37,8 +37,9 @@ export interface EasingRemapEasingRequest {
     t: number;
 }
 
+
 /**
- * Check if a given object implements the EasingRemapEasingRequest interface.
+ * Type guard that checks whether `value` matches `EasingRemapEasingRequest`.
  */
 export function instanceOfEasingRemapEasingRequest(value: object): value is EasingRemapEasingRequest {
     if (!('segments' in value) || value['segments'] === undefined) return false;

@@ -44,8 +44,9 @@ export interface SceneCameraValue {
     camera3d?: Camera3d | null;
 }
 
+
 /**
- * Check if a given object implements the SceneCameraValue interface.
+ * Type guard that checks whether `value` matches `SceneCameraValue`.
  */
 export function instanceOfSceneCameraValue(value: object): value is SceneCameraValue {
     return true;

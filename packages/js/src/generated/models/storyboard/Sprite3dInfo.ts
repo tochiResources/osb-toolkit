@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Node3dInfo } from './Node3dInfo';
 import { mapValues } from '../../runtime';
+import type { Node3dInfo as ParentModel } from './Node3dInfo';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -76,11 +76,7 @@ import {
  * @export
  * @interface Sprite3dInfo
  */
-export interface Sprite3dInfo extends Node3dInfo {
-    /**
-     * The object's zero-based index among its siblings.
-     */
-    readonly index: number;
+export interface Sprite3dInfo extends ParentModel {
     /**
      * Whether the sprite starts additive.
      */
@@ -101,8 +97,9 @@ export interface Sprite3dInfo extends Node3dInfo {
 
 
 
+
 /**
- * Check if a given object implements the Sprite3dInfo interface.
+ * Type guard that checks whether `value` matches `Sprite3dInfo`.
  */
 export function instanceOfSprite3dInfo(value: object): value is Sprite3dInfo {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -175,12 +172,12 @@ export function Sprite3dInfoToJSONTyped(value?: Sprite3dInfo | null, ignoreDiscr
     }
 
     return {
-        'index': value['index'],
         
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object3dInfoToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
+        'index': value['index'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],

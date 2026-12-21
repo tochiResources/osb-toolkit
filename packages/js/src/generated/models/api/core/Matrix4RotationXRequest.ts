@@ -25,8 +25,9 @@ export interface Matrix4RotationXRequest {
     angle: number;
 }
 
+
 /**
- * Check if a given object implements the Matrix4RotationXRequest interface.
+ * Type guard that checks whether `value` matches `Matrix4RotationXRequest`.
  */
 export function instanceOfMatrix4RotationXRequest(value: object): value is Matrix4RotationXRequest {
     if (!('angle' in value) || value['angle'] === undefined) return false;

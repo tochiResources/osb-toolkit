@@ -88,8 +88,9 @@ export interface CommandRequest {
 
 
 
+
 /**
- * Check if a given object implements the CommandRequest interface.
+ * Type guard that checks whether `value` matches `CommandRequest`.
  */
 export function instanceOfCommandRequest(value: object): value is CommandRequest {
     if (!('endTime' in value) || value['endTime'] === undefined) return false;

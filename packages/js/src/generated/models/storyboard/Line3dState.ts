@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Sprite3dState } from './Sprite3dState';
 import { mapValues } from '../../runtime';
+import type { Sprite3dState as ParentModel } from './Sprite3dState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -62,7 +62,7 @@ import {
  * @export
  * @interface Line3dState
  */
-export interface Line3dState extends Sprite3dState {
+export interface Line3dState extends ParentModel {
     /**
      * The texture size used for scale conversion.
      */
@@ -83,8 +83,9 @@ export interface Line3dState extends Sprite3dState {
 
 
 
+
 /**
- * Check if a given object implements the Line3dState interface.
+ * Type guard that checks whether `value` matches `Line3dState`.
  */
 export function instanceOfLine3dState(value: object): value is Line3dState {
     return true;

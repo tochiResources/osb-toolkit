@@ -73,8 +73,9 @@ export interface KeyframeLoopKeyframesRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeLoopKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeLoopKeyframesRequest`.
  */
 export function instanceOfKeyframeLoopKeyframesRequest(value: object): value is KeyframeLoopKeyframesRequest {
     return true;

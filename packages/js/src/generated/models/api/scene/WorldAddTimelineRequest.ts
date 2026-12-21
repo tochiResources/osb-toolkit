@@ -44,8 +44,9 @@ export interface WorldAddTimelineRequest {
     world: World;
 }
 
+
 /**
- * Check if a given object implements the WorldAddTimelineRequest interface.
+ * Type guard that checks whether `value` matches `WorldAddTimelineRequest`.
  */
 export function instanceOfWorldAddTimelineRequest(value: object): value is WorldAddTimelineRequest {
     if (!('timeline' in value) || value['timeline'] === undefined) return false;

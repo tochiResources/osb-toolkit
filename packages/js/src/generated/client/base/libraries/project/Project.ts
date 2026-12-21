@@ -31,7 +31,7 @@ export abstract class Project {
      *
      * @returns The entries
      */
-    static async list(bytes: number[]): Promise<ProjectArchiveListing>;
+    static list(bytes: number[]): ProjectArchiveListing;
     /**
      * List a project archive's entries without extracting them.
      *
@@ -39,7 +39,7 @@ export abstract class Project {
      *
      * @returns The entries
      */
-    static async list(options: ProjectBytesOptions): Promise<ProjectArchiveListing>;
+    static list(options: ProjectBytesOptions): ProjectArchiveListing;
     /**
      * List a project archive's entries without extracting them.
      *
@@ -47,7 +47,7 @@ export abstract class Project {
      *
      * @returns The entries
      */
-    static async list(...args: unknown[]): Promise<ProjectArchiveListing> {
+    static list(...args: unknown[]): ProjectArchiveListing {
         const options: ProjectBytesOptions =
             args.length === 1 && isProjectBytesOptions(args[0])
             ? args[0]
@@ -66,7 +66,7 @@ export abstract class Project {
      *
      * @returns The project
      */
-    static async open(root: string): Promise<ProjectInfo>;
+    static open(root: string): ProjectInfo;
     /**
      * Open a project folder: its manifest, asset files and whether its database exists.
      *
@@ -75,7 +75,7 @@ export abstract class Project {
      *
      * @returns The project
      */
-    static async open(root: string, options?: Omit<ProjectFolderOptions, 'root'>): Promise<ProjectInfo>;
+    static open(root: string, options?: Omit<ProjectFolderOptions, 'root'>): ProjectInfo;
     /**
      * Open a project folder: its manifest, asset files and whether its database exists.
      *
@@ -83,7 +83,7 @@ export abstract class Project {
      *
      * @returns The project
      */
-    static async open(options: ProjectFolderOptions): Promise<ProjectInfo>;
+    static open(options: ProjectFolderOptions): ProjectInfo;
     /**
      * Open a project folder: its manifest, asset files and whether its database exists.
      *
@@ -91,7 +91,7 @@ export abstract class Project {
      *
      * @returns The project
      */
-    static async open(...args: unknown[]): Promise<ProjectInfo> {
+    static open(...args: unknown[]): ProjectInfo {
         const options: ProjectFolderOptions =
             args.length === 1 && isProjectFolderOptions(args[0])
             ? args[0]
@@ -112,7 +112,7 @@ export abstract class Project {
      *
      * @returns The archive
      */
-    static async pack(entries: ArchiveEntry[]): Promise<ProjectArchive>;
+    static pack(entries: ArchiveEntry[]): ProjectArchive;
     /**
      * Pack files into a gzipped project archive.
      *
@@ -121,7 +121,7 @@ export abstract class Project {
      *
      * @returns The archive
      */
-    static async pack(entries: ArchiveEntry[], options?: Omit<ProjectPackOptions, 'entries'>): Promise<ProjectArchive>;
+    static pack(entries: ArchiveEntry[], options?: Omit<ProjectPackOptions, 'entries'>): ProjectArchive;
     /**
      * Pack files into a gzipped project archive.
      *
@@ -129,7 +129,7 @@ export abstract class Project {
      *
      * @returns The archive
      */
-    static async pack(options: ProjectPackOptions): Promise<ProjectArchive>;
+    static pack(options: ProjectPackOptions): ProjectArchive;
     /**
      * Pack files into a gzipped project archive.
      *
@@ -137,7 +137,7 @@ export abstract class Project {
      *
      * @returns The archive
      */
-    static async pack(...args: unknown[]): Promise<ProjectArchive> {
+    static pack(...args: unknown[]): ProjectArchive {
         const options: ProjectPackOptions =
             args.length === 1 && isProjectPackOptions(args[0])
             ? args[0]
@@ -158,7 +158,7 @@ export abstract class Project {
      *
      * @returns The archive
      */
-    static async packFolder(root: string): Promise<ProjectArchive>;
+    static packFolder(root: string): ProjectArchive;
     /**
      * Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
      *
@@ -167,7 +167,7 @@ export abstract class Project {
      *
      * @returns The archive
      */
-    static async packFolder(root: string, options?: Omit<ProjectPackFolderOptions, 'root'>): Promise<ProjectArchive>;
+    static packFolder(root: string, options?: Omit<ProjectPackFolderOptions, 'root'>): ProjectArchive;
     /**
      * Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
      *
@@ -175,7 +175,7 @@ export abstract class Project {
      *
      * @returns The archive
      */
-    static async packFolder(options: ProjectPackFolderOptions): Promise<ProjectArchive>;
+    static packFolder(options: ProjectPackFolderOptions): ProjectArchive;
     /**
      * Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
      *
@@ -183,7 +183,7 @@ export abstract class Project {
      *
      * @returns The archive
      */
-    static async packFolder(...args: unknown[]): Promise<ProjectArchive> {
+    static packFolder(...args: unknown[]): ProjectArchive {
         const options: ProjectPackFolderOptions =
             args.length === 1 && isProjectPackFolderOptions(args[0])
             ? args[0]
@@ -204,7 +204,7 @@ export abstract class Project {
      *
      * @returns The manifest
      */
-    static async parseManifest(text: string): Promise<ProjectManifest>;
+    static parseManifest(text: string): ProjectManifest;
     /**
      * Parse project manifest YAML; unknown fields are kept verbatim.
      *
@@ -212,7 +212,7 @@ export abstract class Project {
      *
      * @returns The manifest
      */
-    static async parseManifest(options: TextRequestOptions): Promise<ProjectManifest>;
+    static parseManifest(options: TextRequestOptions): ProjectManifest;
     /**
      * Parse project manifest YAML; unknown fields are kept verbatim.
      *
@@ -220,7 +220,7 @@ export abstract class Project {
      *
      * @returns The manifest
      */
-    static async parseManifest(...args: unknown[]): Promise<ProjectManifest> {
+    static parseManifest(...args: unknown[]): ProjectManifest {
         const options: TextRequestOptions =
             args.length === 1 && isTextRequestOptions(args[0])
             ? args[0]
@@ -241,7 +241,7 @@ export abstract class Project {
      *
      * @returns The manifest
      */
-    static async setExtension(manifest: ProjectManifest, adapterId: string, value: unknown): Promise<ProjectManifest>;
+    static setExtension(manifest: ProjectManifest, adapterId: string, value: unknown): ProjectManifest;
     /**
      * Set (or with `null` remove) an adapter's data in a manifest's `extensions`.
      *
@@ -249,7 +249,7 @@ export abstract class Project {
      *
      * @returns The manifest
      */
-    static async setExtension(options: ProjectSetExtensionOptions): Promise<ProjectManifest>;
+    static setExtension(options: ProjectSetExtensionOptions): ProjectManifest;
     /**
      * Set (or with `null` remove) an adapter's data in a manifest's `extensions`.
      *
@@ -257,7 +257,7 @@ export abstract class Project {
      *
      * @returns The manifest
      */
-    static async setExtension(...args: unknown[]): Promise<ProjectManifest> {
+    static setExtension(...args: unknown[]): ProjectManifest {
         const options: ProjectSetExtensionOptions =
             args.length === 1 && isProjectSetExtensionOptions(args[0])
             ? args[0]
@@ -276,7 +276,7 @@ export abstract class Project {
      *
      * @returns The rows
      */
-    static async snapshotAe(root: string): Promise<AeLiveSnapshot>;
+    static snapshotAe(root: string): AeLiveSnapshot;
     /**
      * Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
      *
@@ -285,7 +285,7 @@ export abstract class Project {
      *
      * @returns The rows
      */
-    static async snapshotAe(root: string, options?: Omit<ProjectFolderOptions, 'root'>): Promise<AeLiveSnapshot>;
+    static snapshotAe(root: string, options?: Omit<ProjectFolderOptions, 'root'>): AeLiveSnapshot;
     /**
      * Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
      *
@@ -293,7 +293,7 @@ export abstract class Project {
      *
      * @returns The rows
      */
-    static async snapshotAe(options: ProjectFolderOptions): Promise<AeLiveSnapshot>;
+    static snapshotAe(options: ProjectFolderOptions): AeLiveSnapshot;
     /**
      * Read the live-extraction rows (compositions, layers, keyframes) of a project folder's database, for `AfterEffects.parseLive` (native builds only).
      *
@@ -301,7 +301,7 @@ export abstract class Project {
      *
      * @returns The rows
      */
-    static async snapshotAe(...args: unknown[]): Promise<AeLiveSnapshot> {
+    static snapshotAe(...args: unknown[]): AeLiveSnapshot {
         const options: ProjectFolderOptions =
             args.length === 1 && isProjectFolderOptions(args[0])
             ? args[0]
@@ -322,7 +322,7 @@ export abstract class Project {
      *
      * @returns The files
      */
-    static async unpack(bytes: number[]): Promise<ProjectArchiveEntries>;
+    static unpack(bytes: number[]): ProjectArchiveEntries;
     /**
      * Unpack a project archive's files (unsafe paths are rejected).
      *
@@ -330,7 +330,7 @@ export abstract class Project {
      *
      * @returns The files
      */
-    static async unpack(options: ProjectBytesOptions): Promise<ProjectArchiveEntries>;
+    static unpack(options: ProjectBytesOptions): ProjectArchiveEntries;
     /**
      * Unpack a project archive's files (unsafe paths are rejected).
      *
@@ -338,7 +338,7 @@ export abstract class Project {
      *
      * @returns The files
      */
-    static async unpack(...args: unknown[]): Promise<ProjectArchiveEntries> {
+    static unpack(...args: unknown[]): ProjectArchiveEntries {
         const options: ProjectBytesOptions =
             args.length === 1 && isProjectBytesOptions(args[0])
             ? args[0]
@@ -357,7 +357,7 @@ export abstract class Project {
      *
      * @returns The manifest
      */
-    static async unpackFolder(target: string): Promise<ProjectManifest>;
+    static unpackFolder(target: string): ProjectManifest;
     /**
      * Extract a project archive (bytes or file) into a folder and return its manifest.
      *
@@ -366,7 +366,7 @@ export abstract class Project {
      *
      * @returns The manifest
      */
-    static async unpackFolder(target: string, options?: Omit<ProjectUnpackFolderOptions, 'target'>): Promise<ProjectManifest>;
+    static unpackFolder(target: string, options?: Omit<ProjectUnpackFolderOptions, 'target'>): ProjectManifest;
     /**
      * Extract a project archive (bytes or file) into a folder and return its manifest.
      *
@@ -374,7 +374,7 @@ export abstract class Project {
      *
      * @returns The manifest
      */
-    static async unpackFolder(options: ProjectUnpackFolderOptions): Promise<ProjectManifest>;
+    static unpackFolder(options: ProjectUnpackFolderOptions): ProjectManifest;
     /**
      * Extract a project archive (bytes or file) into a folder and return its manifest.
      *
@@ -382,7 +382,7 @@ export abstract class Project {
      *
      * @returns The manifest
      */
-    static async unpackFolder(...args: unknown[]): Promise<ProjectManifest> {
+    static unpackFolder(...args: unknown[]): ProjectManifest {
         const options: ProjectUnpackFolderOptions =
             args.length === 1 && isProjectUnpackFolderOptions(args[0])
             ? args[0]
@@ -403,7 +403,7 @@ export abstract class Project {
      *
      * @returns The YAML
      */
-    static async writeManifest(manifest: ProjectManifest): Promise<string>;
+    static writeManifest(manifest: ProjectManifest): string;
     /**
      * Write a project manifest as YAML.
      *
@@ -411,7 +411,7 @@ export abstract class Project {
      *
      * @returns The YAML
      */
-    static async writeManifest(options: ProjectManifestOptions): Promise<string>;
+    static writeManifest(options: ProjectManifestOptions): string;
     /**
      * Write a project manifest as YAML.
      *
@@ -419,7 +419,7 @@ export abstract class Project {
      *
      * @returns The YAML
      */
-    static async writeManifest(...args: unknown[]): Promise<string> {
+    static writeManifest(...args: unknown[]): string {
         const options: ProjectManifestOptions =
             args.length === 1 && isProjectManifestOptions(args[0])
             ? args[0]
@@ -428,6 +428,6 @@ export abstract class Project {
             : (() => {
                   throw new TypeError(`writeManifest: unsupported arguments`);
               })();
-        return (await new ProjectAPI(this.configuration).writeManifest(options)).value;
+        return new ProjectAPI(this.configuration).writeManifest(options).value;
     }
 }

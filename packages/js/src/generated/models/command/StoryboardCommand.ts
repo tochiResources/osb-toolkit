@@ -69,8 +69,9 @@ export interface StoryboardCommand {
 
 
 
+
 /**
- * Check if a given object implements the StoryboardCommand interface.
+ * Type guard that checks whether `value` matches `StoryboardCommand`.
  */
 export function instanceOfStoryboardCommand(value: object): value is StoryboardCommand {
     if (!('easing' in value) || value['easing'] === undefined) return false;

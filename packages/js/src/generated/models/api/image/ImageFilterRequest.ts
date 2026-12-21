@@ -29,8 +29,9 @@ export interface ImageFilterRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the ImageFilterRequest interface.
+ * Type guard that checks whether `value` matches `ImageFilterRequest`.
  */
 export function instanceOfImageFilterRequest(value: object): value is ImageFilterRequest {
     if (!('output' in value) || value['output'] === undefined) return false;

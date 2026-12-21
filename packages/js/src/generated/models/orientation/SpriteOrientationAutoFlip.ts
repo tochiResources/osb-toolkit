@@ -56,13 +56,14 @@ export const SpriteOrientationAutoFlipModeEnum = {
     AutoFlip: 'autoFlip',
 } as const;
 /**
- * The `SpriteOrientationAutoFlipModeEnum` string enum alias.
+ * The `SpriteOrientationAutoFlipModeEnum` enum values.
  */
 export type SpriteOrientationAutoFlipModeEnum = typeof SpriteOrientationAutoFlipModeEnum[keyof typeof SpriteOrientationAutoFlipModeEnum];
 
 
+
 /**
- * Check if a given object implements the SpriteOrientationAutoFlip interface.
+ * Type guard that checks whether `value` matches `SpriteOrientationAutoFlip`.
  */
 export function instanceOfSpriteOrientationAutoFlip(value: object): value is SpriteOrientationAutoFlip {
     if (!('mode' in value) || value['mode'] === undefined) return false;

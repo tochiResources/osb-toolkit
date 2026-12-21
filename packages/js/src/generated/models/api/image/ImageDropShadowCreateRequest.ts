@@ -45,8 +45,9 @@ export interface ImageDropShadowCreateRequest {
     offsetY: number;
 }
 
+
 /**
- * Check if a given object implements the ImageDropShadowCreateRequest interface.
+ * Type guard that checks whether `value` matches `ImageDropShadowCreateRequest`.
  */
 export function instanceOfImageDropShadowCreateRequest(value: object): value is ImageDropShadowCreateRequest {
     if (!('blur' in value) || value['blur'] === undefined) return false;

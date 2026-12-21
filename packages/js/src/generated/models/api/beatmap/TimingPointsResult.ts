@@ -33,8 +33,9 @@ export interface TimingPointsResult {
     timingPoints: Array<ControlPoint>;
 }
 
+
 /**
- * Check if a given object implements the TimingPointsResult interface.
+ * Type guard that checks whether `value` matches `TimingPointsResult`.
  */
 export function instanceOfTimingPointsResult(value: object): value is TimingPointsResult {
     if (!('timingPoints' in value) || value['timingPoints'] === undefined) return false;

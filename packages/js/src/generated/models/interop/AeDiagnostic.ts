@@ -37,8 +37,9 @@ export interface AeDiagnostic {
     message?: string;
 }
 
+
 /**
- * Check if a given object implements the AeDiagnostic interface.
+ * Type guard that checks whether `value` matches `AeDiagnostic`.
  */
 export function instanceOfAeDiagnostic(value: object): value is AeDiagnostic {
     return true;

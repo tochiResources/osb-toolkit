@@ -33,13 +33,14 @@ export const SpriteOrientationMeshModeEnum = {
     Mesh: 'mesh',
 } as const;
 /**
- * The `SpriteOrientationMeshModeEnum` string enum alias.
+ * The `SpriteOrientationMeshModeEnum` enum values.
  */
 export type SpriteOrientationMeshModeEnum = typeof SpriteOrientationMeshModeEnum[keyof typeof SpriteOrientationMeshModeEnum];
 
 
+
 /**
- * Check if a given object implements the SpriteOrientationMesh interface.
+ * Type guard that checks whether `value` matches `SpriteOrientationMesh`.
  */
 export function instanceOfSpriteOrientationMesh(value: object): value is SpriteOrientationMesh {
     if (!('mode' in value) || value['mode'] === undefined) return false;

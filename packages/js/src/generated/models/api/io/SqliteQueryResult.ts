@@ -30,8 +30,9 @@ export interface SqliteQueryResult {
     rows: Array<Array<any>>;
 }
 
+
 /**
- * Check if a given object implements the SqliteQueryResult interface.
+ * Type guard that checks whether `value` matches `SqliteQueryResult`.
  */
 export function instanceOfSqliteQueryResult(value: object): value is SqliteQueryResult {
     if (!('columns' in value) || value['columns'] === undefined) return false;

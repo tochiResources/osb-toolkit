@@ -33,6 +33,7 @@ interface MethodExtension {
   method: string;
   static: boolean;
   runtime: boolean;
+  async?: boolean;
   options?: string;
   overloads?: Overload[];
   constructor?: { call: string; parameters: string[]; defaults: Record<string, unknown> };
@@ -221,7 +222,7 @@ function callLines(language: string, method: MethodExtension, returns: boolean):
     const call = `${receiver}${method.method}(${args})`;
     switch (language) {
       case 'typescript':
-        return `${returns ? 'const result = ' : ''}await ${call};`;
+        return `${returns ? 'const result = ' : ''}${method.async ? 'await ' : ''}${call};`;
       case 'wasm':
         return `${returns ? 'const result = ' : ''}${call};`;
       case 'csharp':

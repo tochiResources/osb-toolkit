@@ -43,8 +43,9 @@ export interface EasingRepeatEasingRequest {
 
 
 
+
 /**
- * Check if a given object implements the EasingRepeatEasingRequest interface.
+ * Type guard that checks whether `value` matches `EasingRepeatEasingRequest`.
  */
 export function instanceOfEasingRepeatEasingRequest(value: object): value is EasingRepeatEasingRequest {
     if (!('easing' in value) || value['easing'] === undefined) return false;

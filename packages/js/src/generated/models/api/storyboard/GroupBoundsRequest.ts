@@ -56,8 +56,9 @@ export interface GroupBoundsRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the GroupBoundsRequest interface.
+ * Type guard that checks whether `value` matches `GroupBoundsRequest`.
  */
 export function instanceOfGroupBoundsRequest(value: object): value is GroupBoundsRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

@@ -78,8 +78,9 @@ export interface Node3dOrientationRequest {
     startTime?: number;
 }
 
+
 /**
- * Check if a given object implements the Node3dOrientationRequest interface.
+ * Type guard that checks whether `value` matches `Node3dOrientationRequest`.
  */
 export function instanceOfNode3dOrientationRequest(value: object): value is Node3dOrientationRequest {
     return true;

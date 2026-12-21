@@ -30,8 +30,9 @@ export interface MediaInfoRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the MediaInfoRequest interface.
+ * Type guard that checks whether `value` matches `MediaInfoRequest`.
  */
 export function instanceOfMediaInfoRequest(value: object): value is MediaInfoRequest {
     if (!('path' in value) || value['path'] === undefined) return false;

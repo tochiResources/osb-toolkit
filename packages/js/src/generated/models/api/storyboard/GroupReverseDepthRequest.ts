@@ -29,8 +29,9 @@ export interface GroupReverseDepthRequest {
     value: boolean;
 }
 
+
 /**
- * Check if a given object implements the GroupReverseDepthRequest interface.
+ * Type guard that checks whether `value` matches `GroupReverseDepthRequest`.
  */
 export function instanceOfGroupReverseDepthRequest(value: object): value is GroupReverseDepthRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

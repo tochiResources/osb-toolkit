@@ -33,8 +33,9 @@ export interface Vector3ListResult {
     value: Array<Vector3>;
 }
 
+
 /**
- * Check if a given object implements the Vector3ListResult interface.
+ * Type guard that checks whether `value` matches `Vector3ListResult`.
  */
 export function instanceOfVector3ListResult(value: object): value is Vector3ListResult {
     if (!('value' in value) || value['value'] === undefined) return false;

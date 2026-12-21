@@ -29,8 +29,9 @@ export interface GeneratedFile {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the GeneratedFile interface.
+ * Type guard that checks whether `value` matches `GeneratedFile`.
  */
 export function instanceOfGeneratedFile(value: object): value is GeneratedFile {
     if (!('contents' in value) || value['contents'] === undefined) return false;

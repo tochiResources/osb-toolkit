@@ -33,8 +33,9 @@ export interface Vector4LengthRequest {
     value: Vector4;
 }
 
+
 /**
- * Check if a given object implements the Vector4LengthRequest interface.
+ * Type guard that checks whether `value` matches `Vector4LengthRequest`.
  */
 export function instanceOfVector4LengthRequest(value: object): value is Vector4LengthRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

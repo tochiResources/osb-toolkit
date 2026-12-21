@@ -45,13 +45,14 @@ export const SpriteOrientationLegacyModeEnum = {
     Legacy: 'legacy',
 } as const;
 /**
- * The `SpriteOrientationLegacyModeEnum` string enum alias.
+ * The `SpriteOrientationLegacyModeEnum` enum values.
  */
 export type SpriteOrientationLegacyModeEnum = typeof SpriteOrientationLegacyModeEnum[keyof typeof SpriteOrientationLegacyModeEnum];
 
 
+
 /**
- * Check if a given object implements the SpriteOrientationLegacy interface.
+ * Type guard that checks whether `value` matches `SpriteOrientationLegacy`.
  */
 export function instanceOfSpriteOrientationLegacy(value: object): value is SpriteOrientationLegacy {
     if (!('mode' in value) || value['mode'] === undefined) return false;

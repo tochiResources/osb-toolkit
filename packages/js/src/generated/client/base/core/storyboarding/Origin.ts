@@ -27,7 +27,7 @@ export abstract class Origin {
      *
      * @returns The vector or boolean returned by the invoked origin helper
      */
-    static async call(name: string): Promise<unknown>;
+    static call(name: string): unknown;
     /**
      * Dispatch a raw origin helper by name.
      *
@@ -36,7 +36,7 @@ export abstract class Origin {
      *
      * @returns The vector or boolean returned by the invoked origin helper
      */
-    static async call(name: string, input: unknown): Promise<unknown>;
+    static call(name: string, input: unknown): unknown;
     /**
      * Dispatch a raw origin helper by name.
      *
@@ -44,7 +44,7 @@ export abstract class Origin {
      *
      * @returns The vector or boolean returned by the invoked origin helper
      */
-    static async call(options: HelperOptions): Promise<unknown>;
+    static call(options: HelperOptions): unknown;
     /**
      * Dispatch a raw origin helper by name.
      *
@@ -52,7 +52,7 @@ export abstract class Origin {
      *
      * @returns The vector or boolean returned by the invoked origin helper
      */
-    static async call(...args: unknown[]): Promise<unknown> {
+    static call(...args: unknown[]): unknown {
         const options: HelperOptions =
             args.length === 1 && isHelperOptions(args[0])
             ? args[0]
@@ -63,7 +63,7 @@ export abstract class Origin {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return (await new OriginAPI(this.configuration).call(options)).value;
+        return new OriginAPI(this.configuration).call(options).value;
     }
 
     /**
@@ -75,7 +75,7 @@ export abstract class Origin {
      *
      * @returns The anchor offset vector for the origin
      */
-    static async getOriginVector(origin: OsbOrigin, width: number, height: number): Promise<Vector2>;
+    static getOriginVector(origin: OsbOrigin, width: number, height: number): Vector2;
     /**
      * Return an anchor origin's offset vector for an image size.
      *
@@ -83,7 +83,7 @@ export abstract class Origin {
      *
      * @returns The anchor offset vector for the origin
      */
-    static async getOriginVector(options: OriginGetOriginVectorOptions): Promise<Vector2>;
+    static getOriginVector(options: OriginGetOriginVectorOptions): Vector2;
     /**
      * Return an anchor origin's offset vector for an image size.
      *
@@ -91,7 +91,7 @@ export abstract class Origin {
      *
      * @returns The anchor offset vector for the origin
      */
-    static async getOriginVector(...args: unknown[]): Promise<Vector2> {
+    static getOriginVector(...args: unknown[]): Vector2 {
         const options: OriginGetOriginVectorOptions =
             args.length === 1 && isOriginGetOriginVectorOptions(args[0])
             ? args[0]
@@ -100,7 +100,7 @@ export abstract class Origin {
             : (() => {
                   throw new TypeError(`getOriginVector: unsupported arguments`);
               })();
-        return (await new OriginAPI(this.configuration).getOriginVector(options)).value;
+        return new OriginAPI(this.configuration).getOriginVector(options).value;
     }
 
     /**
@@ -113,7 +113,7 @@ export abstract class Origin {
      *
      * @returns Whether the sampled sprite bounds intersect the screen
      */
-    static async inScreenBounds(position: Vector2, size: Vector2, rotation: number, origin: Vector2): Promise<boolean>;
+    static inScreenBounds(position: Vector2, size: Vector2, rotation: number, origin: Vector2): boolean;
     /**
      * Check whether a rotated sprite's bounds intersect the screen.
      *
@@ -121,7 +121,7 @@ export abstract class Origin {
      *
      * @returns Whether the sampled sprite bounds intersect the screen
      */
-    static async inScreenBounds(options: OriginInScreenBoundsOptions): Promise<boolean>;
+    static inScreenBounds(options: OriginInScreenBoundsOptions): boolean;
     /**
      * Check whether a rotated sprite's bounds intersect the screen.
      *
@@ -129,7 +129,7 @@ export abstract class Origin {
      *
      * @returns Whether the sampled sprite bounds intersect the screen
      */
-    static async inScreenBounds(...args: unknown[]): Promise<boolean> {
+    static inScreenBounds(...args: unknown[]): boolean {
         const options: OriginInScreenBoundsOptions =
             args.length === 1 && isOriginInScreenBoundsOptions(args[0])
             ? args[0]
@@ -138,7 +138,7 @@ export abstract class Origin {
             : (() => {
                   throw new TypeError(`inScreenBounds: unsupported arguments`);
               })();
-        return (await new OriginAPI(this.configuration).inScreenBounds(options)).value;
+        return new OriginAPI(this.configuration).inScreenBounds(options).value;
     }
 
     /**
@@ -151,7 +151,7 @@ export abstract class Origin {
      *
      * @returns The resolved 2D anchor point
      */
-    static async resolveAnchor(origin: OsbOrigin, anchor: Vector2, width: number, height: number): Promise<Vector2>;
+    static resolveAnchor(origin: OsbOrigin, anchor: Vector2, width: number, height: number): Vector2;
     /**
      * Resolve a 2D anchor point relative to an image size and origin.
      *
@@ -159,7 +159,7 @@ export abstract class Origin {
      *
      * @returns The resolved 2D anchor point
      */
-    static async resolveAnchor(options: OriginResolveAnchorOptions): Promise<Vector2>;
+    static resolveAnchor(options: OriginResolveAnchorOptions): Vector2;
     /**
      * Resolve a 2D anchor point relative to an image size and origin.
      *
@@ -167,7 +167,7 @@ export abstract class Origin {
      *
      * @returns The resolved 2D anchor point
      */
-    static async resolveAnchor(...args: unknown[]): Promise<Vector2> {
+    static resolveAnchor(...args: unknown[]): Vector2 {
         const options: OriginResolveAnchorOptions =
             args.length === 1 && isOriginResolveAnchorOptions(args[0])
             ? args[0]
@@ -176,7 +176,7 @@ export abstract class Origin {
             : (() => {
                   throw new TypeError(`resolveAnchor: unsupported arguments`);
               })();
-        return (await new OriginAPI(this.configuration).resolveAnchor(options)).value;
+        return new OriginAPI(this.configuration).resolveAnchor(options).value;
     }
 
     /**
@@ -189,7 +189,7 @@ export abstract class Origin {
      *
      * @returns The resolved 3D anchor point
      */
-    static async resolveAnchor3d(origin: OsbOrigin, anchor: Vector3, width: number, height: number): Promise<Vector3>;
+    static resolveAnchor3d(origin: OsbOrigin, anchor: Vector3, width: number, height: number): Vector3;
     /**
      * Resolve a 3D anchor point relative to an image size and origin.
      *
@@ -197,7 +197,7 @@ export abstract class Origin {
      *
      * @returns The resolved 3D anchor point
      */
-    static async resolveAnchor3d(options: OriginResolveAnchor3dOptions): Promise<Vector3>;
+    static resolveAnchor3d(options: OriginResolveAnchor3dOptions): Vector3;
     /**
      * Resolve a 3D anchor point relative to an image size and origin.
      *
@@ -205,7 +205,7 @@ export abstract class Origin {
      *
      * @returns The resolved 3D anchor point
      */
-    static async resolveAnchor3d(...args: unknown[]): Promise<Vector3> {
+    static resolveAnchor3d(...args: unknown[]): Vector3 {
         const options: OriginResolveAnchor3dOptions =
             args.length === 1 && isOriginResolveAnchor3dOptions(args[0])
             ? args[0]
@@ -214,6 +214,6 @@ export abstract class Origin {
             : (() => {
                   throw new TypeError(`resolveAnchor3d: unsupported arguments`);
               })();
-        return (await new OriginAPI(this.configuration).resolveAnchor3d(options)).value;
+        return new OriginAPI(this.configuration).resolveAnchor3d(options).value;
     }
 }

@@ -64,345 +64,172 @@ import {
     OptimizeStoryboardRequestToJSON,
 } from '../../models/api/optimize/OptimizeStoryboardRequest';
 
-export interface ApiOptimizeAPIOptimizeOsbRequest {
-    /**
-     * 
-     */
-    optimizeRequest: OptimizeRequest;
-}
-
-export interface ApiOptimizeAPIOptimizeOsuOperationRequest {
-    /**
-     * 
-     */
-    optimizeOsuRequest: OptimizeOsuRequest;
-}
-
-export interface ApiOptimizeAPIOptimizeStoryboardOperationRequest {
-    /**
-     * 
-     */
-    optimizeStoryboardRequest: OptimizeStoryboardRequest;
-}
-
-export interface ApiOptimizeAPIReduceCommandsRequest {
-    /**
-     * 
-     */
-    optimizeReduceCommandsRequest: OptimizeReduceCommandsRequest;
-}
-
-export interface ApiOptimizeAPIReduceKeyframesRequest {
-    /**
-     * 
-     */
-    optimizeReduceKeyframesRequest: OptimizeReduceKeyframesRequest;
-}
-
-export interface ApiOptimizeAPISmoothKeyframesRequest {
-    /**
-     * 
-     */
-    optimizeSmoothKeyframesRequest: OptimizeSmoothKeyframesRequest;
-}
-
 /**
  * 
  */
-export class OptimizeAPI extends runtime.BaseAPI {
+export class OptimizeAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for optimizeOsb without sending the request
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
+     * @summary Optimize .osb storyboard text and return the rewritten text with statistics.
+     * @param optimizeRequest 
      */
-    protected async _optimizeOsbRequestOpts(requestParameters: ApiOptimizeAPIOptimizeOsbRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['optimizeRequest'] == null) {
+    optimizeOsb(
+        optimizeRequest: OptimizeRequest
+    ): OptimizeResult {
+        if (optimizeRequest == null) {
             throw new runtime.RequiredError(
                 'optimizeRequest',
                 'Required parameter "optimizeRequest" was null or undefined when calling optimizeOsb().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Optimize.optimizeOsb`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { optimizeRequest: optimizeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Optimize.optimizeOsb`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OptimizeRequestToJSON(requestParameters['optimizeRequest']),
-        };
+        });
+        return OptimizeResultFromJSON(response.json());
     }
 
     /**
-     * Optimize .osb storyboard text and return the rewritten text with statistics.
-     * Optimize .osb storyboard text and return the rewritten text with statistics.
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
+     * @summary Remove duplicate or unnecessary timing points from .osu text and return statistics.
+     * @param optimizeOsuRequest 
      */
-    protected async _optimizeOsbRaw(requestParameters: ApiOptimizeAPIOptimizeOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeResult>> {
-        const requestOptions = await this._optimizeOsbRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OptimizeResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Optimize .osb storyboard text and return the rewritten text with statistics.
-     * Optimize .osb storyboard text and return the rewritten text with statistics.
-     */
-    async optimizeOsb(optimizeRequest: OptimizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeResult> {
-        const response = await this._optimizeOsbRaw({ optimizeRequest: optimizeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for optimizeOsu without sending the request
-     */
-    protected async _optimizeOsuRequestOpts(requestParameters: ApiOptimizeAPIOptimizeOsuOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['optimizeOsuRequest'] == null) {
+    optimizeOsu(
+        optimizeOsuRequest: OptimizeOsuRequest
+    ): OptimizeOsuResult {
+        if (optimizeOsuRequest == null) {
             throw new runtime.RequiredError(
                 'optimizeOsuRequest',
                 'Required parameter "optimizeOsuRequest" was null or undefined when calling optimizeOsu().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Optimize.optimizeOsu`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { optimizeOsuRequest: optimizeOsuRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Optimize.optimizeOsu`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OptimizeOsuRequestToJSON(requestParameters['optimizeOsuRequest']),
-        };
+        });
+        return OptimizeOsuResultFromJSON(response.json());
     }
 
     /**
-     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
-     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
+     * @summary Optimize a storyboard model and return the rewritten .osb text with statistics.
+     * @param optimizeStoryboardRequest 
      */
-    protected async _optimizeOsuRaw(requestParameters: ApiOptimizeAPIOptimizeOsuOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeOsuResult>> {
-        const requestOptions = await this._optimizeOsuRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OptimizeOsuResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
-     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
-     */
-    async optimizeOsu(optimizeOsuRequest: OptimizeOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeOsuResult> {
-        const response = await this._optimizeOsuRaw({ optimizeOsuRequest: optimizeOsuRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for optimizeStoryboard without sending the request
-     */
-    protected async _optimizeStoryboardRequestOpts(requestParameters: ApiOptimizeAPIOptimizeStoryboardOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['optimizeStoryboardRequest'] == null) {
+    optimizeStoryboard(
+        optimizeStoryboardRequest: OptimizeStoryboardRequest
+    ): OptimizeResult {
+        if (optimizeStoryboardRequest == null) {
             throw new runtime.RequiredError(
                 'optimizeStoryboardRequest',
                 'Required parameter "optimizeStoryboardRequest" was null or undefined when calling optimizeStoryboard().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Optimize.optimizeStoryboard`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { optimizeStoryboardRequest: optimizeStoryboardRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Optimize.optimizeStoryboard`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OptimizeStoryboardRequestToJSON(requestParameters['optimizeStoryboardRequest']),
-        };
+        });
+        return OptimizeResultFromJSON(response.json());
     }
 
     /**
-     * Optimize a storyboard model and return the rewritten .osb text with statistics.
-     * Optimize a storyboard model and return the rewritten .osb text with statistics.
+     * Resample and simplify an existing storyboard\'s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     * @summary Resample and simplify an existing storyboard\'s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     * @param optimizeReduceCommandsRequest 
      */
-    protected async _optimizeStoryboardRaw(requestParameters: ApiOptimizeAPIOptimizeStoryboardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeResult>> {
-        const requestOptions = await this._optimizeStoryboardRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OptimizeResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Optimize a storyboard model and return the rewritten .osb text with statistics.
-     * Optimize a storyboard model and return the rewritten .osb text with statistics.
-     */
-    async optimizeStoryboard(optimizeStoryboardRequest: OptimizeStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeResult> {
-        const response = await this._optimizeStoryboardRaw({ optimizeStoryboardRequest: optimizeStoryboardRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for reduceCommands without sending the request
-     */
-    protected async _reduceCommandsRequestOpts(requestParameters: ApiOptimizeAPIReduceCommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['optimizeReduceCommandsRequest'] == null) {
+    reduceCommands(
+        optimizeReduceCommandsRequest: OptimizeReduceCommandsRequest
+    ): OptimizeReduceCommandsResult {
+        if (optimizeReduceCommandsRequest == null) {
             throw new runtime.RequiredError(
                 'optimizeReduceCommandsRequest',
                 'Required parameter "optimizeReduceCommandsRequest" was null or undefined when calling reduceCommands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Optimize.reduceCommands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { optimizeReduceCommandsRequest: optimizeReduceCommandsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Optimize.reduceCommands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OptimizeReduceCommandsRequestToJSON(requestParameters['optimizeReduceCommandsRequest']),
-        };
+        });
+        return OptimizeReduceCommandsResultFromJSON(response.json());
     }
 
     /**
-     * Resample and simplify an existing storyboard\'s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
-     * Resample and simplify an existing storyboard\'s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
+     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     * @summary Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     * @param optimizeReduceKeyframesRequest 
      */
-    protected async _reduceCommandsRaw(requestParameters: ApiOptimizeAPIReduceCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeReduceCommandsResult>> {
-        const requestOptions = await this._reduceCommandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OptimizeReduceCommandsResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Resample and simplify an existing storyboard\'s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
-     * Resample and simplify an existing storyboard\'s sprite commands per kind with the generate sampling (its defaults when none is given). A kind is only replaced when the result has fewer commands; loops and triggers are kept.
-     */
-    async reduceCommands(optimizeReduceCommandsRequest: OptimizeReduceCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeReduceCommandsResult> {
-        const response = await this._reduceCommandsRaw({ optimizeReduceCommandsRequest: optimizeReduceCommandsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for reduceKeyframes without sending the request
-     */
-    protected async _reduceKeyframesRequestOpts(requestParameters: ApiOptimizeAPIReduceKeyframesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['optimizeReduceKeyframesRequest'] == null) {
+    reduceKeyframes(
+        optimizeReduceKeyframesRequest: OptimizeReduceKeyframesRequest
+    ): KeyframesResult {
+        if (optimizeReduceKeyframesRequest == null) {
             throw new runtime.RequiredError(
                 'optimizeReduceKeyframesRequest',
                 'Required parameter "optimizeReduceKeyframesRequest" was null or undefined when calling reduceKeyframes().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Optimize.reduceKeyframes`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { optimizeReduceKeyframesRequest: optimizeReduceKeyframesRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Optimize.reduceKeyframes`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OptimizeReduceKeyframesRequestToJSON(requestParameters['optimizeReduceKeyframesRequest']),
-        };
+        });
+        return KeyframesResultFromJSON(response.json());
     }
 
     /**
-     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
-     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
+     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     * @summary Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
+     * @param optimizeSmoothKeyframesRequest 
      */
-    protected async _reduceKeyframesRaw(requestParameters: ApiOptimizeAPIReduceKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KeyframesResult>> {
-        const requestOptions = await this._reduceKeyframesRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => KeyframesResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
-     * Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker by default, Visvalingam, Optimal, EasingFit or Raw), optional jitter smoothing, start/end thresholds and rounding.
-     */
-    async reduceKeyframes(optimizeReduceKeyframesRequest: OptimizeReduceKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KeyframesResult> {
-        const response = await this._reduceKeyframesRaw({ optimizeReduceKeyframesRequest: optimizeReduceKeyframesRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for smoothKeyframes without sending the request
-     */
-    protected async _smoothKeyframesRequestOpts(requestParameters: ApiOptimizeAPISmoothKeyframesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['optimizeSmoothKeyframesRequest'] == null) {
+    smoothKeyframes(
+        optimizeSmoothKeyframesRequest: OptimizeSmoothKeyframesRequest
+    ): KeyframesResult {
+        if (optimizeSmoothKeyframesRequest == null) {
             throw new runtime.RequiredError(
                 'optimizeSmoothKeyframesRequest',
                 'Required parameter "optimizeSmoothKeyframesRequest" was null or undefined when calling smoothKeyframes().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Optimize.smoothKeyframes`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { optimizeSmoothKeyframesRequest: optimizeSmoothKeyframesRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Optimize.smoothKeyframes`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OptimizeSmoothKeyframesRequestToJSON(requestParameters['optimizeSmoothKeyframesRequest']),
-        };
-    }
-
-    /**
-     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
-     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
-     */
-    protected async _smoothKeyframesRaw(requestParameters: ApiOptimizeAPISmoothKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<KeyframesResult>> {
-        const requestOptions = await this._smoothKeyframesRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => KeyframesResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
-     * Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping every keyframe and both endpoints.
-     */
-    async smoothKeyframes(optimizeSmoothKeyframesRequest: OptimizeSmoothKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<KeyframesResult> {
-        const response = await this._smoothKeyframesRaw({ optimizeSmoothKeyframesRequest: optimizeSmoothKeyframesRequest }, initOverrides);
-        return await response.value();
+        });
+        return KeyframesResultFromJSON(response.json());
     }
 
 }

@@ -41,8 +41,9 @@ export interface AtlasResult {
     width: number;
 }
 
+
 /**
- * Check if a given object implements the AtlasResult interface.
+ * Type guard that checks whether `value` matches `AtlasResult`.
  */
 export function instanceOfAtlasResult(value: object): value is AtlasResult {
     if (!('frames' in value) || value['frames'] === undefined) return false;

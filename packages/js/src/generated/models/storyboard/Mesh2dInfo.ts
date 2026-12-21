@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Sprite2dInfo } from './Sprite2dInfo';
 import { mapValues } from '../../runtime';
+import type { Sprite2dInfo as ParentModel } from './Sprite2dInfo';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -83,11 +83,7 @@ import {
  * @export
  * @interface Mesh2dInfo
  */
-export interface Mesh2dInfo extends Sprite2dInfo {
-    /**
-     * The object's zero-based index among its siblings.
-     */
-    readonly index: number;
+export interface Mesh2dInfo extends ParentModel {
     /**
      * The texture size used for scale conversion.
      */
@@ -128,8 +124,9 @@ export interface Mesh2dInfo extends Sprite2dInfo {
 
 
 
+
 /**
- * Check if a given object implements the Mesh2dInfo interface.
+ * Type guard that checks whether `value` matches `Mesh2dInfo`.
  */
 export function instanceOfMesh2dInfo(value: object): value is Mesh2dInfo {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -205,12 +202,12 @@ export function Mesh2dInfoToJSONTyped(value?: Mesh2dInfo | null, ignoreDiscrimin
     }
 
     return {
-        'index': value['index'],
         
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
+        'index': value['index'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],

@@ -85,8 +85,9 @@ export interface RotateSampling {
 
 
 
+
 /**
- * Check if a given object implements the RotateSampling interface.
+ * Type guard that checks whether `value` matches `RotateSampling`.
  */
 export function instanceOfRotateSampling(value: object): value is RotateSampling {
     return true;

@@ -27,7 +27,7 @@ export abstract class Quaternion {
      *
      * @returns Return the conjugate of a quaternion.
      */
-    static async conjugate(quaternion: QuaternionModel): Promise<QuaternionModel>;
+    static conjugate(quaternion: QuaternionModel): QuaternionModel;
     /**
      * Return the conjugate of a quaternion.
      *
@@ -35,7 +35,7 @@ export abstract class Quaternion {
      *
      * @returns Return the conjugate of a quaternion.
      */
-    static async conjugate(options: QuaternionConjugateOptions): Promise<QuaternionModel>;
+    static conjugate(options: QuaternionConjugateOptions): QuaternionModel;
     /**
      * Return the conjugate of a quaternion.
      *
@@ -43,7 +43,7 @@ export abstract class Quaternion {
      *
      * @returns Return the conjugate of a quaternion.
      */
-    static async conjugate(...args: unknown[]): Promise<QuaternionModel> {
+    static conjugate(...args: unknown[]): QuaternionModel {
         const options: QuaternionConjugateOptions =
             args.length === 1 && isQuaternionConjugateOptions(args[0])
             ? args[0]
@@ -52,7 +52,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`conjugate: unsupported arguments`);
               })();
-        return (await new QuaternionAPI(this.configuration).conjugate(options)).value;
+        return new QuaternionAPI(this.configuration).conjugate(options).value;
     }
 
     /**
@@ -63,7 +63,7 @@ export abstract class Quaternion {
      *
      * @returns Compute the dot product of two quaternions.
      */
-    static async dot(a: QuaternionModel, b: QuaternionModel): Promise<number>;
+    static dot(a: QuaternionModel, b: QuaternionModel): number;
     /**
      * Compute the dot product of two quaternions.
      *
@@ -71,7 +71,7 @@ export abstract class Quaternion {
      *
      * @returns Compute the dot product of two quaternions.
      */
-    static async dot(options: QuaternionDotOptions): Promise<number>;
+    static dot(options: QuaternionDotOptions): number;
     /**
      * Compute the dot product of two quaternions.
      *
@@ -79,7 +79,7 @@ export abstract class Quaternion {
      *
      * @returns Compute the dot product of two quaternions.
      */
-    static async dot(...args: unknown[]): Promise<number> {
+    static dot(...args: unknown[]): number {
         const options: QuaternionDotOptions =
             args.length === 1 && isQuaternionDotOptions(args[0])
             ? args[0]
@@ -88,7 +88,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`dot: unsupported arguments`);
               })();
-        return (await new QuaternionAPI(this.configuration).dot(options)).value;
+        return new QuaternionAPI(this.configuration).dot(options).value;
     }
 
     /**
@@ -99,7 +99,7 @@ export abstract class Quaternion {
      *
      * @returns Build a quaternion from an axis and an angle (radians).
      */
-    static async fromAxisAngle(axis: Vector3, angle: number): Promise<QuaternionModel>;
+    static fromAxisAngle(axis: Vector3, angle: number): QuaternionModel;
     /**
      * Build a quaternion from an axis and an angle (radians).
      *
@@ -107,7 +107,7 @@ export abstract class Quaternion {
      *
      * @returns Build a quaternion from an axis and an angle (radians).
      */
-    static async fromAxisAngle(options: QuaternionFromAxisAngleOptions): Promise<QuaternionModel>;
+    static fromAxisAngle(options: QuaternionFromAxisAngleOptions): QuaternionModel;
     /**
      * Build a quaternion from an axis and an angle (radians).
      *
@@ -115,7 +115,7 @@ export abstract class Quaternion {
      *
      * @returns Build a quaternion from an axis and an angle (radians).
      */
-    static async fromAxisAngle(...args: unknown[]): Promise<QuaternionModel> {
+    static fromAxisAngle(...args: unknown[]): QuaternionModel {
         const options: QuaternionFromAxisAngleOptions =
             args.length === 1 && isQuaternionFromAxisAngleOptions(args[0])
             ? args[0]
@@ -124,7 +124,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`fromAxisAngle: unsupported arguments`);
               })();
-        return (await new QuaternionAPI(this.configuration).fromAxisAngle(options)).value;
+        return new QuaternionAPI(this.configuration).fromAxisAngle(options).value;
     }
 
     /**
@@ -136,7 +136,7 @@ export abstract class Quaternion {
      *
      * @returns Build a quaternion from intrinsic XYZ Euler angles (radians).
      */
-    static async fromEuler(x: number, y: number, z: number): Promise<QuaternionModel>;
+    static fromEuler(x: number, y: number, z: number): QuaternionModel;
     /**
      * Build a quaternion from intrinsic XYZ Euler angles (radians).
      *
@@ -144,7 +144,7 @@ export abstract class Quaternion {
      *
      * @returns Build a quaternion from intrinsic XYZ Euler angles (radians).
      */
-    static async fromEuler(options: QuaternionFromEulerOptions): Promise<QuaternionModel>;
+    static fromEuler(options: QuaternionFromEulerOptions): QuaternionModel;
     /**
      * Build a quaternion from intrinsic XYZ Euler angles (radians).
      *
@@ -152,7 +152,7 @@ export abstract class Quaternion {
      *
      * @returns Build a quaternion from intrinsic XYZ Euler angles (radians).
      */
-    static async fromEuler(...args: unknown[]): Promise<QuaternionModel> {
+    static fromEuler(...args: unknown[]): QuaternionModel {
         const options: QuaternionFromEulerOptions =
             args.length === 1 && isQuaternionFromEulerOptions(args[0])
             ? args[0]
@@ -161,7 +161,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`fromEuler: unsupported arguments`);
               })();
-        return (await new QuaternionAPI(this.configuration).fromEuler(options)).value;
+        return new QuaternionAPI(this.configuration).fromEuler(options).value;
     }
 
     /**
@@ -169,8 +169,8 @@ export abstract class Quaternion {
      *
      * @returns Return the identity quaternion.
      */
-    static async identity(): Promise<QuaternionModel> {
-        return (await new QuaternionAPI(this.configuration).identity({})).value;
+    static identity(): QuaternionModel {
+        return new QuaternionAPI(this.configuration).identity({}).value;
     }
 
     /**
@@ -180,7 +180,7 @@ export abstract class Quaternion {
      *
      * @returns Return the length of a quaternion.
      */
-    static async length(quaternion: QuaternionModel): Promise<number>;
+    static length(quaternion: QuaternionModel): number;
     /**
      * Return the length of a quaternion.
      *
@@ -188,7 +188,7 @@ export abstract class Quaternion {
      *
      * @returns Return the length of a quaternion.
      */
-    static async length(options: QuaternionLengthOptions): Promise<number>;
+    static length(options: QuaternionLengthOptions): number;
     /**
      * Return the length of a quaternion.
      *
@@ -196,7 +196,7 @@ export abstract class Quaternion {
      *
      * @returns Return the length of a quaternion.
      */
-    static async length(...args: unknown[]): Promise<number> {
+    static length(...args: unknown[]): number {
         const options: QuaternionLengthOptions =
             args.length === 1 && isQuaternionLengthOptions(args[0])
             ? args[0]
@@ -205,7 +205,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`length: unsupported arguments`);
               })();
-        return (await new QuaternionAPI(this.configuration).length(options)).value;
+        return new QuaternionAPI(this.configuration).length(options).value;
     }
 
     /**
@@ -216,7 +216,7 @@ export abstract class Quaternion {
      *
      * @returns Multiply two quaternions.
      */
-    static async multiply(a: QuaternionModel, b: QuaternionModel): Promise<QuaternionModel>;
+    static multiply(a: QuaternionModel, b: QuaternionModel): QuaternionModel;
     /**
      * Multiply two quaternions.
      *
@@ -224,7 +224,7 @@ export abstract class Quaternion {
      *
      * @returns Multiply two quaternions.
      */
-    static async multiply(options: QuaternionMultiplyOptions): Promise<QuaternionModel>;
+    static multiply(options: QuaternionMultiplyOptions): QuaternionModel;
     /**
      * Multiply two quaternions.
      *
@@ -232,7 +232,7 @@ export abstract class Quaternion {
      *
      * @returns Multiply two quaternions.
      */
-    static async multiply(...args: unknown[]): Promise<QuaternionModel> {
+    static multiply(...args: unknown[]): QuaternionModel {
         const options: QuaternionMultiplyOptions =
             args.length === 1 && isQuaternionMultiplyOptions(args[0])
             ? args[0]
@@ -241,7 +241,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`multiply: unsupported arguments`);
               })();
-        return (await new QuaternionAPI(this.configuration).multiply(options)).value;
+        return new QuaternionAPI(this.configuration).multiply(options).value;
     }
 
     /**
@@ -251,7 +251,7 @@ export abstract class Quaternion {
      *
      * @returns Normalize a quaternion to unit length.
      */
-    static async normalize(quaternion: QuaternionModel): Promise<QuaternionModel>;
+    static normalize(quaternion: QuaternionModel): QuaternionModel;
     /**
      * Normalize a quaternion to unit length.
      *
@@ -259,7 +259,7 @@ export abstract class Quaternion {
      *
      * @returns Normalize a quaternion to unit length.
      */
-    static async normalize(options: QuaternionNormalizeOptions): Promise<QuaternionModel>;
+    static normalize(options: QuaternionNormalizeOptions): QuaternionModel;
     /**
      * Normalize a quaternion to unit length.
      *
@@ -267,7 +267,7 @@ export abstract class Quaternion {
      *
      * @returns Normalize a quaternion to unit length.
      */
-    static async normalize(...args: unknown[]): Promise<QuaternionModel> {
+    static normalize(...args: unknown[]): QuaternionModel {
         const options: QuaternionNormalizeOptions =
             args.length === 1 && isQuaternionNormalizeOptions(args[0])
             ? args[0]
@@ -276,7 +276,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`normalize: unsupported arguments`);
               })();
-        return (await new QuaternionAPI(this.configuration).normalize(options)).value;
+        return new QuaternionAPI(this.configuration).normalize(options).value;
     }
 
     /**
@@ -287,7 +287,7 @@ export abstract class Quaternion {
      *
      * @returns Rotate a 3D vector by a quaternion.
      */
-    static async rotateVector(quaternion: QuaternionModel, vector: Vector3): Promise<Vector3>;
+    static rotateVector(quaternion: QuaternionModel, vector: Vector3): Vector3;
     /**
      * Rotate a 3D vector by a quaternion.
      *
@@ -295,7 +295,7 @@ export abstract class Quaternion {
      *
      * @returns Rotate a 3D vector by a quaternion.
      */
-    static async rotateVector(options: QuaternionRotateVectorOptions): Promise<Vector3>;
+    static rotateVector(options: QuaternionRotateVectorOptions): Vector3;
     /**
      * Rotate a 3D vector by a quaternion.
      *
@@ -303,7 +303,7 @@ export abstract class Quaternion {
      *
      * @returns Rotate a 3D vector by a quaternion.
      */
-    static async rotateVector(...args: unknown[]): Promise<Vector3> {
+    static rotateVector(...args: unknown[]): Vector3 {
         const options: QuaternionRotateVectorOptions =
             args.length === 1 && isQuaternionRotateVectorOptions(args[0])
             ? args[0]
@@ -312,7 +312,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`rotateVector: unsupported arguments`);
               })();
-        return (await new QuaternionAPI(this.configuration).rotateVector(options)).value;
+        return new QuaternionAPI(this.configuration).rotateVector(options).value;
     }
 
     /**
@@ -324,7 +324,7 @@ export abstract class Quaternion {
      *
      * @returns Spherically interpolate between two quaternions.
      */
-    static async slerp(a: QuaternionModel, b: QuaternionModel, t: number): Promise<QuaternionModel>;
+    static slerp(a: QuaternionModel, b: QuaternionModel, t: number): QuaternionModel;
     /**
      * Spherically interpolate between two quaternions.
      *
@@ -332,7 +332,7 @@ export abstract class Quaternion {
      *
      * @returns Spherically interpolate between two quaternions.
      */
-    static async slerp(options: QuaternionSlerpOptions): Promise<QuaternionModel>;
+    static slerp(options: QuaternionSlerpOptions): QuaternionModel;
     /**
      * Spherically interpolate between two quaternions.
      *
@@ -340,7 +340,7 @@ export abstract class Quaternion {
      *
      * @returns Spherically interpolate between two quaternions.
      */
-    static async slerp(...args: unknown[]): Promise<QuaternionModel> {
+    static slerp(...args: unknown[]): QuaternionModel {
         const options: QuaternionSlerpOptions =
             args.length === 1 && isQuaternionSlerpOptions(args[0])
             ? args[0]
@@ -349,7 +349,7 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`slerp: unsupported arguments`);
               })();
-        return (await new QuaternionAPI(this.configuration).slerp(options)).value;
+        return new QuaternionAPI(this.configuration).slerp(options).value;
     }
 
     /**
@@ -359,7 +359,7 @@ export abstract class Quaternion {
      *
      * @returns Convert a quaternion to a rotation matrix.
      */
-    static async toMatrix(quaternion: QuaternionModel): Promise<Matrix4>;
+    static toMatrix(quaternion: QuaternionModel): Matrix4;
     /**
      * Convert a quaternion to a rotation matrix.
      *
@@ -367,7 +367,7 @@ export abstract class Quaternion {
      *
      * @returns Convert a quaternion to a rotation matrix.
      */
-    static async toMatrix(options: QuaternionToMatrixOptions): Promise<Matrix4>;
+    static toMatrix(options: QuaternionToMatrixOptions): Matrix4;
     /**
      * Convert a quaternion to a rotation matrix.
      *
@@ -375,7 +375,7 @@ export abstract class Quaternion {
      *
      * @returns Convert a quaternion to a rotation matrix.
      */
-    static async toMatrix(...args: unknown[]): Promise<Matrix4> {
+    static toMatrix(...args: unknown[]): Matrix4 {
         const options: QuaternionToMatrixOptions =
             args.length === 1 && isQuaternionToMatrixOptions(args[0])
             ? args[0]
@@ -384,6 +384,6 @@ export abstract class Quaternion {
             : (() => {
                   throw new TypeError(`toMatrix: unsupported arguments`);
               })();
-        return (await new QuaternionAPI(this.configuration).toMatrix(options)).value;
+        return new QuaternionAPI(this.configuration).toMatrix(options).value;
     }
 }

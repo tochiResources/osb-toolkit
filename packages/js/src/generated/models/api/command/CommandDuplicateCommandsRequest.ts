@@ -41,8 +41,9 @@ export interface CommandDuplicateCommandsRequest {
     offset?: number | null;
 }
 
+
 /**
- * Check if a given object implements the CommandDuplicateCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandDuplicateCommandsRequest`.
  */
 export function instanceOfCommandDuplicateCommandsRequest(value: object): value is CommandDuplicateCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

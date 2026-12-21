@@ -89,569 +89,280 @@ import {
     TextRequestToJSON,
 } from '../../models/api/text/TextRequest';
 
-export interface ApiProjectAPIListRequest {
-    /**
-     * 
-     */
-    projectBytesRequest: ProjectBytesRequest;
-}
-
-export interface ApiProjectAPIOpenRequest {
-    /**
-     * 
-     */
-    projectFolderRequest: ProjectFolderRequest;
-}
-
-export interface ApiProjectAPIPackRequest {
-    /**
-     * 
-     */
-    projectPackRequest: ProjectPackRequest;
-}
-
-export interface ApiProjectAPIPackFolderRequest {
-    /**
-     * 
-     */
-    projectPackFolderRequest: ProjectPackFolderRequest;
-}
-
-export interface ApiProjectAPIParseManifestRequest {
-    /**
-     * 
-     */
-    textRequest: TextRequest;
-}
-
-export interface ApiProjectAPISetExtensionRequest {
-    /**
-     * 
-     */
-    projectSetExtensionRequest: ProjectSetExtensionRequest;
-}
-
-export interface ApiProjectAPISnapshotAeRequest {
-    /**
-     * 
-     */
-    projectFolderRequest: ProjectFolderRequest;
-}
-
-export interface ApiProjectAPIUnpackRequest {
-    /**
-     * 
-     */
-    projectBytesRequest: ProjectBytesRequest;
-}
-
-export interface ApiProjectAPIUnpackFolderRequest {
-    /**
-     * 
-     */
-    projectUnpackFolderRequest: ProjectUnpackFolderRequest;
-}
-
-export interface ApiProjectAPIWriteManifestRequest {
-    /**
-     * 
-     */
-    projectManifestRequest: ProjectManifestRequest;
-}
-
 /**
  * 
  */
-export class ProjectAPI extends runtime.BaseAPI {
+export class ProjectAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for list without sending the request
+     * List a project archive\'s entries without extracting them.
+     * @summary List a project archive\'s entries without extracting them.
+     * @param projectBytesRequest 
      */
-    protected async _listRequestOpts(requestParameters: ApiProjectAPIListRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectBytesRequest'] == null) {
+    list(
+        projectBytesRequest: ProjectBytesRequest
+    ): ProjectArchiveListing {
+        if (projectBytesRequest == null) {
             throw new runtime.RequiredError(
                 'projectBytesRequest',
                 'Required parameter "projectBytesRequest" was null or undefined when calling list().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Project.list`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { projectBytesRequest: projectBytesRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Project.list`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ProjectBytesRequestToJSON(requestParameters['projectBytesRequest']),
-        };
+        });
+        return ProjectArchiveListingFromJSON(response.json());
     }
 
     /**
-     * List a project archive\'s entries without extracting them.
-     * List a project archive\'s entries without extracting them.
+     * Open a project folder: its manifest, asset files and whether its database exists.
+     * @summary Open a project folder: its manifest, asset files and whether its database exists.
+     * @param projectFolderRequest 
      */
-    protected async _listRaw(requestParameters: ApiProjectAPIListRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectArchiveListing>> {
-        const requestOptions = await this._listRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ProjectArchiveListingFromJSON(jsonValue));
-    }
-
-    /**
-     * List a project archive\'s entries without extracting them.
-     * List a project archive\'s entries without extracting them.
-     */
-    async list(projectBytesRequest: ProjectBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectArchiveListing> {
-        const response = await this._listRaw({ projectBytesRequest: projectBytesRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for open without sending the request
-     */
-    protected async _openRequestOpts(requestParameters: ApiProjectAPIOpenRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectFolderRequest'] == null) {
+    open(
+        projectFolderRequest: ProjectFolderRequest
+    ): ProjectInfo {
+        if (projectFolderRequest == null) {
             throw new runtime.RequiredError(
                 'projectFolderRequest',
                 'Required parameter "projectFolderRequest" was null or undefined when calling open().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Project.open`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { projectFolderRequest: projectFolderRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Project.open`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ProjectFolderRequestToJSON(requestParameters['projectFolderRequest']),
-        };
+        });
+        return ProjectInfoFromJSON(response.json());
     }
 
     /**
-     * Open a project folder: its manifest, asset files and whether its database exists.
-     * Open a project folder: its manifest, asset files and whether its database exists.
+     * Pack files into a gzipped project archive.
+     * @summary Pack files into a gzipped project archive.
+     * @param projectPackRequest 
      */
-    protected async _openRaw(requestParameters: ApiProjectAPIOpenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectInfo>> {
-        const requestOptions = await this._openRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ProjectInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Open a project folder: its manifest, asset files and whether its database exists.
-     * Open a project folder: its manifest, asset files and whether its database exists.
-     */
-    async open(projectFolderRequest: ProjectFolderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectInfo> {
-        const response = await this._openRaw({ projectFolderRequest: projectFolderRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for pack without sending the request
-     */
-    protected async _packRequestOpts(requestParameters: ApiProjectAPIPackRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectPackRequest'] == null) {
+    pack(
+        projectPackRequest: ProjectPackRequest
+    ): ProjectArchive {
+        if (projectPackRequest == null) {
             throw new runtime.RequiredError(
                 'projectPackRequest',
                 'Required parameter "projectPackRequest" was null or undefined when calling pack().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Project.pack`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { projectPackRequest: projectPackRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Project.pack`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ProjectPackRequestToJSON(requestParameters['projectPackRequest']),
-        };
+        });
+        return ProjectArchiveFromJSON(response.json());
     }
 
     /**
-     * Pack files into a gzipped project archive.
-     * Pack files into a gzipped project archive.
+     * Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
+     * @summary Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
+     * @param projectPackFolderRequest 
      */
-    protected async _packRaw(requestParameters: ApiProjectAPIPackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectArchive>> {
-        const requestOptions = await this._packRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ProjectArchiveFromJSON(jsonValue));
-    }
-
-    /**
-     * Pack files into a gzipped project archive.
-     * Pack files into a gzipped project archive.
-     */
-    async pack(projectPackRequest: ProjectPackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectArchive> {
-        const response = await this._packRaw({ projectPackRequest: projectPackRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for packFolder without sending the request
-     */
-    protected async _packFolderRequestOpts(requestParameters: ApiProjectAPIPackFolderRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectPackFolderRequest'] == null) {
+    packFolder(
+        projectPackFolderRequest: ProjectPackFolderRequest
+    ): ProjectArchive {
+        if (projectPackFolderRequest == null) {
             throw new runtime.RequiredError(
                 'projectPackFolderRequest',
                 'Required parameter "projectPackFolderRequest" was null or undefined when calling packFolder().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Project.packFolder`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { projectPackFolderRequest: projectPackFolderRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Project.packFolder`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ProjectPackFolderRequestToJSON(requestParameters['projectPackFolderRequest']),
-        };
+        });
+        return ProjectArchiveFromJSON(response.json());
     }
 
     /**
-     * Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
-     * Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
+     * Parse project manifest YAML; unknown fields are kept verbatim.
+     * @summary Parse project manifest YAML; unknown fields are kept verbatim.
+     * @param textRequest 
      */
-    protected async _packFolderRaw(requestParameters: ApiProjectAPIPackFolderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectArchive>> {
-        const requestOptions = await this._packFolderRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ProjectArchiveFromJSON(jsonValue));
-    }
-
-    /**
-     * Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
-     * Pack a project folder (manifest, database and assets, plus extra files) into an archive, returning its bytes or writing it to `output`.
-     */
-    async packFolder(projectPackFolderRequest: ProjectPackFolderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectArchive> {
-        const response = await this._packFolderRaw({ projectPackFolderRequest: projectPackFolderRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for parseManifest without sending the request
-     */
-    protected async _parseManifestRequestOpts(requestParameters: ApiProjectAPIParseManifestRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textRequest'] == null) {
+    parseManifest(
+        textRequest: TextRequest
+    ): ProjectManifest {
+        if (textRequest == null) {
             throw new runtime.RequiredError(
                 'textRequest',
                 'Required parameter "textRequest" was null or undefined when calling parseManifest().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Project.parseManifest`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textRequest: textRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Project.parseManifest`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextRequestToJSON(requestParameters['textRequest']),
-        };
+        });
+        return ProjectManifestFromJSON(response.json());
     }
 
     /**
-     * Parse project manifest YAML; unknown fields are kept verbatim.
-     * Parse project manifest YAML; unknown fields are kept verbatim.
+     * Set (or with `null` remove) an adapter\'s data in a manifest\'s `extensions`.
+     * @summary Set (or with `null` remove) an adapter\'s data in a manifest\'s `extensions`.
+     * @param projectSetExtensionRequest 
      */
-    protected async _parseManifestRaw(requestParameters: ApiProjectAPIParseManifestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectManifest>> {
-        const requestOptions = await this._parseManifestRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ProjectManifestFromJSON(jsonValue));
-    }
-
-    /**
-     * Parse project manifest YAML; unknown fields are kept verbatim.
-     * Parse project manifest YAML; unknown fields are kept verbatim.
-     */
-    async parseManifest(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectManifest> {
-        const response = await this._parseManifestRaw({ textRequest: textRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setExtension without sending the request
-     */
-    protected async _setExtensionRequestOpts(requestParameters: ApiProjectAPISetExtensionRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectSetExtensionRequest'] == null) {
+    setExtension(
+        projectSetExtensionRequest: ProjectSetExtensionRequest
+    ): ProjectManifest {
+        if (projectSetExtensionRequest == null) {
             throw new runtime.RequiredError(
                 'projectSetExtensionRequest',
                 'Required parameter "projectSetExtensionRequest" was null or undefined when calling setExtension().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Project.setExtension`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { projectSetExtensionRequest: projectSetExtensionRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Project.setExtension`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ProjectSetExtensionRequestToJSON(requestParameters['projectSetExtensionRequest']),
-        };
+        });
+        return ProjectManifestFromJSON(response.json());
     }
 
     /**
-     * Set (or with `null` remove) an adapter\'s data in a manifest\'s `extensions`.
-     * Set (or with `null` remove) an adapter\'s data in a manifest\'s `extensions`.
+     * Read the live-extraction rows (compositions, layers, keyframes) of a project folder\'s database, for `AfterEffects.parseLive` (native builds only).
+     * @summary Read the live-extraction rows (compositions, layers, keyframes) of a project folder\'s database, for `AfterEffects.parseLive` (native builds only).
+     * @param projectFolderRequest 
      */
-    protected async _setExtensionRaw(requestParameters: ApiProjectAPISetExtensionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectManifest>> {
-        const requestOptions = await this._setExtensionRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ProjectManifestFromJSON(jsonValue));
-    }
-
-    /**
-     * Set (or with `null` remove) an adapter\'s data in a manifest\'s `extensions`.
-     * Set (or with `null` remove) an adapter\'s data in a manifest\'s `extensions`.
-     */
-    async setExtension(projectSetExtensionRequest: ProjectSetExtensionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectManifest> {
-        const response = await this._setExtensionRaw({ projectSetExtensionRequest: projectSetExtensionRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for snapshotAe without sending the request
-     */
-    protected async _snapshotAeRequestOpts(requestParameters: ApiProjectAPISnapshotAeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectFolderRequest'] == null) {
+    snapshotAe(
+        projectFolderRequest: ProjectFolderRequest
+    ): AeLiveSnapshot {
+        if (projectFolderRequest == null) {
             throw new runtime.RequiredError(
                 'projectFolderRequest',
                 'Required parameter "projectFolderRequest" was null or undefined when calling snapshotAe().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Project.snapshotAe`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { projectFolderRequest: projectFolderRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Project.snapshotAe`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ProjectFolderRequestToJSON(requestParameters['projectFolderRequest']),
-        };
+        });
+        return AeLiveSnapshotFromJSON(response.json());
     }
 
     /**
-     * Read the live-extraction rows (compositions, layers, keyframes) of a project folder\'s database, for `AfterEffects.parseLive` (native builds only).
-     * Read the live-extraction rows (compositions, layers, keyframes) of a project folder\'s database, for `AfterEffects.parseLive` (native builds only).
+     * Unpack a project archive\'s files (unsafe paths are rejected).
+     * @summary Unpack a project archive\'s files (unsafe paths are rejected).
+     * @param projectBytesRequest 
      */
-    protected async _snapshotAeRaw(requestParameters: ApiProjectAPISnapshotAeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AeLiveSnapshot>> {
-        const requestOptions = await this._snapshotAeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AeLiveSnapshotFromJSON(jsonValue));
-    }
-
-    /**
-     * Read the live-extraction rows (compositions, layers, keyframes) of a project folder\'s database, for `AfterEffects.parseLive` (native builds only).
-     * Read the live-extraction rows (compositions, layers, keyframes) of a project folder\'s database, for `AfterEffects.parseLive` (native builds only).
-     */
-    async snapshotAe(projectFolderRequest: ProjectFolderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AeLiveSnapshot> {
-        const response = await this._snapshotAeRaw({ projectFolderRequest: projectFolderRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for unpack without sending the request
-     */
-    protected async _unpackRequestOpts(requestParameters: ApiProjectAPIUnpackRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectBytesRequest'] == null) {
+    unpack(
+        projectBytesRequest: ProjectBytesRequest
+    ): ProjectArchiveEntries {
+        if (projectBytesRequest == null) {
             throw new runtime.RequiredError(
                 'projectBytesRequest',
                 'Required parameter "projectBytesRequest" was null or undefined when calling unpack().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Project.unpack`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { projectBytesRequest: projectBytesRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Project.unpack`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ProjectBytesRequestToJSON(requestParameters['projectBytesRequest']),
-        };
+        });
+        return ProjectArchiveEntriesFromJSON(response.json());
     }
 
     /**
-     * Unpack a project archive\'s files (unsafe paths are rejected).
-     * Unpack a project archive\'s files (unsafe paths are rejected).
+     * Extract a project archive (bytes or file) into a folder and return its manifest.
+     * @summary Extract a project archive (bytes or file) into a folder and return its manifest.
+     * @param projectUnpackFolderRequest 
      */
-    protected async _unpackRaw(requestParameters: ApiProjectAPIUnpackRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectArchiveEntries>> {
-        const requestOptions = await this._unpackRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ProjectArchiveEntriesFromJSON(jsonValue));
-    }
-
-    /**
-     * Unpack a project archive\'s files (unsafe paths are rejected).
-     * Unpack a project archive\'s files (unsafe paths are rejected).
-     */
-    async unpack(projectBytesRequest: ProjectBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectArchiveEntries> {
-        const response = await this._unpackRaw({ projectBytesRequest: projectBytesRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for unpackFolder without sending the request
-     */
-    protected async _unpackFolderRequestOpts(requestParameters: ApiProjectAPIUnpackFolderRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectUnpackFolderRequest'] == null) {
+    unpackFolder(
+        projectUnpackFolderRequest: ProjectUnpackFolderRequest
+    ): ProjectManifest {
+        if (projectUnpackFolderRequest == null) {
             throw new runtime.RequiredError(
                 'projectUnpackFolderRequest',
                 'Required parameter "projectUnpackFolderRequest" was null or undefined when calling unpackFolder().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Project.unpackFolder`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { projectUnpackFolderRequest: projectUnpackFolderRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Project.unpackFolder`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ProjectUnpackFolderRequestToJSON(requestParameters['projectUnpackFolderRequest']),
-        };
+        });
+        return ProjectManifestFromJSON(response.json());
     }
 
     /**
-     * Extract a project archive (bytes or file) into a folder and return its manifest.
-     * Extract a project archive (bytes or file) into a folder and return its manifest.
+     * Write a project manifest as YAML.
+     * @summary Write a project manifest as YAML.
+     * @param projectManifestRequest 
      */
-    protected async _unpackFolderRaw(requestParameters: ApiProjectAPIUnpackFolderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ProjectManifest>> {
-        const requestOptions = await this._unpackFolderRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ProjectManifestFromJSON(jsonValue));
-    }
-
-    /**
-     * Extract a project archive (bytes or file) into a folder and return its manifest.
-     * Extract a project archive (bytes or file) into a folder and return its manifest.
-     */
-    async unpackFolder(projectUnpackFolderRequest: ProjectUnpackFolderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ProjectManifest> {
-        const response = await this._unpackFolderRaw({ projectUnpackFolderRequest: projectUnpackFolderRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeManifest without sending the request
-     */
-    protected async _writeManifestRequestOpts(requestParameters: ApiProjectAPIWriteManifestRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['projectManifestRequest'] == null) {
+    writeManifest(
+        projectManifestRequest: ProjectManifestRequest
+    ): StringResult {
+        if (projectManifestRequest == null) {
             throw new runtime.RequiredError(
                 'projectManifestRequest',
                 'Required parameter "projectManifestRequest" was null or undefined when calling writeManifest().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Project.writeManifest`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { projectManifestRequest: projectManifestRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Project.writeManifest`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ProjectManifestRequestToJSON(requestParameters['projectManifestRequest']),
-        };
-    }
-
-    /**
-     * Write a project manifest as YAML.
-     * Write a project manifest as YAML.
-     */
-    protected async _writeManifestRaw(requestParameters: ApiProjectAPIWriteManifestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._writeManifestRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write a project manifest as YAML.
-     * Write a project manifest as YAML.
-     */
-    async writeManifest(projectManifestRequest: ProjectManifestRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._writeManifestRaw({ projectManifestRequest: projectManifestRequest }, initOverrides);
-        return await response.value();
+        });
+        return StringResultFromJSON(response.json());
     }
 
 }

@@ -69,345 +69,172 @@ import {
     TextUnitsResultToJSON,
 } from '../../models/api/text/TextUnitsResult';
 
-export interface ApiTextAPICreateStyleRequest {
-    /**
-     * 
-     */
-    textStyleCreateRequest: TextStyleCreateRequest;
-}
-
-export interface ApiTextAPILayoutRequest {
-    /**
-     * 
-     */
-    textLayoutRequest: TextLayoutRequest;
-}
-
-export interface ApiTextAPIMeasureRequest {
-    /**
-     * 
-     */
-    textMeasureRequest: TextMeasureRequest;
-}
-
-export interface ApiTextAPIPlaneRequest {
-    /**
-     * 
-     */
-    textLayoutRequest: TextLayoutRequest;
-}
-
-export interface ApiTextAPIRenderRequest {
-    /**
-     * 
-     */
-    textRenderRequest: TextRenderRequest;
-}
-
-export interface ApiTextAPIRenderUnitsRequest {
-    /**
-     * 
-     */
-    textUnitsRequest: TextUnitsRequest;
-}
-
 /**
  * 
  */
-export class TextAPI extends runtime.BaseAPI {
+export class TextAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for createStyle without sending the request
+     * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
+     * @summary Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
+     * @param textStyleCreateRequest 
      */
-    protected async _createStyleRequestOpts(requestParameters: ApiTextAPICreateStyleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textStyleCreateRequest'] == null) {
+    createStyle(
+        textStyleCreateRequest: TextStyleCreateRequest
+    ): TextStyle {
+        if (textStyleCreateRequest == null) {
             throw new runtime.RequiredError(
                 'textStyleCreateRequest',
                 'Required parameter "textStyleCreateRequest" was null or undefined when calling createStyle().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Text.createStyle`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textStyleCreateRequest: textStyleCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Text.createStyle`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextStyleCreateRequestToJSON(requestParameters['textStyleCreateRequest']),
-        };
+        });
+        return TextStyleFromJSON(response.json());
     }
 
     /**
-     * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
-     * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
+     * @summary Lay out text against a bitmap glyph atlas and return positioned glyphs.
+     * @param textLayoutRequest 
      */
-    protected async _createStyleRaw(requestParameters: ApiTextAPICreateStyleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TextStyle>> {
-        const requestOptions = await this._createStyleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TextStyleFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
-     * Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.
-     */
-    async createStyle(textStyleCreateRequest: TextStyleCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TextStyle> {
-        const response = await this._createStyleRaw({ textStyleCreateRequest: textStyleCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for layout without sending the request
-     */
-    protected async _layoutRequestOpts(requestParameters: ApiTextAPILayoutRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textLayoutRequest'] == null) {
+    layout(
+        textLayoutRequest: TextLayoutRequest
+    ): TextLayoutResult {
+        if (textLayoutRequest == null) {
             throw new runtime.RequiredError(
                 'textLayoutRequest',
                 'Required parameter "textLayoutRequest" was null or undefined when calling layout().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Text.layout`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textLayoutRequest: textLayoutRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Text.layout`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextLayoutRequestToJSON(requestParameters['textLayoutRequest']),
-        };
+        });
+        return TextLayoutResultFromJSON(response.json());
     }
 
     /**
-     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
-     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
+     * Lay out a text and return its measured data (size, lines, baseline and every character\'s position and indices) without rendering.
+     * @summary Lay out a text and return its measured data (size, lines, baseline and every character\'s position and indices) without rendering.
+     * @param textMeasureRequest 
      */
-    protected async _layoutRaw(requestParameters: ApiTextAPILayoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TextLayoutResult>> {
-        const requestOptions = await this._layoutRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TextLayoutResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
-     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
-     */
-    async layout(textLayoutRequest: TextLayoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TextLayoutResult> {
-        const response = await this._layoutRaw({ textLayoutRequest: textLayoutRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for measure without sending the request
-     */
-    protected async _measureRequestOpts(requestParameters: ApiTextAPIMeasureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textMeasureRequest'] == null) {
+    measure(
+        textMeasureRequest: TextMeasureRequest
+    ): TextMetrics {
+        if (textMeasureRequest == null) {
             throw new runtime.RequiredError(
                 'textMeasureRequest',
                 'Required parameter "textMeasureRequest" was null or undefined when calling measure().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Text.measure`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textMeasureRequest: textMeasureRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Text.measure`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextMeasureRequestToJSON(requestParameters['textMeasureRequest']),
-        };
+        });
+        return TextMetricsFromJSON(response.json());
     }
 
     /**
-     * Lay out a text and return its measured data (size, lines, baseline and every character\'s position and indices) without rendering.
-     * Lay out a text and return its measured data (size, lines, baseline and every character\'s position and indices) without rendering.
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
+     * @summary Create a 3D text node ready to add to a scene from laid-out glyphs.
+     * @param textLayoutRequest 
      */
-    protected async _measureRaw(requestParameters: ApiTextAPIMeasureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TextMetrics>> {
-        const requestOptions = await this._measureRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TextMetricsFromJSON(jsonValue));
-    }
-
-    /**
-     * Lay out a text and return its measured data (size, lines, baseline and every character\'s position and indices) without rendering.
-     * Lay out a text and return its measured data (size, lines, baseline and every character\'s position and indices) without rendering.
-     */
-    async measure(textMeasureRequest: TextMeasureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TextMetrics> {
-        const response = await this._measureRaw({ textMeasureRequest: textMeasureRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for plane without sending the request
-     */
-    protected async _planeRequestOpts(requestParameters: ApiTextAPIPlaneRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textLayoutRequest'] == null) {
+    plane(
+        textLayoutRequest: TextLayoutRequest
+    ): Node3d {
+        if (textLayoutRequest == null) {
             throw new runtime.RequiredError(
                 'textLayoutRequest',
                 'Required parameter "textLayoutRequest" was null or undefined when calling plane().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Text.plane`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textLayoutRequest: textLayoutRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Text.plane`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextLayoutRequestToJSON(requestParameters['textLayoutRequest']),
-        };
+        });
+        return Node3dFromJSON(response.json());
     }
 
     /**
-     * Create a 3D text node ready to add to a scene from laid-out glyphs.
-     * Create a 3D text node ready to add to a scene from laid-out glyphs.
+     * Render a whole text into one image with a font, style and image effects.
+     * @summary Render a whole text into one image with a font, style and image effects.
+     * @param textRenderRequest 
      */
-    protected async _planeRaw(requestParameters: ApiTextAPIPlaneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
-        const requestOptions = await this._planeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a 3D text node ready to add to a scene from laid-out glyphs.
-     * Create a 3D text node ready to add to a scene from laid-out glyphs.
-     */
-    async plane(textLayoutRequest: TextLayoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
-        const response = await this._planeRaw({ textLayoutRequest: textLayoutRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for render without sending the request
-     */
-    protected async _renderRequestOpts(requestParameters: ApiTextAPIRenderRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textRenderRequest'] == null) {
+    render(
+        textRenderRequest: TextRenderRequest
+    ): TextImage {
+        if (textRenderRequest == null) {
             throw new runtime.RequiredError(
                 'textRenderRequest',
                 'Required parameter "textRenderRequest" was null or undefined when calling render().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Text.render`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textRenderRequest: textRenderRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Text.render`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextRenderRequestToJSON(requestParameters['textRenderRequest']),
-        };
+        });
+        return TextImageFromJSON(response.json());
     }
 
     /**
-     * Render a whole text into one image with a font, style and image effects.
-     * Render a whole text into one image with a font, style and image effects.
+     * Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
+     * @summary Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
+     * @param textUnitsRequest 
      */
-    protected async _renderRaw(requestParameters: ApiTextAPIRenderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TextImage>> {
-        const requestOptions = await this._renderRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TextImageFromJSON(jsonValue));
-    }
-
-    /**
-     * Render a whole text into one image with a font, style and image effects.
-     * Render a whole text into one image with a font, style and image effects.
-     */
-    async render(textRenderRequest: TextRenderRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TextImage> {
-        const response = await this._renderRaw({ textRenderRequest: textRenderRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for renderUnits without sending the request
-     */
-    protected async _renderUnitsRequestOpts(requestParameters: ApiTextAPIRenderUnitsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textUnitsRequest'] == null) {
+    renderUnits(
+        textUnitsRequest: TextUnitsRequest
+    ): TextUnitsResult {
+        if (textUnitsRequest == null) {
             throw new runtime.RequiredError(
                 'textUnitsRequest',
                 'Required parameter "textUnitsRequest" was null or undefined when calling renderUnits().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Text.renderUnits`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textUnitsRequest: textUnitsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Text.renderUnits`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextUnitsRequestToJSON(requestParameters['textUnitsRequest']),
-        };
-    }
-
-    /**
-     * Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
-     * Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
-     */
-    protected async _renderUnitsRaw(requestParameters: ApiTextAPIRenderUnitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TextUnitsResult>> {
-        const requestOptions = await this._renderUnitsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TextUnitsResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
-     * Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.
-     */
-    async renderUnits(textUnitsRequest: TextUnitsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TextUnitsResult> {
-        const response = await this._renderUnitsRaw({ textUnitsRequest: textUnitsRequest }, initOverrides);
-        return await response.value();
+        });
+        return TextUnitsResultFromJSON(response.json());
     }
 
 }

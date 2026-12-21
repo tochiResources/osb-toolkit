@@ -37,8 +37,9 @@ export interface Line3dCreateRequest {
     texturePath: string;
 }
 
+
 /**
- * Check if a given object implements the Line3dCreateRequest interface.
+ * Type guard that checks whether `value` matches `Line3dCreateRequest`.
  */
 export function instanceOfLine3dCreateRequest(value: object): value is Line3dCreateRequest {
     if (!('texturePath' in value) || value['texturePath'] === undefined) return false;

@@ -65,8 +65,9 @@ export interface AeCameraRow {
     zoom?: number | null;
 }
 
+
 /**
- * Check if a given object implements the AeCameraRow interface.
+ * Type guard that checks whether `value` matches `AeCameraRow`.
  */
 export function instanceOfAeCameraRow(value: object): value is AeCameraRow {
     return true;

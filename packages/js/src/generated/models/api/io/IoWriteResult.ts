@@ -35,8 +35,9 @@ export interface IoWriteResult {
     written: boolean;
 }
 
+
 /**
- * Check if a given object implements the IoWriteResult interface.
+ * Type guard that checks whether `value` matches `IoWriteResult`.
  */
 export function instanceOfIoWriteResult(value: object): value is IoWriteResult {
     if (!('content' in value) || value['content'] === undefined) return false;

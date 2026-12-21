@@ -78,8 +78,9 @@ export interface ScriptgenStorybrewRequest {
     storyboard?: Storyboard | null;
 }
 
+
 /**
- * Check if a given object implements the ScriptgenStorybrewRequest interface.
+ * Type guard that checks whether `value` matches `ScriptgenStorybrewRequest`.
  */
 export function instanceOfScriptgenStorybrewRequest(value: object): value is ScriptgenStorybrewRequest {
     return true;

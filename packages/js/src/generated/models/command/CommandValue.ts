@@ -56,6 +56,7 @@ import {
  */
 export type CommandValue = CommandValueColor | CommandValueNone | CommandValueParameter | CommandValueScalar | CommandValueVector2;
 
+
 /**
  * Decodes JSON data into `CommandValue`.
  */

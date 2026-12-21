@@ -29,8 +29,9 @@ export interface EasingStaggerEasingRequest {
     step: number;
 }
 
+
 /**
- * Check if a given object implements the EasingStaggerEasingRequest interface.
+ * Type guard that checks whether `value` matches `EasingStaggerEasingRequest`.
  */
 export function instanceOfEasingStaggerEasingRequest(value: object): value is EasingStaggerEasingRequest {
     if (!('index' in value) || value['index'] === undefined) return false;

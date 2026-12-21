@@ -44,8 +44,9 @@ export interface ExportStoryboardRequest {
     storyboard: Storyboard;
 }
 
+
 /**
- * Check if a given object implements the ExportStoryboardRequest interface.
+ * Type guard that checks whether `value` matches `ExportStoryboardRequest`.
  */
 export function instanceOfExportStoryboardRequest(value: object): value is ExportStoryboardRequest {
     if (!('storyboard' in value) || value['storyboard'] === undefined) return false;

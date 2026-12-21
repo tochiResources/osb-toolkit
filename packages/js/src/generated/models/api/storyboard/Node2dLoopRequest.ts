@@ -41,8 +41,9 @@ export interface Node2dLoopRequest {
     startTime?: number;
 }
 
+
 /**
- * Check if a given object implements the Node2dLoopRequest interface.
+ * Type guard that checks whether `value` matches `Node2dLoopRequest`.
  */
 export function instanceOfNode2dLoopRequest(value: object): value is Node2dLoopRequest {
     return true;

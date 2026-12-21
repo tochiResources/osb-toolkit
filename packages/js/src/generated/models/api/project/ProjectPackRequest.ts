@@ -37,8 +37,9 @@ export interface ProjectPackRequest {
     level?: number | null;
 }
 
+
 /**
- * Check if a given object implements the ProjectPackRequest interface.
+ * Type guard that checks whether `value` matches `ProjectPackRequest`.
  */
 export function instanceOfProjectPackRequest(value: object): value is ProjectPackRequest {
     if (!('entries' in value) || value['entries'] === undefined) return false;

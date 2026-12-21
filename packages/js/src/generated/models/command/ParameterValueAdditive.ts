@@ -25,8 +25,9 @@ export interface ParameterValueAdditive {
     additive: number;
 }
 
+
 /**
- * Check if a given object implements the ParameterValueAdditive interface.
+ * Type guard that checks whether `value` matches `ParameterValueAdditive`.
  */
 export function instanceOfParameterValueAdditive(value: object): value is ParameterValueAdditive {
     if (!('additive' in value) || value['additive'] === undefined) return false;

@@ -120,13 +120,13 @@ export interface Client {
   /** The shared motion-graphics helper classes. */
   helpers: typeof Helpers;
   /** Creates a scoped storyboard generator using this client's configuration as fallback. */
-  create<T>(callback: StoryboardCallback<T>): Promise<T>;
+  create<T>(callback: StoryboardCallback<T>): T;
   /** Creates a scoped storyboard generator of the given width and default height. */
-  create<T>(width: number, callback: StoryboardCallback<T>): Promise<T>;
+  create<T>(width: number, callback: StoryboardCallback<T>): T;
   /** Creates a scoped storyboard generator of the given resolution. */
-  create<T>(width: number, height: number, callback: StoryboardCallback<T>): Promise<T>;
+  create<T>(width: number, height: number, callback: StoryboardCallback<T>): T;
   /** Creates a scoped storyboard generator with explicit options. */
-  create<T>(options: StoryboardOptions, callback: StoryboardCallback<T>): Promise<T>;
+  create<T>(options: StoryboardOptions, callback: StoryboardCallback<T>): T;
   /** The color library: conversions, transforms and gradients. */
   color: typeof Color;
   /** The command library: select, transform and quantize commands. */
@@ -226,7 +226,7 @@ export function createClient(
       first: StoryboardOptions | StoryboardCallback<T> | number,
       second?: StoryboardCallback<T> | number,
       third?: StoryboardCallback<T>
-    ): Promise<T> {
+    ): T {
       return createStoryboardWithConfiguration(configuration, first, second, third);
     },
     color: Color,

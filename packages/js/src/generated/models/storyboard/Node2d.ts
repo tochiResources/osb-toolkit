@@ -183,8 +183,9 @@ export interface Node2d {
 
 
 
+
 /**
- * Check if a given object implements the Node2d interface.
+ * Type guard that checks whether `value` matches `Node2d`.
  */
 export function instanceOfNode2d(value: object): value is Node2d {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -247,14 +248,14 @@ export function Node2dToJSONTyped(value?: Node2d | null, ignoreDiscriminator: bo
     }
 
     return {
-        'id': value['id'] === undefined ? undefined : value['id'] === null ? null : value['id'],
-        'index': value['index'],
         
         'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node2dToJSON)),
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
         'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
+        'id': value['id'],
+        'index': value['index'],
         'inheritsColor': value['inheritsColor'],
         'inheritsOpacity': value['inheritsOpacity'],
         'inheritsTransform': value['inheritsTransform'],

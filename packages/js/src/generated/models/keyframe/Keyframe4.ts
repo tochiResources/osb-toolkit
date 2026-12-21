@@ -29,8 +29,9 @@ export interface Keyframe4 {
     value: Array<number>;
 }
 
+
 /**
- * Check if a given object implements the Keyframe4 interface.
+ * Type guard that checks whether `value` matches `Keyframe4`.
  */
 export function instanceOfKeyframe4(value: object): value is Keyframe4 {
     if (!('time' in value) || value['time'] === undefined) return false;

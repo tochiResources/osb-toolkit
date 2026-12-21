@@ -148,8 +148,9 @@ export interface Animation3dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Animation3dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Animation3dConfigureRequest`.
  */
 export function instanceOfAnimation3dConfigureRequest(value: object): value is Animation3dConfigureRequest {
     return true;

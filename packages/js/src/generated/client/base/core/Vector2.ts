@@ -26,7 +26,7 @@ export abstract class Vector2 {
      *
      * @returns Add two 2D vectors.
      */
-    static async add(a: Vector2Model, b: Vector2Model): Promise<Vector2Model>;
+    static add(a: Vector2Model, b: Vector2Model): Vector2Model;
     /**
      * Add two 2D vectors.
      *
@@ -34,7 +34,7 @@ export abstract class Vector2 {
      *
      * @returns Add two 2D vectors.
      */
-    static async add(options: Vector2AddOptions): Promise<Vector2Model>;
+    static add(options: Vector2AddOptions): Vector2Model;
     /**
      * Add two 2D vectors.
      *
@@ -42,7 +42,7 @@ export abstract class Vector2 {
      *
      * @returns Add two 2D vectors.
      */
-    static async add(...args: unknown[]): Promise<Vector2Model> {
+    static add(...args: unknown[]): Vector2Model {
         const options: Vector2AddOptions =
             args.length === 1 && isVector2AddOptions(args[0])
             ? args[0]
@@ -51,7 +51,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`add: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).add(options)).value;
+        return new Vector2API(this.configuration).add(options).value;
     }
 
     /**
@@ -62,7 +62,7 @@ export abstract class Vector2 {
      *
      * @returns Return the distance between two 2D vectors.
      */
-    static async distance(a: Vector2Model, b: Vector2Model): Promise<Vector2Model>;
+    static distance(a: Vector2Model, b: Vector2Model): Vector2Model;
     /**
      * Return the distance between two 2D vectors.
      *
@@ -70,7 +70,7 @@ export abstract class Vector2 {
      *
      * @returns Return the distance between two 2D vectors.
      */
-    static async distance(options: Vector2DistanceOptions): Promise<Vector2Model>;
+    static distance(options: Vector2DistanceOptions): Vector2Model;
     /**
      * Return the distance between two 2D vectors.
      *
@@ -78,7 +78,7 @@ export abstract class Vector2 {
      *
      * @returns Return the distance between two 2D vectors.
      */
-    static async distance(...args: unknown[]): Promise<Vector2Model> {
+    static distance(...args: unknown[]): Vector2Model {
         const options: Vector2DistanceOptions =
             args.length === 1 && isVector2DistanceOptions(args[0])
             ? args[0]
@@ -87,7 +87,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`distance: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).distance(options)).value;
+        return new Vector2API(this.configuration).distance(options).value;
     }
 
     /**
@@ -98,7 +98,7 @@ export abstract class Vector2 {
      *
      * @returns Compute the dot product of two 2D vectors.
      */
-    static async dot(a: Vector2Model, b: Vector2Model): Promise<Vector2Model>;
+    static dot(a: Vector2Model, b: Vector2Model): Vector2Model;
     /**
      * Compute the dot product of two 2D vectors.
      *
@@ -106,7 +106,7 @@ export abstract class Vector2 {
      *
      * @returns Compute the dot product of two 2D vectors.
      */
-    static async dot(options: Vector2DotOptions): Promise<Vector2Model>;
+    static dot(options: Vector2DotOptions): Vector2Model;
     /**
      * Compute the dot product of two 2D vectors.
      *
@@ -114,7 +114,7 @@ export abstract class Vector2 {
      *
      * @returns Compute the dot product of two 2D vectors.
      */
-    static async dot(...args: unknown[]): Promise<Vector2Model> {
+    static dot(...args: unknown[]): Vector2Model {
         const options: Vector2DotOptions =
             args.length === 1 && isVector2DotOptions(args[0])
             ? args[0]
@@ -123,7 +123,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`dot: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).dot(options)).value;
+        return new Vector2API(this.configuration).dot(options).value;
     }
 
     /**
@@ -133,7 +133,7 @@ export abstract class Vector2 {
      *
      * @returns Return the length of a 2D vector.
      */
-    static async length(value: Vector2Model): Promise<Vector2Model>;
+    static length(value: Vector2Model): Vector2Model;
     /**
      * Return the length of a 2D vector.
      *
@@ -141,7 +141,7 @@ export abstract class Vector2 {
      *
      * @returns Return the length of a 2D vector.
      */
-    static async length(options: Vector2LengthOptions): Promise<Vector2Model>;
+    static length(options: Vector2LengthOptions): Vector2Model;
     /**
      * Return the length of a 2D vector.
      *
@@ -149,7 +149,7 @@ export abstract class Vector2 {
      *
      * @returns Return the length of a 2D vector.
      */
-    static async length(...args: unknown[]): Promise<Vector2Model> {
+    static length(...args: unknown[]): Vector2Model {
         const options: Vector2LengthOptions =
             args.length === 1 && isVector2LengthOptions(args[0])
             ? args[0]
@@ -158,7 +158,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`length: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).length(options)).value;
+        return new Vector2API(this.configuration).length(options).value;
     }
 
     /**
@@ -168,7 +168,7 @@ export abstract class Vector2 {
      *
      * @returns Return the squared length of a 2D vector.
      */
-    static async lengthSquared(value: Vector2Model): Promise<Vector2Model>;
+    static lengthSquared(value: Vector2Model): Vector2Model;
     /**
      * Return the squared length of a 2D vector.
      *
@@ -176,7 +176,7 @@ export abstract class Vector2 {
      *
      * @returns Return the squared length of a 2D vector.
      */
-    static async lengthSquared(options: Vector2LengthSquaredOptions): Promise<Vector2Model>;
+    static lengthSquared(options: Vector2LengthSquaredOptions): Vector2Model;
     /**
      * Return the squared length of a 2D vector.
      *
@@ -184,7 +184,7 @@ export abstract class Vector2 {
      *
      * @returns Return the squared length of a 2D vector.
      */
-    static async lengthSquared(...args: unknown[]): Promise<Vector2Model> {
+    static lengthSquared(...args: unknown[]): Vector2Model {
         const options: Vector2LengthSquaredOptions =
             args.length === 1 && isVector2LengthSquaredOptions(args[0])
             ? args[0]
@@ -193,7 +193,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`lengthSquared: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).lengthSquared(options)).value;
+        return new Vector2API(this.configuration).lengthSquared(options).value;
     }
 
     /**
@@ -205,7 +205,7 @@ export abstract class Vector2 {
      *
      * @returns Linearly interpolate between two 2D vectors.
      */
-    static async lerp(a: Vector2Model, b: Vector2Model, t: number): Promise<Vector2Model>;
+    static lerp(a: Vector2Model, b: Vector2Model, t: number): Vector2Model;
     /**
      * Linearly interpolate between two 2D vectors.
      *
@@ -213,7 +213,7 @@ export abstract class Vector2 {
      *
      * @returns Linearly interpolate between two 2D vectors.
      */
-    static async lerp(options: Vector2LerpOptions): Promise<Vector2Model>;
+    static lerp(options: Vector2LerpOptions): Vector2Model;
     /**
      * Linearly interpolate between two 2D vectors.
      *
@@ -221,7 +221,7 @@ export abstract class Vector2 {
      *
      * @returns Linearly interpolate between two 2D vectors.
      */
-    static async lerp(...args: unknown[]): Promise<Vector2Model> {
+    static lerp(...args: unknown[]): Vector2Model {
         const options: Vector2LerpOptions =
             args.length === 1 && isVector2LerpOptions(args[0])
             ? args[0]
@@ -230,7 +230,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`lerp: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).lerp(options)).value;
+        return new Vector2API(this.configuration).lerp(options).value;
     }
 
     /**
@@ -241,7 +241,7 @@ export abstract class Vector2 {
      *
      * @returns Return the component-wise maximum of two 2D vectors.
      */
-    static async max(a: Vector2Model, b: Vector2Model): Promise<Vector2Model>;
+    static max(a: Vector2Model, b: Vector2Model): Vector2Model;
     /**
      * Return the component-wise maximum of two 2D vectors.
      *
@@ -249,7 +249,7 @@ export abstract class Vector2 {
      *
      * @returns Return the component-wise maximum of two 2D vectors.
      */
-    static async max(options: Vector2MaxOptions): Promise<Vector2Model>;
+    static max(options: Vector2MaxOptions): Vector2Model;
     /**
      * Return the component-wise maximum of two 2D vectors.
      *
@@ -257,7 +257,7 @@ export abstract class Vector2 {
      *
      * @returns Return the component-wise maximum of two 2D vectors.
      */
-    static async max(...args: unknown[]): Promise<Vector2Model> {
+    static max(...args: unknown[]): Vector2Model {
         const options: Vector2MaxOptions =
             args.length === 1 && isVector2MaxOptions(args[0])
             ? args[0]
@@ -266,7 +266,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`max: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).max(options)).value;
+        return new Vector2API(this.configuration).max(options).value;
     }
 
     /**
@@ -277,7 +277,7 @@ export abstract class Vector2 {
      *
      * @returns Return the component-wise minimum of two 2D vectors.
      */
-    static async min(a: Vector2Model, b: Vector2Model): Promise<Vector2Model>;
+    static min(a: Vector2Model, b: Vector2Model): Vector2Model;
     /**
      * Return the component-wise minimum of two 2D vectors.
      *
@@ -285,7 +285,7 @@ export abstract class Vector2 {
      *
      * @returns Return the component-wise minimum of two 2D vectors.
      */
-    static async min(options: Vector2MinOptions): Promise<Vector2Model>;
+    static min(options: Vector2MinOptions): Vector2Model;
     /**
      * Return the component-wise minimum of two 2D vectors.
      *
@@ -293,7 +293,7 @@ export abstract class Vector2 {
      *
      * @returns Return the component-wise minimum of two 2D vectors.
      */
-    static async min(...args: unknown[]): Promise<Vector2Model> {
+    static min(...args: unknown[]): Vector2Model {
         const options: Vector2MinOptions =
             args.length === 1 && isVector2MinOptions(args[0])
             ? args[0]
@@ -302,7 +302,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`min: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).min(options)).value;
+        return new Vector2API(this.configuration).min(options).value;
     }
 
     /**
@@ -313,7 +313,7 @@ export abstract class Vector2 {
      *
      * @returns Multiply two 2D vectors component-wise.
      */
-    static async multiply(a: Vector2Model, b: Vector2Model): Promise<Vector2Model>;
+    static multiply(a: Vector2Model, b: Vector2Model): Vector2Model;
     /**
      * Multiply two 2D vectors component-wise.
      *
@@ -321,7 +321,7 @@ export abstract class Vector2 {
      *
      * @returns Multiply two 2D vectors component-wise.
      */
-    static async multiply(options: Vector2MultiplyOptions): Promise<Vector2Model>;
+    static multiply(options: Vector2MultiplyOptions): Vector2Model;
     /**
      * Multiply two 2D vectors component-wise.
      *
@@ -329,7 +329,7 @@ export abstract class Vector2 {
      *
      * @returns Multiply two 2D vectors component-wise.
      */
-    static async multiply(...args: unknown[]): Promise<Vector2Model> {
+    static multiply(...args: unknown[]): Vector2Model {
         const options: Vector2MultiplyOptions =
             args.length === 1 && isVector2MultiplyOptions(args[0])
             ? args[0]
@@ -338,7 +338,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`multiply: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).multiply(options)).value;
+        return new Vector2API(this.configuration).multiply(options).value;
     }
 
     /**
@@ -348,7 +348,7 @@ export abstract class Vector2 {
      *
      * @returns Negate a 2D vector.
      */
-    static async negate(value: Vector2Model): Promise<Vector2Model>;
+    static negate(value: Vector2Model): Vector2Model;
     /**
      * Negate a 2D vector.
      *
@@ -356,7 +356,7 @@ export abstract class Vector2 {
      *
      * @returns Negate a 2D vector.
      */
-    static async negate(options: Vector2NegateOptions): Promise<Vector2Model>;
+    static negate(options: Vector2NegateOptions): Vector2Model;
     /**
      * Negate a 2D vector.
      *
@@ -364,7 +364,7 @@ export abstract class Vector2 {
      *
      * @returns Negate a 2D vector.
      */
-    static async negate(...args: unknown[]): Promise<Vector2Model> {
+    static negate(...args: unknown[]): Vector2Model {
         const options: Vector2NegateOptions =
             args.length === 1 && isVector2NegateOptions(args[0])
             ? args[0]
@@ -373,7 +373,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`negate: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).negate(options)).value;
+        return new Vector2API(this.configuration).negate(options).value;
     }
 
     /**
@@ -383,7 +383,7 @@ export abstract class Vector2 {
      *
      * @returns Normalize a 2D vector to unit length.
      */
-    static async normalize(value: Vector2Model): Promise<Vector2Model>;
+    static normalize(value: Vector2Model): Vector2Model;
     /**
      * Normalize a 2D vector to unit length.
      *
@@ -391,7 +391,7 @@ export abstract class Vector2 {
      *
      * @returns Normalize a 2D vector to unit length.
      */
-    static async normalize(options: Vector2NormalizeOptions): Promise<Vector2Model>;
+    static normalize(options: Vector2NormalizeOptions): Vector2Model;
     /**
      * Normalize a 2D vector to unit length.
      *
@@ -399,7 +399,7 @@ export abstract class Vector2 {
      *
      * @returns Normalize a 2D vector to unit length.
      */
-    static async normalize(...args: unknown[]): Promise<Vector2Model> {
+    static normalize(...args: unknown[]): Vector2Model {
         const options: Vector2NormalizeOptions =
             args.length === 1 && isVector2NormalizeOptions(args[0])
             ? args[0]
@@ -408,7 +408,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`normalize: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).normalize(options)).value;
+        return new Vector2API(this.configuration).normalize(options).value;
     }
 
     /**
@@ -418,7 +418,7 @@ export abstract class Vector2 {
      *
      * @returns Return a 2D vector rotated 90 degrees counter-clockwise.
      */
-    static async perpendicular(value: Vector2Model): Promise<Vector2Model>;
+    static perpendicular(value: Vector2Model): Vector2Model;
     /**
      * Return a 2D vector rotated 90 degrees counter-clockwise.
      *
@@ -426,7 +426,7 @@ export abstract class Vector2 {
      *
      * @returns Return a 2D vector rotated 90 degrees counter-clockwise.
      */
-    static async perpendicular(options: Vector2PerpendicularOptions): Promise<Vector2Model>;
+    static perpendicular(options: Vector2PerpendicularOptions): Vector2Model;
     /**
      * Return a 2D vector rotated 90 degrees counter-clockwise.
      *
@@ -434,7 +434,7 @@ export abstract class Vector2 {
      *
      * @returns Return a 2D vector rotated 90 degrees counter-clockwise.
      */
-    static async perpendicular(...args: unknown[]): Promise<Vector2Model> {
+    static perpendicular(...args: unknown[]): Vector2Model {
         const options: Vector2PerpendicularOptions =
             args.length === 1 && isVector2PerpendicularOptions(args[0])
             ? args[0]
@@ -443,7 +443,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`perpendicular: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).perpendicular(options)).value;
+        return new Vector2API(this.configuration).perpendicular(options).value;
     }
 
     /**
@@ -454,7 +454,7 @@ export abstract class Vector2 {
      *
      * @returns Reflect a 2D vector about a normal.
      */
-    static async reflect(vector: Vector2Model, normal: Vector2Model): Promise<Vector2Model>;
+    static reflect(vector: Vector2Model, normal: Vector2Model): Vector2Model;
     /**
      * Reflect a 2D vector about a normal.
      *
@@ -462,7 +462,7 @@ export abstract class Vector2 {
      *
      * @returns Reflect a 2D vector about a normal.
      */
-    static async reflect(options: Vector2ReflectOptions): Promise<Vector2Model>;
+    static reflect(options: Vector2ReflectOptions): Vector2Model;
     /**
      * Reflect a 2D vector about a normal.
      *
@@ -470,7 +470,7 @@ export abstract class Vector2 {
      *
      * @returns Reflect a 2D vector about a normal.
      */
-    static async reflect(...args: unknown[]): Promise<Vector2Model> {
+    static reflect(...args: unknown[]): Vector2Model {
         const options: Vector2ReflectOptions =
             args.length === 1 && isVector2ReflectOptions(args[0])
             ? args[0]
@@ -479,7 +479,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`reflect: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).reflect(options)).value;
+        return new Vector2API(this.configuration).reflect(options).value;
     }
 
     /**
@@ -490,7 +490,7 @@ export abstract class Vector2 {
      *
      * @returns Scale a 2D vector by a scalar.
      */
-    static async scale(value: Vector2Model, factor: number): Promise<Vector2Model>;
+    static scale(value: Vector2Model, factor: number): Vector2Model;
     /**
      * Scale a 2D vector by a scalar.
      *
@@ -498,7 +498,7 @@ export abstract class Vector2 {
      *
      * @returns Scale a 2D vector by a scalar.
      */
-    static async scale(options: Vector2ScaleOptions): Promise<Vector2Model>;
+    static scale(options: Vector2ScaleOptions): Vector2Model;
     /**
      * Scale a 2D vector by a scalar.
      *
@@ -506,7 +506,7 @@ export abstract class Vector2 {
      *
      * @returns Scale a 2D vector by a scalar.
      */
-    static async scale(...args: unknown[]): Promise<Vector2Model> {
+    static scale(...args: unknown[]): Vector2Model {
         const options: Vector2ScaleOptions =
             args.length === 1 && isVector2ScaleOptions(args[0])
             ? args[0]
@@ -515,7 +515,7 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).scale(options)).value;
+        return new Vector2API(this.configuration).scale(options).value;
     }
 
     /**
@@ -526,7 +526,7 @@ export abstract class Vector2 {
      *
      * @returns Subtract two 2D vectors.
      */
-    static async subtract(a: Vector2Model, b: Vector2Model): Promise<Vector2Model>;
+    static subtract(a: Vector2Model, b: Vector2Model): Vector2Model;
     /**
      * Subtract two 2D vectors.
      *
@@ -534,7 +534,7 @@ export abstract class Vector2 {
      *
      * @returns Subtract two 2D vectors.
      */
-    static async subtract(options: Vector2SubtractOptions): Promise<Vector2Model>;
+    static subtract(options: Vector2SubtractOptions): Vector2Model;
     /**
      * Subtract two 2D vectors.
      *
@@ -542,7 +542,7 @@ export abstract class Vector2 {
      *
      * @returns Subtract two 2D vectors.
      */
-    static async subtract(...args: unknown[]): Promise<Vector2Model> {
+    static subtract(...args: unknown[]): Vector2Model {
         const options: Vector2SubtractOptions =
             args.length === 1 && isVector2SubtractOptions(args[0])
             ? args[0]
@@ -551,6 +551,6 @@ export abstract class Vector2 {
             : (() => {
                   throw new TypeError(`subtract: unsupported arguments`);
               })();
-        return (await new Vector2API(this.configuration).subtract(options)).value;
+        return new Vector2API(this.configuration).subtract(options).value;
     }
 }

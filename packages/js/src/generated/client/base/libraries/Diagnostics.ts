@@ -28,7 +28,7 @@ export abstract class Diagnostics {
      *
      * @returns Diagnostics for the beatmap model
      */
-    static async diagnoseBeatmap(beatmap: Beatmap): Promise<DiagnosticReport>;
+    static diagnoseBeatmap(beatmap: Beatmap): DiagnosticReport;
     /**
      * Diagnose a beatmap model for timing, structure and metadata issues.
      *
@@ -36,7 +36,7 @@ export abstract class Diagnostics {
      *
      * @returns Diagnostics for the beatmap model
      */
-    static async diagnoseBeatmap(options: DiagnoseBeatmapOptions): Promise<DiagnosticReport>;
+    static diagnoseBeatmap(options: DiagnoseBeatmapOptions): DiagnosticReport;
     /**
      * Diagnose a beatmap model for timing, structure and metadata issues.
      *
@@ -44,7 +44,7 @@ export abstract class Diagnostics {
      *
      * @returns Diagnostics for the beatmap model
      */
-    static async diagnoseBeatmap(...args: unknown[]): Promise<DiagnosticReport> {
+    static diagnoseBeatmap(...args: unknown[]): DiagnosticReport {
         const options: DiagnoseBeatmapOptions =
             args.length === 1 && isDiagnoseBeatmapOptions(args[0])
             ? args[0]
@@ -63,7 +63,7 @@ export abstract class Diagnostics {
      *
      * @returns Diagnostics for an `.osb` storyboard
      */
-    static async diagnoseOsb(text: string): Promise<DiagnosticReport>;
+    static diagnoseOsb(text: string): DiagnosticReport;
     /**
      * Diagnose .osb storyboard text for parse and authoring issues.
      *
@@ -71,7 +71,7 @@ export abstract class Diagnostics {
      *
      * @returns Diagnostics for an `.osb` storyboard
      */
-    static async diagnoseOsb(options: TextRequestOptions): Promise<DiagnosticReport>;
+    static diagnoseOsb(options: TextRequestOptions): DiagnosticReport;
     /**
      * Diagnose .osb storyboard text for parse and authoring issues.
      *
@@ -79,7 +79,7 @@ export abstract class Diagnostics {
      *
      * @returns Diagnostics for an `.osb` storyboard
      */
-    static async diagnoseOsb(...args: unknown[]): Promise<DiagnosticReport> {
+    static diagnoseOsb(...args: unknown[]): DiagnosticReport {
         const options: TextRequestOptions =
             args.length === 1 && isTextRequestOptions(args[0])
             ? args[0]
@@ -98,7 +98,7 @@ export abstract class Diagnostics {
      *
      * @returns Diagnostics for an `.osu` beatmap
      */
-    static async diagnoseOsu(text: string): Promise<DiagnosticReport>;
+    static diagnoseOsu(text: string): DiagnosticReport;
     /**
      * Diagnose .osu beatmap text for timing and structure issues.
      *
@@ -106,7 +106,7 @@ export abstract class Diagnostics {
      *
      * @returns Diagnostics for an `.osu` beatmap
      */
-    static async diagnoseOsu(options: TextRequestOptions): Promise<DiagnosticReport>;
+    static diagnoseOsu(options: TextRequestOptions): DiagnosticReport;
     /**
      * Diagnose .osu beatmap text for timing and structure issues.
      *
@@ -114,7 +114,7 @@ export abstract class Diagnostics {
      *
      * @returns Diagnostics for an `.osu` beatmap
      */
-    static async diagnoseOsu(...args: unknown[]): Promise<DiagnosticReport> {
+    static diagnoseOsu(...args: unknown[]): DiagnosticReport {
         const options: TextRequestOptions =
             args.length === 1 && isTextRequestOptions(args[0])
             ? args[0]
@@ -133,7 +133,7 @@ export abstract class Diagnostics {
      *
      * @returns Diagnostics for the storyboard model
      */
-    static async diagnoseStoryboard(storyboard: Storyboard): Promise<DiagnosticReport>;
+    static diagnoseStoryboard(storyboard: Storyboard): DiagnosticReport;
     /**
      * Diagnose a storyboard model for command, timing and overlap issues.
      *
@@ -141,7 +141,7 @@ export abstract class Diagnostics {
      *
      * @returns Diagnostics for the storyboard model
      */
-    static async diagnoseStoryboard(options: DiagnoseStoryboardOptions): Promise<DiagnosticReport>;
+    static diagnoseStoryboard(options: DiagnoseStoryboardOptions): DiagnosticReport;
     /**
      * Diagnose a storyboard model for command, timing and overlap issues.
      *
@@ -149,7 +149,7 @@ export abstract class Diagnostics {
      *
      * @returns Diagnostics for the storyboard model
      */
-    static async diagnoseStoryboard(...args: unknown[]): Promise<DiagnosticReport> {
+    static diagnoseStoryboard(...args: unknown[]): DiagnosticReport {
         const options: DiagnoseStoryboardOptions =
             args.length === 1 && isDiagnoseStoryboardOptions(args[0])
             ? args[0]
@@ -168,7 +168,7 @@ export abstract class Diagnostics {
      *
      * @returns The worst frames and the frame-load findings
      */
-    static async frameStats(storyboard: Storyboard): Promise<FrameStatsResult>;
+    static frameStats(storyboard: Storyboard): FrameStatsResult;
     /**
      * Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
      *
@@ -177,7 +177,7 @@ export abstract class Diagnostics {
      *
      * @returns The worst frames and the frame-load findings
      */
-    static async frameStats(storyboard: Storyboard, options?: Omit<FrameStatsRequestOptions, 'storyboard'>): Promise<FrameStatsResult>;
+    static frameStats(storyboard: Storyboard, options?: Omit<FrameStatsRequestOptions, 'storyboard'>): FrameStatsResult;
     /**
      * Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
      *
@@ -185,7 +185,7 @@ export abstract class Diagnostics {
      *
      * @returns The worst frames and the frame-load findings
      */
-    static async frameStats(options: FrameStatsRequestOptions): Promise<FrameStatsResult>;
+    static frameStats(options: FrameStatsRequestOptions): FrameStatsResult;
     /**
      * Sample a storyboard model's frames for load: active sprites and commands, commands on off-screen sprites, draw batches, screen fill and texture memory.
      *
@@ -193,7 +193,7 @@ export abstract class Diagnostics {
      *
      * @returns The worst frames and the frame-load findings
      */
-    static async frameStats(...args: unknown[]): Promise<FrameStatsResult> {
+    static frameStats(...args: unknown[]): FrameStatsResult {
         const options: FrameStatsRequestOptions =
             args.length === 1 && isFrameStatsRequestOptions(args[0])
             ? args[0]

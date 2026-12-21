@@ -37,8 +37,9 @@ export interface QuaternionDotRequest {
     b: Quaternion;
 }
 
+
 /**
- * Check if a given object implements the QuaternionDotRequest interface.
+ * Type guard that checks whether `value` matches `QuaternionDotRequest`.
  */
 export function instanceOfQuaternionDotRequest(value: object): value is QuaternionDotRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

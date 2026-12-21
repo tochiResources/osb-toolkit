@@ -33,8 +33,9 @@ export interface AssetCopyPlan {
     entries: Array<AssetCopyEntry>;
 }
 
+
 /**
- * Check if a given object implements the AssetCopyPlan interface.
+ * Type guard that checks whether `value` matches `AssetCopyPlan`.
  */
 export function instanceOfAssetCopyPlan(value: object): value is AssetCopyPlan {
     if (!('entries' in value) || value['entries'] === undefined) return false;

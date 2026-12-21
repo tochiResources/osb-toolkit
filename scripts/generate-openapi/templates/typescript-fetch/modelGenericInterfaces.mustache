@@ -1,0 +1,64 @@
+/**
+{{#unescapedDescription}}
+ * {{#lambda.indented_star_1}}{{{unescapedDescription}}}{{/lambda.indented_star_1}}
+{{/unescapedDescription}}
+{{^unescapedDescription}}
+ * The `{{classname}}` model.
+{{/unescapedDescription}}
+ * @export
+{{^parentIsOneOf}}
+ * @interface {{classname}}
+ */
+export interface {{classname}}{{#parent}} extends {{{.}}}{{/parent}}{{^parent}}{{#vendorExtensions.x-osbtk-parent}} extends ParentModel{{/vendorExtensions.x-osbtk-parent}}{{/parent}} {
+{{/parentIsOneOf}}
+{{#parentIsOneOf}}
+ */
+export type {{classname}} = {{{parent}}} & {
+{{/parentIsOneOf}}
+{{#additionalPropertiesType}}
+    [key: string]: {{{additionalPropertiesType}}}{{#hasVars}} | any{{/hasVars}};
+{{/additionalPropertiesType}}
+{{#vars}}
+{{^vendorExtensions.x-osbtk-inherited}}
+    /**
+     * {{#unescapedDescription}}{{#lambda.indented_star_4}}{{{unescapedDescription}}}{{/lambda.indented_star_4}}{{/unescapedDescription}}{{^unescapedDescription}}The `{{name}}` property.{{/unescapedDescription}}
+    {{#deprecated}}
+     * @deprecated
+    {{/deprecated}}
+     */
+    {{#isReadOnly}}readonly {{/isReadOnly}}{{name}}{{^required}}?{{/required}}: {{{datatypeWithEnum}}}{{#isNullable}} | null{{/isNullable}};
+{{/vendorExtensions.x-osbtk-inherited}}
+{{/vars}}
+}{{#parentIsOneOf}};{{/parentIsOneOf}}{{#hasEnums}}
+
+{{#vars}}
+{{#isEnum}}
+{{#stringEnums}}
+/**
+* @export
+* @enum {string}
+*/
+export enum {{classname}}{{enumName}} {
+{{#allowableValues}}
+    {{#enumVars}}
+    {{{name}}} = {{{value}}}{{^-last}},{{/-last}}
+    {{/enumVars}}
+{{/allowableValues}}
+}
+{{/stringEnums}}{{^stringEnums}}
+/**
+ * @export
+ */
+export const {{classname}}{{enumName}} = {
+{{#allowableValues}}
+    {{#enumVars}}
+    {{{name}}}: {{{value}}},
+    {{/enumVars}}
+{{/allowableValues}}
+} as const;
+/**
+ * The `{{classname}}{{enumName}}` enum values.
+ */
+export type {{classname}}{{enumName}} = typeof {{classname}}{{enumName}}[keyof typeof {{classname}}{{enumName}}];
+{{/stringEnums}}
+{{/isEnum}}{{/vars}}{{/hasEnums}}{{>validationAttributes}}

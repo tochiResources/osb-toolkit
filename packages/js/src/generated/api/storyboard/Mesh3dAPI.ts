@@ -109,1017 +109,496 @@ import {
     Vector3ResultToJSON,
 } from '../../models/api/core/Vector3Result';
 
-export interface ApiMesh3dAPIAdditiveAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIAnchorAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIColorAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIConfigureRequest {
-    /**
-     * 
-     */
-    mesh3dConfigureRequest: Mesh3dConfigureRequest;
-}
-
-export interface ApiMesh3dAPIDofAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIFacesAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIInfoRequest {
-    /**
-     * 
-     */
-    object3dRequest: Object3dRequest;
-}
-
-export interface ApiMesh3dAPILodAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIMaterialsAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIOpacityAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIPointsAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIPositionAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIRotationAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIRotationFlipRequest {
-    /**
-     * 
-     */
-    mesh3dRotationFlipRequest: Mesh3dRotationFlipRequest;
-}
-
-export interface ApiMesh3dAPIScaleAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIStateAtRequest {
-    /**
-     * 
-     */
-    object3dStateRequest: Object3dStateRequest;
-}
-
-export interface ApiMesh3dAPITexturePathAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
-export interface ApiMesh3dAPIVerticesAtRequest {
-    /**
-     * 
-     */
-    object3dTimeRequest: Object3dTimeRequest;
-}
-
 /**
  * 
  */
-export class Mesh3dAPI extends runtime.BaseAPI {
+export class Mesh3dAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for additiveAt without sending the request
+     * Return whether the 3d mesh is additive at a time.
+     * @summary Return whether the 3d mesh is additive at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _additiveAtRequestOpts(requestParameters: ApiMesh3dAPIAdditiveAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    additiveAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): BoolResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling additiveAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.additiveAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.additiveAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Return whether the 3d mesh is additive at a time.
-     * Return whether the 3d mesh is additive at a time.
+     * Sample the 3d mesh\'s local anchor at a time.
+     * @summary Sample the 3d mesh\'s local anchor at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _additiveAtRaw(requestParameters: ApiMesh3dAPIAdditiveAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._additiveAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return whether the 3d mesh is additive at a time.
-     * Return whether the 3d mesh is additive at a time.
-     */
-    async additiveAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._additiveAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for anchorAt without sending the request
-     */
-    protected async _anchorAtRequestOpts(requestParameters: ApiMesh3dAPIAnchorAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    anchorAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): Vector3Result {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling anchorAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.anchorAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.anchorAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d mesh\'s local anchor at a time.
-     * Sample the 3d mesh\'s local anchor at a time.
+     * Sample the 3d mesh\'s color at a time.
+     * @summary Sample the 3d mesh\'s color at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _anchorAtRaw(requestParameters: ApiMesh3dAPIAnchorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._anchorAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d mesh\'s local anchor at a time.
-     * Sample the 3d mesh\'s local anchor at a time.
-     */
-    async anchorAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._anchorAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for colorAt without sending the request
-     */
-    protected async _colorAtRequestOpts(requestParameters: ApiMesh3dAPIColorAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    colorAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): ColorResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling colorAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.colorAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.colorAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d mesh\'s color at a time.
-     * Sample the 3d mesh\'s color at a time.
+     * Set the 3d mesh\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * @summary Set the 3d mesh\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * @param mesh3dConfigureRequest 
      */
-    protected async _colorAtRaw(requestParameters: ApiMesh3dAPIColorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._colorAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d mesh\'s color at a time.
-     * Sample the 3d mesh\'s color at a time.
-     */
-    async colorAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._colorAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configure without sending the request
-     */
-    protected async _configureRequestOpts(requestParameters: ApiMesh3dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mesh3dConfigureRequest'] == null) {
+    configure(
+        mesh3dConfigureRequest: Mesh3dConfigureRequest
+    ): Mesh3dInfo {
+        if (mesh3dConfigureRequest == null) {
             throw new runtime.RequiredError(
                 'mesh3dConfigureRequest',
                 'Required parameter "mesh3dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.configure`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mesh3dConfigureRequest: mesh3dConfigureRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.configure`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Mesh3dConfigureRequestToJSON(requestParameters['mesh3dConfigureRequest']),
-        };
+        });
+        return Mesh3dInfoFromJSON(response.json());
     }
 
     /**
-     * Set the 3d mesh\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     * Set the 3d mesh\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * Return the 3d mesh\'s depth-of-field fallback information at a time.
+     * @summary Return the 3d mesh\'s depth-of-field fallback information at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _configureRaw(requestParameters: ApiMesh3dAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Mesh3dInfo>> {
-        const requestOptions = await this._configureRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Mesh3dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the 3d mesh\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     * Set the 3d mesh\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     */
-    async configure(mesh3dConfigureRequest: Mesh3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Mesh3dInfo> {
-        const response = await this._configureRaw({ mesh3dConfigureRequest: mesh3dConfigureRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for dofAt without sending the request
-     */
-    protected async _dofAtRequestOpts(requestParameters: ApiMesh3dAPIDofAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    dofAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): DOFSpriteInfo {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling dofAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.dofAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.dofAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return DOFSpriteInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 3d mesh\'s depth-of-field fallback information at a time.
-     * Return the 3d mesh\'s depth-of-field fallback information at a time.
+     * Return the 3d mesh\'s faces at a time.
+     * @summary Return the 3d mesh\'s faces at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _dofAtRaw(requestParameters: ApiMesh3dAPIDofAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DOFSpriteInfo>> {
-        const requestOptions = await this._dofAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => DOFSpriteInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d mesh\'s depth-of-field fallback information at a time.
-     * Return the 3d mesh\'s depth-of-field fallback information at a time.
-     */
-    async dofAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DOFSpriteInfo> {
-        const response = await this._dofAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for facesAt without sending the request
-     */
-    protected async _facesAtRequestOpts(requestParameters: ApiMesh3dAPIFacesAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    facesAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): MeshFacesResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling facesAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.facesAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.facesAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return MeshFacesResultFromJSON(response.json());
     }
 
     /**
-     * Return the 3d mesh\'s faces at a time.
-     * Return the 3d mesh\'s faces at a time.
+     * Return the 3d mesh\'s identity, transform and geometry information.
+     * @summary Return the 3d mesh\'s identity, transform and geometry information.
+     * @param object3dRequest 
      */
-    protected async _facesAtRaw(requestParameters: ApiMesh3dAPIFacesAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MeshFacesResult>> {
-        const requestOptions = await this._facesAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MeshFacesResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d mesh\'s faces at a time.
-     * Return the 3d mesh\'s faces at a time.
-     */
-    async facesAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MeshFacesResult> {
-        const response = await this._facesAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for info without sending the request
-     */
-    protected async _infoRequestOpts(requestParameters: ApiMesh3dAPIInfoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dRequest'] == null) {
+    info(
+        object3dRequest: Object3dRequest
+    ): Mesh3dInfo {
+        if (object3dRequest == null) {
             throw new runtime.RequiredError(
                 'object3dRequest',
                 'Required parameter "object3dRequest" was null or undefined when calling info().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.info`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dRequest: object3dRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.info`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dRequestToJSON(requestParameters['object3dRequest']),
-        };
+        });
+        return Mesh3dInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 3d mesh\'s identity, transform and geometry information.
-     * Return the 3d mesh\'s identity, transform and geometry information.
+     * Return the 3d mesh\'s level-of-detail fallback information at a time.
+     * @summary Return the 3d mesh\'s level-of-detail fallback information at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _infoRaw(requestParameters: ApiMesh3dAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Mesh3dInfo>> {
-        const requestOptions = await this._infoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Mesh3dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d mesh\'s identity, transform and geometry information.
-     * Return the 3d mesh\'s identity, transform and geometry information.
-     */
-    async info(object3dRequest: Object3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Mesh3dInfo> {
-        const response = await this._infoRaw({ object3dRequest: object3dRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for lodAt without sending the request
-     */
-    protected async _lodAtRequestOpts(requestParameters: ApiMesh3dAPILodAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    lodAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): LODSpriteInfo {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling lodAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.lodAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.lodAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return LODSpriteInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 3d mesh\'s level-of-detail fallback information at a time.
-     * Return the 3d mesh\'s level-of-detail fallback information at a time.
+     * Return the 3d mesh\'s material map at a time.
+     * @summary Return the 3d mesh\'s material map at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _lodAtRaw(requestParameters: ApiMesh3dAPILodAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LODSpriteInfo>> {
-        const requestOptions = await this._lodAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LODSpriteInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d mesh\'s level-of-detail fallback information at a time.
-     * Return the 3d mesh\'s level-of-detail fallback information at a time.
-     */
-    async lodAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LODSpriteInfo> {
-        const response = await this._lodAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for materialsAt without sending the request
-     */
-    protected async _materialsAtRequestOpts(requestParameters: ApiMesh3dAPIMaterialsAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    materialsAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): MeshMaterialsResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling materialsAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.materialsAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.materialsAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return MeshMaterialsResultFromJSON(response.json());
     }
 
     /**
-     * Return the 3d mesh\'s material map at a time.
-     * Return the 3d mesh\'s material map at a time.
+     * Sample the 3d mesh\'s opacity at a time.
+     * @summary Sample the 3d mesh\'s opacity at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _materialsAtRaw(requestParameters: ApiMesh3dAPIMaterialsAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MeshMaterialsResult>> {
-        const requestOptions = await this._materialsAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MeshMaterialsResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d mesh\'s material map at a time.
-     * Return the 3d mesh\'s material map at a time.
-     */
-    async materialsAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MeshMaterialsResult> {
-        const response = await this._materialsAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for opacityAt without sending the request
-     */
-    protected async _opacityAtRequestOpts(requestParameters: ApiMesh3dAPIOpacityAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    opacityAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): ScalarResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling opacityAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.opacityAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.opacityAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d mesh\'s opacity at a time.
-     * Sample the 3d mesh\'s opacity at a time.
+     * Sample the 3d mesh\'s points at a time.
+     * @summary Sample the 3d mesh\'s points at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _opacityAtRaw(requestParameters: ApiMesh3dAPIOpacityAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._opacityAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d mesh\'s opacity at a time.
-     * Sample the 3d mesh\'s opacity at a time.
-     */
-    async opacityAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._opacityAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for pointsAt without sending the request
-     */
-    protected async _pointsAtRequestOpts(requestParameters: ApiMesh3dAPIPointsAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    pointsAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): PointListResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling pointsAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.pointsAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.pointsAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return PointListResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d mesh\'s points at a time.
-     * Sample the 3d mesh\'s points at a time.
+     * Sample the 3d mesh\'s local position at a time.
+     * @summary Sample the 3d mesh\'s local position at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _pointsAtRaw(requestParameters: ApiMesh3dAPIPointsAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PointListResult>> {
-        const requestOptions = await this._pointsAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => PointListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d mesh\'s points at a time.
-     * Sample the 3d mesh\'s points at a time.
-     */
-    async pointsAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
-        const response = await this._pointsAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for positionAt without sending the request
-     */
-    protected async _positionAtRequestOpts(requestParameters: ApiMesh3dAPIPositionAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    positionAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): Vector3Result {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling positionAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.positionAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.positionAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d mesh\'s local position at a time.
-     * Sample the 3d mesh\'s local position at a time.
+     * Sample the 3d mesh\'s local rotation at a time.
+     * @summary Sample the 3d mesh\'s local rotation at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _positionAtRaw(requestParameters: ApiMesh3dAPIPositionAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._positionAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d mesh\'s local position at a time.
-     * Sample the 3d mesh\'s local position at a time.
-     */
-    async positionAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._positionAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationAt without sending the request
-     */
-    protected async _rotationAtRequestOpts(requestParameters: ApiMesh3dAPIRotationAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    rotationAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): Vector3Result {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling rotationAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.rotationAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.rotationAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d mesh\'s local rotation at a time.
-     * Sample the 3d mesh\'s local rotation at a time.
+     * Flip the rotation of a 3d mesh state.
+     * @summary Flip the rotation of a 3d mesh state.
+     * @param mesh3dRotationFlipRequest 
      */
-    protected async _rotationAtRaw(requestParameters: ApiMesh3dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._rotationAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d mesh\'s local rotation at a time.
-     * Sample the 3d mesh\'s local rotation at a time.
-     */
-    async rotationAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._rotationAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationFlip without sending the request
-     */
-    protected async _rotationFlipRequestOpts(requestParameters: ApiMesh3dAPIRotationFlipRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mesh3dRotationFlipRequest'] == null) {
+    rotationFlip(
+        mesh3dRotationFlipRequest: Mesh3dRotationFlipRequest
+    ): Object3dState {
+        if (mesh3dRotationFlipRequest == null) {
             throw new runtime.RequiredError(
                 'mesh3dRotationFlipRequest',
                 'Required parameter "mesh3dRotationFlipRequest" was null or undefined when calling rotationFlip().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.rotationFlip`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mesh3dRotationFlipRequest: mesh3dRotationFlipRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.rotationFlip`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Mesh3dRotationFlipRequestToJSON(requestParameters['mesh3dRotationFlipRequest']),
-        };
+        });
+        return Object3dStateFromJSON(response.json());
     }
 
     /**
-     * Flip the rotation of a 3d mesh state.
-     * Flip the rotation of a 3d mesh state.
+     * Sample the 3d mesh\'s local scale at a time.
+     * @summary Sample the 3d mesh\'s local scale at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _rotationFlipRaw(requestParameters: ApiMesh3dAPIRotationFlipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3dState>> {
-        const requestOptions = await this._rotationFlipRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dStateFromJSON(jsonValue));
-    }
-
-    /**
-     * Flip the rotation of a 3d mesh state.
-     * Flip the rotation of a 3d mesh state.
-     */
-    async rotationFlip(mesh3dRotationFlipRequest: Mesh3dRotationFlipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3dState> {
-        const response = await this._rotationFlipRaw({ mesh3dRotationFlipRequest: mesh3dRotationFlipRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scaleAt without sending the request
-     */
-    protected async _scaleAtRequestOpts(requestParameters: ApiMesh3dAPIScaleAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    scaleAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): Vector3Result {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling scaleAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.scaleAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.scaleAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d mesh\'s local scale at a time.
-     * Sample the 3d mesh\'s local scale at a time.
+     * Sample the 3d mesh\'s full sprite and mesh state at a time.
+     * @summary Sample the 3d mesh\'s full sprite and mesh state at a time.
+     * @param object3dStateRequest 
      */
-    protected async _scaleAtRaw(requestParameters: ApiMesh3dAPIScaleAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._scaleAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d mesh\'s local scale at a time.
-     * Sample the 3d mesh\'s local scale at a time.
-     */
-    async scaleAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._scaleAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for stateAt without sending the request
-     */
-    protected async _stateAtRequestOpts(requestParameters: ApiMesh3dAPIStateAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dStateRequest'] == null) {
+    stateAt(
+        object3dStateRequest: Object3dStateRequest
+    ): Mesh3dState {
+        if (object3dStateRequest == null) {
             throw new runtime.RequiredError(
                 'object3dStateRequest',
                 'Required parameter "object3dStateRequest" was null or undefined when calling stateAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.stateAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dStateRequest: object3dStateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.stateAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dStateRequestToJSON(requestParameters['object3dStateRequest']),
-        };
+        });
+        return Mesh3dStateFromJSON(response.json());
     }
 
     /**
-     * Sample the 3d mesh\'s full sprite and mesh state at a time.
-     * Sample the 3d mesh\'s full sprite and mesh state at a time.
+     * Return the 3d mesh\'s active texture path at a time.
+     * @summary Return the 3d mesh\'s active texture path at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _stateAtRaw(requestParameters: ApiMesh3dAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Mesh3dState>> {
-        const requestOptions = await this._stateAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Mesh3dStateFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d mesh\'s full sprite and mesh state at a time.
-     * Sample the 3d mesh\'s full sprite and mesh state at a time.
-     */
-    async stateAt(object3dStateRequest: Object3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Mesh3dState> {
-        const response = await this._stateAtRaw({ object3dStateRequest: object3dStateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for texturePathAt without sending the request
-     */
-    protected async _texturePathAtRequestOpts(requestParameters: ApiMesh3dAPITexturePathAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    texturePathAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): StringResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling texturePathAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.texturePathAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.texturePathAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Return the 3d mesh\'s active texture path at a time.
-     * Return the 3d mesh\'s active texture path at a time.
+     * Sample the 3d mesh\'s vertices at a time.
+     * @summary Sample the 3d mesh\'s vertices at a time.
+     * @param object3dTimeRequest 
      */
-    protected async _texturePathAtRaw(requestParameters: ApiMesh3dAPITexturePathAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._texturePathAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 3d mesh\'s active texture path at a time.
-     * Return the 3d mesh\'s active texture path at a time.
-     */
-    async texturePathAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._texturePathAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for verticesAt without sending the request
-     */
-    protected async _verticesAtRequestOpts(requestParameters: ApiMesh3dAPIVerticesAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object3dTimeRequest'] == null) {
+    verticesAt(
+        object3dTimeRequest: Object3dTimeRequest
+    ): Vector3ListResult {
+        if (object3dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object3dTimeRequest',
                 'Required parameter "object3dTimeRequest" was null or undefined when calling verticesAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh3d.verticesAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object3dTimeRequest: object3dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh3d.verticesAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object3dTimeRequestToJSON(requestParameters['object3dTimeRequest']),
-        };
-    }
-
-    /**
-     * Sample the 3d mesh\'s vertices at a time.
-     * Sample the 3d mesh\'s vertices at a time.
-     */
-    protected async _verticesAtRaw(requestParameters: ApiMesh3dAPIVerticesAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3ListResult>> {
-        const requestOptions = await this._verticesAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 3d mesh\'s vertices at a time.
-     * Sample the 3d mesh\'s vertices at a time.
-     */
-    async verticesAt(object3dTimeRequest: Object3dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3ListResult> {
-        const response = await this._verticesAtRaw({ object3dTimeRequest: object3dTimeRequest }, initOverrides);
-        return await response.value();
+        });
+        return Vector3ListResultFromJSON(response.json());
     }
 
 }

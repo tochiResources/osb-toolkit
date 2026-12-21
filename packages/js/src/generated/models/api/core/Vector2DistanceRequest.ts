@@ -37,8 +37,9 @@ export interface Vector2DistanceRequest {
     b: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Vector2DistanceRequest interface.
+ * Type guard that checks whether `value` matches `Vector2DistanceRequest`.
  */
 export function instanceOfVector2DistanceRequest(value: object): value is Vector2DistanceRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

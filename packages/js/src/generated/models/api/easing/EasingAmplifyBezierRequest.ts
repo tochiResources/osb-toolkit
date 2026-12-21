@@ -45,8 +45,9 @@ export interface EasingAmplifyBezierRequest {
     y2: number;
 }
 
+
 /**
- * Check if a given object implements the EasingAmplifyBezierRequest interface.
+ * Type guard that checks whether `value` matches `EasingAmplifyBezierRequest`.
  */
 export function instanceOfEasingAmplifyBezierRequest(value: object): value is EasingAmplifyBezierRequest {
     if (!('t' in value) || value['t'] === undefined) return false;

@@ -37,8 +37,9 @@ export interface Matrix4MultiplyRequest {
     b: Matrix4;
 }
 
+
 /**
- * Check if a given object implements the Matrix4MultiplyRequest interface.
+ * Type guard that checks whether `value` matches `Matrix4MultiplyRequest`.
  */
 export function instanceOfMatrix4MultiplyRequest(value: object): value is Matrix4MultiplyRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

@@ -39,7 +39,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The configured sample information
      */
-    async configure(options: SampleConfigureOptions): Promise<SampleInfo> {
+    configure(options: SampleConfigureOptions): SampleInfo {
         return this.api.configure({ layer: this.layer, sample: this.sample, ...options });
     }
 
@@ -51,7 +51,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(path: string, time: number): Promise<SampleRuntime>;
+    create(path: string, time: number): SampleRuntime;
     /**
      * Create a sound sample on a target layer and return its handle.
      *
@@ -61,7 +61,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(path: string, time: number, volume: number | null): Promise<SampleRuntime>;
+    create(path: string, time: number, volume: number | null): SampleRuntime;
     /**
      * Create a sound sample on a target layer and return its handle.
      *
@@ -72,7 +72,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(path: string, time: number, volume: number | null, layer: Layer | OsbLayer | string | null): Promise<SampleRuntime>;
+    create(path: string, time: number, volume: number | null, layer: Layer | OsbLayer | string | null): SampleRuntime;
     /**
      * Create a sound sample on a target layer and return its handle.
      *
@@ -80,7 +80,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(options: CreateSampleOptions): Promise<SampleRuntime>;
+    create(options: CreateSampleOptions): SampleRuntime;
     /**
      * Create a sound sample on a target layer and return its handle.
      *
@@ -88,7 +88,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(...args: unknown[]): Promise<SampleRuntime> {
+    create(...args: unknown[]): SampleRuntime {
         const options: CreateSampleOptions =
             args.length === 1 && isCreateSampleOptions(args[0])
             ? args[0]
@@ -101,7 +101,7 @@ export abstract class Sample implements Disposable {
             : (() => {
                   throw new TypeError(`create: unsupported arguments`);
               })();
-        const handle = await this.api.create((() => {
+        const handle = this.api.create((() => {
             const layerValue = (options as CreateSampleOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as CreateSampleOptions;
@@ -117,7 +117,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The sample's state and identity
      */
-    async info(): Promise<SampleInfo> {
+    info(): SampleInfo {
         return this.api.info({ layer: this.layer, sample: this.sample });
     }
 
@@ -128,7 +128,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The sample excluded flag was updated
      */
-    async setExclude(exclude: boolean): Promise<void>;
+    setExclude(exclude: boolean): void;
     /**
      * Set whether a sample is excluded from storyboard output.
      *
@@ -136,7 +136,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The sample excluded flag was updated
      */
-    async setExclude(options: SampleExcludeOptions): Promise<void>;
+    setExclude(options: SampleExcludeOptions): void;
     /**
      * Set whether a sample is excluded from storyboard output.
      *
@@ -144,7 +144,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The sample excluded flag was updated
      */
-    async setExclude(...args: unknown[]): Promise<void> {
+    setExclude(...args: unknown[]): void {
         const options: SampleExcludeOptions =
             args.length === 1 && isSampleExcludeOptions(args[0])
             ? args[0]
@@ -153,7 +153,7 @@ export abstract class Sample implements Disposable {
             : (() => {
                   throw new TypeError(`setExclude: unsupported arguments`);
               })();
-        await this.api.setExclude({ layer: this.layer, sample: this.sample, ...options });
+        this.api.setExclude({ layer: this.layer, sample: this.sample, ...options });
     }
 
     /**
@@ -161,7 +161,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The sample's `.osb` line
      */
-    async writeOsb(): Promise<string>;
+    writeOsb(): string;
     /**
      * Write a sample as its .osb line with optional export settings.
      *
@@ -169,7 +169,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The sample's `.osb` line
      */
-    async writeOsb(exportSettings: ExportSettings | null): Promise<string>;
+    writeOsb(exportSettings: ExportSettings | null): string;
     /**
      * Write a sample as its .osb line with optional export settings.
      *
@@ -177,7 +177,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The sample's `.osb` line
      */
-    async writeOsb(options: SampleWriteOsbOptions): Promise<string>;
+    writeOsb(options: SampleWriteOsbOptions): string;
     /**
      * Write a sample as its .osb line with optional export settings.
      *
@@ -185,7 +185,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The sample's `.osb` line
      */
-    async writeOsb(...args: unknown[]): Promise<string> {
+    writeOsb(...args: unknown[]): string {
         const options: SampleWriteOsbOptions =
             args.length === 1 && isSampleWriteOsbOptions(args[0])
             ? args[0]
@@ -196,6 +196,6 @@ export abstract class Sample implements Disposable {
             : (() => {
                   throw new TypeError(`writeOsb: unsupported arguments`);
               })();
-        return (await this.api.writeOsb({ layer: this.layer, sample: this.sample, ...options })).value;
+        return this.api.writeOsb({ layer: this.layer, sample: this.sample, ...options }).value;
     }
 }

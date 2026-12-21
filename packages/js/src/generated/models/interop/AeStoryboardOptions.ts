@@ -246,8 +246,9 @@ export interface AeStoryboardOptions {
 
 
 
+
 /**
- * Check if a given object implements the AeStoryboardOptions interface.
+ * Type guard that checks whether `value` matches `AeStoryboardOptions`.
  */
 export function instanceOfAeStoryboardOptions(value: object): value is AeStoryboardOptions {
     return true;

@@ -84,8 +84,9 @@ export interface GroupCommandRequest {
 
 
 
+
 /**
- * Check if a given object implements the GroupCommandRequest interface.
+ * Type guard that checks whether `value` matches `GroupCommandRequest`.
  */
 export function instanceOfGroupCommandRequest(value: object): value is GroupCommandRequest {
     if (!('endTime' in value) || value['endTime'] === undefined) return false;

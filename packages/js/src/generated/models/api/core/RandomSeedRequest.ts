@@ -25,8 +25,9 @@ export interface RandomSeedRequest {
     seed: number;
 }
 
+
 /**
- * Check if a given object implements the RandomSeedRequest interface.
+ * Type guard that checks whether `value` matches `RandomSeedRequest`.
  */
 export function instanceOfRandomSeedRequest(value: object): value is RandomSeedRequest {
     if (!('seed' in value) || value['seed'] === undefined) return false;

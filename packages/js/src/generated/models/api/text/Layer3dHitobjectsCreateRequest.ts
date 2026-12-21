@@ -72,8 +72,9 @@ export interface Layer3dHitobjectsCreateRequest {
     layer: Layer3d;
 }
 
+
 /**
- * Check if a given object implements the Layer3dHitobjectsCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer3dHitobjectsCreateRequest`.
  */
 export function instanceOfLayer3dHitobjectsCreateRequest(value: object): value is Layer3dHitobjectsCreateRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

@@ -29,8 +29,9 @@ export interface GeneratorCamera2dCreateRequest {
     name?: string | null;
 }
 
+
 /**
- * Check if a given object implements the GeneratorCamera2dCreateRequest interface.
+ * Type guard that checks whether `value` matches `GeneratorCamera2dCreateRequest`.
  */
 export function instanceOfGeneratorCamera2dCreateRequest(value: object): value is GeneratorCamera2dCreateRequest {
     return true;

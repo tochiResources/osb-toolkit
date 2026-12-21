@@ -169,1689 +169,820 @@ import {
     ScalarResultToJSON,
 } from '../../models/api/core/ScalarResult';
 
-export interface ApiMathAPIAbsRequest {
-    /**
-     * 
-     */
-    mathAbsRequest: MathAbsRequest;
-}
-
-export interface ApiMathAPIAcosRequest {
-    /**
-     * 
-     */
-    mathAcosRequest: MathAcosRequest;
-}
-
-export interface ApiMathAPIAsinRequest {
-    /**
-     * 
-     */
-    mathAsinRequest: MathAsinRequest;
-}
-
-export interface ApiMathAPIAtanRequest {
-    /**
-     * 
-     */
-    mathAtanRequest: MathAtanRequest;
-}
-
-export interface ApiMathAPIAtan2Request {
-    /**
-     * 
-     */
-    mathAtan2Request: MathAtan2Request;
-}
-
-export interface ApiMathAPICeilRequest {
-    /**
-     * 
-     */
-    mathCeilRequest: MathCeilRequest;
-}
-
-export interface ApiMathAPIClampRequest {
-    /**
-     * 
-     */
-    mathClampRequest: MathClampRequest;
-}
-
-export interface ApiMathAPIClamp01Request {
-    /**
-     * 
-     */
-    mathClamp01Request: MathClamp01Request;
-}
-
-export interface ApiMathAPICosRequest {
-    /**
-     * 
-     */
-    mathCosRequest: MathCosRequest;
-}
-
-export interface ApiMathAPIDegreesRequest {
-    /**
-     * 
-     */
-    mathDegreesRequest: MathDegreesRequest;
-}
-
-export interface ApiMathAPIExpRequest {
-    /**
-     * 
-     */
-    mathExpRequest: MathExpRequest;
-}
-
-export interface ApiMathAPIFloorRequest {
-    /**
-     * 
-     */
-    mathFloorRequest: MathFloorRequest;
-}
-
-export interface ApiMathAPIHypotRequest {
-    /**
-     * 
-     */
-    mathHypotRequest: MathHypotRequest;
-}
-
-export interface ApiMathAPILerpRequest {
-    /**
-     * 
-     */
-    mathLerpRequest: MathLerpRequest;
-}
-
-export interface ApiMathAPILogRequest {
-    /**
-     * 
-     */
-    mathLogRequest: MathLogRequest;
-}
-
-export interface ApiMathAPILog10Request {
-    /**
-     * 
-     */
-    mathLog10Request: MathLog10Request;
-}
-
-export interface ApiMathAPILog2Request {
-    /**
-     * 
-     */
-    mathLog2Request: MathLog2Request;
-}
-
-export interface ApiMathAPIMapRangeRequest {
-    /**
-     * 
-     */
-    mathMapRangeRequest: MathMapRangeRequest;
-}
-
-export interface ApiMathAPIMaxRequest {
-    /**
-     * 
-     */
-    mathMaxRequest: MathMaxRequest;
-}
-
-export interface ApiMathAPIMinRequest {
-    /**
-     * 
-     */
-    mathMinRequest: MathMinRequest;
-}
-
-export interface ApiMathAPIPowRequest {
-    /**
-     * 
-     */
-    mathPowRequest: MathPowRequest;
-}
-
-export interface ApiMathAPIRadiansRequest {
-    /**
-     * 
-     */
-    mathRadiansRequest: MathRadiansRequest;
-}
-
-export interface ApiMathAPIRoundRequest {
-    /**
-     * 
-     */
-    mathRoundRequest: MathRoundRequest;
-}
-
-export interface ApiMathAPIRoundToRequest {
-    /**
-     * 
-     */
-    mathRoundToRequest: MathRoundToRequest;
-}
-
-export interface ApiMathAPISignRequest {
-    /**
-     * 
-     */
-    mathSignRequest: MathSignRequest;
-}
-
-export interface ApiMathAPISinRequest {
-    /**
-     * 
-     */
-    mathSinRequest: MathSinRequest;
-}
-
-export interface ApiMathAPISmoothstepRequest {
-    /**
-     * 
-     */
-    mathSmoothstepRequest: MathSmoothstepRequest;
-}
-
-export interface ApiMathAPISqrtRequest {
-    /**
-     * 
-     */
-    mathSqrtRequest: MathSqrtRequest;
-}
-
-export interface ApiMathAPITanRequest {
-    /**
-     * 
-     */
-    mathTanRequest: MathTanRequest;
-}
-
-export interface ApiMathAPITruncRequest {
-    /**
-     * 
-     */
-    mathTruncRequest: MathTruncRequest;
-}
-
 /**
  * 
  */
-export class MathAPI extends runtime.BaseAPI {
+export class MathAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for abs without sending the request
+     * Return the absolute value.
+     * @summary Return the absolute value.
+     * @param mathAbsRequest 
      */
-    protected async _absRequestOpts(requestParameters: ApiMathAPIAbsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathAbsRequest'] == null) {
+    abs(
+        mathAbsRequest: MathAbsRequest
+    ): ScalarResult {
+        if (mathAbsRequest == null) {
             throw new runtime.RequiredError(
                 'mathAbsRequest',
                 'Required parameter "mathAbsRequest" was null or undefined when calling abs().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.abs`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathAbsRequest: mathAbsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.abs`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathAbsRequestToJSON(requestParameters['mathAbsRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the absolute value.
-     * Return the absolute value.
+     * Return the arccosine in radians.
+     * @summary Return the arccosine in radians.
+     * @param mathAcosRequest 
      */
-    protected async _absRaw(requestParameters: ApiMathAPIAbsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._absRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the absolute value.
-     * Return the absolute value.
-     */
-    async abs(mathAbsRequest: MathAbsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._absRaw({ mathAbsRequest: mathAbsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for acos without sending the request
-     */
-    protected async _acosRequestOpts(requestParameters: ApiMathAPIAcosRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathAcosRequest'] == null) {
+    acos(
+        mathAcosRequest: MathAcosRequest
+    ): ScalarResult {
+        if (mathAcosRequest == null) {
             throw new runtime.RequiredError(
                 'mathAcosRequest',
                 'Required parameter "mathAcosRequest" was null or undefined when calling acos().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.acos`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathAcosRequest: mathAcosRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.acos`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathAcosRequestToJSON(requestParameters['mathAcosRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the arccosine in radians.
-     * Return the arccosine in radians.
+     * Return the arcsine in radians.
+     * @summary Return the arcsine in radians.
+     * @param mathAsinRequest 
      */
-    protected async _acosRaw(requestParameters: ApiMathAPIAcosRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._acosRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the arccosine in radians.
-     * Return the arccosine in radians.
-     */
-    async acos(mathAcosRequest: MathAcosRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._acosRaw({ mathAcosRequest: mathAcosRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for asin without sending the request
-     */
-    protected async _asinRequestOpts(requestParameters: ApiMathAPIAsinRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathAsinRequest'] == null) {
+    asin(
+        mathAsinRequest: MathAsinRequest
+    ): ScalarResult {
+        if (mathAsinRequest == null) {
             throw new runtime.RequiredError(
                 'mathAsinRequest',
                 'Required parameter "mathAsinRequest" was null or undefined when calling asin().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.asin`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathAsinRequest: mathAsinRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.asin`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathAsinRequestToJSON(requestParameters['mathAsinRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the arcsine in radians.
-     * Return the arcsine in radians.
+     * Return the arctangent in radians.
+     * @summary Return the arctangent in radians.
+     * @param mathAtanRequest 
      */
-    protected async _asinRaw(requestParameters: ApiMathAPIAsinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._asinRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the arcsine in radians.
-     * Return the arcsine in radians.
-     */
-    async asin(mathAsinRequest: MathAsinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._asinRaw({ mathAsinRequest: mathAsinRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for atan without sending the request
-     */
-    protected async _atanRequestOpts(requestParameters: ApiMathAPIAtanRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathAtanRequest'] == null) {
+    atan(
+        mathAtanRequest: MathAtanRequest
+    ): ScalarResult {
+        if (mathAtanRequest == null) {
             throw new runtime.RequiredError(
                 'mathAtanRequest',
                 'Required parameter "mathAtanRequest" was null or undefined when calling atan().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.atan`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathAtanRequest: mathAtanRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.atan`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathAtanRequestToJSON(requestParameters['mathAtanRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the arctangent in radians.
-     * Return the arctangent in radians.
+     * Return the four-quadrant arctangent of `y / x`.
+     * @summary Return the four-quadrant arctangent of `y / x`.
+     * @param mathAtan2Request 
      */
-    protected async _atanRaw(requestParameters: ApiMathAPIAtanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._atanRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the arctangent in radians.
-     * Return the arctangent in radians.
-     */
-    async atan(mathAtanRequest: MathAtanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._atanRaw({ mathAtanRequest: mathAtanRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for atan2 without sending the request
-     */
-    protected async _atan2RequestOpts(requestParameters: ApiMathAPIAtan2Request): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathAtan2Request'] == null) {
+    atan2(
+        mathAtan2Request: MathAtan2Request
+    ): ScalarResult {
+        if (mathAtan2Request == null) {
             throw new runtime.RequiredError(
                 'mathAtan2Request',
                 'Required parameter "mathAtan2Request" was null or undefined when calling atan2().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.atan2`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathAtan2Request: mathAtan2Request, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.atan2`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathAtan2RequestToJSON(requestParameters['mathAtan2Request']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the four-quadrant arctangent of `y / x`.
-     * Return the four-quadrant arctangent of `y / x`.
+     * Round up to the nearest integer.
+     * @summary Round up to the nearest integer.
+     * @param mathCeilRequest 
      */
-    protected async _atan2Raw(requestParameters: ApiMathAPIAtan2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._atan2RequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the four-quadrant arctangent of `y / x`.
-     * Return the four-quadrant arctangent of `y / x`.
-     */
-    async atan2(mathAtan2Request: MathAtan2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._atan2Raw({ mathAtan2Request: mathAtan2Request }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for ceil without sending the request
-     */
-    protected async _ceilRequestOpts(requestParameters: ApiMathAPICeilRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathCeilRequest'] == null) {
+    ceil(
+        mathCeilRequest: MathCeilRequest
+    ): ScalarResult {
+        if (mathCeilRequest == null) {
             throw new runtime.RequiredError(
                 'mathCeilRequest',
                 'Required parameter "mathCeilRequest" was null or undefined when calling ceil().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.ceil`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathCeilRequest: mathCeilRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.ceil`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathCeilRequestToJSON(requestParameters['mathCeilRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Round up to the nearest integer.
-     * Round up to the nearest integer.
+     * Clamp a value to the inclusive range `min..=max`.
+     * @summary Clamp a value to the inclusive range `min..=max`.
+     * @param mathClampRequest 
      */
-    protected async _ceilRaw(requestParameters: ApiMathAPICeilRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._ceilRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Round up to the nearest integer.
-     * Round up to the nearest integer.
-     */
-    async ceil(mathCeilRequest: MathCeilRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._ceilRaw({ mathCeilRequest: mathCeilRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for clamp without sending the request
-     */
-    protected async _clampRequestOpts(requestParameters: ApiMathAPIClampRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathClampRequest'] == null) {
+    clamp(
+        mathClampRequest: MathClampRequest
+    ): ScalarResult {
+        if (mathClampRequest == null) {
             throw new runtime.RequiredError(
                 'mathClampRequest',
                 'Required parameter "mathClampRequest" was null or undefined when calling clamp().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.clamp`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathClampRequest: mathClampRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.clamp`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathClampRequestToJSON(requestParameters['mathClampRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Clamp a value to the inclusive range `min..=max`.
-     * Clamp a value to the inclusive range `min..=max`.
+     * Clamp a value to the interval `0.0..=1.0`.
+     * @summary Clamp a value to the interval `0.0..=1.0`.
+     * @param mathClamp01Request 
      */
-    protected async _clampRaw(requestParameters: ApiMathAPIClampRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._clampRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Clamp a value to the inclusive range `min..=max`.
-     * Clamp a value to the inclusive range `min..=max`.
-     */
-    async clamp(mathClampRequest: MathClampRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._clampRaw({ mathClampRequest: mathClampRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for clamp01 without sending the request
-     */
-    protected async _clamp01RequestOpts(requestParameters: ApiMathAPIClamp01Request): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathClamp01Request'] == null) {
+    clamp01(
+        mathClamp01Request: MathClamp01Request
+    ): ScalarResult {
+        if (mathClamp01Request == null) {
             throw new runtime.RequiredError(
                 'mathClamp01Request',
                 'Required parameter "mathClamp01Request" was null or undefined when calling clamp01().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.clamp01`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathClamp01Request: mathClamp01Request, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.clamp01`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathClamp01RequestToJSON(requestParameters['mathClamp01Request']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Clamp a value to the interval `0.0..=1.0`.
-     * Clamp a value to the interval `0.0..=1.0`.
+     * Return the cosine of an angle in radians.
+     * @summary Return the cosine of an angle in radians.
+     * @param mathCosRequest 
      */
-    protected async _clamp01Raw(requestParameters: ApiMathAPIClamp01Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._clamp01RequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Clamp a value to the interval `0.0..=1.0`.
-     * Clamp a value to the interval `0.0..=1.0`.
-     */
-    async clamp01(mathClamp01Request: MathClamp01Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._clamp01Raw({ mathClamp01Request: mathClamp01Request }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for cos without sending the request
-     */
-    protected async _cosRequestOpts(requestParameters: ApiMathAPICosRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathCosRequest'] == null) {
+    cos(
+        mathCosRequest: MathCosRequest
+    ): ScalarResult {
+        if (mathCosRequest == null) {
             throw new runtime.RequiredError(
                 'mathCosRequest',
                 'Required parameter "mathCosRequest" was null or undefined when calling cos().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.cos`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathCosRequest: mathCosRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.cos`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathCosRequestToJSON(requestParameters['mathCosRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the cosine of an angle in radians.
-     * Return the cosine of an angle in radians.
+     * Convert radians to degrees.
+     * @summary Convert radians to degrees.
+     * @param mathDegreesRequest 
      */
-    protected async _cosRaw(requestParameters: ApiMathAPICosRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._cosRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the cosine of an angle in radians.
-     * Return the cosine of an angle in radians.
-     */
-    async cos(mathCosRequest: MathCosRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._cosRaw({ mathCosRequest: mathCosRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for degrees without sending the request
-     */
-    protected async _degreesRequestOpts(requestParameters: ApiMathAPIDegreesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathDegreesRequest'] == null) {
+    degrees(
+        mathDegreesRequest: MathDegreesRequest
+    ): ScalarResult {
+        if (mathDegreesRequest == null) {
             throw new runtime.RequiredError(
                 'mathDegreesRequest',
                 'Required parameter "mathDegreesRequest" was null or undefined when calling degrees().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.degrees`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathDegreesRequest: mathDegreesRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.degrees`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathDegreesRequestToJSON(requestParameters['mathDegreesRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Convert radians to degrees.
-     * Convert radians to degrees.
+     * Return `e` raised to the value.
+     * @summary Return `e` raised to the value.
+     * @param mathExpRequest 
      */
-    protected async _degreesRaw(requestParameters: ApiMathAPIDegreesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._degreesRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Convert radians to degrees.
-     * Convert radians to degrees.
-     */
-    async degrees(mathDegreesRequest: MathDegreesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._degreesRaw({ mathDegreesRequest: mathDegreesRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for exp without sending the request
-     */
-    protected async _expRequestOpts(requestParameters: ApiMathAPIExpRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathExpRequest'] == null) {
+    exp(
+        mathExpRequest: MathExpRequest
+    ): ScalarResult {
+        if (mathExpRequest == null) {
             throw new runtime.RequiredError(
                 'mathExpRequest',
                 'Required parameter "mathExpRequest" was null or undefined when calling exp().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.exp`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathExpRequest: mathExpRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.exp`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathExpRequestToJSON(requestParameters['mathExpRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return `e` raised to the value.
-     * Return `e` raised to the value.
+     * Round down to the nearest integer.
+     * @summary Round down to the nearest integer.
+     * @param mathFloorRequest 
      */
-    protected async _expRaw(requestParameters: ApiMathAPIExpRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._expRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return `e` raised to the value.
-     * Return `e` raised to the value.
-     */
-    async exp(mathExpRequest: MathExpRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._expRaw({ mathExpRequest: mathExpRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for floor without sending the request
-     */
-    protected async _floorRequestOpts(requestParameters: ApiMathAPIFloorRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathFloorRequest'] == null) {
+    floor(
+        mathFloorRequest: MathFloorRequest
+    ): ScalarResult {
+        if (mathFloorRequest == null) {
             throw new runtime.RequiredError(
                 'mathFloorRequest',
                 'Required parameter "mathFloorRequest" was null or undefined when calling floor().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.floor`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathFloorRequest: mathFloorRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.floor`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathFloorRequestToJSON(requestParameters['mathFloorRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Round down to the nearest integer.
-     * Round down to the nearest integer.
+     * Return the Euclidean distance from the origin to the point `(a, b)`.
+     * @summary Return the Euclidean distance from the origin to the point `(a, b)`.
+     * @param mathHypotRequest 
      */
-    protected async _floorRaw(requestParameters: ApiMathAPIFloorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._floorRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Round down to the nearest integer.
-     * Round down to the nearest integer.
-     */
-    async floor(mathFloorRequest: MathFloorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._floorRaw({ mathFloorRequest: mathFloorRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for hypot without sending the request
-     */
-    protected async _hypotRequestOpts(requestParameters: ApiMathAPIHypotRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathHypotRequest'] == null) {
+    hypot(
+        mathHypotRequest: MathHypotRequest
+    ): ScalarResult {
+        if (mathHypotRequest == null) {
             throw new runtime.RequiredError(
                 'mathHypotRequest',
                 'Required parameter "mathHypotRequest" was null or undefined when calling hypot().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.hypot`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathHypotRequest: mathHypotRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.hypot`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathHypotRequestToJSON(requestParameters['mathHypotRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the Euclidean distance from the origin to the point `(a, b)`.
-     * Return the Euclidean distance from the origin to the point `(a, b)`.
+     * Linearly interpolate between two scalars by `t`.
+     * @summary Linearly interpolate between two scalars by `t`.
+     * @param mathLerpRequest 
      */
-    protected async _hypotRaw(requestParameters: ApiMathAPIHypotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._hypotRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the Euclidean distance from the origin to the point `(a, b)`.
-     * Return the Euclidean distance from the origin to the point `(a, b)`.
-     */
-    async hypot(mathHypotRequest: MathHypotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._hypotRaw({ mathHypotRequest: mathHypotRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for lerp without sending the request
-     */
-    protected async _lerpRequestOpts(requestParameters: ApiMathAPILerpRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathLerpRequest'] == null) {
+    lerp(
+        mathLerpRequest: MathLerpRequest
+    ): ScalarResult {
+        if (mathLerpRequest == null) {
             throw new runtime.RequiredError(
                 'mathLerpRequest',
                 'Required parameter "mathLerpRequest" was null or undefined when calling lerp().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.lerp`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathLerpRequest: mathLerpRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.lerp`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathLerpRequestToJSON(requestParameters['mathLerpRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Linearly interpolate between two scalars by `t`.
-     * Linearly interpolate between two scalars by `t`.
+     * Return the natural logarithm.
+     * @summary Return the natural logarithm.
+     * @param mathLogRequest 
      */
-    protected async _lerpRaw(requestParameters: ApiMathAPILerpRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._lerpRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Linearly interpolate between two scalars by `t`.
-     * Linearly interpolate between two scalars by `t`.
-     */
-    async lerp(mathLerpRequest: MathLerpRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._lerpRaw({ mathLerpRequest: mathLerpRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for log without sending the request
-     */
-    protected async _logRequestOpts(requestParameters: ApiMathAPILogRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathLogRequest'] == null) {
+    log(
+        mathLogRequest: MathLogRequest
+    ): ScalarResult {
+        if (mathLogRequest == null) {
             throw new runtime.RequiredError(
                 'mathLogRequest',
                 'Required parameter "mathLogRequest" was null or undefined when calling log().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.log`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathLogRequest: mathLogRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.log`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathLogRequestToJSON(requestParameters['mathLogRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the natural logarithm.
-     * Return the natural logarithm.
+     * Return the base-10 logarithm.
+     * @summary Return the base-10 logarithm.
+     * @param mathLog10Request 
      */
-    protected async _logRaw(requestParameters: ApiMathAPILogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._logRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the natural logarithm.
-     * Return the natural logarithm.
-     */
-    async log(mathLogRequest: MathLogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._logRaw({ mathLogRequest: mathLogRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for log10 without sending the request
-     */
-    protected async _log10RequestOpts(requestParameters: ApiMathAPILog10Request): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathLog10Request'] == null) {
+    log10(
+        mathLog10Request: MathLog10Request
+    ): ScalarResult {
+        if (mathLog10Request == null) {
             throw new runtime.RequiredError(
                 'mathLog10Request',
                 'Required parameter "mathLog10Request" was null or undefined when calling log10().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.log10`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathLog10Request: mathLog10Request, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.log10`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathLog10RequestToJSON(requestParameters['mathLog10Request']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the base-10 logarithm.
-     * Return the base-10 logarithm.
+     * Return the base-2 logarithm.
+     * @summary Return the base-2 logarithm.
+     * @param mathLog2Request 
      */
-    protected async _log10Raw(requestParameters: ApiMathAPILog10Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._log10RequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the base-10 logarithm.
-     * Return the base-10 logarithm.
-     */
-    async log10(mathLog10Request: MathLog10Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._log10Raw({ mathLog10Request: mathLog10Request }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for log2 without sending the request
-     */
-    protected async _log2RequestOpts(requestParameters: ApiMathAPILog2Request): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathLog2Request'] == null) {
+    log2(
+        mathLog2Request: MathLog2Request
+    ): ScalarResult {
+        if (mathLog2Request == null) {
             throw new runtime.RequiredError(
                 'mathLog2Request',
                 'Required parameter "mathLog2Request" was null or undefined when calling log2().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.log2`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathLog2Request: mathLog2Request, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.log2`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathLog2RequestToJSON(requestParameters['mathLog2Request']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the base-2 logarithm.
-     * Return the base-2 logarithm.
+     * Remap a value from one range to another.
+     * @summary Remap a value from one range to another.
+     * @param mathMapRangeRequest 
      */
-    protected async _log2Raw(requestParameters: ApiMathAPILog2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._log2RequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the base-2 logarithm.
-     * Return the base-2 logarithm.
-     */
-    async log2(mathLog2Request: MathLog2Request, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._log2Raw({ mathLog2Request: mathLog2Request }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for mapRange without sending the request
-     */
-    protected async _mapRangeRequestOpts(requestParameters: ApiMathAPIMapRangeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathMapRangeRequest'] == null) {
+    mapRange(
+        mathMapRangeRequest: MathMapRangeRequest
+    ): ScalarResult {
+        if (mathMapRangeRequest == null) {
             throw new runtime.RequiredError(
                 'mathMapRangeRequest',
                 'Required parameter "mathMapRangeRequest" was null or undefined when calling mapRange().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.mapRange`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathMapRangeRequest: mathMapRangeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.mapRange`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathMapRangeRequestToJSON(requestParameters['mathMapRangeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Remap a value from one range to another.
-     * Remap a value from one range to another.
+     * Return the larger of two scalars.
+     * @summary Return the larger of two scalars.
+     * @param mathMaxRequest 
      */
-    protected async _mapRangeRaw(requestParameters: ApiMathAPIMapRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._mapRangeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Remap a value from one range to another.
-     * Remap a value from one range to another.
-     */
-    async mapRange(mathMapRangeRequest: MathMapRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._mapRangeRaw({ mathMapRangeRequest: mathMapRangeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for max without sending the request
-     */
-    protected async _maxRequestOpts(requestParameters: ApiMathAPIMaxRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathMaxRequest'] == null) {
+    max(
+        mathMaxRequest: MathMaxRequest
+    ): ScalarResult {
+        if (mathMaxRequest == null) {
             throw new runtime.RequiredError(
                 'mathMaxRequest',
                 'Required parameter "mathMaxRequest" was null or undefined when calling max().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.max`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathMaxRequest: mathMaxRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.max`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathMaxRequestToJSON(requestParameters['mathMaxRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the larger of two scalars.
-     * Return the larger of two scalars.
+     * Return the smaller of two scalars.
+     * @summary Return the smaller of two scalars.
+     * @param mathMinRequest 
      */
-    protected async _maxRaw(requestParameters: ApiMathAPIMaxRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._maxRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the larger of two scalars.
-     * Return the larger of two scalars.
-     */
-    async max(mathMaxRequest: MathMaxRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._maxRaw({ mathMaxRequest: mathMaxRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for min without sending the request
-     */
-    protected async _minRequestOpts(requestParameters: ApiMathAPIMinRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathMinRequest'] == null) {
+    min(
+        mathMinRequest: MathMinRequest
+    ): ScalarResult {
+        if (mathMinRequest == null) {
             throw new runtime.RequiredError(
                 'mathMinRequest',
                 'Required parameter "mathMinRequest" was null or undefined when calling min().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.min`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathMinRequest: mathMinRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.min`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathMinRequestToJSON(requestParameters['mathMinRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the smaller of two scalars.
-     * Return the smaller of two scalars.
+     * Raise `a` to the power `b`.
+     * @summary Raise `a` to the power `b`.
+     * @param mathPowRequest 
      */
-    protected async _minRaw(requestParameters: ApiMathAPIMinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._minRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the smaller of two scalars.
-     * Return the smaller of two scalars.
-     */
-    async min(mathMinRequest: MathMinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._minRaw({ mathMinRequest: mathMinRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for pow without sending the request
-     */
-    protected async _powRequestOpts(requestParameters: ApiMathAPIPowRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathPowRequest'] == null) {
+    pow(
+        mathPowRequest: MathPowRequest
+    ): ScalarResult {
+        if (mathPowRequest == null) {
             throw new runtime.RequiredError(
                 'mathPowRequest',
                 'Required parameter "mathPowRequest" was null or undefined when calling pow().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.pow`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathPowRequest: mathPowRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.pow`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathPowRequestToJSON(requestParameters['mathPowRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Raise `a` to the power `b`.
-     * Raise `a` to the power `b`.
+     * Convert degrees to radians.
+     * @summary Convert degrees to radians.
+     * @param mathRadiansRequest 
      */
-    protected async _powRaw(requestParameters: ApiMathAPIPowRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._powRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Raise `a` to the power `b`.
-     * Raise `a` to the power `b`.
-     */
-    async pow(mathPowRequest: MathPowRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._powRaw({ mathPowRequest: mathPowRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for radians without sending the request
-     */
-    protected async _radiansRequestOpts(requestParameters: ApiMathAPIRadiansRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathRadiansRequest'] == null) {
+    radians(
+        mathRadiansRequest: MathRadiansRequest
+    ): ScalarResult {
+        if (mathRadiansRequest == null) {
             throw new runtime.RequiredError(
                 'mathRadiansRequest',
                 'Required parameter "mathRadiansRequest" was null or undefined when calling radians().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.radians`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathRadiansRequest: mathRadiansRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.radians`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathRadiansRequestToJSON(requestParameters['mathRadiansRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Convert degrees to radians.
-     * Convert degrees to radians.
+     * Round to the nearest integer.
+     * @summary Round to the nearest integer.
+     * @param mathRoundRequest 
      */
-    protected async _radiansRaw(requestParameters: ApiMathAPIRadiansRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._radiansRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Convert degrees to radians.
-     * Convert degrees to radians.
-     */
-    async radians(mathRadiansRequest: MathRadiansRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._radiansRaw({ mathRadiansRequest: mathRadiansRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for round without sending the request
-     */
-    protected async _roundRequestOpts(requestParameters: ApiMathAPIRoundRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathRoundRequest'] == null) {
+    round(
+        mathRoundRequest: MathRoundRequest
+    ): ScalarResult {
+        if (mathRoundRequest == null) {
             throw new runtime.RequiredError(
                 'mathRoundRequest',
                 'Required parameter "mathRoundRequest" was null or undefined when calling round().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.round`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathRoundRequest: mathRoundRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.round`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathRoundRequestToJSON(requestParameters['mathRoundRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Round to the nearest integer.
-     * Round to the nearest integer.
+     * Round a value to the requested number of decimal digits.
+     * @summary Round a value to the requested number of decimal digits.
+     * @param mathRoundToRequest 
      */
-    protected async _roundRaw(requestParameters: ApiMathAPIRoundRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._roundRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Round to the nearest integer.
-     * Round to the nearest integer.
-     */
-    async round(mathRoundRequest: MathRoundRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._roundRaw({ mathRoundRequest: mathRoundRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for roundTo without sending the request
-     */
-    protected async _roundToRequestOpts(requestParameters: ApiMathAPIRoundToRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathRoundToRequest'] == null) {
+    roundTo(
+        mathRoundToRequest: MathRoundToRequest
+    ): ScalarResult {
+        if (mathRoundToRequest == null) {
             throw new runtime.RequiredError(
                 'mathRoundToRequest',
                 'Required parameter "mathRoundToRequest" was null or undefined when calling roundTo().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.roundTo`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathRoundToRequest: mathRoundToRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.roundTo`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathRoundToRequestToJSON(requestParameters['mathRoundToRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Round a value to the requested number of decimal digits.
-     * Round a value to the requested number of decimal digits.
+     * Return the sign of a value (`-1`, `0` or `1`).
+     * @summary Return the sign of a value (`-1`, `0` or `1`).
+     * @param mathSignRequest 
      */
-    protected async _roundToRaw(requestParameters: ApiMathAPIRoundToRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._roundToRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Round a value to the requested number of decimal digits.
-     * Round a value to the requested number of decimal digits.
-     */
-    async roundTo(mathRoundToRequest: MathRoundToRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._roundToRaw({ mathRoundToRequest: mathRoundToRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for sign without sending the request
-     */
-    protected async _signRequestOpts(requestParameters: ApiMathAPISignRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathSignRequest'] == null) {
+    sign(
+        mathSignRequest: MathSignRequest
+    ): ScalarResult {
+        if (mathSignRequest == null) {
             throw new runtime.RequiredError(
                 'mathSignRequest',
                 'Required parameter "mathSignRequest" was null or undefined when calling sign().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.sign`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathSignRequest: mathSignRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.sign`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathSignRequestToJSON(requestParameters['mathSignRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the sign of a value (`-1`, `0` or `1`).
-     * Return the sign of a value (`-1`, `0` or `1`).
+     * Return the sine of an angle in radians.
+     * @summary Return the sine of an angle in radians.
+     * @param mathSinRequest 
      */
-    protected async _signRaw(requestParameters: ApiMathAPISignRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._signRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the sign of a value (`-1`, `0` or `1`).
-     * Return the sign of a value (`-1`, `0` or `1`).
-     */
-    async sign(mathSignRequest: MathSignRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._signRaw({ mathSignRequest: mathSignRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for sin without sending the request
-     */
-    protected async _sinRequestOpts(requestParameters: ApiMathAPISinRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathSinRequest'] == null) {
+    sin(
+        mathSinRequest: MathSinRequest
+    ): ScalarResult {
+        if (mathSinRequest == null) {
             throw new runtime.RequiredError(
                 'mathSinRequest',
                 'Required parameter "mathSinRequest" was null or undefined when calling sin().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.sin`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathSinRequest: mathSinRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.sin`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathSinRequestToJSON(requestParameters['mathSinRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the sine of an angle in radians.
-     * Return the sine of an angle in radians.
+     * Evaluate a smooth Hermite interpolation between two edges.
+     * @summary Evaluate a smooth Hermite interpolation between two edges.
+     * @param mathSmoothstepRequest 
      */
-    protected async _sinRaw(requestParameters: ApiMathAPISinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._sinRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the sine of an angle in radians.
-     * Return the sine of an angle in radians.
-     */
-    async sin(mathSinRequest: MathSinRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._sinRaw({ mathSinRequest: mathSinRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for smoothstep without sending the request
-     */
-    protected async _smoothstepRequestOpts(requestParameters: ApiMathAPISmoothstepRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathSmoothstepRequest'] == null) {
+    smoothstep(
+        mathSmoothstepRequest: MathSmoothstepRequest
+    ): ScalarResult {
+        if (mathSmoothstepRequest == null) {
             throw new runtime.RequiredError(
                 'mathSmoothstepRequest',
                 'Required parameter "mathSmoothstepRequest" was null or undefined when calling smoothstep().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.smoothstep`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathSmoothstepRequest: mathSmoothstepRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.smoothstep`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathSmoothstepRequestToJSON(requestParameters['mathSmoothstepRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Evaluate a smooth Hermite interpolation between two edges.
-     * Evaluate a smooth Hermite interpolation between two edges.
+     * Return the square root.
+     * @summary Return the square root.
+     * @param mathSqrtRequest 
      */
-    protected async _smoothstepRaw(requestParameters: ApiMathAPISmoothstepRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._smoothstepRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Evaluate a smooth Hermite interpolation between two edges.
-     * Evaluate a smooth Hermite interpolation between two edges.
-     */
-    async smoothstep(mathSmoothstepRequest: MathSmoothstepRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._smoothstepRaw({ mathSmoothstepRequest: mathSmoothstepRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for sqrt without sending the request
-     */
-    protected async _sqrtRequestOpts(requestParameters: ApiMathAPISqrtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathSqrtRequest'] == null) {
+    sqrt(
+        mathSqrtRequest: MathSqrtRequest
+    ): ScalarResult {
+        if (mathSqrtRequest == null) {
             throw new runtime.RequiredError(
                 'mathSqrtRequest',
                 'Required parameter "mathSqrtRequest" was null or undefined when calling sqrt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.sqrt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathSqrtRequest: mathSqrtRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.sqrt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathSqrtRequestToJSON(requestParameters['mathSqrtRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the square root.
-     * Return the square root.
+     * Return the tangent of an angle in radians.
+     * @summary Return the tangent of an angle in radians.
+     * @param mathTanRequest 
      */
-    protected async _sqrtRaw(requestParameters: ApiMathAPISqrtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._sqrtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the square root.
-     * Return the square root.
-     */
-    async sqrt(mathSqrtRequest: MathSqrtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._sqrtRaw({ mathSqrtRequest: mathSqrtRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for tan without sending the request
-     */
-    protected async _tanRequestOpts(requestParameters: ApiMathAPITanRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathTanRequest'] == null) {
+    tan(
+        mathTanRequest: MathTanRequest
+    ): ScalarResult {
+        if (mathTanRequest == null) {
             throw new runtime.RequiredError(
                 'mathTanRequest',
                 'Required parameter "mathTanRequest" was null or undefined when calling tan().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.tan`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathTanRequest: mathTanRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.tan`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathTanRequestToJSON(requestParameters['mathTanRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the tangent of an angle in radians.
-     * Return the tangent of an angle in radians.
+     * Truncate toward zero.
+     * @summary Truncate toward zero.
+     * @param mathTruncRequest 
      */
-    protected async _tanRaw(requestParameters: ApiMathAPITanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._tanRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the tangent of an angle in radians.
-     * Return the tangent of an angle in radians.
-     */
-    async tan(mathTanRequest: MathTanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._tanRaw({ mathTanRequest: mathTanRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for trunc without sending the request
-     */
-    protected async _truncRequestOpts(requestParameters: ApiMathAPITruncRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mathTruncRequest'] == null) {
+    trunc(
+        mathTruncRequest: MathTruncRequest
+    ): ScalarResult {
+        if (mathTruncRequest == null) {
             throw new runtime.RequiredError(
                 'mathTruncRequest',
                 'Required parameter "mathTruncRequest" was null or undefined when calling trunc().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Math.trunc`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mathTruncRequest: mathTruncRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Math.trunc`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: MathTruncRequestToJSON(requestParameters['mathTruncRequest']),
-        };
-    }
-
-    /**
-     * Truncate toward zero.
-     * Truncate toward zero.
-     */
-    protected async _truncRaw(requestParameters: ApiMathAPITruncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._truncRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Truncate toward zero.
-     * Truncate toward zero.
-     */
-    async trunc(mathTruncRequest: MathTruncRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._truncRaw({ mathTruncRequest: mathTruncRequest }, initOverrides);
-        return await response.value();
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
 }

@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Node2dInfo } from '../storyboard/Node2dInfo';
 import { mapValues } from '../../runtime';
+import type { Node2dInfo as ParentModel } from '../storyboard/Node2dInfo';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -55,11 +55,7 @@ import {
  * @export
  * @interface Camera2dInfo
  */
-export interface Camera2dInfo extends Node2dInfo {
-    /**
-     * The object's zero-based index among its siblings.
-     */
-    readonly index: number;
+export interface Camera2dInfo extends ParentModel {
     /**
      * The camera selection index.
      */
@@ -76,8 +72,9 @@ export interface Camera2dInfo extends Node2dInfo {
 
 
 
+
 /**
- * Check if a given object implements the Camera2dInfo interface.
+ * Type guard that checks whether `value` matches `Camera2dInfo`.
  */
 export function instanceOfCamera2dInfo(value: object): value is Camera2dInfo {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -142,12 +139,12 @@ export function Camera2dInfoToJSONTyped(value?: Camera2dInfo | null, ignoreDiscr
     }
 
     return {
-        'index': value['index'],
         
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
+        'index': value['index'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],

@@ -37,8 +37,9 @@ export interface ImageOutline {
     width: number;
 }
 
+
 /**
- * Check if a given object implements the ImageOutline interface.
+ * Type guard that checks whether `value` matches `ImageOutline`.
  */
 export function instanceOfImageOutline(value: object): value is ImageOutline {
     if (!('color' in value) || value['color'] === undefined) return false;

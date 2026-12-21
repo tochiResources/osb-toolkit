@@ -29,8 +29,9 @@ export interface SqliteBatchRequest {
     sql: string;
 }
 
+
 /**
- * Check if a given object implements the SqliteBatchRequest interface.
+ * Type guard that checks whether `value` matches `SqliteBatchRequest`.
  */
 export function instanceOfSqliteBatchRequest(value: object): value is SqliteBatchRequest {
     if (!('handle' in value) || value['handle'] === undefined) return false;

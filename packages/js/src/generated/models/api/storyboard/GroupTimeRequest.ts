@@ -29,8 +29,9 @@ export interface GroupTimeRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the GroupTimeRequest interface.
+ * Type guard that checks whether `value` matches `GroupTimeRequest`.
  */
 export function instanceOfGroupTimeRequest(value: object): value is GroupTimeRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

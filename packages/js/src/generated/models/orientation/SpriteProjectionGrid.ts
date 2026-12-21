@@ -41,13 +41,14 @@ export const SpriteProjectionGridModeEnum = {
     Grid: 'grid',
 } as const;
 /**
- * The `SpriteProjectionGridModeEnum` string enum alias.
+ * The `SpriteProjectionGridModeEnum` enum values.
  */
 export type SpriteProjectionGridModeEnum = typeof SpriteProjectionGridModeEnum[keyof typeof SpriteProjectionGridModeEnum];
 
 
+
 /**
- * Check if a given object implements the SpriteProjectionGrid interface.
+ * Type guard that checks whether `value` matches `SpriteProjectionGrid`.
  */
 export function instanceOfSpriteProjectionGrid(value: object): value is SpriteProjectionGrid {
     if (!('mode' in value) || value['mode'] === undefined) return false;

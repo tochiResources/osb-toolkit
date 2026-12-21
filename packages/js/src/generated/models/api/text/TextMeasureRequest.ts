@@ -37,8 +37,9 @@ export interface TextMeasureRequest {
     text: string;
 }
 
+
 /**
- * Check if a given object implements the TextMeasureRequest interface.
+ * Type guard that checks whether `value` matches `TextMeasureRequest`.
  */
 export function instanceOfTextMeasureRequest(value: object): value is TextMeasureRequest {
     if (!('text' in value) || value['text'] === undefined) return false;

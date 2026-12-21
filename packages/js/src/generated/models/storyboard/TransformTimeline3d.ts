@@ -73,8 +73,9 @@ export interface TransformTimeline3d {
     zDepth?: Timeline;
 }
 
+
 /**
- * Check if a given object implements the TransformTimeline3d interface.
+ * Type guard that checks whether `value` matches `TransformTimeline3d`.
  */
 export function instanceOfTransformTimeline3d(value: object): value is TransformTimeline3d {
     return true;

@@ -33,8 +33,9 @@ export interface OptionalObject2dResult {
     object?: Object2d | null;
 }
 
+
 /**
- * Check if a given object implements the OptionalObject2dResult interface.
+ * Type guard that checks whether `value` matches `OptionalObject2dResult`.
  */
 export function instanceOfOptionalObject2dResult(value: object): value is OptionalObject2dResult {
     return true;

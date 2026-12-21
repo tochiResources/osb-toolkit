@@ -43,8 +43,9 @@ export interface EasingAmplifyEasingRequest {
 
 
 
+
 /**
- * Check if a given object implements the EasingAmplifyEasingRequest interface.
+ * Type guard that checks whether `value` matches `EasingAmplifyEasingRequest`.
  */
 export function instanceOfEasingAmplifyEasingRequest(value: object): value is EasingAmplifyEasingRequest {
     if (!('amount' in value) || value['amount'] === undefined) return false;

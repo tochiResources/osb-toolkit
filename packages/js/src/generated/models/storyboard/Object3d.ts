@@ -401,8 +401,9 @@ export interface Object3d {
 
 
 
+
 /**
- * Check if a given object implements the Object3d interface.
+ * Type guard that checks whether `value` matches `Object3d`.
  */
 export function instanceOfObject3d(value: object): value is Object3d {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -509,8 +510,6 @@ export function Object3dToJSONTyped(value?: Object3d | null, ignoreDiscriminator
     }
 
     return {
-        'id': value['id'] === undefined ? undefined : value['id'] === null ? null : value['id'],
-        'index': value['index'],
         
         'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'additive': value['additive'],
@@ -534,6 +533,8 @@ export function Object3dToJSONTyped(value?: Object3d | null, ignoreDiscriminator
         'frameDelay': value['frameDelay'],
         'frames': value['frames'],
         'has3d': value['has3d'],
+        'id': value['id'],
+        'index': value['index'],
         'inheritsColor': value['inheritsColor'],
         'inheritsOpacity': value['inheritsOpacity'],
         'inheritsRotation': value['inheritsRotation'],

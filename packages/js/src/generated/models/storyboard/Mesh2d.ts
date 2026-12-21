@@ -69,8 +69,9 @@ export interface Mesh2d {
 
 
 
+
 /**
- * Check if a given object implements the Mesh2d interface.
+ * Type guard that checks whether `value` matches `Mesh2d`.
  */
 export function instanceOfMesh2d(value: object): value is Mesh2d {
     if (!('origin' in value) || value['origin'] === undefined) return false;

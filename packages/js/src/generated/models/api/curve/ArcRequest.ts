@@ -49,8 +49,9 @@ export interface ArcRequest {
     sweepAngle: number;
 }
 
+
 /**
- * Check if a given object implements the ArcRequest interface.
+ * Type guard that checks whether `value` matches `ArcRequest`.
  */
 export function instanceOfArcRequest(value: object): value is ArcRequest {
     if (!('center' in value) || value['center'] === undefined) return false;

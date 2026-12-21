@@ -67,8 +67,9 @@ export interface SpriteGenerateRequest {
     sourcePath: string;
 }
 
+
 /**
- * Check if a given object implements the SpriteGenerateRequest interface.
+ * Type guard that checks whether `value` matches `SpriteGenerateRequest`.
  */
 export function instanceOfSpriteGenerateRequest(value: object): value is SpriteGenerateRequest {
     if (!('anchor' in value) || value['anchor'] === undefined) return false;

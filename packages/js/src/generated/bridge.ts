@@ -10,7 +10,13 @@ import {
   nativeTransportEnabled,
   type NativeRuntimeBridge,
 } from '../native';
-import { Configuration, type FetchAPI, type Middleware } from './runtime';
+import {
+  Configuration,
+  jsonResponse,
+  type FetchAPI,
+  type FetchResponse,
+  type Middleware,
+} from './runtime';
 
 /** A filesystem option value accepted by the SDK factories and options. */
 export type FilesystemOption = IOContext | 'native' | 'memory';
@@ -38,7 +44,7 @@ export function requestContextMiddleware(
   _filesystem?: RequestFilesystem
 ): Middleware {
   return {
-    pre: async context => {
+    pre: context => {
       const body = context.init.body;
       if (typeof body !== 'string' || body.length === 0) {
         return;
@@ -157,23 +163,34 @@ export type BridgeExec = (request: unknown) => unknown | Promise<unknown>;
  * back as a non-2xx response, so the generated client raises them.
  */
 export function bridgeFetch(exec: BridgeExec): FetchAPI {
-  return async (url, init) => {
-    const href = typeof url === 'string' ? url : url instanceof URL ? url.href : url.url;
+  return (url, init) => {
+    const href = url;
     const path = new URL(href, 'http://osbtk.invalid').pathname;
     const op = path.split('/').filter(Boolean).pop() ?? '';
     const body =
       typeof init?.body === 'string' && init.body.length > 0
         ? (JSON.parse(init.body) as Record<string, unknown>)
         : {};
-    try {
-      const response = await exec({ ...body, op });
-      return jsonResponse(
-        isError(response) ? response : (response ?? null),
-        isError(response) ? 400 : 200
-      );
-    } catch (error) {
+    const toResponse = (response: unknown): FetchResponse => {
+      const payload = response ?? null;
+      return jsonResponse(payload, isError(payload) ? 400 : 200, href);
+    };
+    const errorResponse = (error: unknown): FetchResponse => {
       const message = error instanceof Error ? error.message : String(error);
-      return jsonResponse({ error: message }, 500);
+      return jsonResponse({ error: message }, 500, href);
+    };
+    try {
+      const response = exec({ ...body, op });
+      if (
+        typeof response === 'object' &&
+        response !== null &&
+        typeof (response as PromiseLike<unknown>).then === 'function'
+      ) {
+        return Promise.resolve(response).then(toResponse, errorResponse);
+      }
+      return toResponse(response);
+    } catch (error) {
+      return errorResponse(error);
     }
   };
 }
@@ -184,7 +201,7 @@ export function bridgeFetch(exec: BridgeExec): FetchAPI {
  * helpers and the 3D bake.
  */
 export function nativeFetch(): FetchAPI {
-  return bridgeFetch(async request => {
+  return bridgeFetch(request => {
     resolveIO();
     const fields =
       typeof request === 'object' && request !== null && !Array.isArray(request)
@@ -200,9 +217,9 @@ export function nativeFetch(): FetchAPI {
       delete payload.op;
       delete payload.filesystem;
       if (op === 'Media.exportStoryboardVideo') {
-        return await exportStoryboardVideo(payload as unknown as StoryboardVideoExportRequest);
+        return exportStoryboardVideo(payload as unknown as StoryboardVideoExportRequest);
       }
-      return await mediaInfo(payload as unknown as MediaInfoRequest);
+      return mediaInfo(payload as unknown as MediaInfoRequest);
     }
     return native.invoke(routed);
   });
@@ -492,13 +509,6 @@ export function isClientDisposed(client: object): boolean {
 
 function isError(value: unknown): value is { error: unknown } {
   return typeof value === 'object' && value !== null && 'error' in value;
-}
-
-function jsonResponse(value: unknown, status: number): Response {
-  return new Response(JSON.stringify(value), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  });
 }
 
 /**

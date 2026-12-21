@@ -73,8 +73,9 @@ export interface AeEffectRow {
     paramsJson?: string;
 }
 
+
 /**
- * Check if a given object implements the AeEffectRow interface.
+ * Type guard that checks whether `value` matches `AeEffectRow`.
  */
 export function instanceOfAeEffectRow(value: object): value is AeEffectRow {
     return true;

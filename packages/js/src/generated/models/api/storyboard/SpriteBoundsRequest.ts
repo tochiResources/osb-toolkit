@@ -60,8 +60,9 @@ export interface SpriteBoundsRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the SpriteBoundsRequest interface.
+ * Type guard that checks whether `value` matches `SpriteBoundsRequest`.
  */
 export function instanceOfSpriteBoundsRequest(value: object): value is SpriteBoundsRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

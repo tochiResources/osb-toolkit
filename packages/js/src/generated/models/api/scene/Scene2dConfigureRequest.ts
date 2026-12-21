@@ -110,8 +110,9 @@ export interface Scene2dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Scene2dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Scene2dConfigureRequest`.
  */
 export function instanceOfScene2dConfigureRequest(value: object): value is Scene2dConfigureRequest {
     return true;

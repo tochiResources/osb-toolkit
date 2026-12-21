@@ -255,8 +255,9 @@ export interface StoryboardVideoRequest {
 
 
 
+
 /**
- * Check if a given object implements the StoryboardVideoRequest interface.
+ * Type guard that checks whether `value` matches `StoryboardVideoRequest`.
  */
 export function instanceOfStoryboardVideoRequest(value: object): value is StoryboardVideoRequest {
     if (!('height' in value) || value['height'] === undefined) return false;

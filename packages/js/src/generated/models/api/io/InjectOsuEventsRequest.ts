@@ -60,8 +60,9 @@ export interface InjectOsuEventsRequest {
     storyboard: Storyboard;
 }
 
+
 /**
- * Check if a given object implements the InjectOsuEventsRequest interface.
+ * Type guard that checks whether `value` matches `InjectOsuEventsRequest`.
  */
 export function instanceOfInjectOsuEventsRequest(value: object): value is InjectOsuEventsRequest {
     if (!('osu' in value) || value['osu'] === undefined) return false;

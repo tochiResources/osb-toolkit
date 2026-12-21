@@ -25,8 +25,9 @@ export interface SeedResult {
     seed: number;
 }
 
+
 /**
- * Check if a given object implements the SeedResult interface.
+ * Type guard that checks whether `value` matches `SeedResult`.
  */
 export function instanceOfSeedResult(value: object): value is SeedResult {
     if (!('seed' in value) || value['seed'] === undefined) return false;

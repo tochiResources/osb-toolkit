@@ -153,11 +153,11 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
       const objectLayer3d = await layerRoot.addChild(genericLayer);
       expect(objectLayer3d.value.children?.[0]?.kind).toBe('group');
 
-      await expect(
+      expect(() =>
         new Object3d({ index: 0 } as never).addChildren([
           { index: 0, name: 'camera', isCamera: true },
         ])
-      ).rejects.toThrow();
+      ).toThrow();
     } finally {
       sb.dispose();
     }

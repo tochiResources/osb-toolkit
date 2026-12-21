@@ -37,8 +37,9 @@ export interface Color4 {
     r: number;
 }
 
+
 /**
- * Check if a given object implements the Color4 interface.
+ * Type guard that checks whether `value` matches `Color4`.
  */
 export function instanceOfColor4(value: object): value is Color4 {
     if (!('a' in value) || value['a'] === undefined) return false;
@@ -94,8 +95,6 @@ export function Color4ToJSONTyped(value?: Color4 | null, ignoreDiscriminator: bo
         'r': value['r'],
     };
 }
-
-
 /** An RGBA color with OpenTK-style instance helpers. */
 export type Color4Instance = Color4 & {
     lerp(other: Color4, amount: number): Color4Instance;
@@ -159,3 +158,4 @@ export namespace Color4 {
     export const Lerp = (a: Color4, b: Color4, amount: number): Color4Instance =>
         __createColor4(a.r + (b.r - a.r) * amount, a.g + (b.g - a.g) * amount, a.b + (b.b - a.b) * amount, a.a + (b.a - a.a) * amount);
 }
+

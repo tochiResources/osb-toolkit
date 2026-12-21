@@ -41,8 +41,9 @@ export interface ProjectSetExtensionRequest {
     value: any | null;
 }
 
+
 /**
- * Check if a given object implements the ProjectSetExtensionRequest interface.
+ * Type guard that checks whether `value` matches `ProjectSetExtensionRequest`.
  */
 export function instanceOfProjectSetExtensionRequest(value: object): value is ProjectSetExtensionRequest {
     if (!('adapterId' in value) || value['adapterId'] === undefined) return false;

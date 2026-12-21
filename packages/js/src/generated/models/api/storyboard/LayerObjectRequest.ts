@@ -29,8 +29,9 @@ export interface LayerObjectRequest {
     layer: number;
 }
 
+
 /**
- * Check if a given object implements the LayerObjectRequest interface.
+ * Type guard that checks whether `value` matches `LayerObjectRequest`.
  */
 export function instanceOfLayerObjectRequest(value: object): value is LayerObjectRequest {
     if (!('index' in value) || value['index'] === undefined) return false;

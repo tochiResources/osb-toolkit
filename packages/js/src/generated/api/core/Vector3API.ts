@@ -74,625 +74,307 @@ import {
     Vector3XyRequestToJSON,
 } from '../../models/api/core/Vector3XyRequest';
 
-export interface ApiVector3APIAddRequest {
-    /**
-     * 
-     */
-    vector3AddRequest: Vector3AddRequest;
-}
-
-export interface ApiVector3APICrossRequest {
-    /**
-     * 
-     */
-    vector3CrossRequest: Vector3CrossRequest;
-}
-
-export interface ApiVector3APIDotRequest {
-    /**
-     * 
-     */
-    vector3DotRequest: Vector3DotRequest;
-}
-
-export interface ApiVector3APILengthRequest {
-    /**
-     * 
-     */
-    vector3LengthRequest: Vector3LengthRequest;
-}
-
-export interface ApiVector3APILerpRequest {
-    /**
-     * 
-     */
-    vector3LerpRequest: Vector3LerpRequest;
-}
-
-export interface ApiVector3APIMultiplyRequest {
-    /**
-     * 
-     */
-    vector3MultiplyRequest: Vector3MultiplyRequest;
-}
-
-export interface ApiVector3APINegateRequest {
-    /**
-     * 
-     */
-    vector3NegateRequest: Vector3NegateRequest;
-}
-
-export interface ApiVector3APINormalizeRequest {
-    /**
-     * 
-     */
-    vector3NormalizeRequest: Vector3NormalizeRequest;
-}
-
-export interface ApiVector3APIScaleRequest {
-    /**
-     * 
-     */
-    vector3ScaleRequest: Vector3ScaleRequest;
-}
-
-export interface ApiVector3APISubtractRequest {
-    /**
-     * 
-     */
-    vector3SubtractRequest: Vector3SubtractRequest;
-}
-
-export interface ApiVector3APIXyRequest {
-    /**
-     * 
-     */
-    vector3XyRequest: Vector3XyRequest;
-}
-
 /**
  * 
  */
-export class Vector3API extends runtime.BaseAPI {
+export class Vector3API {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for add without sending the request
+     * Add two 3D vectors.
+     * @summary Add two 3D vectors.
+     * @param vector3AddRequest 
      */
-    protected async _addRequestOpts(requestParameters: ApiVector3APIAddRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector3AddRequest'] == null) {
+    add(
+        vector3AddRequest: Vector3AddRequest
+    ): Vector3Result {
+        if (vector3AddRequest == null) {
             throw new runtime.RequiredError(
                 'vector3AddRequest',
                 'Required parameter "vector3AddRequest" was null or undefined when calling add().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector3.add`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector3AddRequest: vector3AddRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector3.add`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector3AddRequestToJSON(requestParameters['vector3AddRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Add two 3D vectors.
-     * Add two 3D vectors.
+     * Compute the cross product of two 3D vectors.
+     * @summary Compute the cross product of two 3D vectors.
+     * @param vector3CrossRequest 
      */
-    protected async _addRaw(requestParameters: ApiVector3APIAddRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._addRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Add two 3D vectors.
-     * Add two 3D vectors.
-     */
-    async add(vector3AddRequest: Vector3AddRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._addRaw({ vector3AddRequest: vector3AddRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for cross without sending the request
-     */
-    protected async _crossRequestOpts(requestParameters: ApiVector3APICrossRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector3CrossRequest'] == null) {
+    cross(
+        vector3CrossRequest: Vector3CrossRequest
+    ): Vector3Result {
+        if (vector3CrossRequest == null) {
             throw new runtime.RequiredError(
                 'vector3CrossRequest',
                 'Required parameter "vector3CrossRequest" was null or undefined when calling cross().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector3.cross`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector3CrossRequest: vector3CrossRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector3.cross`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector3CrossRequestToJSON(requestParameters['vector3CrossRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Compute the cross product of two 3D vectors.
-     * Compute the cross product of two 3D vectors.
+     * Compute the dot product of two 3D vectors.
+     * @summary Compute the dot product of two 3D vectors.
+     * @param vector3DotRequest 
      */
-    protected async _crossRaw(requestParameters: ApiVector3APICrossRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._crossRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Compute the cross product of two 3D vectors.
-     * Compute the cross product of two 3D vectors.
-     */
-    async cross(vector3CrossRequest: Vector3CrossRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._crossRaw({ vector3CrossRequest: vector3CrossRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for dot without sending the request
-     */
-    protected async _dotRequestOpts(requestParameters: ApiVector3APIDotRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector3DotRequest'] == null) {
+    dot(
+        vector3DotRequest: Vector3DotRequest
+    ): Vector3Result {
+        if (vector3DotRequest == null) {
             throw new runtime.RequiredError(
                 'vector3DotRequest',
                 'Required parameter "vector3DotRequest" was null or undefined when calling dot().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector3.dot`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector3DotRequest: vector3DotRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector3.dot`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector3DotRequestToJSON(requestParameters['vector3DotRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Compute the dot product of two 3D vectors.
-     * Compute the dot product of two 3D vectors.
+     * Return the length of a 3D vector.
+     * @summary Return the length of a 3D vector.
+     * @param vector3LengthRequest 
      */
-    protected async _dotRaw(requestParameters: ApiVector3APIDotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._dotRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Compute the dot product of two 3D vectors.
-     * Compute the dot product of two 3D vectors.
-     */
-    async dot(vector3DotRequest: Vector3DotRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._dotRaw({ vector3DotRequest: vector3DotRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for length without sending the request
-     */
-    protected async _lengthRequestOpts(requestParameters: ApiVector3APILengthRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector3LengthRequest'] == null) {
+    length(
+        vector3LengthRequest: Vector3LengthRequest
+    ): Vector3Result {
+        if (vector3LengthRequest == null) {
             throw new runtime.RequiredError(
                 'vector3LengthRequest',
                 'Required parameter "vector3LengthRequest" was null or undefined when calling length().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector3.length`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector3LengthRequest: vector3LengthRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector3.length`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector3LengthRequestToJSON(requestParameters['vector3LengthRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Return the length of a 3D vector.
-     * Return the length of a 3D vector.
+     * Linearly interpolate between two 3D vectors.
+     * @summary Linearly interpolate between two 3D vectors.
+     * @param vector3LerpRequest 
      */
-    protected async _lengthRaw(requestParameters: ApiVector3APILengthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._lengthRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the length of a 3D vector.
-     * Return the length of a 3D vector.
-     */
-    async length(vector3LengthRequest: Vector3LengthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._lengthRaw({ vector3LengthRequest: vector3LengthRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for lerp without sending the request
-     */
-    protected async _lerpRequestOpts(requestParameters: ApiVector3APILerpRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector3LerpRequest'] == null) {
+    lerp(
+        vector3LerpRequest: Vector3LerpRequest
+    ): Vector3Result {
+        if (vector3LerpRequest == null) {
             throw new runtime.RequiredError(
                 'vector3LerpRequest',
                 'Required parameter "vector3LerpRequest" was null or undefined when calling lerp().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector3.lerp`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector3LerpRequest: vector3LerpRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector3.lerp`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector3LerpRequestToJSON(requestParameters['vector3LerpRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Linearly interpolate between two 3D vectors.
-     * Linearly interpolate between two 3D vectors.
+     * Multiply two 3D vectors component-wise.
+     * @summary Multiply two 3D vectors component-wise.
+     * @param vector3MultiplyRequest 
      */
-    protected async _lerpRaw(requestParameters: ApiVector3APILerpRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._lerpRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Linearly interpolate between two 3D vectors.
-     * Linearly interpolate between two 3D vectors.
-     */
-    async lerp(vector3LerpRequest: Vector3LerpRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._lerpRaw({ vector3LerpRequest: vector3LerpRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for multiply without sending the request
-     */
-    protected async _multiplyRequestOpts(requestParameters: ApiVector3APIMultiplyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector3MultiplyRequest'] == null) {
+    multiply(
+        vector3MultiplyRequest: Vector3MultiplyRequest
+    ): Vector3Result {
+        if (vector3MultiplyRequest == null) {
             throw new runtime.RequiredError(
                 'vector3MultiplyRequest',
                 'Required parameter "vector3MultiplyRequest" was null or undefined when calling multiply().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector3.multiply`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector3MultiplyRequest: vector3MultiplyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector3.multiply`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector3MultiplyRequestToJSON(requestParameters['vector3MultiplyRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Multiply two 3D vectors component-wise.
-     * Multiply two 3D vectors component-wise.
+     * Negate a 3D vector.
+     * @summary Negate a 3D vector.
+     * @param vector3NegateRequest 
      */
-    protected async _multiplyRaw(requestParameters: ApiVector3APIMultiplyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._multiplyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Multiply two 3D vectors component-wise.
-     * Multiply two 3D vectors component-wise.
-     */
-    async multiply(vector3MultiplyRequest: Vector3MultiplyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._multiplyRaw({ vector3MultiplyRequest: vector3MultiplyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for negate without sending the request
-     */
-    protected async _negateRequestOpts(requestParameters: ApiVector3APINegateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector3NegateRequest'] == null) {
+    negate(
+        vector3NegateRequest: Vector3NegateRequest
+    ): Vector3Result {
+        if (vector3NegateRequest == null) {
             throw new runtime.RequiredError(
                 'vector3NegateRequest',
                 'Required parameter "vector3NegateRequest" was null or undefined when calling negate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector3.negate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector3NegateRequest: vector3NegateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector3.negate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector3NegateRequestToJSON(requestParameters['vector3NegateRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Negate a 3D vector.
-     * Negate a 3D vector.
+     * Normalize a 3D vector to unit length.
+     * @summary Normalize a 3D vector to unit length.
+     * @param vector3NormalizeRequest 
      */
-    protected async _negateRaw(requestParameters: ApiVector3APINegateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._negateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Negate a 3D vector.
-     * Negate a 3D vector.
-     */
-    async negate(vector3NegateRequest: Vector3NegateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._negateRaw({ vector3NegateRequest: vector3NegateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for normalize without sending the request
-     */
-    protected async _normalizeRequestOpts(requestParameters: ApiVector3APINormalizeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector3NormalizeRequest'] == null) {
+    normalize(
+        vector3NormalizeRequest: Vector3NormalizeRequest
+    ): Vector3Result {
+        if (vector3NormalizeRequest == null) {
             throw new runtime.RequiredError(
                 'vector3NormalizeRequest',
                 'Required parameter "vector3NormalizeRequest" was null or undefined when calling normalize().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector3.normalize`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector3NormalizeRequest: vector3NormalizeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector3.normalize`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector3NormalizeRequestToJSON(requestParameters['vector3NormalizeRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Normalize a 3D vector to unit length.
-     * Normalize a 3D vector to unit length.
+     * Scale a 3D vector by a scalar.
+     * @summary Scale a 3D vector by a scalar.
+     * @param vector3ScaleRequest 
      */
-    protected async _normalizeRaw(requestParameters: ApiVector3APINormalizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._normalizeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Normalize a 3D vector to unit length.
-     * Normalize a 3D vector to unit length.
-     */
-    async normalize(vector3NormalizeRequest: Vector3NormalizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._normalizeRaw({ vector3NormalizeRequest: vector3NormalizeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scale without sending the request
-     */
-    protected async _scaleRequestOpts(requestParameters: ApiVector3APIScaleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector3ScaleRequest'] == null) {
+    scale(
+        vector3ScaleRequest: Vector3ScaleRequest
+    ): Vector3Result {
+        if (vector3ScaleRequest == null) {
             throw new runtime.RequiredError(
                 'vector3ScaleRequest',
                 'Required parameter "vector3ScaleRequest" was null or undefined when calling scale().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector3.scale`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector3ScaleRequest: vector3ScaleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector3.scale`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector3ScaleRequestToJSON(requestParameters['vector3ScaleRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Scale a 3D vector by a scalar.
-     * Scale a 3D vector by a scalar.
+     * Subtract two 3D vectors.
+     * @summary Subtract two 3D vectors.
+     * @param vector3SubtractRequest 
      */
-    protected async _scaleRaw(requestParameters: ApiVector3APIScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._scaleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Scale a 3D vector by a scalar.
-     * Scale a 3D vector by a scalar.
-     */
-    async scale(vector3ScaleRequest: Vector3ScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._scaleRaw({ vector3ScaleRequest: vector3ScaleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for subtract without sending the request
-     */
-    protected async _subtractRequestOpts(requestParameters: ApiVector3APISubtractRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector3SubtractRequest'] == null) {
+    subtract(
+        vector3SubtractRequest: Vector3SubtractRequest
+    ): Vector3Result {
+        if (vector3SubtractRequest == null) {
             throw new runtime.RequiredError(
                 'vector3SubtractRequest',
                 'Required parameter "vector3SubtractRequest" was null or undefined when calling subtract().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector3.subtract`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector3SubtractRequest: vector3SubtractRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector3.subtract`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector3SubtractRequestToJSON(requestParameters['vector3SubtractRequest']),
-        };
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
     /**
-     * Subtract two 3D vectors.
-     * Subtract two 3D vectors.
+     * Return the XY components of a 3D vector.
+     * @summary Return the XY components of a 3D vector.
+     * @param vector3XyRequest 
      */
-    protected async _subtractRaw(requestParameters: ApiVector3APISubtractRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._subtractRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Subtract two 3D vectors.
-     * Subtract two 3D vectors.
-     */
-    async subtract(vector3SubtractRequest: Vector3SubtractRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._subtractRaw({ vector3SubtractRequest: vector3SubtractRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for xy without sending the request
-     */
-    protected async _xyRequestOpts(requestParameters: ApiVector3APIXyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['vector3XyRequest'] == null) {
+    xy(
+        vector3XyRequest: Vector3XyRequest
+    ): Vector3Result {
+        if (vector3XyRequest == null) {
             throw new runtime.RequiredError(
                 'vector3XyRequest',
                 'Required parameter "vector3XyRequest" was null or undefined when calling xy().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Vector3.xy`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { vector3XyRequest: vector3XyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Vector3.xy`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Vector3XyRequestToJSON(requestParameters['vector3XyRequest']),
-        };
-    }
-
-    /**
-     * Return the XY components of a 3D vector.
-     * Return the XY components of a 3D vector.
-     */
-    protected async _xyRaw(requestParameters: ApiVector3APIXyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
-        const requestOptions = await this._xyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the XY components of a 3D vector.
-     * Return the XY components of a 3D vector.
-     */
-    async xy(vector3XyRequest: Vector3XyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
-        const response = await this._xyRaw({ vector3XyRequest: vector3XyRequest }, initOverrides);
-        return await response.value();
+        });
+        return Vector3ResultFromJSON(response.json());
     }
 
 }

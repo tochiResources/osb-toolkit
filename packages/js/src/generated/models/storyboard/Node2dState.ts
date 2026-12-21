@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Object2dState } from './Object2dState';
 import { mapValues } from '../../runtime';
+import type { Object2dState as ParentModel } from './Object2dState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -41,7 +41,7 @@ import {
  * @export
  * @interface Node2dState
  */
-export interface Node2dState extends Object2dState {
+export interface Node2dState extends ParentModel {
     /**
      * The sampled origin anchor.
      */
@@ -74,8 +74,9 @@ export interface Node2dState extends Object2dState {
 
 
 
+
 /**
- * Check if a given object implements the Node2dState interface.
+ * Type guard that checks whether `value` matches `Node2dState`.
  */
 export function instanceOfNode2dState(value: object): value is Node2dState {
     return true;

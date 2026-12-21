@@ -77,8 +77,9 @@ export interface GameplayElementToggles {
     spinnerMetre?: boolean;
 }
 
+
 /**
- * Check if a given object implements the GameplayElementToggles interface.
+ * Type guard that checks whether `value` matches `GameplayElementToggles`.
  */
 export function instanceOfGameplayElementToggles(value: object): value is GameplayElementToggles {
     return true;

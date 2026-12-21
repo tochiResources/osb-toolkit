@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { SpriteState } from './SpriteState';
 import { mapValues } from '../../runtime';
+import type { SpriteState as ParentModel } from './SpriteState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -34,7 +34,7 @@ import {
  * @export
  * @interface AnimationState
  */
-export interface AnimationState extends SpriteState {
+export interface AnimationState extends ParentModel {
     /**
      * The active animation frame, when animated.
      */
@@ -45,8 +45,9 @@ export interface AnimationState extends SpriteState {
     animationFrameTexturePath?: string | null;
 }
 
+
 /**
- * Check if a given object implements the AnimationState interface.
+ * Type guard that checks whether `value` matches `AnimationState`.
  */
 export function instanceOfAnimationState(value: object): value is AnimationState {
     if (!('additive' in value) || value['additive'] === undefined) return false;

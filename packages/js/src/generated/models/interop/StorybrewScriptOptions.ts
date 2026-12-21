@@ -41,8 +41,9 @@ export interface StorybrewScriptOptions {
     sourceNamespace?: string | null;
 }
 
+
 /**
- * Check if a given object implements the StorybrewScriptOptions interface.
+ * Type guard that checks whether `value` matches `StorybrewScriptOptions`.
  */
 export function instanceOfStorybrewScriptOptions(value: object): value is StorybrewScriptOptions {
     return true;

@@ -37,8 +37,9 @@ export interface Triangle3dCreateRequest {
     texturePath: string;
 }
 
+
 /**
- * Check if a given object implements the Triangle3dCreateRequest interface.
+ * Type guard that checks whether `value` matches `Triangle3dCreateRequest`.
  */
 export function instanceOfTriangle3dCreateRequest(value: object): value is Triangle3dCreateRequest {
     if (!('texturePath' in value) || value['texturePath'] === undefined) return false;

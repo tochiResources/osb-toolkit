@@ -33,8 +33,9 @@ export interface ControlPointsResult {
     controlPoints: Array<ControlPoint>;
 }
 
+
 /**
- * Check if a given object implements the ControlPointsResult interface.
+ * Type guard that checks whether `value` matches `ControlPointsResult`.
  */
 export function instanceOfControlPointsResult(value: object): value is ControlPointsResult {
     if (!('controlPoints' in value) || value['controlPoints'] === undefined) return false;

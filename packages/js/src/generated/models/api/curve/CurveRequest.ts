@@ -33,8 +33,9 @@ export interface CurveRequest {
     curve: CurveSpec;
 }
 
+
 /**
- * Check if a given object implements the CurveRequest interface.
+ * Type guard that checks whether `value` matches `CurveRequest`.
  */
 export function instanceOfCurveRequest(value: object): value is CurveRequest {
     if (!('curve' in value) || value['curve'] === undefined) return false;

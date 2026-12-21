@@ -76,8 +76,9 @@ export interface GroupInitialStateRequest {
     scale?: Vector2 | null;
 }
 
+
 /**
- * Check if a given object implements the GroupInitialStateRequest interface.
+ * Type guard that checks whether `value` matches `GroupInitialStateRequest`.
  */
 export function instanceOfGroupInitialStateRequest(value: object): value is GroupInitialStateRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

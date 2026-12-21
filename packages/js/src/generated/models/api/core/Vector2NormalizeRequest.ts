@@ -33,8 +33,9 @@ export interface Vector2NormalizeRequest {
     value: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Vector2NormalizeRequest interface.
+ * Type guard that checks whether `value` matches `Vector2NormalizeRequest`.
  */
 export function instanceOfVector2NormalizeRequest(value: object): value is Vector2NormalizeRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

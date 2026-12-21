@@ -37,8 +37,9 @@ export interface ColorOpacifyRequest {
     color: Color4;
 }
 
+
 /**
- * Check if a given object implements the ColorOpacifyRequest interface.
+ * Type guard that checks whether `value` matches `ColorOpacifyRequest`.
  */
 export function instanceOfColorOpacifyRequest(value: object): value is ColorOpacifyRequest {
     if (!('amount' in value) || value['amount'] === undefined) return false;

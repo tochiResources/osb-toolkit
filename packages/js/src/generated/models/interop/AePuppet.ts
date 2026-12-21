@@ -41,8 +41,9 @@ export interface AePuppet {
     pins?: Array<AePuppetPin>;
 }
 
+
 /**
- * Check if a given object implements the AePuppet interface.
+ * Type guard that checks whether `value` matches `AePuppet`.
  */
 export function instanceOfAePuppet(value: object): value is AePuppet {
     return true;

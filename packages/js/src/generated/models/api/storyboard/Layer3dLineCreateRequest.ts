@@ -49,8 +49,9 @@ export interface Layer3dLineCreateRequest {
     layer: Layer3d;
 }
 
+
 /**
- * Check if a given object implements the Layer3dLineCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer3dLineCreateRequest`.
  */
 export function instanceOfLayer3dLineCreateRequest(value: object): value is Layer3dLineCreateRequest {
     if (!('texturePath' in value) || value['texturePath'] === undefined) return false;

@@ -37,8 +37,9 @@ export interface Layer3dMeshCreateRequest {
     layer: Layer3d;
 }
 
+
 /**
- * Check if a given object implements the Layer3dMeshCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer3dMeshCreateRequest`.
  */
 export function instanceOfLayer3dMeshCreateRequest(value: object): value is Layer3dMeshCreateRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

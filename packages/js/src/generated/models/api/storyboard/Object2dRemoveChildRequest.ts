@@ -37,8 +37,9 @@ export interface Object2dRemoveChildRequest {
     object: Object2d;
 }
 
+
 /**
- * Check if a given object implements the Object2dRemoveChildRequest interface.
+ * Type guard that checks whether `value` matches `Object2dRemoveChildRequest`.
  */
 export function instanceOfObject2dRemoveChildRequest(value: object): value is Object2dRemoveChildRequest {
     if (!('index' in value) || value['index'] === undefined) return false;

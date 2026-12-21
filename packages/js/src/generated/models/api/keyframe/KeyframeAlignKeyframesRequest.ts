@@ -69,8 +69,9 @@ export interface KeyframeAlignKeyframesRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeAlignKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeAlignKeyframesRequest`.
  */
 export function instanceOfKeyframeAlignKeyframesRequest(value: object): value is KeyframeAlignKeyframesRequest {
     return true;

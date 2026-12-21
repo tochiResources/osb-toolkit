@@ -49,8 +49,9 @@ export interface GenerateFilterCreateRequest {
     texturePaths?: Array<string>;
 }
 
+
 /**
- * Check if a given object implements the GenerateFilterCreateRequest interface.
+ * Type guard that checks whether `value` matches `GenerateFilterCreateRequest`.
  */
 export function instanceOfGenerateFilterCreateRequest(value: object): value is GenerateFilterCreateRequest {
     return true;

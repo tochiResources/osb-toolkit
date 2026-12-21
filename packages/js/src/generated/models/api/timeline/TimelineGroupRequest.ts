@@ -37,8 +37,9 @@ export interface TimelineGroupRequest {
     timeline: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineGroupRequest interface.
+ * Type guard that checks whether `value` matches `TimelineGroupRequest`.
  */
 export function instanceOfTimelineGroupRequest(value: object): value is TimelineGroupRequest {
     if (!('timeline' in value) || value['timeline'] === undefined) return false;

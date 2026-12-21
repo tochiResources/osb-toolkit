@@ -46,8 +46,9 @@ export interface FrameStatsOptions {
     textureSizes?: { [key: string]: Vector2; };
 }
 
+
 /**
- * Check if a given object implements the FrameStatsOptions interface.
+ * Type guard that checks whether `value` matches `FrameStatsOptions`.
  */
 export function instanceOfFrameStatsOptions(value: object): value is FrameStatsOptions {
     return true;

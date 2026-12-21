@@ -25,8 +25,9 @@ export interface MathTruncRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathTruncRequest interface.
+ * Type guard that checks whether `value` matches `MathTruncRequest`.
  */
 export function instanceOfMathTruncRequest(value: object): value is MathTruncRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

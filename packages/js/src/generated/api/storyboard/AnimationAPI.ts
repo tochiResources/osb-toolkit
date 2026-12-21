@@ -54,401 +54,199 @@ import {
     StringResultToJSON,
 } from '../../models/api/core/StringResult';
 
-export interface ApiAnimationAPIConfigureRequest {
-    /**
-     * 
-     */
-    spriteConfigureRequest: SpriteConfigureRequest;
-}
-
-export interface ApiAnimationAPIEndTimeRequest {
-    /**
-     * 
-     */
-    handleRequest: HandleRequest;
-}
-
-export interface ApiAnimationAPIFrameAtRequest {
-    /**
-     * 
-     */
-    spriteTimeRequest: SpriteTimeRequest;
-}
-
-export interface ApiAnimationAPIInfoRequest {
-    /**
-     * 
-     */
-    handleRequest: HandleRequest;
-}
-
-export interface ApiAnimationAPILoopDurationRequest {
-    /**
-     * 
-     */
-    handleRequest: HandleRequest;
-}
-
-export interface ApiAnimationAPIStateAtRequest {
-    /**
-     * 
-     */
-    spriteTimeRequest: SpriteTimeRequest;
-}
-
-export interface ApiAnimationAPITexturePathAtRequest {
-    /**
-     * 
-     */
-    spriteTimeRequest: SpriteTimeRequest;
-}
-
 /**
  * 
  */
-export class AnimationAPI extends runtime.BaseAPI {
+export class AnimationAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for configure without sending the request
+     * Set the animation\'s static configuration (name, export flags and After Effects-style in/out points) and return its information.
+     * @summary Set the animation\'s static configuration (name, export flags and After Effects-style in/out points) and return its information.
+     * @param spriteConfigureRequest 
      */
-    protected async _configureRequestOpts(requestParameters: ApiAnimationAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['spriteConfigureRequest'] == null) {
+    configure(
+        spriteConfigureRequest: SpriteConfigureRequest
+    ): AnimationInfo {
+        if (spriteConfigureRequest == null) {
             throw new runtime.RequiredError(
                 'spriteConfigureRequest',
                 'Required parameter "spriteConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation.configure`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { spriteConfigureRequest: spriteConfigureRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation.configure`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SpriteConfigureRequestToJSON(requestParameters['spriteConfigureRequest']),
-        };
+        });
+        return AnimationInfoFromJSON(response.json());
     }
 
     /**
-     * Set the animation\'s static configuration (name, export flags and After Effects-style in/out points) and return its information.
-     * Set the animation\'s static configuration (name, export flags and After Effects-style in/out points) and return its information.
+     * Return the effective end time of the animation sprite in milliseconds.
+     * @summary Return the effective end time of the animation sprite in milliseconds.
+     * @param handleRequest 
      */
-    protected async _configureRaw(requestParameters: ApiAnimationAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnimationInfo>> {
-        const requestOptions = await this._configureRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AnimationInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the animation\'s static configuration (name, export flags and After Effects-style in/out points) and return its information.
-     * Set the animation\'s static configuration (name, export flags and After Effects-style in/out points) and return its information.
-     */
-    async configure(spriteConfigureRequest: SpriteConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnimationInfo> {
-        const response = await this._configureRaw({ spriteConfigureRequest: spriteConfigureRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for endTime without sending the request
-     */
-    protected async _endTimeRequestOpts(requestParameters: ApiAnimationAPIEndTimeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['handleRequest'] == null) {
+    endTime(
+        handleRequest: HandleRequest
+    ): ScalarResult {
+        if (handleRequest == null) {
             throw new runtime.RequiredError(
                 'handleRequest',
                 'Required parameter "handleRequest" was null or undefined when calling endTime().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation.endTime`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { handleRequest: handleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation.endTime`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: HandleRequestToJSON(requestParameters['handleRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the effective end time of the animation sprite in milliseconds.
-     * Return the effective end time of the animation sprite in milliseconds.
+     * Return the frame index active at the requested time.
+     * @summary Return the frame index active at the requested time.
+     * @param spriteTimeRequest 
      */
-    protected async _endTimeRaw(requestParameters: ApiAnimationAPIEndTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._endTimeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the effective end time of the animation sprite in milliseconds.
-     * Return the effective end time of the animation sprite in milliseconds.
-     */
-    async endTime(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._endTimeRaw({ handleRequest: handleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for frameAt without sending the request
-     */
-    protected async _frameAtRequestOpts(requestParameters: ApiAnimationAPIFrameAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['spriteTimeRequest'] == null) {
+    frameAt(
+        spriteTimeRequest: SpriteTimeRequest
+    ): FrameIndexResult {
+        if (spriteTimeRequest == null) {
             throw new runtime.RequiredError(
                 'spriteTimeRequest',
                 'Required parameter "spriteTimeRequest" was null or undefined when calling frameAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation.frameAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { spriteTimeRequest: spriteTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation.frameAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
-        };
+        });
+        return FrameIndexResultFromJSON(response.json());
     }
 
     /**
-     * Return the frame index active at the requested time.
-     * Return the frame index active at the requested time.
+     * Return the animation sprite\'s initial state and frame metadata.
+     * @summary Return the animation sprite\'s initial state and frame metadata.
+     * @param handleRequest 
      */
-    protected async _frameAtRaw(requestParameters: ApiAnimationAPIFrameAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FrameIndexResult>> {
-        const requestOptions = await this._frameAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => FrameIndexResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the frame index active at the requested time.
-     * Return the frame index active at the requested time.
-     */
-    async frameAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FrameIndexResult> {
-        const response = await this._frameAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for info without sending the request
-     */
-    protected async _infoRequestOpts(requestParameters: ApiAnimationAPIInfoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['handleRequest'] == null) {
+    info(
+        handleRequest: HandleRequest
+    ): AnimationInfo {
+        if (handleRequest == null) {
             throw new runtime.RequiredError(
                 'handleRequest',
                 'Required parameter "handleRequest" was null or undefined when calling info().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation.info`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { handleRequest: handleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation.info`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: HandleRequestToJSON(requestParameters['handleRequest']),
-        };
+        });
+        return AnimationInfoFromJSON(response.json());
     }
 
     /**
-     * Return the animation sprite\'s initial state and frame metadata.
-     * Return the animation sprite\'s initial state and frame metadata.
+     * Return the duration of one complete animation loop in milliseconds.
+     * @summary Return the duration of one complete animation loop in milliseconds.
+     * @param handleRequest 
      */
-    protected async _infoRaw(requestParameters: ApiAnimationAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnimationInfo>> {
-        const requestOptions = await this._infoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AnimationInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the animation sprite\'s initial state and frame metadata.
-     * Return the animation sprite\'s initial state and frame metadata.
-     */
-    async info(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnimationInfo> {
-        const response = await this._infoRaw({ handleRequest: handleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for loopDuration without sending the request
-     */
-    protected async _loopDurationRequestOpts(requestParameters: ApiAnimationAPILoopDurationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['handleRequest'] == null) {
+    loopDuration(
+        handleRequest: HandleRequest
+    ): ScalarResult {
+        if (handleRequest == null) {
             throw new runtime.RequiredError(
                 'handleRequest',
                 'Required parameter "handleRequest" was null or undefined when calling loopDuration().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation.loopDuration`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { handleRequest: handleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation.loopDuration`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: HandleRequestToJSON(requestParameters['handleRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return the duration of one complete animation loop in milliseconds.
-     * Return the duration of one complete animation loop in milliseconds.
+     * Sample the animation sprite\'s state at a time.
+     * @summary Sample the animation sprite\'s state at a time.
+     * @param spriteTimeRequest 
      */
-    protected async _loopDurationRaw(requestParameters: ApiAnimationAPILoopDurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._loopDurationRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the duration of one complete animation loop in milliseconds.
-     * Return the duration of one complete animation loop in milliseconds.
-     */
-    async loopDuration(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._loopDurationRaw({ handleRequest: handleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for stateAt without sending the request
-     */
-    protected async _stateAtRequestOpts(requestParameters: ApiAnimationAPIStateAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['spriteTimeRequest'] == null) {
+    stateAt(
+        spriteTimeRequest: SpriteTimeRequest
+    ): AnimationState {
+        if (spriteTimeRequest == null) {
             throw new runtime.RequiredError(
                 'spriteTimeRequest',
                 'Required parameter "spriteTimeRequest" was null or undefined when calling stateAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation.stateAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { spriteTimeRequest: spriteTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation.stateAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
-        };
+        });
+        return AnimationStateFromJSON(response.json());
     }
 
     /**
-     * Sample the animation sprite\'s state at a time.
-     * Sample the animation sprite\'s state at a time.
+     * Return the frame-numbered texture path active at the requested time.
+     * @summary Return the frame-numbered texture path active at the requested time.
+     * @param spriteTimeRequest 
      */
-    protected async _stateAtRaw(requestParameters: ApiAnimationAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnimationState>> {
-        const requestOptions = await this._stateAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AnimationStateFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the animation sprite\'s state at a time.
-     * Sample the animation sprite\'s state at a time.
-     */
-    async stateAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnimationState> {
-        const response = await this._stateAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for texturePathAt without sending the request
-     */
-    protected async _texturePathAtRequestOpts(requestParameters: ApiAnimationAPITexturePathAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['spriteTimeRequest'] == null) {
+    texturePathAt(
+        spriteTimeRequest: SpriteTimeRequest
+    ): StringResult {
+        if (spriteTimeRequest == null) {
             throw new runtime.RequiredError(
                 'spriteTimeRequest',
                 'Required parameter "spriteTimeRequest" was null or undefined when calling texturePathAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Animation.texturePathAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { spriteTimeRequest: spriteTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Animation.texturePathAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
-        };
-    }
-
-    /**
-     * Return the frame-numbered texture path active at the requested time.
-     * Return the frame-numbered texture path active at the requested time.
-     */
-    protected async _texturePathAtRaw(requestParameters: ApiAnimationAPITexturePathAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._texturePathAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the frame-numbered texture path active at the requested time.
-     * Return the frame-numbered texture path active at the requested time.
-     */
-    async texturePathAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._texturePathAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
-        return await response.value();
+        });
+        return StringResultFromJSON(response.json());
     }
 
 }

@@ -49,6 +49,7 @@ import {
  */
 export type SpriteProjection = SpriteProjectionAdaptive | SpriteProjectionAffine | SpriteProjectionGrid | SpriteProjectionStrips;
 
+
 /**
  * Decodes JSON data into `SpriteProjection`.
  */

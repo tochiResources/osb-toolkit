@@ -33,8 +33,9 @@ export interface OptionalControlPointResult {
     controlPoint?: ControlPoint | null;
 }
 
+
 /**
- * Check if a given object implements the OptionalControlPointResult interface.
+ * Type guard that checks whether `value` matches `OptionalControlPointResult`.
  */
 export function instanceOfOptionalControlPointResult(value: object): value is OptionalControlPointResult {
     return true;

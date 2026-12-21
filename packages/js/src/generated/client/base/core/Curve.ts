@@ -34,7 +34,7 @@ export abstract class Curve {
      *
      * @returns Points along a circular arc
      */
-    static async arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number): Promise<PointListResult>;
+    static arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number): PointListResult;
     /**
      * Sample points along a circular arc defined by center, radius and sweep angle.
      *
@@ -46,7 +46,7 @@ export abstract class Curve {
      *
      * @returns Points along a circular arc
      */
-    static async arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number, count: number | null): Promise<PointListResult>;
+    static arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number, count: number | null): PointListResult;
     /**
      * Sample points along a circular arc defined by center, radius and sweep angle.
      *
@@ -54,7 +54,7 @@ export abstract class Curve {
      *
      * @returns Points along a circular arc
      */
-    static async arc(options: ArcOptions): Promise<PointListResult>;
+    static arc(options: ArcOptions): PointListResult;
     /**
      * Sample points along a circular arc defined by center, radius and sweep angle.
      *
@@ -62,7 +62,7 @@ export abstract class Curve {
      *
      * @returns Points along a circular arc
      */
-    static async arc(...args: unknown[]): Promise<PointListResult> {
+    static arc(...args: unknown[]): PointListResult {
         const options: ArcOptions =
             args.length === 1 && isArcOptions(args[0])
             ? args[0]
@@ -85,7 +85,7 @@ export abstract class Curve {
      *
      * @returns The resulting contours
      */
-    static async boolean(subject: Vector2[], clip: Vector2[], operation: BooleanOperation): Promise<ContourListResult>;
+    static boolean(subject: Vector2[], clip: Vector2[], operation: BooleanOperation): ContourListResult;
     /**
      * Combine two closed contours with a boolean polygon operation.
      *
@@ -93,7 +93,7 @@ export abstract class Curve {
      *
      * @returns The resulting contours
      */
-    static async boolean(options: BooleanOptions): Promise<ContourListResult>;
+    static boolean(options: BooleanOptions): ContourListResult;
     /**
      * Combine two closed contours with a boolean polygon operation.
      *
@@ -101,7 +101,7 @@ export abstract class Curve {
      *
      * @returns The resulting contours
      */
-    static async boolean(...args: unknown[]): Promise<ContourListResult> {
+    static boolean(...args: unknown[]): ContourListResult {
         const options: BooleanOptions =
             args.length === 1 && isBooleanOptions(args[0])
             ? args[0]
@@ -120,7 +120,7 @@ export abstract class Curve {
      *
      * @returns The curve's axis-aligned bounding box
      */
-    static async boundingBox(curve: CurveSpec): Promise<Box2>;
+    static boundingBox(curve: CurveSpec): Box2;
     /**
      * Return the axis-aligned bounding box of a curve or polyline.
      *
@@ -128,7 +128,7 @@ export abstract class Curve {
      *
      * @returns The curve's axis-aligned bounding box
      */
-    static async boundingBox(options: CurveOptions): Promise<Box2>;
+    static boundingBox(options: CurveOptions): Box2;
     /**
      * Return the axis-aligned bounding box of a curve or polyline.
      *
@@ -136,7 +136,7 @@ export abstract class Curve {
      *
      * @returns The curve's axis-aligned bounding box
      */
-    static async boundingBox(...args: unknown[]): Promise<Box2> {
+    static boundingBox(...args: unknown[]): Box2 {
         const options: CurveOptions =
             args.length === 1 && isCurveOptions(args[0])
             ? args[0]
@@ -156,7 +156,7 @@ export abstract class Curve {
      *
      * @returns The curvature at `t`
      */
-    static async curvature(curve: CurveSpec, t: number): Promise<number>;
+    static curvature(curve: CurveSpec, t: number): number;
     /**
      * Return the signed curvature of the curve at parameter t.
      *
@@ -166,7 +166,7 @@ export abstract class Curve {
      *
      * @returns The curvature at `t`
      */
-    static async curvature(curve: CurveSpec, t: number, options?: Omit<CurvePointOptions, 'curve' | 't'>): Promise<number>;
+    static curvature(curve: CurveSpec, t: number, options?: Omit<CurvePointOptions, 'curve' | 't'>): number;
     /**
      * Return the signed curvature of the curve at parameter t.
      *
@@ -174,7 +174,7 @@ export abstract class Curve {
      *
      * @returns The curvature at `t`
      */
-    static async curvature(options: CurvePointOptions): Promise<number>;
+    static curvature(options: CurvePointOptions): number;
     /**
      * Return the signed curvature of the curve at parameter t.
      *
@@ -182,7 +182,7 @@ export abstract class Curve {
      *
      * @returns The curvature at `t`
      */
-    static async curvature(...args: unknown[]): Promise<number> {
+    static curvature(...args: unknown[]): number {
         const options: CurvePointOptions =
             args.length === 1 && isCurvePointOptions(args[0])
             ? args[0]
@@ -193,7 +193,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`curvature: unsupported arguments`);
               })();
-        return (await new CurveAPI(this.configuration).curvature(options)).value;
+        return new CurveAPI(this.configuration).curvature(options).value;
     }
 
     /**
@@ -204,7 +204,7 @@ export abstract class Curve {
      *
      * @returns The distance from a point to the curve
      */
-    static async distanceTo(curve: CurveSpec, point: Vector2): Promise<number>;
+    static distanceTo(curve: CurveSpec, point: Vector2): number;
     /**
      * Return the shortest distance from a point to the curve.
      *
@@ -212,7 +212,7 @@ export abstract class Curve {
      *
      * @returns The distance from a point to the curve
      */
-    static async distanceTo(options: CurveDistanceOptions): Promise<number>;
+    static distanceTo(options: CurveDistanceOptions): number;
     /**
      * Return the shortest distance from a point to the curve.
      *
@@ -220,7 +220,7 @@ export abstract class Curve {
      *
      * @returns The distance from a point to the curve
      */
-    static async distanceTo(...args: unknown[]): Promise<number> {
+    static distanceTo(...args: unknown[]): number {
         const options: CurveDistanceOptions =
             args.length === 1 && isCurveDistanceOptions(args[0])
             ? args[0]
@@ -229,7 +229,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`distanceTo: unsupported arguments`);
               })();
-        return (await new CurveAPI(this.configuration).distanceTo(options)).value;
+        return new CurveAPI(this.configuration).distanceTo(options).value;
     }
 
     /**
@@ -241,7 +241,7 @@ export abstract class Curve {
      *
      * @returns Points around an ellipse
      */
-    static async ellipse(center: Vector2, radiusX: number, radiusY: number): Promise<PointListResult>;
+    static ellipse(center: Vector2, radiusX: number, radiusY: number): PointListResult;
     /**
      * Sample points around an ellipse defined by center and radii.
      *
@@ -252,7 +252,7 @@ export abstract class Curve {
      *
      * @returns Points around an ellipse
      */
-    static async ellipse(center: Vector2, radiusX: number, radiusY: number, count: number | null): Promise<PointListResult>;
+    static ellipse(center: Vector2, radiusX: number, radiusY: number, count: number | null): PointListResult;
     /**
      * Sample points around an ellipse defined by center and radii.
      *
@@ -260,7 +260,7 @@ export abstract class Curve {
      *
      * @returns Points around an ellipse
      */
-    static async ellipse(options: EllipseOptions): Promise<PointListResult>;
+    static ellipse(options: EllipseOptions): PointListResult;
     /**
      * Sample points around an ellipse defined by center and radii.
      *
@@ -268,7 +268,7 @@ export abstract class Curve {
      *
      * @returns Points around an ellipse
      */
-    static async ellipse(...args: unknown[]): Promise<PointListResult> {
+    static ellipse(...args: unknown[]): PointListResult {
         const options: EllipseOptions =
             args.length === 1 && isEllipseOptions(args[0])
             ? args[0]
@@ -290,7 +290,7 @@ export abstract class Curve {
      *
      * @returns The fitted cubic Bézier segments
      */
-    static async fit(points: Vector2[], tolerance: number): Promise<FitResult>;
+    static fit(points: Vector2[], tolerance: number): FitResult;
     /**
      * Fit cubic Bezier segments to a polyline within a tolerance.
      *
@@ -298,7 +298,7 @@ export abstract class Curve {
      *
      * @returns The fitted cubic Bézier segments
      */
-    static async fit(options: FitOptions): Promise<FitResult>;
+    static fit(options: FitOptions): FitResult;
     /**
      * Fit cubic Bezier segments to a polyline within a tolerance.
      *
@@ -306,7 +306,7 @@ export abstract class Curve {
      *
      * @returns The fitted cubic Bézier segments
      */
-    static async fit(...args: unknown[]): Promise<FitResult> {
+    static fit(...args: unknown[]): FitResult {
         const options: FitOptions =
             args.length === 1 && isFitOptions(args[0])
             ? args[0]
@@ -325,7 +325,7 @@ export abstract class Curve {
      *
      * @returns The flattened polyline
      */
-    static async flatten(curve: CurveSpec): Promise<PointListResult>;
+    static flatten(curve: CurveSpec): PointListResult;
     /**
      * Flatten a curve into a polyline of points.
      *
@@ -333,7 +333,7 @@ export abstract class Curve {
      *
      * @returns The flattened polyline
      */
-    static async flatten(options: CurveOptions): Promise<PointListResult>;
+    static flatten(options: CurveOptions): PointListResult;
     /**
      * Flatten a curve into a polyline of points.
      *
@@ -341,7 +341,7 @@ export abstract class Curve {
      *
      * @returns The flattened polyline
      */
-    static async flatten(...args: unknown[]): Promise<PointListResult> {
+    static flatten(...args: unknown[]): PointListResult {
         const options: CurveOptions =
             args.length === 1 && isCurveOptions(args[0])
             ? args[0]
@@ -360,7 +360,7 @@ export abstract class Curve {
      *
      * @returns The curve's arc length
      */
-    static async length(curve: CurveSpec): Promise<number>;
+    static length(curve: CurveSpec): number;
     /**
      * Return the arc length of the curve.
      *
@@ -368,7 +368,7 @@ export abstract class Curve {
      *
      * @returns The curve's arc length
      */
-    static async length(options: CurveOptions): Promise<number>;
+    static length(options: CurveOptions): number;
     /**
      * Return the arc length of the curve.
      *
@@ -376,7 +376,7 @@ export abstract class Curve {
      *
      * @returns The curve's arc length
      */
-    static async length(...args: unknown[]): Promise<number> {
+    static length(...args: unknown[]): number {
         const options: CurveOptions =
             args.length === 1 && isCurveOptions(args[0])
             ? args[0]
@@ -385,7 +385,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`length: unsupported arguments`);
               })();
-        return (await new CurveAPI(this.configuration).length(options)).value;
+        return new CurveAPI(this.configuration).length(options).value;
     }
 
     /**
@@ -398,7 +398,7 @@ export abstract class Curve {
      *
      * @returns The intersection point, or null
      */
-    static async lineIntersect(a1: Vector2, a2: Vector2, b1: Vector2, b2: Vector2): Promise<Vector2 | null>;
+    static lineIntersect(a1: Vector2, a2: Vector2, b1: Vector2, b2: Vector2): Vector2 | null;
     /**
      * Return the intersection of two line segments, or null when they do not cross.
      *
@@ -406,7 +406,7 @@ export abstract class Curve {
      *
      * @returns The intersection point, or null
      */
-    static async lineIntersect(options: LineIntersectOptions): Promise<Vector2 | null>;
+    static lineIntersect(options: LineIntersectOptions): Vector2 | null;
     /**
      * Return the intersection of two line segments, or null when they do not cross.
      *
@@ -414,7 +414,7 @@ export abstract class Curve {
      *
      * @returns The intersection point, or null
      */
-    static async lineIntersect(...args: unknown[]): Promise<Vector2 | null> {
+    static lineIntersect(...args: unknown[]): Vector2 | null {
         const options: LineIntersectOptions =
             args.length === 1 && isLineIntersectOptions(args[0])
             ? args[0]
@@ -423,7 +423,7 @@ export abstract class Curve {
             : (() => {
                   throw new TypeError(`lineIntersect: unsupported arguments`);
               })();
-        return (await new CurveAPI(this.configuration).lineIntersect(options)).point ?? null;
+        return new CurveAPI(this.configuration).lineIntersect(options).point ?? null;
     }
 
     /**
@@ -434,7 +434,7 @@ export abstract class Curve {
      *
      * @returns The unit normal at `t`
      */
-    static async normal(curve: CurveSpec, t: number): Promise<Vector2>;
+    static normal(curve: CurveSpec, t: number): Vector2;
     /**
      * Return the unit normal vector at parameter t.
      *
@@ -444,7 +444,7 @@ export abstract class Curve {
      *
      * @returns The unit normal at `t`
      */
-    static async normal(curve: CurveSpec, t: number, options?: Omit<CurvePointOptions, 'curve' | 't'>): Promise<Vector2>;
+    static normal(curve: CurveSpec, t: number, options?: Omit<CurvePointOptions, 'curve' | 't'>): Vector2;
     /**
      * Return the unit normal vector at parameter t.
      *
@@ -452,7 +452,7 @@ export abstract class Curve {
      *
      * @returns The unit normal at `t`
      */
-    static async normal(options: CurvePointOptions): Promise<Vector2>;
+    static normal(options: CurvePointOptions): Vector2;
     /**
      * Return the unit normal vector at parameter t.
      *
@@ -460,7 +460,7 @@ export abstract class Curve {
      *
      * @returns The unit normal at `t`
      */
-    static async normal(...args: unknown[]): Promise<Vector2> {
+    static normal(...args: unknown[]): Vector2 {
         const options: CurvePointOptions =
             args.length === 1 && isCurvePointOptions(args[0])
             ? args[0]
@@ -482,7 +482,7 @@ export abstract class Curve {
      *
      * @returns The polyline offset along the curve's normal
      */
-    static async offset(curve: CurveSpec, distance: number): Promise<PointListResult>;
+    static offset(curve: CurveSpec, distance: number): PointListResult;
     /**
      * Offset a curve along its normal by a distance.
      *
@@ -490,7 +490,7 @@ export abstract class Curve {
      *
      * @returns The polyline offset along the curve's normal
      */
-    static async offset(options: CurveOffsetOptions): Promise<PointListResult>;
+    static offset(options: CurveOffsetOptions): PointListResult;
     /**
      * Offset a curve along its normal by a distance.
      *
@@ -498,7 +498,7 @@ export abstract class Curve {
      *
      * @returns The polyline offset along the curve's normal
      */
-    static async offset(...args: unknown[]): Promise<PointListResult> {
+    static offset(...args: unknown[]): PointListResult {
         const options: CurveOffsetOptions =
             args.length === 1 && isCurveOffsetOptions(args[0])
             ? args[0]
@@ -518,7 +518,7 @@ export abstract class Curve {
      *
      * @returns The point at `t`, parametrically or by arc length
      */
-    static async point(curve: CurveSpec, t: number): Promise<Vector2>;
+    static point(curve: CurveSpec, t: number): Vector2;
     /**
      * Evaluate the curve at t parametrically or by arc length.
      *
@@ -528,7 +528,7 @@ export abstract class Curve {
      *
      * @returns The point at `t`, parametrically or by arc length
      */
-    static async point(curve: CurveSpec, t: number, options?: Omit<CurvePointOptions, 'curve' | 't'>): Promise<Vector2>;
+    static point(curve: CurveSpec, t: number, options?: Omit<CurvePointOptions, 'curve' | 't'>): Vector2;
     /**
      * Evaluate the curve at t parametrically or by arc length.
      *
@@ -536,7 +536,7 @@ export abstract class Curve {
      *
      * @returns The point at `t`, parametrically or by arc length
      */
-    static async point(options: CurvePointOptions): Promise<Vector2>;
+    static point(options: CurvePointOptions): Vector2;
     /**
      * Evaluate the curve at t parametrically or by arc length.
      *
@@ -544,7 +544,7 @@ export abstract class Curve {
      *
      * @returns The point at `t`, parametrically or by arc length
      */
-    static async point(...args: unknown[]): Promise<Vector2> {
+    static point(...args: unknown[]): Vector2 {
         const options: CurvePointOptions =
             args.length === 1 && isCurvePointOptions(args[0])
             ? args[0]
@@ -566,7 +566,7 @@ export abstract class Curve {
      *
      * @returns `count` points along the curve
      */
-    static async sample(curve: CurveSpec, count: number): Promise<PointListResult>;
+    static sample(curve: CurveSpec, count: number): PointListResult;
     /**
      * Sample evenly spaced points along the curve.
      *
@@ -576,7 +576,7 @@ export abstract class Curve {
      *
      * @returns `count` points along the curve
      */
-    static async sample(curve: CurveSpec, count: number, options?: Omit<CurveSampleOptions, 'curve' | 'count'>): Promise<PointListResult>;
+    static sample(curve: CurveSpec, count: number, options?: Omit<CurveSampleOptions, 'curve' | 'count'>): PointListResult;
     /**
      * Sample evenly spaced points along the curve.
      *
@@ -584,7 +584,7 @@ export abstract class Curve {
      *
      * @returns `count` points along the curve
      */
-    static async sample(options: CurveSampleOptions): Promise<PointListResult>;
+    static sample(options: CurveSampleOptions): PointListResult;
     /**
      * Sample evenly spaced points along the curve.
      *
@@ -592,7 +592,7 @@ export abstract class Curve {
      *
      * @returns `count` points along the curve
      */
-    static async sample(...args: unknown[]): Promise<PointListResult> {
+    static sample(...args: unknown[]): PointListResult {
         const options: CurveSampleOptions =
             args.length === 1 && isCurveSampleOptions(args[0])
             ? args[0]
@@ -614,7 +614,7 @@ export abstract class Curve {
      *
      * @returns The simplified polyline
      */
-    static async simplify(points: Vector2[], tolerance: number): Promise<PointListResult>;
+    static simplify(points: Vector2[], tolerance: number): PointListResult;
     /**
      * Simplify a polyline with Douglas-Peucker tolerance.
      *
@@ -622,7 +622,7 @@ export abstract class Curve {
      *
      * @returns The simplified polyline
      */
-    static async simplify(options: SimplifyOptions): Promise<PointListResult>;
+    static simplify(options: SimplifyOptions): PointListResult;
     /**
      * Simplify a polyline with Douglas-Peucker tolerance.
      *
@@ -630,7 +630,7 @@ export abstract class Curve {
      *
      * @returns The simplified polyline
      */
-    static async simplify(...args: unknown[]): Promise<PointListResult> {
+    static simplify(...args: unknown[]): PointListResult {
         const options: SimplifyOptions =
             args.length === 1 && isSimplifyOptions(args[0])
             ? args[0]
@@ -650,7 +650,7 @@ export abstract class Curve {
      *
      * @returns The closed stroke outline
      */
-    static async stroke(points: Vector2[], width: number): Promise<PointListResult>;
+    static stroke(points: Vector2[], width: number): PointListResult;
     /**
      * Build the closed outline of a stroked polyline with the given width.
      *
@@ -660,7 +660,7 @@ export abstract class Curve {
      *
      * @returns The closed stroke outline
      */
-    static async stroke(points: Vector2[], width: number, options?: Omit<StrokeOptions, 'points' | 'width'>): Promise<PointListResult>;
+    static stroke(points: Vector2[], width: number, options?: Omit<StrokeOptions, 'points' | 'width'>): PointListResult;
     /**
      * Build the closed outline of a stroked polyline with the given width.
      *
@@ -668,7 +668,7 @@ export abstract class Curve {
      *
      * @returns The closed stroke outline
      */
-    static async stroke(options: StrokeOptions): Promise<PointListResult>;
+    static stroke(options: StrokeOptions): PointListResult;
     /**
      * Build the closed outline of a stroked polyline with the given width.
      *
@@ -676,7 +676,7 @@ export abstract class Curve {
      *
      * @returns The closed stroke outline
      */
-    static async stroke(...args: unknown[]): Promise<PointListResult> {
+    static stroke(...args: unknown[]): PointListResult {
         const options: StrokeOptions =
             args.length === 1 && isStrokeOptions(args[0])
             ? args[0]
@@ -698,7 +698,7 @@ export abstract class Curve {
      *
      * @returns The unit tangent at `t`
      */
-    static async tangent(curve: CurveSpec, t: number): Promise<Vector2>;
+    static tangent(curve: CurveSpec, t: number): Vector2;
     /**
      * Return the unit tangent vector at parameter t.
      *
@@ -708,7 +708,7 @@ export abstract class Curve {
      *
      * @returns The unit tangent at `t`
      */
-    static async tangent(curve: CurveSpec, t: number, options?: Omit<CurvePointOptions, 'curve' | 't'>): Promise<Vector2>;
+    static tangent(curve: CurveSpec, t: number, options?: Omit<CurvePointOptions, 'curve' | 't'>): Vector2;
     /**
      * Return the unit tangent vector at parameter t.
      *
@@ -716,7 +716,7 @@ export abstract class Curve {
      *
      * @returns The unit tangent at `t`
      */
-    static async tangent(options: CurvePointOptions): Promise<Vector2>;
+    static tangent(options: CurvePointOptions): Vector2;
     /**
      * Return the unit tangent vector at parameter t.
      *
@@ -724,7 +724,7 @@ export abstract class Curve {
      *
      * @returns The unit tangent at `t`
      */
-    static async tangent(...args: unknown[]): Promise<Vector2> {
+    static tangent(...args: unknown[]): Vector2 {
         const options: CurvePointOptions =
             args.length === 1 && isCurvePointOptions(args[0])
             ? args[0]

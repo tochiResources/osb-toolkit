@@ -49,8 +49,9 @@ export interface KeyframeScatterRequest {
     spread?: number | null;
 }
 
+
 /**
- * Check if a given object implements the KeyframeScatterRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeScatterRequest`.
  */
 export function instanceOfKeyframeScatterRequest(value: object): value is KeyframeScatterRequest {
     return true;

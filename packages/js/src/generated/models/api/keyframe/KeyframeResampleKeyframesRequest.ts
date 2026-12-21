@@ -65,8 +65,9 @@ export interface KeyframeResampleKeyframesRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeResampleKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeResampleKeyframesRequest`.
  */
 export function instanceOfKeyframeResampleKeyframesRequest(value: object): value is KeyframeResampleKeyframesRequest {
     return true;

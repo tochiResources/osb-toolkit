@@ -47,8 +47,9 @@ export interface EasingBlendEasingRequest {
 
 
 
+
 /**
- * Check if a given object implements the EasingBlendEasingRequest interface.
+ * Type guard that checks whether `value` matches `EasingBlendEasingRequest`.
  */
 export function instanceOfEasingBlendEasingRequest(value: object): value is EasingBlendEasingRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

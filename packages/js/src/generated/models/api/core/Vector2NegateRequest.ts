@@ -33,8 +33,9 @@ export interface Vector2NegateRequest {
     value: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Vector2NegateRequest interface.
+ * Type guard that checks whether `value` matches `Vector2NegateRequest`.
  */
 export function instanceOfVector2NegateRequest(value: object): value is Vector2NegateRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

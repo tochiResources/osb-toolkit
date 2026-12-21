@@ -44,8 +44,9 @@ export interface CurveDistanceRequest {
     point: Vector2;
 }
 
+
 /**
- * Check if a given object implements the CurveDistanceRequest interface.
+ * Type guard that checks whether `value` matches `CurveDistanceRequest`.
  */
 export function instanceOfCurveDistanceRequest(value: object): value is CurveDistanceRequest {
     if (!('curve' in value) || value['curve'] === undefined) return false;

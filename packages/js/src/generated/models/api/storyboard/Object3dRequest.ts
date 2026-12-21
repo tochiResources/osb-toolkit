@@ -33,8 +33,9 @@ export interface Object3dRequest {
     object: Object3d;
 }
 
+
 /**
- * Check if a given object implements the Object3dRequest interface.
+ * Type guard that checks whether `value` matches `Object3dRequest`.
  */
 export function instanceOfObject3dRequest(value: object): value is Object3dRequest {
     if (!('object' in value) || value['object'] === undefined) return false;

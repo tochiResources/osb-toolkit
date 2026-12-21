@@ -125,8 +125,9 @@ export interface Animation2dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Animation2dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Animation2dConfigureRequest`.
  */
 export function instanceOfAnimation2dConfigureRequest(value: object): value is Animation2dConfigureRequest {
     return true;

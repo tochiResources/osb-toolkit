@@ -61,8 +61,9 @@ export interface GradientFill {
 
 
 
+
 /**
- * Check if a given object implements the GradientFill interface.
+ * Type guard that checks whether `value` matches `GradientFill`.
  */
 export function instanceOfGradientFill(value: object): value is GradientFill {
     if (!('from' in value) || value['from'] === undefined) return false;

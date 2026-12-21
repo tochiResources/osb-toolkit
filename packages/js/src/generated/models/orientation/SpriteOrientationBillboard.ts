@@ -45,13 +45,14 @@ export const SpriteOrientationBillboardModeEnum = {
     Billboard: 'billboard',
 } as const;
 /**
- * The `SpriteOrientationBillboardModeEnum` string enum alias.
+ * The `SpriteOrientationBillboardModeEnum` enum values.
  */
 export type SpriteOrientationBillboardModeEnum = typeof SpriteOrientationBillboardModeEnum[keyof typeof SpriteOrientationBillboardModeEnum];
 
 
+
 /**
- * Check if a given object implements the SpriteOrientationBillboard interface.
+ * Type guard that checks whether `value` matches `SpriteOrientationBillboard`.
  */
 export function instanceOfSpriteOrientationBillboard(value: object): value is SpriteOrientationBillboard {
     if (!('mode' in value) || value['mode'] === undefined) return false;

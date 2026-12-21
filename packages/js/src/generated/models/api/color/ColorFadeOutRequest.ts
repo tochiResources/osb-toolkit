@@ -37,8 +37,9 @@ export interface ColorFadeOutRequest {
     color: Color4;
 }
 
+
 /**
- * Check if a given object implements the ColorFadeOutRequest interface.
+ * Type guard that checks whether `value` matches `ColorFadeOutRequest`.
  */
 export function instanceOfColorFadeOutRequest(value: object): value is ColorFadeOutRequest {
     if (!('amount' in value) || value['amount'] === undefined) return false;

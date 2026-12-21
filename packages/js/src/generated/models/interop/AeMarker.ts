@@ -37,8 +37,9 @@ export interface AeMarker {
     value?: string | null;
 }
 
+
 /**
- * Check if a given object implements the AeMarker interface.
+ * Type guard that checks whether `value` matches `AeMarker`.
  */
 export function instanceOfAeMarker(value: object): value is AeMarker {
     return true;

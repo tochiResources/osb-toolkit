@@ -143,8 +143,9 @@ export interface HitObject {
 
 
 
+
 /**
- * Check if a given object implements the HitObject interface.
+ * Type guard that checks whether `value` matches `HitObject`.
  */
 export function instanceOfHitObject(value: object): value is HitObject {
     if (!('additions' in value) || value['additions'] === undefined) return false;

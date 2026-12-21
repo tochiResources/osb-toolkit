@@ -5,10 +5,10 @@ import { describe, expect, it } from 'vitest';
 
 import { filesUnder, root, SOURCE_SCAN_TIMEOUT } from './helpers';
 
-/** Overload parameter-name lists of every `async name(...): Promise<void>;` declaration. */
+/** Overload parameter-name lists of every `name(...): void;` declaration. */
 function overloads(source: string): Map<string, string[][]> {
   const map = new Map<string, string[][]>();
-  for (const match of source.matchAll(/^\s+async (\w+)\(([^)]*)\): Promise<void>;$/gm)) {
+  for (const match of source.matchAll(/^\s+(\w+)\(([^)]*)\): void;$/gm)) {
     const params = match[2]!
       .split(',')
       .map(param => param.trim().split(/[?:]/)[0]!.trim())

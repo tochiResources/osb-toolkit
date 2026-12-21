@@ -61,8 +61,9 @@ export interface CommandApplyEasingRequest {
 
 
 
+
 /**
- * Check if a given object implements the CommandApplyEasingRequest interface.
+ * Type guard that checks whether `value` matches `CommandApplyEasingRequest`.
  */
 export function instanceOfCommandApplyEasingRequest(value: object): value is CommandApplyEasingRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

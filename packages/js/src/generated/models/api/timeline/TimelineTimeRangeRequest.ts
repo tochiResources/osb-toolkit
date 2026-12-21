@@ -33,8 +33,9 @@ export interface TimelineTimeRangeRequest {
     timeline: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineTimeRangeRequest interface.
+ * Type guard that checks whether `value` matches `TimelineTimeRangeRequest`.
  */
 export function instanceOfTimelineTimeRangeRequest(value: object): value is TimelineTimeRangeRequest {
     if (!('timeline' in value) || value['timeline'] === undefined) return false;

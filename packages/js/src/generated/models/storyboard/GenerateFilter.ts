@@ -55,8 +55,9 @@ export interface GenerateFilter {
     texturePaths?: Array<string>;
 }
 
+
 /**
- * Check if a given object implements the GenerateFilter interface.
+ * Type guard that checks whether `value` matches `GenerateFilter`.
  */
 export function instanceOfGenerateFilter(value: object): value is GenerateFilter {
     return true;

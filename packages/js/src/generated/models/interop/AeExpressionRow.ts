@@ -61,8 +61,9 @@ export interface AeExpressionRow {
     source?: string;
 }
 
+
 /**
- * Check if a given object implements the AeExpressionRow interface.
+ * Type guard that checks whether `value` matches `AeExpressionRow`.
  */
 export function instanceOfAeExpressionRow(value: object): value is AeExpressionRow {
     return true;

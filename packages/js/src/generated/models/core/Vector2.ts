@@ -29,8 +29,9 @@ export interface Vector2 {
     y: number;
 }
 
+
 /**
- * Check if a given object implements the Vector2 interface.
+ * Type guard that checks whether `value` matches `Vector2`.
  */
 export function instanceOfVector2(value: object): value is Vector2 {
     if (!('x' in value) || value['x'] === undefined) return false;
@@ -80,8 +81,6 @@ export function Vector2ToJSONTyped(value?: Vector2 | null, ignoreDiscriminator: 
         'y': value['y'],
     };
 }
-
-
 /** A 2D vector with OpenTK-style instance helpers. */
 export type Vector2Instance = Vector2 & {
     readonly length: number;
@@ -154,3 +153,4 @@ export namespace Vector2 {
     export const Min = (a: Vector2, b: Vector2): Vector2Instance => __createVector2(Math.min(a.x, b.x), Math.min(a.y, b.y));
     export const Max = (a: Vector2, b: Vector2): Vector2Instance => __createVector2(Math.max(a.x, b.x), Math.max(a.y, b.y));
 }
+

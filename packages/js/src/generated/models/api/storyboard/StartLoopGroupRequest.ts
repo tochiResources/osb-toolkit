@@ -37,8 +37,9 @@ export interface StartLoopGroupRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the StartLoopGroupRequest interface.
+ * Type guard that checks whether `value` matches `StartLoopGroupRequest`.
  */
 export function instanceOfStartLoopGroupRequest(value: object): value is StartLoopGroupRequest {
     if (!('count' in value) || value['count'] === undefined) return false;

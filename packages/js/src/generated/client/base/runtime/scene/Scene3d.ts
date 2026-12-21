@@ -54,7 +54,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns The scene with the timeline added
      */
-    async addTimeline(timeline: TimelineContext): Promise<Scene3dRuntime>;
+    addTimeline(timeline: TimelineContext): Scene3dRuntime;
     /**
      * Add a timeline context to a 3D scene and return the updated scene.
      *
@@ -62,7 +62,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns The scene with the timeline added
      */
-    async addTimeline(options: Scene3dAddTimelineOptions): Promise<Scene3dRuntime>;
+    addTimeline(options: Scene3dAddTimelineOptions): Scene3dRuntime;
     /**
      * Add a timeline context to a 3D scene and return the updated scene.
      *
@@ -70,7 +70,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns The scene with the timeline added
      */
-    async addTimeline(...args: unknown[]): Promise<Scene3dRuntime> {
+    addTimeline(...args: unknown[]): Scene3dRuntime {
         const options: Scene3dAddTimelineOptions =
             args.length === 1 && isScene3dAddTimelineOptions(args[0])
             ? args[0]
@@ -79,7 +79,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`addTimeline: unsupported arguments`);
               })();
-        const value = await new Scene3dAPI(this.configuration).addTimeline({ ...options, scene: this.value } as Parameters<Scene3dAPI['addTimeline']>[0]);
+        const value = new Scene3dAPI(this.configuration).addTimeline({ ...options, scene: this.value } as Parameters<Scene3dAPI['addTimeline']>[0]);
         return this.createValueClient('Scene3d', value) as Scene3dRuntime;
     }
 
@@ -90,7 +90,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's color at a time.
      */
-    async colorAt(time: number): Promise<Color4>;
+    colorAt(time: number): Color4;
     /**
      * Sample the 3d scene's color at a time.
      *
@@ -98,7 +98,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's color at a time.
      */
-    async colorAt(options: Scene3dStateOptions): Promise<Color4>;
+    colorAt(options: Scene3dStateOptions): Color4;
     /**
      * Sample the 3d scene's color at a time.
      *
@@ -106,7 +106,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's color at a time.
      */
-    async colorAt(...args: unknown[]): Promise<Color4> {
+    colorAt(...args: unknown[]): Color4 {
         const options: Scene3dStateOptions =
             args.length === 1 && isScene3dStateOptions(args[0])
             ? args[0]
@@ -115,7 +115,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`colorAt: unsupported arguments`);
               })();
-        return (await new Scene3dAPI(this.configuration).colorAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['colorAt']>[0])).value;
+        return new Scene3dAPI(this.configuration).colorAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['colorAt']>[0]).value;
     }
 
     /**
@@ -123,7 +123,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Set the 3d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
-    async configure(options: Scene3dConfigureOptions): Promise<Scene3dInfo> {
+    configure(options: Scene3dConfigureOptions): Scene3dInfo {
         return new Scene3dAPI(this.configuration).configure({ ...options, scene: this.value } as Parameters<Scene3dAPI['configure']>[0]);
     }
 
@@ -132,7 +132,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a 2D camera value for the 3d scene.
      */
-    async createCamera2d(): Promise<Camera2d>;
+    createCamera2d(): Camera2d;
     /**
      * Create a 2D camera value for the 3d scene.
      *
@@ -140,7 +140,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a 2D camera value for the 3d scene.
      */
-    async createCamera2d(index: number | null): Promise<Camera2d>;
+    createCamera2d(index: number | null): Camera2d;
     /**
      * Create a 2D camera value for the 3d scene.
      *
@@ -149,7 +149,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a 2D camera value for the 3d scene.
      */
-    async createCamera2d(index: number | null, options?: Omit<SceneCameraCreateOptions, 'index'>): Promise<Camera2d>;
+    createCamera2d(index: number | null, options?: Omit<SceneCameraCreateOptions, 'index'>): Camera2d;
     /**
      * Create a 2D camera value for the 3d scene.
      *
@@ -157,7 +157,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a 2D camera value for the 3d scene.
      */
-    async createCamera2d(options: SceneCameraCreateOptions): Promise<Camera2d>;
+    createCamera2d(options: SceneCameraCreateOptions): Camera2d;
     /**
      * Create a 2D camera value for the 3d scene.
      *
@@ -165,7 +165,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a 2D camera value for the 3d scene.
      */
-    async createCamera2d(...args: unknown[]): Promise<Camera2d> {
+    createCamera2d(...args: unknown[]): Camera2d {
         const options: SceneCameraCreateOptions =
             args.length === 1 && isSceneCameraCreateOptions(args[0])
             ? args[0]
@@ -178,7 +178,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`createCamera2d: unsupported arguments`);
               })();
-        const value = await new Scene3dAPI(this.configuration).createCamera2d(options);
+        const value = new Scene3dAPI(this.configuration).createCamera2d(options);
         return this.createValueClient('Camera2d', value) as Camera2d;
     }
 
@@ -187,7 +187,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a 3D camera value for the 3d scene.
      */
-    async createCamera3d(): Promise<Camera3d>;
+    createCamera3d(): Camera3d;
     /**
      * Create a 3D camera value for the 3d scene.
      *
@@ -195,7 +195,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a 3D camera value for the 3d scene.
      */
-    async createCamera3d(index: number | null): Promise<Camera3d>;
+    createCamera3d(index: number | null): Camera3d;
     /**
      * Create a 3D camera value for the 3d scene.
      *
@@ -204,7 +204,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a 3D camera value for the 3d scene.
      */
-    async createCamera3d(index: number | null, options?: Omit<SceneCamera3dCreateOptions, 'index'>): Promise<Camera3d>;
+    createCamera3d(index: number | null, options?: Omit<SceneCamera3dCreateOptions, 'index'>): Camera3d;
     /**
      * Create a 3D camera value for the 3d scene.
      *
@@ -212,7 +212,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a 3D camera value for the 3d scene.
      */
-    async createCamera3d(options: SceneCamera3dCreateOptions): Promise<Camera3d>;
+    createCamera3d(options: SceneCamera3dCreateOptions): Camera3d;
     /**
      * Create a 3D camera value for the 3d scene.
      *
@@ -220,7 +220,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a 3D camera value for the 3d scene.
      */
-    async createCamera3d(...args: unknown[]): Promise<Camera3d> {
+    createCamera3d(...args: unknown[]): Camera3d {
         const options: SceneCamera3dCreateOptions =
             args.length === 1 && isSceneCamera3dCreateOptions(args[0])
             ? args[0]
@@ -233,7 +233,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`createCamera3d: unsupported arguments`);
               })();
-        const value = await new Scene3dAPI(this.configuration).createCamera3d(options);
+        const value = new Scene3dAPI(this.configuration).createCamera3d(options);
         return this.createValueClient('Camera3d', value) as Camera3d;
     }
 
@@ -242,7 +242,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a group node in the 3d scene.
      */
-    async createNode(): Promise<Node3d>;
+    createNode(): Node3d;
     /**
      * Create a group node in the 3d scene.
      *
@@ -250,7 +250,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a group node in the 3d scene.
      */
-    async createNode(layer: Layer | OsbLayer | string | null): Promise<Node3d>;
+    createNode(layer: Layer | OsbLayer | string | null): Node3d;
     /**
      * Create a group node in the 3d scene.
      *
@@ -259,7 +259,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a group node in the 3d scene.
      */
-    async createNode(layer: Layer | OsbLayer | string | null, name: string | null): Promise<Node3d>;
+    createNode(layer: Layer | OsbLayer | string | null, name: string | null): Node3d;
     /**
      * Create a group node in the 3d scene.
      *
@@ -267,7 +267,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a group node in the 3d scene.
      */
-    async createNode(options: Node3dCreateOptions): Promise<Node3d>;
+    createNode(options: Node3dCreateOptions): Node3d;
     /**
      * Create a group node in the 3d scene.
      *
@@ -275,7 +275,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Create a group node in the 3d scene.
      */
-    async createNode(...args: unknown[]): Promise<Node3d> {
+    createNode(...args: unknown[]): Node3d {
         const options: Node3dCreateOptions =
             args.length === 1 && isNode3dCreateOptions(args[0])
             ? args[0]
@@ -288,7 +288,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`createNode: unsupported arguments`);
               })();
-        const value = await new Scene3dAPI(this.configuration).createNode((() => {
+        const value = new Scene3dAPI(this.configuration).createNode((() => {
             const layerValue = (options as Node3dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Node3dCreateOptions;
@@ -304,7 +304,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a camera attached to the 3d scene by index or name.
      */
-    async getCamera(): Promise<Camera2d | Camera3d>;
+    getCamera(): Camera2d | Camera3d;
     /**
      * Find a camera attached to the 3d scene by index or name.
      *
@@ -312,7 +312,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a camera attached to the 3d scene by index or name.
      */
-    async getCamera(index: number | null): Promise<Camera2d | Camera3d>;
+    getCamera(index: number | null): Camera2d | Camera3d;
     /**
      * Find a camera attached to the 3d scene by index or name.
      *
@@ -321,7 +321,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a camera attached to the 3d scene by index or name.
      */
-    async getCamera(index: number | null, options?: Omit<SceneCameraLookupOptions, 'index'>): Promise<Camera2d | Camera3d>;
+    getCamera(index: number | null, options?: Omit<SceneCameraLookupOptions, 'index'>): Camera2d | Camera3d;
     /**
      * Find a camera attached to the 3d scene by index or name.
      *
@@ -329,7 +329,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a camera attached to the 3d scene by index or name.
      */
-    async getCamera(options: SceneCameraLookupOptions): Promise<Camera2d | Camera3d>;
+    getCamera(options: SceneCameraLookupOptions): Camera2d | Camera3d;
     /**
      * Find a camera attached to the 3d scene by index or name.
      *
@@ -337,7 +337,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a camera attached to the 3d scene by index or name.
      */
-    async getCamera(...args: unknown[]): Promise<Camera2d | Camera3d> {
+    getCamera(...args: unknown[]): Camera2d | Camera3d {
         const options: SceneCameraLookupOptions =
             args.length === 1 && isSceneCameraLookupOptions(args[0])
             ? args[0]
@@ -350,7 +350,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`getCamera: unsupported arguments`);
               })();
-        const value = await new Scene3dAPI(this.configuration).getCamera({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getCamera']>[0]) as { camera2d?: unknown; camera3d?: unknown };
+        const value = new Scene3dAPI(this.configuration).getCamera({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getCamera']>[0]) as { camera2d?: unknown; camera3d?: unknown };
         return value.camera2d != null
             ? (this.createValueClient('Camera2d', value.camera2d) as Camera2d)
             : (this.createValueClient('Camera3d', value.camera3d ?? {}) as Camera3d);
@@ -361,7 +361,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a 2D camera attached to the 3d scene by index or name.
      */
-    async getCamera2d(): Promise<Camera2d>;
+    getCamera2d(): Camera2d;
     /**
      * Find a 2D camera attached to the 3d scene by index or name.
      *
@@ -369,7 +369,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a 2D camera attached to the 3d scene by index or name.
      */
-    async getCamera2d(index: number | null): Promise<Camera2d>;
+    getCamera2d(index: number | null): Camera2d;
     /**
      * Find a 2D camera attached to the 3d scene by index or name.
      *
@@ -378,7 +378,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a 2D camera attached to the 3d scene by index or name.
      */
-    async getCamera2d(index: number | null, options?: Omit<SceneCameraLookupOptions, 'index'>): Promise<Camera2d>;
+    getCamera2d(index: number | null, options?: Omit<SceneCameraLookupOptions, 'index'>): Camera2d;
     /**
      * Find a 2D camera attached to the 3d scene by index or name.
      *
@@ -386,7 +386,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a 2D camera attached to the 3d scene by index or name.
      */
-    async getCamera2d(options: SceneCameraLookupOptions): Promise<Camera2d>;
+    getCamera2d(options: SceneCameraLookupOptions): Camera2d;
     /**
      * Find a 2D camera attached to the 3d scene by index or name.
      *
@@ -394,7 +394,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a 2D camera attached to the 3d scene by index or name.
      */
-    async getCamera2d(...args: unknown[]): Promise<Camera2d> {
+    getCamera2d(...args: unknown[]): Camera2d {
         const options: SceneCameraLookupOptions =
             args.length === 1 && isSceneCameraLookupOptions(args[0])
             ? args[0]
@@ -407,7 +407,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`getCamera2d: unsupported arguments`);
               })();
-        const value = await new Scene3dAPI(this.configuration).getCamera2d({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getCamera2d']>[0]);
+        const value = new Scene3dAPI(this.configuration).getCamera2d({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getCamera2d']>[0]);
         return this.createValueClient('Camera2d', value) as Camera2d;
     }
 
@@ -416,7 +416,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a 3D camera attached to the 3d scene by index or name.
      */
-    async getCamera3d(): Promise<Camera3d>;
+    getCamera3d(): Camera3d;
     /**
      * Find a 3D camera attached to the 3d scene by index or name.
      *
@@ -424,7 +424,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a 3D camera attached to the 3d scene by index or name.
      */
-    async getCamera3d(index: number | null): Promise<Camera3d>;
+    getCamera3d(index: number | null): Camera3d;
     /**
      * Find a 3D camera attached to the 3d scene by index or name.
      *
@@ -433,7 +433,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a 3D camera attached to the 3d scene by index or name.
      */
-    async getCamera3d(index: number | null, options?: Omit<SceneCameraLookupOptions, 'index'>): Promise<Camera3d>;
+    getCamera3d(index: number | null, options?: Omit<SceneCameraLookupOptions, 'index'>): Camera3d;
     /**
      * Find a 3D camera attached to the 3d scene by index or name.
      *
@@ -441,7 +441,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a 3D camera attached to the 3d scene by index or name.
      */
-    async getCamera3d(options: SceneCameraLookupOptions): Promise<Camera3d>;
+    getCamera3d(options: SceneCameraLookupOptions): Camera3d;
     /**
      * Find a 3D camera attached to the 3d scene by index or name.
      *
@@ -449,7 +449,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a 3D camera attached to the 3d scene by index or name.
      */
-    async getCamera3d(...args: unknown[]): Promise<Camera3d> {
+    getCamera3d(...args: unknown[]): Camera3d {
         const options: SceneCameraLookupOptions =
             args.length === 1 && isSceneCameraLookupOptions(args[0])
             ? args[0]
@@ -462,7 +462,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`getCamera3d: unsupported arguments`);
               })();
-        const value = await new Scene3dAPI(this.configuration).getCamera3d({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getCamera3d']>[0]);
+        const value = new Scene3dAPI(this.configuration).getCamera3d({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getCamera3d']>[0]);
         return this.createValueClient('Camera3d', value) as Camera3d;
     }
 
@@ -471,7 +471,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a node in the 3d scene by index or name.
      */
-    async getNode(): Promise<Node3d>;
+    getNode(): Node3d;
     /**
      * Find a node in the 3d scene by index or name.
      *
@@ -479,7 +479,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a node in the 3d scene by index or name.
      */
-    async getNode(index: number | null): Promise<Node3d>;
+    getNode(index: number | null): Node3d;
     /**
      * Find a node in the 3d scene by index or name.
      *
@@ -488,7 +488,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a node in the 3d scene by index or name.
      */
-    async getNode(index: number | null, options?: Omit<RuntimeObjectLookupOptions, 'index'>): Promise<Node3d>;
+    getNode(index: number | null, options?: Omit<RuntimeObjectLookupOptions, 'index'>): Node3d;
     /**
      * Find a node in the 3d scene by index or name.
      *
@@ -496,7 +496,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a node in the 3d scene by index or name.
      */
-    async getNode(options: RuntimeObjectLookupOptions): Promise<Node3d>;
+    getNode(options: RuntimeObjectLookupOptions): Node3d;
     /**
      * Find a node in the 3d scene by index or name.
      *
@@ -504,7 +504,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Find a node in the 3d scene by index or name.
      */
-    async getNode(...args: unknown[]): Promise<Node3d> {
+    getNode(...args: unknown[]): Node3d {
         const options: RuntimeObjectLookupOptions =
             args.length === 1 && isRuntimeObjectLookupOptions(args[0])
             ? args[0]
@@ -517,7 +517,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`getNode: unsupported arguments`);
               })();
-        const value = await new Scene3dAPI(this.configuration).getNode({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getNode']>[0]);
+        const value = new Scene3dAPI(this.configuration).getNode({ ...options, scene3d: this.value } as Parameters<Scene3dAPI['getNode']>[0]);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -526,7 +526,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Return the 3d scene's identity, root, timeline and bake information.
      */
-    async info(): Promise<Scene3dInfo> {
+    info(): Scene3dInfo {
         return new Scene3dAPI(this.configuration).info({ scene: this.value } as Parameters<Scene3dAPI['info']>[0]);
     }
 
@@ -537,7 +537,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's opacity at a time.
      */
-    async opacityAt(time: number): Promise<number>;
+    opacityAt(time: number): number;
     /**
      * Sample the 3d scene's opacity at a time.
      *
@@ -545,7 +545,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's opacity at a time.
      */
-    async opacityAt(options: Scene3dStateOptions): Promise<number>;
+    opacityAt(options: Scene3dStateOptions): number;
     /**
      * Sample the 3d scene's opacity at a time.
      *
@@ -553,7 +553,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's opacity at a time.
      */
-    async opacityAt(...args: unknown[]): Promise<number> {
+    opacityAt(...args: unknown[]): number {
         const options: Scene3dStateOptions =
             args.length === 1 && isScene3dStateOptions(args[0])
             ? args[0]
@@ -562,7 +562,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`opacityAt: unsupported arguments`);
               })();
-        return (await new Scene3dAPI(this.configuration).opacityAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['opacityAt']>[0])).value;
+        return new Scene3dAPI(this.configuration).opacityAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['opacityAt']>[0]).value;
     }
 
     /**
@@ -572,7 +572,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's position at a time.
      */
-    async positionAt(time: number): Promise<Vector3>;
+    positionAt(time: number): Vector3;
     /**
      * Sample the 3d scene's position at a time.
      *
@@ -580,7 +580,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's position at a time.
      */
-    async positionAt(options: Scene3dStateOptions): Promise<Vector3>;
+    positionAt(options: Scene3dStateOptions): Vector3;
     /**
      * Sample the 3d scene's position at a time.
      *
@@ -588,7 +588,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's position at a time.
      */
-    async positionAt(...args: unknown[]): Promise<Vector3> {
+    positionAt(...args: unknown[]): Vector3 {
         const options: Scene3dStateOptions =
             args.length === 1 && isScene3dStateOptions(args[0])
             ? args[0]
@@ -597,7 +597,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`positionAt: unsupported arguments`);
               })();
-        return (await new Scene3dAPI(this.configuration).positionAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['positionAt']>[0])).value;
+        return new Scene3dAPI(this.configuration).positionAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['positionAt']>[0]).value;
     }
 
     /**
@@ -607,7 +607,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's rotation at a time.
      */
-    async rotationAt(time: number): Promise<Vector3>;
+    rotationAt(time: number): Vector3;
     /**
      * Sample the 3d scene's rotation at a time.
      *
@@ -615,7 +615,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's rotation at a time.
      */
-    async rotationAt(options: Scene3dStateOptions): Promise<Vector3>;
+    rotationAt(options: Scene3dStateOptions): Vector3;
     /**
      * Sample the 3d scene's rotation at a time.
      *
@@ -623,7 +623,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's rotation at a time.
      */
-    async rotationAt(...args: unknown[]): Promise<Vector3> {
+    rotationAt(...args: unknown[]): Vector3 {
         const options: Scene3dStateOptions =
             args.length === 1 && isScene3dStateOptions(args[0])
             ? args[0]
@@ -632,7 +632,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`rotationAt: unsupported arguments`);
               })();
-        return (await new Scene3dAPI(this.configuration).rotationAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['rotationAt']>[0])).value;
+        return new Scene3dAPI(this.configuration).rotationAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['rotationAt']>[0]).value;
     }
 
     /**
@@ -642,7 +642,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's scale at a time.
      */
-    async scaleAt(time: number): Promise<Vector3>;
+    scaleAt(time: number): Vector3;
     /**
      * Sample the 3d scene's scale at a time.
      *
@@ -650,7 +650,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's scale at a time.
      */
-    async scaleAt(options: Scene3dStateOptions): Promise<Vector3>;
+    scaleAt(options: Scene3dStateOptions): Vector3;
     /**
      * Sample the 3d scene's scale at a time.
      *
@@ -658,7 +658,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's scale at a time.
      */
-    async scaleAt(...args: unknown[]): Promise<Vector3> {
+    scaleAt(...args: unknown[]): Vector3 {
         const options: Scene3dStateOptions =
             args.length === 1 && isScene3dStateOptions(args[0])
             ? args[0]
@@ -667,7 +667,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`scaleAt: unsupported arguments`);
               })();
-        return (await new Scene3dAPI(this.configuration).scaleAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['scaleAt']>[0])).value;
+        return new Scene3dAPI(this.configuration).scaleAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['scaleAt']>[0]).value;
     }
 
     /**
@@ -677,7 +677,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's state at a time.
      */
-    async stateAt(time: number): Promise<Scene3dState>;
+    stateAt(time: number): Scene3dState;
     /**
      * Sample the 3d scene's state at a time.
      *
@@ -685,7 +685,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's state at a time.
      */
-    async stateAt(options: Scene3dStateOptions): Promise<Scene3dState>;
+    stateAt(options: Scene3dStateOptions): Scene3dState;
     /**
      * Sample the 3d scene's state at a time.
      *
@@ -693,7 +693,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's state at a time.
      */
-    async stateAt(...args: unknown[]): Promise<Scene3dState> {
+    stateAt(...args: unknown[]): Scene3dState {
         const options: Scene3dStateOptions =
             args.length === 1 && isScene3dStateOptions(args[0])
             ? args[0]
@@ -712,7 +712,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world color at a time.
      */
-    async worldColorAt(time: number): Promise<Color4>;
+    worldColorAt(time: number): Color4;
     /**
      * Sample the 3d scene's world color at a time.
      *
@@ -720,7 +720,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world color at a time.
      */
-    async worldColorAt(options: Scene3dStateOptions): Promise<Color4>;
+    worldColorAt(options: Scene3dStateOptions): Color4;
     /**
      * Sample the 3d scene's world color at a time.
      *
@@ -728,7 +728,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world color at a time.
      */
-    async worldColorAt(...args: unknown[]): Promise<Color4> {
+    worldColorAt(...args: unknown[]): Color4 {
         const options: Scene3dStateOptions =
             args.length === 1 && isScene3dStateOptions(args[0])
             ? args[0]
@@ -737,7 +737,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`worldColorAt: unsupported arguments`);
               })();
-        return (await new Scene3dAPI(this.configuration).worldColorAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldColorAt']>[0])).value;
+        return new Scene3dAPI(this.configuration).worldColorAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldColorAt']>[0]).value;
     }
 
     /**
@@ -747,7 +747,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world opacity at a time.
      */
-    async worldOpacityAt(time: number): Promise<number>;
+    worldOpacityAt(time: number): number;
     /**
      * Sample the 3d scene's world opacity at a time.
      *
@@ -755,7 +755,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world opacity at a time.
      */
-    async worldOpacityAt(options: Scene3dStateOptions): Promise<number>;
+    worldOpacityAt(options: Scene3dStateOptions): number;
     /**
      * Sample the 3d scene's world opacity at a time.
      *
@@ -763,7 +763,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world opacity at a time.
      */
-    async worldOpacityAt(...args: unknown[]): Promise<number> {
+    worldOpacityAt(...args: unknown[]): number {
         const options: Scene3dStateOptions =
             args.length === 1 && isScene3dStateOptions(args[0])
             ? args[0]
@@ -772,7 +772,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`worldOpacityAt: unsupported arguments`);
               })();
-        return (await new Scene3dAPI(this.configuration).worldOpacityAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldOpacityAt']>[0])).value;
+        return new Scene3dAPI(this.configuration).worldOpacityAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldOpacityAt']>[0]).value;
     }
 
     /**
@@ -782,7 +782,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world position at a time.
      */
-    async worldPositionAt(time: number): Promise<Vector3>;
+    worldPositionAt(time: number): Vector3;
     /**
      * Sample the 3d scene's world position at a time.
      *
@@ -790,7 +790,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world position at a time.
      */
-    async worldPositionAt(options: Scene3dStateOptions): Promise<Vector3>;
+    worldPositionAt(options: Scene3dStateOptions): Vector3;
     /**
      * Sample the 3d scene's world position at a time.
      *
@@ -798,7 +798,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world position at a time.
      */
-    async worldPositionAt(...args: unknown[]): Promise<Vector3> {
+    worldPositionAt(...args: unknown[]): Vector3 {
         const options: Scene3dStateOptions =
             args.length === 1 && isScene3dStateOptions(args[0])
             ? args[0]
@@ -807,7 +807,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`worldPositionAt: unsupported arguments`);
               })();
-        return (await new Scene3dAPI(this.configuration).worldPositionAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldPositionAt']>[0])).value;
+        return new Scene3dAPI(this.configuration).worldPositionAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldPositionAt']>[0]).value;
     }
 
     /**
@@ -817,7 +817,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world rotation at a time.
      */
-    async worldRotationAt(time: number): Promise<Vector3>;
+    worldRotationAt(time: number): Vector3;
     /**
      * Sample the 3d scene's world rotation at a time.
      *
@@ -825,7 +825,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world rotation at a time.
      */
-    async worldRotationAt(options: Scene3dStateOptions): Promise<Vector3>;
+    worldRotationAt(options: Scene3dStateOptions): Vector3;
     /**
      * Sample the 3d scene's world rotation at a time.
      *
@@ -833,7 +833,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world rotation at a time.
      */
-    async worldRotationAt(...args: unknown[]): Promise<Vector3> {
+    worldRotationAt(...args: unknown[]): Vector3 {
         const options: Scene3dStateOptions =
             args.length === 1 && isScene3dStateOptions(args[0])
             ? args[0]
@@ -842,7 +842,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`worldRotationAt: unsupported arguments`);
               })();
-        return (await new Scene3dAPI(this.configuration).worldRotationAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldRotationAt']>[0])).value;
+        return new Scene3dAPI(this.configuration).worldRotationAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldRotationAt']>[0]).value;
     }
 
     /**
@@ -852,7 +852,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world scale at a time.
      */
-    async worldScaleAt(time: number): Promise<Vector3>;
+    worldScaleAt(time: number): Vector3;
     /**
      * Sample the 3d scene's world scale at a time.
      *
@@ -860,7 +860,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world scale at a time.
      */
-    async worldScaleAt(options: Scene3dStateOptions): Promise<Vector3>;
+    worldScaleAt(options: Scene3dStateOptions): Vector3;
     /**
      * Sample the 3d scene's world scale at a time.
      *
@@ -868,7 +868,7 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
      *
      * @returns Sample the 3d scene's world scale at a time.
      */
-    async worldScaleAt(...args: unknown[]): Promise<Vector3> {
+    worldScaleAt(...args: unknown[]): Vector3 {
         const options: Scene3dStateOptions =
             args.length === 1 && isScene3dStateOptions(args[0])
             ? args[0]
@@ -877,6 +877,6 @@ export abstract class Scene3d extends StoryboardObjectScene3dBase implements Dis
             : (() => {
                   throw new TypeError(`worldScaleAt: unsupported arguments`);
               })();
-        return (await new Scene3dAPI(this.configuration).worldScaleAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldScaleAt']>[0])).value;
+        return new Scene3dAPI(this.configuration).worldScaleAt({ ...options, scene: this.value } as Parameters<Scene3dAPI['worldScaleAt']>[0]).value;
     }
 }

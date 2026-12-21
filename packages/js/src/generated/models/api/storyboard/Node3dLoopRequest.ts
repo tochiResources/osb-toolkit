@@ -41,8 +41,9 @@ export interface Node3dLoopRequest {
     startTime?: number;
 }
 
+
 /**
- * Check if a given object implements the Node3dLoopRequest interface.
+ * Type guard that checks whether `value` matches `Node3dLoopRequest`.
  */
 export function instanceOfNode3dLoopRequest(value: object): value is Node3dLoopRequest {
     return true;

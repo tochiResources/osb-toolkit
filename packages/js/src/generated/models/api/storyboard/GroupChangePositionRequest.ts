@@ -39,8 +39,9 @@ export interface GroupChangePositionRequest {
 
 
 
+
 /**
- * Check if a given object implements the GroupChangePositionRequest interface.
+ * Type guard that checks whether `value` matches `GroupChangePositionRequest`.
  */
 export function instanceOfGroupChangePositionRequest(value: object): value is GroupChangePositionRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

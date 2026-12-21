@@ -54,8 +54,9 @@ export interface ColorMixRequest {
 
 
 
+
 /**
- * Check if a given object implements the ColorMixRequest interface.
+ * Type guard that checks whether `value` matches `ColorMixRequest`.
  */
 export function instanceOfColorMixRequest(value: object): value is ColorMixRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

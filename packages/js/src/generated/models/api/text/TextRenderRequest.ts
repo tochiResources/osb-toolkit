@@ -41,8 +41,9 @@ export interface TextRenderRequest {
     text: string;
 }
 
+
 /**
- * Check if a given object implements the TextRenderRequest interface.
+ * Type guard that checks whether `value` matches `TextRenderRequest`.
  */
 export function instanceOfTextRenderRequest(value: object): value is TextRenderRequest {
     if (!('output' in value) || value['output'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface SpriteNameRequest {
     sprite: number;
 }
 
+
 /**
- * Check if a given object implements the SpriteNameRequest interface.
+ * Type guard that checks whether `value` matches `SpriteNameRequest`.
  */
 export function instanceOfSpriteNameRequest(value: object): value is SpriteNameRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

@@ -117,8 +117,9 @@ export interface AeCompositionRow {
     workAreaStartMs?: number | null;
 }
 
+
 /**
- * Check if a given object implements the AeCompositionRow interface.
+ * Type guard that checks whether `value` matches `AeCompositionRow`.
  */
 export function instanceOfAeCompositionRow(value: object): value is AeCompositionRow {
     return true;

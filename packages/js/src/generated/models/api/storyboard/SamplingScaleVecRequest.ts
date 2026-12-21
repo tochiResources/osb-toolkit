@@ -94,8 +94,9 @@ export interface SamplingScaleVecRequest {
 
 
 
+
 /**
- * Check if a given object implements the SamplingScaleVecRequest interface.
+ * Type guard that checks whether `value` matches `SamplingScaleVecRequest`.
  */
 export function instanceOfSamplingScaleVecRequest(value: object): value is SamplingScaleVecRequest {
     return true;

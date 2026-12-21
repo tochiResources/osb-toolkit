@@ -44,8 +44,9 @@ export interface Scene {
     scene3d?: Scene3d | null;
 }
 
+
 /**
- * Check if a given object implements the Scene interface.
+ * Type guard that checks whether `value` matches `Scene`.
  */
 export function instanceOfScene(value: object): value is Scene {
     return true;

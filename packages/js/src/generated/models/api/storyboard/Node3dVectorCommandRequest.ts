@@ -67,8 +67,9 @@ export interface Node3dVectorCommandRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the Node3dVectorCommandRequest interface.
+ * Type guard that checks whether `value` matches `Node3dVectorCommandRequest`.
  */
 export function instanceOfNode3dVectorCommandRequest(value: object): value is Node3dVectorCommandRequest {
     if (!('start' in value) || value['start'] === undefined) return false;

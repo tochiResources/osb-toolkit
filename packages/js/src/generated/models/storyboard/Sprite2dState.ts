@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Node2dState } from './Node2dState';
 import { mapValues } from '../../runtime';
+import type { Node2dState as ParentModel } from './Node2dState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -55,7 +55,7 @@ import {
  * @export
  * @interface Sprite2dState
  */
-export interface Sprite2dState extends Node2dState {
+export interface Sprite2dState extends ParentModel {
     /**
      * Whether the sprite composites additively.
      */
@@ -76,8 +76,9 @@ export interface Sprite2dState extends Node2dState {
 
 
 
+
 /**
- * Check if a given object implements the Sprite2dState interface.
+ * Type guard that checks whether `value` matches `Sprite2dState`.
  */
 export function instanceOfSprite2dState(value: object): value is Sprite2dState {
     return true;

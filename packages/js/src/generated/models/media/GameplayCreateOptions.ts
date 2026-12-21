@@ -61,8 +61,9 @@ export interface GameplayCreateOptions {
     skinPath?: string | null;
 }
 
+
 /**
- * Check if a given object implements the GameplayCreateOptions interface.
+ * Type guard that checks whether `value` matches `GameplayCreateOptions`.
  */
 export function instanceOfGameplayCreateOptions(value: object): value is GameplayCreateOptions {
     return true;

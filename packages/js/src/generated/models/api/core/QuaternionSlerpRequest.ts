@@ -41,8 +41,9 @@ export interface QuaternionSlerpRequest {
     t: number;
 }
 
+
 /**
- * Check if a given object implements the QuaternionSlerpRequest interface.
+ * Type guard that checks whether `value` matches `QuaternionSlerpRequest`.
  */
 export function instanceOfQuaternionSlerpRequest(value: object): value is QuaternionSlerpRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

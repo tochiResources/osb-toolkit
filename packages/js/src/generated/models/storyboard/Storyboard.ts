@@ -33,8 +33,9 @@ export interface Storyboard {
     layers: Array<StoryboardLayer>;
 }
 
+
 /**
- * Check if a given object implements the Storyboard interface.
+ * Type guard that checks whether `value` matches `Storyboard`.
  */
 export function instanceOfStoryboard(value: object): value is Storyboard {
     if (!('layers' in value) || value['layers'] === undefined) return false;

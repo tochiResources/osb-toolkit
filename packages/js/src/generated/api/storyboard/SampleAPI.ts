@@ -59,289 +59,145 @@ import {
     StringResultToJSON,
 } from '../../models/api/core/StringResult';
 
-export interface ApiSampleAPIConfigureRequest {
-    /**
-     * 
-     */
-    sampleConfigureRequest: SampleConfigureRequest;
-}
-
-export interface ApiSampleAPICreateRequest {
-    /**
-     * 
-     */
-    createSampleRequest: CreateSampleRequest;
-}
-
-export interface ApiSampleAPIInfoRequest {
-    /**
-     * 
-     */
-    sampleHandleRequest: SampleHandleRequest;
-}
-
-export interface ApiSampleAPISetExcludeRequest {
-    /**
-     * 
-     */
-    sampleExcludeRequest: SampleExcludeRequest;
-}
-
-export interface ApiSampleAPIWriteOsbRequest {
-    /**
-     * 
-     */
-    sampleWriteOsbRequest: SampleWriteOsbRequest;
-}
-
 /**
  * 
  */
-export class SampleAPI extends runtime.BaseAPI {
+export class SampleAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for configure without sending the request
+     * Set the sample\'s static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.
+     * @summary Set the sample\'s static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.
+     * @param sampleConfigureRequest 
      */
-    protected async _configureRequestOpts(requestParameters: ApiSampleAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sampleConfigureRequest'] == null) {
+    configure(
+        sampleConfigureRequest: SampleConfigureRequest
+    ): SampleInfo {
+        if (sampleConfigureRequest == null) {
             throw new runtime.RequiredError(
                 'sampleConfigureRequest',
                 'Required parameter "sampleConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sample.configure`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sampleConfigureRequest: sampleConfigureRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sample.configure`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SampleConfigureRequestToJSON(requestParameters['sampleConfigureRequest']),
-        };
+        });
+        return SampleInfoFromJSON(response.json());
     }
 
     /**
-     * Set the sample\'s static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.
-     * Set the sample\'s static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.
+     * Create a sound sample on a target layer and return its handle.
+     * @summary Create a sound sample on a target layer and return its handle.
+     * @param createSampleRequest 
      */
-    protected async _configureRaw(requestParameters: ApiSampleAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleInfo>> {
-        const requestOptions = await this._configureRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SampleInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the sample\'s static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.
-     * Set the sample\'s static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.
-     */
-    async configure(sampleConfigureRequest: SampleConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleInfo> {
-        const response = await this._configureRaw({ sampleConfigureRequest: sampleConfigureRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for create without sending the request
-     */
-    protected async _createRequestOpts(requestParameters: ApiSampleAPICreateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['createSampleRequest'] == null) {
+    create(
+        createSampleRequest: CreateSampleRequest
+    ): SampleHandle {
+        if (createSampleRequest == null) {
             throw new runtime.RequiredError(
                 'createSampleRequest',
                 'Required parameter "createSampleRequest" was null or undefined when calling create().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sample.create`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { createSampleRequest: createSampleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sample.create`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: CreateSampleRequestToJSON(requestParameters['createSampleRequest']),
-        };
+        });
+        return SampleHandleFromJSON(response.json());
     }
 
     /**
-     * Create a sound sample on a target layer and return its handle.
-     * Create a sound sample on a target layer and return its handle.
+     * Return a sample\'s path, time, volume and exclusion state.
+     * @summary Return a sample\'s path, time, volume and exclusion state.
+     * @param sampleHandleRequest 
      */
-    protected async _createRaw(requestParameters: ApiSampleAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleHandle>> {
-        const requestOptions = await this._createRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SampleHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a sound sample on a target layer and return its handle.
-     * Create a sound sample on a target layer and return its handle.
-     */
-    async create(createSampleRequest: CreateSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleHandle> {
-        const response = await this._createRaw({ createSampleRequest: createSampleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for info without sending the request
-     */
-    protected async _infoRequestOpts(requestParameters: ApiSampleAPIInfoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sampleHandleRequest'] == null) {
+    info(
+        sampleHandleRequest: SampleHandleRequest
+    ): SampleInfo {
+        if (sampleHandleRequest == null) {
             throw new runtime.RequiredError(
                 'sampleHandleRequest',
                 'Required parameter "sampleHandleRequest" was null or undefined when calling info().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sample.info`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sampleHandleRequest: sampleHandleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sample.info`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SampleHandleRequestToJSON(requestParameters['sampleHandleRequest']),
-        };
+        });
+        return SampleInfoFromJSON(response.json());
     }
 
     /**
-     * Return a sample\'s path, time, volume and exclusion state.
-     * Return a sample\'s path, time, volume and exclusion state.
+     * Set whether a sample is excluded from storyboard output.
+     * @summary Set whether a sample is excluded from storyboard output.
+     * @param sampleExcludeRequest 
      */
-    protected async _infoRaw(requestParameters: ApiSampleAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleInfo>> {
-        const requestOptions = await this._infoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SampleInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return a sample\'s path, time, volume and exclusion state.
-     * Return a sample\'s path, time, volume and exclusion state.
-     */
-    async info(sampleHandleRequest: SampleHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleInfo> {
-        const response = await this._infoRaw({ sampleHandleRequest: sampleHandleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setExclude without sending the request
-     */
-    protected async _setExcludeRequestOpts(requestParameters: ApiSampleAPISetExcludeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sampleExcludeRequest'] == null) {
+    setExclude(
+        sampleExcludeRequest: SampleExcludeRequest
+    ): OkResult {
+        if (sampleExcludeRequest == null) {
             throw new runtime.RequiredError(
                 'sampleExcludeRequest',
                 'Required parameter "sampleExcludeRequest" was null or undefined when calling setExclude().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sample.setExclude`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sampleExcludeRequest: sampleExcludeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sample.setExclude`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SampleExcludeRequestToJSON(requestParameters['sampleExcludeRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Set whether a sample is excluded from storyboard output.
-     * Set whether a sample is excluded from storyboard output.
+     * Write a sample as its .osb line with optional export settings.
+     * @summary Write a sample as its .osb line with optional export settings.
+     * @param sampleWriteOsbRequest 
      */
-    protected async _setExcludeRaw(requestParameters: ApiSampleAPISetExcludeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._setExcludeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Set whether a sample is excluded from storyboard output.
-     * Set whether a sample is excluded from storyboard output.
-     */
-    async setExclude(sampleExcludeRequest: SampleExcludeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._setExcludeRaw({ sampleExcludeRequest: sampleExcludeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeOsb without sending the request
-     */
-    protected async _writeOsbRequestOpts(requestParameters: ApiSampleAPIWriteOsbRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sampleWriteOsbRequest'] == null) {
+    writeOsb(
+        sampleWriteOsbRequest: SampleWriteOsbRequest
+    ): StringResult {
+        if (sampleWriteOsbRequest == null) {
             throw new runtime.RequiredError(
                 'sampleWriteOsbRequest',
                 'Required parameter "sampleWriteOsbRequest" was null or undefined when calling writeOsb().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sample.writeOsb`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sampleWriteOsbRequest: sampleWriteOsbRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sample.writeOsb`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SampleWriteOsbRequestToJSON(requestParameters['sampleWriteOsbRequest']),
-        };
-    }
-
-    /**
-     * Write a sample as its .osb line with optional export settings.
-     * Write a sample as its .osb line with optional export settings.
-     */
-    protected async _writeOsbRaw(requestParameters: ApiSampleAPIWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._writeOsbRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write a sample as its .osb line with optional export settings.
-     * Write a sample as its .osb line with optional export settings.
-     */
-    async writeOsb(sampleWriteOsbRequest: SampleWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._writeOsbRaw({ sampleWriteOsbRequest: sampleWriteOsbRequest }, initOverrides);
-        return await response.value();
+        });
+        return StringResultFromJSON(response.json());
     }
 
 }

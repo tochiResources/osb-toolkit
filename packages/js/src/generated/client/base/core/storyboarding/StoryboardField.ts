@@ -67,7 +67,7 @@ export abstract class StoryboardField {
      *
      * @returns The compact storyboard bounds
      */
-    static async getBoundsCompact(): Promise<Box2> {
+    static getBoundsCompact(): Box2 {
         return new StoryboardFieldAPI(this.configuration).getBoundsCompact();
     }
 
@@ -76,7 +76,7 @@ export abstract class StoryboardField {
      *
      * @returns The widescreen storyboard bounds
      */
-    static async getBoundsWidescreen(): Promise<Box2> {
+    static getBoundsWidescreen(): Box2 {
         return new StoryboardFieldAPI(this.configuration).getBoundsWidescreen();
     }
 
@@ -85,7 +85,7 @@ export abstract class StoryboardField {
      *
      * @returns The compact storyboard size (640x480)
      */
-    static async getSizeCompact(): Promise<Vector2> {
+    static getSizeCompact(): Vector2 {
         return new StoryboardFieldAPI(this.configuration).getSizeCompact();
     }
 
@@ -94,7 +94,7 @@ export abstract class StoryboardField {
      *
      * @returns The widescreen storyboard size (854x480)
      */
-    static async getSizeWidescreen(): Promise<Vector2> {
+    static getSizeWidescreen(): Vector2 {
         return new StoryboardFieldAPI(this.configuration).getSizeWidescreen();
     }
 }

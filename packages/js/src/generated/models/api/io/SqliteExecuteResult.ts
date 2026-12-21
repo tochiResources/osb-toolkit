@@ -29,8 +29,9 @@ export interface SqliteExecuteResult {
     lastInsertRowid: number;
 }
 
+
 /**
- * Check if a given object implements the SqliteExecuteResult interface.
+ * Type guard that checks whether `value` matches `SqliteExecuteResult`.
  */
 export function instanceOfSqliteExecuteResult(value: object): value is SqliteExecuteResult {
     if (!('changes' in value) || value['changes'] === undefined) return false;

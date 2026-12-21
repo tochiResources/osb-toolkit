@@ -37,8 +37,9 @@ export interface TimelineContextCreateRequest {
     startTime?: number | null;
 }
 
+
 /**
- * Check if a given object implements the TimelineContextCreateRequest interface.
+ * Type guard that checks whether `value` matches `TimelineContextCreateRequest`.
  */
 export function instanceOfTimelineContextCreateRequest(value: object): value is TimelineContextCreateRequest {
     return true;

@@ -29,7 +29,7 @@ export abstract class Loop {
      *
      * @returns The detected loop period, if any
      */
-    static async detect(samples: LoopSample[], minPeriod: number, maxPeriod: number, tolerance: number): Promise<LoopDetectResult>;
+    static detect(samples: LoopSample[], minPeriod: number, maxPeriod: number, tolerance: number): LoopDetectResult;
     /**
      * Detect a repeating loop period in a channel or sample sequence.
      *
@@ -37,7 +37,7 @@ export abstract class Loop {
      *
      * @returns The detected loop period, if any
      */
-    static async detect(options: LoopDetectOptions): Promise<LoopDetectResult>;
+    static detect(options: LoopDetectOptions): LoopDetectResult;
     /**
      * Detect a repeating loop period in a channel or sample sequence.
      *
@@ -45,7 +45,7 @@ export abstract class Loop {
      *
      * @returns The detected loop period, if any
      */
-    static async detect(...args: unknown[]): Promise<LoopDetectResult> {
+    static detect(...args: unknown[]): LoopDetectResult {
         const options: LoopDetectOptions =
             args.length === 1 && isLoopDetectOptions(args[0])
             ? args[0]

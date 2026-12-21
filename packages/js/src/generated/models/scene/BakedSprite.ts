@@ -57,8 +57,9 @@ export interface BakedSprite {
     zDepth: number;
 }
 
+
 /**
- * Check if a given object implements the BakedSprite interface.
+ * Type guard that checks whether `value` matches `BakedSprite`.
  */
 export function instanceOfBakedSprite(value: object): value is BakedSprite {
     if (!('additive' in value) || value['additive'] === undefined) return false;

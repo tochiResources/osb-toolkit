@@ -94,1129 +94,550 @@ import {
     Vector2ResultToJSON,
 } from '../../models/api/core/Vector2Result';
 
-export interface ApiSprite2dAPIAdditiveRequest {
-    /**
-     * 
-     */
-    object2dAdditiveRequest: Object2dAdditiveRequest;
-}
-
-export interface ApiSprite2dAPIAdditiveAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIAnchorAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIColorAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIConfigureRequest {
-    /**
-     * 
-     */
-    sprite2dConfigureRequest: Sprite2dConfigureRequest;
-}
-
-export interface ApiSprite2dAPIDofAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIInfoRequest {
-    /**
-     * 
-     */
-    object2dRequest: Object2dRequest;
-}
-
-export interface ApiSprite2dAPILodAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIOpacityAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIPositionAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIRotationAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIScaleAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIStateAtRequest {
-    /**
-     * 
-     */
-    object2dStateRequest: Object2dStateRequest;
-}
-
-export interface ApiSprite2dAPITexturePathAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIWorldColorAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIWorldOpacityAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIWorldPositionAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIWorldRotationAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIWorldScaleAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiSprite2dAPIWriteOsbRequest {
-    /**
-     * 
-     */
-    object2dWriteOsbRequest: Object2dWriteOsbRequest;
-}
-
 /**
  * 
  */
-export class Sprite2dAPI extends runtime.BaseAPI {
+export class Sprite2dAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for additive without sending the request
+     * Apply an additive-blend command to the 2d sprite.
+     * @summary Apply an additive-blend command to the 2d sprite.
+     * @param object2dAdditiveRequest 
      */
-    protected async _additiveRequestOpts(requestParameters: ApiSprite2dAPIAdditiveRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dAdditiveRequest'] == null) {
+    additive(
+        object2dAdditiveRequest: Object2dAdditiveRequest
+    ): OkResult {
+        if (object2dAdditiveRequest == null) {
             throw new runtime.RequiredError(
                 'object2dAdditiveRequest',
                 'Required parameter "object2dAdditiveRequest" was null or undefined when calling additive().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.additive`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dAdditiveRequest: object2dAdditiveRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.additive`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dAdditiveRequestToJSON(requestParameters['object2dAdditiveRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Apply an additive-blend command to the 2d sprite.
-     * Apply an additive-blend command to the 2d sprite.
+     * Return whether the 2d sprite is additive at a time.
+     * @summary Return whether the 2d sprite is additive at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _additiveRaw(requestParameters: ApiSprite2dAPIAdditiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._additiveRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     * Apply an additive-blend command to the 2d sprite.
-     */
-    async additive(object2dAdditiveRequest: Object2dAdditiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._additiveRaw({ object2dAdditiveRequest: object2dAdditiveRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for additiveAt without sending the request
-     */
-    protected async _additiveAtRequestOpts(requestParameters: ApiSprite2dAPIAdditiveAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    additiveAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): BoolResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling additiveAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.additiveAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.additiveAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Return whether the 2d sprite is additive at a time.
-     * Return whether the 2d sprite is additive at a time.
+     * Sample the 2d sprite\'s local anchor at a time.
+     * @summary Sample the 2d sprite\'s local anchor at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _additiveAtRaw(requestParameters: ApiSprite2dAPIAdditiveAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._additiveAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return whether the 2d sprite is additive at a time.
-     * Return whether the 2d sprite is additive at a time.
-     */
-    async additiveAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._additiveAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for anchorAt without sending the request
-     */
-    protected async _anchorAtRequestOpts(requestParameters: ApiSprite2dAPIAnchorAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    anchorAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): Vector2Result {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling anchorAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.anchorAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.anchorAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d sprite\'s local anchor at a time.
-     * Sample the 2d sprite\'s local anchor at a time.
+     * Sample the 2d sprite\'s color at a time.
+     * @summary Sample the 2d sprite\'s color at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _anchorAtRaw(requestParameters: ApiSprite2dAPIAnchorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._anchorAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d sprite\'s local anchor at a time.
-     * Sample the 2d sprite\'s local anchor at a time.
-     */
-    async anchorAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._anchorAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for colorAt without sending the request
-     */
-    protected async _colorAtRequestOpts(requestParameters: ApiSprite2dAPIColorAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    colorAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): ColorResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling colorAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.colorAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.colorAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d sprite\'s color at a time.
-     * Sample the 2d sprite\'s color at a time.
+     * Set the 2d sprite\'s static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * @summary Set the 2d sprite\'s static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * @param sprite2dConfigureRequest 
      */
-    protected async _colorAtRaw(requestParameters: ApiSprite2dAPIColorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._colorAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d sprite\'s color at a time.
-     * Sample the 2d sprite\'s color at a time.
-     */
-    async colorAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._colorAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configure without sending the request
-     */
-    protected async _configureRequestOpts(requestParameters: ApiSprite2dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sprite2dConfigureRequest'] == null) {
+    configure(
+        sprite2dConfigureRequest: Sprite2dConfigureRequest
+    ): Sprite2dInfo {
+        if (sprite2dConfigureRequest == null) {
             throw new runtime.RequiredError(
                 'sprite2dConfigureRequest',
                 'Required parameter "sprite2dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.configure`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sprite2dConfigureRequest: sprite2dConfigureRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.configure`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Sprite2dConfigureRequestToJSON(requestParameters['sprite2dConfigureRequest']),
-        };
+        });
+        return Sprite2dInfoFromJSON(response.json());
     }
 
     /**
-     * Set the 2d sprite\'s static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     * Set the 2d sprite\'s static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * Return the 2d sprite\'s depth-of-field fallback information at a time.
+     * @summary Return the 2d sprite\'s depth-of-field fallback information at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _configureRaw(requestParameters: ApiSprite2dAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Sprite2dInfo>> {
-        const requestOptions = await this._configureRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Sprite2dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the 2d sprite\'s static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     * Set the 2d sprite\'s static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     */
-    async configure(sprite2dConfigureRequest: Sprite2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Sprite2dInfo> {
-        const response = await this._configureRaw({ sprite2dConfigureRequest: sprite2dConfigureRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for dofAt without sending the request
-     */
-    protected async _dofAtRequestOpts(requestParameters: ApiSprite2dAPIDofAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    dofAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): DOFSpriteInfo {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling dofAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.dofAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.dofAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return DOFSpriteInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 2d sprite\'s depth-of-field fallback information at a time.
-     * Return the 2d sprite\'s depth-of-field fallback information at a time.
+     * Return the 2d sprite\'s identity, transform, texture and fallback information.
+     * @summary Return the 2d sprite\'s identity, transform, texture and fallback information.
+     * @param object2dRequest 
      */
-    protected async _dofAtRaw(requestParameters: ApiSprite2dAPIDofAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DOFSpriteInfo>> {
-        const requestOptions = await this._dofAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => DOFSpriteInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 2d sprite\'s depth-of-field fallback information at a time.
-     * Return the 2d sprite\'s depth-of-field fallback information at a time.
-     */
-    async dofAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DOFSpriteInfo> {
-        const response = await this._dofAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for info without sending the request
-     */
-    protected async _infoRequestOpts(requestParameters: ApiSprite2dAPIInfoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dRequest'] == null) {
+    info(
+        object2dRequest: Object2dRequest
+    ): Sprite2dInfo {
+        if (object2dRequest == null) {
             throw new runtime.RequiredError(
                 'object2dRequest',
                 'Required parameter "object2dRequest" was null or undefined when calling info().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.info`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dRequest: object2dRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.info`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dRequestToJSON(requestParameters['object2dRequest']),
-        };
+        });
+        return Sprite2dInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 2d sprite\'s identity, transform, texture and fallback information.
-     * Return the 2d sprite\'s identity, transform, texture and fallback information.
+     * Return the 2d sprite\'s level-of-detail fallback information at a time.
+     * @summary Return the 2d sprite\'s level-of-detail fallback information at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _infoRaw(requestParameters: ApiSprite2dAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Sprite2dInfo>> {
-        const requestOptions = await this._infoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Sprite2dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 2d sprite\'s identity, transform, texture and fallback information.
-     * Return the 2d sprite\'s identity, transform, texture and fallback information.
-     */
-    async info(object2dRequest: Object2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Sprite2dInfo> {
-        const response = await this._infoRaw({ object2dRequest: object2dRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for lodAt without sending the request
-     */
-    protected async _lodAtRequestOpts(requestParameters: ApiSprite2dAPILodAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    lodAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): LODSpriteInfo {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling lodAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.lodAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.lodAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return LODSpriteInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 2d sprite\'s level-of-detail fallback information at a time.
-     * Return the 2d sprite\'s level-of-detail fallback information at a time.
+     * Sample the 2d sprite\'s opacity at a time.
+     * @summary Sample the 2d sprite\'s opacity at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _lodAtRaw(requestParameters: ApiSprite2dAPILodAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LODSpriteInfo>> {
-        const requestOptions = await this._lodAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LODSpriteInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 2d sprite\'s level-of-detail fallback information at a time.
-     * Return the 2d sprite\'s level-of-detail fallback information at a time.
-     */
-    async lodAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LODSpriteInfo> {
-        const response = await this._lodAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for opacityAt without sending the request
-     */
-    protected async _opacityAtRequestOpts(requestParameters: ApiSprite2dAPIOpacityAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    opacityAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): ScalarResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling opacityAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.opacityAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.opacityAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d sprite\'s opacity at a time.
-     * Sample the 2d sprite\'s opacity at a time.
+     * Sample the 2d sprite\'s local position at a time.
+     * @summary Sample the 2d sprite\'s local position at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _opacityAtRaw(requestParameters: ApiSprite2dAPIOpacityAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._opacityAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d sprite\'s opacity at a time.
-     * Sample the 2d sprite\'s opacity at a time.
-     */
-    async opacityAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._opacityAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for positionAt without sending the request
-     */
-    protected async _positionAtRequestOpts(requestParameters: ApiSprite2dAPIPositionAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    positionAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): Vector2Result {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling positionAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.positionAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.positionAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d sprite\'s local position at a time.
-     * Sample the 2d sprite\'s local position at a time.
+     * Sample the 2d sprite\'s local rotation at a time.
+     * @summary Sample the 2d sprite\'s local rotation at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _positionAtRaw(requestParameters: ApiSprite2dAPIPositionAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._positionAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d sprite\'s local position at a time.
-     * Sample the 2d sprite\'s local position at a time.
-     */
-    async positionAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._positionAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationAt without sending the request
-     */
-    protected async _rotationAtRequestOpts(requestParameters: ApiSprite2dAPIRotationAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    rotationAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): ScalarResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling rotationAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.rotationAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.rotationAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d sprite\'s local rotation at a time.
-     * Sample the 2d sprite\'s local rotation at a time.
+     * Sample the 2d sprite\'s local scale at a time.
+     * @summary Sample the 2d sprite\'s local scale at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _rotationAtRaw(requestParameters: ApiSprite2dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._rotationAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d sprite\'s local rotation at a time.
-     * Sample the 2d sprite\'s local rotation at a time.
-     */
-    async rotationAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._rotationAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scaleAt without sending the request
-     */
-    protected async _scaleAtRequestOpts(requestParameters: ApiSprite2dAPIScaleAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    scaleAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): Vector2Result {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling scaleAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.scaleAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.scaleAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d sprite\'s local scale at a time.
-     * Sample the 2d sprite\'s local scale at a time.
+     * Sample the 2d sprite\'s full state including texture, additive, animation DOF and LOD at a time.
+     * @summary Sample the 2d sprite\'s full state including texture, additive, animation DOF and LOD at a time.
+     * @param object2dStateRequest 
      */
-    protected async _scaleAtRaw(requestParameters: ApiSprite2dAPIScaleAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._scaleAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d sprite\'s local scale at a time.
-     * Sample the 2d sprite\'s local scale at a time.
-     */
-    async scaleAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._scaleAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for stateAt without sending the request
-     */
-    protected async _stateAtRequestOpts(requestParameters: ApiSprite2dAPIStateAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dStateRequest'] == null) {
+    stateAt(
+        object2dStateRequest: Object2dStateRequest
+    ): Sprite2dState {
+        if (object2dStateRequest == null) {
             throw new runtime.RequiredError(
                 'object2dStateRequest',
                 'Required parameter "object2dStateRequest" was null or undefined when calling stateAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.stateAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dStateRequest: object2dStateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.stateAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dStateRequestToJSON(requestParameters['object2dStateRequest']),
-        };
+        });
+        return Sprite2dStateFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d sprite\'s full state including texture, additive, animation DOF and LOD at a time.
-     * Sample the 2d sprite\'s full state including texture, additive, animation DOF and LOD at a time.
+     * Return the 2d sprite\'s active texture path at a time.
+     * @summary Return the 2d sprite\'s active texture path at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _stateAtRaw(requestParameters: ApiSprite2dAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Sprite2dState>> {
-        const requestOptions = await this._stateAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Sprite2dStateFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d sprite\'s full state including texture, additive, animation DOF and LOD at a time.
-     * Sample the 2d sprite\'s full state including texture, additive, animation DOF and LOD at a time.
-     */
-    async stateAt(object2dStateRequest: Object2dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Sprite2dState> {
-        const response = await this._stateAtRaw({ object2dStateRequest: object2dStateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for texturePathAt without sending the request
-     */
-    protected async _texturePathAtRequestOpts(requestParameters: ApiSprite2dAPITexturePathAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    texturePathAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): StringResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling texturePathAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.texturePathAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.texturePathAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Return the 2d sprite\'s active texture path at a time.
-     * Return the 2d sprite\'s active texture path at a time.
+     * Sample the 2d sprite\'s world color at a time.
+     * @summary Sample the 2d sprite\'s world color at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _texturePathAtRaw(requestParameters: ApiSprite2dAPITexturePathAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._texturePathAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 2d sprite\'s active texture path at a time.
-     * Return the 2d sprite\'s active texture path at a time.
-     */
-    async texturePathAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._texturePathAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for worldColorAt without sending the request
-     */
-    protected async _worldColorAtRequestOpts(requestParameters: ApiSprite2dAPIWorldColorAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    worldColorAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): ColorResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling worldColorAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.worldColorAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.worldColorAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d sprite\'s world color at a time.
-     * Sample the 2d sprite\'s world color at a time.
+     * Sample the 2d sprite\'s world opacity at a time.
+     * @summary Sample the 2d sprite\'s world opacity at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _worldColorAtRaw(requestParameters: ApiSprite2dAPIWorldColorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._worldColorAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d sprite\'s world color at a time.
-     * Sample the 2d sprite\'s world color at a time.
-     */
-    async worldColorAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._worldColorAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for worldOpacityAt without sending the request
-     */
-    protected async _worldOpacityAtRequestOpts(requestParameters: ApiSprite2dAPIWorldOpacityAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    worldOpacityAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): ScalarResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling worldOpacityAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.worldOpacityAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.worldOpacityAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d sprite\'s world opacity at a time.
-     * Sample the 2d sprite\'s world opacity at a time.
+     * Sample the 2d sprite\'s world position at a time.
+     * @summary Sample the 2d sprite\'s world position at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _worldOpacityAtRaw(requestParameters: ApiSprite2dAPIWorldOpacityAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._worldOpacityAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d sprite\'s world opacity at a time.
-     * Sample the 2d sprite\'s world opacity at a time.
-     */
-    async worldOpacityAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._worldOpacityAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for worldPositionAt without sending the request
-     */
-    protected async _worldPositionAtRequestOpts(requestParameters: ApiSprite2dAPIWorldPositionAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    worldPositionAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): Vector2Result {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling worldPositionAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.worldPositionAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.worldPositionAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d sprite\'s world position at a time.
-     * Sample the 2d sprite\'s world position at a time.
+     * Sample the 2d sprite\'s world rotation at a time.
+     * @summary Sample the 2d sprite\'s world rotation at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _worldPositionAtRaw(requestParameters: ApiSprite2dAPIWorldPositionAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._worldPositionAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d sprite\'s world position at a time.
-     * Sample the 2d sprite\'s world position at a time.
-     */
-    async worldPositionAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._worldPositionAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for worldRotationAt without sending the request
-     */
-    protected async _worldRotationAtRequestOpts(requestParameters: ApiSprite2dAPIWorldRotationAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    worldRotationAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): ScalarResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling worldRotationAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.worldRotationAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.worldRotationAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d sprite\'s world rotation at a time.
-     * Sample the 2d sprite\'s world rotation at a time.
+     * Sample the 2d sprite\'s world scale at a time.
+     * @summary Sample the 2d sprite\'s world scale at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _worldRotationAtRaw(requestParameters: ApiSprite2dAPIWorldRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._worldRotationAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d sprite\'s world rotation at a time.
-     * Sample the 2d sprite\'s world rotation at a time.
-     */
-    async worldRotationAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._worldRotationAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for worldScaleAt without sending the request
-     */
-    protected async _worldScaleAtRequestOpts(requestParameters: ApiSprite2dAPIWorldScaleAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    worldScaleAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): Vector2Result {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling worldScaleAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.worldScaleAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.worldScaleAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d sprite\'s world scale at a time.
-     * Sample the 2d sprite\'s world scale at a time.
+     * Write the 2d sprite as .osb text.
+     * @summary Write the 2d sprite as .osb text.
+     * @param object2dWriteOsbRequest 
      */
-    protected async _worldScaleAtRaw(requestParameters: ApiSprite2dAPIWorldScaleAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._worldScaleAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d sprite\'s world scale at a time.
-     * Sample the 2d sprite\'s world scale at a time.
-     */
-    async worldScaleAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._worldScaleAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeOsb without sending the request
-     */
-    protected async _writeOsbRequestOpts(requestParameters: ApiSprite2dAPIWriteOsbRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dWriteOsbRequest'] == null) {
+    writeOsb(
+        object2dWriteOsbRequest: Object2dWriteOsbRequest
+    ): StringResult {
+        if (object2dWriteOsbRequest == null) {
             throw new runtime.RequiredError(
                 'object2dWriteOsbRequest',
                 'Required parameter "object2dWriteOsbRequest" was null or undefined when calling writeOsb().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Sprite2d.writeOsb`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dWriteOsbRequest: object2dWriteOsbRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Sprite2d.writeOsb`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dWriteOsbRequestToJSON(requestParameters['object2dWriteOsbRequest']),
-        };
-    }
-
-    /**
-     * Write the 2d sprite as .osb text.
-     * Write the 2d sprite as .osb text.
-     */
-    protected async _writeOsbRaw(requestParameters: ApiSprite2dAPIWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._writeOsbRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write the 2d sprite as .osb text.
-     * Write the 2d sprite as .osb text.
-     */
-    async writeOsb(object2dWriteOsbRequest: Object2dWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._writeOsbRaw({ object2dWriteOsbRequest: object2dWriteOsbRequest }, initOverrides);
-        return await response.value();
+        });
+        return StringResultFromJSON(response.json());
     }
 
 }

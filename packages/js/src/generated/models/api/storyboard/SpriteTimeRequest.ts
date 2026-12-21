@@ -33,8 +33,9 @@ export interface SpriteTimeRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the SpriteTimeRequest interface.
+ * Type guard that checks whether `value` matches `SpriteTimeRequest`.
  */
 export function instanceOfSpriteTimeRequest(value: object): value is SpriteTimeRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

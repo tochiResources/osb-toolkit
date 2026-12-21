@@ -63,6 +63,7 @@ import {
  */
 export type SpriteOrientation = SpriteOrientationAutoFlip | SpriteOrientationBillboard | SpriteOrientationFree | SpriteOrientationHybrid | SpriteOrientationLegacy | SpriteOrientationMesh;
 
+
 /**
  * Decodes JSON data into `SpriteOrientation`.
  */

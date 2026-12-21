@@ -73,8 +73,9 @@ export interface KeyframeRepeatKeyframesRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeRepeatKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeRepeatKeyframesRequest`.
  */
 export function instanceOfKeyframeRepeatKeyframesRequest(value: object): value is KeyframeRepeatKeyframesRequest {
     return true;

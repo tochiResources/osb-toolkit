@@ -54,8 +54,9 @@ export interface CommandSelectCommandsRequest {
 
 
 
+
 /**
- * Check if a given object implements the CommandSelectCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandSelectCommandsRequest`.
  */
 export function instanceOfCommandSelectCommandsRequest(value: object): value is CommandSelectCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

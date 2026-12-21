@@ -45,8 +45,9 @@ export interface CommandRandomizeCommandsRequest {
     seed?: number | null;
 }
 
+
 /**
- * Check if a given object implements the CommandRandomizeCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandRandomizeCommandsRequest`.
  */
 export function instanceOfCommandRandomizeCommandsRequest(value: object): value is CommandRandomizeCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

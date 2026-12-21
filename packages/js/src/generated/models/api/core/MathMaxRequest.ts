@@ -29,8 +29,9 @@ export interface MathMaxRequest {
     b: number;
 }
 
+
 /**
- * Check if a given object implements the MathMaxRequest interface.
+ * Type guard that checks whether `value` matches `MathMaxRequest`.
  */
 export function instanceOfMathMaxRequest(value: object): value is MathMaxRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

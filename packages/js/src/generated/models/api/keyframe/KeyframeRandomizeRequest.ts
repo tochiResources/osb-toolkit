@@ -84,8 +84,9 @@ export interface KeyframeRandomizeRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeRandomizeRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeRandomizeRequest`.
  */
 export function instanceOfKeyframeRandomizeRequest(value: object): value is KeyframeRandomizeRequest {
     return true;

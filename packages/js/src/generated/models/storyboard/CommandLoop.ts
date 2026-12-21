@@ -42,8 +42,9 @@ export interface CommandLoop {
     startTime?: number | null;
 }
 
+
 /**
- * Check if a given object implements the CommandLoop interface.
+ * Type guard that checks whether `value` matches `CommandLoop`.
  */
 export function instanceOfCommandLoop(value: object): value is CommandLoop {
     if (!('count' in value) || value['count'] === undefined) return false;

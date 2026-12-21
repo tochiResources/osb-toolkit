@@ -69,457 +69,226 @@ import {
     TimelineContextTimeRequestToJSON,
 } from '../../models/api/timeline/TimelineContextTimeRequest';
 
-export interface ApiTimelineContextAPIActiveBeatmapRequest {
-    /**
-     * 
-     */
-    timelineContextRequest: TimelineContextRequest;
-}
-
-export interface ApiTimelineContextAPIAddSceneRequest {
-    /**
-     * 
-     */
-    timelineContextAddSceneRequest: TimelineContextAddSceneRequest;
-}
-
-export interface ApiTimelineContextAPIAssignDifficultyRequest {
-    /**
-     * 
-     */
-    timelineContextAssignDifficultyRequest: TimelineContextAssignDifficultyRequest;
-}
-
-export interface ApiTimelineContextAPIAssignMapsetRequest {
-    /**
-     * 
-     */
-    timelineContextAssignMapsetRequest: TimelineContextAssignMapsetRequest;
-}
-
-export interface ApiTimelineContextAPIContextInfoRequest {
-    /**
-     * 
-     */
-    timelineContextTimeRequest: TimelineContextTimeRequest;
-}
-
-export interface ApiTimelineContextAPICreateRequest {
-    /**
-     * 
-     */
-    timelineContextCreateRequest: TimelineContextCreateRequest;
-}
-
-export interface ApiTimelineContextAPISelectDifficultyRequest {
-    /**
-     * 
-     */
-    timelineContextSelectDifficultyRequest: TimelineContextSelectDifficultyRequest;
-}
-
-export interface ApiTimelineContextAPISelectMapsetRequest {
-    /**
-     * 
-     */
-    timelineContextSelectMapsetRequest: TimelineContextSelectMapsetRequest;
-}
-
 /**
  * 
  */
-export class TimelineContextAPI extends runtime.BaseAPI {
+export class TimelineContextAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for activeBeatmap without sending the request
+     * Return the active .osu beatmap selected by a timeline\'s mapset and difficulty context.
+     * @summary Return the active .osu beatmap selected by a timeline\'s mapset and difficulty context.
+     * @param timelineContextRequest 
      */
-    protected async _activeBeatmapRequestOpts(requestParameters: ApiTimelineContextAPIActiveBeatmapRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineContextRequest'] == null) {
+    activeBeatmap(
+        timelineContextRequest: TimelineContextRequest
+    ): OptionalBeatmapResult {
+        if (timelineContextRequest == null) {
             throw new runtime.RequiredError(
                 'timelineContextRequest',
                 'Required parameter "timelineContextRequest" was null or undefined when calling activeBeatmap().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/TimelineContext.activeBeatmap`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineContextRequest: timelineContextRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/TimelineContext.activeBeatmap`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineContextRequestToJSON(requestParameters['timelineContextRequest']),
-        };
+        });
+        return OptionalBeatmapResultFromJSON(response.json());
     }
 
     /**
-     * Return the active .osu beatmap selected by a timeline\'s mapset and difficulty context.
-     * Return the active .osu beatmap selected by a timeline\'s mapset and difficulty context.
+     * Add a scene to a timeline context; scenes may belong to worlds and timelines.
+     * @summary Add a scene to a timeline context; scenes may belong to worlds and timelines.
+     * @param timelineContextAddSceneRequest 
      */
-    protected async _activeBeatmapRaw(requestParameters: ApiTimelineContextAPIActiveBeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptionalBeatmapResult>> {
-        const requestOptions = await this._activeBeatmapRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OptionalBeatmapResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the active .osu beatmap selected by a timeline\'s mapset and difficulty context.
-     * Return the active .osu beatmap selected by a timeline\'s mapset and difficulty context.
-     */
-    async activeBeatmap(timelineContextRequest: TimelineContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptionalBeatmapResult> {
-        const response = await this._activeBeatmapRaw({ timelineContextRequest: timelineContextRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for addScene without sending the request
-     */
-    protected async _addSceneRequestOpts(requestParameters: ApiTimelineContextAPIAddSceneRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineContextAddSceneRequest'] == null) {
+    addScene(
+        timelineContextAddSceneRequest: TimelineContextAddSceneRequest
+    ): TimelineContext {
+        if (timelineContextAddSceneRequest == null) {
             throw new runtime.RequiredError(
                 'timelineContextAddSceneRequest',
                 'Required parameter "timelineContextAddSceneRequest" was null or undefined when calling addScene().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/TimelineContext.addScene`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineContextAddSceneRequest: timelineContextAddSceneRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/TimelineContext.addScene`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineContextAddSceneRequestToJSON(requestParameters['timelineContextAddSceneRequest']),
-        };
+        });
+        return TimelineContextFromJSON(response.json());
     }
 
     /**
-     * Add a scene to a timeline context; scenes may belong to worlds and timelines.
-     * Add a scene to a timeline context; scenes may belong to worlds and timelines.
+     * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
+     * @summary Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
+     * @param timelineContextAssignDifficultyRequest 
      */
-    protected async _addSceneRaw(requestParameters: ApiTimelineContextAPIAddSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
-        const requestOptions = await this._addSceneRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
-    }
-
-    /**
-     * Add a scene to a timeline context; scenes may belong to worlds and timelines.
-     * Add a scene to a timeline context; scenes may belong to worlds and timelines.
-     */
-    async addScene(timelineContextAddSceneRequest: TimelineContextAddSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
-        const response = await this._addSceneRaw({ timelineContextAddSceneRequest: timelineContextAddSceneRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for assignDifficulty without sending the request
-     */
-    protected async _assignDifficultyRequestOpts(requestParameters: ApiTimelineContextAPIAssignDifficultyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineContextAssignDifficultyRequest'] == null) {
+    assignDifficulty(
+        timelineContextAssignDifficultyRequest: TimelineContextAssignDifficultyRequest
+    ): TimelineContext {
+        if (timelineContextAssignDifficultyRequest == null) {
             throw new runtime.RequiredError(
                 'timelineContextAssignDifficultyRequest',
                 'Required parameter "timelineContextAssignDifficultyRequest" was null or undefined when calling assignDifficulty().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/TimelineContext.assignDifficulty`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineContextAssignDifficultyRequest: timelineContextAssignDifficultyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/TimelineContext.assignDifficulty`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineContextAssignDifficultyRequestToJSON(requestParameters['timelineContextAssignDifficultyRequest']),
-        };
+        });
+        return TimelineContextFromJSON(response.json());
     }
 
     /**
-     * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
-     * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
+     * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
+     * @summary Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
+     * @param timelineContextAssignMapsetRequest 
      */
-    protected async _assignDifficultyRaw(requestParameters: ApiTimelineContextAPIAssignDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
-        const requestOptions = await this._assignDifficultyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
-    }
-
-    /**
-     * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
-     * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
-     */
-    async assignDifficulty(timelineContextAssignDifficultyRequest: TimelineContextAssignDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
-        const response = await this._assignDifficultyRaw({ timelineContextAssignDifficultyRequest: timelineContextAssignDifficultyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for assignMapset without sending the request
-     */
-    protected async _assignMapsetRequestOpts(requestParameters: ApiTimelineContextAPIAssignMapsetRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineContextAssignMapsetRequest'] == null) {
+    assignMapset(
+        timelineContextAssignMapsetRequest: TimelineContextAssignMapsetRequest
+    ): TimelineContext {
+        if (timelineContextAssignMapsetRequest == null) {
             throw new runtime.RequiredError(
                 'timelineContextAssignMapsetRequest',
                 'Required parameter "timelineContextAssignMapsetRequest" was null or undefined when calling assignMapset().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/TimelineContext.assignMapset`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineContextAssignMapsetRequest: timelineContextAssignMapsetRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/TimelineContext.assignMapset`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineContextAssignMapsetRequestToJSON(requestParameters['timelineContextAssignMapsetRequest']),
-        };
+        });
+        return TimelineContextFromJSON(response.json());
     }
 
     /**
-     * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
-     * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
+     * Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
+     * @summary Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
+     * @param timelineContextTimeRequest 
      */
-    protected async _assignMapsetRaw(requestParameters: ApiTimelineContextAPIAssignMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
-        const requestOptions = await this._assignMapsetRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
-    }
-
-    /**
-     * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
-     * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
-     */
-    async assignMapset(timelineContextAssignMapsetRequest: TimelineContextAssignMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
-        const response = await this._assignMapsetRaw({ timelineContextAssignMapsetRequest: timelineContextAssignMapsetRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for contextInfo without sending the request
-     */
-    protected async _contextInfoRequestOpts(requestParameters: ApiTimelineContextAPIContextInfoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineContextTimeRequest'] == null) {
+    contextInfo(
+        timelineContextTimeRequest: TimelineContextTimeRequest
+    ): TimelineContextInfo {
+        if (timelineContextTimeRequest == null) {
             throw new runtime.RequiredError(
                 'timelineContextTimeRequest',
                 'Required parameter "timelineContextTimeRequest" was null or undefined when calling contextInfo().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/TimelineContext.contextInfo`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineContextTimeRequest: timelineContextTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/TimelineContext.contextInfo`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineContextTimeRequestToJSON(requestParameters['timelineContextTimeRequest']),
-        };
+        });
+        return TimelineContextInfoFromJSON(response.json());
     }
 
     /**
-     * Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
-     * Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
+     * @summary Create an empty timeline context that can host scenes, mapsets and difficulties.
+     * @param timelineContextCreateRequest 
      */
-    protected async _contextInfoRaw(requestParameters: ApiTimelineContextAPIContextInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInfo>> {
-        const requestOptions = await this._contextInfoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
-     * Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
-     */
-    async contextInfo(timelineContextTimeRequest: TimelineContextTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInfo> {
-        const response = await this._contextInfoRaw({ timelineContextTimeRequest: timelineContextTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for create without sending the request
-     */
-    protected async _createRequestOpts(requestParameters: ApiTimelineContextAPICreateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineContextCreateRequest'] == null) {
+    create(
+        timelineContextCreateRequest: TimelineContextCreateRequest
+    ): TimelineContext {
+        if (timelineContextCreateRequest == null) {
             throw new runtime.RequiredError(
                 'timelineContextCreateRequest',
                 'Required parameter "timelineContextCreateRequest" was null or undefined when calling create().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/TimelineContext.create`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineContextCreateRequest: timelineContextCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/TimelineContext.create`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineContextCreateRequestToJSON(requestParameters['timelineContextCreateRequest']),
-        };
+        });
+        return TimelineContextFromJSON(response.json());
     }
 
     /**
-     * Create an empty timeline context that can host scenes, mapsets and difficulties.
-     * Create an empty timeline context that can host scenes, mapsets and difficulties.
+     * Switch a timeline\'s active .osu difficulty by name.
+     * @summary Switch a timeline\'s active .osu difficulty by name.
+     * @param timelineContextSelectDifficultyRequest 
      */
-    protected async _createRaw(requestParameters: ApiTimelineContextAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
-        const requestOptions = await this._createRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an empty timeline context that can host scenes, mapsets and difficulties.
-     * Create an empty timeline context that can host scenes, mapsets and difficulties.
-     */
-    async create(timelineContextCreateRequest: TimelineContextCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
-        const response = await this._createRaw({ timelineContextCreateRequest: timelineContextCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for selectDifficulty without sending the request
-     */
-    protected async _selectDifficultyRequestOpts(requestParameters: ApiTimelineContextAPISelectDifficultyRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineContextSelectDifficultyRequest'] == null) {
+    selectDifficulty(
+        timelineContextSelectDifficultyRequest: TimelineContextSelectDifficultyRequest
+    ): TimelineContext {
+        if (timelineContextSelectDifficultyRequest == null) {
             throw new runtime.RequiredError(
                 'timelineContextSelectDifficultyRequest',
                 'Required parameter "timelineContextSelectDifficultyRequest" was null or undefined when calling selectDifficulty().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/TimelineContext.selectDifficulty`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineContextSelectDifficultyRequest: timelineContextSelectDifficultyRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/TimelineContext.selectDifficulty`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineContextSelectDifficultyRequestToJSON(requestParameters['timelineContextSelectDifficultyRequest']),
-        };
+        });
+        return TimelineContextFromJSON(response.json());
     }
 
     /**
-     * Switch a timeline\'s active .osu difficulty by name.
-     * Switch a timeline\'s active .osu difficulty by name.
+     * Switch a timeline\'s active mapset by name.
+     * @summary Switch a timeline\'s active mapset by name.
+     * @param timelineContextSelectMapsetRequest 
      */
-    protected async _selectDifficultyRaw(requestParameters: ApiTimelineContextAPISelectDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
-        const requestOptions = await this._selectDifficultyRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
-    }
-
-    /**
-     * Switch a timeline\'s active .osu difficulty by name.
-     * Switch a timeline\'s active .osu difficulty by name.
-     */
-    async selectDifficulty(timelineContextSelectDifficultyRequest: TimelineContextSelectDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
-        const response = await this._selectDifficultyRaw({ timelineContextSelectDifficultyRequest: timelineContextSelectDifficultyRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for selectMapset without sending the request
-     */
-    protected async _selectMapsetRequestOpts(requestParameters: ApiTimelineContextAPISelectMapsetRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineContextSelectMapsetRequest'] == null) {
+    selectMapset(
+        timelineContextSelectMapsetRequest: TimelineContextSelectMapsetRequest
+    ): TimelineContext {
+        if (timelineContextSelectMapsetRequest == null) {
             throw new runtime.RequiredError(
                 'timelineContextSelectMapsetRequest',
                 'Required parameter "timelineContextSelectMapsetRequest" was null or undefined when calling selectMapset().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/TimelineContext.selectMapset`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { timelineContextSelectMapsetRequest: timelineContextSelectMapsetRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/TimelineContext.selectMapset`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TimelineContextSelectMapsetRequestToJSON(requestParameters['timelineContextSelectMapsetRequest']),
-        };
-    }
-
-    /**
-     * Switch a timeline\'s active mapset by name.
-     * Switch a timeline\'s active mapset by name.
-     */
-    protected async _selectMapsetRaw(requestParameters: ApiTimelineContextAPISelectMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
-        const requestOptions = await this._selectMapsetRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
-    }
-
-    /**
-     * Switch a timeline\'s active mapset by name.
-     * Switch a timeline\'s active mapset by name.
-     */
-    async selectMapset(timelineContextSelectMapsetRequest: TimelineContextSelectMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
-        const response = await this._selectMapsetRaw({ timelineContextSelectMapsetRequest: timelineContextSelectMapsetRequest }, initOverrides);
-        return await response.value();
+        });
+        return TimelineContextFromJSON(response.json());
     }
 
 }

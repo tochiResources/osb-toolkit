@@ -37,8 +37,9 @@ export interface Vector3SubtractRequest {
     b: Vector3;
 }
 
+
 /**
- * Check if a given object implements the Vector3SubtractRequest interface.
+ * Type guard that checks whether `value` matches `Vector3SubtractRequest`.
  */
 export function instanceOfVector3SubtractRequest(value: object): value is Vector3SubtractRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

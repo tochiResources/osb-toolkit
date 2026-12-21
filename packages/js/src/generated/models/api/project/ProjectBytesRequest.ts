@@ -25,8 +25,9 @@ export interface ProjectBytesRequest {
     bytes: Array<number>;
 }
 
+
 /**
- * Check if a given object implements the ProjectBytesRequest interface.
+ * Type guard that checks whether `value` matches `ProjectBytesRequest`.
  */
 export function instanceOfProjectBytesRequest(value: object): value is ProjectBytesRequest {
     if (!('bytes' in value) || value['bytes'] === undefined) return false;

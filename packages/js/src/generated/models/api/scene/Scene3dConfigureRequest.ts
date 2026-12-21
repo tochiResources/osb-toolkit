@@ -110,8 +110,9 @@ export interface Scene3dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Scene3dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Scene3dConfigureRequest`.
  */
 export function instanceOfScene3dConfigureRequest(value: object): value is Scene3dConfigureRequest {
     return true;

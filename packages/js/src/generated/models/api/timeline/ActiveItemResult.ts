@@ -63,8 +63,9 @@ export interface ActiveItemResult {
 
 
 
+
 /**
- * Check if a given object implements the ActiveItemResult interface.
+ * Type guard that checks whether `value` matches `ActiveItemResult`.
  */
 export function instanceOfActiveItemResult(value: object): value is ActiveItemResult {
     if (!('activeCommands' in value) || value['activeCommands'] === undefined) return false;

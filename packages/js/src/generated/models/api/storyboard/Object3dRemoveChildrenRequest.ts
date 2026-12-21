@@ -37,8 +37,9 @@ export interface Object3dRemoveChildrenRequest {
     object: Object3d;
 }
 
+
 /**
- * Check if a given object implements the Object3dRemoveChildrenRequest interface.
+ * Type guard that checks whether `value` matches `Object3dRemoveChildrenRequest`.
  */
 export function instanceOfObject3dRemoveChildrenRequest(value: object): value is Object3dRemoveChildrenRequest {
     if (!('indexes' in value) || value['indexes'] === undefined) return false;

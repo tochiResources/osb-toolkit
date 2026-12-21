@@ -33,8 +33,9 @@ export interface QuaternionFromEulerRequest {
     z: number;
 }
 
+
 /**
- * Check if a given object implements the QuaternionFromEulerRequest interface.
+ * Type guard that checks whether `value` matches `QuaternionFromEulerRequest`.
  */
 export function instanceOfQuaternionFromEulerRequest(value: object): value is QuaternionFromEulerRequest {
     if (!('x' in value) || value['x'] === undefined) return false;

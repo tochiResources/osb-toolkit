@@ -65,8 +65,9 @@ export interface AePrimitive3d {
     wireframe?: boolean;
 }
 
+
 /**
- * Check if a given object implements the AePrimitive3d interface.
+ * Type guard that checks whether `value` matches `AePrimitive3d`.
  */
 export function instanceOfAePrimitive3d(value: object): value is AePrimitive3d {
     return true;

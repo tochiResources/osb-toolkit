@@ -42,8 +42,9 @@ export interface AeChannel {
     property: string;
 }
 
+
 /**
- * Check if a given object implements the AeChannel interface.
+ * Type guard that checks whether `value` matches `AeChannel`.
  */
 export function instanceOfAeChannel(value: object): value is AeChannel {
     if (!('keyframes' in value) || value['keyframes'] === undefined) return false;

@@ -166,8 +166,9 @@ export interface CommandSampling {
 
 
 
+
 /**
- * Check if a given object implements the CommandSampling interface.
+ * Type guard that checks whether `value` matches `CommandSampling`.
  */
 export function instanceOfCommandSampling(value: object): value is CommandSampling {
     return true;

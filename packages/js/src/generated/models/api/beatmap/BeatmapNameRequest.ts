@@ -25,8 +25,9 @@ export interface BeatmapNameRequest {
     name: string;
 }
 
+
 /**
- * Check if a given object implements the BeatmapNameRequest interface.
+ * Type guard that checks whether `value` matches `BeatmapNameRequest`.
  */
 export function instanceOfBeatmapNameRequest(value: object): value is BeatmapNameRequest {
     if (!('name' in value) || value['name'] === undefined) return false;

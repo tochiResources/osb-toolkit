@@ -74,8 +74,9 @@ export interface ProjectionContext {
     wvp: Matrix4;
 }
 
+
 /**
- * Check if a given object implements the ProjectionContext interface.
+ * Type guard that checks whether `value` matches `ProjectionContext`.
  */
 export function instanceOfProjectionContext(value: object): value is ProjectionContext {
     if (!('camera' in value) || value['camera'] === undefined) return false;

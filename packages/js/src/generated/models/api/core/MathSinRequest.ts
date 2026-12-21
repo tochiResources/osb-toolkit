@@ -25,8 +25,9 @@ export interface MathSinRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathSinRequest interface.
+ * Type guard that checks whether `value` matches `MathSinRequest`.
  */
 export function instanceOfMathSinRequest(value: object): value is MathSinRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

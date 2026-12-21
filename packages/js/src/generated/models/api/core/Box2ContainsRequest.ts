@@ -44,8 +44,9 @@ export interface Box2ContainsRequest {
     value: Box2;
 }
 
+
 /**
- * Check if a given object implements the Box2ContainsRequest interface.
+ * Type guard that checks whether `value` matches `Box2ContainsRequest`.
  */
 export function instanceOfBox2ContainsRequest(value: object): value is Box2ContainsRequest {
     if (!('point' in value) || value['point'] === undefined) return false;

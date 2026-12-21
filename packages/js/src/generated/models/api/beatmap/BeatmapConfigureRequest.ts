@@ -53,8 +53,9 @@ export interface BeatmapConfigureRequest {
     version?: string | null;
 }
 
+
 /**
- * Check if a given object implements the BeatmapConfigureRequest interface.
+ * Type guard that checks whether `value` matches `BeatmapConfigureRequest`.
  */
 export function instanceOfBeatmapConfigureRequest(value: object): value is BeatmapConfigureRequest {
     return true;

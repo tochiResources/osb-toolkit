@@ -105,7 +105,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active timeline context information
      */
-    async activeContext(): Promise<TimelineContextInfo>;
+    activeContext(): TimelineContextInfo;
     /**
      * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
      *
@@ -113,7 +113,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active timeline context information
      */
-    async activeContext(time: number | null): Promise<TimelineContextInfo>;
+    activeContext(time: number | null): TimelineContextInfo;
     /**
      * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
      *
@@ -122,7 +122,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active timeline context information
      */
-    async activeContext(time: number | null, options?: Omit<GeneratorTimelineInfoOptions, 'time'>): Promise<TimelineContextInfo>;
+    activeContext(time: number | null, options?: Omit<GeneratorTimelineInfoOptions, 'time'>): TimelineContextInfo;
     /**
      * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
      *
@@ -130,7 +130,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active timeline context information
      */
-    async activeContext(options: GeneratorTimelineInfoOptions): Promise<TimelineContextInfo>;
+    activeContext(options: GeneratorTimelineInfoOptions): TimelineContextInfo;
     /**
      * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
      *
@@ -138,7 +138,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active timeline context information
      */
-    async activeContext(...args: unknown[]): Promise<TimelineContextInfo> {
+    activeContext(...args: unknown[]): TimelineContextInfo {
         const options: GeneratorTimelineInfoOptions =
             args.length === 1 && isGeneratorTimelineInfoOptions(args[0])
             ? args[0]
@@ -159,7 +159,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active timeline selection
      */
-    async activeTimeline(): Promise<ActiveItemResult>;
+    activeTimeline(): ActiveItemResult;
     /**
      * Select the active timeline at a time: the active-command timeline with the largest index.
      *
@@ -167,7 +167,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active timeline selection
      */
-    async activeTimeline(time: number | null): Promise<ActiveItemResult>;
+    activeTimeline(time: number | null): ActiveItemResult;
     /**
      * Select the active timeline at a time: the active-command timeline with the largest index.
      *
@@ -176,7 +176,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active timeline selection
      */
-    async activeTimeline(time: number | null, options?: Omit<GeneratorTimelineInfoOptions, 'time'>): Promise<ActiveItemResult>;
+    activeTimeline(time: number | null, options?: Omit<GeneratorTimelineInfoOptions, 'time'>): ActiveItemResult;
     /**
      * Select the active timeline at a time: the active-command timeline with the largest index.
      *
@@ -184,7 +184,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active timeline selection
      */
-    async activeTimeline(options: GeneratorTimelineInfoOptions): Promise<ActiveItemResult>;
+    activeTimeline(options: GeneratorTimelineInfoOptions): ActiveItemResult;
     /**
      * Select the active timeline at a time: the active-command timeline with the largest index.
      *
@@ -192,7 +192,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active timeline selection
      */
-    async activeTimeline(...args: unknown[]): Promise<ActiveItemResult> {
+    activeTimeline(...args: unknown[]): ActiveItemResult {
         const options: GeneratorTimelineInfoOptions =
             args.length === 1 && isGeneratorTimelineInfoOptions(args[0])
             ? args[0]
@@ -215,7 +215,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The dependency was registered for host watching
      */
-    async addDependency(path: string): Promise<void>;
+    addDependency(path: string): void;
     /**
      * Register a project-relative path as a generator dependency for host watching.
      *
@@ -223,7 +223,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The dependency was registered for host watching
      */
-    async addDependency(options: PathOptions): Promise<void>;
+    addDependency(options: PathOptions): void;
     /**
      * Register a project-relative path as a generator dependency for host watching.
      *
@@ -231,7 +231,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The dependency was registered for host watching
      */
-    async addDependency(...args: unknown[]): Promise<void> {
+    addDependency(...args: unknown[]): void {
         const options: PathOptions =
             args.length === 1 && isPathOptions(args[0])
             ? args[0]
@@ -240,7 +240,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`addDependency: unsupported arguments`);
               })();
-        await this.api.addDependency(options);
+        this.api.addDependency(options);
     }
 
     /**
@@ -248,7 +248,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The post-process was applied
      */
-    async applyGenerate(): Promise<void>;
+    applyGenerate(): void;
     /**
      * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
      *
@@ -256,7 +256,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The post-process was applied
      */
-    async applyGenerate(options: GenerateOptions | null): Promise<void>;
+    applyGenerate(options: GenerateOptions | null): void;
     /**
      * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
      *
@@ -264,7 +264,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The post-process was applied
      */
-    async applyGenerate(options: GeneratorGenerateOptions): Promise<void>;
+    applyGenerate(options: GeneratorGenerateOptions): void;
     /**
      * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
      *
@@ -272,7 +272,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The post-process was applied
      */
-    async applyGenerate(...args: unknown[]): Promise<void> {
+    applyGenerate(...args: unknown[]): void {
         const options: GeneratorGenerateOptions =
             args.length === 1 && isGeneratorGenerateOptions(args[0])
             ? args[0]
@@ -283,7 +283,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`applyGenerate: unsupported arguments`);
               })();
-        await this.api.applyGenerate(options);
+        this.api.applyGenerate(options);
     }
 
     /**
@@ -293,7 +293,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignDifficulty(beatmap: BeatmapModel): Promise<TimelineContextInfo>;
+    assignDifficulty(beatmap: BeatmapModel): TimelineContextInfo;
     /**
      * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
      *
@@ -302,7 +302,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignDifficulty(beatmap: BeatmapModel, options?: Omit<GeneratorAssignDifficultyOptions, 'beatmap'>): Promise<TimelineContextInfo>;
+    assignDifficulty(beatmap: BeatmapModel, options?: Omit<GeneratorAssignDifficultyOptions, 'beatmap'>): TimelineContextInfo;
     /**
      * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
      *
@@ -310,7 +310,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignDifficulty(options: GeneratorAssignDifficultyOptions): Promise<TimelineContextInfo>;
+    assignDifficulty(options: GeneratorAssignDifficultyOptions): TimelineContextInfo;
     /**
      * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
      *
@@ -318,7 +318,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignDifficulty(...args: unknown[]): Promise<TimelineContextInfo> {
+    assignDifficulty(...args: unknown[]): TimelineContextInfo {
         const options: GeneratorAssignDifficultyOptions =
             args.length === 1 && isGeneratorAssignDifficultyOptions(args[0])
             ? args[0]
@@ -339,7 +339,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignMapset(mapset: Mapset): Promise<TimelineContextInfo>;
+    assignMapset(mapset: Mapset): TimelineContextInfo;
     /**
      * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
      *
@@ -348,7 +348,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignMapset(mapset: Mapset, options?: Omit<GeneratorAssignMapsetOptions, 'mapset'>): Promise<TimelineContextInfo>;
+    assignMapset(mapset: Mapset, options?: Omit<GeneratorAssignMapsetOptions, 'mapset'>): TimelineContextInfo;
     /**
      * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
      *
@@ -356,7 +356,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignMapset(options: GeneratorAssignMapsetOptions): Promise<TimelineContextInfo>;
+    assignMapset(options: GeneratorAssignMapsetOptions): TimelineContextInfo;
     /**
      * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
      *
@@ -364,7 +364,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignMapset(...args: unknown[]): Promise<TimelineContextInfo> {
+    assignMapset(...args: unknown[]): TimelineContextInfo {
         const options: GeneratorAssignMapsetOptions =
             args.length === 1 && isGeneratorAssignMapsetOptions(args[0])
             ? args[0]
@@ -383,8 +383,8 @@ export abstract class Generator implements Disposable {
      *
      * @returns The loaded audio duration in milliseconds
      */
-    async audioDuration(): Promise<number> {
-        return (await this.api.audioDuration()).audioDuration;
+    audioDuration(): number {
+        return this.api.audioDuration().audioDuration;
     }
 
     /**
@@ -394,7 +394,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active beatmap beat duration at the queried time
      */
-    async beatDurationAt(time: number): Promise<number>;
+    beatDurationAt(time: number): number;
     /**
      * Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
      *
@@ -402,7 +402,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active beatmap beat duration at the queried time
      */
-    async beatDurationAt(options: TimeOptions): Promise<number>;
+    beatDurationAt(options: TimeOptions): number;
     /**
      * Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
      *
@@ -410,7 +410,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active beatmap beat duration at the queried time
      */
-    async beatDurationAt(...args: unknown[]): Promise<number> {
+    beatDurationAt(...args: unknown[]): number {
         const options: TimeOptions =
             args.length === 1 && isTimeOptions(args[0])
             ? args[0]
@@ -419,7 +419,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`beatDurationAt: unsupported arguments`);
               })();
-        return (await this.api.beatDurationAt(options)).value;
+        return this.api.beatDurationAt(options).value;
     }
 
     /**
@@ -427,7 +427,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The loaded beatmap, or null
      */
-    async beatmap(): Promise<BeatmapModel> {
+    beatmap(): BeatmapModel {
         return this.api.beatmap();
     }
 
@@ -436,8 +436,8 @@ export abstract class Generator implements Disposable {
      *
      * @returns The number of loaded beatmaps
      */
-    async beatmapCount(): Promise<number> {
-        return (await this.api.beatmapCount()).value;
+    beatmapCount(): number {
+        return this.api.beatmapCount().value;
     }
 
     /**
@@ -445,7 +445,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The loaded beatmaps
      */
-    async beatmaps(): Promise<BeatmapsResult> {
+    beatmaps(): BeatmapsResult {
         return this.api.beatmaps();
     }
 
@@ -454,8 +454,8 @@ export abstract class Generator implements Disposable {
      *
      * @returns The storyboard snapshot was recorded for rollback
      */
-    async beginTransaction(): Promise<void> {
-        await this.api.beginTransaction();
+    beginTransaction(): void {
+        this.api.beginTransaction();
     }
 
     /**
@@ -465,7 +465,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active beatmap BPM at the queried time
      */
-    async bpmAt(time: number): Promise<number>;
+    bpmAt(time: number): number;
     /**
      * Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
      *
@@ -473,7 +473,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active beatmap BPM at the queried time
      */
-    async bpmAt(options: TimeOptions): Promise<number>;
+    bpmAt(options: TimeOptions): number;
     /**
      * Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
      *
@@ -481,7 +481,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active beatmap BPM at the queried time
      */
-    async bpmAt(...args: unknown[]): Promise<number> {
+    bpmAt(...args: unknown[]): number {
         const options: TimeOptions =
             args.length === 1 && isTimeOptions(args[0])
             ? args[0]
@@ -490,7 +490,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`bpmAt: unsupported arguments`);
               })();
-        return (await this.api.bpmAt(options)).value;
+        return this.api.bpmAt(options).value;
     }
 
     /**
@@ -498,8 +498,8 @@ export abstract class Generator implements Disposable {
      *
      * @returns The cache was cleared
      */
-    async clearCache(): Promise<void> {
-        await this.api.clearCache();
+    clearCache(): void {
+        this.api.clearCache();
     }
 
     /**
@@ -507,8 +507,8 @@ export abstract class Generator implements Disposable {
      *
      * @returns Whether a transaction was committed
      */
-    async commitTransaction(): Promise<boolean> {
-        return (await this.api.commitTransaction()).value;
+    commitTransaction(): boolean {
+        return this.api.commitTransaction().value;
     }
 
     /**
@@ -516,7 +516,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(): Promise<GeneratorContextInfo>;
+    configureContext(): GeneratorContextInfo;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
@@ -524,7 +524,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null): Promise<GeneratorContextInfo>;
+    configureContext(baseName: string | null): GeneratorContextInfo;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
@@ -533,7 +533,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, options?: Omit<GeneratorContextOptions, 'baseName'>): Promise<GeneratorContextInfo>;
+    configureContext(baseName: string | null, options?: Omit<GeneratorContextOptions, 'baseName'>): GeneratorContextInfo;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
@@ -541,7 +541,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(options: GeneratorContextOptions): Promise<GeneratorContextInfo>;
+    configureContext(options: GeneratorContextOptions): GeneratorContextInfo;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
@@ -549,7 +549,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(...args: unknown[]): Promise<GeneratorContextInfo> {
+    configureContext(...args: unknown[]): GeneratorContextInfo {
         const options: GeneratorContextOptions =
             args.length === 1 && isGeneratorContextOptions(args[0])
             ? args[0]
@@ -570,7 +570,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSampling(): Promise<CommandSampling>;
+    configureSampling(): CommandSampling;
     /**
      * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
      *
@@ -578,7 +578,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSampling(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    configureSampling(algorithm: SamplingAlgorithm | null): CommandSampling;
     /**
      * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
      *
@@ -587,7 +587,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSampling(algorithm: SamplingAlgorithm | null, timeStep: number | null): Promise<CommandSampling>;
+    configureSampling(algorithm: SamplingAlgorithm | null, timeStep: number | null): CommandSampling;
     /**
      * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
      *
@@ -597,7 +597,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSampling(algorithm: SamplingAlgorithm | null, timeStep: number | null, options?: Omit<SamplingOptions, 'algorithm' | 'timeStep'>): Promise<CommandSampling>;
+    configureSampling(algorithm: SamplingAlgorithm | null, timeStep: number | null, options?: Omit<SamplingOptions, 'algorithm' | 'timeStep'>): CommandSampling;
     /**
      * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
      *
@@ -605,7 +605,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSampling(options: SamplingOptions): Promise<CommandSampling>;
+    configureSampling(options: SamplingOptions): CommandSampling;
     /**
      * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
      *
@@ -613,7 +613,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSampling(...args: unknown[]): Promise<CommandSampling> {
+    configureSampling(...args: unknown[]): CommandSampling {
         const options: SamplingOptions =
             args.length === 1 && isSamplingOptions(args[0])
             ? args[0]
@@ -636,7 +636,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingColor(): Promise<CommandSampling>;
+    configureSamplingColor(): CommandSampling;
     /**
      * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
      *
@@ -644,7 +644,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingColor(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    configureSamplingColor(algorithm: SamplingAlgorithm | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
      *
@@ -653,7 +653,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    configureSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
      *
@@ -663,7 +663,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    configureSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
      *
@@ -674,7 +674,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingColorOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    configureSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingColorOptions, 'algorithm' | 'tolerance' | 'timeStep'>): CommandSampling;
     /**
      * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
      *
@@ -682,7 +682,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingColor(options: SamplingColorOptions): Promise<CommandSampling>;
+    configureSamplingColor(options: SamplingColorOptions): CommandSampling;
     /**
      * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
      *
@@ -690,7 +690,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingColor(...args: unknown[]): Promise<CommandSampling> {
+    configureSamplingColor(...args: unknown[]): CommandSampling {
         const options: SamplingColorOptions =
             args.length === 1 && isSamplingColorOptions(args[0])
             ? args[0]
@@ -715,7 +715,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingFade(): Promise<CommandSampling>;
+    configureSamplingFade(): CommandSampling;
     /**
      * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
      *
@@ -723,7 +723,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingFade(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    configureSamplingFade(algorithm: SamplingAlgorithm | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
      *
@@ -732,7 +732,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    configureSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
      *
@@ -742,7 +742,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    configureSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
      *
@@ -753,7 +753,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingFadeOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    configureSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingFadeOptions, 'algorithm' | 'tolerance' | 'timeStep'>): CommandSampling;
     /**
      * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
      *
@@ -761,7 +761,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingFade(options: SamplingFadeOptions): Promise<CommandSampling>;
+    configureSamplingFade(options: SamplingFadeOptions): CommandSampling;
     /**
      * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
      *
@@ -769,7 +769,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingFade(...args: unknown[]): Promise<CommandSampling> {
+    configureSamplingFade(...args: unknown[]): CommandSampling {
         const options: SamplingFadeOptions =
             args.length === 1 && isSamplingFadeOptions(args[0])
             ? args[0]
@@ -794,7 +794,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMove(): Promise<CommandSampling>;
+    configureSamplingMove(): CommandSampling;
     /**
      * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
      *
@@ -802,7 +802,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMove(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    configureSamplingMove(algorithm: SamplingAlgorithm | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
      *
@@ -811,7 +811,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    configureSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
      *
@@ -821,7 +821,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    configureSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
      *
@@ -832,7 +832,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    configureSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveOptions, 'algorithm' | 'tolerance' | 'timeStep'>): CommandSampling;
     /**
      * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
      *
@@ -840,7 +840,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMove(options: SamplingMoveOptions): Promise<CommandSampling>;
+    configureSamplingMove(options: SamplingMoveOptions): CommandSampling;
     /**
      * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
      *
@@ -848,7 +848,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMove(...args: unknown[]): Promise<CommandSampling> {
+    configureSamplingMove(...args: unknown[]): CommandSampling {
         const options: SamplingMoveOptions =
             args.length === 1 && isSamplingMoveOptions(args[0])
             ? args[0]
@@ -873,7 +873,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveX(): Promise<CommandSampling>;
+    configureSamplingMoveX(): CommandSampling;
     /**
      * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
      *
@@ -881,7 +881,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveX(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    configureSamplingMoveX(algorithm: SamplingAlgorithm | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
      *
@@ -890,7 +890,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    configureSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
      *
@@ -900,7 +900,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    configureSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
      *
@@ -911,7 +911,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveXOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    configureSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveXOptions, 'algorithm' | 'tolerance' | 'timeStep'>): CommandSampling;
     /**
      * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
      *
@@ -919,7 +919,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveX(options: SamplingMoveXOptions): Promise<CommandSampling>;
+    configureSamplingMoveX(options: SamplingMoveXOptions): CommandSampling;
     /**
      * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
      *
@@ -927,7 +927,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveX(...args: unknown[]): Promise<CommandSampling> {
+    configureSamplingMoveX(...args: unknown[]): CommandSampling {
         const options: SamplingMoveXOptions =
             args.length === 1 && isSamplingMoveXOptions(args[0])
             ? args[0]
@@ -952,7 +952,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveY(): Promise<CommandSampling>;
+    configureSamplingMoveY(): CommandSampling;
     /**
      * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
      *
@@ -960,7 +960,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveY(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    configureSamplingMoveY(algorithm: SamplingAlgorithm | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
      *
@@ -969,7 +969,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    configureSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
      *
@@ -979,7 +979,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    configureSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
      *
@@ -990,7 +990,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveYOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    configureSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveYOptions, 'algorithm' | 'tolerance' | 'timeStep'>): CommandSampling;
     /**
      * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
      *
@@ -998,7 +998,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveY(options: SamplingMoveYOptions): Promise<CommandSampling>;
+    configureSamplingMoveY(options: SamplingMoveYOptions): CommandSampling;
     /**
      * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
      *
@@ -1006,7 +1006,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingMoveY(...args: unknown[]): Promise<CommandSampling> {
+    configureSamplingMoveY(...args: unknown[]): CommandSampling {
         const options: SamplingMoveYOptions =
             args.length === 1 && isSamplingMoveYOptions(args[0])
             ? args[0]
@@ -1031,7 +1031,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingRotate(): Promise<CommandSampling>;
+    configureSamplingRotate(): CommandSampling;
     /**
      * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
      *
@@ -1039,7 +1039,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingRotate(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    configureSamplingRotate(algorithm: SamplingAlgorithm | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
      *
@@ -1048,7 +1048,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    configureSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
      *
@@ -1058,7 +1058,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    configureSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
      *
@@ -1069,7 +1069,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingRotateOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    configureSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingRotateOptions, 'algorithm' | 'tolerance' | 'timeStep'>): CommandSampling;
     /**
      * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
      *
@@ -1077,7 +1077,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingRotate(options: SamplingRotateOptions): Promise<CommandSampling>;
+    configureSamplingRotate(options: SamplingRotateOptions): CommandSampling;
     /**
      * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
      *
@@ -1085,7 +1085,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingRotate(...args: unknown[]): Promise<CommandSampling> {
+    configureSamplingRotate(...args: unknown[]): CommandSampling {
         const options: SamplingRotateOptions =
             args.length === 1 && isSamplingRotateOptions(args[0])
             ? args[0]
@@ -1110,7 +1110,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScale(): Promise<CommandSampling>;
+    configureSamplingScale(): CommandSampling;
     /**
      * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
      *
@@ -1118,7 +1118,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScale(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    configureSamplingScale(algorithm: SamplingAlgorithm | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
      *
@@ -1127,7 +1127,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    configureSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
      *
@@ -1137,7 +1137,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    configureSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
      *
@@ -1148,7 +1148,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingScaleOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    configureSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingScaleOptions, 'algorithm' | 'tolerance' | 'timeStep'>): CommandSampling;
     /**
      * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
      *
@@ -1156,7 +1156,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScale(options: SamplingScaleOptions): Promise<CommandSampling>;
+    configureSamplingScale(options: SamplingScaleOptions): CommandSampling;
     /**
      * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
      *
@@ -1164,7 +1164,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScale(...args: unknown[]): Promise<CommandSampling> {
+    configureSamplingScale(...args: unknown[]): CommandSampling {
         const options: SamplingScaleOptions =
             args.length === 1 && isSamplingScaleOptions(args[0])
             ? args[0]
@@ -1189,7 +1189,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScaleVec(): Promise<CommandSampling>;
+    configureSamplingScaleVec(): CommandSampling;
     /**
      * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
      *
@@ -1197,7 +1197,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScaleVec(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    configureSamplingScaleVec(algorithm: SamplingAlgorithm | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
      *
@@ -1206,7 +1206,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    configureSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
      *
@@ -1216,7 +1216,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    configureSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): CommandSampling;
     /**
      * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
      *
@@ -1227,7 +1227,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingScaleVecOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    configureSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingScaleVecOptions, 'algorithm' | 'tolerance' | 'timeStep'>): CommandSampling;
     /**
      * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
      *
@@ -1235,7 +1235,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScaleVec(options: SamplingScaleVecOptions): Promise<CommandSampling>;
+    configureSamplingScaleVec(options: SamplingScaleVecOptions): CommandSampling;
     /**
      * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
      *
@@ -1243,7 +1243,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The configured command sampling
      */
-    async configureSamplingScaleVec(...args: unknown[]): Promise<CommandSampling> {
+    configureSamplingScaleVec(...args: unknown[]): CommandSampling {
         const options: SamplingScaleVecOptions =
             args.length === 1 && isSamplingScaleVecOptions(args[0])
             ? args[0]
@@ -1268,7 +1268,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generator context metadata
      */
-    async contextInfo(): Promise<GeneratorContextInfo> {
+    contextInfo(): GeneratorContextInfo {
         return this.api.contextInfo();
     }
 
@@ -1279,7 +1279,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active control point, or null
      */
-    async controlPointAt(time: number): Promise<ControlPointModel>;
+    controlPointAt(time: number): ControlPointModel;
     /**
      * Return the control point active in the loaded beatmap at a time.
      *
@@ -1287,7 +1287,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active control point, or null
      */
-    async controlPointAt(options: TimeOptions): Promise<ControlPointModel>;
+    controlPointAt(options: TimeOptions): ControlPointModel;
     /**
      * Return the control point active in the loaded beatmap at a time.
      *
@@ -1295,7 +1295,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active control point, or null
      */
-    async controlPointAt(...args: unknown[]): Promise<ControlPointModel> {
+    controlPointAt(...args: unknown[]): ControlPointModel {
         const options: TimeOptions =
             args.length === 1 && isTimeOptions(args[0])
             ? args[0]
@@ -1312,7 +1312,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The active beatmap's control points
      */
-    async controlPoints(): Promise<ControlPointsResult> {
+    controlPoints(): ControlPointsResult {
         return this.api.controlPoints();
     }
 
@@ -1321,8 +1321,8 @@ export abstract class Generator implements Disposable {
      *
      * @returns The audio client is ready
      */
-    async createAudio(): Promise<Audio> {
-        await this.api.createAudio();
+    createAudio(): Audio {
+        this.api.createAudio();
         return this.createAudioClient();
     }
 
@@ -1331,7 +1331,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
      */
-    async createBeatmap(): Promise<Beatmap>;
+    createBeatmap(): Beatmap;
     /**
      * Create a beatmap value from typed fields and return the runtime Beatmap client.
      *
@@ -1339,7 +1339,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
      */
-    async createBeatmap(approachRate: number): Promise<Beatmap>;
+    createBeatmap(approachRate: number): Beatmap;
     /**
      * Create a beatmap value from typed fields and return the runtime Beatmap client.
      *
@@ -1348,7 +1348,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
      */
-    async createBeatmap(approachRate: number, options?: Omit<BeatmapCreateOptions, 'approachRate'>): Promise<Beatmap>;
+    createBeatmap(approachRate: number, options?: Omit<BeatmapCreateOptions, 'approachRate'>): Beatmap;
     /**
      * Create a beatmap value from typed fields and return the runtime Beatmap client.
      *
@@ -1356,7 +1356,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
      */
-    async createBeatmap(options: BeatmapCreateOptions): Promise<Beatmap>;
+    createBeatmap(options: BeatmapCreateOptions): Beatmap;
     /**
      * Create a beatmap value from typed fields and return the runtime Beatmap client.
      *
@@ -1364,7 +1364,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create a beatmap value from typed fields and return the runtime Beatmap client.
      */
-    async createBeatmap(...args: unknown[]): Promise<Beatmap> {
+    createBeatmap(...args: unknown[]): Beatmap {
         const options: BeatmapCreateOptions =
             args.length === 1 && isBeatmapCreateOptions(args[0])
             ? args[0]
@@ -1377,7 +1377,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createBeatmap: unsupported arguments`);
               })();
-        const value = await this.api.createBeatmap(options);
+        const value = this.api.createBeatmap(options);
         return this.createValueClient('Beatmap', value) as Beatmap;
     }
 
@@ -1386,7 +1386,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 2D camera value
      */
-    async createCamera2d(): Promise<Camera2d>;
+    createCamera2d(): Camera2d;
     /**
      * Create an empty 2D camera value for use in a world.
      *
@@ -1394,7 +1394,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 2D camera value
      */
-    async createCamera2d(index: number | null): Promise<Camera2d>;
+    createCamera2d(index: number | null): Camera2d;
     /**
      * Create an empty 2D camera value for use in a world.
      *
@@ -1403,7 +1403,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 2D camera value
      */
-    async createCamera2d(index: number | null, options?: Omit<GeneratorCamera2dCreateOptions, 'index'>): Promise<Camera2d>;
+    createCamera2d(index: number | null, options?: Omit<GeneratorCamera2dCreateOptions, 'index'>): Camera2d;
     /**
      * Create an empty 2D camera value for use in a world.
      *
@@ -1411,7 +1411,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 2D camera value
      */
-    async createCamera2d(options: GeneratorCamera2dCreateOptions): Promise<Camera2d>;
+    createCamera2d(options: GeneratorCamera2dCreateOptions): Camera2d;
     /**
      * Create an empty 2D camera value for use in a world.
      *
@@ -1419,7 +1419,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 2D camera value
      */
-    async createCamera2d(...args: unknown[]): Promise<Camera2d> {
+    createCamera2d(...args: unknown[]): Camera2d {
         const options: GeneratorCamera2dCreateOptions =
             args.length === 1 && isGeneratorCamera2dCreateOptions(args[0])
             ? args[0]
@@ -1432,7 +1432,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createCamera2d: unsupported arguments`);
               })();
-        const value = await this.api.createCamera2d(options);
+        const value = this.api.createCamera2d(options);
         return this.createValueClient('Camera2d', value) as Camera2d;
     }
 
@@ -1441,7 +1441,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D camera value
      */
-    async createCamera3d(): Promise<Camera3d>;
+    createCamera3d(): Camera3d;
     /**
      * Create an empty 3D camera value for use in a world.
      *
@@ -1449,7 +1449,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D camera value
      */
-    async createCamera3d(index: number | null): Promise<Camera3d>;
+    createCamera3d(index: number | null): Camera3d;
     /**
      * Create an empty 3D camera value for use in a world.
      *
@@ -1458,7 +1458,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D camera value
      */
-    async createCamera3d(index: number | null, options?: Omit<GeneratorCamera3dCreateOptions, 'index'>): Promise<Camera3d>;
+    createCamera3d(index: number | null, options?: Omit<GeneratorCamera3dCreateOptions, 'index'>): Camera3d;
     /**
      * Create an empty 3D camera value for use in a world.
      *
@@ -1466,7 +1466,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D camera value
      */
-    async createCamera3d(options: GeneratorCamera3dCreateOptions): Promise<Camera3d>;
+    createCamera3d(options: GeneratorCamera3dCreateOptions): Camera3d;
     /**
      * Create an empty 3D camera value for use in a world.
      *
@@ -1474,7 +1474,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D camera value
      */
-    async createCamera3d(...args: unknown[]): Promise<Camera3d> {
+    createCamera3d(...args: unknown[]): Camera3d {
         const options: GeneratorCamera3dCreateOptions =
             args.length === 1 && isGeneratorCamera3dCreateOptions(args[0])
             ? args[0]
@@ -1487,7 +1487,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createCamera3d: unsupported arguments`);
               })();
-        const value = await this.api.createCamera3d(options);
+        const value = this.api.createCamera3d(options);
         return this.createValueClient('Camera3d', value) as Camera3d;
     }
 
@@ -1498,7 +1498,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command loop
      */
-    async createCommandLoop(count: number): Promise<CommandLoop>;
+    createCommandLoop(count: number): CommandLoop;
     /**
      * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
      *
@@ -1507,7 +1507,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command loop
      */
-    async createCommandLoop(count: number, startTime: number | null): Promise<CommandLoop>;
+    createCommandLoop(count: number, startTime: number | null): CommandLoop;
     /**
      * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
      *
@@ -1517,7 +1517,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command loop
      */
-    async createCommandLoop(count: number, startTime: number | null, kinds: StoryboardCommandKind[]): Promise<CommandLoop>;
+    createCommandLoop(count: number, startTime: number | null, kinds: StoryboardCommandKind[]): CommandLoop;
     /**
      * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
      *
@@ -1525,7 +1525,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command loop
      */
-    async createCommandLoop(options: CommandLoopCreateOptions): Promise<CommandLoop>;
+    createCommandLoop(options: CommandLoopCreateOptions): CommandLoop;
     /**
      * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
      *
@@ -1533,7 +1533,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command loop
      */
-    async createCommandLoop(...args: unknown[]): Promise<CommandLoop> {
+    createCommandLoop(...args: unknown[]): CommandLoop {
         const options: CommandLoopCreateOptions =
             args.length === 1 && isCommandLoopCreateOptions(args[0])
             ? args[0]
@@ -1556,7 +1556,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command offset
      */
-    async createCommandOffset(offset: number): Promise<CommandOffset>;
+    createCommandOffset(offset: number): CommandOffset;
     /**
      * Create a time offset for generated commands (every command, or the listed kinds).
      *
@@ -1565,7 +1565,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command offset
      */
-    async createCommandOffset(offset: number, kinds: StoryboardCommandKind[]): Promise<CommandOffset>;
+    createCommandOffset(offset: number, kinds: StoryboardCommandKind[]): CommandOffset;
     /**
      * Create a time offset for generated commands (every command, or the listed kinds).
      *
@@ -1573,7 +1573,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command offset
      */
-    async createCommandOffset(options: CommandOffsetCreateOptions): Promise<CommandOffset>;
+    createCommandOffset(options: CommandOffsetCreateOptions): CommandOffset;
     /**
      * Create a time offset for generated commands (every command, or the listed kinds).
      *
@@ -1581,7 +1581,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command offset
      */
-    async createCommandOffset(...args: unknown[]): Promise<CommandOffset> {
+    createCommandOffset(...args: unknown[]): CommandOffset {
         const options: CommandOffsetCreateOptions =
             args.length === 1 && isCommandOffsetCreateOptions(args[0])
             ? args[0]
@@ -1600,7 +1600,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
      */
-    async createControlPoint(): Promise<ControlPoint>;
+    createControlPoint(): ControlPoint;
     /**
      * Create a control-point value from typed fields and return the runtime ControlPoint client.
      *
@@ -1608,7 +1608,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
      */
-    async createControlPoint(beatDuration: number): Promise<ControlPoint>;
+    createControlPoint(beatDuration: number): ControlPoint;
     /**
      * Create a control-point value from typed fields and return the runtime ControlPoint client.
      *
@@ -1617,7 +1617,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
      */
-    async createControlPoint(beatDuration: number, options?: Omit<ControlPointCreateOptions, 'beatDuration'>): Promise<ControlPoint>;
+    createControlPoint(beatDuration: number, options?: Omit<ControlPointCreateOptions, 'beatDuration'>): ControlPoint;
     /**
      * Create a control-point value from typed fields and return the runtime ControlPoint client.
      *
@@ -1625,7 +1625,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
      */
-    async createControlPoint(options: ControlPointCreateOptions): Promise<ControlPoint>;
+    createControlPoint(options: ControlPointCreateOptions): ControlPoint;
     /**
      * Create a control-point value from typed fields and return the runtime ControlPoint client.
      *
@@ -1633,7 +1633,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
      */
-    async createControlPoint(...args: unknown[]): Promise<ControlPoint> {
+    createControlPoint(...args: unknown[]): ControlPoint {
         const options: ControlPointCreateOptions =
             args.length === 1 && isControlPointCreateOptions(args[0])
             ? args[0]
@@ -1646,7 +1646,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createControlPoint: unsupported arguments`);
               })();
-        const value = await this.api.createControlPoint(options);
+        const value = this.api.createControlPoint(options);
         return this.createValueClient('ControlPoint', value) as ControlPoint;
     }
 
@@ -1657,7 +1657,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The easing intensity
      */
-    async createEasingIntensity(intensity: number): Promise<EasingIntensity>;
+    createEasingIntensity(intensity: number): EasingIntensity;
     /**
      * Create an easing intensity for generated commands (every command, or the listed kinds).
      *
@@ -1666,7 +1666,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The easing intensity
      */
-    async createEasingIntensity(intensity: number, kinds: StoryboardCommandKind[]): Promise<EasingIntensity>;
+    createEasingIntensity(intensity: number, kinds: StoryboardCommandKind[]): EasingIntensity;
     /**
      * Create an easing intensity for generated commands (every command, or the listed kinds).
      *
@@ -1674,7 +1674,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The easing intensity
      */
-    async createEasingIntensity(options: EasingIntensityCreateOptions): Promise<EasingIntensity>;
+    createEasingIntensity(options: EasingIntensityCreateOptions): EasingIntensity;
     /**
      * Create an easing intensity for generated commands (every command, or the listed kinds).
      *
@@ -1682,7 +1682,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The easing intensity
      */
-    async createEasingIntensity(...args: unknown[]): Promise<EasingIntensity> {
+    createEasingIntensity(...args: unknown[]): EasingIntensity {
         const options: EasingIntensityCreateOptions =
             args.length === 1 && isEasingIntensityCreateOptions(args[0])
             ? args[0]
@@ -1701,7 +1701,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generate filter
      */
-    async createGenerateFilter(): Promise<GenerateFilter>;
+    createGenerateFilter(): GenerateFilter;
     /**
      * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
      *
@@ -1709,7 +1709,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generate filter
      */
-    async createGenerateFilter(names: string[]): Promise<GenerateFilter>;
+    createGenerateFilter(names: string[]): GenerateFilter;
     /**
      * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
      *
@@ -1718,7 +1718,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generate filter
      */
-    async createGenerateFilter(names: string[], options?: Omit<GenerateFilterCreateOptions, 'names'>): Promise<GenerateFilter>;
+    createGenerateFilter(names: string[], options?: Omit<GenerateFilterCreateOptions, 'names'>): GenerateFilter;
     /**
      * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
      *
@@ -1726,7 +1726,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generate filter
      */
-    async createGenerateFilter(options: GenerateFilterCreateOptions): Promise<GenerateFilter>;
+    createGenerateFilter(options: GenerateFilterCreateOptions): GenerateFilter;
     /**
      * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
      *
@@ -1734,7 +1734,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generate filter
      */
-    async createGenerateFilter(...args: unknown[]): Promise<GenerateFilter> {
+    createGenerateFilter(...args: unknown[]): GenerateFilter {
         const options: GenerateFilterCreateOptions =
             args.length === 1 && isGenerateFilterCreateOptions(args[0])
             ? args[0]
@@ -1755,7 +1755,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generate options
      */
-    async createGenerateOptions(): Promise<GenerateOptions>;
+    createGenerateOptions(): GenerateOptions;
     /**
      * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
      *
@@ -1763,7 +1763,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generate options
      */
-    async createGenerateOptions(sampling: CommandSampling | null): Promise<GenerateOptions>;
+    createGenerateOptions(sampling: CommandSampling | null): GenerateOptions;
     /**
      * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
      *
@@ -1772,7 +1772,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generate options
      */
-    async createGenerateOptions(sampling: CommandSampling | null, timeStep: number | null): Promise<GenerateOptions>;
+    createGenerateOptions(sampling: CommandSampling | null, timeStep: number | null): GenerateOptions;
     /**
      * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
      *
@@ -1782,7 +1782,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generate options
      */
-    async createGenerateOptions(sampling: CommandSampling | null, timeStep: number | null, options?: Omit<GenerateOptionsCreateOptions, 'sampling' | 'timeStep'>): Promise<GenerateOptions>;
+    createGenerateOptions(sampling: CommandSampling | null, timeStep: number | null, options?: Omit<GenerateOptionsCreateOptions, 'sampling' | 'timeStep'>): GenerateOptions;
     /**
      * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
      *
@@ -1790,7 +1790,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generate options
      */
-    async createGenerateOptions(options: GenerateOptionsCreateOptions): Promise<GenerateOptions>;
+    createGenerateOptions(options: GenerateOptionsCreateOptions): GenerateOptions;
     /**
      * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
      *
@@ -1798,7 +1798,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generate options
      */
-    async createGenerateOptions(...args: unknown[]): Promise<GenerateOptions> {
+    createGenerateOptions(...args: unknown[]): GenerateOptions {
         const options: GenerateOptionsCreateOptions =
             args.length === 1 && isGenerateOptionsCreateOptions(args[0])
             ? args[0]
@@ -1823,7 +1823,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created group handle
      */
-    async createGroup(layer: Layer): Promise<Group>;
+    createGroup(layer: Layer): Group;
     /**
      * Create an anonymous nested child group beneath a layer selected like getLayer.
      *
@@ -1831,7 +1831,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created group handle
      */
-    async createGroup(name: string): Promise<Group>;
+    createGroup(name: string): Group;
     /**
      * Create an anonymous nested child group beneath a layer selected like getLayer.
      *
@@ -1840,7 +1840,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created group handle
      */
-    async createGroup(name: string, osbLayer: OsbLayer | null): Promise<Group>;
+    createGroup(name: string, osbLayer: OsbLayer | null): Group;
     /**
      * Create an anonymous nested child group beneath a layer selected like getLayer.
      *
@@ -1848,7 +1848,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created group handle
      */
-    async createGroup(index: number): Promise<Group>;
+    createGroup(index: number): Group;
     /**
      * Create an anonymous nested child group beneath a layer selected like getLayer.
      *
@@ -1857,7 +1857,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created group handle
      */
-    async createGroup(index: number, osbLayer: OsbLayer | null): Promise<Group>;
+    createGroup(index: number, osbLayer: OsbLayer | null): Group;
     /**
      * Create an anonymous nested child group beneath a layer selected like getLayer.
      *
@@ -1865,7 +1865,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created group handle
      */
-    async createGroup(options: LayerHandleOptions): Promise<Group>;
+    createGroup(options: LayerHandleOptions): Group;
     /**
      * Create an anonymous nested child group beneath a layer selected like getLayer.
      *
@@ -1873,7 +1873,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created group handle
      */
-    async createGroup(optionsOrName?: LayerHandleOptions | string | number | Layer, osbLayer?: OsbLayer | null): Promise<Group> {
+    createGroup(optionsOrName?: LayerHandleOptions | string | number | Layer, osbLayer?: OsbLayer | null): Group {
         const options: LayerHandleOptions =
             typeof optionsOrName === 'string'
                 ? { name: optionsOrName, ...(osbLayer != null ? { osbLayer } : {}) }
@@ -1887,13 +1887,11 @@ export abstract class Generator implements Disposable {
             optionsOrName !== null &&
             'handle' in optionsOrName &&
             !('name' in optionsOrName)
-                ? await this.api.createGroup({ layerHandle: optionsOrName.handle } as Parameters<GeneratorAPI['createGroup']>[0])
-                : await this.api.createGroup(
-                      (await (async () => {
-                          const resolved = await this.api.getLayer(options);
-                          return { ...options, layerHandle: resolved.layer };
-                      })()) as Parameters<GeneratorAPI['createGroup']>[0]
-                  );
+                ? this.api.createGroup({ layerHandle: optionsOrName.handle } as Parameters<GeneratorAPI['createGroup']>[0])
+                : (() => {
+                      const resolved = this.api.getLayer(options);
+                      return this.api.createGroup({ ...options, layerHandle: resolved.layer } as Parameters<GeneratorAPI['createGroup']>[0]);
+                  })();
         return this.createGroupClient(handle.layer ?? 0);
     }
 
@@ -1902,7 +1900,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 2D group node value
      */
-    async createNode2d(): Promise<Node2d>;
+    createNode2d(): Node2d;
     /**
      * Create an empty 2D group node with an optional layer and name.
      *
@@ -1910,7 +1908,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 2D group node value
      */
-    async createNode2d(layer: Layer | OsbLayer | string | null): Promise<Node2d>;
+    createNode2d(layer: Layer | OsbLayer | string | null): Node2d;
     /**
      * Create an empty 2D group node with an optional layer and name.
      *
@@ -1919,7 +1917,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 2D group node value
      */
-    async createNode2d(layer: Layer | OsbLayer | string | null, name: string | null): Promise<Node2d>;
+    createNode2d(layer: Layer | OsbLayer | string | null, name: string | null): Node2d;
     /**
      * Create an empty 2D group node with an optional layer and name.
      *
@@ -1927,7 +1925,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 2D group node value
      */
-    async createNode2d(options: Node2dCreateOptions): Promise<Node2d>;
+    createNode2d(options: Node2dCreateOptions): Node2d;
     /**
      * Create an empty 2D group node with an optional layer and name.
      *
@@ -1935,7 +1933,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 2D group node value
      */
-    async createNode2d(...args: unknown[]): Promise<Node2d> {
+    createNode2d(...args: unknown[]): Node2d {
         const options: Node2dCreateOptions =
             args.length === 1 && isNode2dCreateOptions(args[0])
             ? args[0]
@@ -1948,7 +1946,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createNode2d: unsupported arguments`);
               })();
-        const value = await this.api.createNode2d((() => {
+        const value = this.api.createNode2d((() => {
             const layerValue = (options as Node2dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Node2dCreateOptions;
@@ -1964,7 +1962,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D group node value
      */
-    async createNode3d(): Promise<Node3d>;
+    createNode3d(): Node3d;
     /**
      * Create an empty 3D group node with an optional layer and name.
      *
@@ -1972,7 +1970,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D group node value
      */
-    async createNode3d(layer: Layer | OsbLayer | string | null): Promise<Node3d>;
+    createNode3d(layer: Layer | OsbLayer | string | null): Node3d;
     /**
      * Create an empty 3D group node with an optional layer and name.
      *
@@ -1981,7 +1979,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D group node value
      */
-    async createNode3d(layer: Layer | OsbLayer | string | null, name: string | null): Promise<Node3d>;
+    createNode3d(layer: Layer | OsbLayer | string | null, name: string | null): Node3d;
     /**
      * Create an empty 3D group node with an optional layer and name.
      *
@@ -1989,7 +1987,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D group node value
      */
-    async createNode3d(options: Node3dCreateOptions): Promise<Node3d>;
+    createNode3d(options: Node3dCreateOptions): Node3d;
     /**
      * Create an empty 3D group node with an optional layer and name.
      *
@@ -1997,7 +1995,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D group node value
      */
-    async createNode3d(...args: unknown[]): Promise<Node3d> {
+    createNode3d(...args: unknown[]): Node3d {
         const options: Node3dCreateOptions =
             args.length === 1 && isNode3dCreateOptions(args[0])
             ? args[0]
@@ -2010,7 +2008,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createNode3d: unsupported arguments`);
               })();
-        const value = await this.api.createNode3d((() => {
+        const value = this.api.createNode3d((() => {
             const layerValue = (options as Node3dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Node3dCreateOptions;
@@ -2026,7 +2024,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create an empty 2D object value.
      */
-    async createObject2d(): Promise<Object2d>;
+    createObject2d(): Object2d;
     /**
      * Create an empty 2D object value.
      *
@@ -2034,7 +2032,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create an empty 2D object value.
      */
-    async createObject2d(layer: Layer | OsbLayer | string | null): Promise<Object2d>;
+    createObject2d(layer: Layer | OsbLayer | string | null): Object2d;
     /**
      * Create an empty 2D object value.
      *
@@ -2043,7 +2041,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create an empty 2D object value.
      */
-    async createObject2d(layer: Layer | OsbLayer | string | null, name: string | null): Promise<Object2d>;
+    createObject2d(layer: Layer | OsbLayer | string | null, name: string | null): Object2d;
     /**
      * Create an empty 2D object value.
      *
@@ -2051,7 +2049,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create an empty 2D object value.
      */
-    async createObject2d(options: Node2dCreateOptions): Promise<Object2d>;
+    createObject2d(options: Node2dCreateOptions): Object2d;
     /**
      * Create an empty 2D object value.
      *
@@ -2059,7 +2057,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create an empty 2D object value.
      */
-    async createObject2d(...args: unknown[]): Promise<Object2d> {
+    createObject2d(...args: unknown[]): Object2d {
         const options: Node2dCreateOptions =
             args.length === 1 && isNode2dCreateOptions(args[0])
             ? args[0]
@@ -2072,7 +2070,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createObject2d: unsupported arguments`);
               })();
-        const value = await this.api.createObject2d((() => {
+        const value = this.api.createObject2d((() => {
             const layerValue = (options as Node2dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Node2dCreateOptions;
@@ -2088,7 +2086,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create an empty 3D object value.
      */
-    async createObject3d(): Promise<Object3d>;
+    createObject3d(): Object3d;
     /**
      * Create an empty 3D object value.
      *
@@ -2096,7 +2094,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create an empty 3D object value.
      */
-    async createObject3d(layer: Layer | OsbLayer | string | null): Promise<Object3d>;
+    createObject3d(layer: Layer | OsbLayer | string | null): Object3d;
     /**
      * Create an empty 3D object value.
      *
@@ -2105,7 +2103,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create an empty 3D object value.
      */
-    async createObject3d(layer: Layer | OsbLayer | string | null, name: string | null): Promise<Object3d>;
+    createObject3d(layer: Layer | OsbLayer | string | null, name: string | null): Object3d;
     /**
      * Create an empty 3D object value.
      *
@@ -2113,7 +2111,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create an empty 3D object value.
      */
-    async createObject3d(options: Node3dCreateOptions): Promise<Object3d>;
+    createObject3d(options: Node3dCreateOptions): Object3d;
     /**
      * Create an empty 3D object value.
      *
@@ -2121,7 +2119,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create an empty 3D object value.
      */
-    async createObject3d(...args: unknown[]): Promise<Object3d> {
+    createObject3d(...args: unknown[]): Object3d {
         const options: Node3dCreateOptions =
             args.length === 1 && isNode3dCreateOptions(args[0])
             ? args[0]
@@ -2134,7 +2132,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createObject3d: unsupported arguments`);
               })();
-        const value = await this.api.createObject3d((() => {
+        const value = this.api.createObject3d((() => {
             const layerValue = (options as Node3dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Node3dCreateOptions;
@@ -2150,7 +2148,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command sampling
      */
-    async createSampling(): Promise<CommandSampling>;
+    createSampling(): CommandSampling;
     /**
      * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
      *
@@ -2158,7 +2156,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command sampling
      */
-    async createSampling(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    createSampling(algorithm: SamplingAlgorithm | null): CommandSampling;
     /**
      * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
      *
@@ -2167,7 +2165,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command sampling
      */
-    async createSampling(algorithm: SamplingAlgorithm | null, timeStep: number | null): Promise<CommandSampling>;
+    createSampling(algorithm: SamplingAlgorithm | null, timeStep: number | null): CommandSampling;
     /**
      * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
      *
@@ -2177,7 +2175,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command sampling
      */
-    async createSampling(algorithm: SamplingAlgorithm | null, timeStep: number | null, options?: Omit<SamplingOptions, 'algorithm' | 'timeStep'>): Promise<CommandSampling>;
+    createSampling(algorithm: SamplingAlgorithm | null, timeStep: number | null, options?: Omit<SamplingOptions, 'algorithm' | 'timeStep'>): CommandSampling;
     /**
      * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
      *
@@ -2185,7 +2183,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command sampling
      */
-    async createSampling(options: SamplingOptions): Promise<CommandSampling>;
+    createSampling(options: SamplingOptions): CommandSampling;
     /**
      * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
      *
@@ -2193,7 +2191,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The command sampling
      */
-    async createSampling(...args: unknown[]): Promise<CommandSampling> {
+    createSampling(...args: unknown[]): CommandSampling {
         const options: SamplingOptions =
             args.length === 1 && isSamplingOptions(args[0])
             ? args[0]
@@ -2216,7 +2214,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `color` sampling
      */
-    async createSamplingColor(): Promise<ColorSampling>;
+    createSamplingColor(): ColorSampling;
     /**
      * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2224,7 +2222,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `color` sampling
      */
-    async createSamplingColor(algorithm: SamplingAlgorithm | null): Promise<ColorSampling>;
+    createSamplingColor(algorithm: SamplingAlgorithm | null): ColorSampling;
     /**
      * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2233,7 +2231,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `color` sampling
      */
-    async createSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<ColorSampling>;
+    createSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null): ColorSampling;
     /**
      * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2243,7 +2241,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `color` sampling
      */
-    async createSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<ColorSampling>;
+    createSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): ColorSampling;
     /**
      * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2254,7 +2252,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `color` sampling
      */
-    async createSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingColorOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<ColorSampling>;
+    createSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingColorOptions, 'algorithm' | 'tolerance' | 'timeStep'>): ColorSampling;
     /**
      * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2262,7 +2260,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `color` sampling
      */
-    async createSamplingColor(options: SamplingColorOptions): Promise<ColorSampling>;
+    createSamplingColor(options: SamplingColorOptions): ColorSampling;
     /**
      * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2270,7 +2268,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `color` sampling
      */
-    async createSamplingColor(...args: unknown[]): Promise<ColorSampling> {
+    createSamplingColor(...args: unknown[]): ColorSampling {
         const options: SamplingColorOptions =
             args.length === 1 && isSamplingColorOptions(args[0])
             ? args[0]
@@ -2295,7 +2293,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `fade` sampling
      */
-    async createSamplingFade(): Promise<FadeSampling>;
+    createSamplingFade(): FadeSampling;
     /**
      * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2303,7 +2301,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `fade` sampling
      */
-    async createSamplingFade(algorithm: SamplingAlgorithm | null): Promise<FadeSampling>;
+    createSamplingFade(algorithm: SamplingAlgorithm | null): FadeSampling;
     /**
      * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2312,7 +2310,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `fade` sampling
      */
-    async createSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<FadeSampling>;
+    createSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null): FadeSampling;
     /**
      * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2322,7 +2320,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `fade` sampling
      */
-    async createSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<FadeSampling>;
+    createSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): FadeSampling;
     /**
      * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2333,7 +2331,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `fade` sampling
      */
-    async createSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingFadeOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<FadeSampling>;
+    createSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingFadeOptions, 'algorithm' | 'tolerance' | 'timeStep'>): FadeSampling;
     /**
      * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2341,7 +2339,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `fade` sampling
      */
-    async createSamplingFade(options: SamplingFadeOptions): Promise<FadeSampling>;
+    createSamplingFade(options: SamplingFadeOptions): FadeSampling;
     /**
      * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2349,7 +2347,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `fade` sampling
      */
-    async createSamplingFade(...args: unknown[]): Promise<FadeSampling> {
+    createSamplingFade(...args: unknown[]): FadeSampling {
         const options: SamplingFadeOptions =
             args.length === 1 && isSamplingFadeOptions(args[0])
             ? args[0]
@@ -2374,7 +2372,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `move` sampling
      */
-    async createSamplingMove(): Promise<MoveSampling>;
+    createSamplingMove(): MoveSampling;
     /**
      * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2382,7 +2380,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `move` sampling
      */
-    async createSamplingMove(algorithm: SamplingAlgorithm | null): Promise<MoveSampling>;
+    createSamplingMove(algorithm: SamplingAlgorithm | null): MoveSampling;
     /**
      * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2391,7 +2389,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `move` sampling
      */
-    async createSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<MoveSampling>;
+    createSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null): MoveSampling;
     /**
      * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2401,7 +2399,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `move` sampling
      */
-    async createSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<MoveSampling>;
+    createSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): MoveSampling;
     /**
      * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2412,7 +2410,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `move` sampling
      */
-    async createSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<MoveSampling>;
+    createSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveOptions, 'algorithm' | 'tolerance' | 'timeStep'>): MoveSampling;
     /**
      * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2420,7 +2418,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `move` sampling
      */
-    async createSamplingMove(options: SamplingMoveOptions): Promise<MoveSampling>;
+    createSamplingMove(options: SamplingMoveOptions): MoveSampling;
     /**
      * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2428,7 +2426,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `move` sampling
      */
-    async createSamplingMove(...args: unknown[]): Promise<MoveSampling> {
+    createSamplingMove(...args: unknown[]): MoveSampling {
         const options: SamplingMoveOptions =
             args.length === 1 && isSamplingMoveOptions(args[0])
             ? args[0]
@@ -2453,7 +2451,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveX` sampling
      */
-    async createSamplingMoveX(): Promise<MoveXSampling>;
+    createSamplingMoveX(): MoveXSampling;
     /**
      * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2461,7 +2459,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveX` sampling
      */
-    async createSamplingMoveX(algorithm: SamplingAlgorithm | null): Promise<MoveXSampling>;
+    createSamplingMoveX(algorithm: SamplingAlgorithm | null): MoveXSampling;
     /**
      * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2470,7 +2468,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveX` sampling
      */
-    async createSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<MoveXSampling>;
+    createSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null): MoveXSampling;
     /**
      * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2480,7 +2478,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveX` sampling
      */
-    async createSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<MoveXSampling>;
+    createSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): MoveXSampling;
     /**
      * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2491,7 +2489,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveX` sampling
      */
-    async createSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveXOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<MoveXSampling>;
+    createSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveXOptions, 'algorithm' | 'tolerance' | 'timeStep'>): MoveXSampling;
     /**
      * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2499,7 +2497,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveX` sampling
      */
-    async createSamplingMoveX(options: SamplingMoveXOptions): Promise<MoveXSampling>;
+    createSamplingMoveX(options: SamplingMoveXOptions): MoveXSampling;
     /**
      * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2507,7 +2505,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveX` sampling
      */
-    async createSamplingMoveX(...args: unknown[]): Promise<MoveXSampling> {
+    createSamplingMoveX(...args: unknown[]): MoveXSampling {
         const options: SamplingMoveXOptions =
             args.length === 1 && isSamplingMoveXOptions(args[0])
             ? args[0]
@@ -2532,7 +2530,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveY` sampling
      */
-    async createSamplingMoveY(): Promise<MoveYSampling>;
+    createSamplingMoveY(): MoveYSampling;
     /**
      * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2540,7 +2538,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveY` sampling
      */
-    async createSamplingMoveY(algorithm: SamplingAlgorithm | null): Promise<MoveYSampling>;
+    createSamplingMoveY(algorithm: SamplingAlgorithm | null): MoveYSampling;
     /**
      * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2549,7 +2547,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveY` sampling
      */
-    async createSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<MoveYSampling>;
+    createSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null): MoveYSampling;
     /**
      * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2559,7 +2557,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveY` sampling
      */
-    async createSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<MoveYSampling>;
+    createSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): MoveYSampling;
     /**
      * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2570,7 +2568,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveY` sampling
      */
-    async createSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveYOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<MoveYSampling>;
+    createSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveYOptions, 'algorithm' | 'tolerance' | 'timeStep'>): MoveYSampling;
     /**
      * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2578,7 +2576,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveY` sampling
      */
-    async createSamplingMoveY(options: SamplingMoveYOptions): Promise<MoveYSampling>;
+    createSamplingMoveY(options: SamplingMoveYOptions): MoveYSampling;
     /**
      * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2586,7 +2584,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `moveY` sampling
      */
-    async createSamplingMoveY(...args: unknown[]): Promise<MoveYSampling> {
+    createSamplingMoveY(...args: unknown[]): MoveYSampling {
         const options: SamplingMoveYOptions =
             args.length === 1 && isSamplingMoveYOptions(args[0])
             ? args[0]
@@ -2611,7 +2609,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `rotate` sampling
      */
-    async createSamplingRotate(): Promise<RotateSampling>;
+    createSamplingRotate(): RotateSampling;
     /**
      * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2619,7 +2617,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `rotate` sampling
      */
-    async createSamplingRotate(algorithm: SamplingAlgorithm | null): Promise<RotateSampling>;
+    createSamplingRotate(algorithm: SamplingAlgorithm | null): RotateSampling;
     /**
      * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2628,7 +2626,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `rotate` sampling
      */
-    async createSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<RotateSampling>;
+    createSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null): RotateSampling;
     /**
      * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2638,7 +2636,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `rotate` sampling
      */
-    async createSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<RotateSampling>;
+    createSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): RotateSampling;
     /**
      * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2649,7 +2647,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `rotate` sampling
      */
-    async createSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingRotateOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<RotateSampling>;
+    createSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingRotateOptions, 'algorithm' | 'tolerance' | 'timeStep'>): RotateSampling;
     /**
      * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2657,7 +2655,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `rotate` sampling
      */
-    async createSamplingRotate(options: SamplingRotateOptions): Promise<RotateSampling>;
+    createSamplingRotate(options: SamplingRotateOptions): RotateSampling;
     /**
      * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2665,7 +2663,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `rotate` sampling
      */
-    async createSamplingRotate(...args: unknown[]): Promise<RotateSampling> {
+    createSamplingRotate(...args: unknown[]): RotateSampling {
         const options: SamplingRotateOptions =
             args.length === 1 && isSamplingRotateOptions(args[0])
             ? args[0]
@@ -2690,7 +2688,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scale` sampling
      */
-    async createSamplingScale(): Promise<ScaleSampling>;
+    createSamplingScale(): ScaleSampling;
     /**
      * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2698,7 +2696,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scale` sampling
      */
-    async createSamplingScale(algorithm: SamplingAlgorithm | null): Promise<ScaleSampling>;
+    createSamplingScale(algorithm: SamplingAlgorithm | null): ScaleSampling;
     /**
      * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2707,7 +2705,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scale` sampling
      */
-    async createSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<ScaleSampling>;
+    createSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null): ScaleSampling;
     /**
      * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2717,7 +2715,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scale` sampling
      */
-    async createSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<ScaleSampling>;
+    createSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): ScaleSampling;
     /**
      * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2728,7 +2726,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scale` sampling
      */
-    async createSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingScaleOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<ScaleSampling>;
+    createSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingScaleOptions, 'algorithm' | 'tolerance' | 'timeStep'>): ScaleSampling;
     /**
      * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2736,7 +2734,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scale` sampling
      */
-    async createSamplingScale(options: SamplingScaleOptions): Promise<ScaleSampling>;
+    createSamplingScale(options: SamplingScaleOptions): ScaleSampling;
     /**
      * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2744,7 +2742,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scale` sampling
      */
-    async createSamplingScale(...args: unknown[]): Promise<ScaleSampling> {
+    createSamplingScale(...args: unknown[]): ScaleSampling {
         const options: SamplingScaleOptions =
             args.length === 1 && isSamplingScaleOptions(args[0])
             ? args[0]
@@ -2769,7 +2767,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scaleVec` sampling
      */
-    async createSamplingScaleVec(): Promise<ScaleVecSampling>;
+    createSamplingScaleVec(): ScaleVecSampling;
     /**
      * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2777,7 +2775,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scaleVec` sampling
      */
-    async createSamplingScaleVec(algorithm: SamplingAlgorithm | null): Promise<ScaleVecSampling>;
+    createSamplingScaleVec(algorithm: SamplingAlgorithm | null): ScaleVecSampling;
     /**
      * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2786,7 +2784,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scaleVec` sampling
      */
-    async createSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<ScaleVecSampling>;
+    createSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null): ScaleVecSampling;
     /**
      * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2796,7 +2794,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scaleVec` sampling
      */
-    async createSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<ScaleVecSampling>;
+    createSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): ScaleVecSampling;
     /**
      * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2807,7 +2805,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scaleVec` sampling
      */
-    async createSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingScaleVecOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<ScaleVecSampling>;
+    createSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingScaleVecOptions, 'algorithm' | 'tolerance' | 'timeStep'>): ScaleVecSampling;
     /**
      * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2815,7 +2813,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scaleVec` sampling
      */
-    async createSamplingScaleVec(options: SamplingScaleVecOptions): Promise<ScaleVecSampling>;
+    createSamplingScaleVec(options: SamplingScaleVecOptions): ScaleVecSampling;
     /**
      * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
      *
@@ -2823,7 +2821,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The `scaleVec` sampling
      */
-    async createSamplingScaleVec(...args: unknown[]): Promise<ScaleVecSampling> {
+    createSamplingScaleVec(...args: unknown[]): ScaleVecSampling {
         const options: SamplingScaleVecOptions =
             args.length === 1 && isSamplingScaleVecOptions(args[0])
             ? args[0]
@@ -2848,7 +2846,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new empty 2D scene value
      */
-    async createScene2d(): Promise<Scene2d>;
+    createScene2d(): Scene2d;
     /**
      * Create an empty 2D scene value for building a baked storyboard.
      *
@@ -2856,7 +2854,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new empty 2D scene value
      */
-    async createScene2d(index: number | null): Promise<Scene2d>;
+    createScene2d(index: number | null): Scene2d;
     /**
      * Create an empty 2D scene value for building a baked storyboard.
      *
@@ -2865,7 +2863,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new empty 2D scene value
      */
-    async createScene2d(index: number | null, options?: Omit<SceneCreateOptions, 'index'>): Promise<Scene2d>;
+    createScene2d(index: number | null, options?: Omit<SceneCreateOptions, 'index'>): Scene2d;
     /**
      * Create an empty 2D scene value for building a baked storyboard.
      *
@@ -2873,7 +2871,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new empty 2D scene value
      */
-    async createScene2d(options: SceneCreateOptions): Promise<Scene2d>;
+    createScene2d(options: SceneCreateOptions): Scene2d;
     /**
      * Create an empty 2D scene value for building a baked storyboard.
      *
@@ -2881,7 +2879,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new empty 2D scene value
      */
-    async createScene2d(...args: unknown[]): Promise<Scene2d> {
+    createScene2d(...args: unknown[]): Scene2d {
         const options: SceneCreateOptions =
             args.length === 1 && isSceneCreateOptions(args[0])
             ? args[0]
@@ -2894,7 +2892,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createScene2d: unsupported arguments`);
               })();
-        const value = await this.api.createScene2d(options);
+        const value = this.api.createScene2d(options);
         return this.createValueClient('Scene2d', value) as Scene2d;
     }
 
@@ -2903,7 +2901,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new empty 3D scene value
      */
-    async createScene3d(): Promise<Scene3d>;
+    createScene3d(): Scene3d;
     /**
      * Create an empty 3D scene value for building a baked storyboard.
      *
@@ -2911,7 +2909,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new empty 3D scene value
      */
-    async createScene3d(index: number | null): Promise<Scene3d>;
+    createScene3d(index: number | null): Scene3d;
     /**
      * Create an empty 3D scene value for building a baked storyboard.
      *
@@ -2920,7 +2918,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new empty 3D scene value
      */
-    async createScene3d(index: number | null, options?: Omit<SceneCreateOptions, 'index'>): Promise<Scene3d>;
+    createScene3d(index: number | null, options?: Omit<SceneCreateOptions, 'index'>): Scene3d;
     /**
      * Create an empty 3D scene value for building a baked storyboard.
      *
@@ -2928,7 +2926,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new empty 3D scene value
      */
-    async createScene3d(options: SceneCreateOptions): Promise<Scene3d>;
+    createScene3d(options: SceneCreateOptions): Scene3d;
     /**
      * Create an empty 3D scene value for building a baked storyboard.
      *
@@ -2936,7 +2934,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new empty 3D scene value
      */
-    async createScene3d(...args: unknown[]): Promise<Scene3d> {
+    createScene3d(...args: unknown[]): Scene3d {
         const options: SceneCreateOptions =
             args.length === 1 && isSceneCreateOptions(args[0])
             ? args[0]
@@ -2949,7 +2947,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createScene3d: unsupported arguments`);
               })();
-        const value = await this.api.createScene3d(options);
+        const value = this.api.createScene3d(options);
         return this.createValueClient('Scene3d', value) as Scene3d;
     }
 
@@ -2958,7 +2956,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The new timeline context
      */
-    async createTimeline(): Promise<TimelineContext>;
+    createTimeline(): TimelineContext;
     /**
      * Create a timeline context and append it to the runtime's world when one exists.
      *
@@ -2966,7 +2964,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The new timeline context
      */
-    async createTimeline(index: number | null): Promise<TimelineContext>;
+    createTimeline(index: number | null): TimelineContext;
     /**
      * Create a timeline context and append it to the runtime's world when one exists.
      *
@@ -2975,7 +2973,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The new timeline context
      */
-    async createTimeline(index: number | null, options?: Omit<GeneratorTimelineCreateOptions, 'index'>): Promise<TimelineContext>;
+    createTimeline(index: number | null, options?: Omit<GeneratorTimelineCreateOptions, 'index'>): TimelineContext;
     /**
      * Create a timeline context and append it to the runtime's world when one exists.
      *
@@ -2983,7 +2981,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The new timeline context
      */
-    async createTimeline(options: GeneratorTimelineCreateOptions): Promise<TimelineContext>;
+    createTimeline(options: GeneratorTimelineCreateOptions): TimelineContext;
     /**
      * Create a timeline context and append it to the runtime's world when one exists.
      *
@@ -2991,7 +2989,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The new timeline context
      */
-    async createTimeline(...args: unknown[]): Promise<TimelineContext> {
+    createTimeline(...args: unknown[]): TimelineContext {
         const options: GeneratorTimelineCreateOptions =
             args.length === 1 && isGeneratorTimelineCreateOptions(args[0])
             ? args[0]
@@ -3012,7 +3010,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(): Promise<World>;
+    createWorld(): World;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
      *
@@ -3020,7 +3018,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(children: Node3dModel[]): Promise<World>;
+    createWorld(children: Node3dModel[]): World;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
      *
@@ -3029,7 +3027,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(children: Node3dModel[], options?: Omit<WorldCreateOptions, 'children'>): Promise<World>;
+    createWorld(children: Node3dModel[], options?: Omit<WorldCreateOptions, 'children'>): World;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
      *
@@ -3037,7 +3035,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(options: WorldCreateOptions): Promise<World>;
+    createWorld(options: WorldCreateOptions): World;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.
      *
@@ -3045,7 +3043,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(...args: unknown[]): Promise<World> {
+    createWorld(...args: unknown[]): World {
         const options: WorldCreateOptions =
             args.length === 1 && isWorldCreateOptions(args[0])
             ? args[0]
@@ -3058,7 +3056,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createWorld: unsupported arguments`);
               })();
-        const value = await this.api.createWorld(options);
+        const value = this.api.createWorld(options);
         return this.createValueClient('World', value) as World;
     }
 
@@ -3067,7 +3065,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
      */
-    async createWorld2d(): Promise<World2d>;
+    createWorld2d(): World2d;
     /**
      * Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
      *
@@ -3075,7 +3073,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
      */
-    async createWorld2d(children: Node3dModel[]): Promise<World2d>;
+    createWorld2d(children: Node3dModel[]): World2d;
     /**
      * Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
      *
@@ -3084,7 +3082,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
      */
-    async createWorld2d(children: Node3dModel[], options?: Omit<WorldCreateOptions, 'children'>): Promise<World2d>;
+    createWorld2d(children: Node3dModel[], options?: Omit<WorldCreateOptions, 'children'>): World2d;
     /**
      * Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
      *
@@ -3092,7 +3090,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
      */
-    async createWorld2d(options: WorldCreateOptions): Promise<World2d>;
+    createWorld2d(options: WorldCreateOptions): World2d;
     /**
      * Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
      *
@@ -3100,7 +3098,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
      */
-    async createWorld2d(...args: unknown[]): Promise<World2d> {
+    createWorld2d(...args: unknown[]): World2d {
         const options: WorldCreateOptions =
             args.length === 1 && isWorldCreateOptions(args[0])
             ? args[0]
@@ -3113,7 +3111,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createWorld2d: unsupported arguments`);
               })();
-        const value = await this.api.createWorld2d(options);
+        const value = this.api.createWorld2d(options);
         return this.createValueClient('World2d', value) as World2d;
     }
 
@@ -3122,7 +3120,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
      */
-    async createWorld3d(): Promise<World3d>;
+    createWorld3d(): World3d;
     /**
      * Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
      *
@@ -3130,7 +3128,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
      */
-    async createWorld3d(children: Node3dModel[]): Promise<World3d>;
+    createWorld3d(children: Node3dModel[]): World3d;
     /**
      * Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
      *
@@ -3139,7 +3137,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
      */
-    async createWorld3d(children: Node3dModel[], options?: Omit<WorldCreateOptions, 'children'>): Promise<World3d>;
+    createWorld3d(children: Node3dModel[], options?: Omit<WorldCreateOptions, 'children'>): World3d;
     /**
      * Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
      *
@@ -3147,7 +3145,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
      */
-    async createWorld3d(options: WorldCreateOptions): Promise<World3d>;
+    createWorld3d(options: WorldCreateOptions): World3d;
     /**
      * Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
      *
@@ -3155,7 +3153,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
      */
-    async createWorld3d(...args: unknown[]): Promise<World3d> {
+    createWorld3d(...args: unknown[]): World3d {
         const options: WorldCreateOptions =
             args.length === 1 && isWorldCreateOptions(args[0])
             ? args[0]
@@ -3168,7 +3166,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`createWorld3d: unsupported arguments`);
               })();
-        const value = await this.api.createWorld3d(options);
+        const value = this.api.createWorld3d(options);
         return this.createValueClient('World3d', value) as World3d;
     }
 
@@ -3177,7 +3175,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The built storyboard model
      */
-    async generate(): Promise<Storyboard>;
+    generate(): Storyboard;
     /**
      * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
      *
@@ -3185,7 +3183,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The built storyboard model
      */
-    async generate(options: GenerateOptions | null): Promise<Storyboard>;
+    generate(options: GenerateOptions | null): Storyboard;
     /**
      * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
      *
@@ -3193,7 +3191,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The built storyboard model
      */
-    async generate(options: GeneratorGenerateOptions): Promise<Storyboard>;
+    generate(options: GeneratorGenerateOptions): Storyboard;
     /**
      * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
      *
@@ -3201,7 +3199,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The built storyboard model
      */
-    async generate(...args: unknown[]): Promise<Storyboard> {
+    generate(...args: unknown[]): Storyboard {
         const options: GeneratorGenerateOptions =
             args.length === 1 && isGeneratorGenerateOptions(args[0])
             ? args[0]
@@ -3222,7 +3220,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The baked storyboard model
      */
-    async generateScene(scene: Scene): Promise<Storyboard>;
+    generateScene(scene: Scene): Storyboard;
     /**
      * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
      *
@@ -3231,7 +3229,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The baked storyboard model
      */
-    async generateScene(scene: Scene, options: GenerateOptions | null): Promise<Storyboard>;
+    generateScene(scene: Scene, options: GenerateOptions | null): Storyboard;
     /**
      * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
      *
@@ -3239,7 +3237,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The baked storyboard model
      */
-    async generateScene(options: SceneGenerateOptions): Promise<Storyboard>;
+    generateScene(options: SceneGenerateOptions): Storyboard;
     /**
      * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
      *
@@ -3247,7 +3245,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The baked storyboard model
      */
-    async generateScene(...args: unknown[]): Promise<Storyboard> {
+    generateScene(...args: unknown[]): Storyboard {
         const options: SceneGenerateOptions =
             args.length === 1 && isSceneGenerateOptions(args[0])
             ? args[0]
@@ -3268,7 +3266,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The named beatmap, or null
      */
-    async getBeatmap(name: string): Promise<Beatmap>;
+    getBeatmap(name: string): Beatmap;
     /**
      * Return a loaded beatmap by difficulty name, or null when it is missing.
      *
@@ -3276,7 +3274,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The named beatmap, or null
      */
-    async getBeatmap(options: BeatmapNameOptions): Promise<Beatmap>;
+    getBeatmap(options: BeatmapNameOptions): Beatmap;
     /**
      * Return a loaded beatmap by difficulty name, or null when it is missing.
      *
@@ -3284,7 +3282,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The named beatmap, or null
      */
-    async getBeatmap(...args: unknown[]): Promise<Beatmap> {
+    getBeatmap(...args: unknown[]): Beatmap {
         const options: BeatmapNameOptions =
             args.length === 1 && isBeatmapNameOptions(args[0])
             ? args[0]
@@ -3293,7 +3291,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`getBeatmap: unsupported arguments`);
               })();
-        const value = await this.api.getBeatmap(options);
+        const value = this.api.getBeatmap(options);
         return this.createValueClient('Beatmap', value) as Beatmap;
     }
 
@@ -3304,7 +3302,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The image dimensions at an arbitrary path
      */
-    async getBitmap(path: string): Promise<BitmapInfo>;
+    getBitmap(path: string): BitmapInfo;
     /**
      * Read image dimensions and metadata from an arbitrary file path.
      *
@@ -3312,7 +3310,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The image dimensions at an arbitrary path
      */
-    async getBitmap(options: PathOptions): Promise<BitmapInfo>;
+    getBitmap(options: PathOptions): BitmapInfo;
     /**
      * Read image dimensions and metadata from an arbitrary file path.
      *
@@ -3320,7 +3318,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The image dimensions at an arbitrary path
      */
-    async getBitmap(...args: unknown[]): Promise<BitmapInfo> {
+    getBitmap(...args: unknown[]): BitmapInfo {
         const options: PathOptions =
             args.length === 1 && isPathOptions(args[0])
             ? args[0]
@@ -3339,7 +3337,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching camera value
      */
-    async getCamera(index: number): Promise<Camera2d | Camera3d>;
+    getCamera(index: number): Camera2d | Camera3d;
     /**
      * Find a generator or world camera by index or name.
      *
@@ -3347,7 +3345,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching camera value
      */
-    async getCamera(name: string): Promise<Camera2d | Camera3d>;
+    getCamera(name: string): Camera2d | Camera3d;
     /**
      * Find a generator or world camera by index or name.
      *
@@ -3355,9 +3353,9 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching camera value
      */
-    async getCamera(indexOrName: number | string): Promise<Camera2d | Camera3d> {
+    getCamera(indexOrName: number | string): Camera2d | Camera3d {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getCamera(request) as { camera2d?: unknown; camera3d?: unknown };
+        const value = this.api.getCamera(request) as { camera2d?: unknown; camera3d?: unknown };
         return value.camera2d != null
             ? (this.createValueClient('Camera2d', value.camera2d) as Camera2d)
             : (this.createValueClient('Camera3d', value.camera3d ?? {}) as Camera3d);
@@ -3370,7 +3368,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching 2D camera value
      */
-    async getCamera2d(index: number): Promise<Camera2d>;
+    getCamera2d(index: number): Camera2d;
     /**
      * Find a 2D generator or world camera by index or name.
      *
@@ -3378,7 +3376,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching 2D camera value
      */
-    async getCamera2d(name: string): Promise<Camera2d>;
+    getCamera2d(name: string): Camera2d;
     /**
      * Find a 2D generator or world camera by index or name.
      *
@@ -3386,9 +3384,9 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching 2D camera value
      */
-    async getCamera2d(indexOrName: number | string): Promise<Camera2d> {
+    getCamera2d(indexOrName: number | string): Camera2d {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getCamera2d(request);
+        const value = this.api.getCamera2d(request);
         return this.createValueClient('Camera2d', value) as Camera2d;
     }
 
@@ -3399,7 +3397,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching 3D camera value
      */
-    async getCamera3d(index: number): Promise<Camera3d>;
+    getCamera3d(index: number): Camera3d;
     /**
      * Find a 3D generator or world camera by index or name.
      *
@@ -3407,7 +3405,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching 3D camera value
      */
-    async getCamera3d(name: string): Promise<Camera3d>;
+    getCamera3d(name: string): Camera3d;
     /**
      * Find a 3D generator or world camera by index or name.
      *
@@ -3415,9 +3413,9 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching 3D camera value
      */
-    async getCamera3d(indexOrName: number | string): Promise<Camera3d> {
+    getCamera3d(indexOrName: number | string): Camera3d {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getCamera3d(request);
+        const value = this.api.getCamera3d(request);
         return this.createValueClient('Camera3d', value) as Camera3d;
     }
 
@@ -3426,7 +3424,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Find a control point in the generator's active beatmap by index or name.
      */
-    async getControlPoint(): Promise<ControlPoint>;
+    getControlPoint(): ControlPoint;
     /**
      * Find a control point in the generator's active beatmap by index or name.
      *
@@ -3434,7 +3432,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Find a control point in the generator's active beatmap by index or name.
      */
-    async getControlPoint(index: number): Promise<ControlPoint>;
+    getControlPoint(index: number): ControlPoint;
     /**
      * Find a control point in the generator's active beatmap by index or name.
      *
@@ -3442,7 +3440,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns Find a control point in the generator's active beatmap by index or name.
      */
-    async getControlPoint(name: string): Promise<ControlPoint>;
+    getControlPoint(name: string): ControlPoint;
     /**
      * Find a control point in the generator's active beatmap by index or name.
      *
@@ -3450,9 +3448,9 @@ export abstract class Generator implements Disposable {
      *
      * @returns Find a control point in the generator's active beatmap by index or name.
      */
-    async getControlPoint(indexOrName?: number | string): Promise<ControlPoint> {
+    getControlPoint(indexOrName?: number | string): ControlPoint {
         const request = indexOrName === undefined ? {} : typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getControlPoint(request);
+        const value = this.api.getControlPoint(request);
         return this.createValueClient('ControlPoint', value) as ControlPoint;
     }
 
@@ -3464,7 +3462,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number): Promise<FftResult>;
+    getFft(time: number, magnitudes: number): FftResult;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3474,7 +3472,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null): Promise<FftResult>;
+    getFft(time: number, magnitudes: number, cutoff: number | null): FftResult;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3485,7 +3483,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null): Promise<FftResult>;
+    getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null): FftResult;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3497,7 +3495,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, options?: Omit<GetFftOptions, 'time' | 'magnitudes' | 'cutoff' | 'easing'>): Promise<FftResult>;
+    getFft(time: number, magnitudes: number, cutoff: number | null, easing: OsbEasing | null, options?: Omit<GetFftOptions, 'time' | 'magnitudes' | 'cutoff' | 'easing'>): FftResult;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3505,7 +3503,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(options: GetFftOptions): Promise<FftResult>;
+    getFft(options: GetFftOptions): FftResult;
     /**
      * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
@@ -3513,7 +3511,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT magnitudes
      */
-    async getFft(...args: unknown[]): Promise<FftResult> {
+    getFft(...args: unknown[]): FftResult {
         const options: GetFftOptions =
             args.length === 1 && isGetFftOptions(args[0])
             ? args[0]
@@ -3536,7 +3534,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT frequency in hertz
      */
-    async getFftFrequency(): Promise<number>;
+    getFftFrequency(): number;
     /**
      * Return the dominant or custom FFT frequency for the loaded audio.
      *
@@ -3544,7 +3542,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT frequency in hertz
      */
-    async getFftFrequency(customFrequency: number | null): Promise<number>;
+    getFftFrequency(customFrequency: number | null): number;
     /**
      * Return the dominant or custom FFT frequency for the loaded audio.
      *
@@ -3553,7 +3551,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT frequency in hertz
      */
-    async getFftFrequency(customFrequency: number | null, options?: Omit<FftFrequencyOptions, 'customFrequency'>): Promise<number>;
+    getFftFrequency(customFrequency: number | null, options?: Omit<FftFrequencyOptions, 'customFrequency'>): number;
     /**
      * Return the dominant or custom FFT frequency for the loaded audio.
      *
@@ -3561,7 +3559,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT frequency in hertz
      */
-    async getFftFrequency(options: FftFrequencyOptions): Promise<number>;
+    getFftFrequency(options: FftFrequencyOptions): number;
     /**
      * Return the dominant or custom FFT frequency for the loaded audio.
      *
@@ -3569,7 +3567,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The FFT frequency in hertz
      */
-    async getFftFrequency(...args: unknown[]): Promise<number> {
+    getFftFrequency(...args: unknown[]): number {
         const options: FftFrequencyOptions =
             args.length === 1 && isFftFrequencyOptions(args[0])
             ? args[0]
@@ -3582,7 +3580,7 @@ export abstract class Generator implements Disposable {
             : (() => {
                   throw new TypeError(`getFftFrequency: unsupported arguments`);
               })();
-        return (await this.api.getFftFrequency(options)).value;
+        return this.api.getFftFrequency(options).value;
     }
 
     /**
@@ -3592,7 +3590,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching group handle
      */
-    async getGroup(index: number): Promise<Group>;
+    getGroup(index: number): Group;
     /**
      * Find a storyboard group by index or name.
      *
@@ -3600,7 +3598,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching group handle
      */
-    async getGroup(name: string): Promise<Group>;
+    getGroup(name: string): Group;
     /**
      * Find a storyboard group by index or name.
      *
@@ -3608,9 +3606,9 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching group handle
      */
-    async getGroup(indexOrName: number | string): Promise<Group> {
+    getGroup(indexOrName: number | string): Group {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const handle = await this.api.getGroup(request);
+        const handle = this.api.getGroup(request);
         return this.createGroupClient(handle.layer ?? 0);
     }
 
@@ -3621,7 +3619,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(name: string): Promise<Layer>;
+    getLayer(name: string): Layer;
     /**
      * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
@@ -3630,7 +3628,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(name: string, osbLayer: OsbLayer | null): Promise<Layer>;
+    getLayer(name: string, osbLayer: OsbLayer | null): Layer;
     /**
      * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
@@ -3638,7 +3636,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(index: number): Promise<Layer>;
+    getLayer(index: number): Layer;
     /**
      * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
@@ -3647,7 +3645,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(index: number, osbLayer: OsbLayer | null): Promise<Layer>;
+    getLayer(index: number, osbLayer: OsbLayer | null): Layer;
     /**
      * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
@@ -3655,7 +3653,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(options: LayerHandleOptions): Promise<Layer>;
+    getLayer(options: LayerHandleOptions): Layer;
     /**
      * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
@@ -3663,7 +3661,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(optionsOrName?: LayerHandleOptions | string | number | Layer, osbLayer?: OsbLayer | null): Promise<Layer> {
+    getLayer(optionsOrName?: LayerHandleOptions | string | number | Layer, osbLayer?: OsbLayer | null): Layer {
         const options: LayerHandleOptions =
             typeof optionsOrName === 'string'
                 ? { name: optionsOrName, ...(osbLayer != null ? { osbLayer } : {}) }
@@ -3672,7 +3670,7 @@ export abstract class Generator implements Disposable {
                   : typeof optionsOrName === 'object' && optionsOrName !== null && 'handle' in optionsOrName && !('name' in optionsOrName)
                     ? ({} as LayerHandleOptions)
                     : ((optionsOrName ?? {}) as LayerHandleOptions);
-const handle = await this.api.getLayer(options);
+const handle = this.api.getLayer(options);
         return this.createLayerClient(handle.layer);
     }
 
@@ -3681,7 +3679,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLayer2d(): Promise<Layer2d>;
+    getLayer2d(): Layer2d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
@@ -3689,7 +3687,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLayer2d(name: string | null): Promise<Layer2d>;
+    getLayer2d(name: string | null): Layer2d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
@@ -3698,7 +3696,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLayer2d(name: string | null, osbLayer: OsbLayer | null): Promise<Layer2d>;
+    getLayer2d(name: string | null, osbLayer: OsbLayer | null): Layer2d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
@@ -3708,7 +3706,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLayer2d(name: string | null, osbLayer: OsbLayer | null, options?: Omit<LayerHandleOptions, 'name' | 'osbLayer'>): Promise<Layer2d>;
+    getLayer2d(name: string | null, osbLayer: OsbLayer | null, options?: Omit<LayerHandleOptions, 'name' | 'osbLayer'>): Layer2d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
@@ -3716,7 +3714,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLayer2d(options: LayerHandleOptions): Promise<Layer2d>;
+    getLayer2d(options: LayerHandleOptions): Layer2d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
@@ -3724,7 +3722,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLayer2d(...args: unknown[]): Promise<Layer2d> {
+    getLayer2d(...args: unknown[]): Layer2d {
         const options: LayerHandleOptions =
             args.length === 1 && isLayerHandleOptions(args[0])
             ? args[0]
@@ -3739,7 +3737,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`getLayer2d: unsupported arguments`);
               })();
-        const value = await this.api.getLayer2d(options);
+        const value = this.api.getLayer2d(options);
         return this.createValueClient('Layer2d', value) as Layer2d;
     }
 
@@ -3748,7 +3746,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLayer3d(): Promise<Layer3d>;
+    getLayer3d(): Layer3d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
@@ -3756,7 +3754,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLayer3d(name: string | null): Promise<Layer3d>;
+    getLayer3d(name: string | null): Layer3d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
@@ -3765,7 +3763,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLayer3d(name: string | null, osbLayer: OsbLayer | null): Promise<Layer3d>;
+    getLayer3d(name: string | null, osbLayer: OsbLayer | null): Layer3d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
@@ -3775,7 +3773,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLayer3d(name: string | null, osbLayer: OsbLayer | null, options?: Omit<LayerHandleOptions, 'name' | 'osbLayer'>): Promise<Layer3d>;
+    getLayer3d(name: string | null, osbLayer: OsbLayer | null, options?: Omit<LayerHandleOptions, 'name' | 'osbLayer'>): Layer3d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
@@ -3783,7 +3781,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLayer3d(options: LayerHandleOptions): Promise<Layer3d>;
+    getLayer3d(options: LayerHandleOptions): Layer3d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
@@ -3791,7 +3789,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLayer3d(...args: unknown[]): Promise<Layer3d> {
+    getLayer3d(...args: unknown[]): Layer3d {
         const options: LayerHandleOptions =
             args.length === 1 && isLayerHandleOptions(args[0])
             ? args[0]
@@ -3806,7 +3804,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`getLayer3d: unsupported arguments`);
               })();
-        const value = await this.api.getLayer3d(options);
+        const value = this.api.getLayer3d(options);
         return this.createValueClient('Layer3d', value) as Layer3d;
     }
 
@@ -3817,7 +3815,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The mapset image dimensions
      */
-    async getMapsetBitmap(path: string): Promise<BitmapInfo>;
+    getMapsetBitmap(path: string): BitmapInfo;
     /**
      * Read image dimensions from a path relative to the mapset root.
      *
@@ -3825,7 +3823,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The mapset image dimensions
      */
-    async getMapsetBitmap(options: PathOptions): Promise<BitmapInfo>;
+    getMapsetBitmap(options: PathOptions): BitmapInfo;
     /**
      * Read image dimensions from a path relative to the mapset root.
      *
@@ -3833,7 +3831,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The mapset image dimensions
      */
-    async getMapsetBitmap(...args: unknown[]): Promise<BitmapInfo> {
+    getMapsetBitmap(...args: unknown[]): BitmapInfo {
         const options: PathOptions =
             args.length === 1 && isPathOptions(args[0])
             ? args[0]
@@ -3852,7 +3850,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching node value
      */
-    async getNode(index: number): Promise<Node3d>;
+    getNode(index: number): Node3d;
     /**
      * Find a generator or scene node by index or name.
      *
@@ -3860,7 +3858,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching node value
      */
-    async getNode(name: string): Promise<Node3d>;
+    getNode(name: string): Node3d;
     /**
      * Find a generator or scene node by index or name.
      *
@@ -3868,9 +3866,9 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching node value
      */
-    async getNode(indexOrName: number | string): Promise<Node3d> {
+    getNode(indexOrName: number | string): Node3d {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getNode(request);
+        const value = this.api.getNode(request);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -3881,7 +3879,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching 2D node value
      */
-    async getNode2d(index: number): Promise<Node2d>;
+    getNode2d(index: number): Node2d;
     /**
      * Find a generator or 2D scene node by index or name.
      *
@@ -3889,7 +3887,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching 2D node value
      */
-    async getNode2d(name: string): Promise<Node2d>;
+    getNode2d(name: string): Node2d;
     /**
      * Find a generator or 2D scene node by index or name.
      *
@@ -3897,9 +3895,9 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching 2D node value
      */
-    async getNode2d(indexOrName: number | string): Promise<Node2d> {
+    getNode2d(indexOrName: number | string): Node2d {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getNode2d(request);
+        const value = this.api.getNode2d(request);
         return this.createValueClient('Node2d', value) as Node2d;
     }
 
@@ -3910,7 +3908,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching 3D node value
      */
-    async getNode3d(index: number): Promise<Node3d>;
+    getNode3d(index: number): Node3d;
     /**
      * Find a generator or 3D scene node by index or name.
      *
@@ -3918,7 +3916,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching 3D node value
      */
-    async getNode3d(name: string): Promise<Node3d>;
+    getNode3d(name: string): Node3d;
     /**
      * Find a generator or 3D scene node by index or name.
      *
@@ -3926,9 +3924,9 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching 3D node value
      */
-    async getNode3d(indexOrName: number | string): Promise<Node3d> {
+    getNode3d(indexOrName: number | string): Node3d {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getNode3d(request);
+        const value = this.api.getNode3d(request);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -3939,7 +3937,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Find a object object in the generator's 2d scene by index or name.
      */
-    async getObject2d(index: number): Promise<Object2d>;
+    getObject2d(index: number): Object2d;
     /**
      * Find a object object in the generator's 2d scene by index or name.
      *
@@ -3947,7 +3945,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Find a object object in the generator's 2d scene by index or name.
      */
-    async getObject2d(name: string): Promise<Object2d>;
+    getObject2d(name: string): Object2d;
     /**
      * Find a object object in the generator's 2d scene by index or name.
      *
@@ -3955,9 +3953,9 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Find a object object in the generator's 2d scene by index or name.
      */
-    async getObject2d(indexOrName: number | string): Promise<Object2d> {
+    getObject2d(indexOrName: number | string): Object2d {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getObject2d(request);
+        const value = this.api.getObject2d(request);
         return this.createValueClient('Object2d', value) as Object2d;
     }
 
@@ -3968,7 +3966,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Find a object object in the generator's 3d scene by index or name.
      */
-    async getObject3d(index: number): Promise<Object3d>;
+    getObject3d(index: number): Object3d;
     /**
      * Find a object object in the generator's 3d scene by index or name.
      *
@@ -3976,7 +3974,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Find a object object in the generator's 3d scene by index or name.
      */
-    async getObject3d(name: string): Promise<Object3d>;
+    getObject3d(name: string): Object3d;
     /**
      * Find a object object in the generator's 3d scene by index or name.
      *
@@ -3984,9 +3982,9 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Find a object object in the generator's 3d scene by index or name.
      */
-    async getObject3d(indexOrName: number | string): Promise<Object3d> {
+    getObject3d(indexOrName: number | string): Object3d {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getObject3d(request);
+        const value = this.api.getObject3d(request);
         return this.createValueClient('Object3d', value) as Object3d;
     }
 
@@ -3997,7 +3995,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The project image dimensions
      */
-    async getProjectBitmap(path: string): Promise<BitmapInfo>;
+    getProjectBitmap(path: string): BitmapInfo;
     /**
      * Read image dimensions from a path relative to the project root.
      *
@@ -4005,7 +4003,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The project image dimensions
      */
-    async getProjectBitmap(options: PathOptions): Promise<BitmapInfo>;
+    getProjectBitmap(options: PathOptions): BitmapInfo;
     /**
      * Read image dimensions from a path relative to the project root.
      *
@@ -4013,7 +4011,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The project image dimensions
      */
-    async getProjectBitmap(...args: unknown[]): Promise<BitmapInfo> {
+    getProjectBitmap(...args: unknown[]): BitmapInfo {
         const options: PathOptions =
             args.length === 1 && isPathOptions(args[0])
             ? args[0]
@@ -4032,7 +4030,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching scene value
      */
-    async getScene(index: number): Promise<Scene2d>;
+    getScene(index: number): Scene2d;
     /**
      * Find a generator scene by index or name.
      *
@@ -4040,7 +4038,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching scene value
      */
-    async getScene(name: string): Promise<Scene2d>;
+    getScene(name: string): Scene2d;
     /**
      * Find a generator scene by index or name.
      *
@@ -4048,9 +4046,9 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching scene value
      */
-    async getScene(indexOrName: number | string): Promise<Scene2d> {
+    getScene(indexOrName: number | string): Scene2d {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getScene(request);
+        const value = this.api.getScene(request);
         return this.createValueClient('Scene2d', value) as Scene2d;
     }
 
@@ -4059,7 +4057,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching world value
      */
-    async getWorld(): Promise<World>;
+    getWorld(): World;
     /**
      * Find the generator runtime's world by index or name.
      *
@@ -4067,7 +4065,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching world value
      */
-    async getWorld(index: number): Promise<World>;
+    getWorld(index: number): World;
     /**
      * Find the generator runtime's world by index or name.
      *
@@ -4075,7 +4073,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching world value
      */
-    async getWorld(name: string): Promise<World>;
+    getWorld(name: string): World;
     /**
      * Find the generator runtime's world by index or name.
      *
@@ -4083,9 +4081,9 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The matching world value
      */
-    async getWorld(indexOrName?: number | string): Promise<World> {
+    getWorld(indexOrName?: number | string): World {
         const request = indexOrName === undefined ? {} : typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
-        const value = await this.api.getWorld(request);
+        const value = this.api.getWorld(request);
         return this.createValueClient('World', value) as World;
     }
 
@@ -4094,7 +4092,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The active beatmap's hit objects
      */
-    async hitObjects(): Promise<HitObjectsResult> {
+    hitObjects(): HitObjectsResult {
         return this.api.hitObjects();
     }
 
@@ -4105,7 +4103,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The sprite count after import
      */
-    async importOsb(path: string): Promise<number>;
+    importOsb(path: string): number;
     /**
      * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
      *
@@ -4113,7 +4111,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The sprite count after import
      */
-    async importOsb(options: PathOptions): Promise<number>;
+    importOsb(options: PathOptions): number;
     /**
      * Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.
      *
@@ -4121,7 +4119,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The sprite count after import
      */
-    async importOsb(...args: unknown[]): Promise<number> {
+    importOsb(...args: unknown[]): number {
         const options: PathOptions =
             args.length === 1 && isPathOptions(args[0])
             ? args[0]
@@ -4130,7 +4128,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`importOsb: unsupported arguments`);
               })();
-        return (await this.api.importOsb(options)).spriteCount;
+        return this.api.importOsb(options).spriteCount;
     }
 
     /**
@@ -4140,7 +4138,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the path is a registered dependency
      */
-    async isWatched(path: string): Promise<boolean>;
+    isWatched(path: string): boolean;
     /**
      * Return whether a path is registered as a generator dependency.
      *
@@ -4148,7 +4146,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the path is a registered dependency
      */
-    async isWatched(options: PathOptions): Promise<boolean>;
+    isWatched(options: PathOptions): boolean;
     /**
      * Return whether a path is registered as a generator dependency.
      *
@@ -4156,7 +4154,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the path is a registered dependency
      */
-    async isWatched(...args: unknown[]): Promise<boolean> {
+    isWatched(...args: unknown[]): boolean {
         const options: PathOptions =
             args.length === 1 && isPathOptions(args[0])
             ? args[0]
@@ -4165,7 +4163,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`isWatched: unsupported arguments`);
               })();
-        return (await this.api.isWatched(options)).value;
+        return this.api.isWatched(options).value;
     }
 
     /**
@@ -4175,7 +4173,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The loaded audio duration in milliseconds
      */
-    async loadAudio(path: string): Promise<number>;
+    loadAudio(path: string): number;
     /**
      * Load a WAV audio file into the generator context and return its duration.
      *
@@ -4183,7 +4181,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The loaded audio duration in milliseconds
      */
-    async loadAudio(options: PathOptions): Promise<number>;
+    loadAudio(options: PathOptions): number;
     /**
      * Load a WAV audio file into the generator context and return its duration.
      *
@@ -4191,7 +4189,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The loaded audio duration in milliseconds
      */
-    async loadAudio(...args: unknown[]): Promise<number> {
+    loadAudio(...args: unknown[]): number {
         const options: PathOptions =
             args.length === 1 && isPathOptions(args[0])
             ? args[0]
@@ -4200,7 +4198,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`loadAudio: unsupported arguments`);
               })();
-        return (await this.api.loadAudio(options)).audioDuration;
+        return this.api.loadAudio(options).audioDuration;
     }
 
     /**
@@ -4210,7 +4208,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A summary of the loaded beatmap
      */
-    async loadBeatmap(text: string): Promise<LoadBeatmapResult>;
+    loadBeatmap(text: string): LoadBeatmapResult;
     /**
      * Parse .osu text and make it the active beatmap.
      *
@@ -4218,7 +4216,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A summary of the loaded beatmap
      */
-    async loadBeatmap(options: TextRequestOptions): Promise<LoadBeatmapResult>;
+    loadBeatmap(options: TextRequestOptions): LoadBeatmapResult;
     /**
      * Parse .osu text and make it the active beatmap.
      *
@@ -4226,7 +4224,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A summary of the loaded beatmap
      */
-    async loadBeatmap(...args: unknown[]): Promise<LoadBeatmapResult> {
+    loadBeatmap(...args: unknown[]): LoadBeatmapResult {
         const options: TextRequestOptions =
             args.length === 1 && isTextRequestOptions(args[0])
             ? args[0]
@@ -4245,7 +4243,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A summary of the loaded beatmap
      */
-    async loadBeatmapFile(path: string): Promise<LoadBeatmapResult>;
+    loadBeatmapFile(path: string): LoadBeatmapResult;
     /**
      * Parse a .osu file and make it the active beatmap.
      *
@@ -4253,7 +4251,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A summary of the loaded beatmap
      */
-    async loadBeatmapFile(options: PathOptions): Promise<LoadBeatmapResult>;
+    loadBeatmapFile(options: PathOptions): LoadBeatmapResult;
     /**
      * Parse a .osu file and make it the active beatmap.
      *
@@ -4261,7 +4259,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A summary of the loaded beatmap
      */
-    async loadBeatmapFile(...args: unknown[]): Promise<LoadBeatmapResult> {
+    loadBeatmapFile(...args: unknown[]): LoadBeatmapResult {
         const options: PathOptions =
             args.length === 1 && isPathOptions(args[0])
             ? args[0]
@@ -4280,7 +4278,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The beatmaps loaded from the mapset directory
      */
-    async loadMapset(path: string): Promise<BeatmapsResult>;
+    loadMapset(path: string): BeatmapsResult;
     /**
      * Load every .osu file from a mapset directory into the context.
      *
@@ -4288,7 +4286,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The beatmaps loaded from the mapset directory
      */
-    async loadMapset(options: PathOptions): Promise<BeatmapsResult>;
+    loadMapset(options: PathOptions): BeatmapsResult;
     /**
      * Load every .osu file from a mapset directory into the context.
      *
@@ -4296,7 +4294,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The beatmaps loaded from the mapset directory
      */
-    async loadMapset(...args: unknown[]): Promise<BeatmapsResult> {
+    loadMapset(...args: unknown[]): BeatmapsResult {
         const options: PathOptions =
             args.length === 1 && isPathOptions(args[0])
             ? args[0]
@@ -4315,7 +4313,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The line was appended to the generator log
      */
-    async log(text: string): Promise<void>;
+    log(text: string): void;
     /**
      * Append a line to the generator log.
      *
@@ -4323,7 +4321,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The line was appended to the generator log
      */
-    async log(options: TextRequestOptions): Promise<void>;
+    log(options: TextRequestOptions): void;
     /**
      * Append a line to the generator log.
      *
@@ -4331,7 +4329,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The line was appended to the generator log
      */
-    async log(...args: unknown[]): Promise<void> {
+    log(...args: unknown[]): void {
         const options: TextRequestOptions =
             args.length === 1 && isTextRequestOptions(args[0])
             ? args[0]
@@ -4340,7 +4338,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`log: unsupported arguments`);
               })();
-        await this.api.log(options);
+        this.api.log(options);
     }
 
     /**
@@ -4348,8 +4346,8 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The generator log text
      */
-    async logText(): Promise<string> {
-        return (await this.api.logText()).value;
+    logText(): string {
+        return this.api.logText().value;
     }
 
     /**
@@ -4360,7 +4358,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A deterministic random value
      */
-    async random(min: number, max: number): Promise<number>;
+    random(min: number, max: number): number;
     /**
      * Return a deterministic random number in the requested range.
      *
@@ -4368,7 +4366,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A deterministic random value
      */
-    async random(options: RandomOptions): Promise<number>;
+    random(options: RandomOptions): number;
     /**
      * Return a deterministic random number in the requested range.
      *
@@ -4376,7 +4374,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A deterministic random value
      */
-    async random(...args: unknown[]): Promise<number> {
+    random(...args: unknown[]): number {
         const options: RandomOptions =
             args.length === 1 && isRandomOptions(args[0])
             ? args[0]
@@ -4385,7 +4383,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`random: unsupported arguments`);
               })();
-        return (await this.api.random(options)).value;
+        return this.api.random(options).value;
     }
 
     /**
@@ -4396,7 +4394,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A deterministic random integer in min..max
      */
-    async randomInt(min: number, max: number): Promise<IntResult>;
+    randomInt(min: number, max: number): IntResult;
     /**
      * Return a deterministic random 64-bit integer in the requested range.
      *
@@ -4404,7 +4402,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A deterministic random integer in min..max
      */
-    async randomInt(options: RandomIntOptions): Promise<IntResult>;
+    randomInt(options: RandomIntOptions): IntResult;
     /**
      * Return a deterministic random 64-bit integer in the requested range.
      *
@@ -4412,7 +4410,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns A deterministic random integer in min..max
      */
-    async randomInt(...args: unknown[]): Promise<IntResult> {
+    randomInt(...args: unknown[]): IntResult {
         const options: RandomIntOptions =
             args.length === 1 && isRandomIntOptions(args[0])
             ? args[0]
@@ -4429,7 +4427,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The current RNG seed
      */
-    async randomSeed(): Promise<SeedResult> {
+    randomSeed(): SeedResult {
         return this.api.randomSeed();
     }
 
@@ -4440,7 +4438,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The mapset file's text contents
      */
-    async readMapsetFile(path: string): Promise<string>;
+    readMapsetFile(path: string): string;
     /**
      * Read a text file relative to the mapset root.
      *
@@ -4448,7 +4446,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The mapset file's text contents
      */
-    async readMapsetFile(options: PathOptions): Promise<string>;
+    readMapsetFile(options: PathOptions): string;
     /**
      * Read a text file relative to the mapset root.
      *
@@ -4456,7 +4454,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The mapset file's text contents
      */
-    async readMapsetFile(...args: unknown[]): Promise<string> {
+    readMapsetFile(...args: unknown[]): string {
         const options: PathOptions =
             args.length === 1 && isPathOptions(args[0])
             ? args[0]
@@ -4465,7 +4463,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`readMapsetFile: unsupported arguments`);
               })();
-        return (await this.api.readMapsetFile(options)).value;
+        return this.api.readMapsetFile(options).value;
     }
 
     /**
@@ -4475,7 +4473,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The project file's text contents
      */
-    async readProjectFile(path: string): Promise<string>;
+    readProjectFile(path: string): string;
     /**
      * Read a text file relative to the project root.
      *
@@ -4483,7 +4481,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The project file's text contents
      */
-    async readProjectFile(options: PathOptions): Promise<string>;
+    readProjectFile(options: PathOptions): string;
     /**
      * Read a text file relative to the project root.
      *
@@ -4491,7 +4489,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The project file's text contents
      */
-    async readProjectFile(...args: unknown[]): Promise<string> {
+    readProjectFile(...args: unknown[]): string {
         const options: PathOptions =
             args.length === 1 && isPathOptions(args[0])
             ? args[0]
@@ -4500,7 +4498,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`readProjectFile: unsupported arguments`);
               })();
-        return (await this.api.readProjectFile(options)).value;
+        return this.api.readProjectFile(options).value;
     }
 
     /**
@@ -4508,8 +4506,8 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether a transaction was rolled back
      */
-    async rollbackTransaction(): Promise<boolean> {
-        return (await this.api.rollbackTransaction()).value;
+    rollbackTransaction(): boolean {
+        return this.api.rollbackTransaction().value;
     }
 
     /**
@@ -4517,7 +4515,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The configured command sampling
      */
-    async sampling(): Promise<CommandSampling> {
+    sampling(): CommandSampling {
         return this.api.sampling();
     }
 
@@ -4526,7 +4524,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The runtime's scenes and count
      */
-    async scenes(): Promise<SceneListResult> {
+    scenes(): SceneListResult {
         return this.api.scenes();
     }
 
@@ -4537,7 +4535,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The applied RNG seed
      */
-    async seed(seed: number): Promise<SeedResult>;
+    seed(seed: number): SeedResult;
     /**
      * Set the generator's deterministic RNG seed and return it.
      *
@@ -4545,7 +4543,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The applied RNG seed
      */
-    async seed(options: RandomSeedOptions): Promise<SeedResult>;
+    seed(options: RandomSeedOptions): SeedResult;
     /**
      * Set the generator's deterministic RNG seed and return it.
      *
@@ -4553,7 +4551,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The applied RNG seed
      */
-    async seed(...args: unknown[]): Promise<SeedResult> {
+    seed(...args: unknown[]): SeedResult {
         const options: RandomSeedOptions =
             args.length === 1 && isRandomSeedOptions(args[0])
             ? args[0]
@@ -4572,7 +4570,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether a beatmap with the name exists and is now active
      */
-    async selectBeatmap(name: string): Promise<boolean>;
+    selectBeatmap(name: string): boolean;
     /**
      * Select a loaded beatmap by difficulty name and report whether it exists.
      *
@@ -4580,7 +4578,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether a beatmap with the name exists and is now active
      */
-    async selectBeatmap(options: BeatmapNameOptions): Promise<boolean>;
+    selectBeatmap(options: BeatmapNameOptions): boolean;
     /**
      * Select a loaded beatmap by difficulty name and report whether it exists.
      *
@@ -4588,7 +4586,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether a beatmap with the name exists and is now active
      */
-    async selectBeatmap(...args: unknown[]): Promise<boolean> {
+    selectBeatmap(...args: unknown[]): boolean {
         const options: BeatmapNameOptions =
             args.length === 1 && isBeatmapNameOptions(args[0])
             ? args[0]
@@ -4597,7 +4595,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`selectBeatmap: unsupported arguments`);
               })();
-        return (await this.api.selectBeatmap(options)).value;
+        return this.api.selectBeatmap(options).value;
     }
 
     /**
@@ -4607,7 +4605,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the difficulty was selected
      */
-    async selectDifficulty(difficulty: string): Promise<boolean>;
+    selectDifficulty(difficulty: string): boolean;
     /**
      * Switch the active .osu difficulty of a runtime timeline context by name.
      *
@@ -4616,7 +4614,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the difficulty was selected
      */
-    async selectDifficulty(difficulty: string, options?: Omit<GeneratorSelectDifficultyOptions, 'difficulty'>): Promise<boolean>;
+    selectDifficulty(difficulty: string, options?: Omit<GeneratorSelectDifficultyOptions, 'difficulty'>): boolean;
     /**
      * Switch the active .osu difficulty of a runtime timeline context by name.
      *
@@ -4624,7 +4622,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the difficulty was selected
      */
-    async selectDifficulty(options: GeneratorSelectDifficultyOptions): Promise<boolean>;
+    selectDifficulty(options: GeneratorSelectDifficultyOptions): boolean;
     /**
      * Switch the active .osu difficulty of a runtime timeline context by name.
      *
@@ -4632,7 +4630,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the difficulty was selected
      */
-    async selectDifficulty(...args: unknown[]): Promise<boolean> {
+    selectDifficulty(...args: unknown[]): boolean {
         const options: GeneratorSelectDifficultyOptions =
             args.length === 1 && isGeneratorSelectDifficultyOptions(args[0])
             ? args[0]
@@ -4643,7 +4641,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`selectDifficulty: unsupported arguments`);
               })();
-        return (await this.api.selectDifficulty(options)).value;
+        return this.api.selectDifficulty(options).value;
     }
 
     /**
@@ -4653,7 +4651,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the mapset was selected
      */
-    async selectMapset(name: string): Promise<boolean>;
+    selectMapset(name: string): boolean;
     /**
      * Switch the active mapset of a runtime timeline context by name.
      *
@@ -4662,7 +4660,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the mapset was selected
      */
-    async selectMapset(name: string, options?: Omit<GeneratorSelectMapsetOptions, 'name'>): Promise<boolean>;
+    selectMapset(name: string, options?: Omit<GeneratorSelectMapsetOptions, 'name'>): boolean;
     /**
      * Switch the active mapset of a runtime timeline context by name.
      *
@@ -4670,7 +4668,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the mapset was selected
      */
-    async selectMapset(options: GeneratorSelectMapsetOptions): Promise<boolean>;
+    selectMapset(options: GeneratorSelectMapsetOptions): boolean;
     /**
      * Switch the active mapset of a runtime timeline context by name.
      *
@@ -4678,7 +4676,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether the mapset was selected
      */
-    async selectMapset(...args: unknown[]): Promise<boolean> {
+    selectMapset(...args: unknown[]): boolean {
         const options: GeneratorSelectMapsetOptions =
             args.length === 1 && isGeneratorSelectMapsetOptions(args[0])
             ? args[0]
@@ -4689,7 +4687,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`selectMapset: unsupported arguments`);
               })();
-        return (await this.api.selectMapset(options)).value;
+        return this.api.selectMapset(options).value;
     }
 
     /**
@@ -4697,7 +4695,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether a matching timeline was selected
      */
-    async selectTimeline(): Promise<boolean>;
+    selectTimeline(): boolean;
     /**
      * Select the active timeline context by index or name for generator context queries.
      *
@@ -4705,7 +4703,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether a matching timeline was selected
      */
-    async selectTimeline(index: number | null): Promise<boolean>;
+    selectTimeline(index: number | null): boolean;
     /**
      * Select the active timeline context by index or name for generator context queries.
      *
@@ -4714,7 +4712,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether a matching timeline was selected
      */
-    async selectTimeline(index: number | null, options?: Omit<GeneratorTimelineSelectOptions, 'index'>): Promise<boolean>;
+    selectTimeline(index: number | null, options?: Omit<GeneratorTimelineSelectOptions, 'index'>): boolean;
     /**
      * Select the active timeline context by index or name for generator context queries.
      *
@@ -4722,7 +4720,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether a matching timeline was selected
      */
-    async selectTimeline(options: GeneratorTimelineSelectOptions): Promise<boolean>;
+    selectTimeline(options: GeneratorTimelineSelectOptions): boolean;
     /**
      * Select the active timeline context by index or name for generator context queries.
      *
@@ -4730,7 +4728,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns Whether a matching timeline was selected
      */
-    async selectTimeline(...args: unknown[]): Promise<boolean> {
+    selectTimeline(...args: unknown[]): boolean {
         const options: GeneratorTimelineSelectOptions =
             args.length === 1 && isGeneratorTimelineSelectOptions(args[0])
             ? args[0]
@@ -4743,7 +4741,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`selectTimeline: unsupported arguments`);
               })();
-        return (await this.api.selectTimeline(options)).value;
+        return this.api.selectTimeline(options).value;
     }
 
     /**
@@ -4753,7 +4751,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The generator log text was replaced
      */
-    async setLog(text: string): Promise<void>;
+    setLog(text: string): void;
     /**
      * Replace the generator log text.
      *
@@ -4761,7 +4759,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The generator log text was replaced
      */
-    async setLog(options: TextRequestOptions): Promise<void>;
+    setLog(options: TextRequestOptions): void;
     /**
      * Replace the generator log text.
      *
@@ -4769,7 +4767,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The generator log text was replaced
      */
-    async setLog(...args: unknown[]): Promise<void> {
+    setLog(...args: unknown[]): void {
         const options: TextRequestOptions =
             args.length === 1 && isTextRequestOptions(args[0])
             ? args[0]
@@ -4778,7 +4776,7 @@ const handle = await this.api.getLayer(options);
             : (() => {
                   throw new TypeError(`setLog: unsupported arguments`);
               })();
-        await this.api.setLog(options);
+        this.api.setLog(options);
     }
 
     /**
@@ -4786,8 +4784,8 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The storyboard sprite count
      */
-    async spriteCount(): Promise<number> {
-        return (await this.api.spriteCount()).spriteCount;
+    spriteCount(): number {
+        return this.api.spriteCount().spriteCount;
     }
 
     /**
@@ -4795,7 +4793,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The built storyboard model
      */
-    async storyboard(): Promise<Storyboard> {
+    storyboard(): Storyboard {
         return this.api.storyboard();
     }
 
@@ -4806,7 +4804,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The active red timing point
      */
-    async timingPointAt(time: number): Promise<ControlPointModel>;
+    timingPointAt(time: number): ControlPointModel;
     /**
      * Return the red timing point active in the loaded beatmap at a time.
      *
@@ -4814,7 +4812,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The active red timing point
      */
-    async timingPointAt(options: TimeOptions): Promise<ControlPointModel>;
+    timingPointAt(options: TimeOptions): ControlPointModel;
     /**
      * Return the red timing point active in the loaded beatmap at a time.
      *
@@ -4822,7 +4820,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The active red timing point
      */
-    async timingPointAt(...args: unknown[]): Promise<ControlPointModel> {
+    timingPointAt(...args: unknown[]): ControlPointModel {
         const options: TimeOptions =
             args.length === 1 && isTimeOptions(args[0])
             ? args[0]
@@ -4839,7 +4837,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The active beatmap's red timing points
      */
-    async timingPoints(): Promise<TimingPointsResult> {
+    timingPoints(): TimingPointsResult {
         return this.api.timingPoints();
     }
 
@@ -4852,7 +4850,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The timing ticks in the requested range
      */
-    async timingTicks(startTime: number, endTime: number, snapDivisor: number): Promise<TimingTicksResult>;
+    timingTicks(startTime: number, endTime: number, snapDivisor: number): TimingTicksResult;
     /**
      * Generate timing ticks over a span using the loaded beatmap.
      *
@@ -4860,7 +4858,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The timing ticks in the requested range
      */
-    async timingTicks(options: TimingTickSpanOptions): Promise<TimingTicksResult>;
+    timingTicks(options: TimingTickSpanOptions): TimingTicksResult;
     /**
      * Generate timing ticks over a span using the loaded beatmap.
      *
@@ -4868,7 +4866,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The timing ticks in the requested range
      */
-    async timingTicks(...args: unknown[]): Promise<TimingTicksResult> {
+    timingTicks(...args: unknown[]): TimingTicksResult {
         const options: TimingTickSpanOptions =
             args.length === 1 && isTimingTickSpanOptions(args[0])
             ? args[0]
@@ -4885,7 +4883,7 @@ const handle = await this.api.getLayer(options);
      *
      * @returns The runtime's world, or null
      */
-    async world(): Promise<OptionalWorldResult> {
+    world(): OptionalWorldResult {
         return this.api.world();
     }
 }

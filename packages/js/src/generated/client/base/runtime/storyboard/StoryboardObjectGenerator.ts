@@ -38,7 +38,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLayer2d(): Promise<Layer2d>;
+    getLayer2d(): Layer2d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
@@ -46,7 +46,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLayer2d(name: string | null): Promise<Layer2d>;
+    getLayer2d(name: string | null): Layer2d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
@@ -55,7 +55,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLayer2d(name: string | null, osbLayer: OsbLayer | null): Promise<Layer2d>;
+    getLayer2d(name: string | null, osbLayer: OsbLayer | null): Layer2d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
@@ -65,7 +65,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLayer2d(name: string | null, osbLayer: OsbLayer | null, options?: Omit<LayerHandleOptions, 'name' | 'osbLayer'>): Promise<Layer2d>;
+    getLayer2d(name: string | null, osbLayer: OsbLayer | null, options?: Omit<LayerHandleOptions, 'name' | 'osbLayer'>): Layer2d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
@@ -73,7 +73,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLayer2d(options: LayerHandleOptions): Promise<Layer2d>;
+    getLayer2d(options: LayerHandleOptions): Layer2d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      *
@@ -81,7 +81,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
      */
-    async getLayer2d(...args: unknown[]): Promise<Layer2d> {
+    getLayer2d(...args: unknown[]): Layer2d {
         const options: LayerHandleOptions =
             args.length === 1 && isLayerHandleOptions(args[0])
             ? args[0]
@@ -96,7 +96,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
             : (() => {
                   throw new TypeError(`getLayer2d: unsupported arguments`);
               })();
-        const value = await new StoryboardObjectGeneratorAPI(this.configuration).getLayer2d(options);
+        const value = new StoryboardObjectGeneratorAPI(this.configuration).getLayer2d(options);
         return this.createValueClient('Layer2d', value) as Layer2d;
     }
 
@@ -105,7 +105,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLayer3d(): Promise<Layer3d>;
+    getLayer3d(): Layer3d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
@@ -113,7 +113,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLayer3d(name: string | null): Promise<Layer3d>;
+    getLayer3d(name: string | null): Layer3d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
@@ -122,7 +122,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLayer3d(name: string | null, osbLayer: OsbLayer | null): Promise<Layer3d>;
+    getLayer3d(name: string | null, osbLayer: OsbLayer | null): Layer3d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
@@ -132,7 +132,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLayer3d(name: string | null, osbLayer: OsbLayer | null, options?: Omit<LayerHandleOptions, 'name' | 'osbLayer'>): Promise<Layer3d>;
+    getLayer3d(name: string | null, osbLayer: OsbLayer | null, options?: Omit<LayerHandleOptions, 'name' | 'osbLayer'>): Layer3d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
@@ -140,7 +140,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLayer3d(options: LayerHandleOptions): Promise<Layer3d>;
+    getLayer3d(options: LayerHandleOptions): Layer3d;
     /**
      * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      *
@@ -148,7 +148,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
      *
      * @returns Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
      */
-    async getLayer3d(...args: unknown[]): Promise<Layer3d> {
+    getLayer3d(...args: unknown[]): Layer3d {
         const options: LayerHandleOptions =
             args.length === 1 && isLayerHandleOptions(args[0])
             ? args[0]
@@ -163,7 +163,7 @@ export abstract class StoryboardObjectGenerator implements Disposable {
             : (() => {
                   throw new TypeError(`getLayer3d: unsupported arguments`);
               })();
-        const value = await new StoryboardObjectGeneratorAPI(this.configuration).getLayer3d(options);
+        const value = new StoryboardObjectGeneratorAPI(this.configuration).getLayer3d(options);
         return this.createValueClient('Layer3d', value) as Layer3d;
     }
 }

@@ -55,8 +55,9 @@ export interface SpriteClearCommandsRequest {
 
 
 
+
 /**
- * Check if a given object implements the SpriteClearCommandsRequest interface.
+ * Type guard that checks whether `value` matches `SpriteClearCommandsRequest`.
  */
 export function instanceOfSpriteClearCommandsRequest(value: object): value is SpriteClearCommandsRequest {
     if (!('kind' in value) || value['kind'] === undefined) return false;

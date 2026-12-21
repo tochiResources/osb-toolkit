@@ -37,8 +37,9 @@ export interface ImageGradientMapCreateRequest {
     white: ImageColor;
 }
 
+
 /**
- * Check if a given object implements the ImageGradientMapCreateRequest interface.
+ * Type guard that checks whether `value` matches `ImageGradientMapCreateRequest`.
  */
 export function instanceOfImageGradientMapCreateRequest(value: object): value is ImageGradientMapCreateRequest {
     if (!('black' in value) || value['black'] === undefined) return false;

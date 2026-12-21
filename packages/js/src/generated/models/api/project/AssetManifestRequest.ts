@@ -37,8 +37,9 @@ export interface AssetManifestRequest {
     sbPrefix?: string | null;
 }
 
+
 /**
- * Check if a given object implements the AssetManifestRequest interface.
+ * Type guard that checks whether `value` matches `AssetManifestRequest`.
  */
 export function instanceOfAssetManifestRequest(value: object): value is AssetManifestRequest {
     if (!('assets' in value) || value['assets'] === undefined) return false;

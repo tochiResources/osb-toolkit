@@ -140,8 +140,9 @@ export interface Triangle2dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Triangle2dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Triangle2dConfigureRequest`.
  */
 export function instanceOfTriangle2dConfigureRequest(value: object): value is Triangle2dConfigureRequest {
     return true;

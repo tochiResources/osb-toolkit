@@ -37,8 +37,9 @@ export interface Timeline {
     clips?: Array<TimelineClip>;
 }
 
+
 /**
- * Check if a given object implements the Timeline interface.
+ * Type guard that checks whether `value` matches `Timeline`.
  */
 export function instanceOfTimeline(value: object): value is Timeline {
     return true;

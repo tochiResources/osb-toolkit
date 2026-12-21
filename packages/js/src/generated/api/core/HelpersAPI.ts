@@ -29,177 +29,91 @@ import {
     HelperResultToJSON,
 } from '../../models/api/core/HelperResult';
 
-export interface ApiHelpersAPICallRequest {
-    /**
-     * 
-     */
-    helperRequest: HelperRequest;
-}
-
-export interface ApiHelpersAPICommandsRequest {
-    /**
-     * 
-     */
-    helperRequest: HelperRequest;
-}
-
-export interface ApiHelpersAPIKeyframesRequest {
-    /**
-     * 
-     */
-    helperRequest: HelperRequest;
-}
-
 /**
  * 
  */
-export class HelpersAPI extends runtime.BaseAPI {
+export class HelpersAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for call without sending the request
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
+     * @summary Dispatch a shared motion-graphics helper by name with a raw input object.
+     * @param helperRequest 
      */
-    protected async _callRequestOpts(requestParameters: ApiHelpersAPICallRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['helperRequest'] == null) {
+    call(
+        helperRequest: HelperRequest
+    ): HelperResult {
+        if (helperRequest == null) {
             throw new runtime.RequiredError(
                 'helperRequest',
                 'Required parameter "helperRequest" was null or undefined when calling call().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Helpers.call`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { helperRequest: helperRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Helpers.call`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: HelperRequestToJSON(requestParameters['helperRequest']),
-        };
+        });
+        return HelperResultFromJSON(response.json());
     }
 
     /**
-     * Dispatch a shared motion-graphics helper by name with a raw input object.
-     * Dispatch a shared motion-graphics helper by name with a raw input object.
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
+     * @summary Dispatch a storyboard command helper such as select, shift or merge by name.
+     * @param helperRequest 
      */
-    protected async _callRaw(requestParameters: ApiHelpersAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
-        const requestOptions = await this._callRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Dispatch a shared motion-graphics helper by name with a raw input object.
-     * Dispatch a shared motion-graphics helper by name with a raw input object.
-     */
-    async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
-        const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for commands without sending the request
-     */
-    protected async _commandsRequestOpts(requestParameters: ApiHelpersAPICommandsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['helperRequest'] == null) {
+    commands(
+        helperRequest: HelperRequest
+    ): CommandListResult {
+        if (helperRequest == null) {
             throw new runtime.RequiredError(
                 'helperRequest',
                 'Required parameter "helperRequest" was null or undefined when calling commands().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Helpers.commands`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { helperRequest: helperRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Helpers.commands`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: HelperRequestToJSON(requestParameters['helperRequest']),
-        };
+        });
+        return CommandListResultFromJSON(response.json());
     }
 
     /**
-     * Dispatch a storyboard command helper such as select, shift or merge by name.
-     * Dispatch a storyboard command helper such as select, shift or merge by name.
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
+     * @summary Dispatch a keyframe channel helper such as flatten, scale or align by name.
+     * @param helperRequest 
      */
-    protected async _commandsRaw(requestParameters: ApiHelpersAPICommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<CommandListResult>> {
-        const requestOptions = await this._commandsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => CommandListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Dispatch a storyboard command helper such as select, shift or merge by name.
-     * Dispatch a storyboard command helper such as select, shift or merge by name.
-     */
-    async commands(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<CommandListResult> {
-        const response = await this._commandsRaw({ helperRequest: helperRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for keyframes without sending the request
-     */
-    protected async _keyframesRequestOpts(requestParameters: ApiHelpersAPIKeyframesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['helperRequest'] == null) {
+    keyframes(
+        helperRequest: HelperRequest
+    ): HelperResult {
+        if (helperRequest == null) {
             throw new runtime.RequiredError(
                 'helperRequest',
                 'Required parameter "helperRequest" was null or undefined when calling keyframes().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Helpers.keyframes`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { helperRequest: helperRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Helpers.keyframes`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: HelperRequestToJSON(requestParameters['helperRequest']),
-        };
-    }
-
-    /**
-     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
-     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
-     */
-    protected async _keyframesRaw(requestParameters: ApiHelpersAPIKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
-        const requestOptions = await this._keyframesRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => HelperResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
-     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
-     */
-    async keyframes(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
-        const response = await this._keyframesRaw({ helperRequest: helperRequest }, initOverrides);
-        return await response.value();
+        });
+        return HelperResultFromJSON(response.json());
     }
 
 }

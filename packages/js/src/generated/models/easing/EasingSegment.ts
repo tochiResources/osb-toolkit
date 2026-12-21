@@ -51,8 +51,9 @@ export interface EasingSegment {
 
 
 
+
 /**
- * Check if a given object implements the EasingSegment interface.
+ * Type guard that checks whether `value` matches `EasingSegment`.
  */
 export function instanceOfEasingSegment(value: object): value is EasingSegment {
     if (!('end' in value) || value['end'] === undefined) return false;

@@ -61,8 +61,9 @@ export interface CommandFlattenCommandsRequest {
 
 
 
+
 /**
- * Check if a given object implements the CommandFlattenCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandFlattenCommandsRequest`.
  */
 export function instanceOfCommandFlattenCommandsRequest(value: object): value is CommandFlattenCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

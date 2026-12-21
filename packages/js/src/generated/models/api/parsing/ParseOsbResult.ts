@@ -29,8 +29,9 @@ export interface ParseOsbResult {
     spriteCount: number;
 }
 
+
 /**
- * Check if a given object implements the ParseOsbResult interface.
+ * Type guard that checks whether `value` matches `ParseOsbResult`.
  */
 export function instanceOfParseOsbResult(value: object): value is ParseOsbResult {
     if (!('layerCount' in value) || value['layerCount'] === undefined) return false;

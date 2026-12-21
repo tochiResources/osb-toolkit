@@ -69,793 +69,388 @@ import {
     Object2dToJSON,
 } from '../../models/storyboard/Object2d';
 
-export interface ApiLayer2dAPICreateAnimationRequest {
-    /**
-     * 
-     */
-    layer2dSpriteCreateRequest: Layer2dSpriteCreateRequest;
-}
-
-export interface ApiLayer2dAPICreateGameplayCursor2dRequest {
-    /**
-     * 
-     */
-    layer2dAutopilotCursorCreateRequest: Layer2dAutopilotCursorCreateRequest;
-}
-
-export interface ApiLayer2dAPICreateGameplayHitobjects2dRequest {
-    /**
-     * 
-     */
-    layer2dHitobjectsCreateRequest: Layer2dHitobjectsCreateRequest;
-}
-
-export interface ApiLayer2dAPICreateGameplaySpinners2dRequest {
-    /**
-     * 
-     */
-    layer2dSpinnerCreateRequest: Layer2dSpinnerCreateRequest;
-}
-
-export interface ApiLayer2dAPICreateLineRequest {
-    /**
-     * 
-     */
-    layer2dLineCreateRequest: Layer2dLineCreateRequest;
-}
-
-export interface ApiLayer2dAPICreateMeshRequest {
-    /**
-     * 
-     */
-    layer2dMeshCreateRequest: Layer2dMeshCreateRequest;
-}
-
-export interface ApiLayer2dAPICreateSpriteRequest {
-    /**
-     * 
-     */
-    layer2dSpriteCreateRequest: Layer2dSpriteCreateRequest;
-}
-
-export interface ApiLayer2dAPICreateTextRequest {
-    /**
-     * 
-     */
-    layer2dTextCreateRequest: Layer2dTextCreateRequest;
-}
-
-export interface ApiLayer2dAPICreateTriangleRequest {
-    /**
-     * 
-     */
-    layer2dTriangleCreateRequest: Layer2dTriangleCreateRequest;
-}
-
-export interface ApiLayer2dAPIGetAnimationRequest {
-    /**
-     * 
-     */
-    layer2dObjectRequest: Layer2dObjectRequest;
-}
-
-export interface ApiLayer2dAPIGetLineRequest {
-    /**
-     * 
-     */
-    layer2dObjectRequest: Layer2dObjectRequest;
-}
-
-export interface ApiLayer2dAPIGetMeshRequest {
-    /**
-     * 
-     */
-    layer2dObjectRequest: Layer2dObjectRequest;
-}
-
-export interface ApiLayer2dAPIGetSpriteRequest {
-    /**
-     * 
-     */
-    layer2dObjectRequest: Layer2dObjectRequest;
-}
-
-export interface ApiLayer2dAPIGetTriangleRequest {
-    /**
-     * 
-     */
-    layer2dObjectRequest: Layer2dObjectRequest;
-}
-
 /**
  * 
  */
-export class Layer2dAPI extends runtime.BaseAPI {
+export class Layer2dAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for createAnimation without sending the request
+     * Create a 2D animation on the layer; the layer is assigned from this layer.
+     * @summary Create a 2D animation on the layer; the layer is assigned from this layer.
+     * @param layer2dSpriteCreateRequest 
      */
-    protected async _createAnimationRequestOpts(requestParameters: ApiLayer2dAPICreateAnimationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dSpriteCreateRequest'] == null) {
+    createAnimation(
+        layer2dSpriteCreateRequest: Layer2dSpriteCreateRequest
+    ): Object2d {
+        if (layer2dSpriteCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dSpriteCreateRequest',
                 'Required parameter "layer2dSpriteCreateRequest" was null or undefined when calling createAnimation().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.createAnimation`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dSpriteCreateRequest: layer2dSpriteCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.createAnimation`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dSpriteCreateRequestToJSON(requestParameters['layer2dSpriteCreateRequest']),
-        };
+        });
+        return Object2dFromJSON(response.json());
     }
 
     /**
-     * Create a 2D animation on the layer; the layer is assigned from this layer.
-     * Create a 2D animation on the layer; the layer is assigned from this layer.
+     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * @summary Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer2dAutopilotCursorCreateRequest 
      */
-    protected async _createAnimationRaw(requestParameters: ApiLayer2dAPICreateAnimationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
-        const requestOptions = await this._createAnimationRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a 2D animation on the layer; the layer is assigned from this layer.
-     * Create a 2D animation on the layer; the layer is assigned from this layer.
-     */
-    async createAnimation(layer2dSpriteCreateRequest: Layer2dSpriteCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
-        const response = await this._createAnimationRaw({ layer2dSpriteCreateRequest: layer2dSpriteCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGameplayCursor2d without sending the request
-     */
-    protected async _createGameplayCursor2dRequestOpts(requestParameters: ApiLayer2dAPICreateGameplayCursor2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dAutopilotCursorCreateRequest'] == null) {
+    createGameplayCursor2d(
+        layer2dAutopilotCursorCreateRequest: Layer2dAutopilotCursorCreateRequest
+    ): Node2d {
+        if (layer2dAutopilotCursorCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dAutopilotCursorCreateRequest',
                 'Required parameter "layer2dAutopilotCursorCreateRequest" was null or undefined when calling createGameplayCursor2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.createGameplayCursor2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dAutopilotCursorCreateRequest: layer2dAutopilotCursorCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.createGameplayCursor2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dAutopilotCursorCreateRequestToJSON(requestParameters['layer2dAutopilotCursorCreateRequest']),
-        };
+        });
+        return Node2dFromJSON(response.json());
     }
 
     /**
-     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
-     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * @summary Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer2dHitobjectsCreateRequest 
      */
-    protected async _createGameplayCursor2dRaw(requestParameters: ApiLayer2dAPICreateGameplayCursor2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
-        const requestOptions = await this._createGameplayCursor2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
-     * Create an autopilot/replay cursor on the layer as one 2D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
-     */
-    async createGameplayCursor2d(layer2dAutopilotCursorCreateRequest: Layer2dAutopilotCursorCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
-        const response = await this._createGameplayCursor2dRaw({ layer2dAutopilotCursorCreateRequest: layer2dAutopilotCursorCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGameplayHitobjects2d without sending the request
-     */
-    protected async _createGameplayHitobjects2dRequestOpts(requestParameters: ApiLayer2dAPICreateGameplayHitobjects2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dHitobjectsCreateRequest'] == null) {
+    createGameplayHitobjects2d(
+        layer2dHitobjectsCreateRequest: Layer2dHitobjectsCreateRequest
+    ): Node2d {
+        if (layer2dHitobjectsCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dHitobjectsCreateRequest',
                 'Required parameter "layer2dHitobjectsCreateRequest" was null or undefined when calling createGameplayHitobjects2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.createGameplayHitobjects2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dHitobjectsCreateRequest: layer2dHitobjectsCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.createGameplayHitobjects2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dHitobjectsCreateRequestToJSON(requestParameters['layer2dHitobjectsCreateRequest']),
-        };
+        });
+        return Node2dFromJSON(response.json());
     }
 
     /**
-     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
-     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create the beatmap\'s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * @summary Create the beatmap\'s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * @param layer2dSpinnerCreateRequest 
      */
-    protected async _createGameplayHitobjects2dRaw(requestParameters: ApiLayer2dAPICreateGameplayHitobjects2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
-        const requestOptions = await this._createGameplayHitobjects2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
-     * Create the beatmap\'s hit objects (circles, sliders and spinners) on the layer as one 2D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
-     */
-    async createGameplayHitobjects2d(layer2dHitobjectsCreateRequest: Layer2dHitobjectsCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
-        const response = await this._createGameplayHitobjects2dRaw({ layer2dHitobjectsCreateRequest: layer2dHitobjectsCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createGameplaySpinners2d without sending the request
-     */
-    protected async _createGameplaySpinners2dRequestOpts(requestParameters: ApiLayer2dAPICreateGameplaySpinners2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dSpinnerCreateRequest'] == null) {
+    createGameplaySpinners2d(
+        layer2dSpinnerCreateRequest: Layer2dSpinnerCreateRequest
+    ): Node2d {
+        if (layer2dSpinnerCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dSpinnerCreateRequest',
                 'Required parameter "layer2dSpinnerCreateRequest" was null or undefined when calling createGameplaySpinners2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.createGameplaySpinners2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dSpinnerCreateRequest: layer2dSpinnerCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.createGameplaySpinners2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dSpinnerCreateRequestToJSON(requestParameters['layer2dSpinnerCreateRequest']),
-        };
+        });
+        return Node2dFromJSON(response.json());
     }
 
     /**
-     * Create the beatmap\'s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
-     * Create the beatmap\'s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
+     * Create a 2D line on the layer; the layer is assigned from this layer.
+     * @summary Create a 2D line on the layer; the layer is assigned from this layer.
+     * @param layer2dLineCreateRequest 
      */
-    protected async _createGameplaySpinners2dRaw(requestParameters: ApiLayer2dAPICreateGameplaySpinners2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
-        const requestOptions = await this._createGameplaySpinners2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create the beatmap\'s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
-     * Create the beatmap\'s spinners on the layer as one 2D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
-     */
-    async createGameplaySpinners2d(layer2dSpinnerCreateRequest: Layer2dSpinnerCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
-        const response = await this._createGameplaySpinners2dRaw({ layer2dSpinnerCreateRequest: layer2dSpinnerCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createLine without sending the request
-     */
-    protected async _createLineRequestOpts(requestParameters: ApiLayer2dAPICreateLineRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dLineCreateRequest'] == null) {
+    createLine(
+        layer2dLineCreateRequest: Layer2dLineCreateRequest
+    ): Object2d {
+        if (layer2dLineCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dLineCreateRequest',
                 'Required parameter "layer2dLineCreateRequest" was null or undefined when calling createLine().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.createLine`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dLineCreateRequest: layer2dLineCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.createLine`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dLineCreateRequestToJSON(requestParameters['layer2dLineCreateRequest']),
-        };
+        });
+        return Object2dFromJSON(response.json());
     }
 
     /**
-     * Create a 2D line on the layer; the layer is assigned from this layer.
-     * Create a 2D line on the layer; the layer is assigned from this layer.
+     * Create a 2D mesh on the layer; the layer is assigned from this layer.
+     * @summary Create a 2D mesh on the layer; the layer is assigned from this layer.
+     * @param layer2dMeshCreateRequest 
      */
-    protected async _createLineRaw(requestParameters: ApiLayer2dAPICreateLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
-        const requestOptions = await this._createLineRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a 2D line on the layer; the layer is assigned from this layer.
-     * Create a 2D line on the layer; the layer is assigned from this layer.
-     */
-    async createLine(layer2dLineCreateRequest: Layer2dLineCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
-        const response = await this._createLineRaw({ layer2dLineCreateRequest: layer2dLineCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createMesh without sending the request
-     */
-    protected async _createMeshRequestOpts(requestParameters: ApiLayer2dAPICreateMeshRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dMeshCreateRequest'] == null) {
+    createMesh(
+        layer2dMeshCreateRequest: Layer2dMeshCreateRequest
+    ): Object2d {
+        if (layer2dMeshCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dMeshCreateRequest',
                 'Required parameter "layer2dMeshCreateRequest" was null or undefined when calling createMesh().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.createMesh`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dMeshCreateRequest: layer2dMeshCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.createMesh`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dMeshCreateRequestToJSON(requestParameters['layer2dMeshCreateRequest']),
-        };
+        });
+        return Object2dFromJSON(response.json());
     }
 
     /**
-     * Create a 2D mesh on the layer; the layer is assigned from this layer.
-     * Create a 2D mesh on the layer; the layer is assigned from this layer.
+     * Create a 2D sprite on the layer; the layer is assigned from this layer.
+     * @summary Create a 2D sprite on the layer; the layer is assigned from this layer.
+     * @param layer2dSpriteCreateRequest 
      */
-    protected async _createMeshRaw(requestParameters: ApiLayer2dAPICreateMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
-        const requestOptions = await this._createMeshRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a 2D mesh on the layer; the layer is assigned from this layer.
-     * Create a 2D mesh on the layer; the layer is assigned from this layer.
-     */
-    async createMesh(layer2dMeshCreateRequest: Layer2dMeshCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
-        const response = await this._createMeshRaw({ layer2dMeshCreateRequest: layer2dMeshCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSprite without sending the request
-     */
-    protected async _createSpriteRequestOpts(requestParameters: ApiLayer2dAPICreateSpriteRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dSpriteCreateRequest'] == null) {
+    createSprite(
+        layer2dSpriteCreateRequest: Layer2dSpriteCreateRequest
+    ): Object2d {
+        if (layer2dSpriteCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dSpriteCreateRequest',
                 'Required parameter "layer2dSpriteCreateRequest" was null or undefined when calling createSprite().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.createSprite`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dSpriteCreateRequest: layer2dSpriteCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.createSprite`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dSpriteCreateRequestToJSON(requestParameters['layer2dSpriteCreateRequest']),
-        };
+        });
+        return Object2dFromJSON(response.json());
     }
 
     /**
-     * Create a 2D sprite on the layer; the layer is assigned from this layer.
-     * Create a 2D sprite on the layer; the layer is assigned from this layer.
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     * @summary Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     * @param layer2dTextCreateRequest 
      */
-    protected async _createSpriteRaw(requestParameters: ApiLayer2dAPICreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
-        const requestOptions = await this._createSpriteRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a 2D sprite on the layer; the layer is assigned from this layer.
-     * Create a 2D sprite on the layer; the layer is assigned from this layer.
-     */
-    async createSprite(layer2dSpriteCreateRequest: Layer2dSpriteCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
-        const response = await this._createSpriteRaw({ layer2dSpriteCreateRequest: layer2dSpriteCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createText without sending the request
-     */
-    protected async _createTextRequestOpts(requestParameters: ApiLayer2dAPICreateTextRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dTextCreateRequest'] == null) {
+    createText(
+        layer2dTextCreateRequest: Layer2dTextCreateRequest
+    ): Node2d {
+        if (layer2dTextCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dTextCreateRequest',
                 'Required parameter "layer2dTextCreateRequest" was null or undefined when calling createText().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.createText`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dTextCreateRequest: layer2dTextCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.createText`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dTextCreateRequestToJSON(requestParameters['layer2dTextCreateRequest']),
-        };
+        });
+        return Node2dFromJSON(response.json());
     }
 
     /**
-     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
-     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     * Create a 2D triangle on the layer; the layer is assigned from this layer.
+     * @summary Create a 2D triangle on the layer; the layer is assigned from this layer.
+     * @param layer2dTriangleCreateRequest 
      */
-    protected async _createTextRaw(requestParameters: ApiLayer2dAPICreateTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
-        const requestOptions = await this._createTextRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
-     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
-     */
-    async createText(layer2dTextCreateRequest: Layer2dTextCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
-        const response = await this._createTextRaw({ layer2dTextCreateRequest: layer2dTextCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createTriangle without sending the request
-     */
-    protected async _createTriangleRequestOpts(requestParameters: ApiLayer2dAPICreateTriangleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dTriangleCreateRequest'] == null) {
+    createTriangle(
+        layer2dTriangleCreateRequest: Layer2dTriangleCreateRequest
+    ): Object2d {
+        if (layer2dTriangleCreateRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dTriangleCreateRequest',
                 'Required parameter "layer2dTriangleCreateRequest" was null or undefined when calling createTriangle().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.createTriangle`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dTriangleCreateRequest: layer2dTriangleCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.createTriangle`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dTriangleCreateRequestToJSON(requestParameters['layer2dTriangleCreateRequest']),
-        };
+        });
+        return Object2dFromJSON(response.json());
     }
 
     /**
-     * Create a 2D triangle on the layer; the layer is assigned from this layer.
-     * Create a 2D triangle on the layer; the layer is assigned from this layer.
+     * Look up a 2D animation created on the layer by index or name.
+     * @summary Look up a 2D animation created on the layer by index or name.
+     * @param layer2dObjectRequest 
      */
-    protected async _createTriangleRaw(requestParameters: ApiLayer2dAPICreateTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
-        const requestOptions = await this._createTriangleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a 2D triangle on the layer; the layer is assigned from this layer.
-     * Create a 2D triangle on the layer; the layer is assigned from this layer.
-     */
-    async createTriangle(layer2dTriangleCreateRequest: Layer2dTriangleCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
-        const response = await this._createTriangleRaw({ layer2dTriangleCreateRequest: layer2dTriangleCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getAnimation without sending the request
-     */
-    protected async _getAnimationRequestOpts(requestParameters: ApiLayer2dAPIGetAnimationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dObjectRequest'] == null) {
+    getAnimation(
+        layer2dObjectRequest: Layer2dObjectRequest
+    ): Object2d {
+        if (layer2dObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dObjectRequest',
                 'Required parameter "layer2dObjectRequest" was null or undefined when calling getAnimation().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.getAnimation`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dObjectRequest: layer2dObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.getAnimation`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dObjectRequestToJSON(requestParameters['layer2dObjectRequest']),
-        };
+        });
+        return Object2dFromJSON(response.json());
     }
 
     /**
-     * Look up a 2D animation created on the layer by index or name.
-     * Look up a 2D animation created on the layer by index or name.
+     * Look up a 2D line created on the layer by index or name.
+     * @summary Look up a 2D line created on the layer by index or name.
+     * @param layer2dObjectRequest 
      */
-    protected async _getAnimationRaw(requestParameters: ApiLayer2dAPIGetAnimationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
-        const requestOptions = await this._getAnimationRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a 2D animation created on the layer by index or name.
-     * Look up a 2D animation created on the layer by index or name.
-     */
-    async getAnimation(layer2dObjectRequest: Layer2dObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
-        const response = await this._getAnimationRaw({ layer2dObjectRequest: layer2dObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getLine without sending the request
-     */
-    protected async _getLineRequestOpts(requestParameters: ApiLayer2dAPIGetLineRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dObjectRequest'] == null) {
+    getLine(
+        layer2dObjectRequest: Layer2dObjectRequest
+    ): Object2d {
+        if (layer2dObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dObjectRequest',
                 'Required parameter "layer2dObjectRequest" was null or undefined when calling getLine().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.getLine`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dObjectRequest: layer2dObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.getLine`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dObjectRequestToJSON(requestParameters['layer2dObjectRequest']),
-        };
+        });
+        return Object2dFromJSON(response.json());
     }
 
     /**
-     * Look up a 2D line created on the layer by index or name.
-     * Look up a 2D line created on the layer by index or name.
+     * Look up a 2D mesh created on the layer by index or name.
+     * @summary Look up a 2D mesh created on the layer by index or name.
+     * @param layer2dObjectRequest 
      */
-    protected async _getLineRaw(requestParameters: ApiLayer2dAPIGetLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
-        const requestOptions = await this._getLineRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a 2D line created on the layer by index or name.
-     * Look up a 2D line created on the layer by index or name.
-     */
-    async getLine(layer2dObjectRequest: Layer2dObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
-        const response = await this._getLineRaw({ layer2dObjectRequest: layer2dObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getMesh without sending the request
-     */
-    protected async _getMeshRequestOpts(requestParameters: ApiLayer2dAPIGetMeshRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dObjectRequest'] == null) {
+    getMesh(
+        layer2dObjectRequest: Layer2dObjectRequest
+    ): Object2d {
+        if (layer2dObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dObjectRequest',
                 'Required parameter "layer2dObjectRequest" was null or undefined when calling getMesh().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.getMesh`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dObjectRequest: layer2dObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.getMesh`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dObjectRequestToJSON(requestParameters['layer2dObjectRequest']),
-        };
+        });
+        return Object2dFromJSON(response.json());
     }
 
     /**
-     * Look up a 2D mesh created on the layer by index or name.
-     * Look up a 2D mesh created on the layer by index or name.
+     * Look up a 2D sprite created on the layer by index or name.
+     * @summary Look up a 2D sprite created on the layer by index or name.
+     * @param layer2dObjectRequest 
      */
-    protected async _getMeshRaw(requestParameters: ApiLayer2dAPIGetMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
-        const requestOptions = await this._getMeshRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a 2D mesh created on the layer by index or name.
-     * Look up a 2D mesh created on the layer by index or name.
-     */
-    async getMesh(layer2dObjectRequest: Layer2dObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
-        const response = await this._getMeshRaw({ layer2dObjectRequest: layer2dObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getSprite without sending the request
-     */
-    protected async _getSpriteRequestOpts(requestParameters: ApiLayer2dAPIGetSpriteRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dObjectRequest'] == null) {
+    getSprite(
+        layer2dObjectRequest: Layer2dObjectRequest
+    ): Object2d {
+        if (layer2dObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dObjectRequest',
                 'Required parameter "layer2dObjectRequest" was null or undefined when calling getSprite().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.getSprite`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dObjectRequest: layer2dObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.getSprite`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dObjectRequestToJSON(requestParameters['layer2dObjectRequest']),
-        };
+        });
+        return Object2dFromJSON(response.json());
     }
 
     /**
-     * Look up a 2D sprite created on the layer by index or name.
-     * Look up a 2D sprite created on the layer by index or name.
+     * Look up a 2D triangle created on the layer by index or name.
+     * @summary Look up a 2D triangle created on the layer by index or name.
+     * @param layer2dObjectRequest 
      */
-    protected async _getSpriteRaw(requestParameters: ApiLayer2dAPIGetSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
-        const requestOptions = await this._getSpriteRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a 2D sprite created on the layer by index or name.
-     * Look up a 2D sprite created on the layer by index or name.
-     */
-    async getSprite(layer2dObjectRequest: Layer2dObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
-        const response = await this._getSpriteRaw({ layer2dObjectRequest: layer2dObjectRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getTriangle without sending the request
-     */
-    protected async _getTriangleRequestOpts(requestParameters: ApiLayer2dAPIGetTriangleRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layer2dObjectRequest'] == null) {
+    getTriangle(
+        layer2dObjectRequest: Layer2dObjectRequest
+    ): Object2d {
+        if (layer2dObjectRequest == null) {
             throw new runtime.RequiredError(
                 'layer2dObjectRequest',
                 'Required parameter "layer2dObjectRequest" was null or undefined when calling getTriangle().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer2d.getTriangle`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layer2dObjectRequest: layer2dObjectRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Layer2d.getTriangle`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Layer2dObjectRequestToJSON(requestParameters['layer2dObjectRequest']),
-        };
-    }
-
-    /**
-     * Look up a 2D triangle created on the layer by index or name.
-     * Look up a 2D triangle created on the layer by index or name.
-     */
-    protected async _getTriangleRaw(requestParameters: ApiLayer2dAPIGetTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
-        const requestOptions = await this._getTriangleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Look up a 2D triangle created on the layer by index or name.
-     * Look up a 2D triangle created on the layer by index or name.
-     */
-    async getTriangle(layer2dObjectRequest: Layer2dObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
-        const response = await this._getTriangleRaw({ layer2dObjectRequest: layer2dObjectRequest }, initOverrides);
-        return await response.value();
+        });
+        return Object2dFromJSON(response.json());
     }
 
 }

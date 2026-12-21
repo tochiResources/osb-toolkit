@@ -57,8 +57,9 @@ export interface FrameStats {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the FrameStats interface.
+ * Type guard that checks whether `value` matches `FrameStats`.
  */
 export function instanceOfFrameStats(value: object): value is FrameStats {
     if (!('batches' in value) || value['batches'] === undefined) return false;

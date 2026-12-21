@@ -45,8 +45,9 @@ export interface ImageOutlineRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the ImageOutlineRequest interface.
+ * Type guard that checks whether `value` matches `ImageOutlineRequest`.
  */
 export function instanceOfImageOutlineRequest(value: object): value is ImageOutlineRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

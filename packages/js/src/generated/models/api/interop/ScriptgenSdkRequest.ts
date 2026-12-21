@@ -50,8 +50,9 @@ export interface ScriptgenSdkRequest {
 
 
 
+
 /**
- * Check if a given object implements the ScriptgenSdkRequest interface.
+ * Type guard that checks whether `value` matches `ScriptgenSdkRequest`.
  */
 export function instanceOfScriptgenSdkRequest(value: object): value is ScriptgenSdkRequest {
     if (!('project' in value) || value['project'] === undefined) return false;

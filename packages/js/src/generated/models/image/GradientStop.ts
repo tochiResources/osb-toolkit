@@ -37,8 +37,9 @@ export interface GradientStop {
     offset: number;
 }
 
+
 /**
- * Check if a given object implements the GradientStop interface.
+ * Type guard that checks whether `value` matches `GradientStop`.
  */
 export function instanceOfGradientStop(value: object): value is GradientStop {
     if (!('color' in value) || value['color'] === undefined) return false;

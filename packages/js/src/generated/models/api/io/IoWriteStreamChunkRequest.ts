@@ -29,8 +29,9 @@ export interface IoWriteStreamChunkRequest {
     id: string;
 }
 
+
 /**
- * Check if a given object implements the IoWriteStreamChunkRequest interface.
+ * Type guard that checks whether `value` matches `IoWriteStreamChunkRequest`.
  */
 export function instanceOfIoWriteStreamChunkRequest(value: object): value is IoWriteStreamChunkRequest {
     if (!('content' in value) || value['content'] === undefined) return false;

@@ -78,8 +78,9 @@ export interface Mask {
 
 
 
+
 /**
- * Check if a given object implements the Mask interface.
+ * Type guard that checks whether `value` matches `Mask`.
  */
 export function instanceOfMask(value: object): value is Mask {
     return true;

@@ -192,8 +192,9 @@ export interface Shape {
 
 
 
+
 /**
- * Check if a given object implements the Shape interface.
+ * Type guard that checks whether `value` matches `Shape`.
  */
 export function instanceOfShape(value: object): value is Shape {
     if (!('center' in value) || value['center'] === undefined) return false;

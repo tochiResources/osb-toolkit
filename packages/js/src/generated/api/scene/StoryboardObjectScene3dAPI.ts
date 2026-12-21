@@ -29,121 +29,64 @@ import {
     LayerHandleRequestToJSON,
 } from '../../models/api/storyboard/LayerHandleRequest';
 
-export interface ApiStoryboardObjectScene3dAPIGetLayer2dRequest {
-    /**
-     * 
-     */
-    layerHandleRequest: LayerHandleRequest;
-}
-
-export interface ApiStoryboardObjectScene3dAPIGetLayer3dRequest {
-    /**
-     * 
-     */
-    layerHandleRequest: LayerHandleRequest;
-}
-
 /**
  * 
  */
-export class StoryboardObjectScene3dAPI extends runtime.BaseAPI {
+export class StoryboardObjectScene3dAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for getLayer2d without sending the request
+     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+     * @summary Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+     * @param layerHandleRequest 
      */
-    protected async _getLayer2dRequestOpts(requestParameters: ApiStoryboardObjectScene3dAPIGetLayer2dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerHandleRequest'] == null) {
+    getLayer2d(
+        layerHandleRequest: LayerHandleRequest
+    ): Layer2d {
+        if (layerHandleRequest == null) {
             throw new runtime.RequiredError(
                 'layerHandleRequest',
                 'Required parameter "layerHandleRequest" was null or undefined when calling getLayer2d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/StoryboardObjectScene3d.getLayer2d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerHandleRequest: layerHandleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/StoryboardObjectScene3d.getLayer2d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
-        };
+        });
+        return Layer2dFromJSON(response.json());
     }
 
     /**
-     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
-     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
+     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+     * @summary Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
+     * @param layerHandleRequest 
      */
-    protected async _getLayer2dRaw(requestParameters: ApiStoryboardObjectScene3dAPIGetLayer2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Layer2d>> {
-        const requestOptions = await this._getLayer2dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Layer2dFromJSON(jsonValue));
-    }
-
-    /**
-     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
-     * Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
-     */
-    async getLayer2d(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Layer2d> {
-        const response = await this._getLayer2dRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for getLayer3d without sending the request
-     */
-    protected async _getLayer3dRequestOpts(requestParameters: ApiStoryboardObjectScene3dAPIGetLayer3dRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerHandleRequest'] == null) {
+    getLayer3d(
+        layerHandleRequest: LayerHandleRequest
+    ): Layer3d {
+        if (layerHandleRequest == null) {
             throw new runtime.RequiredError(
                 'layerHandleRequest',
                 'Required parameter "layerHandleRequest" was null or undefined when calling getLayer3d().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/StoryboardObjectScene3d.getLayer3d`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { layerHandleRequest: layerHandleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/StoryboardObjectScene3d.getLayer3d`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
-        };
-    }
-
-    /**
-     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
-     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
-     */
-    protected async _getLayer3dRaw(requestParameters: ApiStoryboardObjectScene3dAPIGetLayer3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Layer3d>> {
-        const requestOptions = await this._getLayer3dRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Layer3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
-     * Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
-     */
-    async getLayer3d(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Layer3d> {
-        const response = await this._getLayer3dRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
-        return await response.value();
+        });
+        return Layer3dFromJSON(response.json());
     }
 
 }

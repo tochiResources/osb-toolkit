@@ -53,8 +53,9 @@ export interface ImageDropShadowRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the ImageDropShadowRequest interface.
+ * Type guard that checks whether `value` matches `ImageDropShadowRequest`.
  */
 export function instanceOfImageDropShadowRequest(value: object): value is ImageDropShadowRequest {
     if (!('blur' in value) || value['blur'] === undefined) return false;

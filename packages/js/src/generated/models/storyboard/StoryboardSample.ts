@@ -37,8 +37,9 @@ export interface StoryboardSample {
     volume: number;
 }
 
+
 /**
- * Check if a given object implements the StoryboardSample interface.
+ * Type guard that checks whether `value` matches `StoryboardSample`.
  */
 export function instanceOfStoryboardSample(value: object): value is StoryboardSample {
     if (!('exclude' in value) || value['exclude'] === undefined) return false;

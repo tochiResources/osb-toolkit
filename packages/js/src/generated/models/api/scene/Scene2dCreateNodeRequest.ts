@@ -43,8 +43,9 @@ export interface Scene2dCreateNodeRequest {
 
 
 
+
 /**
- * Check if a given object implements the Scene2dCreateNodeRequest interface.
+ * Type guard that checks whether `value` matches `Scene2dCreateNodeRequest`.
  */
 export function instanceOfScene2dCreateNodeRequest(value: object): value is Scene2dCreateNodeRequest {
     return true;

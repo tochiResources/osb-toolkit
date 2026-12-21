@@ -121,8 +121,9 @@ export interface Camera2dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Camera2dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Camera2dConfigureRequest`.
  */
 export function instanceOfCamera2dConfigureRequest(value: object): value is Camera2dConfigureRequest {
     return true;

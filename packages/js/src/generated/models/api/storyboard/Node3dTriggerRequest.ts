@@ -49,8 +49,9 @@ export interface Node3dTriggerRequest {
     startTime?: number;
 }
 
+
 /**
- * Check if a given object implements the Node3dTriggerRequest interface.
+ * Type guard that checks whether `value` matches `Node3dTriggerRequest`.
  */
 export function instanceOfNode3dTriggerRequest(value: object): value is Node3dTriggerRequest {
     return true;

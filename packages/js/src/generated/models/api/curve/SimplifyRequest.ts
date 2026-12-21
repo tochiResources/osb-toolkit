@@ -37,8 +37,9 @@ export interface SimplifyRequest {
     tolerance: number;
 }
 
+
 /**
- * Check if a given object implements the SimplifyRequest interface.
+ * Type guard that checks whether `value` matches `SimplifyRequest`.
  */
 export function instanceOfSimplifyRequest(value: object): value is SimplifyRequest {
     if (!('points' in value) || value['points'] === undefined) return false;

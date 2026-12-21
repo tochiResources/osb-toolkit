@@ -233,8 +233,9 @@ export interface AeShapeRow {
     zigzagSize?: number | null;
 }
 
+
 /**
- * Check if a given object implements the AeShapeRow interface.
+ * Type guard that checks whether `value` matches `AeShapeRow`.
  */
 export function instanceOfAeShapeRow(value: object): value is AeShapeRow {
     return true;

@@ -41,8 +41,9 @@ export interface CurveSampleRequest {
     curve: CurveSpec;
 }
 
+
 /**
- * Check if a given object implements the CurveSampleRequest interface.
+ * Type guard that checks whether `value` matches `CurveSampleRequest`.
  */
 export function instanceOfCurveSampleRequest(value: object): value is CurveSampleRequest {
     if (!('count' in value) || value['count'] === undefined) return false;

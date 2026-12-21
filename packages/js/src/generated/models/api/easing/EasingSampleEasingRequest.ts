@@ -39,8 +39,9 @@ export interface EasingSampleEasingRequest {
 
 
 
+
 /**
- * Check if a given object implements the EasingSampleEasingRequest interface.
+ * Type guard that checks whether `value` matches `EasingSampleEasingRequest`.
  */
 export function instanceOfEasingSampleEasingRequest(value: object): value is EasingSampleEasingRequest {
     if (!('easing' in value) || value['easing'] === undefined) return false;

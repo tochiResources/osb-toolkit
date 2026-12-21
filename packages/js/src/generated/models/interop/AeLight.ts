@@ -57,8 +57,9 @@ export interface AeLight {
     shadowDiffusion?: number | null;
 }
 
+
 /**
- * Check if a given object implements the AeLight interface.
+ * Type guard that checks whether `value` matches `AeLight`.
  */
 export function instanceOfAeLight(value: object): value is AeLight {
     return true;

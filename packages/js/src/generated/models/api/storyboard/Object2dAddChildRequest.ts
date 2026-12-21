@@ -44,8 +44,9 @@ export interface Object2dAddChildRequest {
     object: Object2d;
 }
 
+
 /**
- * Check if a given object implements the Object2dAddChildRequest interface.
+ * Type guard that checks whether `value` matches `Object2dAddChildRequest`.
  */
 export function instanceOfObject2dAddChildRequest(value: object): value is Object2dAddChildRequest {
     if (!('child' in value) || value['child'] === undefined) return false;

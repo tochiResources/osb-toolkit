@@ -64,8 +64,9 @@ export interface Object3dFadeRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the Object3dFadeRequest interface.
+ * Type guard that checks whether `value` matches `Object3dFadeRequest`.
  */
 export function instanceOfObject3dFadeRequest(value: object): value is Object3dFadeRequest {
     if (!('startTime' in value) || value['startTime'] === undefined) return false;

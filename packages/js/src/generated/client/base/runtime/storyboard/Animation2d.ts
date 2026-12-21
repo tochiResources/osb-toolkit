@@ -47,7 +47,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation's active frame index at a time.
      */
-    async animationFrameAt(time: number): Promise<IntResult>;
+    animationFrameAt(time: number): IntResult;
     /**
      * Return the 2d animation's active frame index at a time.
      *
@@ -55,7 +55,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation's active frame index at a time.
      */
-    async animationFrameAt(options: Object2dTimeOptions): Promise<IntResult>;
+    animationFrameAt(options: Object2dTimeOptions): IntResult;
     /**
      * Return the 2d animation's active frame index at a time.
      *
@@ -63,7 +63,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation's active frame index at a time.
      */
-    async animationFrameAt(...args: unknown[]): Promise<IntResult> {
+    animationFrameAt(...args: unknown[]): IntResult {
         const options: Object2dTimeOptions =
             args.length === 1 && isObject2dTimeOptions(args[0])
             ? args[0]
@@ -82,7 +82,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation's active frame texture path at a time.
      */
-    async animationFrameTexturePathAt(time: number): Promise<OptionalStringResult>;
+    animationFrameTexturePathAt(time: number): OptionalStringResult;
     /**
      * Return the 2d animation's active frame texture path at a time.
      *
@@ -90,7 +90,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation's active frame texture path at a time.
      */
-    async animationFrameTexturePathAt(options: Object2dTimeOptions): Promise<OptionalStringResult>;
+    animationFrameTexturePathAt(options: Object2dTimeOptions): OptionalStringResult;
     /**
      * Return the 2d animation's active frame texture path at a time.
      *
@@ -98,7 +98,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation's active frame texture path at a time.
      */
-    async animationFrameTexturePathAt(...args: unknown[]): Promise<OptionalStringResult> {
+    animationFrameTexturePathAt(...args: unknown[]): OptionalStringResult {
         const options: Object2dTimeOptions =
             args.length === 1 && isObject2dTimeOptions(args[0])
             ? args[0]
@@ -115,7 +115,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Set the 2d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
-    async configure(options: Animation2dConfigureOptions): Promise<Animation2dInfo> {
+    configure(options: Animation2dConfigureOptions): Animation2dInfo {
         return new Animation2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Animation2dAPI['configure']>[0]);
     }
 
@@ -124,8 +124,8 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the effective end time of the 2d animation sprite.
      */
-    async endTime(): Promise<number> {
-        return (await new Animation2dAPI(this.configuration).endTime({ object: this.value } as Parameters<Animation2dAPI['endTime']>[0])).value;
+    endTime(): number {
+        return new Animation2dAPI(this.configuration).endTime({ object: this.value } as Parameters<Animation2dAPI['endTime']>[0]).value;
     }
 
     /**
@@ -135,7 +135,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation frame active at a time.
      */
-    async frameAt(time: number): Promise<IntResult>;
+    frameAt(time: number): IntResult;
     /**
      * Return the 2d animation frame active at a time.
      *
@@ -143,7 +143,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation frame active at a time.
      */
-    async frameAt(options: Object2dTimeOptions): Promise<IntResult>;
+    frameAt(options: Object2dTimeOptions): IntResult;
     /**
      * Return the 2d animation frame active at a time.
      *
@@ -151,7 +151,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation frame active at a time.
      */
-    async frameAt(...args: unknown[]): Promise<IntResult> {
+    frameAt(...args: unknown[]): IntResult {
         const options: Object2dTimeOptions =
             args.length === 1 && isObject2dTimeOptions(args[0])
             ? args[0]
@@ -168,7 +168,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d animation sprite's identity, animation and frame information.
      */
-    async info(): Promise<Animation2dInfo> {
+    info(): Animation2dInfo {
         return new Animation2dAPI(this.configuration).info({ object: this.value } as Parameters<Animation2dAPI['info']>[0]);
     }
 
@@ -177,8 +177,8 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return one 2d animation loop duration in milliseconds.
      */
-    async loopDuration(): Promise<number> {
-        return (await new Animation2dAPI(this.configuration).loopDuration({ object: this.value } as Parameters<Animation2dAPI['loopDuration']>[0])).value;
+    loopDuration(): number {
+        return new Animation2dAPI(this.configuration).loopDuration({ object: this.value } as Parameters<Animation2dAPI['loopDuration']>[0]).value;
     }
 
     /**
@@ -188,7 +188,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d animation sprite's state at a time.
      */
-    async stateAt(time: number): Promise<Animation2dState>;
+    stateAt(time: number): Animation2dState;
     /**
      * Sample the 2d animation sprite's state at a time.
      *
@@ -196,7 +196,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d animation sprite's state at a time.
      */
-    async stateAt(options: Object2dStateOptions): Promise<Animation2dState>;
+    stateAt(options: Object2dStateOptions): Animation2dState;
     /**
      * Sample the 2d animation sprite's state at a time.
      *
@@ -204,7 +204,7 @@ export abstract class Animation2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d animation sprite's state at a time.
      */
-    async stateAt(...args: unknown[]): Promise<Animation2dState> {
+    stateAt(...args: unknown[]): Animation2dState {
         const options: Object2dStateOptions =
             args.length === 1 && isObject2dStateOptions(args[0])
             ? args[0]

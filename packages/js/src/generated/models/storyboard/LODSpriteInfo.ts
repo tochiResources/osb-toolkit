@@ -33,8 +33,9 @@ export interface LODSpriteInfo {
     texturePath?: string;
 }
 
+
 /**
- * Check if a given object implements the LODSpriteInfo interface.
+ * Type guard that checks whether `value` matches `LODSpriteInfo`.
  */
 export function instanceOfLODSpriteInfo(value: object): value is LODSpriteInfo {
     return true;

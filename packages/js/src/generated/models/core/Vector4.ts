@@ -37,8 +37,9 @@ export interface Vector4 {
     z: number;
 }
 
+
 /**
- * Check if a given object implements the Vector4 interface.
+ * Type guard that checks whether `value` matches `Vector4`.
  */
 export function instanceOfVector4(value: object): value is Vector4 {
     if (!('w' in value) || value['w'] === undefined) return false;
@@ -94,8 +95,6 @@ export function Vector4ToJSONTyped(value?: Vector4 | null, ignoreDiscriminator: 
         'z': value['z'],
     };
 }
-
-
 import type { Vector3 as Vector3Type } from './Vector3';
 import { Vector3 as makeVector3 } from './Vector3';
 /** A 4D vector with OpenTK-style instance helpers. */
@@ -171,3 +170,4 @@ export namespace Vector4 {
         a.x + (b.x - a.x) * amount, a.y + (b.y - a.y) * amount, a.z + (b.z - a.z) * amount, a.w + (b.w - a.w) * amount
     );
 }
+

@@ -49,8 +49,9 @@ export interface Layer3dTriangleCreateRequest {
     layer: Layer3d;
 }
 
+
 /**
- * Check if a given object implements the Layer3dTriangleCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer3dTriangleCreateRequest`.
  */
 export function instanceOfLayer3dTriangleCreateRequest(value: object): value is Layer3dTriangleCreateRequest {
     if (!('texturePath' in value) || value['texturePath'] === undefined) return false;

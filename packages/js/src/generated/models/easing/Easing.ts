@@ -40,8 +40,9 @@ export interface Easing {
 
 
 
+
 /**
- * Check if a given object implements the Easing interface.
+ * Type guard that checks whether `value` matches `Easing`.
  */
 export function instanceOfEasing(value: object): value is Easing {
     if (!('value' in value) || value['value'] === undefined) return false;
@@ -91,10 +92,10 @@ export function EasingToJSONTyped(value?: Easing | null, ignoreDiscriminator: bo
     };
 }
 
-
 /**
  * Creates an `Easing` wrapper from a named easing and optional intensity.
  */
 export function Easing(value: OsbEasing, intensity?: number | null): Easing {
     return { value, intensity: intensity ?? 1 };
 }
+

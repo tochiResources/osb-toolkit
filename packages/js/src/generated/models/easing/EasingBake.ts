@@ -70,8 +70,9 @@ export interface EasingBake {
 
 
 
+
 /**
- * Check if a given object implements the EasingBake interface.
+ * Type guard that checks whether `value` matches `EasingBake`.
  */
 export function instanceOfEasingBake(value: object): value is EasingBake {
     return true;

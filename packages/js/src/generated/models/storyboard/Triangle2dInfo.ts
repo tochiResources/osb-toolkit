@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Sprite2dInfo } from './Sprite2dInfo';
 import { mapValues } from '../../runtime';
+import type { Sprite2dInfo as ParentModel } from './Sprite2dInfo';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -76,11 +76,7 @@ import {
  * @export
  * @interface Triangle2dInfo
  */
-export interface Triangle2dInfo extends Sprite2dInfo {
-    /**
-     * The object's zero-based index among its siblings.
-     */
-    readonly index: number;
+export interface Triangle2dInfo extends ParentModel {
     /**
      * The texture size used for scale conversion.
      */
@@ -93,8 +89,9 @@ export interface Triangle2dInfo extends Sprite2dInfo {
 
 
 
+
 /**
- * Check if a given object implements the Triangle2dInfo interface.
+ * Type guard that checks whether `value` matches `Triangle2dInfo`.
  */
 export function instanceOfTriangle2dInfo(value: object): value is Triangle2dInfo {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -163,12 +160,12 @@ export function Triangle2dInfoToJSONTyped(value?: Triangle2dInfo | null, ignoreD
     }
 
     return {
-        'index': value['index'],
         
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
+        'index': value['index'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],

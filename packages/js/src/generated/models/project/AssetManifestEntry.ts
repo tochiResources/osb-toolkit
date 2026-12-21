@@ -43,8 +43,9 @@ export interface AssetManifestEntry {
 
 
 
+
 /**
- * Check if a given object implements the AssetManifestEntry interface.
+ * Type guard that checks whether `value` matches `AssetManifestEntry`.
  */
 export function instanceOfAssetManifestEntry(value: object): value is AssetManifestEntry {
     if (!('kind' in value) || value['kind'] === undefined) return false;

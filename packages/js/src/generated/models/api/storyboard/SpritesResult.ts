@@ -33,8 +33,9 @@ export interface SpritesResult {
     sprites: Array<SpriteInfo>;
 }
 
+
 /**
- * Check if a given object implements the SpritesResult interface.
+ * Type guard that checks whether `value` matches `SpritesResult`.
  */
 export function instanceOfSpritesResult(value: object): value is SpritesResult {
     if (!('sprites' in value) || value['sprites'] === undefined) return false;

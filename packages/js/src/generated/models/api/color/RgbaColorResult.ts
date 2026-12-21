@@ -33,8 +33,9 @@ export interface RgbaColorResult {
     value: RgbaColor;
 }
 
+
 /**
- * Check if a given object implements the RgbaColorResult interface.
+ * Type guard that checks whether `value` matches `RgbaColorResult`.
  */
 export function instanceOfRgbaColorResult(value: object): value is RgbaColorResult {
     if (!('value' in value) || value['value'] === undefined) return false;

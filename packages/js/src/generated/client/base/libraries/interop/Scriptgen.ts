@@ -29,7 +29,7 @@ export abstract class Scriptgen {
      *
      * @returns The files
      */
-    static async aebrew(): Promise<GeneratedFiles>;
+    static aebrew(): GeneratedFiles;
     /**
      * Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
      *
@@ -37,7 +37,7 @@ export abstract class Scriptgen {
      *
      * @returns The files
      */
-    static async aebrew(storyboard: Storyboard | null): Promise<GeneratedFiles>;
+    static aebrew(storyboard: Storyboard | null): GeneratedFiles;
     /**
      * Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
      *
@@ -46,7 +46,7 @@ export abstract class Scriptgen {
      *
      * @returns The files
      */
-    static async aebrew(storyboard: Storyboard | null, options: AeBrewScriptOptions | null): Promise<GeneratedFiles>;
+    static aebrew(storyboard: Storyboard | null, options: AeBrewScriptOptions | null): GeneratedFiles;
     /**
      * Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
      *
@@ -56,7 +56,7 @@ export abstract class Scriptgen {
      *
      * @returns The files
      */
-    static async aebrew(storyboard: Storyboard | null, options: AeBrewScriptOptions | null, moreOptions?: Omit<ScriptgenAeBrewOptions, 'storyboard' | 'options'>): Promise<GeneratedFiles>;
+    static aebrew(storyboard: Storyboard | null, options: AeBrewScriptOptions | null, moreOptions?: Omit<ScriptgenAeBrewOptions, 'storyboard' | 'options'>): GeneratedFiles;
     /**
      * Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
      *
@@ -64,7 +64,7 @@ export abstract class Scriptgen {
      *
      * @returns The files
      */
-    static async aebrew(options: ScriptgenAeBrewOptions): Promise<GeneratedFiles>;
+    static aebrew(options: ScriptgenAeBrewOptions): GeneratedFiles;
     /**
      * Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.
      *
@@ -72,7 +72,7 @@ export abstract class Scriptgen {
      *
      * @returns The files
      */
-    static async aebrew(...args: unknown[]): Promise<GeneratedFiles> {
+    static aebrew(...args: unknown[]): GeneratedFiles {
         const options: ScriptgenAeBrewOptions =
             args.length === 1 && isScriptgenAeBrewOptions(args[0])
             ? args[0]
@@ -97,7 +97,7 @@ export abstract class Scriptgen {
      *
      * @returns The file
      */
-    static async sdk(project: AeProject): Promise<GeneratedFile>;
+    static sdk(project: AeProject): GeneratedFile;
     /**
      * Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
      *
@@ -106,7 +106,7 @@ export abstract class Scriptgen {
      *
      * @returns The file
      */
-    static async sdk(project: AeProject, language: SdkLanguage): Promise<GeneratedFile>;
+    static sdk(project: AeProject, language: SdkLanguage): GeneratedFile;
     /**
      * Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
      *
@@ -116,7 +116,7 @@ export abstract class Scriptgen {
      *
      * @returns The file
      */
-    static async sdk(project: AeProject, language: SdkLanguage, module: string | null): Promise<GeneratedFile>;
+    static sdk(project: AeProject, language: SdkLanguage, module: string | null): GeneratedFile;
     /**
      * Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
      *
@@ -124,7 +124,7 @@ export abstract class Scriptgen {
      *
      * @returns The file
      */
-    static async sdk(options: ScriptgenSdkOptions): Promise<GeneratedFile>;
+    static sdk(options: ScriptgenSdkOptions): GeneratedFile;
     /**
      * Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.
      *
@@ -132,7 +132,7 @@ export abstract class Scriptgen {
      *
      * @returns The file
      */
-    static async sdk(...args: unknown[]): Promise<GeneratedFile> {
+    static sdk(...args: unknown[]): GeneratedFile {
         const options: ScriptgenSdkOptions =
             args.length === 1 && isScriptgenSdkOptions(args[0])
             ? args[0]
@@ -153,7 +153,7 @@ export abstract class Scriptgen {
      *
      * @returns The files
      */
-    static async storybrew(): Promise<GeneratedFiles>;
+    static storybrew(): GeneratedFiles;
     /**
      * Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
      *
@@ -161,7 +161,7 @@ export abstract class Scriptgen {
      *
      * @returns The files
      */
-    static async storybrew(storyboard: Storyboard | null): Promise<GeneratedFiles>;
+    static storybrew(storyboard: Storyboard | null): GeneratedFiles;
     /**
      * Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
      *
@@ -170,7 +170,7 @@ export abstract class Scriptgen {
      *
      * @returns The files
      */
-    static async storybrew(storyboard: Storyboard | null, options: StorybrewScriptOptions | null): Promise<GeneratedFiles>;
+    static storybrew(storyboard: Storyboard | null, options: StorybrewScriptOptions | null): GeneratedFiles;
     /**
      * Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
      *
@@ -180,7 +180,7 @@ export abstract class Scriptgen {
      *
      * @returns The files
      */
-    static async storybrew(storyboard: Storyboard | null, options: StorybrewScriptOptions | null, moreOptions?: Omit<ScriptgenStorybrewOptions, 'storyboard' | 'options'>): Promise<GeneratedFiles>;
+    static storybrew(storyboard: Storyboard | null, options: StorybrewScriptOptions | null, moreOptions?: Omit<ScriptgenStorybrewOptions, 'storyboard' | 'options'>): GeneratedFiles;
     /**
      * Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
      *
@@ -188,7 +188,7 @@ export abstract class Scriptgen {
      *
      * @returns The files
      */
-    static async storybrew(options: ScriptgenStorybrewOptions): Promise<GeneratedFiles>;
+    static storybrew(options: ScriptgenStorybrewOptions): GeneratedFiles;
     /**
      * Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.
      *
@@ -196,7 +196,7 @@ export abstract class Scriptgen {
      *
      * @returns The files
      */
-    static async storybrew(...args: unknown[]): Promise<GeneratedFiles> {
+    static storybrew(...args: unknown[]): GeneratedFiles {
         const options: ScriptgenStorybrewOptions =
             args.length === 1 && isScriptgenStorybrewOptions(args[0])
             ? args[0]

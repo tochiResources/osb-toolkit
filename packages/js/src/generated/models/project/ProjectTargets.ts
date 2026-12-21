@@ -29,8 +29,9 @@ export interface ProjectTargets {
     osu?: string | null;
 }
 
+
 /**
- * Check if a given object implements the ProjectTargets interface.
+ * Type guard that checks whether `value` matches `ProjectTargets`.
  */
 export function instanceOfProjectTargets(value: object): value is ProjectTargets {
     return true;

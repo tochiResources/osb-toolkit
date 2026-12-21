@@ -37,8 +37,9 @@ export interface QuaternionFromAxisAngleRequest {
     axis: Vector3;
 }
 
+
 /**
- * Check if a given object implements the QuaternionFromAxisAngleRequest interface.
+ * Type guard that checks whether `value` matches `QuaternionFromAxisAngleRequest`.
  */
 export function instanceOfQuaternionFromAxisAngleRequest(value: object): value is QuaternionFromAxisAngleRequest {
     if (!('angle' in value) || value['angle'] === undefined) return false;

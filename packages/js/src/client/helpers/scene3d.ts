@@ -18,7 +18,7 @@ export abstract class Scene3dHelpers {
       sweep?: number;
       count?: number;
     } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('scene3d.orbit', options);
   }
 
@@ -36,7 +36,7 @@ export abstract class Scene3dHelpers {
       sweep?: number;
       count?: number;
     } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('scene3d.orbit', options);
   }
 
@@ -51,7 +51,7 @@ export abstract class Scene3dHelpers {
       duration?: number;
       count?: number;
     } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('scene3d.spin', options);
   }
 
@@ -61,7 +61,7 @@ export abstract class Scene3dHelpers {
 
   static tumble(
     options: { turns?: number[]; duration?: number; count?: number } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('scene3d.tumble', options);
   }
 
@@ -72,7 +72,7 @@ export abstract class Scene3dHelpers {
   static pathFollow(
     points: number[][],
     options: { count?: number; byArcLength?: boolean } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('scene3d.pathFollow', { points, ...options });
   }
 
@@ -82,7 +82,7 @@ export abstract class Scene3dHelpers {
    * model; `options2d` controls the embedding of any 2D subtrees.
    */
 
-  static bakeWorld(world: unknown, options2d: unknown = {}): Promise<Storyboard> {
+  static bakeWorld(world: unknown, options2d: unknown = {}): Storyboard {
     return callHelper('scene3d.bakeWorld', { world, options2d });
   }
 
@@ -92,7 +92,7 @@ export abstract class Scene3dHelpers {
    * into one storyboard model.
    */
 
-  static bakeScene(input: unknown): Promise<Storyboard> {
+  static bakeScene(input: unknown): Storyboard {
     return callHelper('scene3d.bakeScene', input);
   }
 
@@ -105,7 +105,7 @@ export abstract class Scene3dHelpers {
   static applyEasing(
     scene: unknown,
     options: { easing?: string; samples?: number } = {}
-  ): Promise<unknown> {
+  ): unknown {
     return callHelper('scene3d.applyEasing', { scene, ...options });
   }
 
@@ -116,7 +116,7 @@ export abstract class Scene3dHelpers {
   static applyBezier(
     scene: unknown,
     options: { x1?: number; y1?: number; x2?: number; y2?: number; samples?: number } = {}
-  ): Promise<unknown> {
+  ): unknown {
     return callHelper('scene3d.applyBezier', { scene, ...options });
   }
 
@@ -127,7 +127,7 @@ export abstract class Scene3dHelpers {
   static retime(
     scene: unknown,
     options: { factor?: number; anchor?: number } = {}
-  ): Promise<unknown> {
+  ): unknown {
     return callHelper('scene3d.retime', { scene, ...options });
   }
 
@@ -139,7 +139,7 @@ export abstract class Scene3dHelpers {
     eye: number[],
     target: number[],
     options: { up?: number[] } = {}
-  ): Promise<number[]> {
+  ): number[] {
     return callHelper('scene3d.lookAt', { eye, target, ...options });
   }
 
@@ -151,7 +151,7 @@ export abstract class Scene3dHelpers {
     positions: Channel,
     target: number[],
     options: { up?: number[] } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('scene3d.lookAtChannel', { positions, target, ...options });
   }
 
@@ -163,7 +163,7 @@ export abstract class Scene3dHelpers {
     position: number[],
     camera: number[],
     options: { up?: number[] } = {}
-  ): Promise<number[]> {
+  ): number[] {
     return callHelper('scene3d.billboard', { position, camera, ...options });
   }
 
@@ -175,7 +175,7 @@ export abstract class Scene3dHelpers {
     positions: Channel,
     camera: Channel,
     options: { up?: number[] } = {}
-  ): Promise<Channel> {
+  ): Channel {
     return callHelper('scene3d.billboardChannel', { positions, camera, ...options });
   }
 
@@ -186,7 +186,7 @@ export abstract class Scene3dHelpers {
   static trail(
     channel: Channel,
     options: { count?: number; spacing?: number } = {}
-  ): Promise<Channel[]> {
+  ): Channel[] {
     return callHelper('scene3d.trail', { channel, ...options });
   }
 
@@ -194,7 +194,7 @@ export abstract class Scene3dHelpers {
    * Lays `text` out against a bitmap glyph atlas, returning `{ glyphs }`.
    */
 
-  static text(text: string, atlas: unknown, options: unknown = {}): Promise<unknown> {
+  static text(text: string, atlas: unknown, options: unknown = {}): unknown {
     return callHelper('scene3d.text', { text, atlas, options });
   }
 }

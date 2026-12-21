@@ -37,8 +37,9 @@ export interface CommandOffset {
     offset: number;
 }
 
+
 /**
- * Check if a given object implements the CommandOffset interface.
+ * Type guard that checks whether `value` matches `CommandOffset`.
  */
 export function instanceOfCommandOffset(value: object): value is CommandOffset {
     if (!('offset' in value) || value['offset'] === undefined) return false;

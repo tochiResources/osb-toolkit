@@ -1,0 +1,45 @@
+{{#vendorExtensions.x-osbtk-ts-vector2}}
+{{>mathVector2}}
+{{/vendorExtensions.x-osbtk-ts-vector2}}
+{{#vendorExtensions.x-osbtk-ts-vector3}}
+{{>mathVector3}}
+{{/vendorExtensions.x-osbtk-ts-vector3}}
+{{#vendorExtensions.x-osbtk-ts-vector4}}
+{{>mathVector4}}
+{{/vendorExtensions.x-osbtk-ts-vector4}}
+{{#vendorExtensions.x-osbtk-ts-box2}}
+{{>mathBox2}}
+{{/vendorExtensions.x-osbtk-ts-box2}}
+{{#vendorExtensions.x-osbtk-ts-quaternion}}
+{{>mathQuaternion}}
+{{/vendorExtensions.x-osbtk-ts-quaternion}}
+{{#vendorExtensions.x-osbtk-ts-color4}}
+{{>mathColor4}}
+{{/vendorExtensions.x-osbtk-ts-color4}}
+{{#vendorExtensions.x-osbtk-ts-matrix4}}
+{{>mathMatrix4}}
+{{/vendorExtensions.x-osbtk-ts-matrix4}}
+{{#vendorExtensions.x-osbtk-ts-cubic-bezier-factory}}
+
+/**
+ * Creates a `CubicBezierEasing` from its control points and optional intensity.
+ */
+export function CubicBezierEasing(
+    x1: number,
+    y1: number,
+    x2: number,
+    y2: number,
+    intensity?: number | null
+): CubicBezierEasing {
+    return { x1, y1, x2, y2, intensity: intensity ?? 2 };
+}
+{{/vendorExtensions.x-osbtk-ts-cubic-bezier-factory}}
+{{#vendorExtensions.x-osbtk-ts-easing-factory}}
+
+/**
+ * Creates an `Easing` wrapper from a named easing and optional intensity.
+ */
+export function Easing(value: OsbEasing, intensity?: number | null): Easing {
+    return { value, intensity: intensity ?? 1 };
+}
+{{/vendorExtensions.x-osbtk-ts-easing-factory}}

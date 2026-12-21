@@ -49,8 +49,9 @@ export interface CommandAlignCommandsRequest {
     valueStep?: number | null;
 }
 
+
 /**
- * Check if a given object implements the CommandAlignCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandAlignCommandsRequest`.
  */
 export function instanceOfCommandAlignCommandsRequest(value: object): value is CommandAlignCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

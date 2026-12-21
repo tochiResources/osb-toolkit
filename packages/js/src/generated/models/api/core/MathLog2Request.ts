@@ -25,8 +25,9 @@ export interface MathLog2Request {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathLog2Request interface.
+ * Type guard that checks whether `value` matches `MathLog2Request`.
  */
 export function instanceOfMathLog2Request(value: object): value is MathLog2Request {
     if (!('value' in value) || value['value'] === undefined) return false;

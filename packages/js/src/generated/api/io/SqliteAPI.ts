@@ -104,837 +104,402 @@ import {
     StringResultToJSON,
 } from '../../models/api/core/StringResult';
 
-export interface ApiSqliteAPICloseRequest {
-    /**
-     * 
-     */
-    sqliteHandleRequest: SqliteHandleRequest;
-}
-
-export interface ApiSqliteAPIExecuteRequest {
-    /**
-     * 
-     */
-    sqliteStatementRequest: SqliteStatementRequest;
-}
-
-export interface ApiSqliteAPIExecuteBatchRequest {
-    /**
-     * 
-     */
-    sqliteBatchRequest: SqliteBatchRequest;
-}
-
-export interface ApiSqliteAPIMigrateRequest {
-    /**
-     * 
-     */
-    sqliteMigrateRequest: SqliteMigrateRequest;
-}
-
-export interface ApiSqliteAPIMountRequest {
-    /**
-     * 
-     */
-    sqliteMountRequest: SqliteMountRequest;
-}
-
-export interface ApiSqliteAPIOpenRequest {
-    /**
-     * 
-     */
-    sqliteOpenRequest: SqliteOpenRequest;
-}
-
-export interface ApiSqliteAPIQueryRequest {
-    /**
-     * 
-     */
-    sqliteStatementRequest: SqliteStatementRequest;
-}
-
-export interface ApiSqliteAPISaveRequest {
-    /**
-     * 
-     */
-    sqliteHandleRequest: SqliteHandleRequest;
-}
-
-export interface ApiSqliteAPISerializeRequest {
-    /**
-     * 
-     */
-    sqliteHandleRequest: SqliteHandleRequest;
-}
-
-export interface ApiSqliteAPISetDefaultsRequest {
-    /**
-     * 
-     */
-    sqliteSetDefaultsRequest: SqliteSetDefaultsRequest;
-}
-
-export interface ApiSqliteAPISetUserVersionRequest {
-    /**
-     * 
-     */
-    sqliteUserVersionRequest: SqliteUserVersionRequest;
-}
-
-export interface ApiSqliteAPIUserVersionRequest {
-    /**
-     * 
-     */
-    sqliteHandleRequest: SqliteHandleRequest;
-}
-
 /**
  * 
  */
-export class SqliteAPI extends runtime.BaseAPI {
+export class SqliteAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for close without sending the request
+     * Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.
+     * @summary Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.
+     * @param sqliteHandleRequest 
      */
-    protected async _closeRequestOpts(requestParameters: ApiSqliteAPICloseRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sqliteHandleRequest'] == null) {
+    close(
+        sqliteHandleRequest: SqliteHandleRequest
+    ): OkResult {
+        if (sqliteHandleRequest == null) {
             throw new runtime.RequiredError(
                 'sqliteHandleRequest',
                 'Required parameter "sqliteHandleRequest" was null or undefined when calling close().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Sqlite.close`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sqliteHandleRequest: sqliteHandleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.close`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SqliteHandleRequestToJSON(requestParameters['sqliteHandleRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.
-     * Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.
+     * Return the settings the `Sqlite` operations use when a request leaves them out: the default database path, the file table and its columns, and the schema version stamped on new databases.
+     * @summary Return the settings the `Sqlite` operations use when a request leaves them out: the default database path, the file table and its columns, and the schema version stamped on new databases.
      */
-    protected async _closeRaw(requestParameters: ApiSqliteAPICloseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._closeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.
-     * Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.
-     */
-    async close(sqliteHandleRequest: SqliteHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._closeRaw({ sqliteHandleRequest: sqliteHandleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for defaults without sending the request
-     */
-    protected async _defaultsRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/Sqlite.defaults`;
-
-        return {
-            path: urlPath,
+    defaults(
+        
+    ): SqliteDefaults {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.defaults`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return SqliteDefaultsFromJSON(response.json());
     }
 
     /**
-     * Return the settings the `Sqlite` operations use when a request leaves them out: the default database path, the file table and its columns, and the schema version stamped on new databases.
-     * Return the settings the `Sqlite` operations use when a request leaves them out: the default database path, the file table and its columns, and the schema version stamped on new databases.
+     * Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+     * @summary Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+     * @param sqliteStatementRequest 
      */
-    protected async _defaultsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SqliteDefaults>> {
-        const requestOptions = await this._defaultsRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SqliteDefaultsFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the settings the `Sqlite` operations use when a request leaves them out: the default database path, the file table and its columns, and the schema version stamped on new databases.
-     * Return the settings the `Sqlite` operations use when a request leaves them out: the default database path, the file table and its columns, and the schema version stamped on new databases.
-     */
-    async defaults(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SqliteDefaults> {
-        const response = await this._defaultsRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for execute without sending the request
-     */
-    protected async _executeRequestOpts(requestParameters: ApiSqliteAPIExecuteRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sqliteStatementRequest'] == null) {
+    execute(
+        sqliteStatementRequest: SqliteStatementRequest
+    ): SqliteExecuteResult {
+        if (sqliteStatementRequest == null) {
             throw new runtime.RequiredError(
                 'sqliteStatementRequest',
                 'Required parameter "sqliteStatementRequest" was null or undefined when calling execute().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Sqlite.execute`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sqliteStatementRequest: sqliteStatementRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.execute`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SqliteStatementRequestToJSON(requestParameters['sqliteStatementRequest']),
-        };
+        });
+        return SqliteExecuteResultFromJSON(response.json());
     }
 
     /**
-     * Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
-     * Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+     * Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.
+     * @summary Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.
+     * @param sqliteBatchRequest 
      */
-    protected async _executeRaw(requestParameters: ApiSqliteAPIExecuteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SqliteExecuteResult>> {
-        const requestOptions = await this._executeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SqliteExecuteResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
-     * Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
-     */
-    async execute(sqliteStatementRequest: SqliteStatementRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SqliteExecuteResult> {
-        const response = await this._executeRaw({ sqliteStatementRequest: sqliteStatementRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for executeBatch without sending the request
-     */
-    protected async _executeBatchRequestOpts(requestParameters: ApiSqliteAPIExecuteBatchRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sqliteBatchRequest'] == null) {
+    executeBatch(
+        sqliteBatchRequest: SqliteBatchRequest
+    ): OkResult {
+        if (sqliteBatchRequest == null) {
             throw new runtime.RequiredError(
                 'sqliteBatchRequest',
                 'Required parameter "sqliteBatchRequest" was null or undefined when calling executeBatch().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Sqlite.executeBatch`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sqliteBatchRequest: sqliteBatchRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.executeBatch`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SqliteBatchRequestToJSON(requestParameters['sqliteBatchRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.
-     * Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.
+     * Migrate a database\'s schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
+     * @summary Migrate a database\'s schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
+     * @param sqliteMigrateRequest 
      */
-    protected async _executeBatchRaw(requestParameters: ApiSqliteAPIExecuteBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._executeBatchRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.
-     * Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.
-     */
-    async executeBatch(sqliteBatchRequest: SqliteBatchRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._executeBatchRaw({ sqliteBatchRequest: sqliteBatchRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for migrate without sending the request
-     */
-    protected async _migrateRequestOpts(requestParameters: ApiSqliteAPIMigrateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sqliteMigrateRequest'] == null) {
+    migrate(
+        sqliteMigrateRequest: SqliteMigrateRequest
+    ): SqliteMigrateResult {
+        if (sqliteMigrateRequest == null) {
             throw new runtime.RequiredError(
                 'sqliteMigrateRequest',
                 'Required parameter "sqliteMigrateRequest" was null or undefined when calling migrate().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Sqlite.migrate`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sqliteMigrateRequest: sqliteMigrateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.migrate`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SqliteMigrateRequestToJSON(requestParameters['sqliteMigrateRequest']),
-        };
+        });
+        return SqliteMigrateResultFromJSON(response.json());
     }
 
     /**
-     * Migrate a database\'s schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
-     * Migrate a database\'s schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
+     * Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
+     * @summary Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
+     * @param sqliteMountRequest 
      */
-    protected async _migrateRaw(requestParameters: ApiSqliteAPIMigrateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SqliteMigrateResult>> {
-        const requestOptions = await this._migrateRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SqliteMigrateResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Migrate a database\'s schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
-     * Migrate a database\'s schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
-     */
-    async migrate(sqliteMigrateRequest: SqliteMigrateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SqliteMigrateResult> {
-        const response = await this._migrateRaw({ sqliteMigrateRequest: sqliteMigrateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for mount without sending the request
-     */
-    protected async _mountRequestOpts(requestParameters: ApiSqliteAPIMountRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sqliteMountRequest'] == null) {
+    mount(
+        sqliteMountRequest: SqliteMountRequest
+    ): OkResult {
+        if (sqliteMountRequest == null) {
             throw new runtime.RequiredError(
                 'sqliteMountRequest',
                 'Required parameter "sqliteMountRequest" was null or undefined when calling mount().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Sqlite.mount`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sqliteMountRequest: sqliteMountRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.mount`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SqliteMountRequestToJSON(requestParameters['sqliteMountRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
-     * Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
+     * Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
+     * @summary Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
+     * @param sqliteOpenRequest 
      */
-    protected async _mountRaw(requestParameters: ApiSqliteAPIMountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._mountRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
-     * Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
-     */
-    async mount(sqliteMountRequest: SqliteMountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._mountRaw({ sqliteMountRequest: sqliteMountRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for open without sending the request
-     */
-    protected async _openRequestOpts(requestParameters: ApiSqliteAPIOpenRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sqliteOpenRequest'] == null) {
+    open(
+        sqliteOpenRequest: SqliteOpenRequest
+    ): SqliteHandleResult {
+        if (sqliteOpenRequest == null) {
             throw new runtime.RequiredError(
                 'sqliteOpenRequest',
                 'Required parameter "sqliteOpenRequest" was null or undefined when calling open().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Sqlite.open`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sqliteOpenRequest: sqliteOpenRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.open`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SqliteOpenRequestToJSON(requestParameters['sqliteOpenRequest']),
-        };
+        });
+        return SqliteHandleResultFromJSON(response.json());
     }
 
     /**
-     * Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
-     * Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
+     * Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+     * @summary Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+     * @param sqliteStatementRequest 
      */
-    protected async _openRaw(requestParameters: ApiSqliteAPIOpenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SqliteHandleResult>> {
-        const requestOptions = await this._openRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SqliteHandleResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
-     * Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
-     */
-    async open(sqliteOpenRequest: SqliteOpenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SqliteHandleResult> {
-        const response = await this._openRaw({ sqliteOpenRequest: sqliteOpenRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for query without sending the request
-     */
-    protected async _queryRequestOpts(requestParameters: ApiSqliteAPIQueryRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sqliteStatementRequest'] == null) {
+    query(
+        sqliteStatementRequest: SqliteStatementRequest
+    ): SqliteQueryResult {
+        if (sqliteStatementRequest == null) {
             throw new runtime.RequiredError(
                 'sqliteStatementRequest',
                 'Required parameter "sqliteStatementRequest" was null or undefined when calling query().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Sqlite.query`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sqliteStatementRequest: sqliteStatementRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.query`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SqliteStatementRequestToJSON(requestParameters['sqliteStatementRequest']),
-        };
+        });
+        return SqliteQueryResultFromJSON(response.json());
     }
 
     /**
-     * Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
-     * Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
+     * Restore the built-in defaults (`osbtk.db`, the `osbtk_files` table with `path`, `is_dir`, `data` and `modified` columns, no schema version).
+     * @summary Restore the built-in defaults (`osbtk.db`, the `osbtk_files` table with `path`, `is_dir`, `data` and `modified` columns, no schema version).
      */
-    protected async _queryRaw(requestParameters: ApiSqliteAPIQueryRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SqliteQueryResult>> {
-        const requestOptions = await this._queryRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SqliteQueryResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
-     * Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
-     */
-    async query(sqliteStatementRequest: SqliteStatementRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SqliteQueryResult> {
-        const response = await this._queryRaw({ sqliteStatementRequest: sqliteStatementRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for resetDefaults without sending the request
-     */
-    protected async _resetDefaultsRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/Sqlite.resetDefaults`;
-
-        return {
-            path: urlPath,
+    resetDefaults(
+        
+    ): SqliteDefaults {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.resetDefaults`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return SqliteDefaultsFromJSON(response.json());
     }
 
     /**
-     * Restore the built-in defaults (`osbtk.db`, the `osbtk_files` table with `path`, `is_dir`, `data` and `modified` columns, no schema version).
-     * Restore the built-in defaults (`osbtk.db`, the `osbtk_files` table with `path`, `is_dir`, `data` and `modified` columns, no schema version).
+     * Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.
+     * @summary Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.
+     * @param sqliteHandleRequest 
      */
-    protected async _resetDefaultsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SqliteDefaults>> {
-        const requestOptions = await this._resetDefaultsRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SqliteDefaultsFromJSON(jsonValue));
-    }
-
-    /**
-     * Restore the built-in defaults (`osbtk.db`, the `osbtk_files` table with `path`, `is_dir`, `data` and `modified` columns, no schema version).
-     * Restore the built-in defaults (`osbtk.db`, the `osbtk_files` table with `path`, `is_dir`, `data` and `modified` columns, no schema version).
-     */
-    async resetDefaults(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SqliteDefaults> {
-        const response = await this._resetDefaultsRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for save without sending the request
-     */
-    protected async _saveRequestOpts(requestParameters: ApiSqliteAPISaveRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sqliteHandleRequest'] == null) {
+    save(
+        sqliteHandleRequest: SqliteHandleRequest
+    ): BoolResult {
+        if (sqliteHandleRequest == null) {
             throw new runtime.RequiredError(
                 'sqliteHandleRequest',
                 'Required parameter "sqliteHandleRequest" was null or undefined when calling save().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Sqlite.save`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sqliteHandleRequest: sqliteHandleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.save`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SqliteHandleRequestToJSON(requestParameters['sqliteHandleRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.
-     * Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.
+     * Return the serialized bytes of a database (the content of a `.db` file).
+     * @summary Return the serialized bytes of a database (the content of a `.db` file).
+     * @param sqliteHandleRequest 
      */
-    protected async _saveRaw(requestParameters: ApiSqliteAPISaveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._saveRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.
-     * Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.
-     */
-    async save(sqliteHandleRequest: SqliteHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._saveRaw({ sqliteHandleRequest: sqliteHandleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for serialize without sending the request
-     */
-    protected async _serializeRequestOpts(requestParameters: ApiSqliteAPISerializeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sqliteHandleRequest'] == null) {
+    serialize(
+        sqliteHandleRequest: SqliteHandleRequest
+    ): IoReadResult {
+        if (sqliteHandleRequest == null) {
             throw new runtime.RequiredError(
                 'sqliteHandleRequest',
                 'Required parameter "sqliteHandleRequest" was null or undefined when calling serialize().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Sqlite.serialize`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sqliteHandleRequest: sqliteHandleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.serialize`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SqliteHandleRequestToJSON(requestParameters['sqliteHandleRequest']),
-        };
+        });
+        return IoReadResultFromJSON(response.json());
     }
 
     /**
-     * Return the serialized bytes of a database (the content of a `.db` file).
-     * Return the serialized bytes of a database (the content of a `.db` file).
+     * Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
+     * @summary Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
+     * @param sqliteSetDefaultsRequest 
      */
-    protected async _serializeRaw(requestParameters: ApiSqliteAPISerializeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoReadResult>> {
-        const requestOptions = await this._serializeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => IoReadResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the serialized bytes of a database (the content of a `.db` file).
-     * Return the serialized bytes of a database (the content of a `.db` file).
-     */
-    async serialize(sqliteHandleRequest: SqliteHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoReadResult> {
-        const response = await this._serializeRaw({ sqliteHandleRequest: sqliteHandleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setDefaults without sending the request
-     */
-    protected async _setDefaultsRequestOpts(requestParameters: ApiSqliteAPISetDefaultsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sqliteSetDefaultsRequest'] == null) {
+    setDefaults(
+        sqliteSetDefaultsRequest: SqliteSetDefaultsRequest
+    ): SqliteDefaults {
+        if (sqliteSetDefaultsRequest == null) {
             throw new runtime.RequiredError(
                 'sqliteSetDefaultsRequest',
                 'Required parameter "sqliteSetDefaultsRequest" was null or undefined when calling setDefaults().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Sqlite.setDefaults`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sqliteSetDefaultsRequest: sqliteSetDefaultsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.setDefaults`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SqliteSetDefaultsRequestToJSON(requestParameters['sqliteSetDefaultsRequest']),
-        };
+        });
+        return SqliteDefaultsFromJSON(response.json());
     }
 
     /**
-     * Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
-     * Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
+     * Set a database\'s schema version (`PRAGMA user_version`).
+     * @summary Set a database\'s schema version (`PRAGMA user_version`).
+     * @param sqliteUserVersionRequest 
      */
-    protected async _setDefaultsRaw(requestParameters: ApiSqliteAPISetDefaultsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SqliteDefaults>> {
-        const requestOptions = await this._setDefaultsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SqliteDefaultsFromJSON(jsonValue));
-    }
-
-    /**
-     * Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
-     * Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
-     */
-    async setDefaults(sqliteSetDefaultsRequest: SqliteSetDefaultsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SqliteDefaults> {
-        const response = await this._setDefaultsRaw({ sqliteSetDefaultsRequest: sqliteSetDefaultsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for setUserVersion without sending the request
-     */
-    protected async _setUserVersionRequestOpts(requestParameters: ApiSqliteAPISetUserVersionRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sqliteUserVersionRequest'] == null) {
+    setUserVersion(
+        sqliteUserVersionRequest: SqliteUserVersionRequest
+    ): OkResult {
+        if (sqliteUserVersionRequest == null) {
             throw new runtime.RequiredError(
                 'sqliteUserVersionRequest',
                 'Required parameter "sqliteUserVersionRequest" was null or undefined when calling setUserVersion().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Sqlite.setUserVersion`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sqliteUserVersionRequest: sqliteUserVersionRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.setUserVersion`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SqliteUserVersionRequestToJSON(requestParameters['sqliteUserVersionRequest']),
-        };
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Set a database\'s schema version (`PRAGMA user_version`).
-     * Set a database\'s schema version (`PRAGMA user_version`).
+     * Return the `IO` operations to the file system below the mounted database.
+     * @summary Return the `IO` operations to the file system below the mounted database.
      */
-    protected async _setUserVersionRaw(requestParameters: ApiSqliteAPISetUserVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._setUserVersionRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Set a database\'s schema version (`PRAGMA user_version`).
-     * Set a database\'s schema version (`PRAGMA user_version`).
-     */
-    async setUserVersion(sqliteUserVersionRequest: SqliteUserVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._setUserVersionRaw({ sqliteUserVersionRequest: sqliteUserVersionRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for unmount without sending the request
-     */
-    protected async _unmountRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/Sqlite.unmount`;
-
-        return {
-            path: urlPath,
+    unmount(
+        
+    ): OkResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.unmount`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Return the `IO` operations to the file system below the mounted database.
-     * Return the `IO` operations to the file system below the mounted database.
+     * Return a database\'s schema version (`PRAGMA user_version`), for migrations.
+     * @summary Return a database\'s schema version (`PRAGMA user_version`), for migrations.
+     * @param sqliteHandleRequest 
      */
-    protected async _unmountRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._unmountRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the `IO` operations to the file system below the mounted database.
-     * Return the `IO` operations to the file system below the mounted database.
-     */
-    async unmount(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._unmountRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for userVersion without sending the request
-     */
-    protected async _userVersionRequestOpts(requestParameters: ApiSqliteAPIUserVersionRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sqliteHandleRequest'] == null) {
+    userVersion(
+        sqliteHandleRequest: SqliteHandleRequest
+    ): ScalarResult {
+        if (sqliteHandleRequest == null) {
             throw new runtime.RequiredError(
                 'sqliteHandleRequest',
                 'Required parameter "sqliteHandleRequest" was null or undefined when calling userVersion().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Sqlite.userVersion`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { sqliteHandleRequest: sqliteHandleRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.userVersion`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SqliteHandleRequestToJSON(requestParameters['sqliteHandleRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Return a database\'s schema version (`PRAGMA user_version`), for migrations.
-     * Return a database\'s schema version (`PRAGMA user_version`), for migrations.
+     * Return the bundled SQLite library version.
+     * @summary Return the bundled SQLite library version.
      */
-    protected async _userVersionRaw(requestParameters: ApiSqliteAPIUserVersionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._userVersionRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return a database\'s schema version (`PRAGMA user_version`), for migrations.
-     * Return a database\'s schema version (`PRAGMA user_version`), for migrations.
-     */
-    async userVersion(sqliteHandleRequest: SqliteHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._userVersionRaw({ sqliteHandleRequest: sqliteHandleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for version without sending the request
-     */
-    protected async _versionRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/Sqlite.version`;
-
-        return {
-            path: urlPath,
+    version(
+        
+    ): StringResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Sqlite.version`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
-    }
-
-    /**
-     * Return the bundled SQLite library version.
-     * Return the bundled SQLite library version.
-     */
-    protected async _versionRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._versionRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the bundled SQLite library version.
-     * Return the bundled SQLite library version.
-     */
-    async version(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._versionRaw(initOverrides);
-        return await response.value();
+            headers: {
+                
+            },
+        });
+        return StringResultFromJSON(response.json());
     }
 
 }

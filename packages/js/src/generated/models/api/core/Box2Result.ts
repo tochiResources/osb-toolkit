@@ -33,8 +33,9 @@ export interface Box2Result {
     value: Box2;
 }
 
+
 /**
- * Check if a given object implements the Box2Result interface.
+ * Type guard that checks whether `value` matches `Box2Result`.
  */
 export function instanceOfBox2Result(value: object): value is Box2Result {
     if (!('value' in value) || value['value'] === undefined) return false;

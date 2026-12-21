@@ -85,8 +85,9 @@ export interface ScaleSampling {
 
 
 
+
 /**
- * Check if a given object implements the ScaleSampling interface.
+ * Type guard that checks whether `value` matches `ScaleSampling`.
  */
 export function instanceOfScaleSampling(value: object): value is ScaleSampling {
     return true;

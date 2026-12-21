@@ -37,8 +37,9 @@ export interface BeatmapTimeRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the BeatmapTimeRequest interface.
+ * Type guard that checks whether `value` matches `BeatmapTimeRequest`.
  */
 export function instanceOfBeatmapTimeRequest(value: object): value is BeatmapTimeRequest {
     if (!('beatmap' in value) || value['beatmap'] === undefined) return false;

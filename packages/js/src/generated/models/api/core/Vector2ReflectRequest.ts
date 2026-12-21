@@ -37,8 +37,9 @@ export interface Vector2ReflectRequest {
     vector: Vector2;
 }
 
+
 /**
- * Check if a given object implements the Vector2ReflectRequest interface.
+ * Type guard that checks whether `value` matches `Vector2ReflectRequest`.
  */
 export function instanceOfVector2ReflectRequest(value: object): value is Vector2ReflectRequest {
     if (!('normal' in value) || value['normal'] === undefined) return false;

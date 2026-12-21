@@ -25,8 +25,9 @@ export interface MathClamp01Request {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathClamp01Request interface.
+ * Type guard that checks whether `value` matches `MathClamp01Request`.
  */
 export function instanceOfMathClamp01Request(value: object): value is MathClamp01Request {
     if (!('value' in value) || value['value'] === undefined) return false;

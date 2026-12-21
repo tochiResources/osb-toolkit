@@ -41,8 +41,9 @@ export interface SubdivisionResult {
     subdivided: boolean;
 }
 
+
 /**
- * Check if a given object implements the SubdivisionResult interface.
+ * Type guard that checks whether `value` matches `SubdivisionResult`.
  */
 export function instanceOfSubdivisionResult(value: object): value is SubdivisionResult {
     if (!('cells' in value) || value['cells'] === undefined) return false;

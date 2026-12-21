@@ -33,8 +33,9 @@ export interface ExportOsuRequest {
     beatmap: Beatmap;
 }
 
+
 /**
- * Check if a given object implements the ExportOsuRequest interface.
+ * Type guard that checks whether `value` matches `ExportOsuRequest`.
  */
 export function instanceOfExportOsuRequest(value: object): value is ExportOsuRequest {
     if (!('beatmap' in value) || value['beatmap'] === undefined) return false;

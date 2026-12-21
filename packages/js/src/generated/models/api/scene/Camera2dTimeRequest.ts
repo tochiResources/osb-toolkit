@@ -37,8 +37,9 @@ export interface Camera2dTimeRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the Camera2dTimeRequest interface.
+ * Type guard that checks whether `value` matches `Camera2dTimeRequest`.
  */
 export function instanceOfCamera2dTimeRequest(value: object): value is Camera2dTimeRequest {
     if (!('camera' in value) || value['camera'] === undefined) return false;

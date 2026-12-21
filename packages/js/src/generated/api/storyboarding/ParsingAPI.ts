@@ -49,345 +49,172 @@ import {
     TextRequestToJSON,
 } from '../../models/api/text/TextRequest';
 
-export interface ApiParsingAPIParseGltfRequest {
-    /**
-     * 
-     */
-    parseBytesRequest: ParseBytesRequest;
-}
-
-export interface ApiParsingAPIParseObjOperationRequest {
-    /**
-     * 
-     */
-    parseObjRequest: ParseObjRequest;
-}
-
-export interface ApiParsingAPIParseOsbRequest {
-    /**
-     * 
-     */
-    textRequest: TextRequest;
-}
-
-export interface ApiParsingAPIParseOsuRequest {
-    /**
-     * 
-     */
-    textRequest: TextRequest;
-}
-
-export interface ApiParsingAPIParseStlRequest {
-    /**
-     * 
-     */
-    parseBytesRequest: ParseBytesRequest;
-}
-
-export interface ApiParsingAPIParseStoryboardRequest {
-    /**
-     * 
-     */
-    textRequest: TextRequest;
-}
-
 /**
  * 
  */
-export class ParsingAPI extends runtime.BaseAPI {
+export class ParsingAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for parseGltf without sending the request
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     * @summary Parse a glTF binary or text mesh into a 3D mesh node.
+     * @param parseBytesRequest 
      */
-    protected async _parseGltfRequestOpts(requestParameters: ApiParsingAPIParseGltfRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['parseBytesRequest'] == null) {
+    parseGltf(
+        parseBytesRequest: ParseBytesRequest
+    ): Node3d {
+        if (parseBytesRequest == null) {
             throw new runtime.RequiredError(
                 'parseBytesRequest',
                 'Required parameter "parseBytesRequest" was null or undefined when calling parseGltf().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Parsing.parseGltf`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { parseBytesRequest: parseBytesRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Parsing.parseGltf`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ParseBytesRequestToJSON(requestParameters['parseBytesRequest']),
-        };
+        });
+        return Node3dFromJSON(response.json());
     }
 
     /**
-     * Parse a glTF binary or text mesh into a 3D mesh node.
-     * Parse a glTF binary or text mesh into a 3D mesh node.
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     * @summary Parse Wavefront OBJ text into a 3D mesh node.
+     * @param parseObjRequest 
      */
-    protected async _parseGltfRaw(requestParameters: ApiParsingAPIParseGltfRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
-        const requestOptions = await this._parseGltfRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Parse a glTF binary or text mesh into a 3D mesh node.
-     * Parse a glTF binary or text mesh into a 3D mesh node.
-     */
-    async parseGltf(parseBytesRequest: ParseBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
-        const response = await this._parseGltfRaw({ parseBytesRequest: parseBytesRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for parseObj without sending the request
-     */
-    protected async _parseObjRequestOpts(requestParameters: ApiParsingAPIParseObjOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['parseObjRequest'] == null) {
+    parseObj(
+        parseObjRequest: ParseObjRequest
+    ): Node3d {
+        if (parseObjRequest == null) {
             throw new runtime.RequiredError(
                 'parseObjRequest',
                 'Required parameter "parseObjRequest" was null or undefined when calling parseObj().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Parsing.parseObj`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { parseObjRequest: parseObjRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Parsing.parseObj`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ParseObjRequestToJSON(requestParameters['parseObjRequest']),
-        };
+        });
+        return Node3dFromJSON(response.json());
     }
 
     /**
-     * Parse Wavefront OBJ text into a 3D mesh node.
-     * Parse Wavefront OBJ text into a 3D mesh node.
+     * Parse .osb storyboard text into a sprite-count summary.
+     * @summary Parse .osb storyboard text into a sprite-count summary.
+     * @param textRequest 
      */
-    protected async _parseObjRaw(requestParameters: ApiParsingAPIParseObjOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
-        const requestOptions = await this._parseObjRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Parse Wavefront OBJ text into a 3D mesh node.
-     * Parse Wavefront OBJ text into a 3D mesh node.
-     */
-    async parseObj(parseObjRequest: ParseObjRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
-        const response = await this._parseObjRaw({ parseObjRequest: parseObjRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for parseOsb without sending the request
-     */
-    protected async _parseOsbRequestOpts(requestParameters: ApiParsingAPIParseOsbRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textRequest'] == null) {
+    parseOsb(
+        textRequest: TextRequest
+    ): ParseOsbResult {
+        if (textRequest == null) {
             throw new runtime.RequiredError(
                 'textRequest',
                 'Required parameter "textRequest" was null or undefined when calling parseOsb().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Parsing.parseOsb`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textRequest: textRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Parsing.parseOsb`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextRequestToJSON(requestParameters['textRequest']),
-        };
+        });
+        return ParseOsbResultFromJSON(response.json());
     }
 
     /**
-     * Parse .osb storyboard text into a sprite-count summary.
-     * Parse .osb storyboard text into a sprite-count summary.
+     * Parse .osu beatmap text into the typed beatmap model.
+     * @summary Parse .osu beatmap text into the typed beatmap model.
+     * @param textRequest 
      */
-    protected async _parseOsbRaw(requestParameters: ApiParsingAPIParseOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ParseOsbResult>> {
-        const requestOptions = await this._parseOsbRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ParseOsbResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Parse .osb storyboard text into a sprite-count summary.
-     * Parse .osb storyboard text into a sprite-count summary.
-     */
-    async parseOsb(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ParseOsbResult> {
-        const response = await this._parseOsbRaw({ textRequest: textRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for parseOsu without sending the request
-     */
-    protected async _parseOsuRequestOpts(requestParameters: ApiParsingAPIParseOsuRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textRequest'] == null) {
+    parseOsu(
+        textRequest: TextRequest
+    ): Beatmap {
+        if (textRequest == null) {
             throw new runtime.RequiredError(
                 'textRequest',
                 'Required parameter "textRequest" was null or undefined when calling parseOsu().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Parsing.parseOsu`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textRequest: textRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Parsing.parseOsu`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextRequestToJSON(requestParameters['textRequest']),
-        };
+        });
+        return BeatmapFromJSON(response.json());
     }
 
     /**
-     * Parse .osu beatmap text into the typed beatmap model.
-     * Parse .osu beatmap text into the typed beatmap model.
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     * @summary Parse binary or text STL mesh data into a 3D mesh node.
+     * @param parseBytesRequest 
      */
-    protected async _parseOsuRaw(requestParameters: ApiParsingAPIParseOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
-        const requestOptions = await this._parseOsuRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BeatmapFromJSON(jsonValue));
-    }
-
-    /**
-     * Parse .osu beatmap text into the typed beatmap model.
-     * Parse .osu beatmap text into the typed beatmap model.
-     */
-    async parseOsu(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
-        const response = await this._parseOsuRaw({ textRequest: textRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for parseStl without sending the request
-     */
-    protected async _parseStlRequestOpts(requestParameters: ApiParsingAPIParseStlRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['parseBytesRequest'] == null) {
+    parseStl(
+        parseBytesRequest: ParseBytesRequest
+    ): Node3d {
+        if (parseBytesRequest == null) {
             throw new runtime.RequiredError(
                 'parseBytesRequest',
                 'Required parameter "parseBytesRequest" was null or undefined when calling parseStl().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Parsing.parseStl`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { parseBytesRequest: parseBytesRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Parsing.parseStl`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: ParseBytesRequestToJSON(requestParameters['parseBytesRequest']),
-        };
+        });
+        return Node3dFromJSON(response.json());
     }
 
     /**
-     * Parse binary or text STL mesh data into a 3D mesh node.
-     * Parse binary or text STL mesh data into a 3D mesh node.
+     * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+     * @summary Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
+     * @param textRequest 
      */
-    protected async _parseStlRaw(requestParameters: ApiParsingAPIParseStlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
-        const requestOptions = await this._parseStlRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Parse binary or text STL mesh data into a 3D mesh node.
-     * Parse binary or text STL mesh data into a 3D mesh node.
-     */
-    async parseStl(parseBytesRequest: ParseBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
-        const response = await this._parseStlRaw({ parseBytesRequest: parseBytesRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for parseStoryboard without sending the request
-     */
-    protected async _parseStoryboardRequestOpts(requestParameters: ApiParsingAPIParseStoryboardRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['textRequest'] == null) {
+    parseStoryboard(
+        textRequest: TextRequest
+    ): Storyboard {
+        if (textRequest == null) {
             throw new runtime.RequiredError(
                 'textRequest',
                 'Required parameter "textRequest" was null or undefined when calling parseStoryboard().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Parsing.parseStoryboard`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { textRequest: textRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Parsing.parseStoryboard`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: TextRequestToJSON(requestParameters['textRequest']),
-        };
-    }
-
-    /**
-     * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
-     * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
-     */
-    protected async _parseStoryboardRaw(requestParameters: ApiParsingAPIParseStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Storyboard>> {
-        const requestOptions = await this._parseStoryboardRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StoryboardFromJSON(jsonValue));
-    }
-
-    /**
-     * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
-     * Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers, sprites, animations, samples, commands, loops and triggers.
-     */
-    async parseStoryboard(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
-        const response = await this._parseStoryboardRaw({ textRequest: textRequest }, initOverrides);
-        return await response.value();
+        });
+        return StoryboardFromJSON(response.json());
     }
 
 }

@@ -49,8 +49,9 @@ export interface AePuppetPin {
     starch?: number;
 }
 
+
 /**
- * Check if a given object implements the AePuppetPin interface.
+ * Type guard that checks whether `value` matches `AePuppetPin`.
  */
 export function instanceOfAePuppetPin(value: object): value is AePuppetPin {
     return true;

@@ -37,8 +37,9 @@ export interface Vector3DotRequest {
     b: Vector3;
 }
 
+
 /**
- * Check if a given object implements the Vector3DotRequest interface.
+ * Type guard that checks whether `value` matches `Vector3DotRequest`.
  */
 export function instanceOfVector3DotRequest(value: object): value is Vector3DotRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

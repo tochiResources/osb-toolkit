@@ -37,8 +37,9 @@ export interface Object3dExcludeRequest {
     object: Object3d;
 }
 
+
 /**
- * Check if a given object implements the Object3dExcludeRequest interface.
+ * Type guard that checks whether `value` matches `Object3dExcludeRequest`.
  */
 export function instanceOfObject3dExcludeRequest(value: object): value is Object3dExcludeRequest {
     if (!('exclude' in value) || value['exclude'] === undefined) return false;

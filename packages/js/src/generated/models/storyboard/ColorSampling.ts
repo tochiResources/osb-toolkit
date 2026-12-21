@@ -85,8 +85,9 @@ export interface ColorSampling {
 
 
 
+
 /**
- * Check if a given object implements the ColorSampling interface.
+ * Type guard that checks whether `value` matches `ColorSampling`.
  */
 export function instanceOfColorSampling(value: object): value is ColorSampling {
     return true;

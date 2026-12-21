@@ -37,8 +37,9 @@ export interface Mesh2dRotationFlipRequest {
     state: Object2dState;
 }
 
+
 /**
- * Check if a given object implements the Mesh2dRotationFlipRequest interface.
+ * Type guard that checks whether `value` matches `Mesh2dRotationFlipRequest`.
  */
 export function instanceOfMesh2dRotationFlipRequest(value: object): value is Mesh2dRotationFlipRequest {
     if (!('state' in value) || value['state'] === undefined) return false;

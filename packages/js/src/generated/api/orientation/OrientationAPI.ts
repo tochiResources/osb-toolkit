@@ -24,65 +24,37 @@ import {
     ResolvedSpriteOutputToJSON,
 } from '../../models/procedural/ResolvedSpriteOutput';
 
-export interface ApiOrientationAPIResolveRequest {
-    /**
-     * 
-     */
-    orientationResolveRequest: OrientationResolveRequest;
-}
-
 /**
  * 
  */
-export class OrientationAPI extends runtime.BaseAPI {
+export class OrientationAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for resolve without sending the request
+     * Resolve a sprite\'s screen-space rotation and scale from its orientation mode and projection context.
+     * @summary Resolve a sprite\'s screen-space rotation and scale from its orientation mode and projection context.
+     * @param orientationResolveRequest 
      */
-    protected async _resolveRequestOpts(requestParameters: ApiOrientationAPIResolveRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['orientationResolveRequest'] == null) {
+    resolve(
+        orientationResolveRequest: OrientationResolveRequest
+    ): ResolvedSpriteOutput {
+        if (orientationResolveRequest == null) {
             throw new runtime.RequiredError(
                 'orientationResolveRequest',
                 'Required parameter "orientationResolveRequest" was null or undefined when calling resolve().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Orientation.resolve`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { orientationResolveRequest: orientationResolveRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Orientation.resolve`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: OrientationResolveRequestToJSON(requestParameters['orientationResolveRequest']),
-        };
-    }
-
-    /**
-     * Resolve a sprite\'s screen-space rotation and scale from its orientation mode and projection context.
-     * Resolve a sprite\'s screen-space rotation and scale from its orientation mode and projection context.
-     */
-    protected async _resolveRaw(requestParameters: ApiOrientationAPIResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResolvedSpriteOutput>> {
-        const requestOptions = await this._resolveRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ResolvedSpriteOutputFromJSON(jsonValue));
-    }
-
-    /**
-     * Resolve a sprite\'s screen-space rotation and scale from its orientation mode and projection context.
-     * Resolve a sprite\'s screen-space rotation and scale from its orientation mode and projection context.
-     */
-    async resolve(orientationResolveRequest: OrientationResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResolvedSpriteOutput> {
-        const response = await this._resolveRaw({ orientationResolveRequest: orientationResolveRequest }, initOverrides);
-        return await response.value();
+        });
+        return ResolvedSpriteOutputFromJSON(response.json());
     }
 
 }

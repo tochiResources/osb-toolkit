@@ -37,8 +37,9 @@ export interface Node2dNameRequest {
     object?: Object2d | null;
 }
 
+
 /**
- * Check if a given object implements the Node2dNameRequest interface.
+ * Type guard that checks whether `value` matches `Node2dNameRequest`.
  */
 export function instanceOfNode2dNameRequest(value: object): value is Node2dNameRequest {
     return true;

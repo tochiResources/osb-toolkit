@@ -25,8 +25,9 @@ export interface IoBuffer {
     content: Array<number>;
 }
 
+
 /**
- * Check if a given object implements the IoBuffer interface.
+ * Type guard that checks whether `value` matches `IoBuffer`.
  */
 export function instanceOfIoBuffer(value: object): value is IoBuffer {
     if (!('content' in value) || value['content'] === undefined) return false;

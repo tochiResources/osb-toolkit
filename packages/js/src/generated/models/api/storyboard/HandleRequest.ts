@@ -29,8 +29,9 @@ export interface HandleRequest {
     sprite: number;
 }
 
+
 /**
- * Check if a given object implements the HandleRequest interface.
+ * Type guard that checks whether `value` matches `HandleRequest`.
  */
 export function instanceOfHandleRequest(value: object): value is HandleRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

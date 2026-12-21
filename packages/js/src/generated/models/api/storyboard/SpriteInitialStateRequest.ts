@@ -105,8 +105,9 @@ export interface SpriteInitialStateRequest {
 
 
 
+
 /**
- * Check if a given object implements the SpriteInitialStateRequest interface.
+ * Type guard that checks whether `value` matches `SpriteInitialStateRequest`.
  */
 export function instanceOfSpriteInitialStateRequest(value: object): value is SpriteInitialStateRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

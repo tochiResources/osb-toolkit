@@ -1,0 +1,50 @@
+{{#stringEnums}}
+/**
+{{#unescapedDescription}}
+ * {{#lambda.indented_star_1}}{{{unescapedDescription}}}{{/lambda.indented_star_1}}
+{{/unescapedDescription}}
+{{^unescapedDescription}}
+ * The `{{classname}}` enum.
+{{/unescapedDescription}}
+ * @export
+ * @enum {string}
+ */
+export enum {{classname}} {
+{{#allowableValues}}
+{{#enumVars}}
+    {{#enumDescription}}
+    /**
+    * {{enumDescription}}
+    */
+    {{/enumDescription}}
+    {{{name}}} = {{{value}}}{{^-last}},{{/-last}}
+{{/enumVars}}
+{{/allowableValues}}
+}
+{{/stringEnums}}{{^stringEnums}}
+/**
+{{#unescapedDescription}}
+ * {{#lambda.indented_star_1}}{{{unescapedDescription}}}{{/lambda.indented_star_1}}
+{{/unescapedDescription}}
+{{^unescapedDescription}}
+ * The `{{classname}}` enum values.
+{{/unescapedDescription}}
+ * @export
+ */
+export const {{classname}} = {
+{{#allowableValues}}
+{{#enumVars}}
+    {{#enumDescription}}
+    /**
+    * {{enumDescription}}
+    */
+    {{/enumDescription}}
+    {{{name}}}: {{{value}}},
+{{/enumVars}}
+{{/allowableValues}}
+} as const;
+/**
+ * The `{{classname}}` string enum alias.
+ */
+export type {{classname}} = typeof {{classname}}[keyof typeof {{classname}}];
+{{/stringEnums}}

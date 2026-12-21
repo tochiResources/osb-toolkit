@@ -45,8 +45,9 @@ export interface Node2dAddChildRequest {
     node: Node2d;
 }
 
+
 /**
- * Check if a given object implements the Node2dAddChildRequest interface.
+ * Type guard that checks whether `value` matches `Node2dAddChildRequest`.
  */
 export function instanceOfNode2dAddChildRequest(value: object): value is Node2dAddChildRequest {
     if (!('child' in value) || value['child'] === undefined) return false;

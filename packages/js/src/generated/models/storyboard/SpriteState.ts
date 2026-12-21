@@ -73,8 +73,9 @@ export interface SpriteState {
     scale: Vector2;
 }
 
+
 /**
- * Check if a given object implements the SpriteState interface.
+ * Type guard that checks whether `value` matches `SpriteState`.
  */
 export function instanceOfSpriteState(value: object): value is SpriteState {
     if (!('additive' in value) || value['additive'] === undefined) return false;

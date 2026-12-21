@@ -33,7 +33,7 @@ export abstract class Procedural {
      *
      * @returns The generated sprite manifest
      */
-    static async generate(context: ProjectionContext, sourcePath: string, outDir: string, anchor: number[], projection: SpriteProjection, bitmapSize: Vector2): Promise<SpriteManifestResult>;
+    static generate(context: ProjectionContext, sourcePath: string, outDir: string, anchor: number[], projection: SpriteProjection, bitmapSize: Vector2): SpriteManifestResult;
     /**
      * Generate procedural sprite resources and return the manifest of written files.
      *
@@ -41,7 +41,7 @@ export abstract class Procedural {
      *
      * @returns The generated sprite manifest
      */
-    static async generate(options: SpriteGenerateOptions): Promise<SpriteManifestResult>;
+    static generate(options: SpriteGenerateOptions): SpriteManifestResult;
     /**
      * Generate procedural sprite resources and return the manifest of written files.
      *
@@ -49,7 +49,7 @@ export abstract class Procedural {
      *
      * @returns The generated sprite manifest
      */
-    static async generate(...args: unknown[]): Promise<SpriteManifestResult> {
+    static generate(...args: unknown[]): SpriteManifestResult {
         const options: SpriteGenerateOptions =
             args.length === 1 && isSpriteGenerateOptions(args[0])
             ? args[0]

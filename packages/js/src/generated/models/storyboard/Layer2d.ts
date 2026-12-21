@@ -43,8 +43,9 @@ export interface Layer2d {
 
 
 
+
 /**
- * Check if a given object implements the Layer2d interface.
+ * Type guard that checks whether `value` matches `Layer2d`.
  */
 export function instanceOfLayer2d(value: object): value is Layer2d {
     if (!('layer' in value) || value['layer'] === undefined) return false;

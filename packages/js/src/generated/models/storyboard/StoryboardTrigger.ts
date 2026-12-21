@@ -49,8 +49,9 @@ export interface StoryboardTrigger {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the StoryboardTrigger interface.
+ * Type guard that checks whether `value` matches `StoryboardTrigger`.
  */
 export function instanceOfStoryboardTrigger(value: object): value is StoryboardTrigger {
     if (!('commands' in value) || value['commands'] === undefined) return false;

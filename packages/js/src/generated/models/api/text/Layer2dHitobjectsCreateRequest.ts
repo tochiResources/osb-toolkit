@@ -72,8 +72,9 @@ export interface Layer2dHitobjectsCreateRequest {
     layer: Layer2d;
 }
 
+
 /**
- * Check if a given object implements the Layer2dHitobjectsCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer2dHitobjectsCreateRequest`.
  */
 export function instanceOfLayer2dHitobjectsCreateRequest(value: object): value is Layer2dHitobjectsCreateRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

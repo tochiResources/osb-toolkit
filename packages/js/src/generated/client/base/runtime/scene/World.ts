@@ -49,7 +49,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The active world camera selection
      */
-    async activeCamera(): Promise<ActiveItemResult>;
+    activeCamera(): ActiveItemResult;
     /**
      * Select the active world camera: the active-command camera with the largest index.
      *
@@ -57,7 +57,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The active world camera selection
      */
-    async activeCamera(time: number | null): Promise<ActiveItemResult>;
+    activeCamera(time: number | null): ActiveItemResult;
     /**
      * Select the active world camera: the active-command camera with the largest index.
      *
@@ -65,7 +65,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The active world camera selection
      */
-    async activeCamera(options: WorldTimeOptions): Promise<ActiveItemResult>;
+    activeCamera(options: WorldTimeOptions): ActiveItemResult;
     /**
      * Select the active world camera: the active-command camera with the largest index.
      *
@@ -73,7 +73,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The active world camera selection
      */
-    async activeCamera(...args: unknown[]): Promise<ActiveItemResult> {
+    activeCamera(...args: unknown[]): ActiveItemResult {
         const options: WorldTimeOptions =
             args.length === 1 && isWorldTimeOptions(args[0])
             ? args[0]
@@ -92,7 +92,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The active world scene selection
      */
-    async activeScene(): Promise<ActiveItemResult>;
+    activeScene(): ActiveItemResult;
     /**
      * Select the active world scene: the active-command scene with the largest index.
      *
@@ -100,7 +100,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The active world scene selection
      */
-    async activeScene(time: number | null): Promise<ActiveItemResult>;
+    activeScene(time: number | null): ActiveItemResult;
     /**
      * Select the active world scene: the active-command scene with the largest index.
      *
@@ -108,7 +108,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The active world scene selection
      */
-    async activeScene(options: WorldTimeOptions): Promise<ActiveItemResult>;
+    activeScene(options: WorldTimeOptions): ActiveItemResult;
     /**
      * Select the active world scene: the active-command scene with the largest index.
      *
@@ -116,7 +116,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The active world scene selection
      */
-    async activeScene(...args: unknown[]): Promise<ActiveItemResult> {
+    activeScene(...args: unknown[]): ActiveItemResult {
         const options: WorldTimeOptions =
             args.length === 1 && isWorldTimeOptions(args[0])
             ? args[0]
@@ -135,7 +135,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The active world timeline selection
      */
-    async activeTimeline(): Promise<ActiveItemResult>;
+    activeTimeline(): ActiveItemResult;
     /**
      * Select the active world timeline: the active-command timeline with the largest index.
      *
@@ -143,7 +143,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The active world timeline selection
      */
-    async activeTimeline(time: number | null): Promise<ActiveItemResult>;
+    activeTimeline(time: number | null): ActiveItemResult;
     /**
      * Select the active world timeline: the active-command timeline with the largest index.
      *
@@ -151,7 +151,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The active world timeline selection
      */
-    async activeTimeline(options: WorldTimeOptions): Promise<ActiveItemResult>;
+    activeTimeline(options: WorldTimeOptions): ActiveItemResult;
     /**
      * Select the active world timeline: the active-command timeline with the largest index.
      *
@@ -159,7 +159,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The active world timeline selection
      */
-    async activeTimeline(...args: unknown[]): Promise<ActiveItemResult> {
+    activeTimeline(...args: unknown[]): ActiveItemResult {
         const options: WorldTimeOptions =
             args.length === 1 && isWorldTimeOptions(args[0])
             ? args[0]
@@ -180,7 +180,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The world with the camera added
      */
-    async addCamera(camera: SceneCameraValue): Promise<WorldRuntime>;
+    addCamera(camera: SceneCameraValue): WorldRuntime;
     /**
      * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
      *
@@ -188,7 +188,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The world with the camera added
      */
-    async addCamera(options: WorldAddCameraOptions): Promise<WorldRuntime>;
+    addCamera(options: WorldAddCameraOptions): WorldRuntime;
     /**
      * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
      *
@@ -196,7 +196,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The world with the camera added
      */
-    async addCamera(...args: unknown[]): Promise<WorldRuntime> {
+    addCamera(...args: unknown[]): WorldRuntime {
         const options: WorldAddCameraOptions =
             args.length === 1 && isWorldAddCameraOptions(args[0])
             ? args[0]
@@ -205,7 +205,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
             : (() => {
                   throw new TypeError(`addCamera: unsupported arguments`);
               })();
-        const value = await new WorldAPI(this.configuration).addCamera({ ...options, world: this.value } as Parameters<WorldAPI['addCamera']>[0]);
+        const value = new WorldAPI(this.configuration).addCamera({ ...options, world: this.value } as Parameters<WorldAPI['addCamera']>[0]);
         return this.createValueClient('World', value) as WorldRuntime;
     }
 
@@ -216,7 +216,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The world with the scene added
      */
-    async addScene(scene: Scene): Promise<WorldRuntime>;
+    addScene(scene: Scene): WorldRuntime;
     /**
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      *
@@ -224,7 +224,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The world with the scene added
      */
-    async addScene(options: WorldAddSceneOptions): Promise<WorldRuntime>;
+    addScene(options: WorldAddSceneOptions): WorldRuntime;
     /**
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      *
@@ -232,7 +232,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The world with the scene added
      */
-    async addScene(...args: unknown[]): Promise<WorldRuntime> {
+    addScene(...args: unknown[]): WorldRuntime {
         const options: WorldAddSceneOptions =
             args.length === 1 && isWorldAddSceneOptions(args[0])
             ? args[0]
@@ -241,7 +241,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
             : (() => {
                   throw new TypeError(`addScene: unsupported arguments`);
               })();
-        const value = await new WorldAPI(this.configuration).addScene({ ...options, world: this.value } as Parameters<WorldAPI['addScene']>[0]);
+        const value = new WorldAPI(this.configuration).addScene({ ...options, world: this.value } as Parameters<WorldAPI['addScene']>[0]);
         return this.createValueClient('World', value) as WorldRuntime;
     }
 
@@ -252,7 +252,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The world with the timeline added
      */
-    async addTimeline(timeline: TimelineContext): Promise<WorldRuntime>;
+    addTimeline(timeline: TimelineContext): WorldRuntime;
     /**
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      *
@@ -260,7 +260,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The world with the timeline added
      */
-    async addTimeline(options: WorldAddTimelineOptions): Promise<WorldRuntime>;
+    addTimeline(options: WorldAddTimelineOptions): WorldRuntime;
     /**
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      *
@@ -268,7 +268,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The world with the timeline added
      */
-    async addTimeline(...args: unknown[]): Promise<WorldRuntime> {
+    addTimeline(...args: unknown[]): WorldRuntime {
         const options: WorldAddTimelineOptions =
             args.length === 1 && isWorldAddTimelineOptions(args[0])
             ? args[0]
@@ -277,7 +277,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
             : (() => {
                   throw new TypeError(`addTimeline: unsupported arguments`);
               })();
-        const value = await new WorldAPI(this.configuration).addTimeline({ ...options, world: this.value } as Parameters<WorldAPI['addTimeline']>[0]);
+        const value = new WorldAPI(this.configuration).addTimeline({ ...options, world: this.value } as Parameters<WorldAPI['addTimeline']>[0]);
         return this.createValueClient('World', value) as WorldRuntime;
     }
 
@@ -286,7 +286,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The baked storyboard model
      */
-    async generate(): Promise<Storyboard>;
+    generate(): Storyboard;
     /**
      * Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
      *
@@ -294,7 +294,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The baked storyboard model
      */
-    async generate(options: BakeOptions): Promise<Storyboard>;
+    generate(options: BakeOptions): Storyboard;
     /**
      * Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
      *
@@ -302,7 +302,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The baked storyboard model
      */
-    async generate(options: WorldGenerateOptions): Promise<Storyboard>;
+    generate(options: WorldGenerateOptions): Storyboard;
     /**
      * Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
      *
@@ -310,7 +310,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The baked storyboard model
      */
-    async generate(...args: unknown[]): Promise<Storyboard> {
+    generate(...args: unknown[]): Storyboard {
         const options: WorldGenerateOptions =
             args.length === 1 && isWorldGenerateOptions(args[0])
             ? args[0]
@@ -329,7 +329,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The resolved world space
      */
-    async space(): Promise<WorldSpaceResult> {
+    space(): WorldSpaceResult {
         return new WorldAPI(this.configuration).space({ world: this.value } as Parameters<WorldAPI['space']>[0]);
     }
 
@@ -338,7 +338,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      *
      * @returns The world's keyframed span
      */
-    async timeRange(): Promise<TimeRangeResult> {
+    timeRange(): TimeRangeResult {
         return new WorldAPI(this.configuration).timeRange({ world: this.value } as Parameters<WorldAPI['timeRange']>[0]);
     }
 }

@@ -93,8 +93,9 @@ export interface Layer3dTextCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Layer3dTextCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer3dTextCreateRequest`.
  */
 export function instanceOfLayer3dTextCreateRequest(value: object): value is Layer3dTextCreateRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

@@ -43,8 +43,9 @@ export interface OriginGetOriginVectorRequest {
 
 
 
+
 /**
- * Check if a given object implements the OriginGetOriginVectorRequest interface.
+ * Type guard that checks whether `value` matches `OriginGetOriginVectorRequest`.
  */
 export function instanceOfOriginGetOriginVectorRequest(value: object): value is OriginGetOriginVectorRequest {
     if (!('height' in value) || value['height'] === undefined) return false;

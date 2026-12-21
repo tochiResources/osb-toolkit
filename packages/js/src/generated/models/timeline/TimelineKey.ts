@@ -33,8 +33,9 @@ export interface TimelineKey {
     value?: Array<number>;
 }
 
+
 /**
- * Check if a given object implements the TimelineKey interface.
+ * Type guard that checks whether `value` matches `TimelineKey`.
  */
 export function instanceOfTimelineKey(value: object): value is TimelineKey {
     if (!('time' in value) || value['time'] === undefined) return false;

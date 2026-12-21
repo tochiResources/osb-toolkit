@@ -202,8 +202,9 @@ export interface GenerateOptions {
 
 
 
+
 /**
- * Check if a given object implements the GenerateOptions interface.
+ * Type guard that checks whether `value` matches `GenerateOptions`.
  */
 export function instanceOfGenerateOptions(value: object): value is GenerateOptions {
     return true;

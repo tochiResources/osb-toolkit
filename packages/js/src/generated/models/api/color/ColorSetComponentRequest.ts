@@ -54,8 +54,9 @@ export interface ColorSetComponentRequest {
 
 
 
+
 /**
- * Check if a given object implements the ColorSetComponentRequest interface.
+ * Type guard that checks whether `value` matches `ColorSetComponentRequest`.
  */
 export function instanceOfColorSetComponentRequest(value: object): value is ColorSetComponentRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

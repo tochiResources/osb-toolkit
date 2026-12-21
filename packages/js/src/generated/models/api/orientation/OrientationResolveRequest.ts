@@ -44,8 +44,9 @@ export interface OrientationResolveRequest {
     orientation: SpriteOrientation;
 }
 
+
 /**
- * Check if a given object implements the OrientationResolveRequest interface.
+ * Type guard that checks whether `value` matches `OrientationResolveRequest`.
  */
 export function instanceOfOrientationResolveRequest(value: object): value is OrientationResolveRequest {
     if (!('context' in value) || value['context'] === undefined) return false;

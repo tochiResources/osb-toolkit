@@ -32,7 +32,7 @@ export abstract class Sqlite {
      *
      * @returns The database was closed
      */
-    static async close(handle: number): Promise<void>;
+    static close(handle: number): void;
     /**
      * Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.
      *
@@ -40,7 +40,7 @@ export abstract class Sqlite {
      *
      * @returns The database was closed
      */
-    static async close(options: SqliteHandleOptions): Promise<void>;
+    static close(options: SqliteHandleOptions): void;
     /**
      * Save (see `Sqlite.save`) and close a database; a mounted database is unmounted first.
      *
@@ -48,7 +48,7 @@ export abstract class Sqlite {
      *
      * @returns The database was closed
      */
-    static async close(...args: unknown[]): Promise<void> {
+    static close(...args: unknown[]): void {
         const options: SqliteHandleOptions =
             args.length === 1 && isSqliteHandleOptions(args[0])
             ? args[0]
@@ -57,7 +57,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`close: unsupported arguments`);
               })();
-        await new SqliteAPI(this.configuration).close(options);
+        new SqliteAPI(this.configuration).close(options);
     }
 
     /**
@@ -65,7 +65,7 @@ export abstract class Sqlite {
      *
      * @returns The current defaults
      */
-    static async defaults(): Promise<SqliteDefaults> {
+    static defaults(): SqliteDefaults {
         return new SqliteAPI(this.configuration).defaults();
     }
 
@@ -77,7 +77,7 @@ export abstract class Sqlite {
      *
      * @returns What the statement changed
      */
-    static async execute(handle: number, sql: string): Promise<SqliteExecuteResult>;
+    static execute(handle: number, sql: string): SqliteExecuteResult;
     /**
      * Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
      *
@@ -87,7 +87,7 @@ export abstract class Sqlite {
      *
      * @returns What the statement changed
      */
-    static async execute(handle: number, sql: string, options?: Omit<SqliteStatementOptions, 'handle' | 'sql'>): Promise<SqliteExecuteResult>;
+    static execute(handle: number, sql: string, options?: Omit<SqliteStatementOptions, 'handle' | 'sql'>): SqliteExecuteResult;
     /**
      * Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
      *
@@ -95,7 +95,7 @@ export abstract class Sqlite {
      *
      * @returns What the statement changed
      */
-    static async execute(options: SqliteStatementOptions): Promise<SqliteExecuteResult>;
+    static execute(options: SqliteStatementOptions): SqliteExecuteResult;
     /**
      * Run one SQL statement with optional parameters and return the rows it changed and the last inserted rowid. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
      *
@@ -103,7 +103,7 @@ export abstract class Sqlite {
      *
      * @returns What the statement changed
      */
-    static async execute(...args: unknown[]): Promise<SqliteExecuteResult> {
+    static execute(...args: unknown[]): SqliteExecuteResult {
         const options: SqliteStatementOptions =
             args.length === 1 && isSqliteStatementOptions(args[0])
             ? args[0]
@@ -125,7 +125,7 @@ export abstract class Sqlite {
      *
      * @returns The statements ran
      */
-    static async executeBatch(handle: number, sql: string): Promise<void>;
+    static executeBatch(handle: number, sql: string): void;
     /**
      * Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.
      *
@@ -133,7 +133,7 @@ export abstract class Sqlite {
      *
      * @returns The statements ran
      */
-    static async executeBatch(options: SqliteBatchOptions): Promise<void>;
+    static executeBatch(options: SqliteBatchOptions): void;
     /**
      * Run several `;`-separated SQL statements without parameters (schema setup, migrations). Never build this SQL from untrusted input: use `Sqlite.execute` with parameters for values.
      *
@@ -141,7 +141,7 @@ export abstract class Sqlite {
      *
      * @returns The statements ran
      */
-    static async executeBatch(...args: unknown[]): Promise<void> {
+    static executeBatch(...args: unknown[]): void {
         const options: SqliteBatchOptions =
             args.length === 1 && isSqliteBatchOptions(args[0])
             ? args[0]
@@ -150,7 +150,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`executeBatch: unsupported arguments`);
               })();
-        await new SqliteAPI(this.configuration).executeBatch(options);
+        new SqliteAPI(this.configuration).executeBatch(options);
     }
 
     /**
@@ -161,7 +161,7 @@ export abstract class Sqlite {
      *
      * @returns What the run did
      */
-    static async migrate(handle: number, migrations: SqliteMigration[]): Promise<SqliteMigrateResult>;
+    static migrate(handle: number, migrations: SqliteMigration[]): SqliteMigrateResult;
     /**
      * Migrate a database's schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
      *
@@ -171,7 +171,7 @@ export abstract class Sqlite {
      *
      * @returns What the run did
      */
-    static async migrate(handle: number, migrations: SqliteMigration[], options?: Omit<SqliteMigrateOptions, 'handle' | 'migrations'>): Promise<SqliteMigrateResult>;
+    static migrate(handle: number, migrations: SqliteMigration[], options?: Omit<SqliteMigrateOptions, 'handle' | 'migrations'>): SqliteMigrateResult;
     /**
      * Migrate a database's schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
      *
@@ -179,7 +179,7 @@ export abstract class Sqlite {
      *
      * @returns What the run did
      */
-    static async migrate(options: SqliteMigrateOptions): Promise<SqliteMigrateResult>;
+    static migrate(options: SqliteMigrateOptions): SqliteMigrateResult;
     /**
      * Migrate a database's schema: run, in version order and in one transaction, every migration above its schema version (`PRAGMA user_version`) up to the target, stamping each version as it goes. A failing step rolls the whole run back. Fails when versions repeat or are below 1, or when the database is already newer than the target.
      *
@@ -187,7 +187,7 @@ export abstract class Sqlite {
      *
      * @returns What the run did
      */
-    static async migrate(...args: unknown[]): Promise<SqliteMigrateResult> {
+    static migrate(...args: unknown[]): SqliteMigrateResult {
         const options: SqliteMigrateOptions =
             args.length === 1 && isSqliteMigrateOptions(args[0])
             ? args[0]
@@ -208,7 +208,7 @@ export abstract class Sqlite {
      *
      * @returns The database was mounted
      */
-    static async mount(handle: number): Promise<void>;
+    static mount(handle: number): void;
     /**
      * Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
      *
@@ -217,7 +217,7 @@ export abstract class Sqlite {
      *
      * @returns The database was mounted
      */
-    static async mount(handle: number, options?: Omit<SqliteMountOptions, 'handle'>): Promise<void>;
+    static mount(handle: number, options?: Omit<SqliteMountOptions, 'handle'>): void;
     /**
      * Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
      *
@@ -225,7 +225,7 @@ export abstract class Sqlite {
      *
      * @returns The database was mounted
      */
-    static async mount(options: SqliteMountOptions): Promise<void>;
+    static mount(options: SqliteMountOptions): void;
     /**
      * Make a database the file system of every `IO` operation (and the project tools) on every thread: files and directories become rows of one of its tables (the default `osbtk_files` with `path`, `is_dir`, `data` and `modified` columns unless `table` and `columns` name others), so a whole project fits in one portable file. Replaces an earlier mount.
      *
@@ -233,7 +233,7 @@ export abstract class Sqlite {
      *
      * @returns The database was mounted
      */
-    static async mount(...args: unknown[]): Promise<void> {
+    static mount(...args: unknown[]): void {
         const options: SqliteMountOptions =
             args.length === 1 && isSqliteMountOptions(args[0])
             ? args[0]
@@ -244,7 +244,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`mount: unsupported arguments`);
               })();
-        await new SqliteAPI(this.configuration).mount(options);
+        new SqliteAPI(this.configuration).mount(options);
     }
 
     /**
@@ -252,7 +252,7 @@ export abstract class Sqlite {
      *
      * @returns The database handle
      */
-    static async open(): Promise<SqliteHandleResult>;
+    static open(): SqliteHandleResult;
     /**
      * Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
      *
@@ -260,7 +260,7 @@ export abstract class Sqlite {
      *
      * @returns The database handle
      */
-    static async open(create: boolean | null): Promise<SqliteHandleResult>;
+    static open(create: boolean | null): SqliteHandleResult;
     /**
      * Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
      *
@@ -269,7 +269,7 @@ export abstract class Sqlite {
      *
      * @returns The database handle
      */
-    static async open(create: boolean | null, options?: Omit<SqliteOpenOptions, 'create'>): Promise<SqliteHandleResult>;
+    static open(create: boolean | null, options?: Omit<SqliteOpenOptions, 'create'>): SqliteHandleResult;
     /**
      * Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
      *
@@ -277,7 +277,7 @@ export abstract class Sqlite {
      *
      * @returns The database handle
      */
-    static async open(options: SqliteOpenOptions): Promise<SqliteHandleResult>;
+    static open(options: SqliteOpenOptions): SqliteHandleResult;
     /**
      * Open a SQLite database by path (`:memory:` for one that lives only in memory; without a path, the default path) and return its handle. A database this creates gets the default schema version, when one is set. On the native file system the file is opened directly and changes are written as they happen; in a WASM host, the memory filesystem context or a mounted database the file is read into memory and `Sqlite.save` or `Sqlite.close` writes it back. Every connection is locked down: defensive mode, an untrusted schema, no double-quoted string literals, no `ATTACH` (SQL cannot reach other files), no extensions, and SQL text up to 10 MiB.
      *
@@ -285,7 +285,7 @@ export abstract class Sqlite {
      *
      * @returns The database handle
      */
-    static async open(...args: unknown[]): Promise<SqliteHandleResult> {
+    static open(...args: unknown[]): SqliteHandleResult {
         const options: SqliteOpenOptions =
             args.length === 1 && isSqliteOpenOptions(args[0])
             ? args[0]
@@ -309,7 +309,7 @@ export abstract class Sqlite {
      *
      * @returns The column names and rows
      */
-    static async query(handle: number, sql: string): Promise<SqliteQueryResult>;
+    static query(handle: number, sql: string): SqliteQueryResult;
     /**
      * Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
      *
@@ -319,7 +319,7 @@ export abstract class Sqlite {
      *
      * @returns The column names and rows
      */
-    static async query(handle: number, sql: string, options?: Omit<SqliteStatementOptions, 'handle' | 'sql'>): Promise<SqliteQueryResult>;
+    static query(handle: number, sql: string, options?: Omit<SqliteStatementOptions, 'handle' | 'sql'>): SqliteQueryResult;
     /**
      * Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
      *
@@ -327,7 +327,7 @@ export abstract class Sqlite {
      *
      * @returns The column names and rows
      */
-    static async query(options: SqliteStatementOptions): Promise<SqliteQueryResult>;
+    static query(options: SqliteStatementOptions): SqliteQueryResult;
     /**
      * Run one query with optional parameters and return its column names and every row. Pass values as `params` (bound, never spliced into the SQL) rather than building SQL strings; only one statement runs, so a value cannot add another.
      *
@@ -335,7 +335,7 @@ export abstract class Sqlite {
      *
      * @returns The column names and rows
      */
-    static async query(...args: unknown[]): Promise<SqliteQueryResult> {
+    static query(...args: unknown[]): SqliteQueryResult {
         const options: SqliteStatementOptions =
             args.length === 1 && isSqliteStatementOptions(args[0])
             ? args[0]
@@ -354,7 +354,7 @@ export abstract class Sqlite {
      *
      * @returns The built-in defaults
      */
-    static async resetDefaults(): Promise<SqliteDefaults> {
+    static resetDefaults(): SqliteDefaults {
         return new SqliteAPI(this.configuration).resetDefaults();
     }
 
@@ -365,7 +365,7 @@ export abstract class Sqlite {
      *
      * @returns Whether the database was written
      */
-    static async save(handle: number): Promise<boolean>;
+    static save(handle: number): boolean;
     /**
      * Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.
      *
@@ -373,7 +373,7 @@ export abstract class Sqlite {
      *
      * @returns Whether the database was written
      */
-    static async save(options: SqliteHandleOptions): Promise<boolean>;
+    static save(options: SqliteHandleOptions): boolean;
     /**
      * Write an in-memory copy of a database file back to its path through the IO layer. Returns `false` for databases opened directly on the native file system (already saved) and `:memory:` databases.
      *
@@ -381,7 +381,7 @@ export abstract class Sqlite {
      *
      * @returns Whether the database was written
      */
-    static async save(...args: unknown[]): Promise<boolean> {
+    static save(...args: unknown[]): boolean {
         const options: SqliteHandleOptions =
             args.length === 1 && isSqliteHandleOptions(args[0])
             ? args[0]
@@ -390,7 +390,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`save: unsupported arguments`);
               })();
-        return (await new SqliteAPI(this.configuration).save(options)).value;
+        return new SqliteAPI(this.configuration).save(options).value;
     }
 
     /**
@@ -400,7 +400,7 @@ export abstract class Sqlite {
      *
      * @returns The database file bytes
      */
-    static async serialize(handle: number): Promise<IoReadResult>;
+    static serialize(handle: number): IoReadResult;
     /**
      * Return the serialized bytes of a database (the content of a `.db` file).
      *
@@ -408,7 +408,7 @@ export abstract class Sqlite {
      *
      * @returns The database file bytes
      */
-    static async serialize(options: SqliteHandleOptions): Promise<IoReadResult>;
+    static serialize(options: SqliteHandleOptions): IoReadResult;
     /**
      * Return the serialized bytes of a database (the content of a `.db` file).
      *
@@ -416,7 +416,7 @@ export abstract class Sqlite {
      *
      * @returns The database file bytes
      */
-    static async serialize(...args: unknown[]): Promise<IoReadResult> {
+    static serialize(...args: unknown[]): IoReadResult {
         const options: SqliteHandleOptions =
             args.length === 1 && isSqliteHandleOptions(args[0])
             ? args[0]
@@ -433,7 +433,7 @@ export abstract class Sqlite {
      *
      * @returns The defaults after the change
      */
-    static async setDefaults(): Promise<SqliteDefaults>;
+    static setDefaults(): SqliteDefaults;
     /**
      * Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
      *
@@ -441,7 +441,7 @@ export abstract class Sqlite {
      *
      * @returns The defaults after the change
      */
-    static async setDefaults(columns: SqliteFileColumns | null): Promise<SqliteDefaults>;
+    static setDefaults(columns: SqliteFileColumns | null): SqliteDefaults;
     /**
      * Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
      *
@@ -450,7 +450,7 @@ export abstract class Sqlite {
      *
      * @returns The defaults after the change
      */
-    static async setDefaults(columns: SqliteFileColumns | null, options?: Omit<SqliteSetDefaultsOptions, 'columns'>): Promise<SqliteDefaults>;
+    static setDefaults(columns: SqliteFileColumns | null, options?: Omit<SqliteSetDefaultsOptions, 'columns'>): SqliteDefaults;
     /**
      * Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
      *
@@ -458,7 +458,7 @@ export abstract class Sqlite {
      *
      * @returns The defaults after the change
      */
-    static async setDefaults(options: SqliteSetDefaultsOptions): Promise<SqliteDefaults>;
+    static setDefaults(options: SqliteSetDefaultsOptions): SqliteDefaults;
     /**
      * Change the defaults for the whole process; only the given fields change. Names are checked like `Sqlite.mount` checks them.
      *
@@ -466,7 +466,7 @@ export abstract class Sqlite {
      *
      * @returns The defaults after the change
      */
-    static async setDefaults(...args: unknown[]): Promise<SqliteDefaults> {
+    static setDefaults(...args: unknown[]): SqliteDefaults {
         const options: SqliteSetDefaultsOptions =
             args.length === 1 && isSqliteSetDefaultsOptions(args[0])
             ? args[0]
@@ -490,7 +490,7 @@ export abstract class Sqlite {
      *
      * @returns The schema version was set
      */
-    static async setUserVersion(handle: number, version: number): Promise<void>;
+    static setUserVersion(handle: number, version: number): void;
     /**
      * Set a database's schema version (`PRAGMA user_version`).
      *
@@ -498,7 +498,7 @@ export abstract class Sqlite {
      *
      * @returns The schema version was set
      */
-    static async setUserVersion(options: SqliteUserVersionOptions): Promise<void>;
+    static setUserVersion(options: SqliteUserVersionOptions): void;
     /**
      * Set a database's schema version (`PRAGMA user_version`).
      *
@@ -506,7 +506,7 @@ export abstract class Sqlite {
      *
      * @returns The schema version was set
      */
-    static async setUserVersion(...args: unknown[]): Promise<void> {
+    static setUserVersion(...args: unknown[]): void {
         const options: SqliteUserVersionOptions =
             args.length === 1 && isSqliteUserVersionOptions(args[0])
             ? args[0]
@@ -515,7 +515,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`setUserVersion: unsupported arguments`);
               })();
-        await new SqliteAPI(this.configuration).setUserVersion(options);
+        new SqliteAPI(this.configuration).setUserVersion(options);
     }
 
     /**
@@ -523,8 +523,8 @@ export abstract class Sqlite {
      *
      * @returns The database was unmounted
      */
-    static async unmount(): Promise<void> {
-        await new SqliteAPI(this.configuration).unmount();
+    static unmount(): void {
+        new SqliteAPI(this.configuration).unmount();
     }
 
     /**
@@ -534,7 +534,7 @@ export abstract class Sqlite {
      *
      * @returns The schema version
      */
-    static async userVersion(handle: number): Promise<number>;
+    static userVersion(handle: number): number;
     /**
      * Return a database's schema version (`PRAGMA user_version`), for migrations.
      *
@@ -542,7 +542,7 @@ export abstract class Sqlite {
      *
      * @returns The schema version
      */
-    static async userVersion(options: SqliteHandleOptions): Promise<number>;
+    static userVersion(options: SqliteHandleOptions): number;
     /**
      * Return a database's schema version (`PRAGMA user_version`), for migrations.
      *
@@ -550,7 +550,7 @@ export abstract class Sqlite {
      *
      * @returns The schema version
      */
-    static async userVersion(...args: unknown[]): Promise<number> {
+    static userVersion(...args: unknown[]): number {
         const options: SqliteHandleOptions =
             args.length === 1 && isSqliteHandleOptions(args[0])
             ? args[0]
@@ -559,7 +559,7 @@ export abstract class Sqlite {
             : (() => {
                   throw new TypeError(`userVersion: unsupported arguments`);
               })();
-        return (await new SqliteAPI(this.configuration).userVersion(options)).value;
+        return new SqliteAPI(this.configuration).userVersion(options).value;
     }
 
     /**
@@ -567,7 +567,7 @@ export abstract class Sqlite {
      *
      * @returns The SQLite version
      */
-    static async version(): Promise<string> {
-        return (await new SqliteAPI(this.configuration).version()).value;
+    static version(): string {
+        return new SqliteAPI(this.configuration).version().value;
     }
 }

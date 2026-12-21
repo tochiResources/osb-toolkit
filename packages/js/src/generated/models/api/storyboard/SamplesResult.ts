@@ -33,8 +33,9 @@ export interface SamplesResult {
     samples: Array<SampleInfo>;
 }
 
+
 /**
- * Check if a given object implements the SamplesResult interface.
+ * Type guard that checks whether `value` matches `SamplesResult`.
  */
 export function instanceOfSamplesResult(value: object): value is SamplesResult {
     if (!('samples' in value) || value['samples'] === undefined) return false;

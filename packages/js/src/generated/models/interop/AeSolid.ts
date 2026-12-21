@@ -37,8 +37,9 @@ export interface AeSolid {
     hide?: boolean;
 }
 
+
 /**
- * Check if a given object implements the AeSolid interface.
+ * Type guard that checks whether `value` matches `AeSolid`.
  */
 export function instanceOfAeSolid(value: object): value is AeSolid {
     return true;

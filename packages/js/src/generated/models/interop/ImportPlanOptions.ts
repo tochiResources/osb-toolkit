@@ -49,8 +49,9 @@ export interface ImportPlanOptions {
     width?: number | null;
 }
 
+
 /**
- * Check if a given object implements the ImportPlanOptions interface.
+ * Type guard that checks whether `value` matches `ImportPlanOptions`.
  */
 export function instanceOfImportPlanOptions(value: object): value is ImportPlanOptions {
     return true;

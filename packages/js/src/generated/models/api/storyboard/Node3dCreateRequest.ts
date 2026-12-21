@@ -43,8 +43,9 @@ export interface Node3dCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Node3dCreateRequest interface.
+ * Type guard that checks whether `value` matches `Node3dCreateRequest`.
  */
 export function instanceOfNode3dCreateRequest(value: object): value is Node3dCreateRequest {
     return true;

@@ -33,8 +33,9 @@ export interface ImageAdjustRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the ImageAdjustRequest interface.
+ * Type guard that checks whether `value` matches `ImageAdjustRequest`.
  */
 export function instanceOfImageAdjustRequest(value: object): value is ImageAdjustRequest {
     if (!('amount' in value) || value['amount'] === undefined) return false;

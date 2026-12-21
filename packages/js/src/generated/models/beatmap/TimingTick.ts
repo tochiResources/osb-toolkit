@@ -45,8 +45,9 @@ export interface TimingTick {
     timingPoint: ControlPoint;
 }
 
+
 /**
- * Check if a given object implements the TimingTick interface.
+ * Type guard that checks whether `value` matches `TimingTick`.
  */
 export function instanceOfTimingTick(value: object): value is TimingTick {
     if (!('beatCount' in value) || value['beatCount'] === undefined) return false;

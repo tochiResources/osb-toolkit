@@ -43,8 +43,9 @@ export interface Node2dCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Node2dCreateRequest interface.
+ * Type guard that checks whether `value` matches `Node2dCreateRequest`.
  */
 export function instanceOfNode2dCreateRequest(value: object): value is Node2dCreateRequest {
     return true;

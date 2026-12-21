@@ -59,384 +59,189 @@ import {
     OkResultToJSON,
 } from '../../models/api/core/OkResult';
 
-export interface ApiAfterEffectsAPIParseAepRequest {
-    /**
-     * 
-     */
-    aeParseAepRequest: AeParseAepRequest;
-}
-
-export interface ApiAfterEffectsAPIParseAepxRequest {
-    /**
-     * 
-     */
-    aeParseAepxRequest: AeParseAepxRequest;
-}
-
-export interface ApiAfterEffectsAPIParseDocumentRequest {
-    /**
-     * 
-     */
-    aeDocumentParseRequest: AeDocumentParseRequest;
-}
-
-export interface ApiAfterEffectsAPIParseLiveRequest {
-    /**
-     * 
-     */
-    aeParseLiveRequest: AeParseLiveRequest;
-}
-
-export interface ApiAfterEffectsAPIWriteAepRequest {
-    /**
-     * 
-     */
-    aeWriteDocumentRequest: AeWriteDocumentRequest;
-}
-
-export interface ApiAfterEffectsAPIWriteAepxRequest {
-    /**
-     * 
-     */
-    aeWriteDocumentRequest: AeWriteDocumentRequest;
-}
-
 /**
  * 
  */
-export class AfterEffectsAPI extends runtime.BaseAPI {
+export class AfterEffectsAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for clearCache without sending the request
+     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
+     * @summary Clear the shared memory and disk cache used by After Effects baking and generator caching.
      */
-    protected async _clearCacheRequestOpts(): Promise<runtime.RequestOpts> {
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/bridge/AfterEffects.clearCache`;
-
-        return {
-            path: urlPath,
+    clearCache(
+        
+    ): OkResult {
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/AfterEffects.clearCache`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
+            headers: {
+                
+            },
+        });
+        return OkResultFromJSON(response.json());
     }
 
     /**
-     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
-     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
+     * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
+     * @summary Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
+     * @param aeParseAepRequest 
      */
-    protected async _clearCacheRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
-        const requestOptions = await this._clearCacheRequestOpts();
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
-     * Clear the shared memory and disk cache used by After Effects baking and generator caching.
-     */
-    async clearCache(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._clearCacheRaw(initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for parseAep without sending the request
-     */
-    protected async _parseAepRequestOpts(requestParameters: ApiAfterEffectsAPIParseAepRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['aeParseAepRequest'] == null) {
+    parseAep(
+        aeParseAepRequest: AeParseAepRequest
+    ): AeProject {
+        if (aeParseAepRequest == null) {
             throw new runtime.RequiredError(
                 'aeParseAepRequest',
                 'Required parameter "aeParseAepRequest" was null or undefined when calling parseAep().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/AfterEffects.parseAep`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { aeParseAepRequest: aeParseAepRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/AfterEffects.parseAep`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AeParseAepRequestToJSON(requestParameters['aeParseAepRequest']),
-        };
+        });
+        return AeProjectFromJSON(response.json());
     }
 
     /**
-     * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
-     * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
+     * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
+     * @summary Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
+     * @param aeParseAepxRequest 
      */
-    protected async _parseAepRaw(requestParameters: ApiAfterEffectsAPIParseAepRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AeProject>> {
-        const requestOptions = await this._parseAepRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AeProjectFromJSON(jsonValue));
-    }
-
-    /**
-     * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
-     * Parse a binary After Effects project (.aep, RIFX) without After Effects into the project model, in storyboard units: items, compositions, layers and their transform keyframes.
-     */
-    async parseAep(aeParseAepRequest: AeParseAepRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AeProject> {
-        const response = await this._parseAepRaw({ aeParseAepRequest: aeParseAepRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for parseAepx without sending the request
-     */
-    protected async _parseAepxRequestOpts(requestParameters: ApiAfterEffectsAPIParseAepxRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['aeParseAepxRequest'] == null) {
+    parseAepx(
+        aeParseAepxRequest: AeParseAepxRequest
+    ): AeProject {
+        if (aeParseAepxRequest == null) {
             throw new runtime.RequiredError(
                 'aeParseAepxRequest',
                 'Required parameter "aeParseAepxRequest" was null or undefined when calling parseAepx().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/AfterEffects.parseAepx`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { aeParseAepxRequest: aeParseAepxRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/AfterEffects.parseAepx`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AeParseAepxRequestToJSON(requestParameters['aeParseAepxRequest']),
-        };
+        });
+        return AeProjectFromJSON(response.json());
     }
 
     /**
-     * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
-     * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
+     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     * @summary Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     * @param aeDocumentParseRequest 
      */
-    protected async _parseAepxRaw(requestParameters: ApiAfterEffectsAPIParseAepxRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AeProject>> {
-        const requestOptions = await this._parseAepxRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AeProjectFromJSON(jsonValue));
-    }
-
-    /**
-     * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
-     * Parse an XML After Effects project (.aepx) into the same project model as `parseAep`.
-     */
-    async parseAepx(aeParseAepxRequest: AeParseAepxRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AeProject> {
-        const response = await this._parseAepxRaw({ aeParseAepxRequest: aeParseAepxRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for parseDocument without sending the request
-     */
-    protected async _parseDocumentRequestOpts(requestParameters: ApiAfterEffectsAPIParseDocumentRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['aeDocumentParseRequest'] == null) {
+    parseDocument(
+        aeDocumentParseRequest: AeDocumentParseRequest
+    ): AeDocument {
+        if (aeDocumentParseRequest == null) {
             throw new runtime.RequiredError(
                 'aeDocumentParseRequest',
                 'Required parameter "aeDocumentParseRequest" was null or undefined when calling parseDocument().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/AfterEffects.parseDocument`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { aeDocumentParseRequest: aeDocumentParseRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/AfterEffects.parseDocument`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AeDocumentParseRequestToJSON(requestParameters['aeDocumentParseRequest']),
-        };
+        });
+        return AeDocumentFromJSON(response.json());
     }
 
     /**
-     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
-     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
+     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+     * @summary Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+     * @param aeParseLiveRequest 
      */
-    protected async _parseDocumentRaw(requestParameters: ApiAfterEffectsAPIParseDocumentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AeDocument>> {
-        const requestOptions = await this._parseDocumentRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AeDocumentFromJSON(jsonValue));
-    }
-
-    /**
-     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
-     * Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless document chunk tree, preserving opaque lists, pad bytes and the XMP trailer for round-trip writing.
-     */
-    async parseDocument(aeDocumentParseRequest: AeDocumentParseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AeDocument> {
-        const response = await this._parseDocumentRaw({ aeDocumentParseRequest: aeDocumentParseRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for parseLive without sending the request
-     */
-    protected async _parseLiveRequestOpts(requestParameters: ApiAfterEffectsAPIParseLiveRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['aeParseLiveRequest'] == null) {
+    parseLive(
+        aeParseLiveRequest: AeParseLiveRequest
+    ): AeProject {
+        if (aeParseLiveRequest == null) {
             throw new runtime.RequiredError(
                 'aeParseLiveRequest',
                 'Required parameter "aeParseLiveRequest" was null or undefined when calling parseLive().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/AfterEffects.parseLive`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { aeParseLiveRequest: aeParseLiveRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/AfterEffects.parseLive`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AeParseLiveRequestToJSON(requestParameters['aeParseLiveRequest']),
-        };
+        });
+        return AeProjectFromJSON(response.json());
     }
 
     /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
+     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+     * @summary Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+     * @param aeWriteDocumentRequest 
      */
-    protected async _parseLiveRaw(requestParameters: ApiAfterEffectsAPIParseLiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AeProject>> {
-        const requestOptions = await this._parseLiveRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AeProjectFromJSON(jsonValue));
-    }
-
-    /**
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
-     * Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of a project database).
-     */
-    async parseLive(aeParseLiveRequest: AeParseLiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AeProject> {
-        const response = await this._parseLiveRaw({ aeParseLiveRequest: aeParseLiveRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeAep without sending the request
-     */
-    protected async _writeAepRequestOpts(requestParameters: ApiAfterEffectsAPIWriteAepRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['aeWriteDocumentRequest'] == null) {
+    writeAep(
+        aeWriteDocumentRequest: AeWriteDocumentRequest
+    ): AeWriteResult {
+        if (aeWriteDocumentRequest == null) {
             throw new runtime.RequiredError(
                 'aeWriteDocumentRequest',
                 'Required parameter "aeWriteDocumentRequest" was null or undefined when calling writeAep().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/AfterEffects.writeAep`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { aeWriteDocumentRequest: aeWriteDocumentRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/AfterEffects.writeAep`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AeWriteDocumentRequestToJSON(requestParameters['aeWriteDocumentRequest']),
-        };
+        });
+        return AeWriteResultFromJSON(response.json());
     }
 
     /**
-     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
-     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
+     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+     * @summary Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
+     * @param aeWriteDocumentRequest 
      */
-    protected async _writeAepRaw(requestParameters: ApiAfterEffectsAPIWriteAepRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AeWriteResult>> {
-        const requestOptions = await this._writeAepRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AeWriteResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
-     * Write an After Effects document chunk tree as a binary `.aep` RIFX container, optionally to a file path.
-     */
-    async writeAep(aeWriteDocumentRequest: AeWriteDocumentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AeWriteResult> {
-        const response = await this._writeAepRaw({ aeWriteDocumentRequest: aeWriteDocumentRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for writeAepx without sending the request
-     */
-    protected async _writeAepxRequestOpts(requestParameters: ApiAfterEffectsAPIWriteAepxRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['aeWriteDocumentRequest'] == null) {
+    writeAepx(
+        aeWriteDocumentRequest: AeWriteDocumentRequest
+    ): AeWriteResult {
+        if (aeWriteDocumentRequest == null) {
             throw new runtime.RequiredError(
                 'aeWriteDocumentRequest',
                 'Required parameter "aeWriteDocumentRequest" was null or undefined when calling writeAepx().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/AfterEffects.writeAepx`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { aeWriteDocumentRequest: aeWriteDocumentRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/AfterEffects.writeAepx`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: AeWriteDocumentRequestToJSON(requestParameters['aeWriteDocumentRequest']),
-        };
-    }
-
-    /**
-     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
-     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
-     */
-    protected async _writeAepxRaw(requestParameters: ApiAfterEffectsAPIWriteAepxRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AeWriteResult>> {
-        const requestOptions = await this._writeAepxRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => AeWriteResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
-     * Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output unless `allowLosses` is true, and reports anything XML cannot represent.
-     */
-    async writeAepx(aeWriteDocumentRequest: AeWriteDocumentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AeWriteResult> {
-        const response = await this._writeAepxRaw({ aeWriteDocumentRequest: aeWriteDocumentRequest }, initOverrides);
-        return await response.value();
+        });
+        return AeWriteResultFromJSON(response.json());
     }
 
 }

@@ -38,8 +38,9 @@ export interface StrokeTaper {
     waveFrequency?: number;
 }
 
+
 /**
- * Check if a given object implements the StrokeTaper interface.
+ * Type guard that checks whether `value` matches `StrokeTaper`.
  */
 export function instanceOfStrokeTaper(value: object): value is StrokeTaper {
     if (!('end' in value) || value['end'] === undefined) return false;

@@ -42,8 +42,9 @@ export interface ExportSettings {
     useFloatForTime?: boolean | null;
 }
 
+
 /**
- * Check if a given object implements the ExportSettings interface.
+ * Type guard that checks whether `value` matches `ExportSettings`.
  */
 export function instanceOfExportSettings(value: object): value is ExportSettings {
     return true;

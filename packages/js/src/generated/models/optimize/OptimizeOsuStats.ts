@@ -33,8 +33,9 @@ export interface OptimizeOsuStats {
     timingPointsRemoved: number;
 }
 
+
 /**
- * Check if a given object implements the OptimizeOsuStats interface.
+ * Type guard that checks whether `value` matches `OptimizeOsuStats`.
  */
 export function instanceOfOptimizeOsuStats(value: object): value is OptimizeOsuStats {
     if (!('timingPointsAfter' in value) || value['timingPointsAfter'] === undefined) return false;

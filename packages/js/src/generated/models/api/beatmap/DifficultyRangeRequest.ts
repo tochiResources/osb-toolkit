@@ -37,8 +37,9 @@ export interface DifficultyRangeRequest {
     min: number;
 }
 
+
 /**
- * Check if a given object implements the DifficultyRangeRequest interface.
+ * Type guard that checks whether `value` matches `DifficultyRangeRequest`.
  */
 export function instanceOfDifficultyRangeRequest(value: object): value is DifficultyRangeRequest {
     if (!('difficulty' in value) || value['difficulty'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface Channel2d {
     keys: Array<ChannelKeyframe>;
 }
 
+
 /**
- * Check if a given object implements the Channel2d interface.
+ * Type guard that checks whether `value` matches `Channel2d`.
  */
 export function instanceOfChannel2d(value: object): value is Channel2d {
     if (!('keys' in value) || value['keys'] === undefined) return false;

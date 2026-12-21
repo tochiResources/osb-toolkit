@@ -58,8 +58,9 @@ export interface Layer2dTriangleCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Layer2dTriangleCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer2dTriangleCreateRequest`.
  */
 export function instanceOfLayer2dTriangleCreateRequest(value: object): value is Layer2dTriangleCreateRequest {
     if (!('texturePath' in value) || value['texturePath'] === undefined) return false;

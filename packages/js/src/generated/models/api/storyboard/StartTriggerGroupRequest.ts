@@ -45,8 +45,9 @@ export interface StartTriggerGroupRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the StartTriggerGroupRequest interface.
+ * Type guard that checks whether `value` matches `StartTriggerGroupRequest`.
  */
 export function instanceOfStartTriggerGroupRequest(value: object): value is StartTriggerGroupRequest {
     if (!('endTime' in value) || value['endTime'] === undefined) return false;

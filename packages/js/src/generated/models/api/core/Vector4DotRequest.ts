@@ -37,8 +37,9 @@ export interface Vector4DotRequest {
     b: Vector4;
 }
 
+
 /**
- * Check if a given object implements the Vector4DotRequest interface.
+ * Type guard that checks whether `value` matches `Vector4DotRequest`.
  */
 export function instanceOfVector4DotRequest(value: object): value is Vector4DotRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

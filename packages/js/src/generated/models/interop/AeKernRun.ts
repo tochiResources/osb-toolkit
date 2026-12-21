@@ -29,8 +29,9 @@ export interface AeKernRun {
     length?: number;
 }
 
+
 /**
- * Check if a given object implements the AeKernRun interface.
+ * Type guard that checks whether `value` matches `AeKernRun`.
  */
 export function instanceOfAeKernRun(value: object): value is AeKernRun {
     return true;

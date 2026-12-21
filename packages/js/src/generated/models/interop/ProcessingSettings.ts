@@ -78,8 +78,9 @@ export interface ProcessingSettings {
 
 
 
+
 /**
- * Check if a given object implements the ProcessingSettings interface.
+ * Type guard that checks whether `value` matches `ProcessingSettings`.
  */
 export function instanceOfProcessingSettings(value: object): value is ProcessingSettings {
     return true;

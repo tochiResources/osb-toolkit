@@ -33,8 +33,9 @@ export interface BitmapInfo {
     width: number;
 }
 
+
 /**
- * Check if a given object implements the BitmapInfo interface.
+ * Type guard that checks whether `value` matches `BitmapInfo`.
  */
 export function instanceOfBitmapInfo(value: object): value is BitmapInfo {
     if (!('found' in value) || value['found'] === undefined) return false;

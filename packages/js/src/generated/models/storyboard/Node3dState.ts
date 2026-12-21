@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Object3dState } from './Object3dState';
 import { mapValues } from '../../runtime';
+import type { Object3dState as ParentModel } from './Object3dState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -48,7 +48,7 @@ import {
  * @export
  * @interface Node3dState
  */
-export interface Node3dState extends Object3dState {
+export interface Node3dState extends ParentModel {
     /**
      * The object dimensions.
      */
@@ -81,8 +81,9 @@ export interface Node3dState extends Object3dState {
 
 
 
+
 /**
- * Check if a given object implements the Node3dState interface.
+ * Type guard that checks whether `value` matches `Node3dState`.
  */
 export function instanceOfNode3dState(value: object): value is Node3dState {
     return true;

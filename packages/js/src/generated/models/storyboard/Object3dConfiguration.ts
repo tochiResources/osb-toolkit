@@ -101,8 +101,9 @@ export interface Object3dConfiguration {
 
 
 
+
 /**
- * Check if a given object implements the Object3dConfiguration interface.
+ * Type guard that checks whether `value` matches `Object3dConfiguration`.
  */
 export function instanceOfObject3dConfiguration(value: object): value is Object3dConfiguration {
     return true;

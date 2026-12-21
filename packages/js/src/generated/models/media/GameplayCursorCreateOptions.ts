@@ -79,8 +79,9 @@ export interface GameplayCursorCreateOptions {
 
 
 
+
 /**
- * Check if a given object implements the GameplayCursorCreateOptions interface.
+ * Type guard that checks whether `value` matches `GameplayCursorCreateOptions`.
  */
 export function instanceOfGameplayCursorCreateOptions(value: object): value is GameplayCursorCreateOptions {
     return true;

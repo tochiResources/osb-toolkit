@@ -37,8 +37,9 @@ export interface Object2dExcludeRequest {
     object: Object2d;
 }
 
+
 /**
- * Check if a given object implements the Object2dExcludeRequest interface.
+ * Type guard that checks whether `value` matches `Object2dExcludeRequest`.
  */
 export function instanceOfObject2dExcludeRequest(value: object): value is Object2dExcludeRequest {
     if (!('exclude' in value) || value['exclude'] === undefined) return false;

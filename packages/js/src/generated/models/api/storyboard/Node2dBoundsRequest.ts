@@ -70,8 +70,9 @@ export interface Node2dBoundsRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the Node2dBoundsRequest interface.
+ * Type guard that checks whether `value` matches `Node2dBoundsRequest`.
  */
 export function instanceOfNode2dBoundsRequest(value: object): value is Node2dBoundsRequest {
     if (!('object' in value) || value['object'] === undefined) return false;

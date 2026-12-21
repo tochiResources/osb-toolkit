@@ -33,13 +33,14 @@ export const SpriteProjectionAffineModeEnum = {
     Affine: 'affine',
 } as const;
 /**
- * The `SpriteProjectionAffineModeEnum` string enum alias.
+ * The `SpriteProjectionAffineModeEnum` enum values.
  */
 export type SpriteProjectionAffineModeEnum = typeof SpriteProjectionAffineModeEnum[keyof typeof SpriteProjectionAffineModeEnum];
 
 
+
 /**
- * Check if a given object implements the SpriteProjectionAffine interface.
+ * Type guard that checks whether `value` matches `SpriteProjectionAffine`.
  */
 export function instanceOfSpriteProjectionAffine(value: object): value is SpriteProjectionAffine {
     if (!('mode' in value) || value['mode'] === undefined) return false;

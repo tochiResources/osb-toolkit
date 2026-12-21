@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Node3dState } from '../storyboard/Node3dState';
 import { mapValues } from '../../runtime';
+import type { Node3dState as ParentModel } from '../storyboard/Node3dState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -48,7 +48,7 @@ import {
  * @export
  * @interface Camera3dState
  */
-export interface Camera3dState extends Node3dState {
+export interface Camera3dState extends ParentModel {
     /**
      * The camera aspect ratio.
      */
@@ -97,8 +97,9 @@ export interface Camera3dState extends Node3dState {
 
 
 
+
 /**
- * Check if a given object implements the Camera3dState interface.
+ * Type guard that checks whether `value` matches `Camera3dState`.
  */
 export function instanceOfCamera3dState(value: object): value is Camera3dState {
     return true;

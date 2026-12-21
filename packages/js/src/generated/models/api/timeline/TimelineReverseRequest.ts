@@ -41,8 +41,9 @@ export interface TimelineReverseRequest {
     timeline: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineReverseRequest interface.
+ * Type guard that checks whether `value` matches `TimelineReverseRequest`.
  */
 export function instanceOfTimelineReverseRequest(value: object): value is TimelineReverseRequest {
     if (!('timeline' in value) || value['timeline'] === undefined) return false;

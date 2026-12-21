@@ -91,8 +91,9 @@ export interface Node2dCommandRequest {
 
 
 
+
 /**
- * Check if a given object implements the Node2dCommandRequest interface.
+ * Type guard that checks whether `value` matches `Node2dCommandRequest`.
  */
 export function instanceOfNode2dCommandRequest(value: object): value is Node2dCommandRequest {
     return true;

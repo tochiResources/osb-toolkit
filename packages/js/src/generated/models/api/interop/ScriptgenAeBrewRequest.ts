@@ -77,8 +77,9 @@ export interface ScriptgenAeBrewRequest {
     storyboard?: Storyboard | null;
 }
 
+
 /**
- * Check if a given object implements the ScriptgenAeBrewRequest interface.
+ * Type guard that checks whether `value` matches `ScriptgenAeBrewRequest`.
  */
 export function instanceOfScriptgenAeBrewRequest(value: object): value is ScriptgenAeBrewRequest {
     return true;

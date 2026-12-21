@@ -45,8 +45,9 @@ export interface ImageGradientMapRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the ImageGradientMapRequest interface.
+ * Type guard that checks whether `value` matches `ImageGradientMapRequest`.
  */
 export function instanceOfImageGradientMapRequest(value: object): value is ImageGradientMapRequest {
     if (!('black' in value) || value['black'] === undefined) return false;

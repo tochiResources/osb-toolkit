@@ -42,6 +42,7 @@ import {
  */
 export type BakedValue = BakedValueColor | BakedValueScalar | BakedValueVector2;
 
+
 /**
  * Decodes JSON data into `BakedValue`.
  */

@@ -41,13 +41,14 @@ export const SpriteProjectionAdaptiveModeEnum = {
     Adaptive: 'adaptive',
 } as const;
 /**
- * The `SpriteProjectionAdaptiveModeEnum` string enum alias.
+ * The `SpriteProjectionAdaptiveModeEnum` enum values.
  */
 export type SpriteProjectionAdaptiveModeEnum = typeof SpriteProjectionAdaptiveModeEnum[keyof typeof SpriteProjectionAdaptiveModeEnum];
 
 
+
 /**
- * Check if a given object implements the SpriteProjectionAdaptive interface.
+ * Type guard that checks whether `value` matches `SpriteProjectionAdaptive`.
  */
 export function instanceOfSpriteProjectionAdaptive(value: object): value is SpriteProjectionAdaptive {
     if (!('mode' in value) || value['mode'] === undefined) return false;

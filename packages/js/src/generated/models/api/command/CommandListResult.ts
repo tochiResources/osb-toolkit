@@ -33,8 +33,9 @@ export interface CommandListResult {
     value: Array<StoryboardCommand>;
 }
 
+
 /**
- * Check if a given object implements the CommandListResult interface.
+ * Type guard that checks whether `value` matches `CommandListResult`.
  */
 export function instanceOfCommandListResult(value: object): value is CommandListResult {
     if (!('value' in value) || value['value'] === undefined) return false;

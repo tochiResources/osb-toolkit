@@ -58,8 +58,9 @@ export interface OptimizeOptions {
     splitThreshold?: number | null;
 }
 
+
 /**
- * Check if a given object implements the OptimizeOptions interface.
+ * Type guard that checks whether `value` matches `OptimizeOptions`.
  */
 export function instanceOfOptimizeOptions(value: object): value is OptimizeOptions {
     return true;

@@ -43,8 +43,9 @@ export interface ImportLayerGroup {
 
 
 
+
 /**
- * Check if a given object implements the ImportLayerGroup interface.
+ * Type guard that checks whether `value` matches `ImportLayerGroup`.
  */
 export function instanceOfImportLayerGroup(value: object): value is ImportLayerGroup {
     if (!('layers' in value) || value['layers'] === undefined) return false;

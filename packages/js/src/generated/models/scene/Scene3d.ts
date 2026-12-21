@@ -65,8 +65,9 @@ export interface Scene3d {
     timelines?: Array<TimelineContext>;
 }
 
+
 /**
- * Check if a given object implements the Scene3d interface.
+ * Type guard that checks whether `value` matches `Scene3d`.
  */
 export function instanceOfScene3d(value: object): value is Scene3d {
     if (!('nodes' in value) || value['nodes'] === undefined) return false;

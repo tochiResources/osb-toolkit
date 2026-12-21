@@ -41,8 +41,9 @@ export interface AtlasFrame {
     y: number;
 }
 
+
 /**
- * Check if a given object implements the AtlasFrame interface.
+ * Type guard that checks whether `value` matches `AtlasFrame`.
  */
 export function instanceOfAtlasFrame(value: object): value is AtlasFrame {
     if (!('height' in value) || value['height'] === undefined) return false;

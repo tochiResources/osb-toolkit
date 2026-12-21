@@ -29,8 +29,9 @@ export interface LoadBeatmapResult {
     timingPoints: number;
 }
 
+
 /**
- * Check if a given object implements the LoadBeatmapResult interface.
+ * Type guard that checks whether `value` matches `LoadBeatmapResult`.
  */
 export function instanceOfLoadBeatmapResult(value: object): value is LoadBeatmapResult {
     if (!('hitObjects' in value) || value['hitObjects'] === undefined) return false;

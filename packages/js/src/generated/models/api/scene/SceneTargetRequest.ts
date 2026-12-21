@@ -61,8 +61,9 @@ export interface SceneTargetRequest {
 
 
 
+
 /**
- * Check if a given object implements the SceneTargetRequest interface.
+ * Type guard that checks whether `value` matches `SceneTargetRequest`.
  */
 export function instanceOfSceneTargetRequest(value: object): value is SceneTargetRequest {
     return true;

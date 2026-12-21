@@ -151,8 +151,9 @@ export interface AeEffect {
     params?: object | null;
 }
 
+
 /**
- * Check if a given object implements the AeEffect interface.
+ * Type guard that checks whether `value` matches `AeEffect`.
  */
 export function instanceOfAeEffect(value: object): value is AeEffect {
     return true;

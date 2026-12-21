@@ -68,7 +68,7 @@ export abstract class Scene2dHelpers {
    * Calls any scene2d helper by name with a raw input object.
    */
 
-  static call<T = unknown>(name: string, input?: unknown): Promise<T> {
+  static call<T = unknown>(name: string, input?: unknown): T {
     return callHelper<T>(name, input);
   }
 
@@ -76,7 +76,7 @@ export abstract class Scene2dHelpers {
    * Resolves the scene into per-sprite command sets.
    */
 
-  static resolve(scene: Scene2dGraph, options: Scene2dOptions = {}): Promise<ResolvedSprite2d[]> {
+  static resolve(scene: Scene2dGraph, options: Scene2dOptions = {}): ResolvedSprite2d[] {
     return callHelper('scene2d.resolve', { scene, options });
   }
 
@@ -84,7 +84,7 @@ export abstract class Scene2dHelpers {
    * Bakes the scene into a full storyboard model (per-node layers).
    */
 
-  static bake(scene: Scene2dGraph, options: Scene2dOptions = {}): Promise<Storyboard> {
+  static bake(scene: Scene2dGraph, options: Scene2dOptions = {}): Storyboard {
     return callHelper('scene2d.bake', { scene, options });
   }
 
@@ -92,7 +92,7 @@ export abstract class Scene2dHelpers {
    * The scene's occupied `[start, end]` range, or `null`.
    */
 
-  static timeRange(scene: Scene2dGraph): Promise<{ start: number; end: number } | null> {
+  static timeRange(scene: Scene2dGraph): { start: number; end: number } | null {
     return callHelper('scene2d.timeRange', { scene });
   }
 
@@ -100,7 +100,7 @@ export abstract class Scene2dHelpers {
    * Translates the whole scene (children inherit).
    */
 
-  static translate(scene: Scene2dGraph, delta: [number, number]): Promise<Scene2dGraph> {
+  static translate(scene: Scene2dGraph, delta: [number, number]): Scene2dGraph {
     return callHelper('scene2d.translate', { scene, delta });
   }
 
@@ -108,7 +108,7 @@ export abstract class Scene2dHelpers {
    * Scales the whole scene about its origin.
    */
 
-  static scale(scene: Scene2dGraph, factor: number): Promise<Scene2dGraph> {
+  static scale(scene: Scene2dGraph, factor: number): Scene2dGraph {
     return callHelper('scene2d.scale', { scene, factor });
   }
 
@@ -116,7 +116,7 @@ export abstract class Scene2dHelpers {
    * Rotates the whole scene (radians).
    */
 
-  static rotate(scene: Scene2dGraph, radians: number): Promise<Scene2dGraph> {
+  static rotate(scene: Scene2dGraph, radians: number): Scene2dGraph {
     return callHelper('scene2d.rotate', { scene, radians });
   }
 
@@ -124,7 +124,7 @@ export abstract class Scene2dHelpers {
    * Sets a constant opacity on the root (children inherit).
    */
 
-  static setOpacity(scene: Scene2dGraph, value: number): Promise<Scene2dGraph> {
+  static setOpacity(scene: Scene2dGraph, value: number): Scene2dGraph {
     return callHelper('scene2d.setOpacity', { scene, value });
   }
 
@@ -132,7 +132,7 @@ export abstract class Scene2dHelpers {
    * Sets a constant tint on the root (children inherit).
    */
 
-  static setColor(scene: Scene2dGraph, c: Color4): Promise<Scene2dGraph> {
+  static setColor(scene: Scene2dGraph, c: Color4): Scene2dGraph {
     return callHelper('scene2d.setColor', { scene, color: c });
   }
 
@@ -143,7 +143,7 @@ export abstract class Scene2dHelpers {
   static flatten(
     scene: Scene2dGraph,
     options: { axis?: Axis; mode?: 'mean' | 'first' | 'last' | 'value'; value?: number } = {}
-  ): Promise<Scene2dGraph> {
+  ): Scene2dGraph {
     return callHelper('scene2d.flatten', { scene, ...options });
   }
 
@@ -154,7 +154,7 @@ export abstract class Scene2dHelpers {
   static ease(
     scene: Scene2dGraph,
     options: { easing?: string; samples?: number } = {}
-  ): Promise<Scene2dGraph> {
+  ): Scene2dGraph {
     return callHelper('scene2d.ease', { scene, ...options });
   }
 
@@ -162,7 +162,7 @@ export abstract class Scene2dHelpers {
    * Shifts the whole scene in time.
    */
 
-  static shift(scene: Scene2dGraph, delta: number): Promise<Scene2dGraph> {
+  static shift(scene: Scene2dGraph, delta: number): Scene2dGraph {
     return callHelper('scene2d.shift', { scene, delta });
   }
 
@@ -170,7 +170,7 @@ export abstract class Scene2dHelpers {
    * Scales the whole scene in time.
    */
 
-  static scaleTime(scene: Scene2dGraph, factor: number, anchor: number = 0): Promise<Scene2dGraph> {
+  static scaleTime(scene: Scene2dGraph, factor: number, anchor: number = 0): Scene2dGraph {
     return callHelper('scene2d.scaleTime', { scene, factor, anchor });
   }
 
@@ -178,7 +178,7 @@ export abstract class Scene2dHelpers {
    * Reverses the whole scene in time.
    */
 
-  static reverse(scene: Scene2dGraph, start: number = 0, end?: number): Promise<Scene2dGraph> {
+  static reverse(scene: Scene2dGraph, start: number = 0, end?: number): Scene2dGraph {
     return callHelper('scene2d.reverse', { scene, start, end });
   }
 }

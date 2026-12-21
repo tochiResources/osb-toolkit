@@ -33,8 +33,9 @@ export interface ColorToRgba8Request {
     color: Color4;
 }
 
+
 /**
- * Check if a given object implements the ColorToRgba8Request interface.
+ * Type guard that checks whether `value` matches `ColorToRgba8Request`.
  */
 export function instanceOfColorToRgba8Request(value: object): value is ColorToRgba8Request {
     if (!('color' in value) || value['color'] === undefined) return false;

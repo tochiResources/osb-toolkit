@@ -58,8 +58,9 @@ export interface Node3dClearRequest {
 
 
 
+
 /**
- * Check if a given object implements the Node3dClearRequest interface.
+ * Type guard that checks whether `value` matches `Node3dClearRequest`.
  */
 export function instanceOfNode3dClearRequest(value: object): value is Node3dClearRequest {
     return true;

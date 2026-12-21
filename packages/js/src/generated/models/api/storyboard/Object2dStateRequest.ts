@@ -37,8 +37,9 @@ export interface Object2dStateRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the Object2dStateRequest interface.
+ * Type guard that checks whether `value` matches `Object2dStateRequest`.
  */
 export function instanceOfObject2dStateRequest(value: object): value is Object2dStateRequest {
     if (!('node' in value) || value['node'] === undefined) return false;

@@ -32,7 +32,7 @@ export abstract class Easing {
      *
      * @returns The amplified cubic-bezier easing value at `t`
      */
-    static async amplifyBezier(x1: number, y1: number, x2: number, y2: number, t: number): Promise<number>;
+    static amplifyBezier(x1: number, y1: number, x2: number, y2: number, t: number): number;
     /**
      * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      *
@@ -45,7 +45,7 @@ export abstract class Easing {
      *
      * @returns The amplified cubic-bezier easing value at `t`
      */
-    static async amplifyBezier(x1: number, y1: number, x2: number, y2: number, t: number, options?: Omit<EasingAmplifyBezierOptions, 'x1' | 'y1' | 'x2' | 'y2' | 't'>): Promise<number>;
+    static amplifyBezier(x1: number, y1: number, x2: number, y2: number, t: number, options?: Omit<EasingAmplifyBezierOptions, 'x1' | 'y1' | 'x2' | 'y2' | 't'>): number;
     /**
      * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      *
@@ -53,7 +53,7 @@ export abstract class Easing {
      *
      * @returns The amplified cubic-bezier easing value at `t`
      */
-    static async amplifyBezier(options: EasingAmplifyBezierOptions): Promise<number>;
+    static amplifyBezier(options: EasingAmplifyBezierOptions): number;
     /**
      * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      *
@@ -61,7 +61,7 @@ export abstract class Easing {
      *
      * @returns The amplified cubic-bezier easing value at `t`
      */
-    static async amplifyBezier(...args: unknown[]): Promise<number> {
+    static amplifyBezier(...args: unknown[]): number {
         const options: EasingAmplifyBezierOptions =
             args.length === 1 && isEasingAmplifyBezierOptions(args[0])
             ? args[0]
@@ -72,7 +72,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`amplifyBezier: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).amplifyBezier(options)).value;
+        return new EasingAPI(this.configuration).amplifyBezier(options).value;
     }
 
     /**
@@ -84,7 +84,7 @@ export abstract class Easing {
      *
      * @returns The amplified easing value
      */
-    static async amplifyEasing(easing: OsbEasing, t: number, amount: number): Promise<number>;
+    static amplifyEasing(easing: OsbEasing, t: number, amount: number): number;
     /**
      * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      *
@@ -92,7 +92,7 @@ export abstract class Easing {
      *
      * @returns The amplified easing value
      */
-    static async amplifyEasing(options: EasingAmplifyEasingOptions): Promise<number>;
+    static amplifyEasing(options: EasingAmplifyEasingOptions): number;
     /**
      * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      *
@@ -100,7 +100,7 @@ export abstract class Easing {
      *
      * @returns The amplified easing value
      */
-    static async amplifyEasing(...args: unknown[]): Promise<number> {
+    static amplifyEasing(...args: unknown[]): number {
         const options: EasingAmplifyEasingOptions =
             args.length === 1 && isEasingAmplifyEasingOptions(args[0])
             ? args[0]
@@ -109,7 +109,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`amplifyEasing: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).amplifyEasing(options)).value;
+        return new EasingAPI(this.configuration).amplifyEasing(options).value;
     }
 
     /**
@@ -120,7 +120,7 @@ export abstract class Easing {
      *
      * @returns The eased value at `t`
      */
-    static async applyEasing(easing: OsbEasing, t: number): Promise<number>;
+    static applyEasing(easing: OsbEasing, t: number): number;
     /**
      * Evaluate a named easing function at a normalized time in 0..1.
      *
@@ -128,7 +128,7 @@ export abstract class Easing {
      *
      * @returns The eased value at `t`
      */
-    static async applyEasing(options: ApplyEasingOptions): Promise<number>;
+    static applyEasing(options: ApplyEasingOptions): number;
     /**
      * Evaluate a named easing function at a normalized time in 0..1.
      *
@@ -136,7 +136,7 @@ export abstract class Easing {
      *
      * @returns The eased value at `t`
      */
-    static async applyEasing(...args: unknown[]): Promise<number> {
+    static applyEasing(...args: unknown[]): number {
         const options: ApplyEasingOptions =
             args.length === 1 && isApplyEasingOptions(args[0])
             ? args[0]
@@ -145,7 +145,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`applyEasing: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).applyEasing(options)).value;
+        return new EasingAPI(this.configuration).applyEasing(options).value;
     }
 
     /**
@@ -159,7 +159,7 @@ export abstract class Easing {
      *
      * @returns The cubic-bezier easing value at `t`
      */
-    static async bezierValue(x1: number, y1: number, x2: number, y2: number, t: number): Promise<number>;
+    static bezierValue(x1: number, y1: number, x2: number, y2: number, t: number): number;
     /**
      * Evaluate a cubic-bezier easing curve at normalized time t.
      *
@@ -167,7 +167,7 @@ export abstract class Easing {
      *
      * @returns The cubic-bezier easing value at `t`
      */
-    static async bezierValue(options: EasingBezierValueOptions): Promise<number>;
+    static bezierValue(options: EasingBezierValueOptions): number;
     /**
      * Evaluate a cubic-bezier easing curve at normalized time t.
      *
@@ -175,7 +175,7 @@ export abstract class Easing {
      *
      * @returns The cubic-bezier easing value at `t`
      */
-    static async bezierValue(...args: unknown[]): Promise<number> {
+    static bezierValue(...args: unknown[]): number {
         const options: EasingBezierValueOptions =
             args.length === 1 && isEasingBezierValueOptions(args[0])
             ? args[0]
@@ -184,7 +184,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`bezierValue: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).bezierValue(options)).value;
+        return new EasingAPI(this.configuration).bezierValue(options).value;
     }
 
     /**
@@ -196,7 +196,7 @@ export abstract class Easing {
      *
      * @returns The blended easing value
      */
-    static async blendEasing(a: OsbEasing, b: OsbEasing, t: number): Promise<number>;
+    static blendEasing(a: OsbEasing, b: OsbEasing, t: number): number;
     /**
      * Blend the outputs of two easing functions by an amount in 0..1.
      *
@@ -207,7 +207,7 @@ export abstract class Easing {
      *
      * @returns The blended easing value
      */
-    static async blendEasing(a: OsbEasing, b: OsbEasing, t: number, options?: Omit<EasingBlendEasingOptions, 'a' | 'b' | 't'>): Promise<number>;
+    static blendEasing(a: OsbEasing, b: OsbEasing, t: number, options?: Omit<EasingBlendEasingOptions, 'a' | 'b' | 't'>): number;
     /**
      * Blend the outputs of two easing functions by an amount in 0..1.
      *
@@ -215,7 +215,7 @@ export abstract class Easing {
      *
      * @returns The blended easing value
      */
-    static async blendEasing(options: EasingBlendEasingOptions): Promise<number>;
+    static blendEasing(options: EasingBlendEasingOptions): number;
     /**
      * Blend the outputs of two easing functions by an amount in 0..1.
      *
@@ -223,7 +223,7 @@ export abstract class Easing {
      *
      * @returns The blended easing value
      */
-    static async blendEasing(...args: unknown[]): Promise<number> {
+    static blendEasing(...args: unknown[]): number {
         const options: EasingBlendEasingOptions =
             args.length === 1 && isEasingBlendEasingOptions(args[0])
             ? args[0]
@@ -234,7 +234,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`blendEasing: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).blendEasing(options)).value;
+        return new EasingAPI(this.configuration).blendEasing(options).value;
     }
 
     /**
@@ -244,7 +244,7 @@ export abstract class Easing {
      *
      * @returns The scalar easing value or sample list returned by the invoked easing helper
      */
-    static async call(name: string): Promise<unknown>;
+    static call(name: string): unknown;
     /**
      * Dispatch a raw easing helper by name.
      *
@@ -253,7 +253,7 @@ export abstract class Easing {
      *
      * @returns The scalar easing value or sample list returned by the invoked easing helper
      */
-    static async call(name: string, input: unknown): Promise<unknown>;
+    static call(name: string, input: unknown): unknown;
     /**
      * Dispatch a raw easing helper by name.
      *
@@ -261,7 +261,7 @@ export abstract class Easing {
      *
      * @returns The scalar easing value or sample list returned by the invoked easing helper
      */
-    static async call(options: HelperOptions): Promise<unknown>;
+    static call(options: HelperOptions): unknown;
     /**
      * Dispatch a raw easing helper by name.
      *
@@ -269,7 +269,7 @@ export abstract class Easing {
      *
      * @returns The scalar easing value or sample list returned by the invoked easing helper
      */
-    static async call(...args: unknown[]): Promise<unknown> {
+    static call(...args: unknown[]): unknown {
         const options: HelperOptions =
             args.length === 1 && isHelperOptions(args[0])
             ? args[0]
@@ -280,7 +280,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`call: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).call(options)).value;
+        return new EasingAPI(this.configuration).call(options).value;
     }
 
     /**
@@ -292,7 +292,7 @@ export abstract class Easing {
      *
      * @returns The composed easing value
      */
-    static async composeEasing(outer: OsbEasing, inner: OsbEasing, t: number): Promise<number>;
+    static composeEasing(outer: OsbEasing, inner: OsbEasing, t: number): number;
     /**
      * Compose two easing functions as outer(inner(t)).
      *
@@ -300,7 +300,7 @@ export abstract class Easing {
      *
      * @returns The composed easing value
      */
-    static async composeEasing(options: EasingComposeEasingOptions): Promise<number>;
+    static composeEasing(options: EasingComposeEasingOptions): number;
     /**
      * Compose two easing functions as outer(inner(t)).
      *
@@ -308,7 +308,7 @@ export abstract class Easing {
      *
      * @returns The composed easing value
      */
-    static async composeEasing(...args: unknown[]): Promise<number> {
+    static composeEasing(...args: unknown[]): number {
         const options: EasingComposeEasingOptions =
             args.length === 1 && isEasingComposeEasingOptions(args[0])
             ? args[0]
@@ -317,7 +317,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`composeEasing: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).composeEasing(options)).value;
+        return new EasingAPI(this.configuration).composeEasing(options).value;
     }
 
     /**
@@ -327,7 +327,7 @@ export abstract class Easing {
      *
      * @returns The eased value at `t` for the named or cubic-bezier easing
      */
-    static async easingValue(t: number): Promise<number>;
+    static easingValue(t: number): number;
     /**
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
@@ -336,7 +336,7 @@ export abstract class Easing {
      *
      * @returns The eased value at `t` for the named or cubic-bezier easing
      */
-    static async easingValue(t: number, easing: CommandEasing): Promise<number>;
+    static easingValue(t: number, easing: CommandEasing): number;
     /**
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
@@ -344,7 +344,7 @@ export abstract class Easing {
      *
      * @returns The eased value at `t` for the named or cubic-bezier easing
      */
-    static async easingValue(options: EasingValueOptions): Promise<number>;
+    static easingValue(options: EasingValueOptions): number;
     /**
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
@@ -352,7 +352,7 @@ export abstract class Easing {
      *
      * @returns The eased value at `t` for the named or cubic-bezier easing
      */
-    static async easingValue(...args: unknown[]): Promise<number> {
+    static easingValue(...args: unknown[]): number {
         const options: EasingValueOptions =
             args.length === 1 && isEasingValueOptions(args[0])
             ? args[0]
@@ -363,7 +363,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`easingValue: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).easingValue(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<EasingAPI['easingValue']>[0])).value;
+        return new EasingAPI(this.configuration).easingValue(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<EasingAPI['easingValue']>[0]).value;
     }
 
     /**
@@ -374,7 +374,7 @@ export abstract class Easing {
      *
      * @returns The mirrored easing value
      */
-    static async mirrorEasing(easing: OsbEasing, t: number): Promise<number>;
+    static mirrorEasing(easing: OsbEasing, t: number): number;
     /**
      * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
      *
@@ -382,7 +382,7 @@ export abstract class Easing {
      *
      * @returns The mirrored easing value
      */
-    static async mirrorEasing(options: EasingMirrorEasingOptions): Promise<number>;
+    static mirrorEasing(options: EasingMirrorEasingOptions): number;
     /**
      * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
      *
@@ -390,7 +390,7 @@ export abstract class Easing {
      *
      * @returns The mirrored easing value
      */
-    static async mirrorEasing(...args: unknown[]): Promise<number> {
+    static mirrorEasing(...args: unknown[]): number {
         const options: EasingMirrorEasingOptions =
             args.length === 1 && isEasingMirrorEasingOptions(args[0])
             ? args[0]
@@ -399,7 +399,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`mirrorEasing: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).mirrorEasing(options)).value;
+        return new EasingAPI(this.configuration).mirrorEasing(options).value;
     }
 
     /**
@@ -410,7 +410,7 @@ export abstract class Easing {
      *
      * @returns The ping-ponged easing value
      */
-    static async pingPongEasing(easing: OsbEasing, t: number): Promise<number>;
+    static pingPongEasing(easing: OsbEasing, t: number): number;
     /**
      * Run an easing forward over the first half and backward over the second.
      *
@@ -418,7 +418,7 @@ export abstract class Easing {
      *
      * @returns The ping-ponged easing value
      */
-    static async pingPongEasing(options: EasingPingPongEasingOptions): Promise<number>;
+    static pingPongEasing(options: EasingPingPongEasingOptions): number;
     /**
      * Run an easing forward over the first half and backward over the second.
      *
@@ -426,7 +426,7 @@ export abstract class Easing {
      *
      * @returns The ping-ponged easing value
      */
-    static async pingPongEasing(...args: unknown[]): Promise<number> {
+    static pingPongEasing(...args: unknown[]): number {
         const options: EasingPingPongEasingOptions =
             args.length === 1 && isEasingPingPongEasingOptions(args[0])
             ? args[0]
@@ -435,7 +435,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`pingPongEasing: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).pingPongEasing(options)).value;
+        return new EasingAPI(this.configuration).pingPongEasing(options).value;
     }
 
     /**
@@ -446,7 +446,7 @@ export abstract class Easing {
      *
      * @returns The remapped easing value
      */
-    static async remapEasing(segments: EasingSegment[], t: number): Promise<number>;
+    static remapEasing(segments: EasingSegment[], t: number): number;
     /**
      * Evaluate a piecewise easing remap defined by segments.
      *
@@ -454,7 +454,7 @@ export abstract class Easing {
      *
      * @returns The remapped easing value
      */
-    static async remapEasing(options: EasingRemapEasingOptions): Promise<number>;
+    static remapEasing(options: EasingRemapEasingOptions): number;
     /**
      * Evaluate a piecewise easing remap defined by segments.
      *
@@ -462,7 +462,7 @@ export abstract class Easing {
      *
      * @returns The remapped easing value
      */
-    static async remapEasing(...args: unknown[]): Promise<number> {
+    static remapEasing(...args: unknown[]): number {
         const options: EasingRemapEasingOptions =
             args.length === 1 && isEasingRemapEasingOptions(args[0])
             ? args[0]
@@ -471,7 +471,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`remapEasing: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).remapEasing(options)).value;
+        return new EasingAPI(this.configuration).remapEasing(options).value;
     }
 
     /**
@@ -482,7 +482,7 @@ export abstract class Easing {
      *
      * @returns The repeated easing value
      */
-    static async repeatEasing(easing: OsbEasing, t: number): Promise<number>;
+    static repeatEasing(easing: OsbEasing, t: number): number;
     /**
      * Tile an easing function a number of times across normalized time.
      *
@@ -492,7 +492,7 @@ export abstract class Easing {
      *
      * @returns The repeated easing value
      */
-    static async repeatEasing(easing: OsbEasing, t: number, options?: Omit<EasingRepeatEasingOptions, 'easing' | 't'>): Promise<number>;
+    static repeatEasing(easing: OsbEasing, t: number, options?: Omit<EasingRepeatEasingOptions, 'easing' | 't'>): number;
     /**
      * Tile an easing function a number of times across normalized time.
      *
@@ -500,7 +500,7 @@ export abstract class Easing {
      *
      * @returns The repeated easing value
      */
-    static async repeatEasing(options: EasingRepeatEasingOptions): Promise<number>;
+    static repeatEasing(options: EasingRepeatEasingOptions): number;
     /**
      * Tile an easing function a number of times across normalized time.
      *
@@ -508,7 +508,7 @@ export abstract class Easing {
      *
      * @returns The repeated easing value
      */
-    static async repeatEasing(...args: unknown[]): Promise<number> {
+    static repeatEasing(...args: unknown[]): number {
         const options: EasingRepeatEasingOptions =
             args.length === 1 && isEasingRepeatEasingOptions(args[0])
             ? args[0]
@@ -519,7 +519,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`repeatEasing: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).repeatEasing(options)).value;
+        return new EasingAPI(this.configuration).repeatEasing(options).value;
     }
 
     /**
@@ -530,7 +530,7 @@ export abstract class Easing {
      *
      * @returns The time-reversed easing value
      */
-    static async reverseEasing(easing: OsbEasing, t: number): Promise<number>;
+    static reverseEasing(easing: OsbEasing, t: number): number;
     /**
      * Time-reverse an easing function while keeping the endpoints fixed.
      *
@@ -538,7 +538,7 @@ export abstract class Easing {
      *
      * @returns The time-reversed easing value
      */
-    static async reverseEasing(options: EasingReverseEasingOptions): Promise<number>;
+    static reverseEasing(options: EasingReverseEasingOptions): number;
     /**
      * Time-reverse an easing function while keeping the endpoints fixed.
      *
@@ -546,7 +546,7 @@ export abstract class Easing {
      *
      * @returns The time-reversed easing value
      */
-    static async reverseEasing(...args: unknown[]): Promise<number> {
+    static reverseEasing(...args: unknown[]): number {
         const options: EasingReverseEasingOptions =
             args.length === 1 && isEasingReverseEasingOptions(args[0])
             ? args[0]
@@ -555,7 +555,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`reverseEasing: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).reverseEasing(options)).value;
+        return new EasingAPI(this.configuration).reverseEasing(options).value;
     }
 
     /**
@@ -568,7 +568,7 @@ export abstract class Easing {
      *
      * @returns The evenly spaced cubic-bezier samples
      */
-    static async sampleBezier(x1: number, y1: number, x2: number, y2: number): Promise<number[]>;
+    static sampleBezier(x1: number, y1: number, x2: number, y2: number): number[];
     /**
      * Sample a cubic-bezier easing curve into a list of values.
      *
@@ -580,7 +580,7 @@ export abstract class Easing {
      *
      * @returns The evenly spaced cubic-bezier samples
      */
-    static async sampleBezier(x1: number, y1: number, x2: number, y2: number, options?: Omit<EasingSampleBezierOptions, 'x1' | 'y1' | 'x2' | 'y2'>): Promise<number[]>;
+    static sampleBezier(x1: number, y1: number, x2: number, y2: number, options?: Omit<EasingSampleBezierOptions, 'x1' | 'y1' | 'x2' | 'y2'>): number[];
     /**
      * Sample a cubic-bezier easing curve into a list of values.
      *
@@ -588,7 +588,7 @@ export abstract class Easing {
      *
      * @returns The evenly spaced cubic-bezier samples
      */
-    static async sampleBezier(options: EasingSampleBezierOptions): Promise<number[]>;
+    static sampleBezier(options: EasingSampleBezierOptions): number[];
     /**
      * Sample a cubic-bezier easing curve into a list of values.
      *
@@ -596,7 +596,7 @@ export abstract class Easing {
      *
      * @returns The evenly spaced cubic-bezier samples
      */
-    static async sampleBezier(...args: unknown[]): Promise<number[]> {
+    static sampleBezier(...args: unknown[]): number[] {
         const options: EasingSampleBezierOptions =
             args.length === 1 && isEasingSampleBezierOptions(args[0])
             ? args[0]
@@ -607,7 +607,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`sampleBezier: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).sampleBezier(options)).value;
+        return new EasingAPI(this.configuration).sampleBezier(options).value;
     }
 
     /**
@@ -617,7 +617,7 @@ export abstract class Easing {
      *
      * @returns The evenly spaced easing samples
      */
-    static async sampleEasing(easing: OsbEasing): Promise<number[]>;
+    static sampleEasing(easing: OsbEasing): number[];
     /**
      * Sample a named easing function into a list of evenly spaced values.
      *
@@ -626,7 +626,7 @@ export abstract class Easing {
      *
      * @returns The evenly spaced easing samples
      */
-    static async sampleEasing(easing: OsbEasing, options?: Omit<EasingSampleEasingOptions, 'easing'>): Promise<number[]>;
+    static sampleEasing(easing: OsbEasing, options?: Omit<EasingSampleEasingOptions, 'easing'>): number[];
     /**
      * Sample a named easing function into a list of evenly spaced values.
      *
@@ -634,7 +634,7 @@ export abstract class Easing {
      *
      * @returns The evenly spaced easing samples
      */
-    static async sampleEasing(options: EasingSampleEasingOptions): Promise<number[]>;
+    static sampleEasing(options: EasingSampleEasingOptions): number[];
     /**
      * Sample a named easing function into a list of evenly spaced values.
      *
@@ -642,7 +642,7 @@ export abstract class Easing {
      *
      * @returns The evenly spaced easing samples
      */
-    static async sampleEasing(...args: unknown[]): Promise<number[]> {
+    static sampleEasing(...args: unknown[]): number[] {
         const options: EasingSampleEasingOptions =
             args.length === 1 && isEasingSampleEasingOptions(args[0])
             ? args[0]
@@ -653,7 +653,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`sampleEasing: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).sampleEasing(options)).value;
+        return new EasingAPI(this.configuration).sampleEasing(options).value;
     }
 
     /**
@@ -664,7 +664,7 @@ export abstract class Easing {
      *
      * @returns The stagger offset in milliseconds
      */
-    static async staggerEasing(index: number, step: number): Promise<number>;
+    static staggerEasing(index: number, step: number): number;
     /**
      * Return the stagger offset for an element index and step.
      *
@@ -672,7 +672,7 @@ export abstract class Easing {
      *
      * @returns The stagger offset in milliseconds
      */
-    static async staggerEasing(options: EasingStaggerEasingOptions): Promise<number>;
+    static staggerEasing(options: EasingStaggerEasingOptions): number;
     /**
      * Return the stagger offset for an element index and step.
      *
@@ -680,7 +680,7 @@ export abstract class Easing {
      *
      * @returns The stagger offset in milliseconds
      */
-    static async staggerEasing(...args: unknown[]): Promise<number> {
+    static staggerEasing(...args: unknown[]): number {
         const options: EasingStaggerEasingOptions =
             args.length === 1 && isEasingStaggerEasingOptions(args[0])
             ? args[0]
@@ -689,7 +689,7 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`staggerEasing: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).staggerEasing(options)).value;
+        return new EasingAPI(this.configuration).staggerEasing(options).value;
     }
 
     /**
@@ -702,7 +702,7 @@ export abstract class Easing {
      *
      * @returns The eased value over the remapped subrange
      */
-    static async stretchEasing(easing: OsbEasing, t: number, from: number, to: number): Promise<number>;
+    static stretchEasing(easing: OsbEasing, t: number, from: number, to: number): number;
     /**
      * Evaluate an easing over a subrange by remapping normalized time before applying it.
      *
@@ -710,7 +710,7 @@ export abstract class Easing {
      *
      * @returns The eased value over the remapped subrange
      */
-    static async stretchEasing(options: EasingStretchEasingOptions): Promise<number>;
+    static stretchEasing(options: EasingStretchEasingOptions): number;
     /**
      * Evaluate an easing over a subrange by remapping normalized time before applying it.
      *
@@ -718,7 +718,7 @@ export abstract class Easing {
      *
      * @returns The eased value over the remapped subrange
      */
-    static async stretchEasing(...args: unknown[]): Promise<number> {
+    static stretchEasing(...args: unknown[]): number {
         const options: EasingStretchEasingOptions =
             args.length === 1 && isEasingStretchEasingOptions(args[0])
             ? args[0]
@@ -727,6 +727,6 @@ export abstract class Easing {
             : (() => {
                   throw new TypeError(`stretchEasing: unsupported arguments`);
               })();
-        return (await new EasingAPI(this.configuration).stretchEasing(options)).value;
+        return new EasingAPI(this.configuration).stretchEasing(options).value;
     }
 }

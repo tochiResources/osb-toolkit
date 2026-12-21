@@ -72,8 +72,9 @@ export interface TextMetrics {
     width: number;
 }
 
+
 /**
- * Check if a given object implements the TextMetrics interface.
+ * Type guard that checks whether `value` matches `TextMetrics`.
  */
 export function instanceOfTextMetrics(value: object): value is TextMetrics {
     if (!('ascent' in value) || value['ascent'] === undefined) return false;

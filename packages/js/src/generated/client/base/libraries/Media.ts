@@ -31,7 +31,7 @@ export abstract class Media {
      *
      * @returns The encoded video's metadata
      */
-    static async encodeVideo(inputPattern: string, output: string, fps: number): Promise<MediaInfo>;
+    static encodeVideo(inputPattern: string, output: string, fps: number): MediaInfo;
     /**
      * Encode an image sequence into a video file and return its media metadata.
      *
@@ -42,7 +42,7 @@ export abstract class Media {
      *
      * @returns The encoded video's metadata
      */
-    static async encodeVideo(inputPattern: string, output: string, fps: number, codec: VideoCodec | null): Promise<MediaInfo>;
+    static encodeVideo(inputPattern: string, output: string, fps: number, codec: VideoCodec | null): MediaInfo;
     /**
      * Encode an image sequence into a video file and return its media metadata.
      *
@@ -54,7 +54,7 @@ export abstract class Media {
      *
      * @returns The encoded video's metadata
      */
-    static async encodeVideo(inputPattern: string, output: string, fps: number, codec: VideoCodec | null, crf: number | null): Promise<MediaInfo>;
+    static encodeVideo(inputPattern: string, output: string, fps: number, codec: VideoCodec | null, crf: number | null): MediaInfo;
     /**
      * Encode an image sequence into a video file and return its media metadata.
      *
@@ -67,7 +67,7 @@ export abstract class Media {
      *
      * @returns The encoded video's metadata
      */
-    static async encodeVideo(inputPattern: string, output: string, fps: number, codec: VideoCodec | null, crf: number | null, options?: Omit<EncodeVideoOptions, 'inputPattern' | 'output' | 'fps' | 'codec' | 'crf'>): Promise<MediaInfo>;
+    static encodeVideo(inputPattern: string, output: string, fps: number, codec: VideoCodec | null, crf: number | null, options?: Omit<EncodeVideoOptions, 'inputPattern' | 'output' | 'fps' | 'codec' | 'crf'>): MediaInfo;
     /**
      * Encode an image sequence into a video file and return its media metadata.
      *
@@ -75,7 +75,7 @@ export abstract class Media {
      *
      * @returns The encoded video's metadata
      */
-    static async encodeVideo(options: EncodeVideoOptions): Promise<MediaInfo>;
+    static encodeVideo(options: EncodeVideoOptions): MediaInfo;
     /**
      * Encode an image sequence into a video file and return its media metadata.
      *
@@ -83,7 +83,7 @@ export abstract class Media {
      *
      * @returns The encoded video's metadata
      */
-    static async encodeVideo(...args: unknown[]): Promise<MediaInfo> {
+    static encodeVideo(...args: unknown[]): MediaInfo {
         const options: EncodeVideoOptions =
             args.length === 1 && isEncodeVideoOptions(args[0])
             ? args[0]
@@ -112,7 +112,7 @@ export abstract class Media {
      *
      * @returns The exported frame count, directory and filename pattern
      */
-    static async exportStoryboardFrames(text: string, resourceDir: string, output: string, width: number, height: number): Promise<FrameResult>;
+    static exportStoryboardFrames(text: string, resourceDir: string, output: string, width: number, height: number): FrameResult;
     /**
      * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
      *
@@ -125,7 +125,7 @@ export abstract class Media {
      *
      * @returns The exported frame count, directory and filename pattern
      */
-    static async exportStoryboardFrames(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): Promise<FrameResult>;
+    static exportStoryboardFrames(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): FrameResult;
     /**
      * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
      *
@@ -133,7 +133,7 @@ export abstract class Media {
      *
      * @returns The exported frame count, directory and filename pattern
      */
-    static async exportStoryboardFrames(options: StoryboardVideoOptions): Promise<FrameResult>;
+    static exportStoryboardFrames(options: StoryboardVideoOptions): FrameResult;
     /**
      * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) to a sequence of PNG or JPEG frames in the output directory (`frame_0000.png` / `frame_0000.jpg`) and return the frame count and pattern.
      *
@@ -141,7 +141,7 @@ export abstract class Media {
      *
      * @returns The exported frame count, directory and filename pattern
      */
-    static async exportStoryboardFrames(...args: unknown[]): Promise<FrameResult> {
+    static exportStoryboardFrames(...args: unknown[]): FrameResult {
         const options: StoryboardVideoOptions =
             args.length === 1 && isStoryboardVideoOptions(args[0])
             ? args[0]
@@ -166,7 +166,7 @@ export abstract class Media {
      *
      * @returns The exported GIF's metadata
      */
-    static async exportStoryboardGIF(text: string, resourceDir: string, output: string, width: number, height: number): Promise<MediaInfo>;
+    static exportStoryboardGIF(text: string, resourceDir: string, output: string, width: number, height: number): MediaInfo;
     /**
      * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
      *
@@ -179,7 +179,7 @@ export abstract class Media {
      *
      * @returns The exported GIF's metadata
      */
-    static async exportStoryboardGIF(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): Promise<MediaInfo>;
+    static exportStoryboardGIF(text: string, resourceDir: string, output: string, width: number, height: number, options?: Omit<StoryboardVideoOptions, 'text' | 'resourceDir' | 'output' | 'width' | 'height'>): MediaInfo;
     /**
      * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
      *
@@ -187,7 +187,7 @@ export abstract class Media {
      *
      * @returns The exported GIF's metadata
      */
-    static async exportStoryboardGIF(options: StoryboardVideoOptions): Promise<MediaInfo>;
+    static exportStoryboardGIF(options: StoryboardVideoOptions): MediaInfo;
     /**
      * Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap-aware timing) into an animated GIF file and return its media metadata. The output path should end in `.gif`.
      *
@@ -195,7 +195,7 @@ export abstract class Media {
      *
      * @returns The exported GIF's metadata
      */
-    static async exportStoryboardGIF(...args: unknown[]): Promise<MediaInfo> {
+    static exportStoryboardGIF(...args: unknown[]): MediaInfo {
         const options: StoryboardVideoOptions =
             args.length === 1 && isStoryboardVideoOptions(args[0])
             ? args[0]
@@ -271,7 +271,7 @@ export abstract class Media {
      *
      * @returns The audio track was extracted to the requested output path
      */
-    static async extractAudio(input: string, output: string): Promise<void>;
+    static extractAudio(input: string, output: string): void;
     /**
      * Extract the audio track from a media file to the requested output path.
      *
@@ -281,7 +281,7 @@ export abstract class Media {
      *
      * @returns The audio track was extracted to the requested output path
      */
-    static async extractAudio(input: string, output: string, options?: Omit<ExtractAudioOptions, 'input' | 'output'>): Promise<void>;
+    static extractAudio(input: string, output: string, options?: Omit<ExtractAudioOptions, 'input' | 'output'>): void;
     /**
      * Extract the audio track from a media file to the requested output path.
      *
@@ -289,7 +289,7 @@ export abstract class Media {
      *
      * @returns The audio track was extracted to the requested output path
      */
-    static async extractAudio(options: ExtractAudioOptions): Promise<void>;
+    static extractAudio(options: ExtractAudioOptions): void;
     /**
      * Extract the audio track from a media file to the requested output path.
      *
@@ -297,7 +297,7 @@ export abstract class Media {
      *
      * @returns The audio track was extracted to the requested output path
      */
-    static async extractAudio(...args: unknown[]): Promise<void> {
+    static extractAudio(...args: unknown[]): void {
         const options: ExtractAudioOptions =
             args.length === 1 && isExtractAudioOptions(args[0])
             ? args[0]
@@ -308,7 +308,7 @@ export abstract class Media {
             : (() => {
                   throw new TypeError(`extractAudio: unsupported arguments`);
               })();
-        await new MediaAPI(this.configuration).extractAudio(options);
+        new MediaAPI(this.configuration).extractAudio(options);
     }
 
     /**
@@ -319,7 +319,7 @@ export abstract class Media {
      *
      * @returns The extracted frame count
      */
-    static async extractFrames(input: string, outputDir: string): Promise<FrameResult>;
+    static extractFrames(input: string, outputDir: string): FrameResult;
     /**
      * Extract image frames from a video file and return the frame count.
      *
@@ -329,7 +329,7 @@ export abstract class Media {
      *
      * @returns The extracted frame count
      */
-    static async extractFrames(input: string, outputDir: string, options?: Omit<ExtractFramesOptions, 'input' | 'outputDir'>): Promise<FrameResult>;
+    static extractFrames(input: string, outputDir: string, options?: Omit<ExtractFramesOptions, 'input' | 'outputDir'>): FrameResult;
     /**
      * Extract image frames from a video file and return the frame count.
      *
@@ -337,7 +337,7 @@ export abstract class Media {
      *
      * @returns The extracted frame count
      */
-    static async extractFrames(options: ExtractFramesOptions): Promise<FrameResult>;
+    static extractFrames(options: ExtractFramesOptions): FrameResult;
     /**
      * Extract image frames from a video file and return the frame count.
      *
@@ -345,7 +345,7 @@ export abstract class Media {
      *
      * @returns The extracted frame count
      */
-    static async extractFrames(...args: unknown[]): Promise<FrameResult> {
+    static extractFrames(...args: unknown[]): FrameResult {
         const options: ExtractFramesOptions =
             args.length === 1 && isExtractFramesOptions(args[0])
             ? args[0]
@@ -364,7 +364,7 @@ export abstract class Media {
      *
      * @returns The executables found
      */
-    static async findTools(): Promise<ResolvedMediaTools> {
+    static findTools(): ResolvedMediaTools {
         return new MediaAPI(this.configuration).findTools();
     }
 
@@ -419,7 +419,7 @@ export abstract class Media {
      *
      * @returns The executables now set (none)
      */
-    static async resetTools(): Promise<MediaTools> {
+    static resetTools(): MediaTools {
         return new MediaAPI(this.configuration).resetTools();
     }
 
@@ -428,7 +428,7 @@ export abstract class Media {
      *
      * @returns The executables now set
      */
-    static async setTools(): Promise<MediaTools>;
+    static setTools(): MediaTools;
     /**
      * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
      *
@@ -436,7 +436,7 @@ export abstract class Media {
      *
      * @returns The executables now set
      */
-    static async setTools(ffmpeg: string | null): Promise<MediaTools>;
+    static setTools(ffmpeg: string | null): MediaTools;
     /**
      * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
      *
@@ -445,7 +445,7 @@ export abstract class Media {
      *
      * @returns The executables now set
      */
-    static async setTools(ffmpeg: string | null, options?: Omit<MediaSetToolsOptions, 'ffmpeg'>): Promise<MediaTools>;
+    static setTools(ffmpeg: string | null, options?: Omit<MediaSetToolsOptions, 'ffmpeg'>): MediaTools;
     /**
      * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
      *
@@ -453,7 +453,7 @@ export abstract class Media {
      *
      * @returns The executables now set
      */
-    static async setTools(options: MediaSetToolsOptions): Promise<MediaTools>;
+    static setTools(options: MediaSetToolsOptions): MediaTools;
     /**
      * Point every later media operation at these `ffmpeg`/`ffprobe` executables (for when they are not on `PATH`); a request's own `ffmpegPath`/`ffprobePath` still wins. An unset field goes back to searching `PATH`.
      *
@@ -461,7 +461,7 @@ export abstract class Media {
      *
      * @returns The executables now set
      */
-    static async setTools(...args: unknown[]): Promise<MediaTools> {
+    static setTools(...args: unknown[]): MediaTools {
         const options: MediaSetToolsOptions =
             args.length === 1 && isMediaSetToolsOptions(args[0])
             ? args[0]
@@ -482,7 +482,7 @@ export abstract class Media {
      *
      * @returns The executables set for the process
      */
-    static async tools(): Promise<MediaTools> {
+    static tools(): MediaTools {
         return new MediaAPI(this.configuration).tools();
     }
 }

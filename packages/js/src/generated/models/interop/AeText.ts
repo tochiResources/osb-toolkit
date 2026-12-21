@@ -197,8 +197,9 @@ export interface AeText {
     tsume?: number | null;
 }
 
+
 /**
- * Check if a given object implements the AeText interface.
+ * Type guard that checks whether `value` matches `AeText`.
  */
 export function instanceOfAeText(value: object): value is AeText {
     return true;

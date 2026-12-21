@@ -37,8 +37,9 @@ export interface AtlasRequest {
     paths: Array<string>;
 }
 
+
 /**
- * Check if a given object implements the AtlasRequest interface.
+ * Type guard that checks whether `value` matches `AtlasRequest`.
  */
 export function instanceOfAtlasRequest(value: object): value is AtlasRequest {
     if (!('maxWidth' in value) || value['maxWidth'] === undefined) return false;

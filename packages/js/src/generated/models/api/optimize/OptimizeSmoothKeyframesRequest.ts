@@ -56,8 +56,9 @@ export interface OptimizeSmoothKeyframesRequest {
     smoothing?: MotionSmoothing | null;
 }
 
+
 /**
- * Check if a given object implements the OptimizeSmoothKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `OptimizeSmoothKeyframesRequest`.
  */
 export function instanceOfOptimizeSmoothKeyframesRequest(value: object): value is OptimizeSmoothKeyframesRequest {
     if (!('keyframes' in value) || value['keyframes'] === undefined) return false;

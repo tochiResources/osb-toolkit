@@ -30,8 +30,9 @@ export interface MediaSetToolsRequest {
     ffprobe?: string | null;
 }
 
+
 /**
- * Check if a given object implements the MediaSetToolsRequest interface.
+ * Type guard that checks whether `value` matches `MediaSetToolsRequest`.
  */
 export function instanceOfMediaSetToolsRequest(value: object): value is MediaSetToolsRequest {
     return true;

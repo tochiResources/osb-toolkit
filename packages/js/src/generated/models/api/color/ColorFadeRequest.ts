@@ -37,8 +37,9 @@ export interface ColorFadeRequest {
     color: Color4;
 }
 
+
 /**
- * Check if a given object implements the ColorFadeRequest interface.
+ * Type guard that checks whether `value` matches `ColorFadeRequest`.
  */
 export function instanceOfColorFadeRequest(value: object): value is ColorFadeRequest {
     if (!('alpha' in value) || value['alpha'] === undefined) return false;

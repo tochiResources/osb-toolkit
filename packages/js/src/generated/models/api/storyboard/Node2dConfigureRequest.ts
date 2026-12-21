@@ -121,8 +121,9 @@ export interface Node2dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Node2dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Node2dConfigureRequest`.
  */
 export function instanceOfNode2dConfigureRequest(value: object): value is Node2dConfigureRequest {
     return true;

@@ -50,8 +50,9 @@ export interface ColorShadeRequest {
 
 
 
+
 /**
- * Check if a given object implements the ColorShadeRequest interface.
+ * Type guard that checks whether `value` matches `ColorShadeRequest`.
  */
 export function instanceOfColorShadeRequest(value: object): value is ColorShadeRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

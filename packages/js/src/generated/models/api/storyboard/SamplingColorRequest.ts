@@ -94,8 +94,9 @@ export interface SamplingColorRequest {
 
 
 
+
 /**
- * Check if a given object implements the SamplingColorRequest interface.
+ * Type guard that checks whether `value` matches `SamplingColorRequest`.
  */
 export function instanceOfSamplingColorRequest(value: object): value is SamplingColorRequest {
     return true;

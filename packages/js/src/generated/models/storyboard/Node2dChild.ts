@@ -46,6 +46,7 @@ import {
  */
 export type Node2dChild = Node2d | StoryboardLayer | StoryboardSprite;
 
+
 /**
  * Decodes JSON data into `Node2dChild`.
  */
@@ -71,6 +72,7 @@ export function Node2dChildFromJSONTyped(json: any, ignoreDiscriminator: boolean
     }
     return Node2dFromJSONTyped(json, true);
 }
+
 /**
  * Encodes `Node2dChild` as JSON-compatible data.
  */
@@ -96,3 +98,4 @@ export function Node2dChildToJSONTyped(value?: Node2dChild | null, ignoreDiscrim
     }
     return Node2dToJSON(value as Node2d);
 }
+

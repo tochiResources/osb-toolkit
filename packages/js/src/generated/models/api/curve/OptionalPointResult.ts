@@ -33,8 +33,9 @@ export interface OptionalPointResult {
     point?: Vector2 | null;
 }
 
+
 /**
- * Check if a given object implements the OptionalPointResult interface.
+ * Type guard that checks whether `value` matches `OptionalPointResult`.
  */
 export function instanceOfOptionalPointResult(value: object): value is OptionalPointResult {
     return true;

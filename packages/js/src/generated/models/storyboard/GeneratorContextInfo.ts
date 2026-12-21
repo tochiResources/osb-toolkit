@@ -69,8 +69,9 @@ export interface GeneratorContextInfo {
     storyboardFolder: string;
 }
 
+
 /**
- * Check if a given object implements the GeneratorContextInfo interface.
+ * Type guard that checks whether `value` matches `GeneratorContextInfo`.
  */
 export function instanceOfGeneratorContextInfo(value: object): value is GeneratorContextInfo {
     if (!('assetPath' in value) || value['assetPath'] === undefined) return false;

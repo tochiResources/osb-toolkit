@@ -18,16 +18,16 @@ import {
 describe('@tochii/osb-sdk-js (storyboard)', () => {
   it('exports a rich authored storyboard through optimizeStoryboard and round-trips', async () => {
     class Rich extends EffectGenerator {
-      async generate() {
-        const background = await this.getLayer('Background');
-        const bg = await background.createSprite('sb/bg.png', OsbOrigin.Centre, {
+      generate() {
+        const background = this.getLayer('Background');
+        const bg = background.createSprite('sb/bg.png', OsbOrigin.Centre, {
           x: 320,
           y: 240,
         });
-        await bg.move(OsbEasing.OutQuad, 0, 5000, { x: 320, y: 240 }, { x: 320, y: 230 });
-        await bg.scale(OsbEasing.OutQuad, 0, 5000, 1, 1.1);
-        await bg.fade(OsbEasing.None, 0, 1000, 0, 1);
-        await bg.colorHsb(
+        bg.move(OsbEasing.OutQuad, 0, 5000, { x: 320, y: 240 }, { x: 320, y: 230 });
+        bg.scale(OsbEasing.OutQuad, 0, 5000, 1, 1.1);
+        bg.fade(OsbEasing.None, 0, 1000, 0, 1);
+        bg.colorHsb(
           OsbEasing.InOutSine,
           0,
           1000,
@@ -35,33 +35,33 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           { r: 1 / 3, g: 1, b: 1, a: 1 }
         );
 
-        const foreground = await this.getLayer('Foreground');
+        const foreground = this.getLayer('Foreground');
         for (let i = 0; i < 4; i += 1) {
           const x = 40 + i * 20;
-          const bar = await foreground.createSprite('sb/bar.png', OsbOrigin.BottomCentre, {
+          const bar = foreground.createSprite('sb/bar.png', OsbOrigin.BottomCentre, {
             x,
             y: 430,
           });
-          await bar.scaleVec(OsbEasing.OutQuart, 0, 5000, { x: 0, y: 0.1 }, { x: 0, y: 1 });
-          await bar.rotate(OsbEasing.InOutCubic, 0, 5000, 0, 6.283185307179586);
-          await bar.additive(0, 1000);
-          await bar.flipH(100, 500);
-          await bar.flipV(200, 600);
-          await bar.moveX(OsbEasing.InOutQuad, 0, 2500, x, x + 3);
-          await bar.moveY(OsbEasing.OutQuad, 0, 2500, 430, 420);
-          await bar.startLoopGroup(3000, 2);
-          await bar.fade(OsbEasing.OutQuad, 0, 250, 0.2, 1);
-          await bar.fade(OsbEasing.InQuad, 250, 500, 1, 0.2);
-          await bar.scale(OsbEasing.OutQuad, 0, 500, 0.5, 1.5);
-          await bar.endGroup();
-          await bar.startTriggerGroup('Passing', 1000, 2000, 1);
-          await bar.fade(OsbEasing.None, 0, 100, 1, 0);
-          await bar.endGroup();
+          bar.scaleVec(OsbEasing.OutQuart, 0, 5000, { x: 0, y: 0.1 }, { x: 0, y: 1 });
+          bar.rotate(OsbEasing.InOutCubic, 0, 5000, 0, 6.283185307179586);
+          bar.additive(0, 1000);
+          bar.flipH(100, 500);
+          bar.flipV(200, 600);
+          bar.moveX(OsbEasing.InOutQuad, 0, 2500, x, x + 3);
+          bar.moveY(OsbEasing.OutQuad, 0, 2500, 430, 420);
+          bar.startLoopGroup(3000, 2);
+          bar.fade(OsbEasing.OutQuad, 0, 250, 0.2, 1);
+          bar.fade(OsbEasing.InQuad, 250, 500, 1, 0.2);
+          bar.scale(OsbEasing.OutQuad, 0, 500, 0.5, 1.5);
+          bar.endGroup();
+          bar.startTriggerGroup('Passing', 1000, 2000, 1);
+          bar.fade(OsbEasing.None, 0, 100, 1, 0);
+          bar.endGroup();
         }
 
-        const pass = await this.getLayer('Pass');
+        const pass = this.getLayer('Pass');
         for (let i = 0; i < 2; i += 1) {
-          const particle = await pass.createAnimation({
+          const particle = pass.createAnimation({
             path: 'sb/particle.png',
             frames: 4,
             frameDelay: 50,
@@ -69,40 +69,40 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
             origin: OsbOrigin.Centre,
             position: { x: 100 + i * 25, y: 200 },
           });
-          await particle.move(
+          particle.move(
             OsbEasing.OutExpo,
             0,
             4000,
             { x: 100 + i * 25, y: 240 },
             { x: 120 + i * 25, y: 0 }
           );
-          await particle.scale(OsbEasing.InCirc, 0, 4000, 1, 0);
-          await particle.fade(OsbEasing.OutQuad, 0, 4000, 1, 0);
-          await pass.createSample('audio/hit.wav', 1500 + i * 100, 80);
+          particle.scale(OsbEasing.InCirc, 0, 4000, 1, 0);
+          particle.fade(OsbEasing.OutQuad, 0, 4000, 1, 0);
+          pass.createSample('audio/hit.wav', 1500 + i * 100, 80);
         }
 
-        const lyrics = await this.getLayer('Lyrics');
+        const lyrics = this.getLayer('Lyrics');
         for (const [i, name] of ['hello', 'world'].entries()) {
-          const line = await lyrics.createSprite(`sb/${name}.png`, OsbOrigin.Centre, {
+          const line = lyrics.createSprite(`sb/${name}.png`, OsbOrigin.Centre, {
             x: 320,
             y: 200 + i * 40,
           });
-          await line.scaleVec(OsbEasing.OutBack, 0, 80, { x: 0.8, y: 0.8 }, { x: 1, y: 1 });
-          await line.fade(OsbEasing.OutQuad, 0, 500, 0, 1);
-          await line.fade(OsbEasing.InQuad, 1500, 2000, 1, 0);
-          await line.moveY(OsbEasing.OutSine, 0, 2000, 240, 200);
+          line.scaleVec(OsbEasing.OutBack, 0, 80, { x: 0.8, y: 0.8 }, { x: 1, y: 1 });
+          line.fade(OsbEasing.OutQuad, 0, 500, 0, 1);
+          line.fade(OsbEasing.InQuad, 1500, 2000, 1, 0);
+          line.moveY(OsbEasing.OutSine, 0, 2000, 240, 200);
         }
 
-        const group = await this.getLayer('Group');
-        const child = await group.createGroup();
-        await child.reverseDepth(true);
-        await child.addIndex(3);
-        const groupSprite = await child.createSprite('sb/group-child.png', OsbOrigin.TopLeft, {
+        const group = this.getLayer('Group');
+        const child = group.createGroup();
+        child.reverseDepth(true);
+        child.addIndex(3);
+        const groupSprite = child.createSprite('sb/group-child.png', OsbOrigin.TopLeft, {
           x: 10,
           y: 10,
         });
-        await groupSprite.anchor(OsbEasing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 20, y: 10 });
-        await groupSprite.fade(OsbEasing.None, 0, 1000, 0, 1);
+        groupSprite.anchor(OsbEasing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 20, y: 10 });
+        groupSprite.fade(OsbEasing.None, 0, 1000, 0, 1);
         return super.generate();
       }
     }
@@ -279,7 +279,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
   });
 
   it('surfaces image errors', async () => {
-    await expect(client.image.info({ path: 'does-not-exist.png' })).rejects.toThrow();
+    expect(() => client.image.info({ path: 'does-not-exist.png' })).toThrow();
   });
 
   it('surfaces media errors', async () => {
@@ -288,9 +288,9 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
 
   it('runs a generator-backed effect', async () => {
     class Pulse extends EffectGenerator {
-      async generate() {
-        const layer = await this.getLayer('Foreground');
-        await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+      generate() {
+        const layer = this.getLayer('Foreground');
+        layer.createSprite('sb/dot.png', OsbOrigin.Centre);
         return super.generate();
       }
     }
@@ -305,10 +305,10 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
 
   it('reads back the built storyboard', async () => {
     class Effect extends EffectGenerator {
-      async generate() {
-        const layer = await this.getLayer('Foreground');
-        const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
-        await sprite.command(
+      generate() {
+        const layer = this.getLayer('Foreground');
+        const sprite = layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+        sprite.command(
           'fade',
           OsbEasing.None,
           0,
@@ -333,10 +333,10 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
 
   it('authors a sprite through the layer/sprite facade', async () => {
     class Effect extends EffectGenerator {
-      async generate() {
-        const layer = await this.getLayer('Foreground');
-        const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
-        await sprite.command(
+      generate() {
+        const layer = this.getLayer('Foreground');
+        const sprite = layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+        sprite.command(
           'move',
           OsbEasing.None,
           0,
@@ -344,8 +344,8 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           { kind: 'vector2', value: { x: 0, y: 0 } },
           { kind: 'vector2', value: { x: 100, y: 0 } }
         );
-        await sprite.startLoopGroup(1000, 2);
-        await sprite.command(
+        sprite.startLoopGroup(1000, 2);
+        sprite.command(
           'fade',
           OsbEasing.None,
           0,
@@ -353,7 +353,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           { kind: 'scalar', value: 0 },
           { kind: 'scalar', value: 1 }
         );
-        await sprite.command(
+        sprite.command(
           'fade',
           OsbEasing.None,
           150,
@@ -361,9 +361,9 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           { kind: 'scalar', value: 1 },
           { kind: 'scalar', value: 1 }
         );
-        await sprite.endGroup();
-        expect((await sprite.stateAt(500)).position.x).toBeCloseTo(50, 4);
-        expect(await this.spriteCount()).toBe(1);
+        sprite.endGroup();
+        expect((sprite.stateAt(500)).position.x).toBeCloseTo(50, 4);
+        expect(this.spriteCount()).toBe(1);
         return super.generate();
       }
     }
@@ -377,10 +377,10 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
 
   it('animates and samples a sprite anchor', async () => {
     class Effect extends EffectGenerator {
-      async generate() {
-        const layer = await this.getLayer('Foreground');
-        const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
-        await sprite.command(
+      generate() {
+        const layer = this.getLayer('Foreground');
+        const sprite = layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+        sprite.command(
           'anchor',
           OsbEasing.None,
           0,
@@ -388,7 +388,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           { kind: 'vector2', value: { x: 0, y: 0 } },
           { kind: 'vector2', value: { x: 100, y: 50 } }
         );
-        const mid = (await sprite.stateAt(500)).anchor;
+        const mid = (sprite.stateAt(500)).anchor;
         expect(mid.x).toBeCloseTo(50, 4);
         expect(mid.y).toBeCloseTo(25, 4);
         return super.generate();
@@ -404,20 +404,20 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
 
   it('nests groups through the object facade', async () => {
     class Effect extends EffectGenerator {
-      async generate() {
-        const group = await this.getLayer('Group');
-        await group.createSprite('sb/group.png', OsbOrigin.Centre);
-        const child = await group.createGroup();
-        await child.createSprite('sb/child.png', OsbOrigin.Centre);
-        await child.reverseDepth(true);
-        await child.addIndex(3);
-        await child.addIndex(-1);
-        const indexes = await child.indexes();
+      generate() {
+        const group = this.getLayer('Group');
+        group.createSprite('sb/group.png', OsbOrigin.Centre);
+        const child = group.createGroup();
+        child.createSprite('sb/child.png', OsbOrigin.Centre);
+        child.reverseDepth(true);
+        child.addIndex(3);
+        child.addIndex(-1);
+        const indexes = child.indexes();
         expect(indexes.highest).toBe(3);
         expect(indexes.lowest).toBe(-1);
-        expect(await this.spriteCount()).toBe(2);
-        await child.discard();
-        expect(await this.spriteCount()).toBe(1);
+        expect(this.spriteCount()).toBe(2);
+        child.discard();
+        expect(this.spriteCount()).toBe(1);
         return super.generate();
       }
     }

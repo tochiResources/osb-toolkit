@@ -77,8 +77,9 @@ export interface CreateAnimationRequest {
 
 
 
+
 /**
- * Check if a given object implements the CreateAnimationRequest interface.
+ * Type guard that checks whether `value` matches `CreateAnimationRequest`.
  */
 export function instanceOfCreateAnimationRequest(value: object): value is CreateAnimationRequest {
     if (!('frameDelay' in value) || value['frameDelay'] === undefined) return false;

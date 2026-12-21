@@ -53,8 +53,9 @@ export interface TransformTimeline2d {
     scale?: Timeline;
 }
 
+
 /**
- * Check if a given object implements the TransformTimeline2d interface.
+ * Type guard that checks whether `value` matches `TransformTimeline2d`.
  */
 export function instanceOfTransformTimeline2d(value: object): value is TransformTimeline2d {
     return true;

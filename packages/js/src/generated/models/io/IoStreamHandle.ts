@@ -25,8 +25,9 @@ export interface IoStreamHandle {
     id: string;
 }
 
+
 /**
- * Check if a given object implements the IoStreamHandle interface.
+ * Type guard that checks whether `value` matches `IoStreamHandle`.
  */
 export function instanceOfIoStreamHandle(value: object): value is IoStreamHandle {
     if (!('id' in value) || value['id'] === undefined) return false;

@@ -65,8 +65,9 @@ export interface KeyframeReverseKeyframesRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeReverseKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeReverseKeyframesRequest`.
  */
 export function instanceOfKeyframeReverseKeyframesRequest(value: object): value is KeyframeReverseKeyframesRequest {
     return true;

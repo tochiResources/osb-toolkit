@@ -33,8 +33,9 @@ export interface SqliteMigrateResult {
     toVersion: number;
 }
 
+
 /**
- * Check if a given object implements the SqliteMigrateResult interface.
+ * Type guard that checks whether `value` matches `SqliteMigrateResult`.
  */
 export function instanceOfSqliteMigrateResult(value: object): value is SqliteMigrateResult {
     if (!('applied' in value) || value['applied'] === undefined) return false;

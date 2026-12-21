@@ -57,8 +57,9 @@ export interface ColorScaleRequest {
 
 
 
+
 /**
- * Check if a given object implements the ColorScaleRequest interface.
+ * Type guard that checks whether `value` matches `ColorScaleRequest`.
  */
 export function instanceOfColorScaleRequest(value: object): value is ColorScaleRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

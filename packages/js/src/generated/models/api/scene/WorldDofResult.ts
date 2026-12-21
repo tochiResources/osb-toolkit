@@ -29,8 +29,9 @@ export interface WorldDofResult {
     opacity: number;
 }
 
+
 /**
- * Check if a given object implements the WorldDofResult interface.
+ * Type guard that checks whether `value` matches `WorldDofResult`.
  */
 export function instanceOfWorldDofResult(value: object): value is WorldDofResult {
     if (!('blurPx' in value) || value['blurPx'] === undefined) return false;

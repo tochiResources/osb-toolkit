@@ -29,8 +29,9 @@ export interface GroupAddIndexRequest {
     layer: number;
 }
 
+
 /**
- * Check if a given object implements the GroupAddIndexRequest interface.
+ * Type guard that checks whether `value` matches `GroupAddIndexRequest`.
  */
 export function instanceOfGroupAddIndexRequest(value: object): value is GroupAddIndexRequest {
     if (!('index' in value) || value['index'] === undefined) return false;

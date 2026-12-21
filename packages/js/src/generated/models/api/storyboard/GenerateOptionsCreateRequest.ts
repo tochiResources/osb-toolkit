@@ -200,8 +200,9 @@ export interface GenerateOptionsCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the GenerateOptionsCreateRequest interface.
+ * Type guard that checks whether `value` matches `GenerateOptionsCreateRequest`.
  */
 export function instanceOfGenerateOptionsCreateRequest(value: object): value is GenerateOptionsCreateRequest {
     return true;

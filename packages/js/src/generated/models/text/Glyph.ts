@@ -45,8 +45,9 @@ export interface Glyph {
     width?: number;
 }
 
+
 /**
- * Check if a given object implements the Glyph interface.
+ * Type guard that checks whether `value` matches `Glyph`.
  */
 export function instanceOfGlyph(value: object): value is Glyph {
     if (!('sprite' in value) || value['sprite'] === undefined) return false;

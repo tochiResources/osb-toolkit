@@ -54,7 +54,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Toggle additive blending on to the 3d node.
      */
-    async additive(time: number): Promise<void>;
+    additive(time: number): void;
     /**
      * Toggle additive blending on to the 3d node.
      *
@@ -63,7 +63,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Toggle additive blending on to the 3d node.
      */
-    async additive(startTime: number, endTime: number): Promise<void>;
+    additive(startTime: number, endTime: number): void;
     /**
      * Toggle additive blending on to the 3d node.
      *
@@ -71,7 +71,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Toggle additive blending on to the 3d node.
      */
-    async additive(options: Node3dToggleCommandOptions): Promise<void>;
+    additive(options: Node3dToggleCommandOptions): void;
     /**
      * Toggle additive blending on to the 3d node.
      *
@@ -79,7 +79,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Toggle additive blending on to the 3d node.
      */
-    async additive(...args: unknown[]): Promise<void> {
+    additive(...args: unknown[]): void {
         const options: Node3dToggleCommandOptions =
             args.length === 1 && isNode3dToggleCommandOptions(args[0])
             ? args[0]
@@ -90,7 +90,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`additive: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).additive({ ...options, object: this.value } as Parameters<Node3dAPI['additive']>[0]);
+        new Node3dAPI(this.configuration).additive({ ...options, object: this.value } as Parameters<Node3dAPI['additive']>[0]);
     }
 
     /**
@@ -100,7 +100,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
      */
-    async additiveEasingAt(time: number): Promise<number>;
+    additiveEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
      *
@@ -108,7 +108,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
      */
-    async additiveEasingAt(options: Object3dTimeOptions): Promise<number>;
+    additiveEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
      *
@@ -116,7 +116,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
      */
-    async additiveEasingAt(...args: unknown[]): Promise<number> {
+    additiveEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -125,7 +125,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`additiveEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).additiveEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['additiveEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).additiveEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['additiveEasingAt']>[0]).value;
     }
 
     /**
@@ -136,7 +136,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an anchor command to the 3d node.
      */
-    async anchor(time: number, anchor: Vector3): Promise<void>;
+    anchor(time: number, anchor: Vector3): void;
     /**
      * Append an anchor command to the 3d node.
      *
@@ -147,7 +147,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an anchor command to the 3d node.
      */
-    async anchor(startTime: number, endTime: number, startAnchor: Vector3, endAnchor: Vector3): Promise<void>;
+    anchor(startTime: number, endTime: number, startAnchor: Vector3, endAnchor: Vector3): void;
     /**
      * Append an anchor command to the 3d node.
      *
@@ -159,7 +159,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an anchor command to the 3d node.
      */
-    async anchor(easing: CommandEasing, startTime: number, endTime: number, startAnchor: Vector3, endAnchor: Vector3): Promise<void>;
+    anchor(easing: CommandEasing, startTime: number, endTime: number, startAnchor: Vector3, endAnchor: Vector3): void;
     /**
      * Append an anchor command to the 3d node.
      *
@@ -167,7 +167,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an anchor command to the 3d node.
      */
-    async anchor(options: Node3dVectorCommandOptions): Promise<void>;
+    anchor(options: Node3dVectorCommandOptions): void;
     /**
      * Append an anchor command to the 3d node.
      *
@@ -175,7 +175,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an anchor command to the 3d node.
      */
-    async anchor(...args: unknown[]): Promise<void> {
+    anchor(...args: unknown[]): void {
         const options: Node3dVectorCommandOptions =
             args.length === 1 && isNode3dVectorCommandOptions(args[0])
             ? args[0]
@@ -188,7 +188,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchor: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).anchor({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchor']>[0]), object: this.value } as Parameters<Node3dAPI['anchor']>[0]);
+        new Node3dAPI(this.configuration).anchor({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchor']>[0]), object: this.value } as Parameters<Node3dAPI['anchor']>[0]);
     }
 
     /**
@@ -198,7 +198,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
      */
-    async anchorEasingAt(time: number): Promise<number>;
+    anchorEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
      *
@@ -206,7 +206,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
      */
-    async anchorEasingAt(options: Object3dTimeOptions): Promise<number>;
+    anchorEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
      *
@@ -214,7 +214,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
      */
-    async anchorEasingAt(...args: unknown[]): Promise<number> {
+    anchorEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -223,7 +223,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).anchorEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).anchorEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorEasingAt']>[0]).value;
     }
 
     /**
@@ -234,7 +234,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis anchor command to the 3d node.
      */
-    async anchorX(time: number, anchorX: number): Promise<void>;
+    anchorX(time: number, anchorX: number): void;
     /**
      * Append an X-axis anchor command to the 3d node.
      *
@@ -245,7 +245,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis anchor command to the 3d node.
      */
-    async anchorX(startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): Promise<void>;
+    anchorX(startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): void;
     /**
      * Append an X-axis anchor command to the 3d node.
      *
@@ -257,7 +257,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis anchor command to the 3d node.
      */
-    async anchorX(easing: CommandEasing, startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): Promise<void>;
+    anchorX(easing: CommandEasing, startTime: number, endTime: number, startAnchorX: number, endAnchorX: number): void;
     /**
      * Append an X-axis anchor command to the 3d node.
      *
@@ -265,7 +265,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis anchor command to the 3d node.
      */
-    async anchorX(options: Node3dScalarCommandOptions): Promise<void>;
+    anchorX(options: Node3dScalarCommandOptions): void;
     /**
      * Append an X-axis anchor command to the 3d node.
      *
@@ -273,7 +273,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis anchor command to the 3d node.
      */
-    async anchorX(...args: unknown[]): Promise<void> {
+    anchorX(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -286,7 +286,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorX: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).anchorX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorX']>[0]), object: this.value } as Parameters<Node3dAPI['anchorX']>[0]);
+        new Node3dAPI(this.configuration).anchorX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorX']>[0]), object: this.value } as Parameters<Node3dAPI['anchorX']>[0]);
     }
 
     /**
@@ -296,7 +296,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
      */
-    async anchorXEasingAt(time: number): Promise<number>;
+    anchorXEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
      *
@@ -304,7 +304,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
      */
-    async anchorXEasingAt(options: Object3dTimeOptions): Promise<number>;
+    anchorXEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
      *
@@ -312,7 +312,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
      */
-    async anchorXEasingAt(...args: unknown[]): Promise<number> {
+    anchorXEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -321,7 +321,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorXEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).anchorXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorXEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).anchorXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorXEasingAt']>[0]).value;
     }
 
     /**
@@ -332,7 +332,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis anchor command to the 3d node.
      */
-    async anchorY(time: number, anchorY: number): Promise<void>;
+    anchorY(time: number, anchorY: number): void;
     /**
      * Append a Y-axis anchor command to the 3d node.
      *
@@ -343,7 +343,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis anchor command to the 3d node.
      */
-    async anchorY(startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): Promise<void>;
+    anchorY(startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): void;
     /**
      * Append a Y-axis anchor command to the 3d node.
      *
@@ -355,7 +355,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis anchor command to the 3d node.
      */
-    async anchorY(easing: CommandEasing, startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): Promise<void>;
+    anchorY(easing: CommandEasing, startTime: number, endTime: number, startAnchorY: number, endAnchorY: number): void;
     /**
      * Append a Y-axis anchor command to the 3d node.
      *
@@ -363,7 +363,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis anchor command to the 3d node.
      */
-    async anchorY(options: Node3dScalarCommandOptions): Promise<void>;
+    anchorY(options: Node3dScalarCommandOptions): void;
     /**
      * Append a Y-axis anchor command to the 3d node.
      *
@@ -371,7 +371,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis anchor command to the 3d node.
      */
-    async anchorY(...args: unknown[]): Promise<void> {
+    anchorY(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -384,7 +384,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorY: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).anchorY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorY']>[0]), object: this.value } as Parameters<Node3dAPI['anchorY']>[0]);
+        new Node3dAPI(this.configuration).anchorY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorY']>[0]), object: this.value } as Parameters<Node3dAPI['anchorY']>[0]);
     }
 
     /**
@@ -394,7 +394,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
      */
-    async anchorYEasingAt(time: number): Promise<number>;
+    anchorYEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
      *
@@ -402,7 +402,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
      */
-    async anchorYEasingAt(options: Object3dTimeOptions): Promise<number>;
+    anchorYEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
      *
@@ -410,7 +410,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
      */
-    async anchorYEasingAt(...args: unknown[]): Promise<number> {
+    anchorYEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -419,7 +419,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorYEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).anchorYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorYEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).anchorYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorYEasingAt']>[0]).value;
     }
 
     /**
@@ -430,7 +430,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis anchor command to the 3d node.
      */
-    async anchorZ(time: number, anchorZ: number): Promise<void>;
+    anchorZ(time: number, anchorZ: number): void;
     /**
      * Append a Z-axis anchor command to the 3d node.
      *
@@ -441,7 +441,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis anchor command to the 3d node.
      */
-    async anchorZ(startTime: number, endTime: number, startAnchorZ: number, endAnchorZ: number): Promise<void>;
+    anchorZ(startTime: number, endTime: number, startAnchorZ: number, endAnchorZ: number): void;
     /**
      * Append a Z-axis anchor command to the 3d node.
      *
@@ -453,7 +453,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis anchor command to the 3d node.
      */
-    async anchorZ(easing: CommandEasing, startTime: number, endTime: number, startAnchorZ: number, endAnchorZ: number): Promise<void>;
+    anchorZ(easing: CommandEasing, startTime: number, endTime: number, startAnchorZ: number, endAnchorZ: number): void;
     /**
      * Append a Z-axis anchor command to the 3d node.
      *
@@ -461,7 +461,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis anchor command to the 3d node.
      */
-    async anchorZ(options: Node3dScalarCommandOptions): Promise<void>;
+    anchorZ(options: Node3dScalarCommandOptions): void;
     /**
      * Append a Z-axis anchor command to the 3d node.
      *
@@ -469,7 +469,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis anchor command to the 3d node.
      */
-    async anchorZ(...args: unknown[]): Promise<void> {
+    anchorZ(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -482,7 +482,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorZ: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).anchorZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorZ']>[0]), object: this.value } as Parameters<Node3dAPI['anchorZ']>[0]);
+        new Node3dAPI(this.configuration).anchorZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['anchorZ']>[0]), object: this.value } as Parameters<Node3dAPI['anchorZ']>[0]);
     }
 
     /**
@@ -492,7 +492,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
      */
-    async anchorZEasingAt(time: number): Promise<number>;
+    anchorZEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
      *
@@ -500,7 +500,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
      */
-    async anchorZEasingAt(options: Object3dTimeOptions): Promise<number>;
+    anchorZEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
      *
@@ -508,7 +508,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
      */
-    async anchorZEasingAt(...args: unknown[]): Promise<number> {
+    anchorZEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -517,7 +517,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`anchorZEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).anchorZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorZEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).anchorZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['anchorZEasingAt']>[0]).value;
     }
 
     /**
@@ -525,7 +525,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Remove all commands from the 3d node.
      */
-    async clearAllCommands(): Promise<boolean>;
+    clearAllCommands(): boolean;
     /**
      * Remove all commands from the 3d node.
      *
@@ -533,7 +533,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Remove all commands from the 3d node.
      */
-    async clearAllCommands(cleanCut: boolean | null): Promise<boolean>;
+    clearAllCommands(cleanCut: boolean | null): boolean;
     /**
      * Remove all commands from the 3d node.
      *
@@ -542,7 +542,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Remove all commands from the 3d node.
      */
-    async clearAllCommands(cleanCut: boolean | null, options?: Omit<Node3dClearOptions, 'cleanCut'>): Promise<boolean>;
+    clearAllCommands(cleanCut: boolean | null, options?: Omit<Node3dClearOptions, 'cleanCut'>): boolean;
     /**
      * Remove all commands from the 3d node.
      *
@@ -550,7 +550,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Remove all commands from the 3d node.
      */
-    async clearAllCommands(options: Node3dClearOptions): Promise<boolean>;
+    clearAllCommands(options: Node3dClearOptions): boolean;
     /**
      * Remove all commands from the 3d node.
      *
@@ -558,7 +558,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Remove all commands from the 3d node.
      */
-    async clearAllCommands(...args: unknown[]): Promise<boolean> {
+    clearAllCommands(...args: unknown[]): boolean {
         const options: Node3dClearOptions =
             args.length === 1 && isNode3dClearOptions(args[0])
             ? args[0]
@@ -571,7 +571,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`clearAllCommands: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).clearAllCommands({ ...options, object: this.value } as Parameters<Node3dAPI['clearAllCommands']>[0])).value;
+        return new Node3dAPI(this.configuration).clearAllCommands({ ...options, object: this.value } as Parameters<Node3dAPI['clearAllCommands']>[0]).value;
     }
 
     /**
@@ -579,7 +579,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Clear matching commands from the 3d node.
      */
-    async clearCommands(): Promise<boolean>;
+    clearCommands(): boolean;
     /**
      * Clear matching commands from the 3d node.
      *
@@ -587,7 +587,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Clear matching commands from the 3d node.
      */
-    async clearCommands(cleanCut: boolean | null): Promise<boolean>;
+    clearCommands(cleanCut: boolean | null): boolean;
     /**
      * Clear matching commands from the 3d node.
      *
@@ -596,7 +596,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Clear matching commands from the 3d node.
      */
-    async clearCommands(cleanCut: boolean | null, options?: Omit<Node3dClearOptions, 'cleanCut'>): Promise<boolean>;
+    clearCommands(cleanCut: boolean | null, options?: Omit<Node3dClearOptions, 'cleanCut'>): boolean;
     /**
      * Clear matching commands from the 3d node.
      *
@@ -604,7 +604,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Clear matching commands from the 3d node.
      */
-    async clearCommands(options: Node3dClearOptions): Promise<boolean>;
+    clearCommands(options: Node3dClearOptions): boolean;
     /**
      * Clear matching commands from the 3d node.
      *
@@ -612,7 +612,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Clear matching commands from the 3d node.
      */
-    async clearCommands(...args: unknown[]): Promise<boolean> {
+    clearCommands(...args: unknown[]): boolean {
         const options: Node3dClearOptions =
             args.length === 1 && isNode3dClearOptions(args[0])
             ? args[0]
@@ -625,7 +625,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`clearCommands: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).clearCommands({ ...options, object: this.value } as Parameters<Node3dAPI['clearCommands']>[0])).value;
+        return new Node3dAPI(this.configuration).clearCommands({ ...options, object: this.value } as Parameters<Node3dAPI['clearCommands']>[0]).value;
     }
 
     /**
@@ -637,7 +637,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a transform command to the 3d node.
      */
-    async command(kind: StoryboardCommandKind, time: number, value: CommandValue | null): Promise<void>;
+    command(kind: StoryboardCommandKind, time: number, value: CommandValue | null): void;
     /**
      * Append a transform command to the 3d node.
      *
@@ -649,7 +649,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a transform command to the 3d node.
      */
-    async command(kind: StoryboardCommandKind, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): Promise<void>;
+    command(kind: StoryboardCommandKind, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): void;
     /**
      * Append a transform command to the 3d node.
      *
@@ -662,7 +662,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a transform command to the 3d node.
      */
-    async command(kind: StoryboardCommandKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): Promise<void>;
+    command(kind: StoryboardCommandKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): void;
     /**
      * Append a transform command to the 3d node.
      *
@@ -676,7 +676,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a transform command to the 3d node.
      */
-    async command(kind: StoryboardCommandKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null, options?: Omit<Node3dCommandOptions, 'kind' | 'easing' | 'startTime' | 'endTime' | 'start' | 'end'>): Promise<void>;
+    command(kind: StoryboardCommandKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null, options?: Omit<Node3dCommandOptions, 'kind' | 'easing' | 'startTime' | 'endTime' | 'start' | 'end'>): void;
     /**
      * Append a transform command to the 3d node.
      *
@@ -684,7 +684,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a transform command to the 3d node.
      */
-    async command(options: Node3dCommandOptions): Promise<void>;
+    command(options: Node3dCommandOptions): void;
     /**
      * Append a transform command to the 3d node.
      *
@@ -692,7 +692,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a transform command to the 3d node.
      */
-    async command(...args: unknown[]): Promise<void> {
+    command(...args: unknown[]): void {
         const options: Node3dCommandOptions =
             args.length === 1 && isNode3dCommandOptions(args[0])
             ? args[0]
@@ -707,7 +707,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`command: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).command({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['command']>[0]), object: this.value } as Parameters<Node3dAPI['command']>[0]);
+        new Node3dAPI(this.configuration).command({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['command']>[0]), object: this.value } as Parameters<Node3dAPI['command']>[0]);
     }
 
     /**
@@ -715,7 +715,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Return command statistics for the 3d node.
      */
-    async commandStats(): Promise<SpriteCommandStats> {
+    commandStats(): SpriteCommandStats {
         return new Node3dAPI(this.configuration).commandStats({ object: this.value } as Parameters<Node3dAPI['commandStats']>[0]);
     }
 
@@ -724,7 +724,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Return the 3d node's commands, loops and triggers.
      */
-    async commands(): Promise<SpriteCommandsResult> {
+    commands(): SpriteCommandsResult {
         return new Node3dAPI(this.configuration).commands({ object: this.value } as Parameters<Node3dAPI['commands']>[0]);
     }
 
@@ -733,7 +733,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
-    async configure(options: Node3dConfigureOptions): Promise<Node3dInfo> {
+    configure(options: Node3dConfigureOptions): Node3dInfo {
         return new Node3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Node3dAPI['configure']>[0]);
     }
 
@@ -744,7 +744,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's dimensions at a time.
      */
-    async dimensionsAt(time: number): Promise<Vector3>;
+    dimensionsAt(time: number): Vector3;
     /**
      * Sample the 3d node's dimensions at a time.
      *
@@ -752,7 +752,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's dimensions at a time.
      */
-    async dimensionsAt(options: Object3dTimeOptions): Promise<Vector3>;
+    dimensionsAt(options: Object3dTimeOptions): Vector3;
     /**
      * Sample the 3d node's dimensions at a time.
      *
@@ -760,7 +760,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's dimensions at a time.
      */
-    async dimensionsAt(...args: unknown[]): Promise<Vector3> {
+    dimensionsAt(...args: unknown[]): Vector3 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -769,7 +769,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`dimensionsAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).dimensionsAt({ ...options, object: this.value } as Parameters<Node3dAPI['dimensionsAt']>[0])).value;
+        return new Node3dAPI(this.configuration).dimensionsAt({ ...options, object: this.value } as Parameters<Node3dAPI['dimensionsAt']>[0]).value;
     }
 
     /**
@@ -777,8 +777,8 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Close the most recent loop or trigger command group on the 3d node.
      */
-    async endGroup(): Promise<void> {
-        await new Node3dAPI(this.configuration).endGroup({ object: this.value } as Parameters<Node3dAPI['endGroup']>[0]);
+    endGroup(): void {
+        new Node3dAPI(this.configuration).endGroup({ object: this.value } as Parameters<Node3dAPI['endGroup']>[0]);
     }
 
     /**
@@ -788,7 +788,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Toggle horizontal flipping on to the 3d node.
      */
-    async flipH(time: number): Promise<void>;
+    flipH(time: number): void;
     /**
      * Toggle horizontal flipping on to the 3d node.
      *
@@ -797,7 +797,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Toggle horizontal flipping on to the 3d node.
      */
-    async flipH(startTime: number, endTime: number): Promise<void>;
+    flipH(startTime: number, endTime: number): void;
     /**
      * Toggle horizontal flipping on to the 3d node.
      *
@@ -805,7 +805,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Toggle horizontal flipping on to the 3d node.
      */
-    async flipH(options: Node3dToggleCommandOptions): Promise<void>;
+    flipH(options: Node3dToggleCommandOptions): void;
     /**
      * Toggle horizontal flipping on to the 3d node.
      *
@@ -813,7 +813,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Toggle horizontal flipping on to the 3d node.
      */
-    async flipH(...args: unknown[]): Promise<void> {
+    flipH(...args: unknown[]): void {
         const options: Node3dToggleCommandOptions =
             args.length === 1 && isNode3dToggleCommandOptions(args[0])
             ? args[0]
@@ -824,7 +824,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`flipH: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).flipH({ ...options, object: this.value } as Parameters<Node3dAPI['flipH']>[0]);
+        new Node3dAPI(this.configuration).flipH({ ...options, object: this.value } as Parameters<Node3dAPI['flipH']>[0]);
     }
 
     /**
@@ -834,7 +834,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
      */
-    async flipHEasingAt(time: number): Promise<number>;
+    flipHEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
      *
@@ -842,7 +842,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
      */
-    async flipHEasingAt(options: Object3dTimeOptions): Promise<number>;
+    flipHEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
      *
@@ -850,7 +850,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
      */
-    async flipHEasingAt(...args: unknown[]): Promise<number> {
+    flipHEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -859,7 +859,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`flipHEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).flipHEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['flipHEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).flipHEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['flipHEasingAt']>[0]).value;
     }
 
     /**
@@ -869,7 +869,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Toggle vertical flipping on to the 3d node.
      */
-    async flipV(time: number): Promise<void>;
+    flipV(time: number): void;
     /**
      * Toggle vertical flipping on to the 3d node.
      *
@@ -878,7 +878,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Toggle vertical flipping on to the 3d node.
      */
-    async flipV(startTime: number, endTime: number): Promise<void>;
+    flipV(startTime: number, endTime: number): void;
     /**
      * Toggle vertical flipping on to the 3d node.
      *
@@ -886,7 +886,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Toggle vertical flipping on to the 3d node.
      */
-    async flipV(options: Node3dToggleCommandOptions): Promise<void>;
+    flipV(options: Node3dToggleCommandOptions): void;
     /**
      * Toggle vertical flipping on to the 3d node.
      *
@@ -894,7 +894,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Toggle vertical flipping on to the 3d node.
      */
-    async flipV(...args: unknown[]): Promise<void> {
+    flipV(...args: unknown[]): void {
         const options: Node3dToggleCommandOptions =
             args.length === 1 && isNode3dToggleCommandOptions(args[0])
             ? args[0]
@@ -905,7 +905,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`flipV: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).flipV({ ...options, object: this.value } as Parameters<Node3dAPI['flipV']>[0]);
+        new Node3dAPI(this.configuration).flipV({ ...options, object: this.value } as Parameters<Node3dAPI['flipV']>[0]);
     }
 
     /**
@@ -915,7 +915,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
      */
-    async flipVEasingAt(time: number): Promise<number>;
+    flipVEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
      *
@@ -923,7 +923,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
      */
-    async flipVEasingAt(options: Object3dTimeOptions): Promise<number>;
+    flipVEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
      *
@@ -931,7 +931,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
      */
-    async flipVEasingAt(...args: unknown[]): Promise<number> {
+    flipVEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -940,7 +940,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`flipVEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).flipVEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['flipVEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).flipVEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['flipVEasingAt']>[0]).value;
     }
 
     /**
@@ -951,7 +951,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Check whether the 3d node's sampled bounds intersect the screen.
      */
-    async inScreenBounds(time: number, size: Vector3): Promise<boolean>;
+    inScreenBounds(time: number, size: Vector3): boolean;
     /**
      * Check whether the 3d node's sampled bounds intersect the screen.
      *
@@ -961,7 +961,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Check whether the 3d node's sampled bounds intersect the screen.
      */
-    async inScreenBounds(time: number, size: Vector3, options?: Omit<Node3dBoundsOptions, 'time' | 'size'>): Promise<boolean>;
+    inScreenBounds(time: number, size: Vector3, options?: Omit<Node3dBoundsOptions, 'time' | 'size'>): boolean;
     /**
      * Check whether the 3d node's sampled bounds intersect the screen.
      *
@@ -969,7 +969,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Check whether the 3d node's sampled bounds intersect the screen.
      */
-    async inScreenBounds(options: Node3dBoundsOptions): Promise<boolean>;
+    inScreenBounds(options: Node3dBoundsOptions): boolean;
     /**
      * Check whether the 3d node's sampled bounds intersect the screen.
      *
@@ -977,7 +977,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Check whether the 3d node's sampled bounds intersect the screen.
      */
-    async inScreenBounds(...args: unknown[]): Promise<boolean> {
+    inScreenBounds(...args: unknown[]): boolean {
         const options: Node3dBoundsOptions =
             args.length === 1 && isNode3dBoundsOptions(args[0])
             ? args[0]
@@ -988,7 +988,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`inScreenBounds: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).inScreenBounds({ ...options, object: this.value } as Parameters<Node3dAPI['inScreenBounds']>[0])).value;
+        return new Node3dAPI(this.configuration).inScreenBounds({ ...options, object: this.value } as Parameters<Node3dAPI['inScreenBounds']>[0]).value;
     }
 
     /**
@@ -996,7 +996,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Return the 3d node's identity, hierarchy and transform information.
      */
-    async info(): Promise<Node3dInfo> {
+    info(): Node3dInfo {
         return new Node3dAPI(this.configuration).info({ object: this.value } as Parameters<Node3dAPI['info']>[0]);
     }
 
@@ -1008,7 +1008,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a move command to the 3d node.
      */
-    async move(time: number, position: Vector3): Promise<void>;
+    move(time: number, position: Vector3): void;
     /**
      * Append a move command to the 3d node.
      *
@@ -1019,7 +1019,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a move command to the 3d node.
      */
-    async move(startTime: number, endTime: number, startPosition: Vector3, endPosition: Vector3): Promise<void>;
+    move(startTime: number, endTime: number, startPosition: Vector3, endPosition: Vector3): void;
     /**
      * Append a move command to the 3d node.
      *
@@ -1031,7 +1031,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a move command to the 3d node.
      */
-    async move(easing: CommandEasing, startTime: number, endTime: number, startPosition: Vector3, endPosition: Vector3): Promise<void>;
+    move(easing: CommandEasing, startTime: number, endTime: number, startPosition: Vector3, endPosition: Vector3): void;
     /**
      * Append a move command to the 3d node.
      *
@@ -1039,7 +1039,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a move command to the 3d node.
      */
-    async move(options: Node3dVectorCommandOptions): Promise<void>;
+    move(options: Node3dVectorCommandOptions): void;
     /**
      * Append a move command to the 3d node.
      *
@@ -1047,7 +1047,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a move command to the 3d node.
      */
-    async move(...args: unknown[]): Promise<void> {
+    move(...args: unknown[]): void {
         const options: Node3dVectorCommandOptions =
             args.length === 1 && isNode3dVectorCommandOptions(args[0])
             ? args[0]
@@ -1060,7 +1060,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`move: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).move({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['move']>[0]), object: this.value } as Parameters<Node3dAPI['move']>[0]);
+        new Node3dAPI(this.configuration).move({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['move']>[0]), object: this.value } as Parameters<Node3dAPI['move']>[0]);
     }
 
     /**
@@ -1070,7 +1070,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
      */
-    async moveEasingAt(time: number): Promise<number>;
+    moveEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
      *
@@ -1078,7 +1078,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
      */
-    async moveEasingAt(options: Object3dTimeOptions): Promise<number>;
+    moveEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
      *
@@ -1086,7 +1086,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
      */
-    async moveEasingAt(...args: unknown[]): Promise<number> {
+    moveEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1095,7 +1095,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).moveEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).moveEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveEasingAt']>[0]).value;
     }
 
     /**
@@ -1106,7 +1106,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a horizontal move command to the 3d node.
      */
-    async moveX(time: number, x: number): Promise<void>;
+    moveX(time: number, x: number): void;
     /**
      * Append a horizontal move command to the 3d node.
      *
@@ -1117,7 +1117,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a horizontal move command to the 3d node.
      */
-    async moveX(startTime: number, endTime: number, startX: number, endX: number): Promise<void>;
+    moveX(startTime: number, endTime: number, startX: number, endX: number): void;
     /**
      * Append a horizontal move command to the 3d node.
      *
@@ -1129,7 +1129,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a horizontal move command to the 3d node.
      */
-    async moveX(easing: CommandEasing, startTime: number, endTime: number, startX: number, endX: number): Promise<void>;
+    moveX(easing: CommandEasing, startTime: number, endTime: number, startX: number, endX: number): void;
     /**
      * Append a horizontal move command to the 3d node.
      *
@@ -1137,7 +1137,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a horizontal move command to the 3d node.
      */
-    async moveX(options: Node3dScalarCommandOptions): Promise<void>;
+    moveX(options: Node3dScalarCommandOptions): void;
     /**
      * Append a horizontal move command to the 3d node.
      *
@@ -1145,7 +1145,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a horizontal move command to the 3d node.
      */
-    async moveX(...args: unknown[]): Promise<void> {
+    moveX(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -1158,7 +1158,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveX: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).moveX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveX']>[0]), object: this.value } as Parameters<Node3dAPI['moveX']>[0]);
+        new Node3dAPI(this.configuration).moveX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveX']>[0]), object: this.value } as Parameters<Node3dAPI['moveX']>[0]);
     }
 
     /**
@@ -1168,7 +1168,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
      */
-    async moveXEasingAt(time: number): Promise<number>;
+    moveXEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
      *
@@ -1176,7 +1176,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
      */
-    async moveXEasingAt(options: Object3dTimeOptions): Promise<number>;
+    moveXEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
      *
@@ -1184,7 +1184,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
      */
-    async moveXEasingAt(...args: unknown[]): Promise<number> {
+    moveXEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1193,7 +1193,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveXEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).moveXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveXEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).moveXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveXEasingAt']>[0]).value;
     }
 
     /**
@@ -1204,7 +1204,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a vertical move command to the 3d node.
      */
-    async moveY(time: number, y: number): Promise<void>;
+    moveY(time: number, y: number): void;
     /**
      * Append a vertical move command to the 3d node.
      *
@@ -1215,7 +1215,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a vertical move command to the 3d node.
      */
-    async moveY(startTime: number, endTime: number, startY: number, endY: number): Promise<void>;
+    moveY(startTime: number, endTime: number, startY: number, endY: number): void;
     /**
      * Append a vertical move command to the 3d node.
      *
@@ -1227,7 +1227,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a vertical move command to the 3d node.
      */
-    async moveY(easing: CommandEasing, startTime: number, endTime: number, startY: number, endY: number): Promise<void>;
+    moveY(easing: CommandEasing, startTime: number, endTime: number, startY: number, endY: number): void;
     /**
      * Append a vertical move command to the 3d node.
      *
@@ -1235,7 +1235,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a vertical move command to the 3d node.
      */
-    async moveY(options: Node3dScalarCommandOptions): Promise<void>;
+    moveY(options: Node3dScalarCommandOptions): void;
     /**
      * Append a vertical move command to the 3d node.
      *
@@ -1243,7 +1243,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a vertical move command to the 3d node.
      */
-    async moveY(...args: unknown[]): Promise<void> {
+    moveY(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -1256,7 +1256,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveY: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).moveY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveY']>[0]), object: this.value } as Parameters<Node3dAPI['moveY']>[0]);
+        new Node3dAPI(this.configuration).moveY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveY']>[0]), object: this.value } as Parameters<Node3dAPI['moveY']>[0]);
     }
 
     /**
@@ -1266,7 +1266,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
      */
-    async moveYEasingAt(time: number): Promise<number>;
+    moveYEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
      *
@@ -1274,7 +1274,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
      */
-    async moveYEasingAt(options: Object3dTimeOptions): Promise<number>;
+    moveYEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
      *
@@ -1282,7 +1282,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
      */
-    async moveYEasingAt(...args: unknown[]): Promise<number> {
+    moveYEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1291,7 +1291,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveYEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).moveYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveYEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).moveYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveYEasingAt']>[0]).value;
     }
 
     /**
@@ -1302,7 +1302,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis move command to the 3d node.
      */
-    async moveZ(time: number, z: number): Promise<void>;
+    moveZ(time: number, z: number): void;
     /**
      * Append a Z-axis move command to the 3d node.
      *
@@ -1313,7 +1313,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis move command to the 3d node.
      */
-    async moveZ(startTime: number, endTime: number, startZ: number, endZ: number): Promise<void>;
+    moveZ(startTime: number, endTime: number, startZ: number, endZ: number): void;
     /**
      * Append a Z-axis move command to the 3d node.
      *
@@ -1325,7 +1325,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis move command to the 3d node.
      */
-    async moveZ(easing: CommandEasing, startTime: number, endTime: number, startZ: number, endZ: number): Promise<void>;
+    moveZ(easing: CommandEasing, startTime: number, endTime: number, startZ: number, endZ: number): void;
     /**
      * Append a Z-axis move command to the 3d node.
      *
@@ -1333,7 +1333,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis move command to the 3d node.
      */
-    async moveZ(options: Node3dScalarCommandOptions): Promise<void>;
+    moveZ(options: Node3dScalarCommandOptions): void;
     /**
      * Append a Z-axis move command to the 3d node.
      *
@@ -1341,7 +1341,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis move command to the 3d node.
      */
-    async moveZ(...args: unknown[]): Promise<void> {
+    moveZ(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -1354,7 +1354,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveZ: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).moveZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveZ']>[0]), object: this.value } as Parameters<Node3dAPI['moveZ']>[0]);
+        new Node3dAPI(this.configuration).moveZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['moveZ']>[0]), object: this.value } as Parameters<Node3dAPI['moveZ']>[0]);
     }
 
     /**
@@ -1364,7 +1364,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
      */
-    async moveZEasingAt(time: number): Promise<number>;
+    moveZEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
      *
@@ -1372,7 +1372,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
      */
-    async moveZEasingAt(options: Object3dTimeOptions): Promise<number>;
+    moveZEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
      *
@@ -1380,7 +1380,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
      */
-    async moveZEasingAt(...args: unknown[]): Promise<number> {
+    moveZEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1389,7 +1389,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`moveZEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).moveZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveZEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).moveZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['moveZEasingAt']>[0]).value;
     }
 
     /**
@@ -1400,7 +1400,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a quaternion orientation command to the 3d node.
      */
-    async orientation(time: number, orientation: Vector4): Promise<void>;
+    orientation(time: number, orientation: Vector4): void;
     /**
      * Append a quaternion orientation command to the 3d node.
      *
@@ -1411,7 +1411,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a quaternion orientation command to the 3d node.
      */
-    async orientation(startTime: number, endTime: number, startOrientation: Vector4, endOrientation: Vector4): Promise<void>;
+    orientation(startTime: number, endTime: number, startOrientation: Vector4, endOrientation: Vector4): void;
     /**
      * Append a quaternion orientation command to the 3d node.
      *
@@ -1423,7 +1423,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a quaternion orientation command to the 3d node.
      */
-    async orientation(easing: CommandEasing, startTime: number, endTime: number, startOrientation: Vector4, endOrientation: Vector4): Promise<void>;
+    orientation(easing: CommandEasing, startTime: number, endTime: number, startOrientation: Vector4, endOrientation: Vector4): void;
     /**
      * Append a quaternion orientation command to the 3d node.
      *
@@ -1436,7 +1436,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a quaternion orientation command to the 3d node.
      */
-    async orientation(easing: CommandEasing, startTime: number, endTime: number, startOrientation: Vector4, endOrientation: Vector4, options?: Omit<Node3dOrientationOptions, 'easing' | 'startTime' | 'endTime' | 'start' | 'end'>): Promise<void>;
+    orientation(easing: CommandEasing, startTime: number, endTime: number, startOrientation: Vector4, endOrientation: Vector4, options?: Omit<Node3dOrientationOptions, 'easing' | 'startTime' | 'endTime' | 'start' | 'end'>): void;
     /**
      * Append a quaternion orientation command to the 3d node.
      *
@@ -1444,7 +1444,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a quaternion orientation command to the 3d node.
      */
-    async orientation(options: Node3dOrientationOptions): Promise<void>;
+    orientation(options: Node3dOrientationOptions): void;
     /**
      * Append a quaternion orientation command to the 3d node.
      *
@@ -1452,7 +1452,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a quaternion orientation command to the 3d node.
      */
-    async orientation(...args: unknown[]): Promise<void> {
+    orientation(...args: unknown[]): void {
         const options: Node3dOrientationOptions =
             args.length === 1 && isNode3dOrientationOptions(args[0])
             ? args[0]
@@ -1467,7 +1467,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`orientation: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).orientation({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['orientation']>[0]), object: this.value } as Parameters<Node3dAPI['orientation']>[0]);
+        new Node3dAPI(this.configuration).orientation({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['orientation']>[0]), object: this.value } as Parameters<Node3dAPI['orientation']>[0]);
     }
 
     /**
@@ -1477,7 +1477,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's orientation quaternion at a time.
      */
-    async orientationAt(time: number): Promise<Vector4>;
+    orientationAt(time: number): Vector4;
     /**
      * Sample the 3d node's orientation quaternion at a time.
      *
@@ -1485,7 +1485,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's orientation quaternion at a time.
      */
-    async orientationAt(options: Object3dTimeOptions): Promise<Vector4>;
+    orientationAt(options: Object3dTimeOptions): Vector4;
     /**
      * Sample the 3d node's orientation quaternion at a time.
      *
@@ -1493,7 +1493,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's orientation quaternion at a time.
      */
-    async orientationAt(...args: unknown[]): Promise<Vector4> {
+    orientationAt(...args: unknown[]): Vector4 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1502,7 +1502,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`orientationAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).orientationAt({ ...options, object: this.value } as Parameters<Node3dAPI['orientationAt']>[0])).value;
+        return new Node3dAPI(this.configuration).orientationAt({ ...options, object: this.value } as Parameters<Node3dAPI['orientationAt']>[0]).value;
     }
 
     /**
@@ -1512,7 +1512,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
      */
-    async orientationEasingAt(time: number): Promise<number>;
+    orientationEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
      *
@@ -1520,7 +1520,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
      */
-    async orientationEasingAt(options: Object3dTimeOptions): Promise<number>;
+    orientationEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
      *
@@ -1528,7 +1528,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
      */
-    async orientationEasingAt(...args: unknown[]): Promise<number> {
+    orientationEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1537,7 +1537,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`orientationEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).orientationEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['orientationEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).orientationEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['orientationEasingAt']>[0]).value;
     }
 
     /**
@@ -1548,7 +1548,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a parameter command to the 3d node.
      */
-    async parameter(time: number, parameter: ParameterType | null): Promise<void>;
+    parameter(time: number, parameter: ParameterType | null): void;
     /**
      * Append a parameter command to the 3d node.
      *
@@ -1558,7 +1558,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a parameter command to the 3d node.
      */
-    async parameter(startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
+    parameter(startTime: number, endTime: number, parameter: ParameterType | null): void;
     /**
      * Append a parameter command to the 3d node.
      *
@@ -1569,7 +1569,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a parameter command to the 3d node.
      */
-    async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): Promise<void>;
+    parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType | null): void;
     /**
      * Append a parameter command to the 3d node.
      *
@@ -1577,7 +1577,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a parameter command to the 3d node.
      */
-    async parameter(options: Node3dParameterCommandOptions): Promise<void>;
+    parameter(options: Node3dParameterCommandOptions): void;
     /**
      * Append a parameter command to the 3d node.
      *
@@ -1585,7 +1585,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a parameter command to the 3d node.
      */
-    async parameter(...args: unknown[]): Promise<void> {
+    parameter(...args: unknown[]): void {
         const options: Node3dParameterCommandOptions =
             args.length === 1 && isNode3dParameterCommandOptions(args[0])
             ? args[0]
@@ -1598,7 +1598,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`parameter: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).parameter({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['parameter']>[0]), object: this.value } as Parameters<Node3dAPI['parameter']>[0]);
+        new Node3dAPI(this.configuration).parameter({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['parameter']>[0]), object: this.value } as Parameters<Node3dAPI['parameter']>[0]);
     }
 
     /**
@@ -1608,7 +1608,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
      */
-    async parameterEasingAt(time: number): Promise<number>;
+    parameterEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
      *
@@ -1616,7 +1616,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
      */
-    async parameterEasingAt(options: Object3dTimeOptions): Promise<number>;
+    parameterEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
      *
@@ -1624,7 +1624,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
      */
-    async parameterEasingAt(...args: unknown[]): Promise<number> {
+    parameterEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1633,7 +1633,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`parameterEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).parameterEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['parameterEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).parameterEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['parameterEasingAt']>[0]).value;
     }
 
     /**
@@ -1644,7 +1644,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a rotation command to the 3d node.
      */
-    async rotate(time: number, rotation: number): Promise<void>;
+    rotate(time: number, rotation: number): void;
     /**
      * Append a rotation command to the 3d node.
      *
@@ -1655,7 +1655,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a rotation command to the 3d node.
      */
-    async rotate(startTime: number, endTime: number, startRotation: number, endRotation: number): Promise<void>;
+    rotate(startTime: number, endTime: number, startRotation: number, endRotation: number): void;
     /**
      * Append a rotation command to the 3d node.
      *
@@ -1667,7 +1667,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a rotation command to the 3d node.
      */
-    async rotate(easing: CommandEasing, startTime: number, endTime: number, startRotation: number, endRotation: number): Promise<void>;
+    rotate(easing: CommandEasing, startTime: number, endTime: number, startRotation: number, endRotation: number): void;
     /**
      * Append a rotation command to the 3d node.
      *
@@ -1675,7 +1675,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a rotation command to the 3d node.
      */
-    async rotate(options: Node3dScalarCommandOptions): Promise<void>;
+    rotate(options: Node3dScalarCommandOptions): void;
     /**
      * Append a rotation command to the 3d node.
      *
@@ -1683,7 +1683,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a rotation command to the 3d node.
      */
-    async rotate(...args: unknown[]): Promise<void> {
+    rotate(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -1696,7 +1696,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotate: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).rotate({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotate']>[0]), object: this.value } as Parameters<Node3dAPI['rotate']>[0]);
+        new Node3dAPI(this.configuration).rotate({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotate']>[0]), object: this.value } as Parameters<Node3dAPI['rotate']>[0]);
     }
 
     /**
@@ -1706,7 +1706,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
      */
-    async rotateEasingAt(time: number): Promise<number>;
+    rotateEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
      *
@@ -1714,7 +1714,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
      */
-    async rotateEasingAt(options: Object3dTimeOptions): Promise<number>;
+    rotateEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
      *
@@ -1722,7 +1722,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
      */
-    async rotateEasingAt(...args: unknown[]): Promise<number> {
+    rotateEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1731,7 +1731,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).rotateEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).rotateEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateEasingAt']>[0]).value;
     }
 
     /**
@@ -1742,7 +1742,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis rotation command to the 3d node.
      */
-    async rotateX(time: number, rotationX: number): Promise<void>;
+    rotateX(time: number, rotationX: number): void;
     /**
      * Append an X-axis rotation command to the 3d node.
      *
@@ -1753,7 +1753,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis rotation command to the 3d node.
      */
-    async rotateX(startTime: number, endTime: number, startRotationX: number, endRotationX: number): Promise<void>;
+    rotateX(startTime: number, endTime: number, startRotationX: number, endRotationX: number): void;
     /**
      * Append an X-axis rotation command to the 3d node.
      *
@@ -1765,7 +1765,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis rotation command to the 3d node.
      */
-    async rotateX(easing: CommandEasing, startTime: number, endTime: number, startRotationX: number, endRotationX: number): Promise<void>;
+    rotateX(easing: CommandEasing, startTime: number, endTime: number, startRotationX: number, endRotationX: number): void;
     /**
      * Append an X-axis rotation command to the 3d node.
      *
@@ -1773,7 +1773,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis rotation command to the 3d node.
      */
-    async rotateX(options: Node3dScalarCommandOptions): Promise<void>;
+    rotateX(options: Node3dScalarCommandOptions): void;
     /**
      * Append an X-axis rotation command to the 3d node.
      *
@@ -1781,7 +1781,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis rotation command to the 3d node.
      */
-    async rotateX(...args: unknown[]): Promise<void> {
+    rotateX(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -1794,7 +1794,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateX: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).rotateX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateX']>[0]), object: this.value } as Parameters<Node3dAPI['rotateX']>[0]);
+        new Node3dAPI(this.configuration).rotateX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateX']>[0]), object: this.value } as Parameters<Node3dAPI['rotateX']>[0]);
     }
 
     /**
@@ -1804,7 +1804,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
      */
-    async rotateXEasingAt(time: number): Promise<number>;
+    rotateXEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
      *
@@ -1812,7 +1812,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
      */
-    async rotateXEasingAt(options: Object3dTimeOptions): Promise<number>;
+    rotateXEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
      *
@@ -1820,7 +1820,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
      */
-    async rotateXEasingAt(...args: unknown[]): Promise<number> {
+    rotateXEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1829,7 +1829,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateXEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).rotateXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateXEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).rotateXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateXEasingAt']>[0]).value;
     }
 
     /**
@@ -1840,7 +1840,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis rotation command to the 3d node.
      */
-    async rotateY(time: number, rotationY: number): Promise<void>;
+    rotateY(time: number, rotationY: number): void;
     /**
      * Append a Y-axis rotation command to the 3d node.
      *
@@ -1851,7 +1851,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis rotation command to the 3d node.
      */
-    async rotateY(startTime: number, endTime: number, startRotationY: number, endRotationY: number): Promise<void>;
+    rotateY(startTime: number, endTime: number, startRotationY: number, endRotationY: number): void;
     /**
      * Append a Y-axis rotation command to the 3d node.
      *
@@ -1863,7 +1863,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis rotation command to the 3d node.
      */
-    async rotateY(easing: CommandEasing, startTime: number, endTime: number, startRotationY: number, endRotationY: number): Promise<void>;
+    rotateY(easing: CommandEasing, startTime: number, endTime: number, startRotationY: number, endRotationY: number): void;
     /**
      * Append a Y-axis rotation command to the 3d node.
      *
@@ -1871,7 +1871,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis rotation command to the 3d node.
      */
-    async rotateY(options: Node3dScalarCommandOptions): Promise<void>;
+    rotateY(options: Node3dScalarCommandOptions): void;
     /**
      * Append a Y-axis rotation command to the 3d node.
      *
@@ -1879,7 +1879,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis rotation command to the 3d node.
      */
-    async rotateY(...args: unknown[]): Promise<void> {
+    rotateY(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -1892,7 +1892,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateY: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).rotateY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateY']>[0]), object: this.value } as Parameters<Node3dAPI['rotateY']>[0]);
+        new Node3dAPI(this.configuration).rotateY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateY']>[0]), object: this.value } as Parameters<Node3dAPI['rotateY']>[0]);
     }
 
     /**
@@ -1902,7 +1902,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
      */
-    async rotateYEasingAt(time: number): Promise<number>;
+    rotateYEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
      *
@@ -1910,7 +1910,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
      */
-    async rotateYEasingAt(options: Object3dTimeOptions): Promise<number>;
+    rotateYEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
      *
@@ -1918,7 +1918,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
      */
-    async rotateYEasingAt(...args: unknown[]): Promise<number> {
+    rotateYEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -1927,7 +1927,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateYEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).rotateYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateYEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).rotateYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateYEasingAt']>[0]).value;
     }
 
     /**
@@ -1938,7 +1938,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis rotation command to the 3d node.
      */
-    async rotateZ(time: number, rotationZ: number): Promise<void>;
+    rotateZ(time: number, rotationZ: number): void;
     /**
      * Append a Z-axis rotation command to the 3d node.
      *
@@ -1949,7 +1949,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis rotation command to the 3d node.
      */
-    async rotateZ(startTime: number, endTime: number, startRotationZ: number, endRotationZ: number): Promise<void>;
+    rotateZ(startTime: number, endTime: number, startRotationZ: number, endRotationZ: number): void;
     /**
      * Append a Z-axis rotation command to the 3d node.
      *
@@ -1961,7 +1961,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis rotation command to the 3d node.
      */
-    async rotateZ(easing: CommandEasing, startTime: number, endTime: number, startRotationZ: number, endRotationZ: number): Promise<void>;
+    rotateZ(easing: CommandEasing, startTime: number, endTime: number, startRotationZ: number, endRotationZ: number): void;
     /**
      * Append a Z-axis rotation command to the 3d node.
      *
@@ -1969,7 +1969,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis rotation command to the 3d node.
      */
-    async rotateZ(options: Node3dScalarCommandOptions): Promise<void>;
+    rotateZ(options: Node3dScalarCommandOptions): void;
     /**
      * Append a Z-axis rotation command to the 3d node.
      *
@@ -1977,7 +1977,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis rotation command to the 3d node.
      */
-    async rotateZ(...args: unknown[]): Promise<void> {
+    rotateZ(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -1990,7 +1990,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateZ: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).rotateZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateZ']>[0]), object: this.value } as Parameters<Node3dAPI['rotateZ']>[0]);
+        new Node3dAPI(this.configuration).rotateZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['rotateZ']>[0]), object: this.value } as Parameters<Node3dAPI['rotateZ']>[0]);
     }
 
     /**
@@ -2000,7 +2000,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
      */
-    async rotateZEasingAt(time: number): Promise<number>;
+    rotateZEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
      *
@@ -2008,7 +2008,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
      */
-    async rotateZEasingAt(options: Object3dTimeOptions): Promise<number>;
+    rotateZEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
      *
@@ -2016,7 +2016,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
      */
-    async rotateZEasingAt(...args: unknown[]): Promise<number> {
+    rotateZEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -2025,7 +2025,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`rotateZEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).rotateZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateZEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).rotateZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['rotateZEasingAt']>[0]).value;
     }
 
     /**
@@ -2036,7 +2036,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a uniform scale command to the 3d node.
      */
-    async scale(time: number, scale: number): Promise<void>;
+    scale(time: number, scale: number): void;
     /**
      * Append a uniform scale command to the 3d node.
      *
@@ -2047,7 +2047,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a uniform scale command to the 3d node.
      */
-    async scale(startTime: number, endTime: number, startScale: number, endScale: number): Promise<void>;
+    scale(startTime: number, endTime: number, startScale: number, endScale: number): void;
     /**
      * Append a uniform scale command to the 3d node.
      *
@@ -2059,7 +2059,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a uniform scale command to the 3d node.
      */
-    async scale(easing: CommandEasing, startTime: number, endTime: number, startScale: number, endScale: number): Promise<void>;
+    scale(easing: CommandEasing, startTime: number, endTime: number, startScale: number, endScale: number): void;
     /**
      * Append a uniform scale command to the 3d node.
      *
@@ -2067,7 +2067,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a uniform scale command to the 3d node.
      */
-    async scale(options: Node3dScalarCommandOptions): Promise<void>;
+    scale(options: Node3dScalarCommandOptions): void;
     /**
      * Append a uniform scale command to the 3d node.
      *
@@ -2075,7 +2075,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a uniform scale command to the 3d node.
      */
-    async scale(...args: unknown[]): Promise<void> {
+    scale(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -2088,7 +2088,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).scale({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scale']>[0]), object: this.value } as Parameters<Node3dAPI['scale']>[0]);
+        new Node3dAPI(this.configuration).scale({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scale']>[0]), object: this.value } as Parameters<Node3dAPI['scale']>[0]);
     }
 
     /**
@@ -2098,7 +2098,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
      */
-    async scaleEasingAt(time: number): Promise<number>;
+    scaleEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
      *
@@ -2106,7 +2106,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
      */
-    async scaleEasingAt(options: Object3dTimeOptions): Promise<number>;
+    scaleEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
      *
@@ -2114,7 +2114,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
      */
-    async scaleEasingAt(...args: unknown[]): Promise<number> {
+    scaleEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -2123,7 +2123,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).scaleEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).scaleEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleEasingAt']>[0]).value;
     }
 
     /**
@@ -2134,7 +2134,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a per-axis scale command to the 3d node.
      */
-    async scaleVec(time: number, scale: Vector3): Promise<void>;
+    scaleVec(time: number, scale: Vector3): void;
     /**
      * Append a per-axis scale command to the 3d node.
      *
@@ -2145,7 +2145,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a per-axis scale command to the 3d node.
      */
-    async scaleVec(startTime: number, endTime: number, startScale: Vector3, endScale: Vector3): Promise<void>;
+    scaleVec(startTime: number, endTime: number, startScale: Vector3, endScale: Vector3): void;
     /**
      * Append a per-axis scale command to the 3d node.
      *
@@ -2157,7 +2157,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a per-axis scale command to the 3d node.
      */
-    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, startScale: Vector3, endScale: Vector3): Promise<void>;
+    scaleVec(easing: CommandEasing, startTime: number, endTime: number, startScale: Vector3, endScale: Vector3): void;
     /**
      * Append a per-axis scale command to the 3d node.
      *
@@ -2165,7 +2165,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a per-axis scale command to the 3d node.
      */
-    async scaleVec(options: Node3dVectorCommandOptions): Promise<void>;
+    scaleVec(options: Node3dVectorCommandOptions): void;
     /**
      * Append a per-axis scale command to the 3d node.
      *
@@ -2173,7 +2173,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a per-axis scale command to the 3d node.
      */
-    async scaleVec(...args: unknown[]): Promise<void> {
+    scaleVec(...args: unknown[]): void {
         const options: Node3dVectorCommandOptions =
             args.length === 1 && isNode3dVectorCommandOptions(args[0])
             ? args[0]
@@ -2186,7 +2186,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleVec: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).scaleVec({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleVec']>[0]), object: this.value } as Parameters<Node3dAPI['scaleVec']>[0]);
+        new Node3dAPI(this.configuration).scaleVec({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleVec']>[0]), object: this.value } as Parameters<Node3dAPI['scaleVec']>[0]);
     }
 
     /**
@@ -2196,7 +2196,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
      */
-    async scaleVecEasingAt(time: number): Promise<number>;
+    scaleVecEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
      *
@@ -2204,7 +2204,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
      */
-    async scaleVecEasingAt(options: Object3dTimeOptions): Promise<number>;
+    scaleVecEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
      *
@@ -2212,7 +2212,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
      */
-    async scaleVecEasingAt(...args: unknown[]): Promise<number> {
+    scaleVecEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -2221,7 +2221,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleVecEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).scaleVecEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleVecEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).scaleVecEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleVecEasingAt']>[0]).value;
     }
 
     /**
@@ -2232,7 +2232,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis scale command to the 3d node.
      */
-    async scaleX(time: number, scaleX: number): Promise<void>;
+    scaleX(time: number, scaleX: number): void;
     /**
      * Append an X-axis scale command to the 3d node.
      *
@@ -2243,7 +2243,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis scale command to the 3d node.
      */
-    async scaleX(startTime: number, endTime: number, startScaleX: number, endScaleX: number): Promise<void>;
+    scaleX(startTime: number, endTime: number, startScaleX: number, endScaleX: number): void;
     /**
      * Append an X-axis scale command to the 3d node.
      *
@@ -2255,7 +2255,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis scale command to the 3d node.
      */
-    async scaleX(easing: CommandEasing, startTime: number, endTime: number, startScaleX: number, endScaleX: number): Promise<void>;
+    scaleX(easing: CommandEasing, startTime: number, endTime: number, startScaleX: number, endScaleX: number): void;
     /**
      * Append an X-axis scale command to the 3d node.
      *
@@ -2263,7 +2263,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis scale command to the 3d node.
      */
-    async scaleX(options: Node3dScalarCommandOptions): Promise<void>;
+    scaleX(options: Node3dScalarCommandOptions): void;
     /**
      * Append an X-axis scale command to the 3d node.
      *
@@ -2271,7 +2271,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append an X-axis scale command to the 3d node.
      */
-    async scaleX(...args: unknown[]): Promise<void> {
+    scaleX(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -2284,7 +2284,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleX: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).scaleX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleX']>[0]), object: this.value } as Parameters<Node3dAPI['scaleX']>[0]);
+        new Node3dAPI(this.configuration).scaleX({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleX']>[0]), object: this.value } as Parameters<Node3dAPI['scaleX']>[0]);
     }
 
     /**
@@ -2294,7 +2294,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
      */
-    async scaleXEasingAt(time: number): Promise<number>;
+    scaleXEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
      *
@@ -2302,7 +2302,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
      */
-    async scaleXEasingAt(options: Object3dTimeOptions): Promise<number>;
+    scaleXEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
      *
@@ -2310,7 +2310,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
      */
-    async scaleXEasingAt(...args: unknown[]): Promise<number> {
+    scaleXEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -2319,7 +2319,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleXEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).scaleXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleXEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).scaleXEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleXEasingAt']>[0]).value;
     }
 
     /**
@@ -2330,7 +2330,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis scale command to the 3d node.
      */
-    async scaleY(time: number, scaleY: number): Promise<void>;
+    scaleY(time: number, scaleY: number): void;
     /**
      * Append a Y-axis scale command to the 3d node.
      *
@@ -2341,7 +2341,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis scale command to the 3d node.
      */
-    async scaleY(startTime: number, endTime: number, startScaleY: number, endScaleY: number): Promise<void>;
+    scaleY(startTime: number, endTime: number, startScaleY: number, endScaleY: number): void;
     /**
      * Append a Y-axis scale command to the 3d node.
      *
@@ -2353,7 +2353,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis scale command to the 3d node.
      */
-    async scaleY(easing: CommandEasing, startTime: number, endTime: number, startScaleY: number, endScaleY: number): Promise<void>;
+    scaleY(easing: CommandEasing, startTime: number, endTime: number, startScaleY: number, endScaleY: number): void;
     /**
      * Append a Y-axis scale command to the 3d node.
      *
@@ -2361,7 +2361,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis scale command to the 3d node.
      */
-    async scaleY(options: Node3dScalarCommandOptions): Promise<void>;
+    scaleY(options: Node3dScalarCommandOptions): void;
     /**
      * Append a Y-axis scale command to the 3d node.
      *
@@ -2369,7 +2369,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Y-axis scale command to the 3d node.
      */
-    async scaleY(...args: unknown[]): Promise<void> {
+    scaleY(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -2382,7 +2382,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleY: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).scaleY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleY']>[0]), object: this.value } as Parameters<Node3dAPI['scaleY']>[0]);
+        new Node3dAPI(this.configuration).scaleY({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleY']>[0]), object: this.value } as Parameters<Node3dAPI['scaleY']>[0]);
     }
 
     /**
@@ -2392,7 +2392,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
      */
-    async scaleYEasingAt(time: number): Promise<number>;
+    scaleYEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
      *
@@ -2400,7 +2400,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
      */
-    async scaleYEasingAt(options: Object3dTimeOptions): Promise<number>;
+    scaleYEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
      *
@@ -2408,7 +2408,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
      */
-    async scaleYEasingAt(...args: unknown[]): Promise<number> {
+    scaleYEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -2417,7 +2417,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleYEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).scaleYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleYEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).scaleYEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleYEasingAt']>[0]).value;
     }
 
     /**
@@ -2428,7 +2428,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis scale command to the 3d node.
      */
-    async scaleZ(time: number, scaleZ: number): Promise<void>;
+    scaleZ(time: number, scaleZ: number): void;
     /**
      * Append a Z-axis scale command to the 3d node.
      *
@@ -2439,7 +2439,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis scale command to the 3d node.
      */
-    async scaleZ(startTime: number, endTime: number, startScaleZ: number, endScaleZ: number): Promise<void>;
+    scaleZ(startTime: number, endTime: number, startScaleZ: number, endScaleZ: number): void;
     /**
      * Append a Z-axis scale command to the 3d node.
      *
@@ -2451,7 +2451,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis scale command to the 3d node.
      */
-    async scaleZ(easing: CommandEasing, startTime: number, endTime: number, startScaleZ: number, endScaleZ: number): Promise<void>;
+    scaleZ(easing: CommandEasing, startTime: number, endTime: number, startScaleZ: number, endScaleZ: number): void;
     /**
      * Append a Z-axis scale command to the 3d node.
      *
@@ -2459,7 +2459,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis scale command to the 3d node.
      */
-    async scaleZ(options: Node3dScalarCommandOptions): Promise<void>;
+    scaleZ(options: Node3dScalarCommandOptions): void;
     /**
      * Append a Z-axis scale command to the 3d node.
      *
@@ -2467,7 +2467,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Append a Z-axis scale command to the 3d node.
      */
-    async scaleZ(...args: unknown[]): Promise<void> {
+    scaleZ(...args: unknown[]): void {
         const options: Node3dScalarCommandOptions =
             args.length === 1 && isNode3dScalarCommandOptions(args[0])
             ? args[0]
@@ -2480,7 +2480,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleZ: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).scaleZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleZ']>[0]), object: this.value } as Parameters<Node3dAPI['scaleZ']>[0]);
+        new Node3dAPI(this.configuration).scaleZ({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Node3dAPI['scaleZ']>[0]), object: this.value } as Parameters<Node3dAPI['scaleZ']>[0]);
     }
 
     /**
@@ -2490,7 +2490,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
      */
-    async scaleZEasingAt(time: number): Promise<number>;
+    scaleZEasingAt(time: number): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
      *
@@ -2498,7 +2498,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
      */
-    async scaleZEasingAt(options: Object3dTimeOptions): Promise<number>;
+    scaleZEasingAt(options: Object3dTimeOptions): number;
     /**
      * Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
      *
@@ -2506,7 +2506,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
      */
-    async scaleZEasingAt(...args: unknown[]): Promise<number> {
+    scaleZEasingAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -2515,7 +2515,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`scaleZEasingAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).scaleZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleZEasingAt']>[0])).value;
+        return new Node3dAPI(this.configuration).scaleZEasingAt({ ...options, object: this.value } as Parameters<Node3dAPI['scaleZEasingAt']>[0]).value;
     }
 
     /**
@@ -2523,7 +2523,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Set the 3d node's display name.
      */
-    async setName(): Promise<void>;
+    setName(): void;
     /**
      * Set the 3d node's display name.
      *
@@ -2531,7 +2531,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Set the 3d node's display name.
      */
-    async setName(name: string): Promise<void>;
+    setName(name: string): void;
     /**
      * Set the 3d node's display name.
      *
@@ -2539,7 +2539,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Set the 3d node's display name.
      */
-    async setName(options: Node3dNameOptions): Promise<void>;
+    setName(options: Node3dNameOptions): void;
     /**
      * Set the 3d node's display name.
      *
@@ -2547,7 +2547,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Set the 3d node's display name.
      */
-    async setName(...args: unknown[]): Promise<void> {
+    setName(...args: unknown[]): void {
         const options: Node3dNameOptions =
             args.length === 1 && isNode3dNameOptions(args[0])
             ? args[0]
@@ -2558,7 +2558,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`setName: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).setName({ ...options, object: this.value } as Parameters<Node3dAPI['setName']>[0]);
+        new Node3dAPI(this.configuration).setName({ ...options, object: this.value } as Parameters<Node3dAPI['setName']>[0]);
     }
 
     /**
@@ -2566,7 +2566,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Start a loop command group on the 3d node.
      */
-    async startLoopGroup(): Promise<void>;
+    startLoopGroup(): void;
     /**
      * Start a loop command group on the 3d node.
      *
@@ -2574,7 +2574,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Start a loop command group on the 3d node.
      */
-    async startLoopGroup(count: number): Promise<void>;
+    startLoopGroup(count: number): void;
     /**
      * Start a loop command group on the 3d node.
      *
@@ -2583,7 +2583,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Start a loop command group on the 3d node.
      */
-    async startLoopGroup(count: number, options?: Omit<Node3dLoopOptions, 'count'>): Promise<void>;
+    startLoopGroup(count: number, options?: Omit<Node3dLoopOptions, 'count'>): void;
     /**
      * Start a loop command group on the 3d node.
      *
@@ -2591,7 +2591,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Start a loop command group on the 3d node.
      */
-    async startLoopGroup(options: Node3dLoopOptions): Promise<void>;
+    startLoopGroup(options: Node3dLoopOptions): void;
     /**
      * Start a loop command group on the 3d node.
      *
@@ -2599,7 +2599,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Start a loop command group on the 3d node.
      */
-    async startLoopGroup(...args: unknown[]): Promise<void> {
+    startLoopGroup(...args: unknown[]): void {
         const options: Node3dLoopOptions =
             args.length === 1 && isNode3dLoopOptions(args[0])
             ? args[0]
@@ -2612,7 +2612,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`startLoopGroup: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).startLoopGroup({ ...options, object: this.value } as Parameters<Node3dAPI['startLoopGroup']>[0]);
+        new Node3dAPI(this.configuration).startLoopGroup({ ...options, object: this.value } as Parameters<Node3dAPI['startLoopGroup']>[0]);
     }
 
     /**
@@ -2620,7 +2620,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Start a trigger command group on the 3d node.
      */
-    async startTriggerGroup(): Promise<void>;
+    startTriggerGroup(): void;
     /**
      * Start a trigger command group on the 3d node.
      *
@@ -2628,7 +2628,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Start a trigger command group on the 3d node.
      */
-    async startTriggerGroup(endTime: number): Promise<void>;
+    startTriggerGroup(endTime: number): void;
     /**
      * Start a trigger command group on the 3d node.
      *
@@ -2637,7 +2637,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Start a trigger command group on the 3d node.
      */
-    async startTriggerGroup(endTime: number, options?: Omit<Node3dTriggerOptions, 'endTime'>): Promise<void>;
+    startTriggerGroup(endTime: number, options?: Omit<Node3dTriggerOptions, 'endTime'>): void;
     /**
      * Start a trigger command group on the 3d node.
      *
@@ -2645,7 +2645,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Start a trigger command group on the 3d node.
      */
-    async startTriggerGroup(options: Node3dTriggerOptions): Promise<void>;
+    startTriggerGroup(options: Node3dTriggerOptions): void;
     /**
      * Start a trigger command group on the 3d node.
      *
@@ -2653,7 +2653,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Start a trigger command group on the 3d node.
      */
-    async startTriggerGroup(...args: unknown[]): Promise<void> {
+    startTriggerGroup(...args: unknown[]): void {
         const options: Node3dTriggerOptions =
             args.length === 1 && isNode3dTriggerOptions(args[0])
             ? args[0]
@@ -2666,7 +2666,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`startTriggerGroup: unsupported arguments`);
               })();
-        await new Node3dAPI(this.configuration).startTriggerGroup({ ...options, object: this.value } as Parameters<Node3dAPI['startTriggerGroup']>[0]);
+        new Node3dAPI(this.configuration).startTriggerGroup({ ...options, object: this.value } as Parameters<Node3dAPI['startTriggerGroup']>[0]);
     }
 
     /**
@@ -2676,7 +2676,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's transform and object state at a time.
      */
-    async stateAt(time: number): Promise<Node3dState>;
+    stateAt(time: number): Node3dState;
     /**
      * Sample the 3d node's transform and object state at a time.
      *
@@ -2684,7 +2684,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's transform and object state at a time.
      */
-    async stateAt(options: Object3dStateOptions): Promise<Node3dState>;
+    stateAt(options: Object3dStateOptions): Node3dState;
     /**
      * Sample the 3d node's transform and object state at a time.
      *
@@ -2692,7 +2692,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's transform and object state at a time.
      */
-    async stateAt(...args: unknown[]): Promise<Node3dState> {
+    stateAt(...args: unknown[]): Node3dState {
         const options: Object3dStateOptions =
             args.length === 1 && isObject3dStateOptions(args[0])
             ? args[0]
@@ -2711,7 +2711,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's world dimensions at a time.
      */
-    async worldDimensionsAt(time: number): Promise<Vector3>;
+    worldDimensionsAt(time: number): Vector3;
     /**
      * Sample the 3d node's world dimensions at a time.
      *
@@ -2719,7 +2719,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's world dimensions at a time.
      */
-    async worldDimensionsAt(options: Object3dTimeOptions): Promise<Vector3>;
+    worldDimensionsAt(options: Object3dTimeOptions): Vector3;
     /**
      * Sample the 3d node's world dimensions at a time.
      *
@@ -2727,7 +2727,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's world dimensions at a time.
      */
-    async worldDimensionsAt(...args: unknown[]): Promise<Vector3> {
+    worldDimensionsAt(...args: unknown[]): Vector3 {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -2736,7 +2736,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`worldDimensionsAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).worldDimensionsAt({ ...options, object: this.value } as Parameters<Node3dAPI['worldDimensionsAt']>[0])).value;
+        return new Node3dAPI(this.configuration).worldDimensionsAt({ ...options, object: this.value } as Parameters<Node3dAPI['worldDimensionsAt']>[0]).value;
     }
 
     /**
@@ -2746,7 +2746,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's world depth at a time.
      */
-    async worldZDepthAt(time: number): Promise<number>;
+    worldZDepthAt(time: number): number;
     /**
      * Sample the 3d node's world depth at a time.
      *
@@ -2754,7 +2754,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's world depth at a time.
      */
-    async worldZDepthAt(options: Object3dTimeOptions): Promise<number>;
+    worldZDepthAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3d node's world depth at a time.
      *
@@ -2762,7 +2762,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's world depth at a time.
      */
-    async worldZDepthAt(...args: unknown[]): Promise<number> {
+    worldZDepthAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -2771,7 +2771,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`worldZDepthAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).worldZDepthAt({ ...options, object: this.value } as Parameters<Node3dAPI['worldZDepthAt']>[0])).value;
+        return new Node3dAPI(this.configuration).worldZDepthAt({ ...options, object: this.value } as Parameters<Node3dAPI['worldZDepthAt']>[0]).value;
     }
 
     /**
@@ -2781,7 +2781,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's local depth at a time.
      */
-    async zDepthAt(time: number): Promise<number>;
+    zDepthAt(time: number): number;
     /**
      * Sample the 3d node's local depth at a time.
      *
@@ -2789,7 +2789,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's local depth at a time.
      */
-    async zDepthAt(options: Object3dTimeOptions): Promise<number>;
+    zDepthAt(options: Object3dTimeOptions): number;
     /**
      * Sample the 3d node's local depth at a time.
      *
@@ -2797,7 +2797,7 @@ export abstract class Node3d extends Object3dBase implements Disposable {
      *
      * @returns Sample the 3d node's local depth at a time.
      */
-    async zDepthAt(...args: unknown[]): Promise<number> {
+    zDepthAt(...args: unknown[]): number {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -2806,6 +2806,6 @@ export abstract class Node3d extends Object3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`zDepthAt: unsupported arguments`);
               })();
-        return (await new Node3dAPI(this.configuration).zDepthAt({ ...options, object: this.value } as Parameters<Node3dAPI['zDepthAt']>[0])).value;
+        return new Node3dAPI(this.configuration).zDepthAt({ ...options, object: this.value } as Parameters<Node3dAPI['zDepthAt']>[0]).value;
     }
 }

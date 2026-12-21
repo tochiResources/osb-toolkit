@@ -29,8 +29,9 @@ export interface ResolvedMediaTools {
     ffprobe?: string | null;
 }
 
+
 /**
- * Check if a given object implements the ResolvedMediaTools interface.
+ * Type guard that checks whether `value` matches `ResolvedMediaTools`.
  */
 export function instanceOfResolvedMediaTools(value: object): value is ResolvedMediaTools {
     return true;

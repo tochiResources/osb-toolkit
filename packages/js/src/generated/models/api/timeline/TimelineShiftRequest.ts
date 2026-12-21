@@ -37,8 +37,9 @@ export interface TimelineShiftRequest {
     timeline: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineShiftRequest interface.
+ * Type guard that checks whether `value` matches `TimelineShiftRequest`.
  */
 export function instanceOfTimelineShiftRequest(value: object): value is TimelineShiftRequest {
     if (!('delta' in value) || value['delta'] === undefined) return false;

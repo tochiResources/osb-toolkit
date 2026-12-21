@@ -26,7 +26,7 @@ export abstract class Render {
      *
      * @returns The plan
      */
-    static async planBakes(project: AeProject): Promise<BakePlan>;
+    static planBakes(project: AeProject): BakePlan;
     /**
      * Classify an After Effects project's layers (native, bake, synthesize, skip) and plan each bake's frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.
      *
@@ -35,7 +35,7 @@ export abstract class Render {
      *
      * @returns The plan
      */
-    static async planBakes(project: AeProject, options?: Omit<RenderPlanBakesOptions, 'project'>): Promise<BakePlan>;
+    static planBakes(project: AeProject, options?: Omit<RenderPlanBakesOptions, 'project'>): BakePlan;
     /**
      * Classify an After Effects project's layers (native, bake, synthesize, skip) and plan each bake's frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.
      *
@@ -43,7 +43,7 @@ export abstract class Render {
      *
      * @returns The plan
      */
-    static async planBakes(options: RenderPlanBakesOptions): Promise<BakePlan>;
+    static planBakes(options: RenderPlanBakesOptions): BakePlan;
     /**
      * Classify an After Effects project's layers (native, bake, synthesize, skip) and plan each bake's frame range, output path, `aerender` arguments and resulting `Animation`. Planning only.
      *
@@ -51,7 +51,7 @@ export abstract class Render {
      *
      * @returns The plan
      */
-    static async planBakes(...args: unknown[]): Promise<BakePlan> {
+    static planBakes(...args: unknown[]): BakePlan {
         const options: RenderPlanBakesOptions =
             args.length === 1 && isRenderPlanBakesOptions(args[0])
             ? args[0]

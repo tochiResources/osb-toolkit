@@ -45,8 +45,9 @@ export interface AeMeshWarp {
     vertices?: Array<AeMeshVertex>;
 }
 
+
 /**
- * Check if a given object implements the AeMeshWarp interface.
+ * Type guard that checks whether `value` matches `AeMeshWarp`.
  */
 export function instanceOfAeMeshWarp(value: object): value is AeMeshWarp {
     return true;

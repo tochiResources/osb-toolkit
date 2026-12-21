@@ -49,7 +49,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D animation on the layer; the layer is assigned from this layer.
      */
-    async createAnimation(texturePath: string): Promise<Animation3d>;
+    createAnimation(texturePath: string): Animation3d;
     /**
      * Create a 3D animation on the layer; the layer is assigned from this layer.
      *
@@ -58,7 +58,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D animation on the layer; the layer is assigned from this layer.
      */
-    async createAnimation(texturePath: string, origin: number | null): Promise<Animation3d>;
+    createAnimation(texturePath: string, origin: number | null): Animation3d;
     /**
      * Create a 3D animation on the layer; the layer is assigned from this layer.
      *
@@ -68,7 +68,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D animation on the layer; the layer is assigned from this layer.
      */
-    async createAnimation(texturePath: string, origin: number | null, name: string | null): Promise<Animation3d>;
+    createAnimation(texturePath: string, origin: number | null, name: string | null): Animation3d;
     /**
      * Create a 3D animation on the layer; the layer is assigned from this layer.
      *
@@ -79,7 +79,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D animation on the layer; the layer is assigned from this layer.
      */
-    async createAnimation(texturePath: string, origin: number | null, name: string | null, options?: Omit<Layer3dSpriteCreateOptions, 'texturePath' | 'origin' | 'name'>): Promise<Animation3d>;
+    createAnimation(texturePath: string, origin: number | null, name: string | null, options?: Omit<Layer3dSpriteCreateOptions, 'texturePath' | 'origin' | 'name'>): Animation3d;
     /**
      * Create a 3D animation on the layer; the layer is assigned from this layer.
      *
@@ -87,7 +87,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D animation on the layer; the layer is assigned from this layer.
      */
-    async createAnimation(options: Layer3dSpriteCreateOptions): Promise<Animation3d>;
+    createAnimation(options: Layer3dSpriteCreateOptions): Animation3d;
     /**
      * Create a 3D animation on the layer; the layer is assigned from this layer.
      *
@@ -95,7 +95,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D animation on the layer; the layer is assigned from this layer.
      */
-    async createAnimation(...args: unknown[]): Promise<Animation3d> {
+    createAnimation(...args: unknown[]): Animation3d {
         const options: Layer3dSpriteCreateOptions =
             args.length === 1 && isLayer3dSpriteCreateOptions(args[0])
             ? args[0]
@@ -110,7 +110,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createAnimation: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).createAnimation({ ...options, layer: this.value } as Parameters<Layer3dAPI['createAnimation']>[0]);
+        const value = new Layer3dAPI(this.configuration).createAnimation({ ...options, layer: this.value } as Parameters<Layer3dAPI['createAnimation']>[0]);
         return this.createValueClient('Animation3d', value) as Animation3d;
     }
 
@@ -119,7 +119,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor3d(): Promise<Node3d>;
+    createGameplayCursor3d(): Node3d;
     /**
      * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -127,7 +127,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor3d(beatmap: Beatmap | null): Promise<Node3d>;
+    createGameplayCursor3d(beatmap: Beatmap | null): Node3d;
     /**
      * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -136,7 +136,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null): Promise<Node3d>;
+    createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null): Node3d;
     /**
      * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -146,7 +146,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null): Promise<Node3d>;
+    createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null): Node3d;
     /**
      * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -157,7 +157,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null): Promise<Node3d>;
+    createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null): Node3d;
     /**
      * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -169,7 +169,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Node3d>;
+    createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null): Node3d;
     /**
      * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -182,7 +182,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Node3d>;
+    createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Node3d;
     /**
      * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -196,7 +196,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Node3d>;
+    createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Node3d;
     /**
      * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -211,7 +211,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Node3d>;
+    createGameplayCursor3d(beatmap: Beatmap | null, replayPath: string | null, replayMode: ReplayMode | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Node3d;
     /**
      * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -219,7 +219,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor3d(options: Layer3dAutopilotCursorCreateOptions): Promise<Node3d>;
+    createGameplayCursor3d(options: Layer3dAutopilotCursorCreateOptions): Node3d;
     /**
      * Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -227,7 +227,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an autopilot/replay cursor on the layer as one 3D node holding a sprite child per cursor, trail and Flashlight sprite with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayCursor3d(...args: unknown[]): Promise<Node3d> {
+    createGameplayCursor3d(...args: unknown[]): Node3d {
         const options: Layer3dAutopilotCursorCreateOptions =
             args.length === 1 && isLayer3dAutopilotCursorCreateOptions(args[0])
             ? args[0]
@@ -252,7 +252,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplayCursor3d: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).createGameplayCursor3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplayCursor3d']>[0]);
+        const value = new Layer3dAPI(this.configuration).createGameplayCursor3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplayCursor3d']>[0]);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -261,7 +261,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects3d(): Promise<Node3d>;
+    createGameplayHitobjects3d(): Node3d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -269,7 +269,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects3d(beatmap: Beatmap | null): Promise<Node3d>;
+    createGameplayHitobjects3d(beatmap: Beatmap | null): Node3d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -278,7 +278,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Promise<Node3d>;
+    createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Node3d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -288,7 +288,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Node3d>;
+    createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Node3d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -299,7 +299,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Node3d>;
+    createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Node3d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -311,7 +311,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Node3d>;
+    createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Node3d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -324,7 +324,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Node3d>;
+    createGameplayHitobjects3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Node3d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -332,7 +332,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects3d(options: Layer3dHitobjectsCreateOptions): Promise<Node3d>;
+    createGameplayHitobjects3d(options: Layer3dHitobjectsCreateOptions): Node3d;
     /**
      * Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -340,7 +340,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's hit objects (circles, sliders and spinners) on the layer as one 3D node holding a sprite child per gameplay part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplayHitobjects3d(...args: unknown[]): Promise<Node3d> {
+    createGameplayHitobjects3d(...args: unknown[]): Node3d {
         const options: Layer3dHitobjectsCreateOptions =
             args.length === 1 && isLayer3dHitobjectsCreateOptions(args[0])
             ? args[0]
@@ -361,7 +361,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplayHitobjects3d: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).createGameplayHitobjects3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplayHitobjects3d']>[0]);
+        const value = new Layer3dAPI(this.configuration).createGameplayHitobjects3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplayHitobjects3d']>[0]);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -370,7 +370,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners3d(): Promise<Node3d>;
+    createGameplaySpinners3d(): Node3d;
     /**
      * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -378,7 +378,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners3d(beatmap: Beatmap | null): Promise<Node3d>;
+    createGameplaySpinners3d(beatmap: Beatmap | null): Node3d;
     /**
      * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -387,7 +387,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Promise<Node3d>;
+    createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null): Node3d;
     /**
      * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -397,7 +397,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Promise<Node3d>;
+    createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null): Node3d;
     /**
      * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -408,7 +408,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Promise<Node3d>;
+    createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null): Node3d;
     /**
      * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -420,7 +420,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Promise<Node3d>;
+    createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string): Node3d;
     /**
      * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -433,7 +433,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Promise<Node3d>;
+    createGameplaySpinners3d(beatmap: Beatmap | null, gameplay: GameplayOptions | null, mods: string[] | null, skinPath: string | null, directory: string, name: string | null): Node3d;
     /**
      * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -441,7 +441,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners3d(options: Layer3dSpinnerCreateOptions): Promise<Node3d>;
+    createGameplaySpinners3d(options: Layer3dSpinnerCreateOptions): Node3d;
     /**
      * Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      *
@@ -449,7 +449,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create the beatmap's spinners on the layer as one 3D node holding a sprite child per spinner part with commands, using the shared gameplay options, skin and enabled mods.
      */
-    async createGameplaySpinners3d(...args: unknown[]): Promise<Node3d> {
+    createGameplaySpinners3d(...args: unknown[]): Node3d {
         const options: Layer3dSpinnerCreateOptions =
             args.length === 1 && isLayer3dSpinnerCreateOptions(args[0])
             ? args[0]
@@ -470,7 +470,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createGameplaySpinners3d: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).createGameplaySpinners3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplaySpinners3d']>[0]);
+        const value = new Layer3dAPI(this.configuration).createGameplaySpinners3d({ ...options, layer: this.value } as Parameters<Layer3dAPI['createGameplaySpinners3d']>[0]);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -481,7 +481,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D line on the layer; the layer is assigned from this layer.
      */
-    async createLine(texturePath: string): Promise<Line3d>;
+    createLine(texturePath: string): Line3d;
     /**
      * Create a 3D line on the layer; the layer is assigned from this layer.
      *
@@ -490,7 +490,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D line on the layer; the layer is assigned from this layer.
      */
-    async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Line3d>;
+    createLine(texturePath: string, bitmapSize: number[] | null): Line3d;
     /**
      * Create a 3D line on the layer; the layer is assigned from this layer.
      *
@@ -500,7 +500,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D line on the layer; the layer is assigned from this layer.
      */
-    async createLine(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Line3d>;
+    createLine(texturePath: string, bitmapSize: number[] | null, origin: number | null): Line3d;
     /**
      * Create a 3D line on the layer; the layer is assigned from this layer.
      *
@@ -511,7 +511,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D line on the layer; the layer is assigned from this layer.
      */
-    async createLine(texturePath: string, bitmapSize: number[] | null, origin: number | null, name: string | null): Promise<Line3d>;
+    createLine(texturePath: string, bitmapSize: number[] | null, origin: number | null, name: string | null): Line3d;
     /**
      * Create a 3D line on the layer; the layer is assigned from this layer.
      *
@@ -519,7 +519,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D line on the layer; the layer is assigned from this layer.
      */
-    async createLine(options: Layer3dLineCreateOptions): Promise<Line3d>;
+    createLine(options: Layer3dLineCreateOptions): Line3d;
     /**
      * Create a 3D line on the layer; the layer is assigned from this layer.
      *
@@ -527,7 +527,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D line on the layer; the layer is assigned from this layer.
      */
-    async createLine(...args: unknown[]): Promise<Line3d> {
+    createLine(...args: unknown[]): Line3d {
         const options: Layer3dLineCreateOptions =
             args.length === 1 && isLayer3dLineCreateOptions(args[0])
             ? args[0]
@@ -542,7 +542,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createLine: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).createLine({ ...options, layer: this.value } as Parameters<Layer3dAPI['createLine']>[0]);
+        const value = new Layer3dAPI(this.configuration).createLine({ ...options, layer: this.value } as Parameters<Layer3dAPI['createLine']>[0]);
         return this.createValueClient('Line3d', value) as Line3d;
     }
 
@@ -553,7 +553,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      */
-    async createLineEx(texturePath: string): Promise<Line3d>;
+    createLineEx(texturePath: string): Line3d;
     /**
      * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      *
@@ -562,7 +562,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      */
-    async createLineEx(texturePath: string, edgeSprite: string | null): Promise<Line3d>;
+    createLineEx(texturePath: string, edgeSprite: string | null): Line3d;
     /**
      * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      *
@@ -572,7 +572,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      */
-    async createLineEx(texturePath: string, edgeSprite: string | null, capSprite: string | null): Promise<Line3d>;
+    createLineEx(texturePath: string, edgeSprite: string | null, capSprite: string | null): Line3d;
     /**
      * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      *
@@ -583,7 +583,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      */
-    async createLineEx(texturePath: string, edgeSprite: string | null, capSprite: string | null, origin: number | null): Promise<Line3d>;
+    createLineEx(texturePath: string, edgeSprite: string | null, capSprite: string | null, origin: number | null): Line3d;
     /**
      * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      *
@@ -595,7 +595,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      */
-    async createLineEx(texturePath: string, edgeSprite: string | null, capSprite: string | null, origin: number | null, options?: Omit<Layer3dLineExCreateOptions, 'texturePath' | 'edgeSprite' | 'capSprite' | 'origin'>): Promise<Line3d>;
+    createLineEx(texturePath: string, edgeSprite: string | null, capSprite: string | null, origin: number | null, options?: Omit<Layer3dLineExCreateOptions, 'texturePath' | 'edgeSprite' | 'capSprite' | 'origin'>): Line3d;
     /**
      * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      *
@@ -603,7 +603,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      */
-    async createLineEx(options: Layer3dLineExCreateOptions): Promise<Line3d>;
+    createLineEx(options: Layer3dLineExCreateOptions): Line3d;
     /**
      * Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      *
@@ -611,7 +611,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.
      */
-    async createLineEx(...args: unknown[]): Promise<Line3d> {
+    createLineEx(...args: unknown[]): Line3d {
         const options: Layer3dLineExCreateOptions =
             args.length === 1 && isLayer3dLineExCreateOptions(args[0])
             ? args[0]
@@ -628,7 +628,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createLineEx: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).createLineEx({ ...options, layer: this.value } as Parameters<Layer3dAPI['createLineEx']>[0]);
+        const value = new Layer3dAPI(this.configuration).createLineEx({ ...options, layer: this.value } as Parameters<Layer3dAPI['createLineEx']>[0]);
         return this.createValueClient('Line3d', value) as Line3d;
     }
 
@@ -637,7 +637,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D mesh on the layer; the layer is assigned from this layer.
      */
-    async createMesh(): Promise<Mesh3d>;
+    createMesh(): Mesh3d;
     /**
      * Create a 3D mesh on the layer; the layer is assigned from this layer.
      *
@@ -645,7 +645,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D mesh on the layer; the layer is assigned from this layer.
      */
-    async createMesh(name: string | null): Promise<Mesh3d>;
+    createMesh(name: string | null): Mesh3d;
     /**
      * Create a 3D mesh on the layer; the layer is assigned from this layer.
      *
@@ -653,7 +653,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D mesh on the layer; the layer is assigned from this layer.
      */
-    async createMesh(options: Layer3dMeshCreateOptions): Promise<Mesh3d>;
+    createMesh(options: Layer3dMeshCreateOptions): Mesh3d;
     /**
      * Create a 3D mesh on the layer; the layer is assigned from this layer.
      *
@@ -661,7 +661,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D mesh on the layer; the layer is assigned from this layer.
      */
-    async createMesh(...args: unknown[]): Promise<Mesh3d> {
+    createMesh(...args: unknown[]): Mesh3d {
         const options: Layer3dMeshCreateOptions =
             args.length === 1 && isLayer3dMeshCreateOptions(args[0])
             ? args[0]
@@ -672,7 +672,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createMesh: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).createMesh({ ...options, layer: this.value } as Parameters<Layer3dAPI['createMesh']>[0]);
+        const value = new Layer3dAPI(this.configuration).createMesh({ ...options, layer: this.value } as Parameters<Layer3dAPI['createMesh']>[0]);
         return this.createValueClient('Mesh3d', value) as Mesh3d;
     }
 
@@ -683,7 +683,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D sprite on the layer; the layer is assigned from this layer.
      */
-    async createSprite(texturePath: string): Promise<Sprite3d>;
+    createSprite(texturePath: string): Sprite3d;
     /**
      * Create a 3D sprite on the layer; the layer is assigned from this layer.
      *
@@ -692,7 +692,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D sprite on the layer; the layer is assigned from this layer.
      */
-    async createSprite(texturePath: string, origin: number | null): Promise<Sprite3d>;
+    createSprite(texturePath: string, origin: number | null): Sprite3d;
     /**
      * Create a 3D sprite on the layer; the layer is assigned from this layer.
      *
@@ -702,7 +702,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D sprite on the layer; the layer is assigned from this layer.
      */
-    async createSprite(texturePath: string, origin: number | null, name: string | null): Promise<Sprite3d>;
+    createSprite(texturePath: string, origin: number | null, name: string | null): Sprite3d;
     /**
      * Create a 3D sprite on the layer; the layer is assigned from this layer.
      *
@@ -713,7 +713,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D sprite on the layer; the layer is assigned from this layer.
      */
-    async createSprite(texturePath: string, origin: number | null, name: string | null, options?: Omit<Layer3dSpriteCreateOptions, 'texturePath' | 'origin' | 'name'>): Promise<Sprite3d>;
+    createSprite(texturePath: string, origin: number | null, name: string | null, options?: Omit<Layer3dSpriteCreateOptions, 'texturePath' | 'origin' | 'name'>): Sprite3d;
     /**
      * Create a 3D sprite on the layer; the layer is assigned from this layer.
      *
@@ -721,7 +721,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D sprite on the layer; the layer is assigned from this layer.
      */
-    async createSprite(options: Layer3dSpriteCreateOptions): Promise<Sprite3d>;
+    createSprite(options: Layer3dSpriteCreateOptions): Sprite3d;
     /**
      * Create a 3D sprite on the layer; the layer is assigned from this layer.
      *
@@ -729,7 +729,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D sprite on the layer; the layer is assigned from this layer.
      */
-    async createSprite(...args: unknown[]): Promise<Sprite3d> {
+    createSprite(...args: unknown[]): Sprite3d {
         const options: Layer3dSpriteCreateOptions =
             args.length === 1 && isLayer3dSpriteCreateOptions(args[0])
             ? args[0]
@@ -744,7 +744,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createSprite: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).createSprite({ ...options, layer: this.value } as Parameters<Layer3dAPI['createSprite']>[0]);
+        const value = new Layer3dAPI(this.configuration).createSprite({ ...options, layer: this.value } as Parameters<Layer3dAPI['createSprite']>[0]);
         return this.createValueClient('Sprite3d', value) as Sprite3d;
     }
 
@@ -755,7 +755,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(text: string): Promise<Node3d>;
+    createText(text: string): Node3d;
     /**
      * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      *
@@ -764,7 +764,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(text: string, position: Vector3): Promise<Node3d>;
+    createText(text: string, position: Vector3): Node3d;
     /**
      * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      *
@@ -774,7 +774,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(text: string, position: Vector3, unit: TextUnit): Promise<Node3d>;
+    createText(text: string, position: Vector3, unit: TextUnit): Node3d;
     /**
      * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      *
@@ -785,7 +785,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(text: string, position: Vector3, unit: TextUnit, style: TextStyle): Promise<Node3d>;
+    createText(text: string, position: Vector3, unit: TextUnit, style: TextStyle): Node3d;
     /**
      * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      *
@@ -797,7 +797,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(text: string, position: Vector3, unit: TextUnit, style: TextStyle, options?: Omit<Layer3dTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Promise<Node3d>;
+    createText(text: string, position: Vector3, unit: TextUnit, style: TextStyle, options?: Omit<Layer3dTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Node3d;
     /**
      * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      *
@@ -805,7 +805,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(options: Layer3dTextCreateOptions): Promise<Node3d>;
+    createText(options: Layer3dTextCreateOptions): Node3d;
     /**
      * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      *
@@ -813,7 +813,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
      */
-    async createText(...args: unknown[]): Promise<Node3d> {
+    createText(...args: unknown[]): Node3d {
         const options: Layer3dTextCreateOptions =
             args.length === 1 && isLayer3dTextCreateOptions(args[0])
             ? args[0]
@@ -830,7 +830,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createText: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).createText({ ...options, layer: this.value } as Parameters<Layer3dAPI['createText']>[0]);
+        const value = new Layer3dAPI(this.configuration).createText({ ...options, layer: this.value } as Parameters<Layer3dAPI['createText']>[0]);
         return this.createValueClient('Node3d', value) as Node3d;
     }
 
@@ -841,7 +841,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D triangle on the layer; the layer is assigned from this layer.
      */
-    async createTriangle(texturePath: string): Promise<Triangle3d>;
+    createTriangle(texturePath: string): Triangle3d;
     /**
      * Create a 3D triangle on the layer; the layer is assigned from this layer.
      *
@@ -850,7 +850,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D triangle on the layer; the layer is assigned from this layer.
      */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Triangle3d>;
+    createTriangle(texturePath: string, bitmapSize: number[] | null): Triangle3d;
     /**
      * Create a 3D triangle on the layer; the layer is assigned from this layer.
      *
@@ -860,7 +860,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D triangle on the layer; the layer is assigned from this layer.
      */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Triangle3d>;
+    createTriangle(texturePath: string, bitmapSize: number[] | null, origin: number | null): Triangle3d;
     /**
      * Create a 3D triangle on the layer; the layer is assigned from this layer.
      *
@@ -871,7 +871,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D triangle on the layer; the layer is assigned from this layer.
      */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: number | null, name: string | null): Promise<Triangle3d>;
+    createTriangle(texturePath: string, bitmapSize: number[] | null, origin: number | null, name: string | null): Triangle3d;
     /**
      * Create a 3D triangle on the layer; the layer is assigned from this layer.
      *
@@ -879,7 +879,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D triangle on the layer; the layer is assigned from this layer.
      */
-    async createTriangle(options: Layer3dTriangleCreateOptions): Promise<Triangle3d>;
+    createTriangle(options: Layer3dTriangleCreateOptions): Triangle3d;
     /**
      * Create a 3D triangle on the layer; the layer is assigned from this layer.
      *
@@ -887,7 +887,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Create a 3D triangle on the layer; the layer is assigned from this layer.
      */
-    async createTriangle(...args: unknown[]): Promise<Triangle3d> {
+    createTriangle(...args: unknown[]): Triangle3d {
         const options: Layer3dTriangleCreateOptions =
             args.length === 1 && isLayer3dTriangleCreateOptions(args[0])
             ? args[0]
@@ -902,7 +902,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`createTriangle: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).createTriangle({ ...options, layer: this.value } as Parameters<Layer3dAPI['createTriangle']>[0]);
+        const value = new Layer3dAPI(this.configuration).createTriangle({ ...options, layer: this.value } as Parameters<Layer3dAPI['createTriangle']>[0]);
         return this.createValueClient('Triangle3d', value) as Triangle3d;
     }
 
@@ -911,7 +911,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D animation created on the layer by index or name.
      */
-    async getAnimation(): Promise<Animation3d>;
+    getAnimation(): Animation3d;
     /**
      * Look up a 3D animation created on the layer by index or name.
      *
@@ -919,7 +919,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D animation created on the layer by index or name.
      */
-    async getAnimation(index: number | null): Promise<Animation3d>;
+    getAnimation(index: number | null): Animation3d;
     /**
      * Look up a 3D animation created on the layer by index or name.
      *
@@ -928,7 +928,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D animation created on the layer by index or name.
      */
-    async getAnimation(index: number | null, options?: Omit<Layer3dObjectOptions, 'index'>): Promise<Animation3d>;
+    getAnimation(index: number | null, options?: Omit<Layer3dObjectOptions, 'index'>): Animation3d;
     /**
      * Look up a 3D animation created on the layer by index or name.
      *
@@ -936,7 +936,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D animation created on the layer by index or name.
      */
-    async getAnimation(options: Layer3dObjectOptions): Promise<Animation3d>;
+    getAnimation(options: Layer3dObjectOptions): Animation3d;
     /**
      * Look up a 3D animation created on the layer by index or name.
      *
@@ -944,7 +944,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D animation created on the layer by index or name.
      */
-    async getAnimation(...args: unknown[]): Promise<Animation3d> {
+    getAnimation(...args: unknown[]): Animation3d {
         const options: Layer3dObjectOptions =
             args.length === 1 && isLayer3dObjectOptions(args[0])
             ? args[0]
@@ -957,7 +957,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`getAnimation: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).getAnimation({ ...options, layer: this.value } as Parameters<Layer3dAPI['getAnimation']>[0]);
+        const value = new Layer3dAPI(this.configuration).getAnimation({ ...options, layer: this.value } as Parameters<Layer3dAPI['getAnimation']>[0]);
         return this.createValueClient('Animation3d', value) as Animation3d;
     }
 
@@ -966,7 +966,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D line created on the layer by index or name.
      */
-    async getLine(): Promise<Line3d>;
+    getLine(): Line3d;
     /**
      * Look up a 3D line created on the layer by index or name.
      *
@@ -974,7 +974,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D line created on the layer by index or name.
      */
-    async getLine(index: number | null): Promise<Line3d>;
+    getLine(index: number | null): Line3d;
     /**
      * Look up a 3D line created on the layer by index or name.
      *
@@ -983,7 +983,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D line created on the layer by index or name.
      */
-    async getLine(index: number | null, options?: Omit<Layer3dObjectOptions, 'index'>): Promise<Line3d>;
+    getLine(index: number | null, options?: Omit<Layer3dObjectOptions, 'index'>): Line3d;
     /**
      * Look up a 3D line created on the layer by index or name.
      *
@@ -991,7 +991,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D line created on the layer by index or name.
      */
-    async getLine(options: Layer3dObjectOptions): Promise<Line3d>;
+    getLine(options: Layer3dObjectOptions): Line3d;
     /**
      * Look up a 3D line created on the layer by index or name.
      *
@@ -999,7 +999,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D line created on the layer by index or name.
      */
-    async getLine(...args: unknown[]): Promise<Line3d> {
+    getLine(...args: unknown[]): Line3d {
         const options: Layer3dObjectOptions =
             args.length === 1 && isLayer3dObjectOptions(args[0])
             ? args[0]
@@ -1012,7 +1012,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`getLine: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).getLine({ ...options, layer: this.value } as Parameters<Layer3dAPI['getLine']>[0]);
+        const value = new Layer3dAPI(this.configuration).getLine({ ...options, layer: this.value } as Parameters<Layer3dAPI['getLine']>[0]);
         return this.createValueClient('Line3d', value) as Line3d;
     }
 
@@ -1021,7 +1021,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D mesh created on the layer by index or name.
      */
-    async getMesh(): Promise<Mesh3d>;
+    getMesh(): Mesh3d;
     /**
      * Look up a 3D mesh created on the layer by index or name.
      *
@@ -1029,7 +1029,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D mesh created on the layer by index or name.
      */
-    async getMesh(index: number | null): Promise<Mesh3d>;
+    getMesh(index: number | null): Mesh3d;
     /**
      * Look up a 3D mesh created on the layer by index or name.
      *
@@ -1038,7 +1038,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D mesh created on the layer by index or name.
      */
-    async getMesh(index: number | null, options?: Omit<Layer3dObjectOptions, 'index'>): Promise<Mesh3d>;
+    getMesh(index: number | null, options?: Omit<Layer3dObjectOptions, 'index'>): Mesh3d;
     /**
      * Look up a 3D mesh created on the layer by index or name.
      *
@@ -1046,7 +1046,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D mesh created on the layer by index or name.
      */
-    async getMesh(options: Layer3dObjectOptions): Promise<Mesh3d>;
+    getMesh(options: Layer3dObjectOptions): Mesh3d;
     /**
      * Look up a 3D mesh created on the layer by index or name.
      *
@@ -1054,7 +1054,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D mesh created on the layer by index or name.
      */
-    async getMesh(...args: unknown[]): Promise<Mesh3d> {
+    getMesh(...args: unknown[]): Mesh3d {
         const options: Layer3dObjectOptions =
             args.length === 1 && isLayer3dObjectOptions(args[0])
             ? args[0]
@@ -1067,7 +1067,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`getMesh: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).getMesh({ ...options, layer: this.value } as Parameters<Layer3dAPI['getMesh']>[0]);
+        const value = new Layer3dAPI(this.configuration).getMesh({ ...options, layer: this.value } as Parameters<Layer3dAPI['getMesh']>[0]);
         return this.createValueClient('Mesh3d', value) as Mesh3d;
     }
 
@@ -1076,7 +1076,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D sprite created on the layer by index or name.
      */
-    async getSprite(): Promise<Sprite3d>;
+    getSprite(): Sprite3d;
     /**
      * Look up a 3D sprite created on the layer by index or name.
      *
@@ -1084,7 +1084,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D sprite created on the layer by index or name.
      */
-    async getSprite(index: number | null): Promise<Sprite3d>;
+    getSprite(index: number | null): Sprite3d;
     /**
      * Look up a 3D sprite created on the layer by index or name.
      *
@@ -1093,7 +1093,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D sprite created on the layer by index or name.
      */
-    async getSprite(index: number | null, options?: Omit<Layer3dObjectOptions, 'index'>): Promise<Sprite3d>;
+    getSprite(index: number | null, options?: Omit<Layer3dObjectOptions, 'index'>): Sprite3d;
     /**
      * Look up a 3D sprite created on the layer by index or name.
      *
@@ -1101,7 +1101,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D sprite created on the layer by index or name.
      */
-    async getSprite(options: Layer3dObjectOptions): Promise<Sprite3d>;
+    getSprite(options: Layer3dObjectOptions): Sprite3d;
     /**
      * Look up a 3D sprite created on the layer by index or name.
      *
@@ -1109,7 +1109,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D sprite created on the layer by index or name.
      */
-    async getSprite(...args: unknown[]): Promise<Sprite3d> {
+    getSprite(...args: unknown[]): Sprite3d {
         const options: Layer3dObjectOptions =
             args.length === 1 && isLayer3dObjectOptions(args[0])
             ? args[0]
@@ -1122,7 +1122,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`getSprite: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).getSprite({ ...options, layer: this.value } as Parameters<Layer3dAPI['getSprite']>[0]);
+        const value = new Layer3dAPI(this.configuration).getSprite({ ...options, layer: this.value } as Parameters<Layer3dAPI['getSprite']>[0]);
         return this.createValueClient('Sprite3d', value) as Sprite3d;
     }
 
@@ -1131,7 +1131,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D triangle created on the layer by index or name.
      */
-    async getTriangle(): Promise<Triangle3d>;
+    getTriangle(): Triangle3d;
     /**
      * Look up a 3D triangle created on the layer by index or name.
      *
@@ -1139,7 +1139,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D triangle created on the layer by index or name.
      */
-    async getTriangle(index: number | null): Promise<Triangle3d>;
+    getTriangle(index: number | null): Triangle3d;
     /**
      * Look up a 3D triangle created on the layer by index or name.
      *
@@ -1148,7 +1148,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D triangle created on the layer by index or name.
      */
-    async getTriangle(index: number | null, options?: Omit<Layer3dObjectOptions, 'index'>): Promise<Triangle3d>;
+    getTriangle(index: number | null, options?: Omit<Layer3dObjectOptions, 'index'>): Triangle3d;
     /**
      * Look up a 3D triangle created on the layer by index or name.
      *
@@ -1156,7 +1156,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D triangle created on the layer by index or name.
      */
-    async getTriangle(options: Layer3dObjectOptions): Promise<Triangle3d>;
+    getTriangle(options: Layer3dObjectOptions): Triangle3d;
     /**
      * Look up a 3D triangle created on the layer by index or name.
      *
@@ -1164,7 +1164,7 @@ export abstract class Layer3d implements Disposable {
      *
      * @returns Look up a 3D triangle created on the layer by index or name.
      */
-    async getTriangle(...args: unknown[]): Promise<Triangle3d> {
+    getTriangle(...args: unknown[]): Triangle3d {
         const options: Layer3dObjectOptions =
             args.length === 1 && isLayer3dObjectOptions(args[0])
             ? args[0]
@@ -1177,7 +1177,7 @@ export abstract class Layer3d implements Disposable {
             : (() => {
                   throw new TypeError(`getTriangle: unsupported arguments`);
               })();
-        const value = await new Layer3dAPI(this.configuration).getTriangle({ ...options, layer: this.value } as Parameters<Layer3dAPI['getTriangle']>[0]);
+        const value = new Layer3dAPI(this.configuration).getTriangle({ ...options, layer: this.value } as Parameters<Layer3dAPI['getTriangle']>[0]);
         return this.createValueClient('Triangle3d', value) as Triangle3d;
     }
 }

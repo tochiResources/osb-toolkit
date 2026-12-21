@@ -37,8 +37,9 @@ export interface ParseBytesRequest {
     parseOptions?: ObjParseOptions;
 }
 
+
 /**
- * Check if a given object implements the ParseBytesRequest interface.
+ * Type guard that checks whether `value` matches `ParseBytesRequest`.
  */
 export function instanceOfParseBytesRequest(value: object): value is ParseBytesRequest {
     if (!('bytes' in value) || value['bytes'] === undefined) return false;

@@ -33,8 +33,9 @@ export interface BakedStoryboard {
     sprites: Array<BakedSprite>;
 }
 
+
 /**
- * Check if a given object implements the BakedStoryboard interface.
+ * Type guard that checks whether `value` matches `BakedStoryboard`.
  */
 export function instanceOfBakedStoryboard(value: object): value is BakedStoryboard {
     if (!('sprites' in value) || value['sprites'] === undefined) return false;

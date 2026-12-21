@@ -37,8 +37,9 @@ export interface TimelineStaggerRequest {
     timeline: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineStaggerRequest interface.
+ * Type guard that checks whether `value` matches `TimelineStaggerRequest`.
  */
 export function instanceOfTimelineStaggerRequest(value: object): value is TimelineStaggerRequest {
     if (!('step' in value) || value['step'] === undefined) return false;

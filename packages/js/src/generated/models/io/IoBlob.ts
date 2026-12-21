@@ -29,8 +29,9 @@ export interface IoBlob {
     mimeType?: string | null;
 }
 
+
 /**
- * Check if a given object implements the IoBlob interface.
+ * Type guard that checks whether `value` matches `IoBlob`.
  */
 export function instanceOfIoBlob(value: object): value is IoBlob {
     if (!('content' in value) || value['content'] === undefined) return false;

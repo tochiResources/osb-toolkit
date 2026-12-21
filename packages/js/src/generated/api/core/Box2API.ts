@@ -49,233 +49,118 @@ import {
     Vector2ResultToJSON,
 } from '../../models/api/core/Vector2Result';
 
-export interface ApiBox2APICenterRequest {
-    /**
-     * 
-     */
-    box2CenterRequest: Box2CenterRequest;
-}
-
-export interface ApiBox2APIContainsRequest {
-    /**
-     * 
-     */
-    box2ContainsRequest: Box2ContainsRequest;
-}
-
-export interface ApiBox2APIFromCenterSizeRequest {
-    /**
-     * 
-     */
-    box2FromCenterSizeRequest: Box2FromCenterSizeRequest;
-}
-
-export interface ApiBox2APISizeRequest {
-    /**
-     * 
-     */
-    box2SizeRequest: Box2SizeRequest;
-}
-
 /**
  * 
  */
-export class Box2API extends runtime.BaseAPI {
+export class Box2API {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for center without sending the request
+     * Return the center point of a 2D bounding box.
+     * @summary Return the center point of a 2D bounding box.
+     * @param box2CenterRequest 
      */
-    protected async _centerRequestOpts(requestParameters: ApiBox2APICenterRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['box2CenterRequest'] == null) {
+    center(
+        box2CenterRequest: Box2CenterRequest
+    ): Vector2Result {
+        if (box2CenterRequest == null) {
             throw new runtime.RequiredError(
                 'box2CenterRequest',
                 'Required parameter "box2CenterRequest" was null or undefined when calling center().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Box2.center`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { box2CenterRequest: box2CenterRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Box2.center`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Box2CenterRequestToJSON(requestParameters['box2CenterRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Return the center point of a 2D bounding box.
-     * Return the center point of a 2D bounding box.
+     * Return whether a point lies inside or on a 2D bounding box.
+     * @summary Return whether a point lies inside or on a 2D bounding box.
+     * @param box2ContainsRequest 
      */
-    protected async _centerRaw(requestParameters: ApiBox2APICenterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._centerRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the center point of a 2D bounding box.
-     * Return the center point of a 2D bounding box.
-     */
-    async center(box2CenterRequest: Box2CenterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._centerRaw({ box2CenterRequest: box2CenterRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for contains without sending the request
-     */
-    protected async _containsRequestOpts(requestParameters: ApiBox2APIContainsRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['box2ContainsRequest'] == null) {
+    contains(
+        box2ContainsRequest: Box2ContainsRequest
+    ): BoolResult {
+        if (box2ContainsRequest == null) {
             throw new runtime.RequiredError(
                 'box2ContainsRequest',
                 'Required parameter "box2ContainsRequest" was null or undefined when calling contains().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Box2.contains`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { box2ContainsRequest: box2ContainsRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Box2.contains`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Box2ContainsRequestToJSON(requestParameters['box2ContainsRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Return whether a point lies inside or on a 2D bounding box.
-     * Return whether a point lies inside or on a 2D bounding box.
+     * Build a 2D bounding box from its center and size.
+     * @summary Build a 2D bounding box from its center and size.
+     * @param box2FromCenterSizeRequest 
      */
-    protected async _containsRaw(requestParameters: ApiBox2APIContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._containsRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return whether a point lies inside or on a 2D bounding box.
-     * Return whether a point lies inside or on a 2D bounding box.
-     */
-    async contains(box2ContainsRequest: Box2ContainsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._containsRaw({ box2ContainsRequest: box2ContainsRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for fromCenterSize without sending the request
-     */
-    protected async _fromCenterSizeRequestOpts(requestParameters: ApiBox2APIFromCenterSizeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['box2FromCenterSizeRequest'] == null) {
+    fromCenterSize(
+        box2FromCenterSizeRequest: Box2FromCenterSizeRequest
+    ): Box2Result {
+        if (box2FromCenterSizeRequest == null) {
             throw new runtime.RequiredError(
                 'box2FromCenterSizeRequest',
                 'Required parameter "box2FromCenterSizeRequest" was null or undefined when calling fromCenterSize().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Box2.fromCenterSize`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { box2FromCenterSizeRequest: box2FromCenterSizeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Box2.fromCenterSize`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Box2FromCenterSizeRequestToJSON(requestParameters['box2FromCenterSizeRequest']),
-        };
+        });
+        return Box2ResultFromJSON(response.json());
     }
 
     /**
-     * Build a 2D bounding box from its center and size.
-     * Build a 2D bounding box from its center and size.
+     * Return the width and height of a 2D bounding box as a vector.
+     * @summary Return the width and height of a 2D bounding box as a vector.
+     * @param box2SizeRequest 
      */
-    protected async _fromCenterSizeRaw(requestParameters: ApiBox2APIFromCenterSizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Box2Result>> {
-        const requestOptions = await this._fromCenterSizeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Box2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Build a 2D bounding box from its center and size.
-     * Build a 2D bounding box from its center and size.
-     */
-    async fromCenterSize(box2FromCenterSizeRequest: Box2FromCenterSizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Box2Result> {
-        const response = await this._fromCenterSizeRaw({ box2FromCenterSizeRequest: box2FromCenterSizeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for size without sending the request
-     */
-    protected async _sizeRequestOpts(requestParameters: ApiBox2APISizeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['box2SizeRequest'] == null) {
+    size(
+        box2SizeRequest: Box2SizeRequest
+    ): Vector2Result {
+        if (box2SizeRequest == null) {
             throw new runtime.RequiredError(
                 'box2SizeRequest',
                 'Required parameter "box2SizeRequest" was null or undefined when calling size().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Box2.size`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { box2SizeRequest: box2SizeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Box2.size`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Box2SizeRequestToJSON(requestParameters['box2SizeRequest']),
-        };
-    }
-
-    /**
-     * Return the width and height of a 2D bounding box as a vector.
-     * Return the width and height of a 2D bounding box as a vector.
-     */
-    protected async _sizeRaw(requestParameters: ApiBox2APISizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._sizeRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the width and height of a 2D bounding box as a vector.
-     * Return the width and height of a 2D bounding box as a vector.
-     */
-    async size(box2SizeRequest: Box2SizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._sizeRaw({ box2SizeRequest: box2SizeRequest }, initOverrides);
-        return await response.value();
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
 }

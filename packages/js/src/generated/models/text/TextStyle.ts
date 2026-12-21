@@ -144,8 +144,9 @@ export interface TextStyle {
 
 
 
+
 /**
- * Check if a given object implements the TextStyle interface.
+ * Type guard that checks whether `value` matches `TextStyle`.
  */
 export function instanceOfTextStyle(value: object): value is TextStyle {
     return true;

@@ -33,8 +33,9 @@ export interface DiagnoseStoryboardRequest {
     storyboard: Storyboard;
 }
 
+
 /**
- * Check if a given object implements the DiagnoseStoryboardRequest interface.
+ * Type guard that checks whether `value` matches `DiagnoseStoryboardRequest`.
  */
 export function instanceOfDiagnoseStoryboardRequest(value: object): value is DiagnoseStoryboardRequest {
     if (!('storyboard' in value) || value['storyboard'] === undefined) return false;

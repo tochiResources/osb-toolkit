@@ -45,8 +45,9 @@ export interface EllipseRequest {
     radiusY: number;
 }
 
+
 /**
- * Check if a given object implements the EllipseRequest interface.
+ * Type guard that checks whether `value` matches `EllipseRequest`.
  */
 export function instanceOfEllipseRequest(value: object): value is EllipseRequest {
     if (!('center' in value) || value['center'] === undefined) return false;

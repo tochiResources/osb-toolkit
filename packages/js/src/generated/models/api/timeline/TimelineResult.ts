@@ -33,8 +33,9 @@ export interface TimelineResult {
     value: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineResult interface.
+ * Type guard that checks whether `value` matches `TimelineResult`.
  */
 export function instanceOfTimelineResult(value: object): value is TimelineResult {
     if (!('value' in value) || value['value'] === undefined) return false;

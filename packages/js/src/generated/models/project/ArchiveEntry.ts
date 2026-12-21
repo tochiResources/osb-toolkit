@@ -29,8 +29,9 @@ export interface ArchiveEntry {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the ArchiveEntry interface.
+ * Type guard that checks whether `value` matches `ArchiveEntry`.
  */
 export function instanceOfArchiveEntry(value: object): value is ArchiveEntry {
     if (!('bytes' in value) || value['bytes'] === undefined) return false;

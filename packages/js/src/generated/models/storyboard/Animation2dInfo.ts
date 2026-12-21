@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Sprite2dInfo } from './Sprite2dInfo';
 import { mapValues } from '../../runtime';
+import type { Sprite2dInfo as ParentModel } from './Sprite2dInfo';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -76,11 +76,7 @@ import {
  * @export
  * @interface Animation2dInfo
  */
-export interface Animation2dInfo extends Sprite2dInfo {
-    /**
-     * The object's zero-based index among its siblings.
-     */
-    readonly index: number;
+export interface Animation2dInfo extends ParentModel {
     /**
      * Animation metadata, or `null` for a still sprite.
      */
@@ -89,8 +85,9 @@ export interface Animation2dInfo extends Sprite2dInfo {
 
 
 
+
 /**
- * Check if a given object implements the Animation2dInfo interface.
+ * Type guard that checks whether `value` matches `Animation2dInfo`.
  */
 export function instanceOfAnimation2dInfo(value: object): value is Animation2dInfo {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -158,12 +155,12 @@ export function Animation2dInfoToJSONTyped(value?: Animation2dInfo | null, ignor
     }
 
     return {
-        'index': value['index'],
         
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object2dInfoToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
+        'index': value['index'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],

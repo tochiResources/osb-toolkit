@@ -29,8 +29,9 @@ export interface IoWriteTextRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the IoWriteTextRequest interface.
+ * Type guard that checks whether `value` matches `IoWriteTextRequest`.
  */
 export function instanceOfIoWriteTextRequest(value: object): value is IoWriteTextRequest {
     if (!('content' in value) || value['content'] === undefined) return false;

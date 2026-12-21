@@ -37,8 +37,9 @@ export interface ColorRotateHueRequest {
     degrees: number;
 }
 
+
 /**
- * Check if a given object implements the ColorRotateHueRequest interface.
+ * Type guard that checks whether `value` matches `ColorRotateHueRequest`.
  */
 export function instanceOfColorRotateHueRequest(value: object): value is ColorRotateHueRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

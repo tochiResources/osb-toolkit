@@ -25,8 +25,9 @@ export interface OptionalStringResult {
     value?: string | null;
 }
 
+
 /**
- * Check if a given object implements the OptionalStringResult interface.
+ * Type guard that checks whether `value` matches `OptionalStringResult`.
  */
 export function instanceOfOptionalStringResult(value: object): value is OptionalStringResult {
     return true;

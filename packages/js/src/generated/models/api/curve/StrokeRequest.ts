@@ -41,8 +41,9 @@ export interface StrokeRequest {
     width: number;
 }
 
+
 /**
- * Check if a given object implements the StrokeRequest interface.
+ * Type guard that checks whether `value` matches `StrokeRequest`.
  */
 export function instanceOfStrokeRequest(value: object): value is StrokeRequest {
     if (!('points' in value) || value['points'] === undefined) return false;

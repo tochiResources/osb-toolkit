@@ -37,8 +37,9 @@ export interface AeWriteResult {
     report: AeReport;
 }
 
+
 /**
- * Check if a given object implements the AeWriteResult interface.
+ * Type guard that checks whether `value` matches `AeWriteResult`.
  */
 export function instanceOfAeWriteResult(value: object): value is AeWriteResult {
     if (!('report' in value) || value['report'] === undefined) return false;

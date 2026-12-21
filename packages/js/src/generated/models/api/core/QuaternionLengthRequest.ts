@@ -33,8 +33,9 @@ export interface QuaternionLengthRequest {
     quaternion: Quaternion;
 }
 
+
 /**
- * Check if a given object implements the QuaternionLengthRequest interface.
+ * Type guard that checks whether `value` matches `QuaternionLengthRequest`.
  */
 export function instanceOfQuaternionLengthRequest(value: object): value is QuaternionLengthRequest {
     if (!('quaternion' in value) || value['quaternion'] === undefined) return false;

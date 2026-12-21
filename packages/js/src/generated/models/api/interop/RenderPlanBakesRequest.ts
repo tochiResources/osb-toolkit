@@ -44,8 +44,9 @@ export interface RenderPlanBakesRequest {
     project: AeProject;
 }
 
+
 /**
- * Check if a given object implements the RenderPlanBakesRequest interface.
+ * Type guard that checks whether `value` matches `RenderPlanBakesRequest`.
  */
 export function instanceOfRenderPlanBakesRequest(value: object): value is RenderPlanBakesRequest {
     if (!('project' in value) || value['project'] === undefined) return false;

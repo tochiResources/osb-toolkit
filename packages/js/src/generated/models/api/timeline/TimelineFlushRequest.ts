@@ -33,8 +33,9 @@ export interface TimelineFlushRequest {
     timeline: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineFlushRequest interface.
+ * Type guard that checks whether `value` matches `TimelineFlushRequest`.
  */
 export function instanceOfTimelineFlushRequest(value: object): value is TimelineFlushRequest {
     if (!('timeline' in value) || value['timeline'] === undefined) return false;

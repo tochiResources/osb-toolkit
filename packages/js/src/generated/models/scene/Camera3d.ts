@@ -164,8 +164,9 @@ export interface Camera3d {
 
 
 
+
 /**
- * Check if a given object implements the Camera3d interface.
+ * Type guard that checks whether `value` matches `Camera3d`.
  */
 export function instanceOfCamera3d(value: object): value is Camera3d {
     return true;

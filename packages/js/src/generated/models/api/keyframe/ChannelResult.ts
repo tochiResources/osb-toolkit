@@ -33,8 +33,9 @@ export interface ChannelResult {
     value: Channel2d;
 }
 
+
 /**
- * Check if a given object implements the ChannelResult interface.
+ * Type guard that checks whether `value` matches `ChannelResult`.
  */
 export function instanceOfChannelResult(value: object): value is ChannelResult {
     if (!('value' in value) || value['value'] === undefined) return false;

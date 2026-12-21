@@ -30,7 +30,7 @@ export abstract class Assets {
      *
      * @returns The number of files copied
      */
-    static async copy(entries: AssetCopyEntry[]): Promise<IntResult>;
+    static copy(entries: AssetCopyEntry[]): IntResult;
     /**
      * Run a copy plan, creating target folders. Returns the number of files copied.
      *
@@ -38,7 +38,7 @@ export abstract class Assets {
      *
      * @returns The number of files copied
      */
-    static async copy(options: AssetCopyOptions): Promise<IntResult>;
+    static copy(options: AssetCopyOptions): IntResult;
     /**
      * Run a copy plan, creating target folders. Returns the number of files copied.
      *
@@ -46,7 +46,7 @@ export abstract class Assets {
      *
      * @returns The number of files copied
      */
-    static async copy(...args: unknown[]): Promise<IntResult> {
+    static copy(...args: unknown[]): IntResult {
         const options: AssetCopyOptions =
             args.length === 1 && isAssetCopyOptions(args[0])
             ? args[0]
@@ -67,7 +67,7 @@ export abstract class Assets {
      *
      * @returns The copies
      */
-    static async copyPlan(entries: AssetManifestEntry[], projectRoot: string, mapsetRoot: string): Promise<AssetCopyPlan>;
+    static copyPlan(entries: AssetManifestEntry[], projectRoot: string, mapsetRoot: string): AssetCopyPlan;
     /**
      * Resolve a manifest into absolute copies from the project root to the mapset root.
      *
@@ -75,7 +75,7 @@ export abstract class Assets {
      *
      * @returns The copies
      */
-    static async copyPlan(options: AssetCopyPlanOptions): Promise<AssetCopyPlan>;
+    static copyPlan(options: AssetCopyPlanOptions): AssetCopyPlan;
     /**
      * Resolve a manifest into absolute copies from the project root to the mapset root.
      *
@@ -83,7 +83,7 @@ export abstract class Assets {
      *
      * @returns The copies
      */
-    static async copyPlan(...args: unknown[]): Promise<AssetCopyPlan> {
+    static copyPlan(...args: unknown[]): AssetCopyPlan {
         const options: AssetCopyPlanOptions =
             args.length === 1 && isAssetCopyPlanOptions(args[0])
             ? args[0]
@@ -102,7 +102,7 @@ export abstract class Assets {
      *
      * @returns The manifest
      */
-    static async manifest(assets: AssetSource[]): Promise<AssetManifest>;
+    static manifest(assets: AssetSource[]): AssetManifest;
     /**
      * Map project assets to their paths in the mapset's storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.
      *
@@ -111,7 +111,7 @@ export abstract class Assets {
      *
      * @returns The manifest
      */
-    static async manifest(assets: AssetSource[], options?: Omit<AssetManifestOptions, 'assets'>): Promise<AssetManifest>;
+    static manifest(assets: AssetSource[], options?: Omit<AssetManifestOptions, 'assets'>): AssetManifest;
     /**
      * Map project assets to their paths in the mapset's storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.
      *
@@ -119,7 +119,7 @@ export abstract class Assets {
      *
      * @returns The manifest
      */
-    static async manifest(options: AssetManifestOptions): Promise<AssetManifest>;
+    static manifest(options: AssetManifestOptions): AssetManifest;
     /**
      * Map project assets to their paths in the mapset's storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.
      *
@@ -127,7 +127,7 @@ export abstract class Assets {
      *
      * @returns The manifest
      */
-    static async manifest(...args: unknown[]): Promise<AssetManifest> {
+    static manifest(...args: unknown[]): AssetManifest {
         const options: AssetManifestOptions =
             args.length === 1 && isAssetManifestOptions(args[0])
             ? args[0]

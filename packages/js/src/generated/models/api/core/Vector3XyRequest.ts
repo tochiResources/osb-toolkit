@@ -33,8 +33,9 @@ export interface Vector3XyRequest {
     value: Vector3;
 }
 
+
 /**
- * Check if a given object implements the Vector3XyRequest interface.
+ * Type guard that checks whether `value` matches `Vector3XyRequest`.
  */
 export function instanceOfVector3XyRequest(value: object): value is Vector3XyRequest {
     if (!('value' in value) || value['value'] === undefined) return false;

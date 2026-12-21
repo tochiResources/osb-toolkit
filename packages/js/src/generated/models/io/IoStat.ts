@@ -54,8 +54,9 @@ export interface IoStat {
     size: number;
 }
 
+
 /**
- * Check if a given object implements the IoStat interface.
+ * Type guard that checks whether `value` matches `IoStat`.
  */
 export function instanceOfIoStat(value: object): value is IoStat {
     if (!('isDir' in value) || value['isDir'] === undefined) return false;

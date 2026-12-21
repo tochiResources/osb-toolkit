@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { SpriteInfo } from './SpriteInfo';
 import { mapValues } from '../../runtime';
+import type { SpriteInfo as ParentModel } from './SpriteInfo';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -55,17 +55,14 @@ import {
  * @export
  * @interface AnimationInfo
  */
-export interface AnimationInfo extends SpriteInfo {
-    /**
-     * The sprite's zero-based index within its layer.
-     */
-    readonly index: number;
+export interface AnimationInfo extends ParentModel {
 }
 
 
 
+
 /**
- * Check if a given object implements the AnimationInfo interface.
+ * Type guard that checks whether `value` matches `AnimationInfo`.
  */
 export function instanceOfAnimationInfo(value: object): value is AnimationInfo {
     if (!('activeSpans' in value) || value['activeSpans'] === undefined) return false;
@@ -149,7 +146,6 @@ export function AnimationInfoToJSONTyped(value?: AnimationInfo | null, ignoreDis
     }
 
     return {
-        'index': value['index'],
         
         'activeSpans': ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'additive': value['additive'],
@@ -160,6 +156,7 @@ export function AnimationInfoToJSONTyped(value?: AnimationInfo | null, ignoreDis
         'exclude': value['exclude'],
         'flipH': value['flipH'],
         'flipV': value['flipV'],
+        'index': value['index'],
         'layer': value['layer'],
         'loopCount': value['loopCount'],
         'name': value['name'],

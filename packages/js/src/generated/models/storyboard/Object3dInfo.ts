@@ -63,8 +63,9 @@ export interface Object3dInfo {
 
 
 
+
 /**
- * Check if a given object implements the Object3dInfo interface.
+ * Type guard that checks whether `value` matches `Object3dInfo`.
  */
 export function instanceOfObject3dInfo(value: object): value is Object3dInfo {
     if (!('index' in value) || value['index'] === undefined) return false;
@@ -114,12 +115,12 @@ export function Object3dInfoToJSONTyped(value?: Object3dInfo | null, ignoreDiscr
     }
 
     return {
-        'index': value['index'],
         
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Object3dInfoToJSON)),
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'exclude': value['exclude'],
+        'index': value['index'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'name': value['name'],

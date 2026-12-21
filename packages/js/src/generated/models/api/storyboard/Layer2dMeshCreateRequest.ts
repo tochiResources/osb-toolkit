@@ -58,8 +58,9 @@ export interface Layer2dMeshCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Layer2dMeshCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer2dMeshCreateRequest`.
  */
 export function instanceOfLayer2dMeshCreateRequest(value: object): value is Layer2dMeshCreateRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

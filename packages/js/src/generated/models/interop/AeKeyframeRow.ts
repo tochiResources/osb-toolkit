@@ -91,8 +91,9 @@ export interface AeKeyframeRow {
 
 
 
+
 /**
- * Check if a given object implements the AeKeyframeRow interface.
+ * Type guard that checks whether `value` matches `AeKeyframeRow`.
  */
 export function instanceOfAeKeyframeRow(value: object): value is AeKeyframeRow {
     return true;

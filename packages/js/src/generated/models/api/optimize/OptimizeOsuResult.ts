@@ -37,8 +37,9 @@ export interface OptimizeOsuResult {
     text: string;
 }
 
+
 /**
- * Check if a given object implements the OptimizeOsuResult interface.
+ * Type guard that checks whether `value` matches `OptimizeOsuResult`.
  */
 export function instanceOfOptimizeOsuResult(value: object): value is OptimizeOsuResult {
     if (!('stats' in value) || value['stats'] === undefined) return false;

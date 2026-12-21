@@ -25,8 +25,9 @@ export interface ErrorResult {
     error: string;
 }
 
+
 /**
- * Check if a given object implements the ErrorResult interface.
+ * Type guard that checks whether `value` matches `ErrorResult`.
  */
 export function instanceOfErrorResult(value: object): value is ErrorResult {
     if (!('error' in value) || value['error'] === undefined) return false;

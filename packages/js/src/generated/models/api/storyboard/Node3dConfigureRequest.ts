@@ -144,8 +144,9 @@ export interface Node3dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Node3dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Node3dConfigureRequest`.
  */
 export function instanceOfNode3dConfigureRequest(value: object): value is Node3dConfigureRequest {
     return true;

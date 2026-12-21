@@ -37,8 +37,9 @@ export interface ResolvedSpriteOutput {
     scale: Vector2;
 }
 
+
 /**
- * Check if a given object implements the ResolvedSpriteOutput interface.
+ * Type guard that checks whether `value` matches `ResolvedSpriteOutput`.
  */
 export function instanceOfResolvedSpriteOutput(value: object): value is ResolvedSpriteOutput {
     if (!('rotation' in value) || value['rotation'] === undefined) return false;

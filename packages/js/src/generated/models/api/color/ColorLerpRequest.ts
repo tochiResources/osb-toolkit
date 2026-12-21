@@ -41,8 +41,9 @@ export interface ColorLerpRequest {
     t: number;
 }
 
+
 /**
- * Check if a given object implements the ColorLerpRequest interface.
+ * Type guard that checks whether `value` matches `ColorLerpRequest`.
  */
 export function instanceOfColorLerpRequest(value: object): value is ColorLerpRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

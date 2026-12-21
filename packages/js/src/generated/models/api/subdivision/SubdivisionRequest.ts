@@ -59,8 +59,9 @@ export interface SubdivisionRequest {
     projection: SpriteProjection;
 }
 
+
 /**
- * Check if a given object implements the SubdivisionRequest interface.
+ * Type guard that checks whether `value` matches `SubdivisionRequest`.
  */
 export function instanceOfSubdivisionRequest(value: object): value is SubdivisionRequest {
     if (!('anchor' in value) || value['anchor'] === undefined) return false;

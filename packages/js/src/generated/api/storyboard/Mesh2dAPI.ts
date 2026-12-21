@@ -104,1017 +104,496 @@ import {
     Vector2ResultToJSON,
 } from '../../models/api/core/Vector2Result';
 
-export interface ApiMesh2dAPIAdditiveAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIAnchorAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIColorAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIConfigureRequest {
-    /**
-     * 
-     */
-    mesh2dConfigureRequest: Mesh2dConfigureRequest;
-}
-
-export interface ApiMesh2dAPIDofAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIFacesAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIInfoRequest {
-    /**
-     * 
-     */
-    object2dRequest: Object2dRequest;
-}
-
-export interface ApiMesh2dAPILodAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIMaterialsAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIOpacityAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIPointsAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIPositionAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIRotationAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIRotationFlipRequest {
-    /**
-     * 
-     */
-    mesh2dRotationFlipRequest: Mesh2dRotationFlipRequest;
-}
-
-export interface ApiMesh2dAPIScaleAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIStateAtRequest {
-    /**
-     * 
-     */
-    object2dStateRequest: Object2dStateRequest;
-}
-
-export interface ApiMesh2dAPITexturePathAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
-export interface ApiMesh2dAPIVerticesAtRequest {
-    /**
-     * 
-     */
-    object2dTimeRequest: Object2dTimeRequest;
-}
-
 /**
  * 
  */
-export class Mesh2dAPI extends runtime.BaseAPI {
+export class Mesh2dAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for additiveAt without sending the request
+     * Return whether the 2d mesh is additive at a time.
+     * @summary Return whether the 2d mesh is additive at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _additiveAtRequestOpts(requestParameters: ApiMesh2dAPIAdditiveAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    additiveAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): BoolResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling additiveAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.additiveAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.additiveAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return BoolResultFromJSON(response.json());
     }
 
     /**
-     * Return whether the 2d mesh is additive at a time.
-     * Return whether the 2d mesh is additive at a time.
+     * Sample the 2d mesh\'s local anchor at a time.
+     * @summary Sample the 2d mesh\'s local anchor at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _additiveAtRaw(requestParameters: ApiMesh2dAPIAdditiveAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
-        const requestOptions = await this._additiveAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return whether the 2d mesh is additive at a time.
-     * Return whether the 2d mesh is additive at a time.
-     */
-    async additiveAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
-        const response = await this._additiveAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for anchorAt without sending the request
-     */
-    protected async _anchorAtRequestOpts(requestParameters: ApiMesh2dAPIAnchorAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    anchorAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): Vector2Result {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling anchorAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.anchorAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.anchorAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d mesh\'s local anchor at a time.
-     * Sample the 2d mesh\'s local anchor at a time.
+     * Sample the 2d mesh\'s color at a time.
+     * @summary Sample the 2d mesh\'s color at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _anchorAtRaw(requestParameters: ApiMesh2dAPIAnchorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._anchorAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d mesh\'s local anchor at a time.
-     * Sample the 2d mesh\'s local anchor at a time.
-     */
-    async anchorAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._anchorAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for colorAt without sending the request
-     */
-    protected async _colorAtRequestOpts(requestParameters: ApiMesh2dAPIColorAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    colorAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): ColorResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling colorAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.colorAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.colorAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return ColorResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d mesh\'s color at a time.
-     * Sample the 2d mesh\'s color at a time.
+     * Set the 2d mesh\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * @summary Set the 2d mesh\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * @param mesh2dConfigureRequest 
      */
-    protected async _colorAtRaw(requestParameters: ApiMesh2dAPIColorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
-        const requestOptions = await this._colorAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d mesh\'s color at a time.
-     * Sample the 2d mesh\'s color at a time.
-     */
-    async colorAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
-        const response = await this._colorAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for configure without sending the request
-     */
-    protected async _configureRequestOpts(requestParameters: ApiMesh2dAPIConfigureRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mesh2dConfigureRequest'] == null) {
+    configure(
+        mesh2dConfigureRequest: Mesh2dConfigureRequest
+    ): Mesh2dInfo {
+        if (mesh2dConfigureRequest == null) {
             throw new runtime.RequiredError(
                 'mesh2dConfigureRequest',
                 'Required parameter "mesh2dConfigureRequest" was null or undefined when calling configure().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.configure`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mesh2dConfigureRequest: mesh2dConfigureRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.configure`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Mesh2dConfigureRequestToJSON(requestParameters['mesh2dConfigureRequest']),
-        };
+        });
+        return Mesh2dInfoFromJSON(response.json());
     }
 
     /**
-     * Set the 2d mesh\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     * Set the 2d mesh\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
+     * Return the 2d mesh\'s depth-of-field fallback information at a time.
+     * @summary Return the 2d mesh\'s depth-of-field fallback information at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _configureRaw(requestParameters: ApiMesh2dAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Mesh2dInfo>> {
-        const requestOptions = await this._configureRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Mesh2dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Set the 2d mesh\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     * Set the 2d mesh\'s static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
-     */
-    async configure(mesh2dConfigureRequest: Mesh2dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Mesh2dInfo> {
-        const response = await this._configureRaw({ mesh2dConfigureRequest: mesh2dConfigureRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for dofAt without sending the request
-     */
-    protected async _dofAtRequestOpts(requestParameters: ApiMesh2dAPIDofAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    dofAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): DOFSpriteInfo {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling dofAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.dofAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.dofAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return DOFSpriteInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 2d mesh\'s depth-of-field fallback information at a time.
-     * Return the 2d mesh\'s depth-of-field fallback information at a time.
+     * Return the 2d mesh\'s faces at a time.
+     * @summary Return the 2d mesh\'s faces at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _dofAtRaw(requestParameters: ApiMesh2dAPIDofAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DOFSpriteInfo>> {
-        const requestOptions = await this._dofAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => DOFSpriteInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 2d mesh\'s depth-of-field fallback information at a time.
-     * Return the 2d mesh\'s depth-of-field fallback information at a time.
-     */
-    async dofAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DOFSpriteInfo> {
-        const response = await this._dofAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for facesAt without sending the request
-     */
-    protected async _facesAtRequestOpts(requestParameters: ApiMesh2dAPIFacesAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    facesAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): MeshFacesResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling facesAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.facesAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.facesAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return MeshFacesResultFromJSON(response.json());
     }
 
     /**
-     * Return the 2d mesh\'s faces at a time.
-     * Return the 2d mesh\'s faces at a time.
+     * Return the 2d mesh\'s identity, transform and geometry information.
+     * @summary Return the 2d mesh\'s identity, transform and geometry information.
+     * @param object2dRequest 
      */
-    protected async _facesAtRaw(requestParameters: ApiMesh2dAPIFacesAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MeshFacesResult>> {
-        const requestOptions = await this._facesAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MeshFacesResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 2d mesh\'s faces at a time.
-     * Return the 2d mesh\'s faces at a time.
-     */
-    async facesAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MeshFacesResult> {
-        const response = await this._facesAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for info without sending the request
-     */
-    protected async _infoRequestOpts(requestParameters: ApiMesh2dAPIInfoRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dRequest'] == null) {
+    info(
+        object2dRequest: Object2dRequest
+    ): Mesh2dInfo {
+        if (object2dRequest == null) {
             throw new runtime.RequiredError(
                 'object2dRequest',
                 'Required parameter "object2dRequest" was null or undefined when calling info().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.info`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dRequest: object2dRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.info`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dRequestToJSON(requestParameters['object2dRequest']),
-        };
+        });
+        return Mesh2dInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 2d mesh\'s identity, transform and geometry information.
-     * Return the 2d mesh\'s identity, transform and geometry information.
+     * Return the 2d mesh\'s level-of-detail fallback information at a time.
+     * @summary Return the 2d mesh\'s level-of-detail fallback information at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _infoRaw(requestParameters: ApiMesh2dAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Mesh2dInfo>> {
-        const requestOptions = await this._infoRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Mesh2dInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 2d mesh\'s identity, transform and geometry information.
-     * Return the 2d mesh\'s identity, transform and geometry information.
-     */
-    async info(object2dRequest: Object2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Mesh2dInfo> {
-        const response = await this._infoRaw({ object2dRequest: object2dRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for lodAt without sending the request
-     */
-    protected async _lodAtRequestOpts(requestParameters: ApiMesh2dAPILodAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    lodAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): LODSpriteInfo {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling lodAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.lodAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.lodAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return LODSpriteInfoFromJSON(response.json());
     }
 
     /**
-     * Return the 2d mesh\'s level-of-detail fallback information at a time.
-     * Return the 2d mesh\'s level-of-detail fallback information at a time.
+     * Return the 2d mesh\'s material map at a time.
+     * @summary Return the 2d mesh\'s material map at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _lodAtRaw(requestParameters: ApiMesh2dAPILodAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LODSpriteInfo>> {
-        const requestOptions = await this._lodAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LODSpriteInfoFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 2d mesh\'s level-of-detail fallback information at a time.
-     * Return the 2d mesh\'s level-of-detail fallback information at a time.
-     */
-    async lodAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LODSpriteInfo> {
-        const response = await this._lodAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for materialsAt without sending the request
-     */
-    protected async _materialsAtRequestOpts(requestParameters: ApiMesh2dAPIMaterialsAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    materialsAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): MeshMaterialsResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling materialsAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.materialsAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.materialsAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return MeshMaterialsResultFromJSON(response.json());
     }
 
     /**
-     * Return the 2d mesh\'s material map at a time.
-     * Return the 2d mesh\'s material map at a time.
+     * Sample the 2d mesh\'s opacity at a time.
+     * @summary Sample the 2d mesh\'s opacity at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _materialsAtRaw(requestParameters: ApiMesh2dAPIMaterialsAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MeshMaterialsResult>> {
-        const requestOptions = await this._materialsAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => MeshMaterialsResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 2d mesh\'s material map at a time.
-     * Return the 2d mesh\'s material map at a time.
-     */
-    async materialsAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MeshMaterialsResult> {
-        const response = await this._materialsAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for opacityAt without sending the request
-     */
-    protected async _opacityAtRequestOpts(requestParameters: ApiMesh2dAPIOpacityAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    opacityAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): ScalarResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling opacityAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.opacityAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.opacityAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d mesh\'s opacity at a time.
-     * Sample the 2d mesh\'s opacity at a time.
+     * Sample the 2d mesh\'s points at a time.
+     * @summary Sample the 2d mesh\'s points at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _opacityAtRaw(requestParameters: ApiMesh2dAPIOpacityAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._opacityAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d mesh\'s opacity at a time.
-     * Sample the 2d mesh\'s opacity at a time.
-     */
-    async opacityAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._opacityAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for pointsAt without sending the request
-     */
-    protected async _pointsAtRequestOpts(requestParameters: ApiMesh2dAPIPointsAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    pointsAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): PointListResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling pointsAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.pointsAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.pointsAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return PointListResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d mesh\'s points at a time.
-     * Sample the 2d mesh\'s points at a time.
+     * Sample the 2d mesh\'s local position at a time.
+     * @summary Sample the 2d mesh\'s local position at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _pointsAtRaw(requestParameters: ApiMesh2dAPIPointsAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PointListResult>> {
-        const requestOptions = await this._pointsAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => PointListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d mesh\'s points at a time.
-     * Sample the 2d mesh\'s points at a time.
-     */
-    async pointsAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
-        const response = await this._pointsAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for positionAt without sending the request
-     */
-    protected async _positionAtRequestOpts(requestParameters: ApiMesh2dAPIPositionAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    positionAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): Vector2Result {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling positionAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.positionAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.positionAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d mesh\'s local position at a time.
-     * Sample the 2d mesh\'s local position at a time.
+     * Sample the 2d mesh\'s local rotation at a time.
+     * @summary Sample the 2d mesh\'s local rotation at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _positionAtRaw(requestParameters: ApiMesh2dAPIPositionAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._positionAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d mesh\'s local position at a time.
-     * Sample the 2d mesh\'s local position at a time.
-     */
-    async positionAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._positionAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationAt without sending the request
-     */
-    protected async _rotationAtRequestOpts(requestParameters: ApiMesh2dAPIRotationAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    rotationAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): ScalarResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling rotationAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.rotationAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.rotationAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return ScalarResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d mesh\'s local rotation at a time.
-     * Sample the 2d mesh\'s local rotation at a time.
+     * Flip the rotation of a 2d mesh state.
+     * @summary Flip the rotation of a 2d mesh state.
+     * @param mesh2dRotationFlipRequest 
      */
-    protected async _rotationAtRaw(requestParameters: ApiMesh2dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
-        const requestOptions = await this._rotationAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d mesh\'s local rotation at a time.
-     * Sample the 2d mesh\'s local rotation at a time.
-     */
-    async rotationAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
-        const response = await this._rotationAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for rotationFlip without sending the request
-     */
-    protected async _rotationFlipRequestOpts(requestParameters: ApiMesh2dAPIRotationFlipRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['mesh2dRotationFlipRequest'] == null) {
+    rotationFlip(
+        mesh2dRotationFlipRequest: Mesh2dRotationFlipRequest
+    ): Object2dState {
+        if (mesh2dRotationFlipRequest == null) {
             throw new runtime.RequiredError(
                 'mesh2dRotationFlipRequest',
                 'Required parameter "mesh2dRotationFlipRequest" was null or undefined when calling rotationFlip().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.rotationFlip`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { mesh2dRotationFlipRequest: mesh2dRotationFlipRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.rotationFlip`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Mesh2dRotationFlipRequestToJSON(requestParameters['mesh2dRotationFlipRequest']),
-        };
+        });
+        return Object2dStateFromJSON(response.json());
     }
 
     /**
-     * Flip the rotation of a 2d mesh state.
-     * Flip the rotation of a 2d mesh state.
+     * Sample the 2d mesh\'s local scale at a time.
+     * @summary Sample the 2d mesh\'s local scale at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _rotationFlipRaw(requestParameters: ApiMesh2dAPIRotationFlipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2dState>> {
-        const requestOptions = await this._rotationFlipRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dStateFromJSON(jsonValue));
-    }
-
-    /**
-     * Flip the rotation of a 2d mesh state.
-     * Flip the rotation of a 2d mesh state.
-     */
-    async rotationFlip(mesh2dRotationFlipRequest: Mesh2dRotationFlipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2dState> {
-        const response = await this._rotationFlipRaw({ mesh2dRotationFlipRequest: mesh2dRotationFlipRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for scaleAt without sending the request
-     */
-    protected async _scaleAtRequestOpts(requestParameters: ApiMesh2dAPIScaleAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    scaleAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): Vector2Result {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling scaleAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.scaleAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.scaleAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return Vector2ResultFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d mesh\'s local scale at a time.
-     * Sample the 2d mesh\'s local scale at a time.
+     * Sample the 2d mesh\'s full sprite and mesh state at a time.
+     * @summary Sample the 2d mesh\'s full sprite and mesh state at a time.
+     * @param object2dStateRequest 
      */
-    protected async _scaleAtRaw(requestParameters: ApiMesh2dAPIScaleAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2Result>> {
-        const requestOptions = await this._scaleAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Vector2ResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d mesh\'s local scale at a time.
-     * Sample the 2d mesh\'s local scale at a time.
-     */
-    async scaleAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2Result> {
-        const response = await this._scaleAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for stateAt without sending the request
-     */
-    protected async _stateAtRequestOpts(requestParameters: ApiMesh2dAPIStateAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dStateRequest'] == null) {
+    stateAt(
+        object2dStateRequest: Object2dStateRequest
+    ): Mesh2dState {
+        if (object2dStateRequest == null) {
             throw new runtime.RequiredError(
                 'object2dStateRequest',
                 'Required parameter "object2dStateRequest" was null or undefined when calling stateAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.stateAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dStateRequest: object2dStateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.stateAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dStateRequestToJSON(requestParameters['object2dStateRequest']),
-        };
+        });
+        return Mesh2dStateFromJSON(response.json());
     }
 
     /**
-     * Sample the 2d mesh\'s full sprite and mesh state at a time.
-     * Sample the 2d mesh\'s full sprite and mesh state at a time.
+     * Return the 2d mesh\'s active texture path at a time.
+     * @summary Return the 2d mesh\'s active texture path at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _stateAtRaw(requestParameters: ApiMesh2dAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Mesh2dState>> {
-        const requestOptions = await this._stateAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Mesh2dStateFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d mesh\'s full sprite and mesh state at a time.
-     * Sample the 2d mesh\'s full sprite and mesh state at a time.
-     */
-    async stateAt(object2dStateRequest: Object2dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Mesh2dState> {
-        const response = await this._stateAtRaw({ object2dStateRequest: object2dStateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for texturePathAt without sending the request
-     */
-    protected async _texturePathAtRequestOpts(requestParameters: ApiMesh2dAPITexturePathAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    texturePathAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): StringResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling texturePathAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.texturePathAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.texturePathAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
+        });
+        return StringResultFromJSON(response.json());
     }
 
     /**
-     * Return the 2d mesh\'s active texture path at a time.
-     * Return the 2d mesh\'s active texture path at a time.
+     * Sample the 2d mesh\'s vertices at a time.
+     * @summary Sample the 2d mesh\'s vertices at a time.
+     * @param object2dTimeRequest 
      */
-    protected async _texturePathAtRaw(requestParameters: ApiMesh2dAPITexturePathAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
-        const requestOptions = await this._texturePathAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => StringResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Return the 2d mesh\'s active texture path at a time.
-     * Return the 2d mesh\'s active texture path at a time.
-     */
-    async texturePathAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
-        const response = await this._texturePathAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for verticesAt without sending the request
-     */
-    protected async _verticesAtRequestOpts(requestParameters: ApiMesh2dAPIVerticesAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['object2dTimeRequest'] == null) {
+    verticesAt(
+        object2dTimeRequest: Object2dTimeRequest
+    ): PointListResult {
+        if (object2dTimeRequest == null) {
             throw new runtime.RequiredError(
                 'object2dTimeRequest',
                 'Required parameter "object2dTimeRequest" was null or undefined when calling verticesAt().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Mesh2d.verticesAt`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { object2dTimeRequest: object2dTimeRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/Mesh2d.verticesAt`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: Object2dTimeRequestToJSON(requestParameters['object2dTimeRequest']),
-        };
-    }
-
-    /**
-     * Sample the 2d mesh\'s vertices at a time.
-     * Sample the 2d mesh\'s vertices at a time.
-     */
-    protected async _verticesAtRaw(requestParameters: ApiMesh2dAPIVerticesAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PointListResult>> {
-        const requestOptions = await this._verticesAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => PointListResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample the 2d mesh\'s vertices at a time.
-     * Sample the 2d mesh\'s vertices at a time.
-     */
-    async verticesAt(object2dTimeRequest: Object2dTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
-        const response = await this._verticesAtRaw({ object2dTimeRequest: object2dTimeRequest }, initOverrides);
-        return await response.value();
+        });
+        return PointListResultFromJSON(response.json());
     }
 
 }

@@ -48,8 +48,9 @@ export interface OptimizeRequest {
     text: string;
 }
 
+
 /**
- * Check if a given object implements the OptimizeRequest interface.
+ * Type guard that checks whether `value` matches `OptimizeRequest`.
  */
 export function instanceOfOptimizeRequest(value: object): value is OptimizeRequest {
     if (!('options' in value) || value['options'] === undefined) return false;

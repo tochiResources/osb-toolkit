@@ -41,8 +41,9 @@ export interface MathMapRangeRequest {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the MathMapRangeRequest interface.
+ * Type guard that checks whether `value` matches `MathMapRangeRequest`.
  */
 export function instanceOfMathMapRangeRequest(value: object): value is MathMapRangeRequest {
     if (!('inMax' in value) || value['inMax'] === undefined) return false;

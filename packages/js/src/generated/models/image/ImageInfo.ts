@@ -45,8 +45,9 @@ export interface ImageInfo {
     width: number;
 }
 
+
 /**
- * Check if a given object implements the ImageInfo interface.
+ * Type guard that checks whether `value` matches `ImageInfo`.
  */
 export function instanceOfImageInfo(value: object): value is ImageInfo {
     if (!('alpha' in value) || value['alpha'] === undefined) return false;

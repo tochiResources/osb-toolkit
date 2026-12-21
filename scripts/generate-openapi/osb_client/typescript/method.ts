@@ -30,6 +30,7 @@ import {
   identityType,
   isLayerCreateOption,
   tsApiMethodName,
+  tsAsyncOperation,
   tsDoc,
   tsGuardName,
   tsParamName,
@@ -54,6 +55,10 @@ export function tsMethod(
   const methodPrefix = isStatic ? 'static ' : '';
   const apiMethod = tsApiMethodName(op.name);
   const result = tsResultType(tag, op, clientType, modelType);
+  const isAsync = tsAsyncOperation(tag, op);
+  const callPrefix = isAsync ? 'await ' : '';
+  const asyncKeyword = isAsync ? 'async ' : '';
+  const returnType = isAsync ? `Promise<${result}>` : result;
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const isLayer = tag === 'Layer' || tag === 'Group';
   const isSprite = tag === 'Sprite';
@@ -174,37 +179,51 @@ export function tsMethod(
   }
 
   const info = osbClientResultInfo(tag, op);
+  const apiCall = `${clientApi}.${apiMethod}(${call})`;
+  const asyncCall = `${callPrefix}${apiCall}`;
   if (info.kind === 'sprite') {
-    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSpriteClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sprite ?? ${isLayer ? '0' : 'this.sprite'});`;
+    statement = `        const handle = ${asyncCall};
+        return this.createSpriteClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sprite ?? ${isLayer ? '0' : 'this.sprite'});`;
   } else if (info.kind === 'animation') {
-    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createAnimationClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sprite ?? ${isLayer ? '0' : 'this.sprite'});`;
+    statement = `        const handle = ${asyncCall};
+        return this.createAnimationClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sprite ?? ${isLayer ? '0' : 'this.sprite'});`;
   } else if (info.kind === 'sample') {
     statement = isSample
-      ? `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSampleClient(handle.layer ?? this.layer, handle.sample ?? this.sample);`
-      : `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSampleClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sample ?? ${isLayer ? '0' : 'this.sample'});`;
+      ? `        const handle = ${asyncCall};
+        return this.createSampleClient(handle.layer ?? this.layer, handle.sample ?? this.sample);`
+      : `        const handle = ${asyncCall};
+        return this.createSampleClient(handle.layer ?? ${isLayer ? 'this.handle' : 'this.layer'}, handle.sample ?? ${isLayer ? '0' : 'this.sample'});`;
   } else if (info.kind === 'layerObject' || info.kind === 'layerClient') {
-    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createLayerClient(handle.layer ?? ${isLayer ? 'this.handle' : '0'});`;
+    statement = `        const handle = ${asyncCall};
+        return this.createLayerClient(handle.layer ?? ${isLayer ? 'this.handle' : '0'});`;
   } else if (info.kind === 'groupObject' || info.kind === 'groupClient') {
-    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createGroupClient(handle.layer ?? ${isLayer ? 'this.handle' : '0'});`;
+    statement = `        const handle = ${asyncCall};
+        return this.createGroupClient(handle.layer ?? ${isLayer ? 'this.handle' : '0'});`;
   } else if (info.kind === 'audioClient') {
-    statement = `        await ${clientApi}.${apiMethod}(${call});\n        return this.createAudioClient();`;
+    statement = isAsync
+      ? `        await ${apiCall};
+        return this.createAudioClient();`
+      : `        ${apiCall};
+        return this.createAudioClient();`;
   } else if (info.kind === 'spriteClient') {
-    statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSpriteClient(handle.layer, handle.sprite);`;
+    statement = `        const handle = ${asyncCall};
+        return this.createSpriteClient(handle.layer, handle.sprite);`;
   } else if (info.kind === 'valueClient') {
     const resultTag = info.raw ?? tag;
-    statement = `        const value = await ${clientApi}.${apiMethod}(${call});\n        return this.createValueClient('${resultTag}', value) as ${clientType(resultTag)};`;
+    statement = `        const value = ${asyncCall};
+        return this.createValueClient('${resultTag}', value) as ${clientType(resultTag)};`;
   } else if (info.kind === 'sceneCameraClient') {
-    statement = `        const value = await ${clientApi}.${apiMethod}(${call}) as { camera2d?: unknown; camera3d?: unknown };
+    statement = `        const value = ${asyncCall} as { camera2d?: unknown; camera3d?: unknown };
         return value.camera2d != null
             ? (this.createValueClient('Camera2d', value.camera2d) as ${clientType('Camera2d')})
             : (this.createValueClient('Camera3d', value.camera3d ?? {}) as ${clientType('Camera3d')});`;
   } else if (info.kind === 'void') {
-    statement = `        await ${clientApi}.${apiMethod}(${call});`;
+    statement = isAsync ? `        await ${apiCall};` : `        ${apiCall};`;
   } else if (info.property) {
-    const value = `(await ${clientApi}.${apiMethod}(${call})).${info.property}`;
+    const value = isAsync ? `(await ${apiCall}).${info.property}` : `${apiCall}.${info.property}`;
     statement = `        return ${info.kind === 'point' || info.nullable ? `${value} ?? null` : value};`;
   } else {
-    statement = `        return ${clientApi}.${apiMethod}(${call});`;
+    statement = `        return ${apiCall};`;
   }
 
   if (
@@ -229,7 +248,7 @@ export function tsMethod(
           { name: 'path', description: 'The texture path (relative to the mapset).' },
           { name: 'origin', description: 'The sprite anchor origin.' },
         ]) +
-          `    ${methodPrefix}async createSprite(layer: ${layerType}, path: string, origin: OsbOrigin): Promise<${result}>;`,
+          `    ${methodPrefix}${asyncKeyword}createSprite(layer: ${layerType}, path: string, origin: OsbOrigin): ${returnType};`,
         docFor([
           {
             name: 'layer',
@@ -242,7 +261,7 @@ export function tsMethod(
             description: 'The initial position; omitted means the sprite default.',
           },
         ]) +
-          `    ${methodPrefix}async createSprite(layer: ${layerType}, path: string, origin: OsbOrigin, position: Vector2 | null): Promise<${result}>;`
+          `    ${methodPrefix}${asyncKeyword}createSprite(layer: ${layerType}, path: string, origin: OsbOrigin, position: Vector2 | null): ${returnType};`
       );
       implementation = `optionsOrPath?: CreateSpriteOptions | Layer | string, origin?: OsbOrigin | string, position?: Vector2 | string | null, layer?: ${layerType} | Vector2 | null`;
       prelude = `        const firstValue = optionsOrPath as unknown;
@@ -268,7 +287,7 @@ export function tsMethod(
           { name: 'origin', description: 'The sprite anchor origin.' },
           { name: 'position', description: 'The initial position.' },
         ]) +
-          `    ${methodPrefix}async createAnimation(layer: ${layerType}, path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<${result}>;`
+          `    ${methodPrefix}${asyncKeyword}createAnimation(layer: ${layerType}, path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): ${returnType};`
       );
       implementation = `optionsOrPath?: CreateAnimationOptions | Layer | string, frames?: number | string, frameDelay?: number, loopType?: OsbLoopType | number, origin?: OsbOrigin | OsbLoopType, position?: Vector2 | OsbOrigin, layer?: ${layerType} | Vector2 | null`;
       prelude = `        const firstValue = optionsOrPath as unknown;
@@ -290,7 +309,7 @@ export function tsMethod(
           { name: 'path', description: 'The sample path (relative to the mapset).' },
           { name: 'time', description: 'The sample time in milliseconds.' },
         ]) +
-          `    ${methodPrefix}async createSample(layer: ${layerType}, path: string, time: number): Promise<${result}>;`,
+          `    ${methodPrefix}${asyncKeyword}createSample(layer: ${layerType}, path: string, time: number): ${returnType};`,
         docFor([
           {
             name: 'layer',
@@ -300,7 +319,7 @@ export function tsMethod(
           { name: 'time', description: 'The sample time in milliseconds.' },
           { name: 'volume', description: 'The sample volume (0..=100).' },
         ]) +
-          `    ${methodPrefix}async createSample(layer: ${layerType}, path: string, time: number, volume: number | null): Promise<${result}>;`
+          `    ${methodPrefix}${asyncKeyword}createSample(layer: ${layerType}, path: string, time: number, volume: number | null): ${returnType};`
       );
       implementation = `optionsOrPath?: CreateSampleOptions | Layer | string, time?: number | string, volume?: number | null, layer?: ${layerType} | number | null`;
       prelude = `        const firstValue = optionsOrPath as unknown;
@@ -335,16 +354,16 @@ export function tsMethod(
         }))
       );
       genericSignatures.push(
-        `${doc}    ${methodPrefix}async ${op.name}(${parameters}): Promise<${result}>;`
+        `${doc}    ${methodPrefix}${asyncKeyword}${op.name}(${parameters}): ${returnType};`
       );
     }
     genericSignatures.push(
-      `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    ${methodPrefix}async ${op.name}(options: ${option.name}): Promise<${result}>;`
+      `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    ${methodPrefix}${asyncKeyword}${op.name}(options: ${option.name}): ${returnType};`
     );
     const implementationDoc = tsDoc(tag, op, option, [
       { name: 'options', description: optionsDescription(option) },
     ]);
-    return `${[...signatures, ...genericSignatures].join('\n')}\n${implementationDoc}    ${methodPrefix}async ${op.name}(${implementation}): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
+    return `${[...signatures, ...genericSignatures].join('\n')}\n${implementationDoc}    ${methodPrefix}${asyncKeyword}${op.name}(${implementation}): ${returnType} {\n${prelude}\n${statement}\n    }`;
   }
 
   const overload =
@@ -356,7 +375,7 @@ export function tsMethod(
       isLayer && op.body === 'HandleRequest'
         ? [{ name: 'sprite', description: 'The sprite handle.' }]
         : [];
-    return `${tsDoc(tag, op, option, params)}    ${methodPrefix}async ${op.name}(${args}): Promise<${result}> {\n${statement}\n    }`;
+    return `${tsDoc(tag, op, option, params)}    ${methodPrefix}${asyncKeyword}${op.name}(${args}): ${returnType} {\n${statement}\n    }`;
   }
 
   const sets = overloadSets(op, option);
@@ -383,10 +402,10 @@ export function tsMethod(
           ]
         : []),
     ]);
-    return `${doc}    ${methodPrefix}async ${op.name}(${[...positional, ...rest].join(', ')}): Promise<${result}>;`;
+    return `${doc}    ${methodPrefix}${asyncKeyword}${op.name}(${[...positional, ...rest].join(', ')}): ${returnType};`;
   });
   signatures.push(
-    `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    ${methodPrefix}async ${op.name}(options: ${option.name}): Promise<${result}>;`
+    `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    ${methodPrefix}${asyncKeyword}${op.name}(options: ${option.name}): ${returnType};`
   );
   const cases = sets
     .map(set => {
@@ -401,7 +420,7 @@ export function tsMethod(
   const implementationDoc = tsDoc(tag, op, option, [
     { name: 'options', description: optionsDescription(option) },
   ]);
-  return `${signatures.join('\n')}\n${implementationDoc}    ${methodPrefix}async ${op.name}(...args: unknown[]): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
+  return `${signatures.join('\n')}\n${implementationDoc}    ${methodPrefix}${asyncKeyword}${op.name}(...args: unknown[]): ${returnType} {\n${prelude}\n${statement}\n    }`;
 }
 
 /** The typed command helpers on the osbClient `Sprite` client (the three shapes). */

@@ -61,8 +61,9 @@ export interface KeyframeScaleKeyframesRequest {
 
 
 
+
 /**
- * Check if a given object implements the KeyframeScaleKeyframesRequest interface.
+ * Type guard that checks whether `value` matches `KeyframeScaleKeyframesRequest`.
  */
 export function instanceOfKeyframeScaleKeyframesRequest(value: object): value is KeyframeScaleKeyframesRequest {
     if (!('factor' in value) || value['factor'] === undefined) return false;

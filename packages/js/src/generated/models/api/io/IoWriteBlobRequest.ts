@@ -37,8 +37,9 @@ export interface IoWriteBlobRequest {
     path: string;
 }
 
+
 /**
- * Check if a given object implements the IoWriteBlobRequest interface.
+ * Type guard that checks whether `value` matches `IoWriteBlobRequest`.
  */
 export function instanceOfIoWriteBlobRequest(value: object): value is IoWriteBlobRequest {
     if (!('blob' in value) || value['blob'] === undefined) return false;

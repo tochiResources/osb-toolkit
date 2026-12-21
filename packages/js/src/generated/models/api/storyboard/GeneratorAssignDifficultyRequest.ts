@@ -45,8 +45,9 @@ export interface GeneratorAssignDifficultyRequest {
     timeline?: number | null;
 }
 
+
 /**
- * Check if a given object implements the GeneratorAssignDifficultyRequest interface.
+ * Type guard that checks whether `value` matches `GeneratorAssignDifficultyRequest`.
  */
 export function instanceOfGeneratorAssignDifficultyRequest(value: object): value is GeneratorAssignDifficultyRequest {
     if (!('beatmap' in value) || value['beatmap'] === undefined) return false;

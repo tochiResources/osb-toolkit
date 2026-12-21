@@ -24,65 +24,37 @@ import {
     SubdivisionResultToJSON,
 } from '../../models/api/subdivision/SubdivisionResult';
 
-export interface ApiSubdivisionAPISpriteRequest {
-    /**
-     * 
-     */
-    subdivisionRequest: SubdivisionRequest;
-}
-
 /**
  * 
  */
-export class SubdivisionAPI extends runtime.BaseAPI {
+export class SubdivisionAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for sprite without sending the request
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
+     * @summary Subdivide a sprite into cells across a grid for rendering or spatial indexing.
+     * @param subdivisionRequest 
      */
-    protected async _spriteRequestOpts(requestParameters: ApiSubdivisionAPISpriteRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['subdivisionRequest'] == null) {
+    sprite(
+        subdivisionRequest: SubdivisionRequest
+    ): SubdivisionResult {
+        if (subdivisionRequest == null) {
             throw new runtime.RequiredError(
                 'subdivisionRequest',
                 'Required parameter "subdivisionRequest" was null or undefined when calling sprite().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Subdivision.sprite`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { subdivisionRequest: subdivisionRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/bridge/Subdivision.sprite`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: SubdivisionRequestToJSON(requestParameters['subdivisionRequest']),
-        };
-    }
-
-    /**
-     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
-     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
-     */
-    protected async _spriteRaw(requestParameters: ApiSubdivisionAPISpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubdivisionResult>> {
-        const requestOptions = await this._spriteRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => SubdivisionResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
-     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
-     */
-    async sprite(subdivisionRequest: SubdivisionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubdivisionResult> {
-        const response = await this._spriteRaw({ subdivisionRequest: subdivisionRequest }, initOverrides);
-        return await response.value();
+        });
+        return SubdivisionResultFromJSON(response.json());
     }
 
 }

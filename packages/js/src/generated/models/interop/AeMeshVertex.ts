@@ -41,8 +41,9 @@ export interface AeMeshVertex {
     top?: Array<number>;
 }
 
+
 /**
- * Check if a given object implements the AeMeshVertex interface.
+ * Type guard that checks whether `value` matches `AeMeshVertex`.
  */
 export function instanceOfAeMeshVertex(value: object): value is AeMeshVertex {
     return true;

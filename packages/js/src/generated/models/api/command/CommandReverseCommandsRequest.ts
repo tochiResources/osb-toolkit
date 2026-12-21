@@ -41,8 +41,9 @@ export interface CommandReverseCommandsRequest {
     start: number;
 }
 
+
 /**
- * Check if a given object implements the CommandReverseCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandReverseCommandsRequest`.
  */
 export function instanceOfCommandReverseCommandsRequest(value: object): value is CommandReverseCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

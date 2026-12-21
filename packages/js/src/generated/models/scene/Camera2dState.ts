@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Node2dState } from '../storyboard/Node2dState';
 import { mapValues } from '../../runtime';
+import type { Node2dState as ParentModel } from '../storyboard/Node2dState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -41,7 +41,7 @@ import {
  * @export
  * @interface Camera2dState
  */
-export interface Camera2dState extends Node2dState {
+export interface Camera2dState extends ParentModel {
     /**
      * Sampled zoom.
      */
@@ -50,8 +50,9 @@ export interface Camera2dState extends Node2dState {
 
 
 
+
 /**
- * Check if a given object implements the Camera2dState interface.
+ * Type guard that checks whether `value` matches `Camera2dState`.
  */
 export function instanceOfCamera2dState(value: object): value is Camera2dState {
     return true;

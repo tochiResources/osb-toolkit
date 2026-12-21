@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Sprite2dState } from './Sprite2dState';
 import { mapValues } from '../../runtime';
+import type { Sprite2dState as ParentModel } from './Sprite2dState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -55,7 +55,7 @@ import {
  * @export
  * @interface Animation2dState
  */
-export interface Animation2dState extends Sprite2dState {
+export interface Animation2dState extends ParentModel {
     /**
      * The active animation frame, when animated.
      */
@@ -68,8 +68,9 @@ export interface Animation2dState extends Sprite2dState {
 
 
 
+
 /**
- * Check if a given object implements the Animation2dState interface.
+ * Type guard that checks whether `value` matches `Animation2dState`.
  */
 export function instanceOfAnimation2dState(value: object): value is Animation2dState {
     return true;

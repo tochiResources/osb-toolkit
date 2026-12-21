@@ -37,8 +37,9 @@ export interface ImageColor {
     r: number;
 }
 
+
 /**
- * Check if a given object implements the ImageColor interface.
+ * Type guard that checks whether `value` matches `ImageColor`.
  */
 export function instanceOfImageColor(value: object): value is ImageColor {
     if (!('a' in value) || value['a'] === undefined) return false;

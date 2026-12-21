@@ -26,7 +26,7 @@ export abstract class Adapter {
      *
      * @returns The adapter
      */
-    static async get(id: string): Promise<AdapterDescriptor>;
+    static get(id: string): AdapterDescriptor;
     /**
      * Get an adapter by id.
      *
@@ -34,7 +34,7 @@ export abstract class Adapter {
      *
      * @returns The adapter
      */
-    static async get(options: AdapterIdOptions): Promise<AdapterDescriptor>;
+    static get(options: AdapterIdOptions): AdapterDescriptor;
     /**
      * Get an adapter by id.
      *
@@ -42,7 +42,7 @@ export abstract class Adapter {
      *
      * @returns The adapter
      */
-    static async get(...args: unknown[]): Promise<AdapterDescriptor> {
+    static get(...args: unknown[]): AdapterDescriptor {
         const options: AdapterIdOptions =
             args.length === 1 && isAdapterIdOptions(args[0])
             ? args[0]
@@ -59,7 +59,7 @@ export abstract class Adapter {
      *
      * @returns The adapters
      */
-    static async list(): Promise<AdapterList> {
+    static list(): AdapterList {
         return new AdapterAPI(this.configuration).list();
     }
 
@@ -70,7 +70,7 @@ export abstract class Adapter {
      *
      * @returns The registered adapter
      */
-    static async register(adapter: AdapterDescriptor): Promise<AdapterDescriptor>;
+    static register(adapter: AdapterDescriptor): AdapterDescriptor;
     /**
      * Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced.
      *
@@ -78,7 +78,7 @@ export abstract class Adapter {
      *
      * @returns The registered adapter
      */
-    static async register(options: AdapterRegisterOptions): Promise<AdapterDescriptor>;
+    static register(options: AdapterRegisterOptions): AdapterDescriptor;
     /**
      * Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced.
      *
@@ -86,7 +86,7 @@ export abstract class Adapter {
      *
      * @returns The registered adapter
      */
-    static async register(...args: unknown[]): Promise<AdapterDescriptor> {
+    static register(...args: unknown[]): AdapterDescriptor {
         const options: AdapterRegisterOptions =
             args.length === 1 && isAdapterRegisterOptions(args[0])
             ? args[0]
@@ -105,7 +105,7 @@ export abstract class Adapter {
      *
      * @returns Whether an adapter was removed
      */
-    static async unregister(id: string): Promise<boolean>;
+    static unregister(id: string): boolean;
     /**
      * Remove a host adapter. Returns whether one was removed; official adapters cannot be removed.
      *
@@ -113,7 +113,7 @@ export abstract class Adapter {
      *
      * @returns Whether an adapter was removed
      */
-    static async unregister(options: AdapterIdOptions): Promise<boolean>;
+    static unregister(options: AdapterIdOptions): boolean;
     /**
      * Remove a host adapter. Returns whether one was removed; official adapters cannot be removed.
      *
@@ -121,7 +121,7 @@ export abstract class Adapter {
      *
      * @returns Whether an adapter was removed
      */
-    static async unregister(...args: unknown[]): Promise<boolean> {
+    static unregister(...args: unknown[]): boolean {
         const options: AdapterIdOptions =
             args.length === 1 && isAdapterIdOptions(args[0])
             ? args[0]
@@ -130,6 +130,6 @@ export abstract class Adapter {
             : (() => {
                   throw new TypeError(`unregister: unsupported arguments`);
               })();
-        return (await new AdapterAPI(this.configuration).unregister(options)).value;
+        return new AdapterAPI(this.configuration).unregister(options).value;
     }
 }

@@ -48,7 +48,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Set the 3d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
-    async configure(options: Mesh3dConfigureOptions): Promise<Mesh3dInfo> {
+    configure(options: Mesh3dConfigureOptions): Mesh3dInfo {
         return new Mesh3dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Mesh3dAPI['configure']>[0]);
     }
 
@@ -59,7 +59,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d mesh's faces at a time.
      */
-    async facesAt(time: number): Promise<MeshFacesResult>;
+    facesAt(time: number): MeshFacesResult;
     /**
      * Return the 3d mesh's faces at a time.
      *
@@ -67,7 +67,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d mesh's faces at a time.
      */
-    async facesAt(options: Object3dTimeOptions): Promise<MeshFacesResult>;
+    facesAt(options: Object3dTimeOptions): MeshFacesResult;
     /**
      * Return the 3d mesh's faces at a time.
      *
@@ -75,7 +75,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d mesh's faces at a time.
      */
-    async facesAt(...args: unknown[]): Promise<MeshFacesResult> {
+    facesAt(...args: unknown[]): MeshFacesResult {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -92,7 +92,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d mesh's identity, transform and geometry information.
      */
-    async info(): Promise<Mesh3dInfo> {
+    info(): Mesh3dInfo {
         return new Mesh3dAPI(this.configuration).info({ object: this.value } as Parameters<Mesh3dAPI['info']>[0]);
     }
 
@@ -103,7 +103,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d mesh's material map at a time.
      */
-    async materialsAt(time: number): Promise<MeshMaterialsResult>;
+    materialsAt(time: number): MeshMaterialsResult;
     /**
      * Return the 3d mesh's material map at a time.
      *
@@ -111,7 +111,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d mesh's material map at a time.
      */
-    async materialsAt(options: Object3dTimeOptions): Promise<MeshMaterialsResult>;
+    materialsAt(options: Object3dTimeOptions): MeshMaterialsResult;
     /**
      * Return the 3d mesh's material map at a time.
      *
@@ -119,7 +119,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Return the 3d mesh's material map at a time.
      */
-    async materialsAt(...args: unknown[]): Promise<MeshMaterialsResult> {
+    materialsAt(...args: unknown[]): MeshMaterialsResult {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -138,7 +138,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d mesh's points at a time.
      */
-    async pointsAt(time: number): Promise<PointListResult>;
+    pointsAt(time: number): PointListResult;
     /**
      * Sample the 3d mesh's points at a time.
      *
@@ -146,7 +146,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d mesh's points at a time.
      */
-    async pointsAt(options: Object3dTimeOptions): Promise<PointListResult>;
+    pointsAt(options: Object3dTimeOptions): PointListResult;
     /**
      * Sample the 3d mesh's points at a time.
      *
@@ -154,7 +154,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d mesh's points at a time.
      */
-    async pointsAt(...args: unknown[]): Promise<PointListResult> {
+    pointsAt(...args: unknown[]): PointListResult {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -173,7 +173,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Flip the rotation of a 3d mesh state.
      */
-    async rotationFlip(state: Object3dState): Promise<Object3dState>;
+    rotationFlip(state: Object3dState): Object3dState;
     /**
      * Flip the rotation of a 3d mesh state.
      *
@@ -182,7 +182,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Flip the rotation of a 3d mesh state.
      */
-    async rotationFlip(state: Object3dState, options?: Omit<Mesh3dRotationFlipOptions, 'state'>): Promise<Object3dState>;
+    rotationFlip(state: Object3dState, options?: Omit<Mesh3dRotationFlipOptions, 'state'>): Object3dState;
     /**
      * Flip the rotation of a 3d mesh state.
      *
@@ -190,7 +190,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Flip the rotation of a 3d mesh state.
      */
-    async rotationFlip(options: Mesh3dRotationFlipOptions): Promise<Object3dState>;
+    rotationFlip(options: Mesh3dRotationFlipOptions): Object3dState;
     /**
      * Flip the rotation of a 3d mesh state.
      *
@@ -198,7 +198,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Flip the rotation of a 3d mesh state.
      */
-    async rotationFlip(...args: unknown[]): Promise<Object3dState> {
+    rotationFlip(...args: unknown[]): Object3dState {
         const options: Mesh3dRotationFlipOptions =
             args.length === 1 && isMesh3dRotationFlipOptions(args[0])
             ? args[0]
@@ -219,7 +219,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d mesh's full sprite and mesh state at a time.
      */
-    async stateAt(time: number): Promise<Mesh3dState>;
+    stateAt(time: number): Mesh3dState;
     /**
      * Sample the 3d mesh's full sprite and mesh state at a time.
      *
@@ -227,7 +227,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d mesh's full sprite and mesh state at a time.
      */
-    async stateAt(options: Object3dStateOptions): Promise<Mesh3dState>;
+    stateAt(options: Object3dStateOptions): Mesh3dState;
     /**
      * Sample the 3d mesh's full sprite and mesh state at a time.
      *
@@ -235,7 +235,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d mesh's full sprite and mesh state at a time.
      */
-    async stateAt(...args: unknown[]): Promise<Mesh3dState> {
+    stateAt(...args: unknown[]): Mesh3dState {
         const options: Object3dStateOptions =
             args.length === 1 && isObject3dStateOptions(args[0])
             ? args[0]
@@ -254,7 +254,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d mesh's vertices at a time.
      */
-    async verticesAt(time: number): Promise<Vector3[]>;
+    verticesAt(time: number): Vector3[];
     /**
      * Sample the 3d mesh's vertices at a time.
      *
@@ -262,7 +262,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d mesh's vertices at a time.
      */
-    async verticesAt(options: Object3dTimeOptions): Promise<Vector3[]>;
+    verticesAt(options: Object3dTimeOptions): Vector3[];
     /**
      * Sample the 3d mesh's vertices at a time.
      *
@@ -270,7 +270,7 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
      *
      * @returns Sample the 3d mesh's vertices at a time.
      */
-    async verticesAt(...args: unknown[]): Promise<Vector3[]> {
+    verticesAt(...args: unknown[]): Vector3[] {
         const options: Object3dTimeOptions =
             args.length === 1 && isObject3dTimeOptions(args[0])
             ? args[0]
@@ -279,6 +279,6 @@ export abstract class Mesh3d extends Sprite3dBase implements Disposable {
             : (() => {
                   throw new TypeError(`verticesAt: unsupported arguments`);
               })();
-        return (await new Mesh3dAPI(this.configuration).verticesAt({ ...options, object: this.value } as Parameters<Mesh3dAPI['verticesAt']>[0])).value;
+        return new Mesh3dAPI(this.configuration).verticesAt({ ...options, object: this.value } as Parameters<Mesh3dAPI['verticesAt']>[0]).value;
     }
 }

@@ -48,8 +48,9 @@ export interface SqliteDefaults {
     userVersion?: number | null;
 }
 
+
 /**
- * Check if a given object implements the SqliteDefaults interface.
+ * Type guard that checks whether `value` matches `SqliteDefaults`.
  */
 export function instanceOfSqliteDefaults(value: object): value is SqliteDefaults {
     return true;

@@ -37,8 +37,9 @@ export interface Node3dNameRequest {
     object?: Object3d | null;
 }
 
+
 /**
- * Check if a given object implements the Node3dNameRequest interface.
+ * Type guard that checks whether `value` matches `Node3dNameRequest`.
  */
 export function instanceOfNode3dNameRequest(value: object): value is Node3dNameRequest {
     return true;

@@ -33,8 +33,9 @@ export interface SampleExcludeRequest {
     sample: number;
 }
 
+
 /**
- * Check if a given object implements the SampleExcludeRequest interface.
+ * Type guard that checks whether `value` matches `SampleExcludeRequest`.
  */
 export function instanceOfSampleExcludeRequest(value: object): value is SampleExcludeRequest {
     if (!('exclude' in value) || value['exclude'] === undefined) return false;

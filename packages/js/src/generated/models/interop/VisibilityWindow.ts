@@ -35,8 +35,9 @@ export interface VisibilityWindow {
     visible: boolean;
 }
 
+
 /**
- * Check if a given object implements the VisibilityWindow interface.
+ * Type guard that checks whether `value` matches `VisibilityWindow`.
  */
 export function instanceOfVisibilityWindow(value: object): value is VisibilityWindow {
     if (!('end' in value) || value['end'] === undefined) return false;

@@ -44,7 +44,7 @@ export abstract class Triangle2d extends Sprite2dBase implements Disposable {
      *
      * @returns Set the 2d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.
      */
-    async configure(options: Triangle2dConfigureOptions): Promise<Triangle2dInfo> {
+    configure(options: Triangle2dConfigureOptions): Triangle2dInfo {
         return new Triangle2dAPI(this.configuration).configure({ ...options, object: this.value } as Parameters<Triangle2dAPI['configure']>[0]);
     }
 
@@ -53,7 +53,7 @@ export abstract class Triangle2d extends Sprite2dBase implements Disposable {
      *
      * @returns Return the 2d triangle's identity, sprite, points and bitmap-size information.
      */
-    async info(): Promise<Triangle2dInfo> {
+    info(): Triangle2dInfo {
         return new Triangle2dAPI(this.configuration).info({ object: this.value } as Parameters<Triangle2dAPI['info']>[0]);
     }
 
@@ -64,7 +64,7 @@ export abstract class Triangle2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d triangle's points at a time.
      */
-    async pointsAt(time: number): Promise<PointListResult>;
+    pointsAt(time: number): PointListResult;
     /**
      * Sample the 2d triangle's points at a time.
      *
@@ -72,7 +72,7 @@ export abstract class Triangle2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d triangle's points at a time.
      */
-    async pointsAt(options: Object2dTimeOptions): Promise<PointListResult>;
+    pointsAt(options: Object2dTimeOptions): PointListResult;
     /**
      * Sample the 2d triangle's points at a time.
      *
@@ -80,7 +80,7 @@ export abstract class Triangle2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d triangle's points at a time.
      */
-    async pointsAt(...args: unknown[]): Promise<PointListResult> {
+    pointsAt(...args: unknown[]): PointListResult {
         const options: Object2dTimeOptions =
             args.length === 1 && isObject2dTimeOptions(args[0])
             ? args[0]
@@ -99,7 +99,7 @@ export abstract class Triangle2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d triangle's full sprite and triangle state at a time.
      */
-    async stateAt(time: number): Promise<Triangle2dState>;
+    stateAt(time: number): Triangle2dState;
     /**
      * Sample the 2d triangle's full sprite and triangle state at a time.
      *
@@ -107,7 +107,7 @@ export abstract class Triangle2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d triangle's full sprite and triangle state at a time.
      */
-    async stateAt(options: Object2dStateOptions): Promise<Triangle2dState>;
+    stateAt(options: Object2dStateOptions): Triangle2dState;
     /**
      * Sample the 2d triangle's full sprite and triangle state at a time.
      *
@@ -115,7 +115,7 @@ export abstract class Triangle2d extends Sprite2dBase implements Disposable {
      *
      * @returns Sample the 2d triangle's full sprite and triangle state at a time.
      */
-    async stateAt(...args: unknown[]): Promise<Triangle2dState> {
+    stateAt(...args: unknown[]): Triangle2dState {
         const options: Object2dStateOptions =
             args.length === 1 && isObject2dStateOptions(args[0])
             ? args[0]

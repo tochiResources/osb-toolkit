@@ -24,65 +24,37 @@ import {
     WorldCreateRequestToJSON,
 } from '../../models/api/scene/WorldCreateRequest';
 
-export interface ApiWorld3dAPICreateRequest {
-    /**
-     * 
-     */
-    worldCreateRequest: WorldCreateRequest;
-}
-
 /**
  * 
  */
-export class World3dAPI extends runtime.BaseAPI {
+export class World3dAPI {
+    constructor(protected readonly configuration: runtime.Configuration = runtime.DefaultConfig) {}
 
     /**
-     * Creates request options for create without sending the request
+     * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+     * @summary Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
+     * @param worldCreateRequest 
      */
-    protected async _createRequestOpts(requestParameters: ApiWorld3dAPICreateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldCreateRequest'] == null) {
+    create(
+        worldCreateRequest: WorldCreateRequest
+    ): World {
+        if (worldCreateRequest == null) {
             throw new runtime.RequiredError(
                 'worldCreateRequest',
                 'Required parameter "worldCreateRequest" was null or undefined when calling create().'
             );
         }
 
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/World3d.create`;
-
-        return {
-            path: urlPath,
+        const requestParameters = { worldCreateRequest: worldCreateRequest, };
+        const response = runtime.request(this.configuration, {
+            path: `/runtime/World3d.create`,
             method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
+            headers: {
+                'Content-Type': 'application/json',
+            },
             body: WorldCreateRequestToJSON(requestParameters['worldCreateRequest']),
-        };
-    }
-
-    /**
-     * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
-     * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
-     */
-    protected async _createRaw(requestParameters: ApiWorld3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
-        const requestOptions = await this._createRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
-     * Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.
-     */
-    async create(worldCreateRequest: WorldCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
-        const response = await this._createRaw({ worldCreateRequest: worldCreateRequest }, initOverrides);
-        return await response.value();
+        });
+        return WorldFromJSON(response.json());
     }
 
 }

@@ -62,8 +62,9 @@ export interface Line2d {
 
 
 
+
 /**
- * Check if a given object implements the Line2d interface.
+ * Type guard that checks whether `value` matches `Line2d`.
  */
 export function instanceOfLine2d(value: object): value is Line2d {
     if (!('origin' in value) || value['origin'] === undefined) return false;

@@ -48,8 +48,9 @@ export interface TimelineAddRequest {
     timeline: TimelineTree;
 }
 
+
 /**
- * Check if a given object implements the TimelineAddRequest interface.
+ * Type guard that checks whether `value` matches `TimelineAddRequest`.
  */
 export function instanceOfTimelineAddRequest(value: object): value is TimelineAddRequest {
     if (!('channel' in value) || value['channel'] === undefined) return false;

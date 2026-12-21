@@ -43,8 +43,9 @@ export interface CommandKindStats {
 
 
 
+
 /**
- * Check if a given object implements the CommandKindStats interface.
+ * Type guard that checks whether `value` matches `CommandKindStats`.
  */
 export function instanceOfCommandKindStats(value: object): value is CommandKindStats {
     if (!('cost' in value) || value['cost'] === undefined) return false;

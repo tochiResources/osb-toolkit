@@ -12,8 +12,8 @@
  * Do not edit the class manually.
  */
 
-import type { Object3dState } from '../storyboard/Object3dState';
 import { mapValues } from '../../runtime';
+import type { Object3dState as ParentModel } from '../storyboard/Object3dState';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -41,11 +41,12 @@ import {
  * @export
  * @interface Scene3dState
  */
-export interface Scene3dState extends Object3dState {
+export interface Scene3dState extends ParentModel {
 }
 
+
 /**
- * Check if a given object implements the Scene3dState interface.
+ * Type guard that checks whether `value` matches `Scene3dState`.
  */
 export function instanceOfScene3dState(value: object): value is Scene3dState {
     return true;

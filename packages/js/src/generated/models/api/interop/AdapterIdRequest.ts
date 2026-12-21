@@ -25,8 +25,9 @@ export interface AdapterIdRequest {
     id: string;
 }
 
+
 /**
- * Check if a given object implements the AdapterIdRequest interface.
+ * Type guard that checks whether `value` matches `AdapterIdRequest`.
  */
 export function instanceOfAdapterIdRequest(value: object): value is AdapterIdRequest {
     if (!('id' in value) || value['id'] === undefined) return false;

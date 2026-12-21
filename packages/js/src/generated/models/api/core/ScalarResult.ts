@@ -25,8 +25,9 @@ export interface ScalarResult {
     value: number;
 }
 
+
 /**
- * Check if a given object implements the ScalarResult interface.
+ * Type guard that checks whether `value` matches `ScalarResult`.
  */
 export function instanceOfScalarResult(value: object): value is ScalarResult {
     if (!('value' in value) || value['value'] === undefined) return false;

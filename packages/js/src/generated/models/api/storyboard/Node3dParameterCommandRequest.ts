@@ -73,8 +73,9 @@ export interface Node3dParameterCommandRequest {
 
 
 
+
 /**
- * Check if a given object implements the Node3dParameterCommandRequest interface.
+ * Type guard that checks whether `value` matches `Node3dParameterCommandRequest`.
  */
 export function instanceOfNode3dParameterCommandRequest(value: object): value is Node3dParameterCommandRequest {
     if (!('startTime' in value) || value['startTime'] === undefined) return false;

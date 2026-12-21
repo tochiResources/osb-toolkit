@@ -47,8 +47,9 @@ export interface Mesh2dCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Mesh2dCreateRequest interface.
+ * Type guard that checks whether `value` matches `Mesh2dCreateRequest`.
  */
 export function instanceOfMesh2dCreateRequest(value: object): value is Mesh2dCreateRequest {
     return true;

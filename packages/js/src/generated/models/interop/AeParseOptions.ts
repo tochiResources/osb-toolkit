@@ -35,8 +35,9 @@ export interface AeParseOptions {
     projectRoot?: string | null;
 }
 
+
 /**
- * Check if a given object implements the AeParseOptions interface.
+ * Type guard that checks whether `value` matches `AeParseOptions`.
  */
 export function instanceOfAeParseOptions(value: object): value is AeParseOptions {
     return true;

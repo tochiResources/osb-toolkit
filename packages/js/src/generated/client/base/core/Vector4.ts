@@ -26,7 +26,7 @@ export abstract class Vector4 {
      *
      * @returns Add two 4D vectors.
      */
-    static async add(a: Vector4Model, b: Vector4Model): Promise<Vector4Model>;
+    static add(a: Vector4Model, b: Vector4Model): Vector4Model;
     /**
      * Add two 4D vectors.
      *
@@ -34,7 +34,7 @@ export abstract class Vector4 {
      *
      * @returns Add two 4D vectors.
      */
-    static async add(options: Vector4AddOptions): Promise<Vector4Model>;
+    static add(options: Vector4AddOptions): Vector4Model;
     /**
      * Add two 4D vectors.
      *
@@ -42,7 +42,7 @@ export abstract class Vector4 {
      *
      * @returns Add two 4D vectors.
      */
-    static async add(...args: unknown[]): Promise<Vector4Model> {
+    static add(...args: unknown[]): Vector4Model {
         const options: Vector4AddOptions =
             args.length === 1 && isVector4AddOptions(args[0])
             ? args[0]
@@ -51,7 +51,7 @@ export abstract class Vector4 {
             : (() => {
                   throw new TypeError(`add: unsupported arguments`);
               })();
-        return (await new Vector4API(this.configuration).add(options)).value;
+        return new Vector4API(this.configuration).add(options).value;
     }
 
     /**
@@ -62,7 +62,7 @@ export abstract class Vector4 {
      *
      * @returns Compute the dot product of two 4D vectors.
      */
-    static async dot(a: Vector4Model, b: Vector4Model): Promise<Vector4Model>;
+    static dot(a: Vector4Model, b: Vector4Model): Vector4Model;
     /**
      * Compute the dot product of two 4D vectors.
      *
@@ -70,7 +70,7 @@ export abstract class Vector4 {
      *
      * @returns Compute the dot product of two 4D vectors.
      */
-    static async dot(options: Vector4DotOptions): Promise<Vector4Model>;
+    static dot(options: Vector4DotOptions): Vector4Model;
     /**
      * Compute the dot product of two 4D vectors.
      *
@@ -78,7 +78,7 @@ export abstract class Vector4 {
      *
      * @returns Compute the dot product of two 4D vectors.
      */
-    static async dot(...args: unknown[]): Promise<Vector4Model> {
+    static dot(...args: unknown[]): Vector4Model {
         const options: Vector4DotOptions =
             args.length === 1 && isVector4DotOptions(args[0])
             ? args[0]
@@ -87,7 +87,7 @@ export abstract class Vector4 {
             : (() => {
                   throw new TypeError(`dot: unsupported arguments`);
               })();
-        return (await new Vector4API(this.configuration).dot(options)).value;
+        return new Vector4API(this.configuration).dot(options).value;
     }
 
     /**
@@ -97,7 +97,7 @@ export abstract class Vector4 {
      *
      * @returns Return the length of a 4D vector.
      */
-    static async length(value: Vector4Model): Promise<Vector4Model>;
+    static length(value: Vector4Model): Vector4Model;
     /**
      * Return the length of a 4D vector.
      *
@@ -105,7 +105,7 @@ export abstract class Vector4 {
      *
      * @returns Return the length of a 4D vector.
      */
-    static async length(options: Vector4LengthOptions): Promise<Vector4Model>;
+    static length(options: Vector4LengthOptions): Vector4Model;
     /**
      * Return the length of a 4D vector.
      *
@@ -113,7 +113,7 @@ export abstract class Vector4 {
      *
      * @returns Return the length of a 4D vector.
      */
-    static async length(...args: unknown[]): Promise<Vector4Model> {
+    static length(...args: unknown[]): Vector4Model {
         const options: Vector4LengthOptions =
             args.length === 1 && isVector4LengthOptions(args[0])
             ? args[0]
@@ -122,7 +122,7 @@ export abstract class Vector4 {
             : (() => {
                   throw new TypeError(`length: unsupported arguments`);
               })();
-        return (await new Vector4API(this.configuration).length(options)).value;
+        return new Vector4API(this.configuration).length(options).value;
     }
 
     /**
@@ -132,7 +132,7 @@ export abstract class Vector4 {
      *
      * @returns Normalize a 4D vector to unit length.
      */
-    static async normalize(value: Vector4Model): Promise<Vector4Model>;
+    static normalize(value: Vector4Model): Vector4Model;
     /**
      * Normalize a 4D vector to unit length.
      *
@@ -140,7 +140,7 @@ export abstract class Vector4 {
      *
      * @returns Normalize a 4D vector to unit length.
      */
-    static async normalize(options: Vector4NormalizeOptions): Promise<Vector4Model>;
+    static normalize(options: Vector4NormalizeOptions): Vector4Model;
     /**
      * Normalize a 4D vector to unit length.
      *
@@ -148,7 +148,7 @@ export abstract class Vector4 {
      *
      * @returns Normalize a 4D vector to unit length.
      */
-    static async normalize(...args: unknown[]): Promise<Vector4Model> {
+    static normalize(...args: unknown[]): Vector4Model {
         const options: Vector4NormalizeOptions =
             args.length === 1 && isVector4NormalizeOptions(args[0])
             ? args[0]
@@ -157,7 +157,7 @@ export abstract class Vector4 {
             : (() => {
                   throw new TypeError(`normalize: unsupported arguments`);
               })();
-        return (await new Vector4API(this.configuration).normalize(options)).value;
+        return new Vector4API(this.configuration).normalize(options).value;
     }
 
     /**
@@ -168,7 +168,7 @@ export abstract class Vector4 {
      *
      * @returns Scale a 4D vector by a scalar.
      */
-    static async scale(value: Vector4Model, factor: number): Promise<Vector4Model>;
+    static scale(value: Vector4Model, factor: number): Vector4Model;
     /**
      * Scale a 4D vector by a scalar.
      *
@@ -176,7 +176,7 @@ export abstract class Vector4 {
      *
      * @returns Scale a 4D vector by a scalar.
      */
-    static async scale(options: Vector4ScaleOptions): Promise<Vector4Model>;
+    static scale(options: Vector4ScaleOptions): Vector4Model;
     /**
      * Scale a 4D vector by a scalar.
      *
@@ -184,7 +184,7 @@ export abstract class Vector4 {
      *
      * @returns Scale a 4D vector by a scalar.
      */
-    static async scale(...args: unknown[]): Promise<Vector4Model> {
+    static scale(...args: unknown[]): Vector4Model {
         const options: Vector4ScaleOptions =
             args.length === 1 && isVector4ScaleOptions(args[0])
             ? args[0]
@@ -193,7 +193,7 @@ export abstract class Vector4 {
             : (() => {
                   throw new TypeError(`scale: unsupported arguments`);
               })();
-        return (await new Vector4API(this.configuration).scale(options)).value;
+        return new Vector4API(this.configuration).scale(options).value;
     }
 
     /**
@@ -204,7 +204,7 @@ export abstract class Vector4 {
      *
      * @returns Subtract two 4D vectors.
      */
-    static async subtract(a: Vector4Model, b: Vector4Model): Promise<Vector4Model>;
+    static subtract(a: Vector4Model, b: Vector4Model): Vector4Model;
     /**
      * Subtract two 4D vectors.
      *
@@ -212,7 +212,7 @@ export abstract class Vector4 {
      *
      * @returns Subtract two 4D vectors.
      */
-    static async subtract(options: Vector4SubtractOptions): Promise<Vector4Model>;
+    static subtract(options: Vector4SubtractOptions): Vector4Model;
     /**
      * Subtract two 4D vectors.
      *
@@ -220,7 +220,7 @@ export abstract class Vector4 {
      *
      * @returns Subtract two 4D vectors.
      */
-    static async subtract(...args: unknown[]): Promise<Vector4Model> {
+    static subtract(...args: unknown[]): Vector4Model {
         const options: Vector4SubtractOptions =
             args.length === 1 && isVector4SubtractOptions(args[0])
             ? args[0]
@@ -229,6 +229,6 @@ export abstract class Vector4 {
             : (() => {
                   throw new TypeError(`subtract: unsupported arguments`);
               })();
-        return (await new Vector4API(this.configuration).subtract(options)).value;
+        return new Vector4API(this.configuration).subtract(options).value;
     }
 }

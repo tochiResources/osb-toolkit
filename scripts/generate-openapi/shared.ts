@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process';
-import { mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -134,19 +134,36 @@ export function walk(directory: string): string[] {
   });
 }
 
+/** The custom Mustache template overrides for one OpenAPI Generator. */
+export function templateDir(name: string): string {
+  return join(root, 'scripts', 'generate-openapi', 'templates', name);
+}
+
 /** Runs `openapi-generator-cli generate` with the shared contract input. */
 export function runGenerator(options: {
   out: string;
   generator: string;
   globalProperty: string;
   additionalProperties: string;
+  /** Optional custom template directory passed with `-t`. */
+  templateDir?: string;
+  /** Optional contract annotation applied to a temporary copy before generation. */
+  transformSpec?: (document: any) => void;
 }): void {
+  let input = specPath;
+  if (options.transformSpec) {
+    const document = JSON.parse(readFileSync(specPath, 'utf8'));
+    options.transformSpec(document);
+    input = join(options.out, '.osbtk-generator-spec.json');
+    writeFileSync(input, JSON.stringify(document), 'utf8');
+  }
   execSync(
     [
       'yarn openapi-generator-cli generate',
-      `-i "${specPath}"`,
+      `-i "${input}"`,
       `-g ${options.generator}`,
       `-o "${options.out}"`,
+      ...(options.templateDir ? [`-t "${options.templateDir}"`] : []),
       `--global-property=${options.globalProperty}`,
       `--additional-properties=${options.additionalProperties}`,
     ].join(' '),

@@ -53,8 +53,9 @@ export interface ImportStructure {
     samplesName: string;
 }
 
+
 /**
- * Check if a given object implements the ImportStructure interface.
+ * Type guard that checks whether `value` matches `ImportStructure`.
  */
 export function instanceOfImportStructure(value: object): value is ImportStructure {
     if (!('base' in value) || value['base'] === undefined) return false;

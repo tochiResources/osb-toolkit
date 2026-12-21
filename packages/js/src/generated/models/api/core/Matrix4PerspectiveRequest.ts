@@ -37,8 +37,9 @@ export interface Matrix4PerspectiveRequest {
     near: number;
 }
 
+
 /**
- * Check if a given object implements the Matrix4PerspectiveRequest interface.
+ * Type guard that checks whether `value` matches `Matrix4PerspectiveRequest`.
  */
 export function instanceOfMatrix4PerspectiveRequest(value: object): value is Matrix4PerspectiveRequest {
     if (!('aspect' in value) || value['aspect'] === undefined) return false;

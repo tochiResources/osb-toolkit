@@ -37,8 +37,9 @@ export interface AeTextBox {
     y?: number;
 }
 
+
 /**
- * Check if a given object implements the AeTextBox interface.
+ * Type guard that checks whether `value` matches `AeTextBox`.
  */
 export function instanceOfAeTextBox(value: object): value is AeTextBox {
     return true;

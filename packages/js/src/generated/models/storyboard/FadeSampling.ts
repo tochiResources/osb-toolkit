@@ -85,8 +85,9 @@ export interface FadeSampling {
 
 
 
+
 /**
- * Check if a given object implements the FadeSampling interface.
+ * Type guard that checks whether `value` matches `FadeSampling`.
  */
 export function instanceOfFadeSampling(value: object): value is FadeSampling {
     return true;

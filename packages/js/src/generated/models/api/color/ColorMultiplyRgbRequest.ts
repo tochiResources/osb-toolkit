@@ -37,8 +37,9 @@ export interface ColorMultiplyRgbRequest {
     factor: number;
 }
 
+
 /**
- * Check if a given object implements the ColorMultiplyRgbRequest interface.
+ * Type guard that checks whether `value` matches `ColorMultiplyRgbRequest`.
  */
 export function instanceOfColorMultiplyRgbRequest(value: object): value is ColorMultiplyRgbRequest {
     if (!('color' in value) || value['color'] === undefined) return false;

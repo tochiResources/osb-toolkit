@@ -35,8 +35,9 @@ export interface SqliteOpenRequest {
     readonly?: boolean | null;
 }
 
+
 /**
- * Check if a given object implements the SqliteOpenRequest interface.
+ * Type guard that checks whether `value` matches `SqliteOpenRequest`.
  */
 export function instanceOfSqliteOpenRequest(value: object): value is SqliteOpenRequest {
     return true;

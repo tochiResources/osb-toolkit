@@ -37,8 +37,9 @@ export interface Scene3dStateRequest {
     time: number;
 }
 
+
 /**
- * Check if a given object implements the Scene3dStateRequest interface.
+ * Type guard that checks whether `value` matches `Scene3dStateRequest`.
  */
 export function instanceOfScene3dStateRequest(value: object): value is Scene3dStateRequest {
     if (!('scene' in value) || value['scene'] === undefined) return false;

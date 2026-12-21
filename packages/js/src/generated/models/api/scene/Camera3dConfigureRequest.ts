@@ -144,8 +144,9 @@ export interface Camera3dConfigureRequest {
 
 
 
+
 /**
- * Check if a given object implements the Camera3dConfigureRequest interface.
+ * Type guard that checks whether `value` matches `Camera3dConfigureRequest`.
  */
 export function instanceOfCamera3dConfigureRequest(value: object): value is Camera3dConfigureRequest {
     return true;

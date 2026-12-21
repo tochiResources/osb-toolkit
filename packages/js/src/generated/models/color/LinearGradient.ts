@@ -41,8 +41,9 @@ export interface LinearGradient {
     to: RgbaColor;
 }
 
+
 /**
- * Check if a given object implements the LinearGradient interface.
+ * Type guard that checks whether `value` matches `LinearGradient`.
  */
 export function instanceOfLinearGradient(value: object): value is LinearGradient {
     if (!('angle' in value) || value['angle'] === undefined) return false;

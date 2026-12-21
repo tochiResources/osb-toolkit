@@ -58,8 +58,9 @@ export interface Layer2dLineCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the Layer2dLineCreateRequest interface.
+ * Type guard that checks whether `value` matches `Layer2dLineCreateRequest`.
  */
 export function instanceOfLayer2dLineCreateRequest(value: object): value is Layer2dLineCreateRequest {
     if (!('texturePath' in value) || value['texturePath'] === undefined) return false;

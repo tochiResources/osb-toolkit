@@ -33,8 +33,9 @@ export interface BeatmapValueRequest {
     beatmap: Beatmap;
 }
 
+
 /**
- * Check if a given object implements the BeatmapValueRequest interface.
+ * Type guard that checks whether `value` matches `BeatmapValueRequest`.
  */
 export function instanceOfBeatmapValueRequest(value: object): value is BeatmapValueRequest {
     if (!('beatmap' in value) || value['beatmap'] === undefined) return false;

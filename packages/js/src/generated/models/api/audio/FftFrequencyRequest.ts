@@ -29,8 +29,9 @@ export interface FftFrequencyRequest {
     path?: string | null;
 }
 
+
 /**
- * Check if a given object implements the FftFrequencyRequest interface.
+ * Type guard that checks whether `value` matches `FftFrequencyRequest`.
  */
 export function instanceOfFftFrequencyRequest(value: object): value is FftFrequencyRequest {
     return true;

@@ -37,8 +37,9 @@ export interface Vector3MultiplyRequest {
     b: Vector3;
 }
 
+
 /**
- * Check if a given object implements the Vector3MultiplyRequest interface.
+ * Type guard that checks whether `value` matches `Vector3MultiplyRequest`.
  */
 export function instanceOfVector3MultiplyRequest(value: object): value is Vector3MultiplyRequest {
     if (!('a' in value) || value['a'] === undefined) return false;

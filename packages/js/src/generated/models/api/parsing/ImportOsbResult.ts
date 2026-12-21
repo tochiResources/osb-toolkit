@@ -25,8 +25,9 @@ export interface ImportOsbResult {
     spriteCount: number;
 }
 
+
 /**
- * Check if a given object implements the ImportOsbResult interface.
+ * Type guard that checks whether `value` matches `ImportOsbResult`.
  */
 export function instanceOfImportOsbResult(value: object): value is ImportOsbResult {
     if (!('spriteCount' in value) || value['spriteCount'] === undefined) return false;

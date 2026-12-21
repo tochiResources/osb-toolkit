@@ -37,8 +37,9 @@ export interface CommandShiftCommandsRequest {
     delta: number;
 }
 
+
 /**
- * Check if a given object implements the CommandShiftCommandsRequest interface.
+ * Type guard that checks whether `value` matches `CommandShiftCommandsRequest`.
  */
 export function instanceOfCommandShiftCommandsRequest(value: object): value is CommandShiftCommandsRequest {
     if (!('commands' in value) || value['commands'] === undefined) return false;

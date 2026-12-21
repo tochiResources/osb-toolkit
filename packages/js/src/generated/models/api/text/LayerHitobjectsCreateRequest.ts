@@ -65,8 +65,9 @@ export interface LayerHitobjectsCreateRequest {
     layer: number;
 }
 
+
 /**
- * Check if a given object implements the LayerHitobjectsCreateRequest interface.
+ * Type guard that checks whether `value` matches `LayerHitobjectsCreateRequest`.
  */
 export function instanceOfLayerHitobjectsCreateRequest(value: object): value is LayerHitobjectsCreateRequest {
     if (!('layer' in value) || value['layer'] === undefined) return false;

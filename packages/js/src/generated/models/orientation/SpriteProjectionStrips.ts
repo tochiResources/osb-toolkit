@@ -37,13 +37,14 @@ export const SpriteProjectionStripsModeEnum = {
     Strips: 'strips',
 } as const;
 /**
- * The `SpriteProjectionStripsModeEnum` string enum alias.
+ * The `SpriteProjectionStripsModeEnum` enum values.
  */
 export type SpriteProjectionStripsModeEnum = typeof SpriteProjectionStripsModeEnum[keyof typeof SpriteProjectionStripsModeEnum];
 
 
+
 /**
- * Check if a given object implements the SpriteProjectionStrips interface.
+ * Type guard that checks whether `value` matches `SpriteProjectionStrips`.
  */
 export function instanceOfSpriteProjectionStrips(value: object): value is SpriteProjectionStrips {
     if (!('mode' in value) || value['mode'] === undefined) return false;

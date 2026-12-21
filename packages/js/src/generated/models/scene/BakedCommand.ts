@@ -58,8 +58,9 @@ export interface BakedCommand {
 
 
 
+
 /**
- * Check if a given object implements the BakedCommand interface.
+ * Type guard that checks whether `value` matches `BakedCommand`.
  */
 export function instanceOfBakedCommand(value: object): value is BakedCommand {
     if (!('end' in value) || value['end'] === undefined) return false;

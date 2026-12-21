@@ -85,8 +85,9 @@ export interface ScaleVecSampling {
 
 
 
+
 /**
- * Check if a given object implements the ScaleVecSampling interface.
+ * Type guard that checks whether `value` matches `ScaleVecSampling`.
  */
 export function instanceOfScaleVecSampling(value: object): value is ScaleVecSampling {
     return true;

@@ -55,8 +55,9 @@ export interface Camera3dToScreenSpaceRequest {
     transform: Matrix4;
 }
 
+
 /**
- * Check if a given object implements the Camera3dToScreenSpaceRequest interface.
+ * Type guard that checks whether `value` matches `Camera3dToScreenSpaceRequest`.
  */
 export function instanceOfCamera3dToScreenSpaceRequest(value: object): value is Camera3dToScreenSpaceRequest {
     if (!('camera' in value) || value['camera'] === undefined) return false;

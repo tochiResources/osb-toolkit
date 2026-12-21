@@ -45,13 +45,14 @@ export const CommandValueParameterKindEnum = {
     Parameter: 'parameter',
 } as const;
 /**
- * The `CommandValueParameterKindEnum` string enum alias.
+ * The `CommandValueParameterKindEnum` enum values.
  */
 export type CommandValueParameterKindEnum = typeof CommandValueParameterKindEnum[keyof typeof CommandValueParameterKindEnum];
 
 
+
 /**
- * Check if a given object implements the CommandValueParameter interface.
+ * Type guard that checks whether `value` matches `CommandValueParameter`.
  */
 export function instanceOfCommandValueParameter(value: object): value is CommandValueParameter {
     if (!('kind' in value) || value['kind'] === undefined) return false;

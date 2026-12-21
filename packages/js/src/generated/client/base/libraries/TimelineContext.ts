@@ -30,7 +30,7 @@ export abstract class TimelineContext {
      *
      * @returns The active beatmap selected by the timeline context
      */
-    static async activeBeatmap(timeline: TimelineContextModel): Promise<OptionalBeatmapResult>;
+    static activeBeatmap(timeline: TimelineContextModel): OptionalBeatmapResult;
     /**
      * Return the active .osu beatmap selected by a timeline's mapset and difficulty context.
      *
@@ -38,7 +38,7 @@ export abstract class TimelineContext {
      *
      * @returns The active beatmap selected by the timeline context
      */
-    static async activeBeatmap(options: TimelineContextOptions): Promise<OptionalBeatmapResult>;
+    static activeBeatmap(options: TimelineContextOptions): OptionalBeatmapResult;
     /**
      * Return the active .osu beatmap selected by a timeline's mapset and difficulty context.
      *
@@ -46,7 +46,7 @@ export abstract class TimelineContext {
      *
      * @returns The active beatmap selected by the timeline context
      */
-    static async activeBeatmap(...args: unknown[]): Promise<OptionalBeatmapResult> {
+    static activeBeatmap(...args: unknown[]): OptionalBeatmapResult {
         const options: TimelineContextOptions =
             args.length === 1 && isTimelineContextOptions(args[0])
             ? args[0]
@@ -66,7 +66,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the scene added
      */
-    static async addScene(timeline: TimelineContextModel, scene: Scene): Promise<TimelineContextModel>;
+    static addScene(timeline: TimelineContextModel, scene: Scene): TimelineContextModel;
     /**
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      *
@@ -74,7 +74,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the scene added
      */
-    static async addScene(options: TimelineContextAddSceneOptions): Promise<TimelineContextModel>;
+    static addScene(options: TimelineContextAddSceneOptions): TimelineContextModel;
     /**
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      *
@@ -82,7 +82,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the scene added
      */
-    static async addScene(...args: unknown[]): Promise<TimelineContextModel> {
+    static addScene(...args: unknown[]): TimelineContextModel {
         const options: TimelineContextAddSceneOptions =
             args.length === 1 && isTimelineContextAddSceneOptions(args[0])
             ? args[0]
@@ -102,7 +102,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the difficulty assigned
      */
-    static async assignDifficulty(timeline: TimelineContextModel, beatmap: Beatmap): Promise<TimelineContextModel>;
+    static assignDifficulty(timeline: TimelineContextModel, beatmap: Beatmap): TimelineContextModel;
     /**
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      *
@@ -112,7 +112,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the difficulty assigned
      */
-    static async assignDifficulty(timeline: TimelineContextModel, beatmap: Beatmap, options?: Omit<TimelineContextAssignDifficultyOptions, 'timeline' | 'beatmap'>): Promise<TimelineContextModel>;
+    static assignDifficulty(timeline: TimelineContextModel, beatmap: Beatmap, options?: Omit<TimelineContextAssignDifficultyOptions, 'timeline' | 'beatmap'>): TimelineContextModel;
     /**
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      *
@@ -120,7 +120,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the difficulty assigned
      */
-    static async assignDifficulty(options: TimelineContextAssignDifficultyOptions): Promise<TimelineContextModel>;
+    static assignDifficulty(options: TimelineContextAssignDifficultyOptions): TimelineContextModel;
     /**
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      *
@@ -128,7 +128,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the difficulty assigned
      */
-    static async assignDifficulty(...args: unknown[]): Promise<TimelineContextModel> {
+    static assignDifficulty(...args: unknown[]): TimelineContextModel {
         const options: TimelineContextAssignDifficultyOptions =
             args.length === 1 && isTimelineContextAssignDifficultyOptions(args[0])
             ? args[0]
@@ -150,7 +150,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the mapset assigned
      */
-    static async assignMapset(timeline: TimelineContextModel, mapset: Mapset): Promise<TimelineContextModel>;
+    static assignMapset(timeline: TimelineContextModel, mapset: Mapset): TimelineContextModel;
     /**
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      *
@@ -160,7 +160,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the mapset assigned
      */
-    static async assignMapset(timeline: TimelineContextModel, mapset: Mapset, options?: Omit<TimelineContextAssignMapsetOptions, 'timeline' | 'mapset'>): Promise<TimelineContextModel>;
+    static assignMapset(timeline: TimelineContextModel, mapset: Mapset, options?: Omit<TimelineContextAssignMapsetOptions, 'timeline' | 'mapset'>): TimelineContextModel;
     /**
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      *
@@ -168,7 +168,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the mapset assigned
      */
-    static async assignMapset(options: TimelineContextAssignMapsetOptions): Promise<TimelineContextModel>;
+    static assignMapset(options: TimelineContextAssignMapsetOptions): TimelineContextModel;
     /**
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      *
@@ -176,7 +176,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the mapset assigned
      */
-    static async assignMapset(...args: unknown[]): Promise<TimelineContextModel> {
+    static assignMapset(...args: unknown[]): TimelineContextModel {
         const options: TimelineContextAssignMapsetOptions =
             args.length === 1 && isTimelineContextAssignMapsetOptions(args[0])
             ? args[0]
@@ -197,7 +197,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline context information
      */
-    static async contextInfo(timeline: TimelineContextModel): Promise<TimelineContextInfo>;
+    static contextInfo(timeline: TimelineContextModel): TimelineContextInfo;
     /**
      * Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
      *
@@ -206,7 +206,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline context information
      */
-    static async contextInfo(timeline: TimelineContextModel, options?: Omit<TimelineContextTimeOptions, 'timeline'>): Promise<TimelineContextInfo>;
+    static contextInfo(timeline: TimelineContextModel, options?: Omit<TimelineContextTimeOptions, 'timeline'>): TimelineContextInfo;
     /**
      * Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
      *
@@ -214,7 +214,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline context information
      */
-    static async contextInfo(options: TimelineContextTimeOptions): Promise<TimelineContextInfo>;
+    static contextInfo(options: TimelineContextTimeOptions): TimelineContextInfo;
     /**
      * Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
      *
@@ -222,7 +222,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline context information
      */
-    static async contextInfo(...args: unknown[]): Promise<TimelineContextInfo> {
+    static contextInfo(...args: unknown[]): TimelineContextInfo {
         const options: TimelineContextTimeOptions =
             args.length === 1 && isTimelineContextTimeOptions(args[0])
             ? args[0]
@@ -241,7 +241,7 @@ export abstract class TimelineContext {
      *
      * @returns The new timeline context
      */
-    static async create(): Promise<TimelineContextModel>;
+    static create(): TimelineContextModel;
     /**
      * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
@@ -249,7 +249,7 @@ export abstract class TimelineContext {
      *
      * @returns The new timeline context
      */
-    static async create(endTime: number | null): Promise<TimelineContextModel>;
+    static create(endTime: number | null): TimelineContextModel;
     /**
      * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
@@ -258,7 +258,7 @@ export abstract class TimelineContext {
      *
      * @returns The new timeline context
      */
-    static async create(endTime: number | null, options?: Omit<TimelineContextCreateOptions, 'endTime'>): Promise<TimelineContextModel>;
+    static create(endTime: number | null, options?: Omit<TimelineContextCreateOptions, 'endTime'>): TimelineContextModel;
     /**
      * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
@@ -266,7 +266,7 @@ export abstract class TimelineContext {
      *
      * @returns The new timeline context
      */
-    static async create(options: TimelineContextCreateOptions): Promise<TimelineContextModel>;
+    static create(options: TimelineContextCreateOptions): TimelineContextModel;
     /**
      * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
@@ -274,7 +274,7 @@ export abstract class TimelineContext {
      *
      * @returns The new timeline context
      */
-    static async create(...args: unknown[]): Promise<TimelineContextModel> {
+    static create(...args: unknown[]): TimelineContextModel {
         const options: TimelineContextCreateOptions =
             args.length === 1 && isTimelineContextCreateOptions(args[0])
             ? args[0]
@@ -298,7 +298,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the difficulty selected
      */
-    static async selectDifficulty(timeline: TimelineContextModel, difficulty: string): Promise<TimelineContextModel>;
+    static selectDifficulty(timeline: TimelineContextModel, difficulty: string): TimelineContextModel;
     /**
      * Switch a timeline's active .osu difficulty by name.
      *
@@ -308,7 +308,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the difficulty selected
      */
-    static async selectDifficulty(timeline: TimelineContextModel, difficulty: string, options?: Omit<TimelineContextSelectDifficultyOptions, 'timeline' | 'difficulty'>): Promise<TimelineContextModel>;
+    static selectDifficulty(timeline: TimelineContextModel, difficulty: string, options?: Omit<TimelineContextSelectDifficultyOptions, 'timeline' | 'difficulty'>): TimelineContextModel;
     /**
      * Switch a timeline's active .osu difficulty by name.
      *
@@ -316,7 +316,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the difficulty selected
      */
-    static async selectDifficulty(options: TimelineContextSelectDifficultyOptions): Promise<TimelineContextModel>;
+    static selectDifficulty(options: TimelineContextSelectDifficultyOptions): TimelineContextModel;
     /**
      * Switch a timeline's active .osu difficulty by name.
      *
@@ -324,7 +324,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the difficulty selected
      */
-    static async selectDifficulty(...args: unknown[]): Promise<TimelineContextModel> {
+    static selectDifficulty(...args: unknown[]): TimelineContextModel {
         const options: TimelineContextSelectDifficultyOptions =
             args.length === 1 && isTimelineContextSelectDifficultyOptions(args[0])
             ? args[0]
@@ -346,7 +346,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the mapset selected
      */
-    static async selectMapset(timeline: TimelineContextModel, name: string): Promise<TimelineContextModel>;
+    static selectMapset(timeline: TimelineContextModel, name: string): TimelineContextModel;
     /**
      * Switch a timeline's active mapset by name.
      *
@@ -354,7 +354,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the mapset selected
      */
-    static async selectMapset(options: TimelineContextSelectMapsetOptions): Promise<TimelineContextModel>;
+    static selectMapset(options: TimelineContextSelectMapsetOptions): TimelineContextModel;
     /**
      * Switch a timeline's active mapset by name.
      *
@@ -362,7 +362,7 @@ export abstract class TimelineContext {
      *
      * @returns The timeline with the mapset selected
      */
-    static async selectMapset(...args: unknown[]): Promise<TimelineContextModel> {
+    static selectMapset(...args: unknown[]): TimelineContextModel {
         const options: TimelineContextSelectMapsetOptions =
             args.length === 1 && isTimelineContextSelectMapsetOptions(args[0])
             ? args[0]

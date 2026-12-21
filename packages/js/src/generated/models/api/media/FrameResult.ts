@@ -33,8 +33,9 @@ export interface FrameResult {
     pattern: string;
 }
 
+
 /**
- * Check if a given object implements the FrameResult interface.
+ * Type guard that checks whether `value` matches `FrameResult`.
  */
 export function instanceOfFrameResult(value: object): value is FrameResult {
     if (!('count' in value) || value['count'] === undefined) return false;

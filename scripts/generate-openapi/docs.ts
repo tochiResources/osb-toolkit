@@ -169,6 +169,13 @@ function operationExtension(
     static: !op.runtime && !isValueTag(op.tag),
     runtime: op.runtime,
   };
+  if (
+    profile.id === 'typescript' &&
+    ((op.tag === 'IO' && !op.name.endsWith('Sync')) ||
+      (op.tag === 'Media' && (op.name === 'info' || op.name === 'exportStoryboardVideo')))
+  ) {
+    extension.async = true;
+  }
   if (!option || option.properties.length === 0) return extension;
   extension.options = option.name;
   if (profile.overloads) {

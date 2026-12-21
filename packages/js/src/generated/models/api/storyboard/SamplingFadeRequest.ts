@@ -94,8 +94,9 @@ export interface SamplingFadeRequest {
 
 
 
+
 /**
- * Check if a given object implements the SamplingFadeRequest interface.
+ * Type guard that checks whether `value` matches `SamplingFadeRequest`.
  */
 export function instanceOfSamplingFadeRequest(value: object): value is SamplingFadeRequest {
     return true;

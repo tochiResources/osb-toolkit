@@ -50,8 +50,9 @@ export interface BakePlan {
     skippedCount: number;
 }
 
+
 /**
- * Check if a given object implements the BakePlan interface.
+ * Type guard that checks whether `value` matches `BakePlan`.
  */
 export function instanceOfBakePlan(value: object): value is BakePlan {
     if (!('bakeCount' in value) || value['bakeCount'] === undefined) return false;

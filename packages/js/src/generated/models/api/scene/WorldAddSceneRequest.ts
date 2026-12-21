@@ -44,8 +44,9 @@ export interface WorldAddSceneRequest {
     world: World;
 }
 
+
 /**
- * Check if a given object implements the WorldAddSceneRequest interface.
+ * Type guard that checks whether `value` matches `WorldAddSceneRequest`.
  */
 export function instanceOfWorldAddSceneRequest(value: object): value is WorldAddSceneRequest {
     if (!('scene' in value) || value['scene'] === undefined) return false;

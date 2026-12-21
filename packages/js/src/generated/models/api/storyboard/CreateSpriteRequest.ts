@@ -58,8 +58,9 @@ export interface CreateSpriteRequest {
 
 
 
+
 /**
- * Check if a given object implements the CreateSpriteRequest interface.
+ * Type guard that checks whether `value` matches `CreateSpriteRequest`.
  */
 export function instanceOfCreateSpriteRequest(value: object): value is CreateSpriteRequest {
     if (!('origin' in value) || value['origin'] === undefined) return false;

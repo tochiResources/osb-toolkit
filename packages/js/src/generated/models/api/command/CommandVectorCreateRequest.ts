@@ -56,8 +56,9 @@ export interface CommandVectorCreateRequest {
     startTime: number;
 }
 
+
 /**
- * Check if a given object implements the CommandVectorCreateRequest interface.
+ * Type guard that checks whether `value` matches `CommandVectorCreateRequest`.
  */
 export function instanceOfCommandVectorCreateRequest(value: object): value is CommandVectorCreateRequest {
     if (!('start' in value) || value['start'] === undefined) return false;

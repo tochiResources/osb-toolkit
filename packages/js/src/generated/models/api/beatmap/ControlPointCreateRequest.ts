@@ -75,8 +75,9 @@ export interface ControlPointCreateRequest {
 
 
 
+
 /**
- * Check if a given object implements the ControlPointCreateRequest interface.
+ * Type guard that checks whether `value` matches `ControlPointCreateRequest`.
  */
 export function instanceOfControlPointCreateRequest(value: object): value is ControlPointCreateRequest {
     return true;

@@ -29,8 +29,9 @@ export interface AutoFlipSettings {
     threshold?: number;
 }
 
+
 /**
- * Check if a given object implements the AutoFlipSettings interface.
+ * Type guard that checks whether `value` matches `AutoFlipSettings`.
  */
 export function instanceOfAutoFlipSettings(value: object): value is AutoFlipSettings {
     return true;
