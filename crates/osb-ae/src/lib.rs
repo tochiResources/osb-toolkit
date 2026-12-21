@@ -149,6 +149,11 @@ pub fn from_bytes(bytes: &[u8]) -> AeResult<Project> {
     parse_project(&file.to_legacy_list())
 }
 
+/// Parse the legacy project view from an owned chunk tree (or parsed document).
+pub fn from_file(file: &tree::AepFile) -> AeResult<Project> {
+    parse_project(&file.to_legacy_list())
+}
+
 /// Parse an After Effects XML project (`*.aepx`) from its text.
 pub fn from_aepx(text: &str) -> AeResult<Project> {
     from_aepx_bytes(text.as_bytes())

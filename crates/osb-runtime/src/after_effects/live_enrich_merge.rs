@@ -153,6 +153,7 @@ pub(super) struct LayerMeta {
     pub(super) matte: Option<AeTrackMatte>,
     pub(super) camera: Option<AeCamera>,
     pub(super) light: Option<AeLight>,
+    pub(super) layer_styles: Vec<AeLayerStyle>,
 }
 
 #[derive(Debug, Default)]
@@ -296,5 +297,67 @@ pub(super) fn merge_layer(
         live.light = meta.light.clone();
         outcome.changed = true;
     }
+    if live.layer_styles.is_empty() && !meta.layer_styles.is_empty() {
+        live.layer_styles = meta.layer_styles.clone();
+        outcome.changed = true;
+    }
     outcome
+}
+
+/// Replace the metadata of a statically parsed layer with the richer typed
+/// view. Supported effect parameter data (e.g. Fill color keyframes) kept by
+/// the legacy parser is preserved when the typed effect has no `params`.
+pub(super) fn replace_static_meta(live: &mut AeLayer, meta: &LayerMeta) {
+    if !meta.masks.is_empty() {
+        live.masks = meta.masks.clone();
+    }
+    if !meta.shapes.is_empty() {
+        live.shapes = meta.shapes.clone();
+    }
+    if meta.text.is_some() {
+        live.text = meta.text.clone();
+    }
+    if meta.matte.is_some() {
+        live.matte = meta.matte.clone();
+    }
+    if meta.camera.is_some() {
+        live.camera = meta.camera.clone();
+    }
+    if meta.light.is_some() {
+        live.light = meta.light.clone();
+    }
+    if !meta.layer_styles.is_empty() {
+        live.layer_styles = meta.layer_styles.clone();
+    }
+    if !meta.expressions.is_empty() {
+        live.expressions = meta.expressions.clone();
+    }
+    if !meta.effects.is_empty() {
+        let old = std::mem::take(&mut live.effects);
+        let mut merged = Vec::new();
+        for typed in &meta.effects {
+            let mut effect = typed.clone();
+            if let Some(previous) = old
+                .iter()
+                .find(|existing| existing.match_name == effect.match_name)
+            {
+                if effect.params.is_none() {
+                    effect.params = previous.params.clone();
+                }
+                if effect.effect_type.is_empty() {
+                    effect.effect_type = previous.effect_type.clone();
+                }
+            }
+            merged.push(effect);
+        }
+        for previous in old {
+            if !merged
+                .iter()
+                .any(|effect| effect.match_name == previous.match_name)
+            {
+                merged.push(previous);
+            }
+        }
+        live.effects = merged;
+    }
 }

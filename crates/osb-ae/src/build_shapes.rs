@@ -310,7 +310,8 @@ fn paint_chunk(paint: &ShapePaint, timebase: &Timebase) -> (&'static str, Chunk)
             color,
             opacity,
         } => {
-            let mut entries = vec![("ADBE Vector Fill Color", prop(color))];
+            let scaled: Vec<f64> = color.iter().map(|channel| channel * 255.0).collect();
+            let mut entries = vec![("ADBE Vector Fill Color", prop(&scaled))];
             if let Some(opacity) = opacity {
                 entries.push(("ADBE Vector Fill Opacity", prop(&[*opacity])));
             }
@@ -325,8 +326,9 @@ fn paint_chunk(paint: &ShapePaint, timebase: &Timebase) -> (&'static str, Chunk)
             miter_limit,
             opacity,
         } => {
+            let scaled: Vec<f64> = color.iter().map(|channel| channel * 255.0).collect();
             let mut entries = vec![
-                ("ADBE Vector Stroke Color", prop(color)),
+                ("ADBE Vector Stroke Color", prop(&scaled)),
                 ("ADBE Vector Stroke Width", prop(&[*width])),
                 ("ADBE Vector Stroke Line Cap", prop(&[f64::from(*cap)])),
                 ("ADBE Vector Stroke Line Join", prop(&[f64::from(*join)])),

@@ -228,6 +228,7 @@ fn shape_groups_geometry_fill_and_transform_are_typed() {
             name,
             color,
             opacity,
+            ..
         } => {
             assert_eq!(name.as_deref(), Some("Fill 1"));
             let color = color.unwrap().value;

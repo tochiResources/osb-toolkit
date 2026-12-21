@@ -211,12 +211,33 @@ pub(super) fn shapes_of(groups: &[typed::ShapeGroup]) -> Vec<AeShape> {
         }
         let mut push = |mut shape: AeShape| {
             shape.group_path = group_path.clone();
+            shape.group_position_x = Some(tracked(&group.position)[0]);
+            shape.group_position_y = Some(tracked(&group.position)[1]);
+            shape.group_anchor_x = Some(tracked(&group.anchor)[0]);
+            shape.group_anchor_y = Some(tracked(&group.anchor)[1]);
+            shape.group_scale_x = Some(tracked(&group.scale)[0]);
+            shape.group_scale_y = Some(tracked(&group.scale)[1]);
+            shape.group_rotation = Some(tracked(&group.rotation));
+            shape.group_opacity = Some(tracked(&group.opacity));
             for paint in &paints {
                 match paint {
-                    typed::ShapeItem::Fill { color, opacity, .. } => {
+                    typed::ShapeItem::Fill {
+                        color,
+                        opacity,
+                        fill_rule,
+                        ..
+                    } => {
                         shape.has_fill = true;
                         shape.fill_color = color.as_ref().and_then(|c| rgba_hex(&tracked(c)));
                         shape.fill_opacity = opacity.as_ref().map(|value| tracked(value) * 100.0);
+                        shape.fill_composite = Some(
+                            if fill_rule.is_some_and(|rule| tracked(&rule) == 2) {
+                                "evenodd"
+                            } else {
+                                "nonzero"
+                            }
+                            .to_string(),
+                        );
                     }
                     typed::ShapeItem::Stroke { stroke, .. } => {
                         shape.has_stroke = true;
@@ -230,6 +251,12 @@ pub(super) fn shapes_of(groups: &[typed::ShapeGroup]) -> Vec<AeShape> {
                         shape.line_cap = Some(stroke_cap_name(tracked(&stroke.cap)).to_string());
                         shape.line_join = Some(stroke_join_name(tracked(&stroke.join)).to_string());
                         shape.line_miter_limit = stroke.miter_limit.as_ref().map(tracked);
+                        if stroke.dash_spacing.is_some() || stroke.dash_gap.is_some() {
+                            shape.has_dash = true;
+                            shape.dash_spacing = stroke.dash_spacing.as_ref().map(tracked);
+                            shape.dash_gap = stroke.dash_gap.as_ref().map(tracked);
+                            shape.dash_offset = stroke.dash_offset.as_ref().map(tracked);
+                        }
                     }
                     typed::ShapeItem::GradientFill {
                         gradient_type,
@@ -276,12 +303,20 @@ pub(super) fn shapes_of(groups: &[typed::ShapeGroup]) -> Vec<AeShape> {
                     typed::ShapeItem::OffsetPaths { amount, .. } => {
                         shape.offset_amount = amount.as_ref().map(tracked);
                     }
-                    typed::ShapeItem::Repeater { copies, offset, .. } => {
+                    typed::ShapeItem::Repeater {
+                        copies,
+                        offset,
+                        rotation,
+                        scale,
+                        ..
+                    } => {
                         let copies = tracked(copies);
                         shape.repeater_copies = Some(copies);
                         let offset = tracked(offset);
                         shape.repeater_offset_x = Some(offset[0]);
                         shape.repeater_offset_y = Some(offset[1]);
+                        shape.repeater_rotation = rotation.as_ref().map(tracked);
+                        shape.repeater_scale = scale.as_ref().map(tracked);
                     }
                     typed::ShapeItem::Other { match_name, name } => {
                         operator_json.insert(

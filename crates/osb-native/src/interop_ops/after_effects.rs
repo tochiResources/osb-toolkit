@@ -11,13 +11,13 @@ use osb_api::after_effects::{
     AeReport as WireReport, AeReportLoss, AeWriteDocumentRequest, AeWriteResult,
 };
 
-pub(super) fn ae_project_json(
-    result: Result<osb_ae::Project, osb_ae::AeError>,
+fn ae_document_json(
+    result: Result<osb_ae::AeDocument, osb_ae::AeError>,
     options: &osb_api::after_effects::AeParseOptions,
 ) -> String {
     match result {
-        Ok(project) => to_json(&osb_api::after_effects::AeProject::from_parsed(
-            &project, options,
+        Ok(document) => to_json(&osb_api::after_effects::AeProject::from_document(
+            &document, options,
         )),
         Err(error) => error_json(&error.to_string()),
     }
@@ -27,7 +27,7 @@ pub(super) fn parse_aep(value: &Value) -> String {
     let request: osb_api::after_effects::AeParseAepRequest = request!(value);
     let options = request.options.unwrap_or_default();
     if !request.bytes.is_empty() {
-        return ae_project_json(osb_ae::from_bytes(&request.bytes), &options);
+        return ae_document_json(osb_ae::AeDocument::parse_aep(&request.bytes), &options);
     }
     match request.path {
         Some(path) => {
@@ -37,7 +37,11 @@ pub(super) fn parse_aep(value: &Value) -> String {
                     .parent()
                     .map(|parent| parent.to_string_lossy().into_owned());
             }
-            ae_project_json(osb_ae::open(&path), &options)
+            let bytes = match osb_core::io::read(&path) {
+                Ok(bytes) => bytes,
+                Err(error) => return error_json(&error.to_string()),
+            };
+            ae_document_json(osb_ae::AeDocument::parse_aep(&bytes), &options)
         }
         None => error_json("AfterEffects.parseAep requires `path` or `bytes`"),
     }
@@ -47,7 +51,7 @@ pub(super) fn parse_aepx(value: &Value) -> String {
     let request: osb_api::after_effects::AeParseAepxRequest = request!(value);
     let options = request.options.unwrap_or_default();
     if let Some(text) = request.text {
-        return ae_project_json(osb_ae::from_aepx(&text), &options);
+        return ae_document_json(osb_ae::AeDocument::parse_aepx_text(&text), &options);
     }
     match request.path {
         Some(path) => {
@@ -57,7 +61,11 @@ pub(super) fn parse_aepx(value: &Value) -> String {
                     .parent()
                     .map(|parent| parent.to_string_lossy().into_owned());
             }
-            ae_project_json(osb_ae::open_aepx(&path), &options)
+            let bytes = match osb_core::io::read(&path) {
+                Ok(bytes) => bytes,
+                Err(error) => return error_json(&error.to_string()),
+            };
+            ae_document_json(osb_ae::AeDocument::parse_aepx(&bytes), &options)
         }
         None => error_json("AfterEffects.parseAepx requires `path` or `text`"),
     }

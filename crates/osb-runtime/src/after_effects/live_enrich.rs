@@ -10,7 +10,7 @@ use osb_ae::typed;
 use osb_ae::AeDocument;
 
 use super::live_enrich_layer::layer_meta_of;
-use super::live_enrich_merge::{merge_comp, merge_layer, LayerMeta};
+use super::live_enrich_merge::{merge_comp, merge_layer, replace_static_meta, LayerMeta};
 #[allow(unused_imports)]
 use super::*;
 
@@ -155,6 +155,22 @@ fn enrich(project: &mut AeProject, snapshot: &AeLiveSnapshot, enrichment: &AeLiv
         return;
     };
 
+    let mut merge_diagnostics = Vec::new();
+    merge_view(project, &view, &mut merge_diagnostics, false);
+    diagnostics.extend(merge_diagnostics);
+    project.diagnostics.extend(diagnostics);
+}
+
+/// Merge typed static-view metadata into `project`. With `replace_static`, the
+/// richer typed shapes/text/effects/masks/styles replace the legacy-derived
+/// values of a statically parsed project; otherwise only missing live metadata
+/// is filled.
+pub(super) fn merge_view(
+    project: &mut AeProject,
+    view: &typed::Project<'_, '_>,
+    diagnostics: &mut Vec<AeDiagnostic>,
+    replace_static: bool,
+) {
     let static_items: Vec<typed::Item<'_, '_>> = view.all_items();
     let mut matched_comps = vec![false; project.items.len()];
     for item in &static_items {
@@ -188,7 +204,7 @@ fn enrich(project: &mut AeProject, snapshot: &AeLiveSnapshot, enrichment: &AeLiv
         let Some(live_index) = live_index else {
             if let Some(id) = static_id {
                 push_diag(
-                    &mut diagnostics,
+                    diagnostics,
                     "unmatched-static-composition",
                     format!("static composition `{static_name}` has no live row"),
                     Some(id),
@@ -202,7 +218,7 @@ fn enrich(project: &mut AeProject, snapshot: &AeLiveSnapshot, enrichment: &AeLiv
             merge_comp(&mut project.items[live_index], item, &comp, static_id);
         if changed {
             push_diag(
-                &mut diagnostics,
+                diagnostics,
                 "merged-composition-metadata",
                 format!("filled missing composition metadata for `{static_name}`"),
                 static_id,
@@ -211,7 +227,7 @@ fn enrich(project: &mut AeProject, snapshot: &AeLiveSnapshot, enrichment: &AeLiv
         }
         for conflict in conflicts {
             push_diag(
-                &mut diagnostics,
+                diagnostics,
                 "composition-conflict",
                 conflict,
                 static_id,
@@ -225,7 +241,7 @@ fn enrich(project: &mut AeProject, snapshot: &AeLiveSnapshot, enrichment: &AeLiv
         for (index, layer) in comp.layers().enumerate() {
             let layer_id = layer.id().map(i64::from);
             let name = layer.name().unwrap_or_default();
-            let meta = layer_meta_of(&view, &layer, width, height, (index + 1) as u32);
+            let meta = layer_meta_of(view, &layer, width, height, (index + 1) as u32);
             layer_meta.push((layer_id.unwrap_or_default(), name, meta));
         }
         let mut matched_layers = vec![false; project.items[live_index].layers.len()];
@@ -250,7 +266,7 @@ fn enrich(project: &mut AeProject, snapshot: &AeLiveSnapshot, enrichment: &AeLiv
             let Some(live_layer_index) = live_layer_index else {
                 if *static_layer_id != 0 {
                     push_diag(
-                        &mut diagnostics,
+                        diagnostics,
                         "unmatched-static-layer",
                         format!("static layer `{static_layer_name}` has no live row"),
                         static_id,
@@ -262,9 +278,12 @@ fn enrich(project: &mut AeProject, snapshot: &AeLiveSnapshot, enrichment: &AeLiv
             matched_layers[live_layer_index] = true;
             let live = &mut project.items[live_index].layers[live_layer_index];
             let conflict = merge_layer(live, static_layer_id, static_layer_name, meta);
+            if replace_static {
+                replace_static_meta(live, meta);
+            }
             if conflict.changed {
                 push_diag(
-                    &mut diagnostics,
+                    diagnostics,
                     "merged-layer-metadata",
                     format!("filled missing layer metadata for `{static_layer_name}`"),
                     static_id,
@@ -273,7 +292,7 @@ fn enrich(project: &mut AeProject, snapshot: &AeLiveSnapshot, enrichment: &AeLiv
             }
             for detail in conflict.conflicts {
                 push_diag(
-                    &mut diagnostics,
+                    diagnostics,
                     "layer-conflict",
                     detail,
                     static_id,
@@ -304,7 +323,7 @@ fn enrich(project: &mut AeProject, snapshot: &AeLiveSnapshot, enrichment: &AeLiv
         for (index, live) in project.items[live_index].layers.iter().enumerate() {
             if !matched_layers[index] {
                 push_diag(
-                    &mut diagnostics,
+                    diagnostics,
                     "unmatched-live-layer",
                     format!("live layer `{}` has no static match", live.name),
                     static_id,
@@ -316,7 +335,7 @@ fn enrich(project: &mut AeProject, snapshot: &AeLiveSnapshot, enrichment: &AeLiv
     for (index, live) in project.items.iter().enumerate() {
         if live.kind == AeItemKind::Composition && !matched_comps[index] {
             push_diag(
-                &mut diagnostics,
+                diagnostics,
                 "unmatched-live-composition",
                 format!("live composition `{}` has no static match", live.name),
                 live.ae_item_id,
@@ -326,5 +345,4 @@ fn enrich(project: &mut AeProject, snapshot: &AeLiveSnapshot, enrichment: &AeLiv
     }
     // A live row without an AE id can still take one from an id match? No:
     // only report; ids are merged per-layer above.
-    project.diagnostics.extend(diagnostics);
 }

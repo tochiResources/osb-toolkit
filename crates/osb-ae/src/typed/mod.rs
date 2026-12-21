@@ -16,6 +16,7 @@ mod effects;
 mod footage;
 mod header;
 mod keys;
+mod layer_style;
 mod masks;
 mod matte;
 mod node;
@@ -40,6 +41,7 @@ pub use keys::{
     ExpressionFlags, Interpolation, KeyEase, KeyLayout, KeyList, Keyframe, KeyframeKind,
     ListHeader, SpatialKey,
 };
+pub use layer_style::LayerStyle;
 pub use masks::{Mask, MaskAtom, MaskMode, PathVertex, ShapePath};
 pub use matte::{MatteMode, TrackMatte};
 pub use node::{Node, Nodes, Root};

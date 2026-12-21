@@ -520,6 +520,22 @@ pub(super) fn layer_meta_of(
         meta.shapes = shapes_of(&layer.shape_groups());
         meta.text = text_of(layer);
         meta.effects = effects_of(view, layer);
+        meta.layer_styles = layer
+            .layer_styles()
+            .into_iter()
+            .map(|style| {
+                let properties: serde_json::Map<String, serde_json::Value> = style
+                    .properties
+                    .into_iter()
+                    .map(|(name, values)| (name, serde_json::json!(values)))
+                    .collect();
+                AeLayerStyle {
+                    name: style.name,
+                    properties: (!properties.is_empty())
+                        .then_some(serde_json::Value::Object(properties)),
+                }
+            })
+            .collect();
         let _ = root;
     }
     meta

@@ -206,6 +206,7 @@ pub(super) fn static_layer(
         }),
         camera: None,
         light: None,
+        layer_styles: Vec::new(),
         ..AeLayer::default()
     }
 }

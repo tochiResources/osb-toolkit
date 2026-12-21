@@ -8,11 +8,11 @@ use utoipa::ToSchema;
 pub use osb_runtime::after_effects::{
     AeCamera, AeCameraRow, AeChannel, AeCompositionRow, AeCurvePoint, AeCurves, AeDiagnostic,
     AeEffect, AeEffectRow, AeExpression, AeExpressionRow, AeHueSaturation, AeHueSaturationRange,
-    AeItem, AeItemKind, AeKernRun, AeKeyframe, AeKeyframeRow, AeLayer, AeLayerRow, AeLayerType,
-    AeLevels, AeLight, AeLightRow, AeLiveEnrichment, AeLiveSnapshot, AeMarker, AeMarkerRow, AeMask,
-    AeMaskPathKey, AeMaskRow, AeMatteRow, AeMeshVertex, AeMeshWarp, AeParseOptions, AeProject,
-    AeShape, AeShapeRow, AeSolid, AeSolidRow, AeStaticFormat, AeText, AeTextBox,
-    AeTextParagraphRun, AeTextRow, AeTextStyleRun, AeTrackMatte, AE_EASING_INTENSITY,
+    AeItem, AeItemKind, AeKernRun, AeKeyframe, AeKeyframeRow, AeLayer, AeLayerRow, AeLayerStyle,
+    AeLayerType, AeLevels, AeLight, AeLightRow, AeLiveEnrichment, AeLiveSnapshot, AeMarker,
+    AeMarkerRow, AeMask, AeMaskPathKey, AeMaskRow, AeMatteRow, AeMeshVertex, AeMeshWarp,
+    AeParseOptions, AeProject, AeShape, AeShapeRow, AeSolid, AeSolidRow, AeStaticFormat, AeText,
+    AeTextBox, AeTextParagraphRun, AeTextRow, AeTextStyleRun, AeTrackMatte, AE_EASING_INTENSITY,
 };
 
 /// `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.

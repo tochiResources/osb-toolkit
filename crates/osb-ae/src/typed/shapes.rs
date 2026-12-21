@@ -29,6 +29,12 @@ pub struct Stroke {
     pub join: Tracked<StrokeJoin>,
     pub miter_limit: Option<Tracked<f64>>,
     pub opacity: Option<Tracked<f64>>,
+    /// First dash length, when a dash group is present.
+    pub dash_spacing: Option<Tracked<f64>>,
+    /// First gap length, when a dash group is present.
+    pub dash_gap: Option<Tracked<f64>>,
+    /// Dash phase offset.
+    pub dash_offset: Option<Tracked<f64>>,
 }
 
 /// A gradient type.
@@ -79,6 +85,8 @@ pub enum ShapeItem {
         name: Option<String>,
         color: Option<Tracked<[f64; 4]>>,
         opacity: Option<Tracked<f64>>,
+        /// Fill rule code (`1` nonzero, `2` even-odd).
+        fill_rule: Option<Tracked<i64>>,
     },
     Stroke {
         name: Option<String>,
@@ -114,6 +122,8 @@ pub enum ShapeItem {
         name: Option<String>,
         copies: Tracked<f64>,
         offset: Tracked<[f64; 2]>,
+        rotation: Option<Tracked<f64>>,
+        scale: Option<Tracked<f64>>,
     },
     Other {
         match_name: String,
@@ -163,6 +173,15 @@ fn paths_of<'f, 'a: 'f>(group: &PropGroup<'f, 'a>) -> Vec<ShapePath> {
 fn stroke_of<'f, 'a: 'f>(group: &PropGroup<'f, 'a>) -> Stroke {
     let cap = int_code(group, "ADBE Vector Stroke Line Cap", 1.0);
     let join = int_code(group, "ADBE Vector Stroke Line Join", 1.0);
+    let dashes = match group.get("ADBE Vector Stroke Dashes") {
+        Some(PropNode::Group(group)) => Some(group),
+        _ => None,
+    };
+    let dash = |name: &str| dashes.and_then(|group| number(&group, name));
+    let dash_offset = dashes.and_then(|group| {
+        number(&group, "ADBE Vector Stroke Offset")
+            .or_else(|| number(&group, "ADBE Vector Stroke Dash Offset"))
+    });
     Stroke {
         color: read_opt::<4>(group, "ADBE Vector Stroke Color", COLOR_SCALE),
         width: number(group, "ADBE Vector Stroke Width"),
@@ -184,6 +203,9 @@ fn stroke_of<'f, 'a: 'f>(group: &PropGroup<'f, 'a>) -> Stroke {
         },
         miter_limit: number(group, "ADBE Vector Stroke Miter Limit"),
         opacity: number(group, "ADBE Vector Stroke Opacity"),
+        dash_spacing: dash("ADBE Vector Stroke Dash 1"),
+        dash_gap: dash("ADBE Vector Stroke Gap 1"),
+        dash_offset,
     }
 }
 
@@ -231,11 +253,18 @@ fn item<'f, 'a: 'f>(match_name: &str, group: &PropGroup<'f, 'a>) -> ShapeItem {
             name,
             paths: paths_of(group),
         },
-        "ADBE Vector Graphic - Fill" => ShapeItem::Fill {
-            name,
-            color: read_opt::<4>(group, "ADBE Vector Fill Color", COLOR_SCALE),
-            opacity: number(group, "ADBE Vector Fill Opacity"),
-        },
+        "ADBE Vector Graphic - Fill" => {
+            let rule = int_code(group, "ADBE Vector Fill Rule", 1.0);
+            ShapeItem::Fill {
+                name,
+                color: read_opt::<4>(group, "ADBE Vector Fill Color", COLOR_SCALE),
+                opacity: number(group, "ADBE Vector Fill Opacity"),
+                fill_rule: Some(Tracked {
+                    value: rule.0,
+                    source: rule.1,
+                }),
+            }
+        }
         "ADBE Vector Graphic - Stroke" => ShapeItem::Stroke {
             name,
             stroke: stroke_of(group),
@@ -282,11 +311,21 @@ fn item<'f, 'a: 'f>(match_name: &str, group: &PropGroup<'f, 'a>) -> ShapeItem {
             name,
             amount: number(group, "ADBE Vector Offset Amount"),
         },
-        "ADBE Vector Filter - Repeater" => ShapeItem::Repeater {
-            name,
-            copies: read(group, "ADBE Vector Repeater Copies", [3.0], 1.0).into_scalar(),
-            offset: read(group, "ADBE Vector Repeater Offset", [0.0, 0.0], 1.0),
-        },
+        "ADBE Vector Filter - Repeater" => {
+            let transform = match group.get("ADBE Vector Repeater Transform") {
+                Some(PropNode::Group(transform)) => Some(transform),
+                _ => None,
+            };
+            let transform_number =
+                |name: &str| transform.and_then(|transform| number(&transform, name));
+            ShapeItem::Repeater {
+                name,
+                copies: read(group, "ADBE Vector Repeater Copies", [3.0], 1.0).into_scalar(),
+                offset: read(group, "ADBE Vector Repeater Offset", [0.0, 0.0], 1.0),
+                rotation: transform_number("ADBE Vector Repeater Rotation"),
+                scale: transform_number("ADBE Vector Repeater Scale"),
+            }
+        }
         _ => ShapeItem::Other {
             match_name: match_name.to_string(),
             name,

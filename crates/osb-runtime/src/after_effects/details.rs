@@ -204,6 +204,42 @@ pub struct AeShape {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     #[schema(value_type = Option<Object>)]
     pub operators: Option<serde_json::Value>,
+    /// Shape group transform position x.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group_position_x: Option<f64>,
+    /// Shape group transform position y.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group_position_y: Option<f64>,
+    /// Shape group transform anchor x.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group_anchor_x: Option<f64>,
+    /// Shape group transform anchor y.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group_anchor_y: Option<f64>,
+    /// Shape group transform scale x (percent).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group_scale_x: Option<f64>,
+    /// Shape group transform scale y (percent).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group_scale_y: Option<f64>,
+    /// Shape group transform rotation in degrees.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group_rotation: Option<f64>,
+    /// Shape group opacity in percent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub group_opacity: Option<f64>,
+}
+
+/// One layer style (Drop Shadow, Outer Glow, Bevel and Emboss, ...).
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeLayerStyle {
+    /// The style name (`Drop Shadow`, `Stroke`, ...).
+    pub name: String,
+    /// The style properties keyed by After Effects match name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
+    pub properties: Option<serde_json::Value>,
 }
 
 /// A text layer's document details.

@@ -255,6 +255,7 @@ fn map_shape(row: &AeShapeRow) -> AeShape {
         zigzag_size: row.zigzag_size,
         zigzag_ridges: row.zigzag_ridges,
         operators: json_value(&row.operators_json),
+        ..AeShape::default()
     }
 }
 
@@ -590,6 +591,7 @@ impl AeProject {
                 light: light_by_layer
                     .get(&row.id)
                     .map(|light| map_light_row(light)),
+                layer_styles: Vec::new(),
             };
             let item = match items.iter().position(|item| item.id == row.comp_id) {
                 Some(index) => &mut items[index],

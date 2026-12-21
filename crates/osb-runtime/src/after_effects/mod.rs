@@ -292,6 +292,9 @@ pub struct AeLayer {
     /// Light properties, for light layers.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub light: Option<AeLight>,
+    /// Layer styles (drop shadow, stroke, glows, bevel, overlays).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub layer_styles: Vec<AeLayerStyle>,
 }
 
 fn default_true() -> bool {
@@ -434,6 +437,8 @@ impl AeProject {
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod tests_phase4;
 
 mod details;
 pub use details::*;
