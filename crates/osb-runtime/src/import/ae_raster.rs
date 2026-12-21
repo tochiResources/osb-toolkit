@@ -1,0 +1,49 @@
+//! Rasterizer boundary for baking vector After Effects layers (shapes, text,
+//! solids) into storyboard textures.
+
+use image::RgbaImage;
+
+use crate::after_effects::{AeItem, AeLayer};
+use crate::math::Vec2;
+
+/// Request to render one layer into a texture centered on its local origin.
+pub struct AeLayerRenderRequest<'a> {
+    pub layer: &'a AeLayer,
+    pub comp: &'a AeItem,
+    pub per_glyph_text: bool,
+    pub supersample: u32,
+    /// Per-animator expression-selector weights (one vector per animator; an
+    /// empty vector lets the renderer use the range selectors).
+    pub animator_expression_weights: Vec<Vec<f64>>,
+}
+
+/// One per-glyph sprite produced by the renderer.
+#[derive(Debug, Clone)]
+pub struct AeGlyphTexture {
+    pub glyph_index: usize,
+    pub text: String,
+    pub image: RgbaImage,
+    /// Center relative to the layer's local origin (storyboard units).
+    pub center: Vec2,
+    pub size: Vec2,
+    pub rotation: f64,
+    pub scale: Vec2,
+    pub opacity: f64,
+    /// Base fill color as `#rrggbb`.
+    pub color: String,
+}
+
+/// The rendered layer content.
+#[derive(Debug, Clone)]
+pub struct AeLayerTexture {
+    pub image: RgbaImage,
+    pub glyphs: Vec<AeGlyphTexture>,
+}
+
+/// Host renderer used when baking shape, text and solid layers.
+pub trait AeRasterizer {
+    fn render_layer(
+        &mut self,
+        request: &AeLayerRenderRequest<'_>,
+    ) -> Result<AeLayerTexture, String>;
+}

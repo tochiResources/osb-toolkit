@@ -2,6 +2,7 @@
 
 use serde_json::Value;
 
+use super::ae_raster::ImageGenRaster;
 use super::after_effects::bake_ae;
 use super::parse_request;
 use crate::{error_json, to_json};
@@ -20,7 +21,9 @@ pub(super) fn script_objects(
     }
     let project = project.ok_or("pass a `storyboard` or a `project`")?;
     let (project, options) = bake_ae(project, bake, generate);
-    Ok(osb_runtime::import::bake_ae_layers(&project, &options))
+    let mut rasterizer = ImageGenRaster;
+    osb_runtime::import::bake_ae_layers_with(&project, &options, Some(&mut rasterizer))
+        .map(|(layers, _report)| layers)
 }
 
 pub(super) fn scriptgen_storybrew(value: &Value) -> String {

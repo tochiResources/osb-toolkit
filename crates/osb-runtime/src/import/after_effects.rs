@@ -46,6 +46,22 @@ pub struct AeStoryboardOptions {
     /// Expression error policy (`fallback` by default).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub expression_errors: Option<AeExpressionErrorMode>,
+    /// Bake shape/text/solid layers into cached textures when a rasterizer is
+    /// supplied (default true).
+    pub bake_textures: bool,
+    /// Output folder for generated texture PNGs. When unset the storyboard
+    /// paths are produced without writing files.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_directory: Option<String>,
+    /// Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_prefix: Option<String>,
+    /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
+    pub per_glyph_text: bool,
+    /// Supersampling factor used for generated shape/solid textures.
+    pub texture_supersample: u32,
+    /// Expand precomposition layers into their child layers (default true).
+    pub expand_precompositions: bool,
 }
 
 impl Default for AeStoryboardOptions {
@@ -61,6 +77,12 @@ impl Default for AeStoryboardOptions {
             expression_sample_step_ms: None,
             expression_max_steps: None,
             expression_errors: None,
+            bake_textures: true,
+            texture_directory: None,
+            texture_prefix: None,
+            per_glyph_text: false,
+            texture_supersample: 1,
+            expand_precompositions: true,
         }
     }
 }
@@ -246,13 +268,6 @@ fn audio_volume(layer: &AeLayer) -> f64 {
     }
 }
 
-pub(super) fn bake_layer(
-    layer: &AeLayer,
-    options: &AeStoryboardOptions,
-) -> (OsbLayer, BakedObject) {
-    bake_layer_with_layer(layer, options, None)
-}
-
 pub(super) fn bake_layer_with_layer(
     layer: &AeLayer,
     options: &AeStoryboardOptions,
@@ -342,7 +357,7 @@ pub(super) fn bake_layer_with_layer(
     (osb_layer, BakedObject::Sprite(Box::new(sprite.clone())))
 }
 
-fn structured_prefix(name: &str) -> Option<&str> {
+pub(super) fn structured_prefix(name: &str) -> Option<&str> {
     let trimmed = name.trim_start();
     if !trimmed.starts_with('(') {
         return None;
@@ -351,12 +366,12 @@ fn structured_prefix(name: &str) -> Option<&str> {
     Some(trimmed[1..end].trim())
 }
 
-fn composition_osb_layer(name: &str) -> Option<OsbLayer> {
+pub(super) fn composition_osb_layer(name: &str) -> Option<OsbLayer> {
     let prefix = structured_prefix(name)?;
     OsbLayer::from_name(prefix)
 }
 
-fn is_structured_comp_name(name: &str) -> bool {
+pub(super) fn is_structured_comp_name(name: &str) -> bool {
     let Some(prefix) = structured_prefix(name) else {
         return false;
     };
@@ -365,7 +380,7 @@ fn is_structured_comp_name(name: &str) -> bool {
         || OsbLayer::from_name(prefix).is_some()
 }
 
-fn is_structured_main(composition: &AeItem) -> bool {
+pub(super) fn is_structured_main(composition: &AeItem) -> bool {
     let prefix_is_main = structured_prefix(&composition.name)
         .is_some_and(|prefix| prefix.eq_ignore_ascii_case("Main"));
     prefix_is_main
@@ -375,7 +390,7 @@ fn is_structured_main(composition: &AeItem) -> bool {
             .any(|marker| marker.comment.starts_with("AeToOsb.imported"))
 }
 
-fn find_composition<'a>(project: &'a AeProject, layer: &AeLayer) -> Option<&'a AeItem> {
+pub(super) fn find_composition<'a>(project: &'a AeProject, layer: &AeLayer) -> Option<&'a AeItem> {
     if let Some(source_id) = layer.source_id {
         if let Some(found) = project
             .compositions()
@@ -393,105 +408,12 @@ fn find_composition<'a>(project: &'a AeProject, layer: &AeLayer) -> Option<&'a A
     None
 }
 
-#[allow(clippy::too_many_arguments)]
-fn bake_plain_comp(composition: &AeItem, options: &AeStoryboardOptions, out: &mut Vec<BakedLayer>) {
-    for layer in &composition.layers {
-        if layer.ignore
-            || !layer.layer_type.is_supported()
-            || (!options.include_invisible && !layer.visible)
-        {
-            continue;
-        }
-        if layer.layer_type == AeLayerType::Composition && is_structured_main(composition) {
-            continue;
-        }
-        let (osb_layer, object) = bake_layer(layer, options);
-        out.push(BakedLayer {
-            composition: composition.name.clone(),
-            osb_layer,
-            name: layer.name.clone(),
-            object,
-        });
-    }
-}
-
-#[allow(clippy::too_many_arguments)]
-fn bake_structured_comp(
-    project: &AeProject,
-    composition: &AeItem,
-    root_name: &str,
-    options: &AeStoryboardOptions,
-    inherited_layer: Option<OsbLayer>,
-    skip_audio: bool,
-    out: &mut Vec<BakedLayer>,
-    seen_audio: &mut std::collections::HashSet<(String, i64)>,
-    stack: &mut std::collections::HashSet<u32>,
-) {
-    if !stack.insert(composition.id) {
-        return;
-    }
-    let comp_layer = composition_osb_layer(&composition.name).or(inherited_layer);
-    for layer in &composition.layers {
-        if layer.ignore
-            || !layer.layer_type.is_supported()
-            || (!options.include_invisible && !layer.visible)
-        {
-            continue;
-        }
-        if layer.layer_type == AeLayerType::Composition {
-            if let Some(target) = find_composition(project, layer) {
-                if is_structured_comp_name(&target.name) && !is_structured_main(target) {
-                    let target_prefix = structured_prefix(&target.name).unwrap_or("");
-                    let target_layer = composition_osb_layer(&target.name).or(comp_layer);
-                    let target_is_samples = target_prefix.eq_ignore_ascii_case("Samples");
-                    let child_skip_audio = skip_audio
-                        || (!target_is_samples && composition_osb_layer(&target.name).is_some());
-                    bake_structured_comp(
-                        project,
-                        target,
-                        root_name,
-                        options,
-                        target_layer,
-                        child_skip_audio,
-                        out,
-                        seen_audio,
-                        stack,
-                    );
-                    continue;
-                }
-            } else if is_structured_comp_name(&composition.name) {
-                continue;
-            }
-            if is_structured_comp_name(&composition.name) {
-                continue;
-            }
-        }
-        if layer.layer_type == AeLayerType::Audio && skip_audio {
-            continue;
-        }
-        let (osb_layer, object) = bake_layer_with_layer(layer, options, comp_layer);
-        if let BakedObject::Sample(sample) = &object {
-            let key = (sample.path.clone(), sample.time.round() as i64);
-            if !seen_audio.insert(key) {
-                continue;
-            }
-        }
-        out.push(BakedLayer {
-            composition: root_name.to_string(),
-            osb_layer,
-            name: layer.name.clone(),
-            object,
-        });
-    }
-    stack.remove(&composition.id);
-}
-
 /// Bake every supported, visible layer of every composition (or of
 /// `options.composition`), in composition then layer order. AeToOsb's
 /// structured `(Main)` compositions bake the nested `(Layer)` / `(Samples)`
 /// compositions instead of flattening them into placeholder sprites, and
 /// deduplicate their sync audio tracks.
-fn prepared_project<'a>(
+pub(super) fn prepared_project<'a>(
     project: &'a AeProject,
     options: &AeStoryboardOptions,
 ) -> std::borrow::Cow<'a, AeProject> {
@@ -515,77 +437,16 @@ fn prepared_project<'a>(
 }
 
 pub fn bake_ae_layers(project: &AeProject, options: &AeStoryboardOptions) -> Vec<BakedLayer> {
-    let prepared = prepared_project(project, options);
-    let project = prepared.as_ref();
-    let compositions: Vec<&AeItem> = project.compositions().collect();
-    let mut out = Vec::new();
-    if let Some(name) = &options.composition {
-        if let Some(composition) = compositions.iter().find(|item| item.name == *name) {
-            if is_structured_comp_name(&composition.name) {
-                let mut seen_audio = std::collections::HashSet::new();
-                let mut stack = std::collections::HashSet::new();
-                let skip_audio = composition_osb_layer(&composition.name).is_some();
-                bake_structured_comp(
-                    project,
-                    composition,
-                    &composition.name,
-                    options,
-                    None,
-                    skip_audio,
-                    &mut out,
-                    &mut seen_audio,
-                    &mut stack,
-                );
-            } else {
-                bake_plain_comp(composition, options, &mut out);
-            }
-        }
-        return out;
-    }
-    let mains: Vec<&AeItem> = compositions
-        .iter()
-        .copied()
-        .filter(|composition| is_structured_main(composition))
-        .collect();
-    if !mains.is_empty() {
-        let mut seen_audio = std::collections::HashSet::new();
-        for main in mains {
-            let mut stack = std::collections::HashSet::new();
-            bake_structured_comp(
-                project,
-                main,
-                &main.name,
-                options,
-                None,
-                false,
-                &mut out,
-                &mut seen_audio,
-                &mut stack,
-            );
-        }
-        return out;
-    }
-    for composition in compositions {
-        bake_plain_comp(composition, options, &mut out);
-    }
-    out
+    super::ae_bake::bake_ae_layers_with(project, options, None)
+        .map(|(layers, _report)| layers)
+        .unwrap_or_default()
 }
 
 /// Bake an After Effects project into a storyboard: every supported, visible
 /// layer of every composition (or of `options.composition`) becomes a sprite,
 /// animation or sample, in composition then layer order.
 pub fn from_ae_project(project: &AeProject, options: &AeStoryboardOptions) -> Storyboard {
-    let mut storyboard = Storyboard::new();
-    for baked in bake_ae_layers(project, options) {
-        let layer = storyboard.layer(baked.osb_layer);
-        match baked.object {
-            BakedObject::Sprite(sprite) => {
-                layer.add_sprite(*sprite);
-            }
-            BakedObject::Sample(sample) => {
-                layer.create_sample(sample.path, sample.time, sample.volume);
-            }
-        }
-    }
-    storyboard
+    super::ae_bake::from_ae_project_with(project, options, None)
+        .map(|(storyboard, _report)| storyboard)
+        .unwrap_or_else(|_| Storyboard::new())
 }

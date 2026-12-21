@@ -1,0 +1,550 @@
+use image::{Rgba, RgbaImage};
+
+use super::ae_raster::{AeGlyphTexture, AeLayerRenderRequest, AeLayerTexture, AeRasterizer};
+use super::*;
+use crate::after_effects::{
+    AeCamera, AeChannel, AeItem, AeItemKind, AeKeyframe, AeLayer, AeLayerType, AeLight, AeProject,
+    AeShape, AeSolid, AeText, AeTrackMatte,
+};
+use crate::math::Vec2;
+use crate::storyboarding::{CommandType, CommandValue, OsbOrigin};
+
+struct MockRasterizer {
+    pub calls: usize,
+    per_glyph: bool,
+}
+
+impl Default for MockRasterizer {
+    fn default() -> Self {
+        MockRasterizer {
+            calls: 0,
+            per_glyph: true,
+        }
+    }
+}
+
+impl AeRasterizer for MockRasterizer {
+    fn render_layer(
+        &mut self,
+        request: &AeLayerRenderRequest<'_>,
+    ) -> Result<AeLayerTexture, String> {
+        self.calls += 1;
+        let mut image = RgbaImage::from_pixel(4, 4, Rgba([200, 100, 50, 255]));
+        if request.layer.name == "matte" {
+            image = RgbaImage::from_pixel(4, 4, Rgba([255, 255, 255, 128]));
+        }
+        if request.per_glyph_text && self.per_glyph {
+            let glyphs = vec![
+                AeGlyphTexture {
+                    glyph_index: 0,
+                    text: "A".to_string(),
+                    image: RgbaImage::from_pixel(2, 2, Rgba([255, 255, 255, 255])),
+                    center: Vec2::new(-10.0, 0.0),
+                    size: Vec2::new(8.0, 8.0),
+                    rotation: 0.0,
+                    scale: Vec2::new(1.0, 1.0),
+                    opacity: 1.0,
+                    color: "#ff0000".to_string(),
+                },
+                AeGlyphTexture {
+                    glyph_index: 1,
+                    text: "B".to_string(),
+                    image: RgbaImage::from_pixel(2, 2, Rgba([255, 255, 255, 255])),
+                    center: Vec2::new(10.0, 0.0),
+                    size: Vec2::new(8.0, 8.0),
+                    rotation: 10.0_f64.to_radians(),
+                    scale: Vec2::new(1.5, 1.5),
+                    opacity: 0.5,
+                    color: "#0000ff".to_string(),
+                },
+            ];
+            return Ok(AeLayerTexture { image, glyphs });
+        }
+        Ok(AeLayerTexture {
+            image,
+            glyphs: Vec::new(),
+        })
+    }
+}
+
+fn layer(id: u32, name: &str, layer_type: AeLayerType) -> AeLayer {
+    AeLayer {
+        id,
+        index: id,
+        name: name.to_string(),
+        layer_type,
+        visible: true,
+        start_time: 0.0,
+        end_time: 1000.0,
+        origin: OsbOrigin::Centre,
+        ..AeLayer::default()
+    }
+}
+
+fn static_channel(property: &str, axis: &str, value: f64) -> AeChannel {
+    AeChannel {
+        property: property.to_string(),
+        axis: axis.to_string(),
+        keyframes: vec![AeKeyframe {
+            time: 0.0,
+            value,
+            ..AeKeyframe::default()
+        }],
+    }
+}
+
+fn make_project(comp_name: &str, layers: Vec<AeLayer>) -> AeProject {
+    AeProject {
+        items: vec![AeItem {
+            id: 1,
+            name: comp_name.to_string(),
+            kind: AeItemKind::Composition,
+            width: 640,
+            height: 480,
+            layers,
+            ..AeItem::default()
+        }],
+        ..AeProject::default()
+    }
+}
+
+fn shape_layer(id: u32, name: &str) -> AeLayer {
+    let mut layer = layer(id, name, AeLayerType::Shape);
+    layer.shapes.push(AeShape {
+        shape_type: "rect".to_string(),
+        shape_size_x: Some(20.0),
+        shape_size_y: Some(20.0),
+        has_fill: true,
+        fill_color: Some("#00ff00".to_string()),
+        fill_opacity: Some(100.0),
+        ..AeShape::default()
+    });
+    layer
+}
+
+fn sprites(baked: Vec<BakedLayer>) -> Vec<BakedLayer> {
+    baked
+        .into_iter()
+        .filter(|layer| matches!(layer.object, BakedObject::Sprite(_)))
+        .collect()
+}
+
+fn sprite_of(layer: &BakedLayer) -> &crate::storyboarding::OsbSprite {
+    match &layer.object {
+        BakedObject::Sprite(sprite) => sprite,
+        BakedObject::Sample(_) => panic!("expected sprite"),
+    }
+}
+
+fn temp_dir(name: &str) -> std::path::PathBuf {
+    let directory =
+        std::env::temp_dir().join(format!("osbtk-ae-bake-{}-{}", name, std::process::id()));
+    let _ = std::fs::remove_dir_all(&directory);
+    std::fs::create_dir_all(&directory).unwrap();
+    directory
+}
+
+#[test]
+fn bakes_vectors_to_content_addressed_cached_textures() {
+    let directory = temp_dir("texture");
+    let shape = shape_layer(10, "box");
+    let duplicate = shape_layer(11, "box");
+    let project = make_project("Main", vec![shape, duplicate]);
+    let options = AeStoryboardOptions {
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        texture_prefix: Some("sb/ae/".to_string()),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert_eq!(raster.calls, 2);
+    let baked = sprites(baked);
+    assert_eq!(baked.len(), 2);
+    let path = sprite_of(&baked[0]).texture_path.clone();
+    assert!(path.starts_with("sb/ae/"), "{path}");
+    assert_eq!(sprite_of(&baked[1]).texture_path, path);
+    assert_eq!(report.textures, vec![path.clone()]);
+    let file = directory.join(path.strip_prefix("sb/ae/").unwrap());
+    assert!(file.exists());
+    let first_len = std::fs::metadata(&file).unwrap().len();
+
+    // A pre-existing content-addressed file is reused without rewriting.
+    RgbaImage::from_pixel(1, 1, Rgba([1, 2, 3, 255]))
+        .save(&file)
+        .unwrap();
+    let cached_len = std::fs::metadata(&file).unwrap().len();
+    assert_ne!(first_len, cached_len);
+    let mut raster = MockRasterizer::default();
+    let (_, _) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert_eq!(std::fs::metadata(&file).unwrap().len(), cached_len);
+    let _ = std::fs::remove_dir_all(directory);
+}
+
+#[test]
+fn bakes_per_glyph_sprites_with_move_scale_rotate_fade_and_color() {
+    let directory = temp_dir("glyphs");
+    let mut text_layer = layer(10, "Title", AeLayerType::Text);
+    text_layer.text = Some(AeText {
+        input: "AB".to_string(),
+        font_size: Some(32.0),
+        color: Some("#ff0000".to_string()),
+        ..AeText::default()
+    });
+    text_layer
+        .channels
+        .push(static_channel("position", "x", 100.0));
+    text_layer
+        .channels
+        .push(static_channel("position", "y", 50.0));
+    let project = make_project("Main", vec![text_layer]);
+    let options = AeStoryboardOptions {
+        per_glyph_text: true,
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert_eq!(report.textures.len(), 2);
+    let baked = sprites(baked);
+    assert_eq!(baked.len(), 2);
+    for glyph in &baked {
+        let sprite = sprite_of(glyph);
+        for kind in [
+            CommandType::Move,
+            CommandType::ScaleVec,
+            CommandType::Rotate,
+            CommandType::Fade,
+            CommandType::Color,
+        ] {
+            assert!(
+                sprite.commands().contains_key(&kind),
+                "missing {kind:?} for {}",
+                glyph.name
+            );
+        }
+    }
+    let first = sprite_of(&baked[0]);
+    let second = sprite_of(&baked[1]);
+    let first_move = &first.commands()[&CommandType::Move][0];
+    let second_move = &second.commands()[&CommandType::Move][0];
+    let CommandValue::Vector2(first_start) = first_move.start_value else {
+        panic!("move vector");
+    };
+    let CommandValue::Vector2(second_start) = second_move.start_value else {
+        panic!("move vector");
+    };
+    assert!((first_start.x - 90.0).abs() < 1e-9);
+    assert!((second_start.x - 110.0).abs() < 1e-9);
+    assert_eq!(
+        first.commands()[&CommandType::Color][0].start_value,
+        CommandValue::Color(crate::math::Color4::from_rgb(1.0, 0.0, 0.0))
+    );
+    let second_scale = &second.commands()[&CommandType::ScaleVec][0];
+    assert_eq!(
+        second_scale.start_value,
+        CommandValue::Vector2(Vec2::new(1.5, 1.5))
+    );
+    let _ = std::fs::remove_dir_all(directory);
+}
+
+#[test]
+fn flattens_parent_transforms_and_reports_parent_loops() {
+    let mut parent = layer(10, "parent", AeLayerType::Image);
+    parent.path = Some("assets/parent.png".to_string());
+    parent.channels.push(static_channel("position", "x", 100.0));
+    parent.channels.push(static_channel("position", "y", 50.0));
+    parent
+        .channels
+        .push(static_channel("rotation", "", std::f64::consts::FRAC_PI_2));
+    parent.channels.push(static_channel("scale", "x", 2.0));
+    parent.channels.push(static_channel("scale", "y", 2.0));
+    let mut child = layer(11, "child", AeLayerType::Image);
+    child.path = Some("assets/child.png".to_string());
+    child.parent_id = Some(10);
+    child.channels.push(static_channel("position", "x", 10.0));
+    child.channels.push(static_channel("position", "y", 0.0));
+    let project = make_project("Main", vec![parent, child]);
+    let (baked, report) =
+        bake_ae_layers_with(&project, &AeStoryboardOptions::default(), None).unwrap();
+    assert!(report.parent_loops.is_empty());
+    let baked = sprites(baked);
+    let child = baked.iter().find(|layer| layer.name == "child").unwrap();
+    let sprite = sprite_of(child);
+    assert!((sprite.initial_position.x - 100.0).abs() < 1e-6);
+    assert!((sprite.initial_position.y - 70.0).abs() < 1e-6);
+    let rotation = &sprite.commands()[&CommandType::Rotate][0];
+    assert!((rotation.end_value.as_scalar() - std::f64::consts::FRAC_PI_2).abs() < 1e-6);
+    let scale = &sprite.commands()[&CommandType::ScaleVec][0];
+    assert!((scale.end_value.as_vec2().x - 2.0).abs() < 1e-6);
+
+    // Parenting cycle: A -> B -> A is broken and reported.
+    let mut a = layer(20, "a", AeLayerType::Image);
+    a.path = Some("a.png".to_string());
+    a.parent_id = Some(21);
+    let mut b = layer(21, "b", AeLayerType::Image);
+    b.path = Some("b.png".to_string());
+    b.parent_id = Some(20);
+    let project = make_project("Main", vec![a, b]);
+    let (_, report) = bake_ae_layers_with(&project, &AeStoryboardOptions::default(), None).unwrap();
+    assert!(!report.parent_loops.is_empty());
+}
+
+#[test]
+fn expands_precompositions_with_stretch_remap_loops_and_markers() {
+    let mut child = layer(20, "child.png", AeLayerType::Image);
+    child.path = Some("assets/child.png".to_string());
+    child.channels.push(AeChannel {
+        property: "opacity".to_string(),
+        axis: String::new(),
+        keyframes: vec![
+            AeKeyframe {
+                time: 0.0,
+                value: 0.0,
+                ..AeKeyframe::default()
+            },
+            AeKeyframe {
+                time: 1000.0,
+                value: 1.0,
+                ..AeKeyframe::default()
+            },
+        ],
+    });
+    child.markers.push(crate::after_effects::AeMarker {
+        time: 100.0,
+        comment: "loop".to_string(),
+        ..Default::default()
+    });
+    child.markers.push(crate::after_effects::AeMarker {
+        time: 200.0,
+        comment: "trigger;hit;2".to_string(),
+        ..Default::default()
+    });
+    let inner = AeItem {
+        id: 2,
+        name: "Inner".to_string(),
+        kind: AeItemKind::Composition,
+        width: 640,
+        height: 480,
+        layers: vec![child],
+        ..AeItem::default()
+    };
+    let mut precomp = layer(30, "precomp", AeLayerType::Composition);
+    precomp.source_id = Some(2);
+    precomp.path = Some("Inner".to_string());
+    precomp.start_time = 500.0;
+    precomp.end_time = 1500.0;
+    precomp.stretch = Some(50.0);
+    precomp
+        .channels
+        .push(static_channel("position", "x", 200.0));
+    precomp
+        .channels
+        .push(static_channel("position", "y", 100.0));
+    let outer = AeItem {
+        id: 1,
+        name: "Outer".to_string(),
+        kind: AeItemKind::Composition,
+        width: 640,
+        height: 480,
+        layers: vec![precomp],
+        ..AeItem::default()
+    };
+    let mut cyclic = AeItem {
+        id: 3,
+        name: "Cyclic".to_string(),
+        kind: AeItemKind::Composition,
+        width: 640,
+        height: 480,
+        layers: vec![{
+            let mut self_layer = layer(40, "self", AeLayerType::Composition);
+            self_layer.source_id = Some(3);
+            self_layer.path = Some("Cyclic".to_string());
+            self_layer
+        }],
+        ..AeItem::default()
+    };
+    cyclic.markers.push(crate::after_effects::AeMarker {
+        comment: "AeToOsb.imported".to_string(),
+        ..Default::default()
+    });
+    let project = AeProject {
+        items: vec![outer, inner, cyclic],
+        ..AeProject::default()
+    };
+    let options = AeStoryboardOptions {
+        composition: Some("Outer".to_string()),
+        ..Default::default()
+    };
+    let (baked, report) = bake_ae_layers_with(&project, &options, None).unwrap();
+    assert!(report.precomposition_loops.is_empty());
+    let baked = sprites(baked);
+    assert_eq!(baked.len(), 1);
+    assert_eq!(baked[0].composition, "Outer");
+    let sprite = sprite_of(&baked[0]);
+    assert_eq!(sprite.name, "child.png");
+    let start_position = if let Some(moves) = sprite.commands().get(&CommandType::Move) {
+        moves[0].start_value.as_vec2()
+    } else {
+        sprite.initial_position
+    };
+    assert!((start_position.x - 200.0).abs() < 1e-6);
+    assert!((start_position.y - 100.0).abs() < 1e-6);
+    let fade = &sprite.commands()[&CommandType::Fade][0];
+    assert!((fade.start_time - 500.0).abs() < 1e-6);
+    assert!((fade.end_time - 1000.0).abs() < 1e-6);
+    assert_eq!(sprite.loops().len(), 1);
+    assert_eq!(sprite.triggers().len(), 1);
+    assert_eq!(sprite.triggers()[0].trigger_name, "hit");
+    assert_eq!(sprite.triggers()[0].group, 2);
+
+    // Self-referencing precomposition is reported instead of recursing forever.
+    let options = AeStoryboardOptions {
+        composition: Some("Cyclic".to_string()),
+        ..Default::default()
+    };
+    let (_, report) = bake_ae_layers_with(&project, &options, None).unwrap();
+    assert!(!report.precomposition_loops.is_empty());
+
+    // Time remap resamples the child's keyed channels.
+    let mut remap_layer = layer(30, "precomp", AeLayerType::Composition);
+    remap_layer.source_id = Some(2);
+    remap_layer.path = Some("Inner".to_string());
+    remap_layer.time_remap = Some(serde_json::json!({
+        "enabled": true,
+        "keys": [
+            { "time": 0.0, "value": 0.0 },
+            { "time": 1000.0, "value": 500.0 }
+        ]
+    }));
+    let outer = AeItem {
+        id: 1,
+        name: "Outer".to_string(),
+        kind: AeItemKind::Composition,
+        width: 640,
+        height: 480,
+        layers: vec![remap_layer],
+        ..AeItem::default()
+    };
+    let project = AeProject {
+        items: vec![outer, {
+            let mut inner = AeItem {
+                id: 2,
+                name: "Inner".to_string(),
+                kind: AeItemKind::Composition,
+                width: 640,
+                height: 480,
+                layers: vec![{
+                    let mut child = layer(20, "child.png", AeLayerType::Image);
+                    child.path = Some("assets/child.png".to_string());
+                    child
+                }],
+                ..AeItem::default()
+            };
+            inner.width = 640;
+            inner
+        }],
+        ..AeProject::default()
+    };
+    let options = AeStoryboardOptions {
+        composition: Some("Outer".to_string()),
+        ..Default::default()
+    };
+    let (_, report) = bake_ae_layers_with(&project, &options, None).unwrap();
+    assert_eq!(report.time_remaps.len(), 1);
+}
+
+#[test]
+fn bakes_mattes_camera_projection_lights_and_reports_unsupported() {
+    let directory = temp_dir("matte");
+    let mut target = shape_layer(10, "target");
+    target.masks.clear();
+    target.matte = Some(AeTrackMatte {
+        mode: "alpha".to_string(),
+        layer_id: Some(11),
+        ..AeTrackMatte::default()
+    });
+    let matte_layer = {
+        let mut matte = shape_layer(11, "matte");
+        matte.layer_type = AeLayerType::Solid;
+        matte.solid = Some(AeSolid {
+            bitmap_width: 4,
+            bitmap_height: 4,
+            color: "#ffffff".to_string(),
+            hide: false,
+        });
+        matte
+    };
+    let project = make_project("Main", vec![target, matte_layer]);
+    let options = AeStoryboardOptions {
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, _report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    let target = sprites(baked)
+        .into_iter()
+        .find(|layer| layer.name == "target")
+        .unwrap();
+    let file = directory.join(sprite_of(&target).texture_path.strip_prefix("ae/").unwrap());
+    let image = image::open(&file).unwrap().to_rgba8();
+    assert!(image.pixels().all(|pixel| pixel[3] <= 130));
+    assert!(image.pixels().any(|pixel| pixel[3] > 100));
+    let _ = std::fs::remove_dir_all(directory);
+
+    // 2D camera projection and 2D light tint.
+    let directory = temp_dir("camera");
+    let mut camera = layer(30, "Camera", AeLayerType::Camera);
+    camera.camera = Some(AeCamera {
+        zoom: Some(2.0 * 2_666.666_666_666_666_5),
+        point_of_interest: Some(serde_json::json!([320.0, 240.0, 0.0])),
+        ..AeCamera::default()
+    });
+    let mut light = layer(31, "Light", AeLayerType::Light);
+    light.light = Some(AeLight {
+        light_type: "point".to_string(),
+        intensity: Some(50.0),
+        color: Some("#ffffff".to_string()),
+        ..AeLight::default()
+    });
+    let mut shape = shape_layer(10, "shape");
+    shape.channels.push(static_channel("position", "x", 100.0));
+    shape.channels.push(static_channel("position", "y", 100.0));
+    shape.blending_mode = "Screen".to_string();
+    let project = make_project("Main", vec![camera, light, shape]);
+    let options = AeStoryboardOptions {
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    let baked = sprites(baked);
+    let shape = baked.iter().find(|layer| layer.name == "shape").unwrap();
+    let sprite = sprite_of(shape);
+    assert!((sprite.initial_position.x + 120.0).abs() < 1e-6);
+    assert!((sprite.initial_position.y + 40.0).abs() < 1e-6);
+    let file = directory.join(sprite.texture_path.strip_prefix("ae/").unwrap());
+    let image = image::open(&file).unwrap().to_rgba8();
+    let pixel = image.get_pixel(0, 0);
+    assert_eq!(pixel[0], 150);
+    assert_eq!(pixel[1], 75);
+    assert_eq!(pixel[2], 38);
+    assert!(report
+        .unsupported
+        .iter()
+        .any(|entry| entry.contains("blend-mode") && entry.contains("Screen")));
+    let _ = std::fs::remove_dir_all(directory);
+}
+
+#[test]
+fn from_ae_project_with_returns_storyboard_and_report() {
+    let mut shape = shape_layer(10, "shape");
+    shape.osb_layer = Some(OsbLayer::Foreground);
+    let project = make_project("Main", vec![shape]);
+    let options = AeStoryboardOptions::default();
+    let mut raster = MockRasterizer::default();
+    let (mut storyboard, report) =
+        from_ae_project_with(&project, &options, Some(&mut raster)).unwrap();
+    assert_eq!(report.textures.len(), 1);
+    let layer = storyboard.layer(OsbLayer::Foreground);
+    assert_eq!(layer.sprites().len(), 1);
+}

@@ -123,6 +123,18 @@ pub(crate) fn import_plan_from_ae_project() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/ImportPlan.bakeAeProject",
+    tag = "ImportPlan",
+    operation_id = "ImportPlan.bakeAeProject",
+    description = "Bake an After Effects project into a storyboard with texture rendering for shape/text/solid layers, parent flattening, precomposition expansion, mattes, layer styles, marker trigger/loop mapping and 2D camera/light projection, returning the storyboard and the bake report.",
+    request_body = crate::import_plan::ImportPlanFromAeProjectRequest,
+    responses((status = 200, description = "The storyboard and bake report", body = crate::import_plan::AeBakeResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn import_plan_bake_ae_project() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/Diagnostics.diagnoseOsb",
     tag = "Diagnostics",
     operation_id = "Diagnostics.diagnoseOsb",

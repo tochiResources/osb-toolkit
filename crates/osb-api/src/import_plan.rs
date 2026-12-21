@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 pub use osb_runtime::import::{
-    AeExpressionErrorMode, AeStoryboardOptions, ImportAudio, ImportEstimate,
+    AeBakeReport, AeExpressionErrorMode, AeStoryboardOptions, ImportAudio, ImportEstimate,
     ImportEstimateComposition, ImportLayerGroup, ImportLayerKind, ImportPlanOptions,
     ImportStructure, VisibilityWindow,
 };
@@ -138,4 +138,14 @@ pub struct ImportPlanFromAeProjectRequest {
     /// sampling, kind filters, easing intensities, offsets and loops.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub generate: Option<GenerateOptions>,
+}
+
+/// The result of `ImportPlan.bakeAeProject`: the storyboard plus the bake report.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AeBakeResult {
+    /// The baked storyboard.
+    pub storyboard: Storyboard,
+    /// Generated textures, unsupported features, loops and mapped markers.
+    pub report: AeBakeReport,
 }

@@ -165,6 +165,18 @@ pub(super) fn finish(canvas: RgbaImage, style: &TextStyle) -> DynamicImage {
 
 /// Renders a whole text into one image.
 pub fn render(text: &str, style: &TextStyle, output: &str) -> Result<TextImage, String> {
+    let (image, metrics) = render_to_image(text, style)?;
+    osb_image::write_image(&DynamicImage::ImageRgba8(image.clone()), output)?;
+    Ok(TextImage {
+        path: output.to_string(),
+        width: image.width(),
+        height: image.height(),
+        metrics,
+    })
+}
+
+/// Renders a whole text into an in-memory RGBA image.
+pub fn render_to_image(text: &str, style: &TextStyle) -> Result<(RgbaImage, TextMetrics), String> {
     let font = load_font(&style.font)?;
     let metrics = measure(&font, text, style);
     let padding = style.padding as f64;
@@ -173,14 +185,76 @@ pub fn render(text: &str, style: &TextStyle, output: &str) -> Result<TextImage, 
     let mut canvas = RgbaImage::from_pixel(width, height, Rgba([0, 0, 0, 0]));
     let glyphs: Vec<&TextGlyph> = metrics.glyphs.iter().collect();
     draw_glyphs(&mut canvas, &font, style, &glyphs, (padding, padding));
-    let image = finish(canvas, style);
-    osb_image::write_image(&image, output)?;
-    Ok(TextImage {
-        path: output.to_string(),
-        width: image.width(),
-        height: image.height(),
-        metrics,
-    })
+    let image = finish(canvas, style).to_rgba8();
+    Ok((image, metrics))
+}
+
+/// Renders a text centered in a transparent square around its block center.
+pub fn render_centered(text: &str, style: &TextStyle) -> Result<(RgbaImage, TextMetrics), String> {
+    let font = load_font(&style.font)?;
+    let metrics = measure(&font, text, style);
+    let padding = style.padding.max(1) as f64;
+    let half = (metrics.width.max(metrics.height) / 2.0).ceil() + padding;
+    let side = (half * 2.0).max(1.0) as u32;
+    let mut canvas = RgbaImage::from_pixel(side, side, Rgba([0, 0, 0, 0]));
+    let offset = (half - metrics.width / 2.0, half - metrics.height / 2.0);
+    let glyphs: Vec<&TextGlyph> = metrics.glyphs.iter().collect();
+    draw_glyphs(&mut canvas, &font, style, &glyphs, offset);
+    let image = finish(canvas, style).to_rgba8();
+    Ok((image, metrics))
+}
+
+/// A glyph rendered into its own sprite image, with its center relative to the
+/// text block center.
+#[derive(Debug, Clone)]
+pub struct RenderedGlyphImage {
+    pub glyph_index: usize,
+    pub character: String,
+    pub image: RgbaImage,
+    pub center: Vector2,
+    pub size: Vector2,
+}
+
+/// Renders every non-whitespace glyph into its own padded sprite image.
+pub fn render_glyph_sprites(
+    text: &str,
+    style: &TextStyle,
+) -> Result<(Vec<RenderedGlyphImage>, TextMetrics), String> {
+    let font = load_font(&style.font)?;
+    let metrics = measure(&font, text, style);
+    let padding = style.padding as f64;
+    let block_center = (metrics.width / 2.0, metrics.height / 2.0);
+    let mut out = Vec::new();
+    for (index, glyph) in metrics.glyphs.iter().enumerate() {
+        if glyph.whitespace {
+            continue;
+        }
+        let width = (glyph.size.x.ceil() + 2.0 * padding).max(1.0) as u32;
+        let height = (glyph.size.y.ceil() + 2.0 * padding).max(1.0) as u32;
+        let mut canvas = RgbaImage::from_pixel(width, height, Rgba([0, 0, 0, 0]));
+        draw_glyphs(
+            &mut canvas,
+            &font,
+            style,
+            &[glyph],
+            (padding - glyph.position.x, padding - glyph.position.y),
+        );
+        let image = finish(canvas, style).to_rgba8();
+        out.push(RenderedGlyphImage {
+            glyph_index: index,
+            character: glyph.character.clone(),
+            image,
+            center: Vector2 {
+                x: glyph.position.x + glyph.size.x / 2.0 - block_center.0,
+                y: glyph.position.y + glyph.size.y / 2.0 - block_center.1,
+            },
+            size: Vector2 {
+                x: glyph.size.x,
+                y: glyph.size.y,
+            },
+        });
+    }
+    Ok((out, metrics))
 }
 
 pub(super) fn units_of(metrics: &TextMetrics, unit: TextUnit) -> Vec<Vec<usize>> {

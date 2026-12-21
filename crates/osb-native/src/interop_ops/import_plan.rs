@@ -2,6 +2,7 @@
 
 use serde_json::Value;
 
+use super::ae_raster::ImageGenRaster;
 use super::after_effects::bake_ae;
 use super::parse_request;
 use crate::{error_json, to_json};
@@ -61,6 +62,22 @@ pub(super) fn import_plan_base_name(value: &Value) -> String {
 pub(super) fn import_plan_from_ae_project(value: &Value) -> String {
     let request: osb_api::import_plan::ImportPlanFromAeProjectRequest = request!(value);
     let (project, options) = bake_ae(request.project, request.options, request.generate.as_ref());
-    let storyboard = osb_runtime::import::from_ae_project(&project, &options);
-    to_json(&osb_api::Storyboard::from(&storyboard))
+    let mut rasterizer = ImageGenRaster;
+    match osb_runtime::import::from_ae_project_with(&project, &options, Some(&mut rasterizer)) {
+        Ok((storyboard, _report)) => to_json(&osb_api::Storyboard::from(&storyboard)),
+        Err(error) => error_json(&error),
+    }
+}
+
+pub(super) fn import_plan_bake_ae_project(value: &Value) -> String {
+    let request: osb_api::import_plan::ImportPlanFromAeProjectRequest = request!(value);
+    let (project, options) = bake_ae(request.project, request.options, request.generate.as_ref());
+    let mut rasterizer = ImageGenRaster;
+    match osb_runtime::import::from_ae_project_with(&project, &options, Some(&mut rasterizer)) {
+        Ok((storyboard, report)) => to_json(&osb_api::import_plan::AeBakeResult {
+            storyboard: osb_api::Storyboard::from(&storyboard),
+            report,
+        }),
+        Err(error) => error_json(&error),
+    }
 }

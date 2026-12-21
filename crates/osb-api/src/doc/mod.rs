@@ -69,6 +69,7 @@ use crate::{conventions, curve, enums, mapset, math, model, request, response, s
         crate::paths::import_plan_estimate,
         crate::paths::import_plan_base_name,
         crate::paths::import_plan_from_ae_project,
+        crate::paths::import_plan_bake_ae_project,
         crate::paths::assets_manifest,
         crate::paths::assets_copy_plan,
         crate::paths::assets_copy,

@@ -18,6 +18,7 @@ macro_rules! request {
     };
 }
 
+mod ae_raster;
 mod after_effects;
 mod import_plan;
 mod mask;
@@ -37,6 +38,7 @@ pub(crate) fn dispatch(op: &str, value: &Value) -> Option<String> {
         "ImportPlan.estimate" => import_plan::import_plan_estimate(value),
         "ImportPlan.baseName" => import_plan::import_plan_base_name(value),
         "ImportPlan.fromAeProject" => import_plan::import_plan_from_ae_project(value),
+        "ImportPlan.bakeAeProject" => import_plan::import_plan_bake_ae_project(value),
         "Assets.manifest" => project::assets_manifest(value),
         "Assets.copyPlan" => project::assets_copy_plan(value),
         "Assets.copy" => project::assets_copy(value),

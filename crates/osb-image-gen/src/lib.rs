@@ -6,6 +6,7 @@
 //! anti-aliasing. Also packs sprite frames into an atlas. Colours blend src-over
 //! with 8-bit alpha.
 
+pub mod ae;
 pub mod animator;
 pub mod compose;
 pub mod selector;
@@ -36,8 +37,9 @@ fn save_image(image: &DynamicImage, output: &str) -> Result<(), String> {
         .map_err(|error| error.to_string())
 }
 
-/// Renders the requested shapes and writes the image to `output`.
-pub fn render(request: &RenderShapesRequest) -> Result<ImageInfo, String> {
+/// Renders the requested shapes into an in-memory RGBA image (ignoring the
+/// request's `output`).
+pub fn render_image(request: &RenderShapesRequest) -> Result<RgbaImage, String> {
     let supersample = request.supersample.unwrap_or(1).clamp(1, 8);
     let scale = supersample as f64;
     let width = request.width.max(1) * supersample;
@@ -59,6 +61,12 @@ pub fn render(request: &RenderShapesRequest) -> Result<ImageInfo, String> {
             FilterType::Lanczos3,
         );
     }
+    Ok(canvas)
+}
+
+/// Renders the requested shapes and writes the image to `output`.
+pub fn render(request: &RenderShapesRequest) -> Result<ImageInfo, String> {
+    let canvas = render_image(request)?;
     if let Some(parent) = std::path::Path::new(&request.output).parent() {
         if !parent.as_os_str().is_empty() {
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
