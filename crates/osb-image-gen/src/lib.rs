@@ -6,7 +6,9 @@
 //! anti-aliasing. Also packs sprite frames into an atlas. Colours blend src-over
 //! with 8-bit alpha.
 
+pub mod selector;
 pub mod text;
+pub mod vector;
 
 use image::imageops::FilterType;
 use image::{DynamicImage, Rgba, RgbaImage};
@@ -107,6 +109,8 @@ fn draw_shape(canvas: &mut RgbaImage, shape: &Shape, scale: f64) {
 
 #[cfg(test)]
 mod tests;
+#[cfg(test)]
+mod vector_tests;
 
 mod contours;
 use contours::*;
