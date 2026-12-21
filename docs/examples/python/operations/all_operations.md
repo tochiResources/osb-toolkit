@@ -489,6 +489,7 @@ OPERATIONS: tuple[OperationCoverage, ...] = (
     OperationCoverage("ImportPlan.create", "ImportPlan", "client", "create", "client.create(options)"),
     OperationCoverage("ImportPlan.estimate", "ImportPlan", "client", "estimate", "client.estimate(options)"),
     OperationCoverage("ImportPlan.fromAeProject", "ImportPlan", "client", "from_ae_project", "client.from_ae_project(options)"),
+    OperationCoverage("ImportPlan.bakeAeProject", "ImportPlan", "client", "bake_ae_project", "client.bake_ae_project(options)"),
     OperationCoverage("Keyframe.alignKeyframes", "Keyframe", "client", "align_keyframes", "client.align_keyframes(options)"),
     OperationCoverage("Keyframe.call", "Keyframe", "client", "call", "client.call(options)"),
     OperationCoverage("Keyframe.easeKeyframes", "Keyframe", "client", "ease_keyframes", "client.ease_keyframes(options)"),

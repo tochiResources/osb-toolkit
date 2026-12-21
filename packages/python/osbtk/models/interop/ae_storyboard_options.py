@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.interop.ae_bake_filter import AeBakeFilter
 from osbtk.models.interop.ae_expression_error_mode import AeExpressionErrorMode
 from osbtk.models.core.osb_layer import OsbLayer
 from typing import Optional, Set
@@ -30,8 +31,11 @@ class AeStoryboardOptions(BaseModel):
     """
     Options for [`from_ae_project`].
     """ # noqa: E501
+    animation_frame_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).", alias="animationFrameRate")
     asset_prefix: Optional[StrictStr] = Field(default='', description="Prepended to each asset path (e.g. `sb/`).", alias="assetPrefix")
     asset_strip_prefix: Optional[StrictStr] = Field(default='', description="Removed from the start of each asset path when present (e.g. `assets/`).", alias="assetStripPrefix")
+    auto_bake_frames: Optional[StrictBool] = Field(default=True, description="Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).", alias="autoBakeFrames")
+    bake_filter: Optional[AeBakeFilter] = Field(default=None, description="Fine-grained composition/layer/type/effect/channel/dimension selection.", alias="bakeFilter")
     bake_textures: Optional[StrictBool] = Field(default=True, description="Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).", alias="bakeTextures")
     clip_to_layer: Optional[StrictBool] = Field(default=False, description="Clip each sprite's commands to its layer's in/out points.", alias="clipToLayer")
     composition: Optional[StrictStr] = Field(default=None, description="Bake only the composition with this name (every composition when unset).")
@@ -42,11 +46,12 @@ class AeStoryboardOptions(BaseModel):
     expression_max_steps: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum expression samples per channel (default 10000).", alias="expressionMaxSteps")
     expression_sample_step_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Expression sampling step in milliseconds (default 1000 / 60).", alias="expressionSampleStepMs")
     include_invisible: Optional[StrictBool] = Field(default=False, description="Include layers that are not visible.", alias="includeInvisible")
+    max_baked_frames: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum number of frames generated for one layer (default 600).", alias="maxBakedFrames")
     per_glyph_text: Optional[StrictBool] = Field(default=False, description="Bake text layers as per-glyph sprites with M/S/R/F/C commands.", alias="perGlyphText")
     texture_directory: Optional[StrictStr] = Field(default=None, description="Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.", alias="textureDirectory")
     texture_prefix: Optional[StrictStr] = Field(default=None, description="Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).", alias="texturePrefix")
     texture_supersample: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=1, description="Supersampling factor used for generated shape/solid textures.", alias="textureSupersample")
-    __properties: ClassVar[List[str]] = ["assetPrefix", "assetStripPrefix", "bakeTextures", "clipToLayer", "composition", "defaultLayer", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "includeInvisible", "perGlyphText", "textureDirectory", "texturePrefix", "textureSupersample"]
+    __properties: ClassVar[List[str]] = ["animationFrameRate", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "bakeFilter", "bakeTextures", "clipToLayer", "composition", "defaultLayer", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "includeInvisible", "maxBakedFrames", "perGlyphText", "textureDirectory", "texturePrefix", "textureSupersample"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,6 +92,19 @@ class AeStoryboardOptions(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of bake_filter
+        if self.bake_filter:
+            _dict['bakeFilter'] = self.bake_filter.to_dict()
+        # set to None if animation_frame_rate (nullable) is None
+        # and model_fields_set contains the field
+        if self.animation_frame_rate is None and "animation_frame_rate" in self.model_fields_set:
+            _dict['animationFrameRate'] = None
+
+        # set to None if bake_filter (nullable) is None
+        # and model_fields_set contains the field
+        if self.bake_filter is None and "bake_filter" in self.model_fields_set:
+            _dict['bakeFilter'] = None
+
         # set to None if composition (nullable) is None
         # and model_fields_set contains the field
         if self.composition is None and "composition" in self.model_fields_set:
@@ -112,6 +130,11 @@ class AeStoryboardOptions(BaseModel):
         if self.expression_sample_step_ms is None and "expression_sample_step_ms" in self.model_fields_set:
             _dict['expressionSampleStepMs'] = None
 
+        # set to None if max_baked_frames (nullable) is None
+        # and model_fields_set contains the field
+        if self.max_baked_frames is None and "max_baked_frames" in self.model_fields_set:
+            _dict['maxBakedFrames'] = None
+
         # set to None if texture_directory (nullable) is None
         # and model_fields_set contains the field
         if self.texture_directory is None and "texture_directory" in self.model_fields_set:
@@ -134,8 +157,11 @@ class AeStoryboardOptions(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "animationFrameRate": obj.get("animationFrameRate"),
             "assetPrefix": obj.get("assetPrefix") if obj.get("assetPrefix") is not None else '',
             "assetStripPrefix": obj.get("assetStripPrefix") if obj.get("assetStripPrefix") is not None else '',
+            "autoBakeFrames": obj.get("autoBakeFrames") if obj.get("autoBakeFrames") is not None else True,
+            "bakeFilter": AeBakeFilter.from_dict(obj["bakeFilter"]) if obj.get("bakeFilter") is not None else None,
             "bakeTextures": obj.get("bakeTextures") if obj.get("bakeTextures") is not None else True,
             "clipToLayer": obj.get("clipToLayer") if obj.get("clipToLayer") is not None else False,
             "composition": obj.get("composition"),
@@ -146,6 +172,7 @@ class AeStoryboardOptions(BaseModel):
             "expressionMaxSteps": obj.get("expressionMaxSteps"),
             "expressionSampleStepMs": obj.get("expressionSampleStepMs"),
             "includeInvisible": obj.get("includeInvisible") if obj.get("includeInvisible") is not None else False,
+            "maxBakedFrames": obj.get("maxBakedFrames"),
             "perGlyphText": obj.get("perGlyphText") if obj.get("perGlyphText") is not None else False,
             "textureDirectory": obj.get("textureDirectory"),
             "texturePrefix": obj.get("texturePrefix"),

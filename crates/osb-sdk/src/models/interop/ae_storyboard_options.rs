@@ -14,12 +14,31 @@ use serde::{Deserialize, Serialize};
 /// AeStoryboardOptions : Options for [`from_ae_project`].
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeStoryboardOptions {
+    /// Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
+    #[serde(
+        rename = "animationFrameRate",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub animation_frame_rate: Option<Option<f64>>,
     /// Prepended to each asset path (e.g. `sb/`).
     #[serde(rename = "assetPrefix", skip_serializing_if = "Option::is_none")]
     pub asset_prefix: Option<String>,
     /// Removed from the start of each asset path when present (e.g. `assets/`).
     #[serde(rename = "assetStripPrefix", skip_serializing_if = "Option::is_none")]
     pub asset_strip_prefix: Option<String>,
+    /// Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).
+    #[serde(rename = "autoBakeFrames", skip_serializing_if = "Option::is_none")]
+    pub auto_bake_frames: Option<bool>,
+    /// Fine-grained composition/layer/type/effect/channel/dimension selection.
+    #[serde(
+        rename = "bakeFilter",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub bake_filter: Option<Option<Box<models::AeBakeFilter>>>,
     /// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
     #[serde(rename = "bakeTextures", skip_serializing_if = "Option::is_none")]
     pub bake_textures: Option<bool>,
@@ -78,6 +97,14 @@ pub struct AeStoryboardOptions {
     /// Include layers that are not visible.
     #[serde(rename = "includeInvisible", skip_serializing_if = "Option::is_none")]
     pub include_invisible: Option<bool>,
+    /// Maximum number of frames generated for one layer (default 600).
+    #[serde(
+        rename = "maxBakedFrames",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub max_baked_frames: Option<Option<i32>>,
     /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
     #[serde(rename = "perGlyphText", skip_serializing_if = "Option::is_none")]
     pub per_glyph_text: Option<bool>,
@@ -106,8 +133,11 @@ impl AeStoryboardOptions {
     /// Options for [`from_ae_project`].
     pub fn new() -> AeStoryboardOptions {
         AeStoryboardOptions {
+            animation_frame_rate: None,
             asset_prefix: None,
             asset_strip_prefix: None,
+            auto_bake_frames: None,
+            bake_filter: None,
             bake_textures: None,
             clip_to_layer: None,
             composition: None,
@@ -118,6 +148,7 @@ impl AeStoryboardOptions {
             expression_max_steps: None,
             expression_sample_step_ms: None,
             include_invisible: None,
+            max_baked_frames: None,
             per_glyph_text: None,
             texture_directory: None,
             texture_prefix: None,

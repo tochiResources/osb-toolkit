@@ -37,14 +37,18 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeBakeReport" /> class.
         /// </summary>
+        /// <param name="animations">Automatically baked animation base storyboard paths (unique)..</param>
+        /// <param name="bakedFrames">Number of generated automatic animation frame images. (default to 0).</param>
         /// <param name="markers">Layer markers mapped to loop/trigger groups..</param>
         /// <param name="parentLoops">Parenting cycles that were broken during flattening..</param>
         /// <param name="precompositionLoops">Precomposition cycles that were skipped..</param>
         /// <param name="textures">Generated texture storyboard paths (unique)..</param>
         /// <param name="timeRemaps">Time remaps that were resampled..</param>
         /// <param name="unsupported">Unsupported features or renderer errors (reported, not fatal)..</param>
-        public AeBakeReport(List<string> markers = default, List<string> parentLoops = default, List<string> precompositionLoops = default, List<string> textures = default, List<string> timeRemaps = default, List<string> unsupported = default)
+        public AeBakeReport(List<string> animations = default, int bakedFrames = 0, List<string> markers = default, List<string> parentLoops = default, List<string> precompositionLoops = default, List<string> textures = default, List<string> timeRemaps = default, List<string> unsupported = default)
         {
+            this.Animations = animations;
+            this.BakedFrames = bakedFrames;
             this.Markers = markers;
             this.ParentLoops = parentLoops;
             this.PrecompositionLoops = precompositionLoops;
@@ -52,6 +56,20 @@ namespace tochiRes.osbTK.Model
             this.TimeRemaps = timeRemaps;
             this.Unsupported = unsupported;
         }
+
+        /// <summary>
+        /// Automatically baked animation base storyboard paths (unique).
+        /// </summary>
+        /// <value>Automatically baked animation base storyboard paths (unique).</value>
+        [DataMember(Name = "animations", EmitDefaultValue = false)]
+        public List<string> Animations { get; set; }
+
+        /// <summary>
+        /// Number of generated automatic animation frame images.
+        /// </summary>
+        /// <value>Number of generated automatic animation frame images.</value>
+        [DataMember(Name = "bakedFrames", EmitDefaultValue = false)]
+        public int BakedFrames { get; set; }
 
         /// <summary>
         /// Layer markers mapped to loop/trigger groups.
@@ -103,6 +121,8 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeBakeReport {\n");
+            sb.Append("  Animations: ").Append(Animations).Append("\n");
+            sb.Append("  BakedFrames: ").Append(BakedFrames).Append("\n");
             sb.Append("  Markers: ").Append(Markers).Append("\n");
             sb.Append("  ParentLoops: ").Append(ParentLoops).Append("\n");
             sb.Append("  PrecompositionLoops: ").Append(PrecompositionLoops).Append("\n");
@@ -129,6 +149,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // BakedFrames (int) minimum
+            if (this.BakedFrames < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for BakedFrames, must be a value greater than or equal to 0.", new [] { "BakedFrames" });
+            }
+
             yield break;
         }
     }

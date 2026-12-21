@@ -212,9 +212,126 @@
         ],
         "type": "object"
       },
+      "AeBakeFilter": {
+        "description": "Fine-grained import/export selection for After Effects baking.",
+        "properties": {
+          "compositions": {
+            "default": [],
+            "description": "Composition names/patterns to include (empty includes all).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "dimensions": {
+            "default": [],
+            "description": "Vector axes/dimensions to include (`x`, `y`, `z`; empty includes all).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "excludeChannels": {
+            "default": [],
+            "description": "Channel/property names to exclude.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "excludeEffects": {
+            "default": [],
+            "description": "Effect match/display names or effect types to exclude.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "excludeLayerTypes": {
+            "default": [],
+            "description": "Layer types to exclude.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "excludeLayers": {
+            "default": [],
+            "description": "Layer names/patterns to exclude.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "excludeOsbLayers": {
+            "default": [],
+            "description": "Storyboard layer identifiers to exclude.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "includeChannels": {
+            "default": [],
+            "description": "Channel/property names to include (e.g. `position`, `opacity`).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "includeEffects": {
+            "default": [],
+            "description": "Effect match/display names or effect types to include (empty includes all).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "includeLayerTypes": {
+            "default": [],
+            "description": "Layer types to include (`shape`, `text`, `image`, `solid`, `composition`, ...).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "includeLayers": {
+            "default": [],
+            "description": "Layer names/patterns (`*`/`?` wildcards; `id:<n>` / `ae:<n>` ids).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "includeOsbLayers": {
+            "default": [],
+            "description": "Storyboard layer identifiers (`Background`, `Foreground`, ...) to include.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "AeBakeReport": {
         "description": "Details collected while baking an AE project into a storyboard.",
         "properties": {
+          "animations": {
+            "default": [],
+            "description": "Automatically baked animation base storyboard paths (unique).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "bakedFrames": {
+            "default": 0,
+            "description": "Number of generated automatic animation frame images.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
           "markers": {
             "default": [],
             "description": "Layer markers mapped to loop/trigger groups.",
@@ -1969,6 +2086,30 @@
               "null"
             ]
           },
+          "primitive": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AePrimitive3d",
+                "description": "A parametric 3D primitive rendered with 2D CPU projection."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A parametric 3D primitive rendered with 2D CPU projection."
+          },
+          "puppet": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AePuppet",
+                "description": "Puppet pin deformation data."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Puppet pin deformation data."
+          },
           "quality": {
             "description": "The render quality (`best`, `draft`, `wireframe`).",
             "type": [
@@ -2440,6 +2581,7 @@
           "Adjustment",
           "Camera",
           "Light",
+          "Environment",
           "Solid",
           "Placeholder",
           "Image",
@@ -3400,6 +3542,80 @@
         },
         "type": "object"
       },
+      "AePrimitive3d": {
+        "description": "A native parametric 3D primitive layer rendered with a 2D CPU projection.",
+        "properties": {
+          "color": {
+            "default": "#cccccc",
+            "description": "Base color (`#rrggbb`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "default": "cube",
+            "description": "`cube`, `sphere`, `plane`, `torus`, `cone` or `cylinder`.",
+            "type": "string"
+          },
+          "rings": {
+            "default": 12,
+            "description": "Latitude/ring segments.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "rotationX": {
+            "default": 25,
+            "description": "X rotation in degrees.",
+            "format": "double",
+            "type": "number"
+          },
+          "rotationY": {
+            "default": 35,
+            "description": "Y rotation in degrees.",
+            "format": "double",
+            "type": "number"
+          },
+          "rotationZ": {
+            "default": 0,
+            "description": "Z rotation in degrees.",
+            "format": "double",
+            "type": "number"
+          },
+          "segments": {
+            "default": 24,
+            "description": "Longitude/radial segments.",
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "sizeX": {
+            "default": 100,
+            "description": "Width in composition pixels.",
+            "format": "double",
+            "type": "number"
+          },
+          "sizeY": {
+            "default": 100,
+            "description": "Height in composition pixels.",
+            "format": "double",
+            "type": "number"
+          },
+          "sizeZ": {
+            "default": 100,
+            "description": "Depth in composition pixels.",
+            "format": "double",
+            "type": "number"
+          },
+          "wireframe": {
+            "default": false,
+            "description": "Draw face outlines instead of filled faces.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "AeProject": {
         "description": "An After Effects project in storyboard units.",
         "properties": {
@@ -3431,6 +3647,93 @@
         "required": [
           "items"
         ],
+        "type": "object"
+      },
+      "AePuppet": {
+        "description": "Puppet pin data on a layer.",
+        "properties": {
+          "enabled": {
+            "default": true,
+            "description": "Whether the puppet effect is enabled.",
+            "type": "boolean"
+          },
+          "mesh": {
+            "description": "Raw mesh/advanced data as JSON.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "pins": {
+            "default": [],
+            "description": "The pins.",
+            "items": {
+              "$ref": "#/components/schemas/AePuppetPin"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "AePuppetPin": {
+        "description": "One Puppet pin with position, starch, bend and advanced/overlap data.",
+        "properties": {
+          "advanced": {
+            "description": "Advanced puppet options as JSON.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "bend": {
+            "default": 0,
+            "description": "Bend amount in percent/degrees.",
+            "format": "double",
+            "type": "number"
+          },
+          "name": {
+            "default": null,
+            "description": "Pin name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "overlap": {
+            "description": "Overlap/overlay options as JSON.",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "position": {
+            "default": [],
+            "description": "Current pin position `[x, y]` (normalized `0..1` or pixels when > 2).",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "restPosition": {
+            "default": null,
+            "description": "Rest position `[x, y]` at binding time.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "starch": {
+            "default": 0,
+            "description": "Starch amount in percent.",
+            "format": "double",
+            "type": "number"
+          }
+        },
         "type": "object"
       },
       "AeReport": {
@@ -4569,6 +4872,15 @@
       "AeStoryboardOptions": {
         "description": "Options for [`from_ae_project`].",
         "properties": {
+          "animationFrameRate": {
+            "default": null,
+            "description": "Frame rate for automatically baked texture animations (default: the\ncomposition frame rate, then 30 fps).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "assetPrefix": {
             "default": "",
             "description": "Prepended to each asset path (e.g. `sb/`).",
@@ -4578,6 +4890,24 @@
             "default": "",
             "description": "Removed from the start of each asset path when present (e.g. `assets/`).",
             "type": "string"
+          },
+          "autoBakeFrames": {
+            "default": true,
+            "description": "Rasterize per-frame texture animations (CPU, no aerender) for layers\nwhose effects or animated content cannot be represented by commands\n(default true when a rasterizer is supplied).",
+            "type": "boolean"
+          },
+          "bakeFilter": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeBakeFilter",
+                "description": "Fine-grained composition/layer/type/effect/channel/dimension selection."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Fine-grained composition/layer/type/effect/channel/dimension selection."
           },
           "bakeTextures": {
             "default": true,
@@ -4656,6 +4986,16 @@
             "default": false,
             "description": "Include layers that are not visible.",
             "type": "boolean"
+          },
+          "maxBakedFrames": {
+            "default": null,
+            "description": "Maximum number of frames generated for one layer (default 600).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
           },
           "perGlyphText": {
             "default": false,

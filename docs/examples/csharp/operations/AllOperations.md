@@ -486,6 +486,7 @@ public static class AllOperations
         new OperationCoverage("ImportPlan.create", "ImportPlan", "client", "Create", "client.Create(options)"),
         new OperationCoverage("ImportPlan.estimate", "ImportPlan", "client", "Estimate", "client.Estimate(options)"),
         new OperationCoverage("ImportPlan.fromAeProject", "ImportPlan", "client", "FromAeProject", "client.FromAeProject(options)"),
+        new OperationCoverage("ImportPlan.bakeAeProject", "ImportPlan", "client", "BakeAeProject", "client.BakeAeProject(options)"),
         new OperationCoverage("Keyframe.alignKeyframes", "Keyframe", "client", "AlignKeyframes", "client.AlignKeyframes(options)"),
         new OperationCoverage("Keyframe.call", "Keyframe", "client", "Call", "client.Call(options)"),
         new OperationCoverage("Keyframe.easeKeyframes", "Keyframe", "client", "EaseKeyframes", "client.EaseKeyframes(options)"),

@@ -53,6 +53,16 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeBakeReport {
+  public static final String SERIALIZED_NAME_ANIMATIONS = "animations";
+  @SerializedName(SERIALIZED_NAME_ANIMATIONS)
+  @javax.annotation.Nullable
+  private List<String> animations = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_BAKED_FRAMES = "bakedFrames";
+  @SerializedName(SERIALIZED_NAME_BAKED_FRAMES)
+  @javax.annotation.Nullable
+  private Integer bakedFrames = 0;
+
   public static final String SERIALIZED_NAME_MARKERS = "markers";
   @SerializedName(SERIALIZED_NAME_MARKERS)
   @javax.annotation.Nullable
@@ -85,6 +95,53 @@ public class AeBakeReport {
 
   public AeBakeReport() {
   }
+
+  public AeBakeReport animations(@javax.annotation.Nullable List<String> animations) {
+    this.animations = animations;
+    return this;
+  }
+
+  public AeBakeReport addAnimationsItem(String animationsItem) {
+    if (this.animations == null) {
+      this.animations = new ArrayList<>();
+    }
+    this.animations.add(animationsItem);
+    return this;
+  }
+
+  /**
+   * Automatically baked animation base storyboard paths (unique).
+   * @return animations
+   */
+  @javax.annotation.Nullable
+  public List<String> getAnimations() {
+    return animations;
+  }
+
+  public void setAnimations(@javax.annotation.Nullable List<String> animations) {
+    this.animations = animations;
+  }
+
+
+  public AeBakeReport bakedFrames(@javax.annotation.Nullable Integer bakedFrames) {
+    this.bakedFrames = bakedFrames;
+    return this;
+  }
+
+  /**
+   * Number of generated automatic animation frame images.
+   * minimum: 0
+   * @return bakedFrames
+   */
+  @javax.annotation.Nullable
+  public Integer getBakedFrames() {
+    return bakedFrames;
+  }
+
+  public void setBakedFrames(@javax.annotation.Nullable Integer bakedFrames) {
+    this.bakedFrames = bakedFrames;
+  }
+
 
   public AeBakeReport markers(@javax.annotation.Nullable List<String> markers) {
     this.markers = markers;
@@ -258,7 +315,9 @@ public class AeBakeReport {
       return false;
     }
     AeBakeReport aeBakeReport = (AeBakeReport) o;
-    return Objects.equals(this.markers, aeBakeReport.markers) &&
+    return Objects.equals(this.animations, aeBakeReport.animations) &&
+        Objects.equals(this.bakedFrames, aeBakeReport.bakedFrames) &&
+        Objects.equals(this.markers, aeBakeReport.markers) &&
         Objects.equals(this.parentLoops, aeBakeReport.parentLoops) &&
         Objects.equals(this.precompositionLoops, aeBakeReport.precompositionLoops) &&
         Objects.equals(this.textures, aeBakeReport.textures) &&
@@ -268,13 +327,15 @@ public class AeBakeReport {
 
   @Override
   public int hashCode() {
-    return Objects.hash(markers, parentLoops, precompositionLoops, textures, timeRemaps, unsupported);
+    return Objects.hash(animations, bakedFrames, markers, parentLoops, precompositionLoops, textures, timeRemaps, unsupported);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeBakeReport {\n");
+    sb.append("    animations: ").append(toIndentedString(animations)).append("\n");
+    sb.append("    bakedFrames: ").append(toIndentedString(bakedFrames)).append("\n");
     sb.append("    markers: ").append(toIndentedString(markers)).append("\n");
     sb.append("    parentLoops: ").append(toIndentedString(parentLoops)).append("\n");
     sb.append("    precompositionLoops: ").append(toIndentedString(precompositionLoops)).append("\n");
@@ -299,7 +360,7 @@ public class AeBakeReport {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("markers", "parentLoops", "precompositionLoops", "textures", "timeRemaps", "unsupported"));
+    openapiFields = new HashSet<String>(Arrays.asList("animations", "bakedFrames", "markers", "parentLoops", "precompositionLoops", "textures", "timeRemaps", "unsupported"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -326,6 +387,10 @@ public class AeBakeReport {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("animations") != null && !jsonObj.get("animations").isJsonNull() && !jsonObj.get("animations").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `animations` to be an array in the JSON string but got `%s`", jsonObj.get("animations").toString()));
+      }
       // ensure the optional json data is an array if present
       if (jsonObj.get("markers") != null && !jsonObj.get("markers").isJsonNull() && !jsonObj.get("markers").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `markers` to be an array in the JSON string but got `%s`", jsonObj.get("markers").toString()));

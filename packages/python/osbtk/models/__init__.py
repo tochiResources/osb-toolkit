@@ -741,6 +741,7 @@ from osbtk.models.interop.adapter_capability import AdapterCapability
 from osbtk.models.interop.adapter_descriptor import AdapterDescriptor
 from osbtk.models.interop.adapter_direction import AdapterDirection
 from osbtk.models.interop.adapter_list import AdapterList
+from osbtk.models.interop.ae_bake_filter import AeBakeFilter
 from osbtk.models.interop.ae_bake_report import AeBakeReport
 from osbtk.models.interop.ae_brew_composition import AeBrewComposition
 from osbtk.models.interop.ae_brew_script_options import AeBrewScriptOptions
@@ -784,7 +785,10 @@ from osbtk.models.interop.ae_matte_row import AeMatteRow
 from osbtk.models.interop.ae_mesh_vertex import AeMeshVertex
 from osbtk.models.interop.ae_mesh_warp import AeMeshWarp
 from osbtk.models.interop.ae_parse_options import AeParseOptions
+from osbtk.models.interop.ae_primitive3d import AePrimitive3d
 from osbtk.models.interop.ae_project import AeProject
+from osbtk.models.interop.ae_puppet import AePuppet
+from osbtk.models.interop.ae_puppet_pin import AePuppetPin
 from osbtk.models.interop.ae_report import AeReport
 from osbtk.models.interop.ae_report_loss import AeReportLoss
 from osbtk.models.interop.ae_shape import AeShape

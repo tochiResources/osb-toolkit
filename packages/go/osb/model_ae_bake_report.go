@@ -19,6 +19,10 @@ var _ MappedNullable = &AeBakeReport{}
 
 // AeBakeReport Details collected while baking an AE project into a storyboard.
 type AeBakeReport struct {
+	// Automatically baked animation base storyboard paths (unique).
+	Animations []string `json:"animations,omitempty"`
+	// Number of generated automatic animation frame images.
+	BakedFrames *int32 `json:"bakedFrames,omitempty"`
 	// Layer markers mapped to loop/trigger groups.
 	Markers []string `json:"markers,omitempty"`
 	// Parenting cycles that were broken during flattening.
@@ -39,6 +43,8 @@ type AeBakeReport struct {
 // will change when the set of required properties is changed
 func NewAeBakeReport() *AeBakeReport {
 	this := AeBakeReport{}
+	var bakedFrames int32 = 0
+	this.BakedFrames = &bakedFrames
 	return &this
 }
 
@@ -47,7 +53,73 @@ func NewAeBakeReport() *AeBakeReport {
 // but it doesn't guarantee that properties required by API are set
 func NewAeBakeReportWithDefaults() *AeBakeReport {
 	this := AeBakeReport{}
+	var bakedFrames int32 = 0
+	this.BakedFrames = &bakedFrames
 	return &this
+}
+
+// GetAnimations returns the Animations field value if set, zero value otherwise.
+func (o *AeBakeReport) GetAnimations() []string {
+	if o == nil || IsNil(o.Animations) {
+		var ret []string
+		return ret
+	}
+	return o.Animations
+}
+
+// GetAnimationsOk returns a tuple with the Animations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeBakeReport) GetAnimationsOk() ([]string, bool) {
+	if o == nil || IsNil(o.Animations) {
+		return nil, false
+	}
+	return o.Animations, true
+}
+
+// HasAnimations returns a boolean if a field has been set.
+func (o *AeBakeReport) HasAnimations() bool {
+	if o != nil && !IsNil(o.Animations) {
+		return true
+	}
+
+	return false
+}
+
+// SetAnimations gets a reference to the given []string and assigns it to the Animations field.
+func (o *AeBakeReport) SetAnimations(v []string) {
+	o.Animations = v
+}
+
+// GetBakedFrames returns the BakedFrames field value if set, zero value otherwise.
+func (o *AeBakeReport) GetBakedFrames() int32 {
+	if o == nil || IsNil(o.BakedFrames) {
+		var ret int32
+		return ret
+	}
+	return *o.BakedFrames
+}
+
+// GetBakedFramesOk returns a tuple with the BakedFrames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeBakeReport) GetBakedFramesOk() (*int32, bool) {
+	if o == nil || IsNil(o.BakedFrames) {
+		return nil, false
+	}
+	return o.BakedFrames, true
+}
+
+// HasBakedFrames returns a boolean if a field has been set.
+func (o *AeBakeReport) HasBakedFrames() bool {
+	if o != nil && !IsNil(o.BakedFrames) {
+		return true
+	}
+
+	return false
+}
+
+// SetBakedFrames gets a reference to the given int32 and assigns it to the BakedFrames field.
+func (o *AeBakeReport) SetBakedFrames(v int32) {
+	o.BakedFrames = &v
 }
 
 // GetMarkers returns the Markers field value if set, zero value otherwise.
@@ -252,6 +324,12 @@ func (o AeBakeReport) MarshalJSON() ([]byte, error) {
 
 func (o AeBakeReport) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Animations) {
+		toSerialize["animations"] = o.Animations
+	}
+	if !IsNil(o.BakedFrames) {
+		toSerialize["bakedFrames"] = o.BakedFrames
+	}
 	if !IsNil(o.Markers) {
 		toSerialize["markers"] = o.Markers
 	}

@@ -19,10 +19,16 @@ var _ MappedNullable = &AeStoryboardOptions{}
 
 // AeStoryboardOptions Options for [`from_ae_project`].
 type AeStoryboardOptions struct {
+	// Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
+	AnimationFrameRate NullableFloat64 `json:"animationFrameRate,omitempty"`
 	// Prepended to each asset path (e.g. `sb/`).
 	AssetPrefix *string `json:"assetPrefix,omitempty"`
 	// Removed from the start of each asset path when present (e.g. `assets/`).
 	AssetStripPrefix *string `json:"assetStripPrefix,omitempty"`
+	// Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).
+	AutoBakeFrames *bool `json:"autoBakeFrames,omitempty"`
+	// Fine-grained composition/layer/type/effect/channel/dimension selection.
+	BakeFilter NullableAeBakeFilter `json:"bakeFilter,omitempty"`
 	// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
 	BakeTextures *bool `json:"bakeTextures,omitempty"`
 	// Clip each sprite's commands to its layer's in/out points.
@@ -43,6 +49,8 @@ type AeStoryboardOptions struct {
 	ExpressionSampleStepMs NullableFloat64 `json:"expressionSampleStepMs,omitempty"`
 	// Include layers that are not visible.
 	IncludeInvisible *bool `json:"includeInvisible,omitempty"`
+	// Maximum number of frames generated for one layer (default 600).
+	MaxBakedFrames NullableInt32 `json:"maxBakedFrames,omitempty"`
 	// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
 	PerGlyphText *bool `json:"perGlyphText,omitempty"`
 	// Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
@@ -63,6 +71,8 @@ func NewAeStoryboardOptions() *AeStoryboardOptions {
 	this.AssetPrefix = &assetPrefix
 	var assetStripPrefix string = ""
 	this.AssetStripPrefix = &assetStripPrefix
+	var autoBakeFrames bool = true
+	this.AutoBakeFrames = &autoBakeFrames
 	var bakeTextures bool = true
 	this.BakeTextures = &bakeTextures
 	var clipToLayer bool = false
@@ -89,6 +99,8 @@ func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	this.AssetPrefix = &assetPrefix
 	var assetStripPrefix string = ""
 	this.AssetStripPrefix = &assetStripPrefix
+	var autoBakeFrames bool = true
+	this.AutoBakeFrames = &autoBakeFrames
 	var bakeTextures bool = true
 	this.BakeTextures = &bakeTextures
 	var clipToLayer bool = false
@@ -104,6 +116,49 @@ func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	var textureSupersample int32 = 1
 	this.TextureSupersample = &textureSupersample
 	return &this
+}
+
+// GetAnimationFrameRate returns the AnimationFrameRate field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetAnimationFrameRate() float64 {
+	if o == nil || IsNil(o.AnimationFrameRate.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.AnimationFrameRate.Get()
+}
+
+// GetAnimationFrameRateOk returns a tuple with the AnimationFrameRate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetAnimationFrameRateOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AnimationFrameRate.Get(), o.AnimationFrameRate.IsSet()
+}
+
+// HasAnimationFrameRate returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasAnimationFrameRate() bool {
+	if o != nil && o.AnimationFrameRate.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAnimationFrameRate gets a reference to the given NullableFloat64 and assigns it to the AnimationFrameRate field.
+func (o *AeStoryboardOptions) SetAnimationFrameRate(v float64) {
+	o.AnimationFrameRate.Set(&v)
+}
+
+// SetAnimationFrameRateNil sets the value for AnimationFrameRate to be an explicit nil
+func (o *AeStoryboardOptions) SetAnimationFrameRateNil() {
+	o.AnimationFrameRate.Set(nil)
+}
+
+// UnsetAnimationFrameRate ensures that no value is present for AnimationFrameRate, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetAnimationFrameRate() {
+	o.AnimationFrameRate.Unset()
 }
 
 // GetAssetPrefix returns the AssetPrefix field value if set, zero value otherwise.
@@ -168,6 +223,81 @@ func (o *AeStoryboardOptions) HasAssetStripPrefix() bool {
 // SetAssetStripPrefix gets a reference to the given string and assigns it to the AssetStripPrefix field.
 func (o *AeStoryboardOptions) SetAssetStripPrefix(v string) {
 	o.AssetStripPrefix = &v
+}
+
+// GetAutoBakeFrames returns the AutoBakeFrames field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetAutoBakeFrames() bool {
+	if o == nil || IsNil(o.AutoBakeFrames) {
+		var ret bool
+		return ret
+	}
+	return *o.AutoBakeFrames
+}
+
+// GetAutoBakeFramesOk returns a tuple with the AutoBakeFrames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetAutoBakeFramesOk() (*bool, bool) {
+	if o == nil || IsNil(o.AutoBakeFrames) {
+		return nil, false
+	}
+	return o.AutoBakeFrames, true
+}
+
+// HasAutoBakeFrames returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasAutoBakeFrames() bool {
+	if o != nil && !IsNil(o.AutoBakeFrames) {
+		return true
+	}
+
+	return false
+}
+
+// SetAutoBakeFrames gets a reference to the given bool and assigns it to the AutoBakeFrames field.
+func (o *AeStoryboardOptions) SetAutoBakeFrames(v bool) {
+	o.AutoBakeFrames = &v
+}
+
+// GetBakeFilter returns the BakeFilter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetBakeFilter() AeBakeFilter {
+	if o == nil || IsNil(o.BakeFilter.Get()) {
+		var ret AeBakeFilter
+		return ret
+	}
+	return *o.BakeFilter.Get()
+}
+
+// GetBakeFilterOk returns a tuple with the BakeFilter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetBakeFilterOk() (*AeBakeFilter, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.BakeFilter.Get(), o.BakeFilter.IsSet()
+}
+
+// HasBakeFilter returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasBakeFilter() bool {
+	if o != nil && o.BakeFilter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetBakeFilter gets a reference to the given NullableAeBakeFilter and assigns it to the BakeFilter field.
+func (o *AeStoryboardOptions) SetBakeFilter(v AeBakeFilter) {
+	o.BakeFilter.Set(&v)
+}
+
+// SetBakeFilterNil sets the value for BakeFilter to be an explicit nil
+func (o *AeStoryboardOptions) SetBakeFilterNil() {
+	o.BakeFilter.Set(nil)
+}
+
+// UnsetBakeFilter ensures that no value is present for BakeFilter, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetBakeFilter() {
+	o.BakeFilter.Unset()
 }
 
 // GetBakeTextures returns the BakeTextures field value if set, zero value otherwise.
@@ -545,6 +675,49 @@ func (o *AeStoryboardOptions) SetIncludeInvisible(v bool) {
 	o.IncludeInvisible = &v
 }
 
+// GetMaxBakedFrames returns the MaxBakedFrames field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetMaxBakedFrames() int32 {
+	if o == nil || IsNil(o.MaxBakedFrames.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.MaxBakedFrames.Get()
+}
+
+// GetMaxBakedFramesOk returns a tuple with the MaxBakedFrames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetMaxBakedFramesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MaxBakedFrames.Get(), o.MaxBakedFrames.IsSet()
+}
+
+// HasMaxBakedFrames returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasMaxBakedFrames() bool {
+	if o != nil && o.MaxBakedFrames.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxBakedFrames gets a reference to the given NullableInt32 and assigns it to the MaxBakedFrames field.
+func (o *AeStoryboardOptions) SetMaxBakedFrames(v int32) {
+	o.MaxBakedFrames.Set(&v)
+}
+
+// SetMaxBakedFramesNil sets the value for MaxBakedFrames to be an explicit nil
+func (o *AeStoryboardOptions) SetMaxBakedFramesNil() {
+	o.MaxBakedFrames.Set(nil)
+}
+
+// UnsetMaxBakedFrames ensures that no value is present for MaxBakedFrames, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetMaxBakedFrames() {
+	o.MaxBakedFrames.Unset()
+}
+
 // GetPerGlyphText returns the PerGlyphText field value if set, zero value otherwise.
 func (o *AeStoryboardOptions) GetPerGlyphText() bool {
 	if o == nil || IsNil(o.PerGlyphText) {
@@ -705,11 +878,20 @@ func (o AeStoryboardOptions) MarshalJSON() ([]byte, error) {
 
 func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.AnimationFrameRate.IsSet() {
+		toSerialize["animationFrameRate"] = o.AnimationFrameRate.Get()
+	}
 	if !IsNil(o.AssetPrefix) {
 		toSerialize["assetPrefix"] = o.AssetPrefix
 	}
 	if !IsNil(o.AssetStripPrefix) {
 		toSerialize["assetStripPrefix"] = o.AssetStripPrefix
+	}
+	if !IsNil(o.AutoBakeFrames) {
+		toSerialize["autoBakeFrames"] = o.AutoBakeFrames
+	}
+	if o.BakeFilter.IsSet() {
+		toSerialize["bakeFilter"] = o.BakeFilter.Get()
 	}
 	if !IsNil(o.BakeTextures) {
 		toSerialize["bakeTextures"] = o.BakeTextures
@@ -740,6 +922,9 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IncludeInvisible) {
 		toSerialize["includeInvisible"] = o.IncludeInvisible
+	}
+	if o.MaxBakedFrames.IsSet() {
+		toSerialize["maxBakedFrames"] = o.MaxBakedFrames.Get()
 	}
 	if !IsNil(o.PerGlyphText) {
 		toSerialize["perGlyphText"] = o.PerGlyphText

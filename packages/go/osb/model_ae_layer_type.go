@@ -27,6 +27,7 @@ const (
 	AELAYERTYPE_ADJUSTMENT  AeLayerType = "Adjustment"
 	AELAYERTYPE_CAMERA      AeLayerType = "Camera"
 	AELAYERTYPE_LIGHT       AeLayerType = "Light"
+	AELAYERTYPE_ENVIRONMENT AeLayerType = "Environment"
 	AELAYERTYPE_SOLID       AeLayerType = "Solid"
 	AELAYERTYPE_PLACEHOLDER AeLayerType = "Placeholder"
 	AELAYERTYPE_IMAGE       AeLayerType = "Image"
@@ -51,6 +52,7 @@ var AllowedAeLayerTypeEnumValues = []AeLayerType{
 	"Adjustment",
 	"Camera",
 	"Light",
+	"Environment",
 	"Solid",
 	"Placeholder",
 	"Image",

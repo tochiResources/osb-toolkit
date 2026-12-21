@@ -32,6 +32,8 @@ import moe.tochi.osbtk.model.AeLayerType;
 import moe.tochi.osbtk.model.AeLight;
 import moe.tochi.osbtk.model.AeMarker;
 import moe.tochi.osbtk.model.AeMask;
+import moe.tochi.osbtk.model.AePrimitive3d;
+import moe.tochi.osbtk.model.AePuppet;
 import moe.tochi.osbtk.model.AeShape;
 import moe.tochi.osbtk.model.AeSolid;
 import moe.tochi.osbtk.model.AeText;
@@ -253,6 +255,16 @@ public class AeLayer {
   @SerializedName(SERIALIZED_NAME_PATH)
   @javax.annotation.Nullable
   private String path;
+
+  public static final String SERIALIZED_NAME_PRIMITIVE = "primitive";
+  @SerializedName(SERIALIZED_NAME_PRIMITIVE)
+  @javax.annotation.Nullable
+  private AePrimitive3d primitive;
+
+  public static final String SERIALIZED_NAME_PUPPET = "puppet";
+  @SerializedName(SERIALIZED_NAME_PUPPET)
+  @javax.annotation.Nullable
+  private AePuppet puppet;
 
   public static final String SERIALIZED_NAME_QUALITY = "quality";
   @SerializedName(SERIALIZED_NAME_QUALITY)
@@ -1101,6 +1113,44 @@ public class AeLayer {
   }
 
 
+  public AeLayer primitive(@javax.annotation.Nullable AePrimitive3d primitive) {
+    this.primitive = primitive;
+    return this;
+  }
+
+  /**
+   * A parametric 3D primitive rendered with 2D CPU projection.
+   * @return primitive
+   */
+  @javax.annotation.Nullable
+  public AePrimitive3d getPrimitive() {
+    return primitive;
+  }
+
+  public void setPrimitive(@javax.annotation.Nullable AePrimitive3d primitive) {
+    this.primitive = primitive;
+  }
+
+
+  public AeLayer puppet(@javax.annotation.Nullable AePuppet puppet) {
+    this.puppet = puppet;
+    return this;
+  }
+
+  /**
+   * Puppet pin deformation data.
+   * @return puppet
+   */
+  @javax.annotation.Nullable
+  public AePuppet getPuppet() {
+    return puppet;
+  }
+
+  public void setPuppet(@javax.annotation.Nullable AePuppet puppet) {
+    this.puppet = puppet;
+  }
+
+
   public AeLayer quality(@javax.annotation.Nullable String quality) {
     this.quality = quality;
     return this;
@@ -1423,6 +1473,8 @@ public class AeLayer {
         Objects.equals(this.osbLayer, aeLayer.osbLayer) &&
         Objects.equals(this.parentId, aeLayer.parentId) &&
         Objects.equals(this.path, aeLayer.path) &&
+        Objects.equals(this.primitive, aeLayer.primitive) &&
+        Objects.equals(this.puppet, aeLayer.puppet) &&
         Objects.equals(this.quality, aeLayer.quality) &&
         Objects.equals(this.sampling, aeLayer.sampling) &&
         Objects.equals(this.shapes, aeLayer.shapes) &&
@@ -1445,7 +1497,7 @@ public class AeLayer {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, adjustment, aeLayerId, audioEnabled, audioLevelLeft, audioLevelRight, autoGen, blendingMode, camera, channels, collapseTransformations, comment, effects, effectsEnabled, endTime, expressions, frameBlending, frameRate, guide, id, ignore, index, label, layerGroup, layerStyles, layerType, light, locked, markers, masks, matte, motionBlur, name, origin, osbLayer, parentId, path, quality, sampling, shapes, shy, solid, solo, sourceAeItemId, sourceId, startTime, stretch, text, threeD, timeRemap, visible);
+    return Objects.hash(additive, adjustment, aeLayerId, audioEnabled, audioLevelLeft, audioLevelRight, autoGen, blendingMode, camera, channels, collapseTransformations, comment, effects, effectsEnabled, endTime, expressions, frameBlending, frameRate, guide, id, ignore, index, label, layerGroup, layerStyles, layerType, light, locked, markers, masks, matte, motionBlur, name, origin, osbLayer, parentId, path, primitive, puppet, quality, sampling, shapes, shy, solid, solo, sourceAeItemId, sourceId, startTime, stretch, text, threeD, timeRemap, visible);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1496,6 +1548,8 @@ public class AeLayer {
     sb.append("    osbLayer: ").append(toIndentedString(osbLayer)).append("\n");
     sb.append("    parentId: ").append(toIndentedString(parentId)).append("\n");
     sb.append("    path: ").append(toIndentedString(path)).append("\n");
+    sb.append("    primitive: ").append(toIndentedString(primitive)).append("\n");
+    sb.append("    puppet: ").append(toIndentedString(puppet)).append("\n");
     sb.append("    quality: ").append(toIndentedString(quality)).append("\n");
     sb.append("    sampling: ").append(toIndentedString(sampling)).append("\n");
     sb.append("    shapes: ").append(toIndentedString(shapes)).append("\n");
@@ -1528,7 +1582,7 @@ public class AeLayer {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "adjustment", "aeLayerId", "audioEnabled", "audioLevelLeft", "audioLevelRight", "autoGen", "blendingMode", "camera", "channels", "collapseTransformations", "comment", "effects", "effectsEnabled", "endTime", "expressions", "frameBlending", "frameRate", "guide", "id", "ignore", "index", "label", "layerGroup", "layerStyles", "layerType", "light", "locked", "markers", "masks", "matte", "motionBlur", "name", "origin", "osbLayer", "parentId", "path", "quality", "sampling", "shapes", "shy", "solid", "solo", "sourceAeItemId", "sourceId", "startTime", "stretch", "text", "threeD", "timeRemap", "visible"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "adjustment", "aeLayerId", "audioEnabled", "audioLevelLeft", "audioLevelRight", "autoGen", "blendingMode", "camera", "channels", "collapseTransformations", "comment", "effects", "effectsEnabled", "endTime", "expressions", "frameBlending", "frameRate", "guide", "id", "ignore", "index", "label", "layerGroup", "layerStyles", "layerType", "light", "locked", "markers", "masks", "matte", "motionBlur", "name", "origin", "osbLayer", "parentId", "path", "primitive", "puppet", "quality", "sampling", "shapes", "shy", "solid", "solo", "sourceAeItemId", "sourceId", "startTime", "stretch", "text", "threeD", "timeRemap", "visible"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("endTime", "id", "index", "layerType", "name", "startTime"));
@@ -1685,6 +1739,14 @@ public class AeLayer {
       }
       if ((jsonObj.get("path") != null && !jsonObj.get("path").isJsonNull()) && !jsonObj.get("path").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `path` to be a primitive type in the JSON string but got `%s`", jsonObj.get("path").toString()));
+      }
+      // validate the optional field `primitive`
+      if (jsonObj.get("primitive") != null && !jsonObj.get("primitive").isJsonNull()) {
+        AePrimitive3d.validateJsonElement(jsonObj.get("primitive"));
+      }
+      // validate the optional field `puppet`
+      if (jsonObj.get("puppet") != null && !jsonObj.get("puppet").isJsonNull()) {
+        AePuppet.validateJsonElement(jsonObj.get("puppet"));
       }
       if ((jsonObj.get("quality") != null && !jsonObj.get("quality").isJsonNull()) && !jsonObj.get("quality").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `quality` to be a primitive type in the JSON string but got `%s`", jsonObj.get("quality").toString()));

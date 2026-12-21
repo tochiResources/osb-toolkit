@@ -33,6 +33,7 @@ class AeLayerType(str, Enum):
     ADJUSTMENT = 'Adjustment'
     CAMERA = 'Camera'
     LIGHT = 'Light'
+    ENVIRONMENT = 'Environment'
     SOLID = 'Solid'
     PLACEHOLDER = 'Placeholder'
     IMAGE = 'Image'

@@ -51,8 +51,11 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeStoryboardOptions" /> class.
         /// </summary>
+        /// <param name="animationFrameRate">Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps)..</param>
         /// <param name="assetPrefix">Prepended to each asset path (e.g. &#x60;sb/&#x60;). (default to &quot;&quot;).</param>
         /// <param name="assetStripPrefix">Removed from the start of each asset path when present (e.g. &#x60;assets/&#x60;). (default to &quot;&quot;).</param>
+        /// <param name="autoBakeFrames">Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied). (default to true).</param>
+        /// <param name="bakeFilter">Fine-grained composition/layer/type/effect/channel/dimension selection..</param>
         /// <param name="bakeTextures">Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true). (default to true).</param>
         /// <param name="clipToLayer">Clip each sprite&#39;s commands to its layer&#39;s in/out points. (default to false).</param>
         /// <param name="composition">Bake only the composition with this name (every composition when unset)..</param>
@@ -63,16 +66,20 @@ namespace tochiRes.osbTK.Model
         /// <param name="expressionMaxSteps">Maximum expression samples per channel (default 10000)..</param>
         /// <param name="expressionSampleStepMs">Expression sampling step in milliseconds (default 1000 / 60)..</param>
         /// <param name="includeInvisible">Include layers that are not visible. (default to false).</param>
+        /// <param name="maxBakedFrames">Maximum number of frames generated for one layer (default 600)..</param>
         /// <param name="perGlyphText">Bake text layers as per-glyph sprites with M/S/R/F/C commands. (default to false).</param>
         /// <param name="textureDirectory">Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files..</param>
         /// <param name="texturePrefix">Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;)..</param>
         /// <param name="textureSupersample">Supersampling factor used for generated shape/solid textures. (default to 1).</param>
-        public AeStoryboardOptions(string assetPrefix = @"", string assetStripPrefix = @"", bool bakeTextures = true, bool clipToLayer = false, string composition = default, OsbLayer? defaultLayer = default, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, bool includeInvisible = false, bool perGlyphText = false, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
+        public AeStoryboardOptions(double? animationFrameRate = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool clipToLayer = false, string composition = default, OsbLayer? defaultLayer = default, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, bool includeInvisible = false, int? maxBakedFrames = default, bool perGlyphText = false, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
         {
+            this.AnimationFrameRate = animationFrameRate;
             // use default value if no "assetPrefix" provided
             this.AssetPrefix = assetPrefix ?? @"";
             // use default value if no "assetStripPrefix" provided
             this.AssetStripPrefix = assetStripPrefix ?? @"";
+            this.AutoBakeFrames = autoBakeFrames;
+            this.BakeFilter = bakeFilter;
             this.BakeTextures = bakeTextures;
             this.ClipToLayer = clipToLayer;
             this.Composition = composition;
@@ -83,11 +90,19 @@ namespace tochiRes.osbTK.Model
             this.ExpressionMaxSteps = expressionMaxSteps;
             this.ExpressionSampleStepMs = expressionSampleStepMs;
             this.IncludeInvisible = includeInvisible;
+            this.MaxBakedFrames = maxBakedFrames;
             this.PerGlyphText = perGlyphText;
             this.TextureDirectory = textureDirectory;
             this.TexturePrefix = texturePrefix;
             this.TextureSupersample = textureSupersample;
         }
+
+        /// <summary>
+        /// Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
+        /// </summary>
+        /// <value>Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).</value>
+        [DataMember(Name = "animationFrameRate", EmitDefaultValue = true)]
+        public double? AnimationFrameRate { get; set; }
 
         /// <summary>
         /// Prepended to each asset path (e.g. &#x60;sb/&#x60;).
@@ -102,6 +117,20 @@ namespace tochiRes.osbTK.Model
         /// <value>Removed from the start of each asset path when present (e.g. &#x60;assets/&#x60;).</value>
         [DataMember(Name = "assetStripPrefix", EmitDefaultValue = false)]
         public string AssetStripPrefix { get; set; }
+
+        /// <summary>
+        /// Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).
+        /// </summary>
+        /// <value>Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).</value>
+        [DataMember(Name = "autoBakeFrames", EmitDefaultValue = true)]
+        public bool AutoBakeFrames { get; set; }
+
+        /// <summary>
+        /// Fine-grained composition/layer/type/effect/channel/dimension selection.
+        /// </summary>
+        /// <value>Fine-grained composition/layer/type/effect/channel/dimension selection.</value>
+        [DataMember(Name = "bakeFilter", EmitDefaultValue = true)]
+        public AeBakeFilter BakeFilter { get; set; }
 
         /// <summary>
         /// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
@@ -160,6 +189,13 @@ namespace tochiRes.osbTK.Model
         public bool IncludeInvisible { get; set; }
 
         /// <summary>
+        /// Maximum number of frames generated for one layer (default 600).
+        /// </summary>
+        /// <value>Maximum number of frames generated for one layer (default 600).</value>
+        [DataMember(Name = "maxBakedFrames", EmitDefaultValue = true)]
+        public int? MaxBakedFrames { get; set; }
+
+        /// <summary>
         /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
         /// </summary>
         /// <value>Bake text layers as per-glyph sprites with M/S/R/F/C commands.</value>
@@ -195,8 +231,11 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeStoryboardOptions {\n");
+            sb.Append("  AnimationFrameRate: ").Append(AnimationFrameRate).Append("\n");
             sb.Append("  AssetPrefix: ").Append(AssetPrefix).Append("\n");
             sb.Append("  AssetStripPrefix: ").Append(AssetStripPrefix).Append("\n");
+            sb.Append("  AutoBakeFrames: ").Append(AutoBakeFrames).Append("\n");
+            sb.Append("  BakeFilter: ").Append(BakeFilter).Append("\n");
             sb.Append("  BakeTextures: ").Append(BakeTextures).Append("\n");
             sb.Append("  ClipToLayer: ").Append(ClipToLayer).Append("\n");
             sb.Append("  Composition: ").Append(Composition).Append("\n");
@@ -207,6 +246,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  ExpressionMaxSteps: ").Append(ExpressionMaxSteps).Append("\n");
             sb.Append("  ExpressionSampleStepMs: ").Append(ExpressionSampleStepMs).Append("\n");
             sb.Append("  IncludeInvisible: ").Append(IncludeInvisible).Append("\n");
+            sb.Append("  MaxBakedFrames: ").Append(MaxBakedFrames).Append("\n");
             sb.Append("  PerGlyphText: ").Append(PerGlyphText).Append("\n");
             sb.Append("  TextureDirectory: ").Append(TextureDirectory).Append("\n");
             sb.Append("  TexturePrefix: ").Append(TexturePrefix).Append("\n");
@@ -235,6 +275,12 @@ namespace tochiRes.osbTK.Model
             if (this.ExpressionMaxSteps < (int?)0)
             {
                 yield return new ValidationResult("Invalid value for ExpressionMaxSteps, must be a value greater than or equal to 0.", new [] { "ExpressionMaxSteps" });
+            }
+
+            // MaxBakedFrames (int?) minimum
+            if (this.MaxBakedFrames < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for MaxBakedFrames, must be a value greater than or equal to 0.", new [] { "MaxBakedFrames" });
             }
 
             // TextureSupersample (int) minimum

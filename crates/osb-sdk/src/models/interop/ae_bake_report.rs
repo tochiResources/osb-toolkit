@@ -14,6 +14,12 @@ use serde::{Deserialize, Serialize};
 /// AeBakeReport : Details collected while baking an AE project into a storyboard.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeBakeReport {
+    /// Automatically baked animation base storyboard paths (unique).
+    #[serde(rename = "animations", skip_serializing_if = "Option::is_none")]
+    pub animations: Option<Vec<String>>,
+    /// Number of generated automatic animation frame images.
+    #[serde(rename = "bakedFrames", skip_serializing_if = "Option::is_none")]
+    pub baked_frames: Option<i32>,
     /// Layer markers mapped to loop/trigger groups.
     #[serde(rename = "markers", skip_serializing_if = "Option::is_none")]
     pub markers: Option<Vec<String>>,
@@ -41,6 +47,8 @@ impl AeBakeReport {
     /// Details collected while baking an AE project into a storyboard.
     pub fn new() -> AeBakeReport {
         AeBakeReport {
+            animations: None,
+            baked_frames: None,
             markers: None,
             parent_loops: None,
             precomposition_loops: None,

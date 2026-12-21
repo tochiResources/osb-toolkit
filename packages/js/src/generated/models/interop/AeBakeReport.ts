@@ -20,6 +20,14 @@ import { mapValues } from '../../runtime';
  */
 export interface AeBakeReport {
     /**
+     * Automatically baked animation base storyboard paths (unique).
+     */
+    animations?: Array<string>;
+    /**
+     * Number of generated automatic animation frame images.
+     */
+    bakedFrames?: number;
+    /**
      * Layer markers mapped to loop/trigger groups.
      */
     markers?: Array<string>;
@@ -68,6 +76,8 @@ export function AeBakeReportFromJSONTyped(json: any, ignoreDiscriminator: boolea
     }
     return {
         
+        'animations': json['animations'] == null ? undefined : json['animations'],
+        'bakedFrames': json['bakedFrames'] == null ? undefined : json['bakedFrames'],
         'markers': json['markers'] == null ? undefined : json['markers'],
         'parentLoops': json['parentLoops'] == null ? undefined : json['parentLoops'],
         'precompositionLoops': json['precompositionLoops'] == null ? undefined : json['precompositionLoops'],
@@ -94,6 +104,8 @@ export function AeBakeReportToJSONTyped(value?: AeBakeReport | null, ignoreDiscr
 
     return {
         
+        'animations': value['animations'],
+        'bakedFrames': value['bakedFrames'],
         'markers': value['markers'],
         'parentLoops': value['parentLoops'],
         'precompositionLoops': value['precompositionLoops'],

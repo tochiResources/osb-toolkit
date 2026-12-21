@@ -485,6 +485,7 @@ var operations = []operationCoverage{
 	{operation: "ImportPlan.create", tag: "ImportPlan", client: "client", method: "Create", call: "client.Create(ctx, options)"},
 	{operation: "ImportPlan.estimate", tag: "ImportPlan", client: "client", method: "Estimate", call: "client.Estimate(ctx, options)"},
 	{operation: "ImportPlan.fromAeProject", tag: "ImportPlan", client: "client", method: "FromAeProject", call: "client.FromAeProject(ctx, options)"},
+	{operation: "ImportPlan.bakeAeProject", tag: "ImportPlan", client: "client", method: "BakeAeProject", call: "client.BakeAeProject(ctx, options)"},
 	{operation: "Keyframe.alignKeyframes", tag: "Keyframe", client: "client", method: "AlignKeyframes", call: "client.AlignKeyframes(ctx, options)"},
 	{operation: "Keyframe.call", tag: "Keyframe", client: "client", method: "Call", call: "client.Call(ctx, options)"},
 	{operation: "Keyframe.easeKeyframes", tag: "Keyframe", client: "client", method: "EaseKeyframes", call: "client.EaseKeyframes(ctx, options)"},

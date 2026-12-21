@@ -25,6 +25,7 @@ export const AeLayerType = {
     Adjustment: 'Adjustment',
     Camera: 'Camera',
     Light: 'Light',
+    Environment: 'Environment',
     Solid: 'Solid',
     Placeholder: 'Placeholder',
     Image: 'Image',

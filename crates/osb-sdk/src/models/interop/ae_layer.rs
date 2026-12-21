@@ -198,6 +198,22 @@ pub struct AeLayer {
         skip_serializing_if = "Option::is_none"
     )]
     pub path: Option<Option<String>>,
+    /// A parametric 3D primitive rendered with 2D CPU projection.
+    #[serde(
+        rename = "primitive",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub primitive: Option<Option<Box<models::AePrimitive3d>>>,
+    /// Puppet pin deformation data.
+    #[serde(
+        rename = "puppet",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub puppet: Option<Option<Box<models::AePuppet>>>,
     /// The render quality (`best`, `draft`, `wireframe`).
     #[serde(
         rename = "quality",
@@ -330,6 +346,8 @@ impl AeLayer {
             osb_layer: None,
             parent_id: None,
             path: None,
+            primitive: None,
+            puppet: None,
             quality: None,
             sampling: None,
             shapes: None,

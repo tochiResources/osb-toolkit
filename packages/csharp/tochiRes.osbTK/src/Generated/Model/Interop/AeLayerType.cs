@@ -78,82 +78,88 @@ namespace tochiRes.osbTK.Model
         Light = 7,
 
         /// <summary>
+        /// Enum Environment for value: Environment
+        /// </summary>
+        [EnumMember(Value = "Environment")]
+        Environment = 8,
+
+        /// <summary>
         /// Enum Solid for value: Solid
         /// </summary>
         [EnumMember(Value = "Solid")]
-        Solid = 8,
+        Solid = 9,
 
         /// <summary>
         /// Enum Placeholder for value: Placeholder
         /// </summary>
         [EnumMember(Value = "Placeholder")]
-        Placeholder = 9,
+        Placeholder = 10,
 
         /// <summary>
         /// Enum Image for value: Image
         /// </summary>
         [EnumMember(Value = "Image")]
-        Image = 10,
+        Image = 11,
 
         /// <summary>
         /// Enum Video for value: Video
         /// </summary>
         [EnumMember(Value = "Video")]
-        Video = 11,
+        Video = 12,
 
         /// <summary>
         /// Enum Sequence for value: Sequence
         /// </summary>
         [EnumMember(Value = "Sequence")]
-        Sequence = 12,
+        Sequence = 13,
 
         /// <summary>
         /// Enum _3D for value: 3D
         /// </summary>
         [EnumMember(Value = "3D")]
-        _3D = 13,
+        _3D = 14,
 
         /// <summary>
         /// Enum Audio for value: Audio
         /// </summary>
         [EnumMember(Value = "Audio")]
-        Audio = 14,
+        Audio = 15,
 
         /// <summary>
         /// Enum Vector for value: Vector
         /// </summary>
         [EnumMember(Value = "Vector")]
-        Vector = 15,
+        Vector = 16,
 
         /// <summary>
         /// Enum Script for value: Script
         /// </summary>
         [EnumMember(Value = "Script")]
-        Script = 16,
+        Script = 17,
 
         /// <summary>
         /// Enum JSON for value: JSON
         /// </summary>
         [EnumMember(Value = "JSON")]
-        JSON = 17,
+        JSON = 18,
 
         /// <summary>
         /// Enum MgJSON for value: mgJSON
         /// </summary>
         [EnumMember(Value = "mgJSON")]
-        MgJSON = 18,
+        MgJSON = 19,
 
         /// <summary>
         /// Enum CSV for value: CSV
         /// </summary>
         [EnumMember(Value = "CSV")]
-        CSV = 19,
+        CSV = 20,
 
         /// <summary>
         /// Enum TXT for value: TXT
         /// </summary>
         [EnumMember(Value = "TXT")]
-        TXT = 20
+        TXT = 21
     }
 
 }

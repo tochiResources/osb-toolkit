@@ -29,6 +29,8 @@ from osbtk.models.interop.ae_layer_type import AeLayerType
 from osbtk.models.interop.ae_light import AeLight
 from osbtk.models.interop.ae_marker import AeMarker
 from osbtk.models.interop.ae_mask import AeMask
+from osbtk.models.interop.ae_primitive3d import AePrimitive3d
+from osbtk.models.interop.ae_puppet import AePuppet
 from osbtk.models.interop.ae_shape import AeShape
 from osbtk.models.interop.ae_solid import AeSolid
 from osbtk.models.interop.ae_text import AeText
@@ -83,6 +85,8 @@ class AeLayer(BaseModel):
     osb_layer: Optional[OsbLayer] = Field(default=None, description="The storyboard layer assigned to this layer, when one was assigned.", alias="osbLayer")
     parent_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The parent layer id.", alias="parentId")
     path: Optional[StrictStr] = Field(default=None, description="The source asset path (relative to the project), when known.")
+    primitive: Optional[AePrimitive3d] = Field(default=None, description="A parametric 3D primitive rendered with 2D CPU projection.")
+    puppet: Optional[AePuppet] = Field(default=None, description="Puppet pin deformation data.")
     quality: Optional[StrictStr] = Field(default=None, description="The render quality (`best`, `draft`, `wireframe`).")
     sampling: Optional[StrictStr] = Field(default=None, description="The sampling mode (`bilinear`, `bicubic`).")
     shapes: Optional[List[AeShape]] = Field(default=None, description="Shape layer geometries.")
@@ -97,7 +101,7 @@ class AeLayer(BaseModel):
     three_d: Optional[StrictBool] = Field(default=None, description="Whether the layer is a 3D layer.", alias="threeD")
     time_remap: Optional[Dict[str, Any]] = Field(default=None, description="The time remap property, when present.", alias="timeRemap")
     visible: Optional[StrictBool] = Field(default=None, description="Whether the layer is visible (video enabled).")
-    __properties: ClassVar[List[str]] = ["additive", "adjustment", "aeLayerId", "audioEnabled", "audioLevelLeft", "audioLevelRight", "autoGen", "blendingMode", "camera", "channels", "collapseTransformations", "comment", "effects", "effectsEnabled", "endTime", "expressions", "frameBlending", "frameRate", "guide", "id", "ignore", "index", "label", "layerGroup", "layerStyles", "layerType", "light", "locked", "markers", "masks", "matte", "motionBlur", "name", "origin", "osbLayer", "parentId", "path", "quality", "sampling", "shapes", "shy", "solid", "solo", "sourceAeItemId", "sourceId", "startTime", "stretch", "text", "threeD", "timeRemap", "visible"]
+    __properties: ClassVar[List[str]] = ["additive", "adjustment", "aeLayerId", "audioEnabled", "audioLevelLeft", "audioLevelRight", "autoGen", "blendingMode", "camera", "channels", "collapseTransformations", "comment", "effects", "effectsEnabled", "endTime", "expressions", "frameBlending", "frameRate", "guide", "id", "ignore", "index", "label", "layerGroup", "layerStyles", "layerType", "light", "locked", "markers", "masks", "matte", "motionBlur", "name", "origin", "osbLayer", "parentId", "path", "primitive", "puppet", "quality", "sampling", "shapes", "shy", "solid", "solo", "sourceAeItemId", "sourceId", "startTime", "stretch", "text", "threeD", "timeRemap", "visible"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -208,6 +212,12 @@ class AeLayer(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of matte
         if self.matte:
             _dict['matte'] = self.matte.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of primitive
+        if self.primitive:
+            _dict['primitive'] = self.primitive.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of puppet
+        if self.puppet:
+            _dict['puppet'] = self.puppet.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in shapes (list)
         _items = []
         if self.shapes:
@@ -289,6 +299,16 @@ class AeLayer(BaseModel):
         # and model_fields_set contains the field
         if self.path is None and "path" in self.model_fields_set:
             _dict['path'] = None
+
+        # set to None if primitive (nullable) is None
+        # and model_fields_set contains the field
+        if self.primitive is None and "primitive" in self.model_fields_set:
+            _dict['primitive'] = None
+
+        # set to None if puppet (nullable) is None
+        # and model_fields_set contains the field
+        if self.puppet is None and "puppet" in self.model_fields_set:
+            _dict['puppet'] = None
 
         # set to None if quality (nullable) is None
         # and model_fields_set contains the field
@@ -379,6 +399,8 @@ class AeLayer(BaseModel):
             "osbLayer": obj.get("osbLayer"),
             "parentId": obj.get("parentId"),
             "path": obj.get("path"),
+            "primitive": AePrimitive3d.from_dict(obj["primitive"]) if obj.get("primitive") is not None else None,
+            "puppet": AePuppet.from_dict(obj["puppet"]) if obj.get("puppet") is not None else None,
             "quality": obj.get("quality"),
             "sampling": obj.get("sampling"),
             "shapes": [AeShape.from_dict(_item) for _item in obj["shapes"]] if obj.get("shapes") is not None else None,

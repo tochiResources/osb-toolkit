@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.AeBakeFilter;
 import moe.tochi.osbtk.model.AeExpressionErrorMode;
 import moe.tochi.osbtk.model.OsbLayer;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -54,6 +55,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeStoryboardOptions {
+  public static final String SERIALIZED_NAME_ANIMATION_FRAME_RATE = "animationFrameRate";
+  @SerializedName(SERIALIZED_NAME_ANIMATION_FRAME_RATE)
+  @javax.annotation.Nullable
+  private Double animationFrameRate;
+
   public static final String SERIALIZED_NAME_ASSET_PREFIX = "assetPrefix";
   @SerializedName(SERIALIZED_NAME_ASSET_PREFIX)
   @javax.annotation.Nullable
@@ -63,6 +69,16 @@ public class AeStoryboardOptions {
   @SerializedName(SERIALIZED_NAME_ASSET_STRIP_PREFIX)
   @javax.annotation.Nullable
   private String assetStripPrefix = "";
+
+  public static final String SERIALIZED_NAME_AUTO_BAKE_FRAMES = "autoBakeFrames";
+  @SerializedName(SERIALIZED_NAME_AUTO_BAKE_FRAMES)
+  @javax.annotation.Nullable
+  private Boolean autoBakeFrames = true;
+
+  public static final String SERIALIZED_NAME_BAKE_FILTER = "bakeFilter";
+  @SerializedName(SERIALIZED_NAME_BAKE_FILTER)
+  @javax.annotation.Nullable
+  private AeBakeFilter bakeFilter;
 
   public static final String SERIALIZED_NAME_BAKE_TEXTURES = "bakeTextures";
   @SerializedName(SERIALIZED_NAME_BAKE_TEXTURES)
@@ -114,6 +130,11 @@ public class AeStoryboardOptions {
   @javax.annotation.Nullable
   private Boolean includeInvisible = false;
 
+  public static final String SERIALIZED_NAME_MAX_BAKED_FRAMES = "maxBakedFrames";
+  @SerializedName(SERIALIZED_NAME_MAX_BAKED_FRAMES)
+  @javax.annotation.Nullable
+  private Integer maxBakedFrames;
+
   public static final String SERIALIZED_NAME_PER_GLYPH_TEXT = "perGlyphText";
   @SerializedName(SERIALIZED_NAME_PER_GLYPH_TEXT)
   @javax.annotation.Nullable
@@ -136,6 +157,25 @@ public class AeStoryboardOptions {
 
   public AeStoryboardOptions() {
   }
+
+  public AeStoryboardOptions animationFrameRate(@javax.annotation.Nullable Double animationFrameRate) {
+    this.animationFrameRate = animationFrameRate;
+    return this;
+  }
+
+  /**
+   * Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
+   * @return animationFrameRate
+   */
+  @javax.annotation.Nullable
+  public Double getAnimationFrameRate() {
+    return animationFrameRate;
+  }
+
+  public void setAnimationFrameRate(@javax.annotation.Nullable Double animationFrameRate) {
+    this.animationFrameRate = animationFrameRate;
+  }
+
 
   public AeStoryboardOptions assetPrefix(@javax.annotation.Nullable String assetPrefix) {
     this.assetPrefix = assetPrefix;
@@ -172,6 +212,44 @@ public class AeStoryboardOptions {
 
   public void setAssetStripPrefix(@javax.annotation.Nullable String assetStripPrefix) {
     this.assetStripPrefix = assetStripPrefix;
+  }
+
+
+  public AeStoryboardOptions autoBakeFrames(@javax.annotation.Nullable Boolean autoBakeFrames) {
+    this.autoBakeFrames = autoBakeFrames;
+    return this;
+  }
+
+  /**
+   * Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).
+   * @return autoBakeFrames
+   */
+  @javax.annotation.Nullable
+  public Boolean getAutoBakeFrames() {
+    return autoBakeFrames;
+  }
+
+  public void setAutoBakeFrames(@javax.annotation.Nullable Boolean autoBakeFrames) {
+    this.autoBakeFrames = autoBakeFrames;
+  }
+
+
+  public AeStoryboardOptions bakeFilter(@javax.annotation.Nullable AeBakeFilter bakeFilter) {
+    this.bakeFilter = bakeFilter;
+    return this;
+  }
+
+  /**
+   * Fine-grained composition/layer/type/effect/channel/dimension selection.
+   * @return bakeFilter
+   */
+  @javax.annotation.Nullable
+  public AeBakeFilter getBakeFilter() {
+    return bakeFilter;
+  }
+
+  public void setBakeFilter(@javax.annotation.Nullable AeBakeFilter bakeFilter) {
+    this.bakeFilter = bakeFilter;
   }
 
 
@@ -366,6 +444,26 @@ public class AeStoryboardOptions {
   }
 
 
+  public AeStoryboardOptions maxBakedFrames(@javax.annotation.Nullable Integer maxBakedFrames) {
+    this.maxBakedFrames = maxBakedFrames;
+    return this;
+  }
+
+  /**
+   * Maximum number of frames generated for one layer (default 600).
+   * minimum: 0
+   * @return maxBakedFrames
+   */
+  @javax.annotation.Nullable
+  public Integer getMaxBakedFrames() {
+    return maxBakedFrames;
+  }
+
+  public void setMaxBakedFrames(@javax.annotation.Nullable Integer maxBakedFrames) {
+    this.maxBakedFrames = maxBakedFrames;
+  }
+
+
   public AeStoryboardOptions perGlyphText(@javax.annotation.Nullable Boolean perGlyphText) {
     this.perGlyphText = perGlyphText;
     return this;
@@ -453,8 +551,11 @@ public class AeStoryboardOptions {
       return false;
     }
     AeStoryboardOptions aeStoryboardOptions = (AeStoryboardOptions) o;
-    return Objects.equals(this.assetPrefix, aeStoryboardOptions.assetPrefix) &&
+    return Objects.equals(this.animationFrameRate, aeStoryboardOptions.animationFrameRate) &&
+        Objects.equals(this.assetPrefix, aeStoryboardOptions.assetPrefix) &&
         Objects.equals(this.assetStripPrefix, aeStoryboardOptions.assetStripPrefix) &&
+        Objects.equals(this.autoBakeFrames, aeStoryboardOptions.autoBakeFrames) &&
+        Objects.equals(this.bakeFilter, aeStoryboardOptions.bakeFilter) &&
         Objects.equals(this.bakeTextures, aeStoryboardOptions.bakeTextures) &&
         Objects.equals(this.clipToLayer, aeStoryboardOptions.clipToLayer) &&
         Objects.equals(this.composition, aeStoryboardOptions.composition) &&
@@ -465,6 +566,7 @@ public class AeStoryboardOptions {
         Objects.equals(this.expressionMaxSteps, aeStoryboardOptions.expressionMaxSteps) &&
         Objects.equals(this.expressionSampleStepMs, aeStoryboardOptions.expressionSampleStepMs) &&
         Objects.equals(this.includeInvisible, aeStoryboardOptions.includeInvisible) &&
+        Objects.equals(this.maxBakedFrames, aeStoryboardOptions.maxBakedFrames) &&
         Objects.equals(this.perGlyphText, aeStoryboardOptions.perGlyphText) &&
         Objects.equals(this.textureDirectory, aeStoryboardOptions.textureDirectory) &&
         Objects.equals(this.texturePrefix, aeStoryboardOptions.texturePrefix) &&
@@ -477,7 +579,7 @@ public class AeStoryboardOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(assetPrefix, assetStripPrefix, bakeTextures, clipToLayer, composition, defaultLayer, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, includeInvisible, perGlyphText, textureDirectory, texturePrefix, textureSupersample);
+    return Objects.hash(animationFrameRate, assetPrefix, assetStripPrefix, autoBakeFrames, bakeFilter, bakeTextures, clipToLayer, composition, defaultLayer, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, includeInvisible, maxBakedFrames, perGlyphText, textureDirectory, texturePrefix, textureSupersample);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -491,8 +593,11 @@ public class AeStoryboardOptions {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeStoryboardOptions {\n");
+    sb.append("    animationFrameRate: ").append(toIndentedString(animationFrameRate)).append("\n");
     sb.append("    assetPrefix: ").append(toIndentedString(assetPrefix)).append("\n");
     sb.append("    assetStripPrefix: ").append(toIndentedString(assetStripPrefix)).append("\n");
+    sb.append("    autoBakeFrames: ").append(toIndentedString(autoBakeFrames)).append("\n");
+    sb.append("    bakeFilter: ").append(toIndentedString(bakeFilter)).append("\n");
     sb.append("    bakeTextures: ").append(toIndentedString(bakeTextures)).append("\n");
     sb.append("    clipToLayer: ").append(toIndentedString(clipToLayer)).append("\n");
     sb.append("    composition: ").append(toIndentedString(composition)).append("\n");
@@ -503,6 +608,7 @@ public class AeStoryboardOptions {
     sb.append("    expressionMaxSteps: ").append(toIndentedString(expressionMaxSteps)).append("\n");
     sb.append("    expressionSampleStepMs: ").append(toIndentedString(expressionSampleStepMs)).append("\n");
     sb.append("    includeInvisible: ").append(toIndentedString(includeInvisible)).append("\n");
+    sb.append("    maxBakedFrames: ").append(toIndentedString(maxBakedFrames)).append("\n");
     sb.append("    perGlyphText: ").append(toIndentedString(perGlyphText)).append("\n");
     sb.append("    textureDirectory: ").append(toIndentedString(textureDirectory)).append("\n");
     sb.append("    texturePrefix: ").append(toIndentedString(texturePrefix)).append("\n");
@@ -525,7 +631,7 @@ public class AeStoryboardOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("assetPrefix", "assetStripPrefix", "bakeTextures", "clipToLayer", "composition", "defaultLayer", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "includeInvisible", "perGlyphText", "textureDirectory", "texturePrefix", "textureSupersample"));
+    openapiFields = new HashSet<String>(Arrays.asList("animationFrameRate", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "bakeFilter", "bakeTextures", "clipToLayer", "composition", "defaultLayer", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "includeInvisible", "maxBakedFrames", "perGlyphText", "textureDirectory", "texturePrefix", "textureSupersample"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -557,6 +663,10 @@ public class AeStoryboardOptions {
       }
       if ((jsonObj.get("assetStripPrefix") != null && !jsonObj.get("assetStripPrefix").isJsonNull()) && !jsonObj.get("assetStripPrefix").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `assetStripPrefix` to be a primitive type in the JSON string but got `%s`", jsonObj.get("assetStripPrefix").toString()));
+      }
+      // validate the optional field `bakeFilter`
+      if (jsonObj.get("bakeFilter") != null && !jsonObj.get("bakeFilter").isJsonNull()) {
+        AeBakeFilter.validateJsonElement(jsonObj.get("bakeFilter"));
       }
       if ((jsonObj.get("composition") != null && !jsonObj.get("composition").isJsonNull()) && !jsonObj.get("composition").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `composition` to be a primitive type in the JSON string but got `%s`", jsonObj.get("composition").toString()));

@@ -95,6 +95,10 @@ type AeLayer struct {
 	ParentId NullableInt32 `json:"parentId,omitempty"`
 	// The source asset path (relative to the project), when known.
 	Path NullableString `json:"path,omitempty"`
+	// A parametric 3D primitive rendered with 2D CPU projection.
+	Primitive NullableAePrimitive3d `json:"primitive,omitempty"`
+	// Puppet pin deformation data.
+	Puppet NullableAePuppet `json:"puppet,omitempty"`
 	// The render quality (`best`, `draft`, `wireframe`).
 	Quality NullableString `json:"quality,omitempty"`
 	// The sampling mode (`bilinear`, `bicubic`).
@@ -1448,6 +1452,92 @@ func (o *AeLayer) UnsetPath() {
 	o.Path.Unset()
 }
 
+// GetPrimitive returns the Primitive field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayer) GetPrimitive() AePrimitive3d {
+	if o == nil || IsNil(o.Primitive.Get()) {
+		var ret AePrimitive3d
+		return ret
+	}
+	return *o.Primitive.Get()
+}
+
+// GetPrimitiveOk returns a tuple with the Primitive field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayer) GetPrimitiveOk() (*AePrimitive3d, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Primitive.Get(), o.Primitive.IsSet()
+}
+
+// HasPrimitive returns a boolean if a field has been set.
+func (o *AeLayer) HasPrimitive() bool {
+	if o != nil && o.Primitive.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPrimitive gets a reference to the given NullableAePrimitive3d and assigns it to the Primitive field.
+func (o *AeLayer) SetPrimitive(v AePrimitive3d) {
+	o.Primitive.Set(&v)
+}
+
+// SetPrimitiveNil sets the value for Primitive to be an explicit nil
+func (o *AeLayer) SetPrimitiveNil() {
+	o.Primitive.Set(nil)
+}
+
+// UnsetPrimitive ensures that no value is present for Primitive, not even an explicit nil
+func (o *AeLayer) UnsetPrimitive() {
+	o.Primitive.Unset()
+}
+
+// GetPuppet returns the Puppet field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeLayer) GetPuppet() AePuppet {
+	if o == nil || IsNil(o.Puppet.Get()) {
+		var ret AePuppet
+		return ret
+	}
+	return *o.Puppet.Get()
+}
+
+// GetPuppetOk returns a tuple with the Puppet field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeLayer) GetPuppetOk() (*AePuppet, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Puppet.Get(), o.Puppet.IsSet()
+}
+
+// HasPuppet returns a boolean if a field has been set.
+func (o *AeLayer) HasPuppet() bool {
+	if o != nil && o.Puppet.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetPuppet gets a reference to the given NullableAePuppet and assigns it to the Puppet field.
+func (o *AeLayer) SetPuppet(v AePuppet) {
+	o.Puppet.Set(&v)
+}
+
+// SetPuppetNil sets the value for Puppet to be an explicit nil
+func (o *AeLayer) SetPuppetNil() {
+	o.Puppet.Set(nil)
+}
+
+// UnsetPuppet ensures that no value is present for Puppet, not even an explicit nil
+func (o *AeLayer) UnsetPuppet() {
+	o.Puppet.Unset()
+}
+
 // GetQuality returns the Quality field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeLayer) GetQuality() string {
 	if o == nil || IsNil(o.Quality.Get()) {
@@ -2076,6 +2166,12 @@ func (o AeLayer) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Path.IsSet() {
 		toSerialize["path"] = o.Path.Get()
+	}
+	if o.Primitive.IsSet() {
+		toSerialize["primitive"] = o.Primitive.Get()
+	}
+	if o.Puppet.IsSet() {
+		toSerialize["puppet"] = o.Puppet.Get()
 	}
 	if o.Quality.IsSet() {
 		toSerialize["quality"] = o.Quality.Get()

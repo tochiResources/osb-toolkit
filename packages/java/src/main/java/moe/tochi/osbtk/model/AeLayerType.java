@@ -43,6 +43,8 @@ public enum AeLayerType {
   
   LIGHT("Light"),
   
+  ENVIRONMENT("Environment"),
+  
   SOLID("Solid"),
   
   PLACEHOLDER("Placeholder"),

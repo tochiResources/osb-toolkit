@@ -27,6 +27,13 @@ import {
     AeExpressionErrorModeToJSON,
     AeExpressionErrorModeToJSONTyped,
 } from './AeExpressionErrorMode';
+import type { AeBakeFilter } from './AeBakeFilter';
+import {
+    AeBakeFilterFromJSON,
+    AeBakeFilterFromJSONTyped,
+    AeBakeFilterToJSON,
+    AeBakeFilterToJSONTyped,
+} from './AeBakeFilter';
 
 /**
  * Options for [`from_ae_project`].
@@ -35,6 +42,11 @@ import {
  */
 export interface AeStoryboardOptions {
     /**
+     * Frame rate for automatically baked texture animations (default: the
+     * composition frame rate, then 30 fps).
+     */
+    animationFrameRate?: number | null;
+    /**
      * Prepended to each asset path (e.g. `sb/`).
      */
     assetPrefix?: string;
@@ -42,6 +54,16 @@ export interface AeStoryboardOptions {
      * Removed from the start of each asset path when present (e.g. `assets/`).
      */
     assetStripPrefix?: string;
+    /**
+     * Rasterize per-frame texture animations (CPU, no aerender) for layers
+     * whose effects or animated content cannot be represented by commands
+     * (default true when a rasterizer is supplied).
+     */
+    autoBakeFrames?: boolean;
+    /**
+     * Fine-grained composition/layer/type/effect/channel/dimension selection.
+     */
+    bakeFilter?: AeBakeFilter | null;
     /**
      * Bake shape/text/solid layers into cached textures when a rasterizer is
      * supplied (default true).
@@ -83,6 +105,10 @@ export interface AeStoryboardOptions {
      * Include layers that are not visible.
      */
     includeInvisible?: boolean;
+    /**
+     * Maximum number of frames generated for one layer (default 600).
+     */
+    maxBakedFrames?: number | null;
     /**
      * Bake text layers as per-glyph sprites with M/S/R/F/C commands.
      */
@@ -127,8 +153,11 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
+        'animationFrameRate': json['animationFrameRate'] === undefined ? undefined : json['animationFrameRate'] === null ? null : json['animationFrameRate'],
         'assetPrefix': json['assetPrefix'] == null ? undefined : json['assetPrefix'],
         'assetStripPrefix': json['assetStripPrefix'] == null ? undefined : json['assetStripPrefix'],
+        'autoBakeFrames': json['autoBakeFrames'] == null ? undefined : json['autoBakeFrames'],
+        'bakeFilter': json['bakeFilter'] === undefined ? undefined : json['bakeFilter'] === null ? null : AeBakeFilterFromJSON(json['bakeFilter']),
         'bakeTextures': json['bakeTextures'] == null ? undefined : json['bakeTextures'],
         'clipToLayer': json['clipToLayer'] == null ? undefined : json['clipToLayer'],
         'composition': json['composition'] === undefined ? undefined : json['composition'] === null ? null : json['composition'],
@@ -139,6 +168,7 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
         'expressionMaxSteps': json['expressionMaxSteps'] === undefined ? undefined : json['expressionMaxSteps'] === null ? null : json['expressionMaxSteps'],
         'expressionSampleStepMs': json['expressionSampleStepMs'] === undefined ? undefined : json['expressionSampleStepMs'] === null ? null : json['expressionSampleStepMs'],
         'includeInvisible': json['includeInvisible'] == null ? undefined : json['includeInvisible'],
+        'maxBakedFrames': json['maxBakedFrames'] === undefined ? undefined : json['maxBakedFrames'] === null ? null : json['maxBakedFrames'],
         'perGlyphText': json['perGlyphText'] == null ? undefined : json['perGlyphText'],
         'textureDirectory': json['textureDirectory'] === undefined ? undefined : json['textureDirectory'] === null ? null : json['textureDirectory'],
         'texturePrefix': json['texturePrefix'] === undefined ? undefined : json['texturePrefix'] === null ? null : json['texturePrefix'],
@@ -163,8 +193,11 @@ export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | nul
 
     return {
         
+        'animationFrameRate': value['animationFrameRate'],
         'assetPrefix': value['assetPrefix'],
         'assetStripPrefix': value['assetStripPrefix'],
+        'autoBakeFrames': value['autoBakeFrames'],
+        'bakeFilter': AeBakeFilterToJSON(value['bakeFilter']),
         'bakeTextures': value['bakeTextures'],
         'clipToLayer': value['clipToLayer'],
         'composition': value['composition'],
@@ -175,6 +208,7 @@ export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | nul
         'expressionMaxSteps': value['expressionMaxSteps'],
         'expressionSampleStepMs': value['expressionSampleStepMs'],
         'includeInvisible': value['includeInvisible'],
+        'maxBakedFrames': value['maxBakedFrames'],
         'perGlyphText': value['perGlyphText'],
         'textureDirectory': value['textureDirectory'],
         'texturePrefix': value['texturePrefix'],

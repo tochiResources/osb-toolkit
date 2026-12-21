@@ -48,6 +48,13 @@ import {
     OsbOriginToJSON,
     OsbOriginToJSONTyped,
 } from '../core/OsbOrigin';
+import type { AePrimitive3d } from './AePrimitive3d';
+import {
+    AePrimitive3dFromJSON,
+    AePrimitive3dFromJSONTyped,
+    AePrimitive3dToJSON,
+    AePrimitive3dToJSONTyped,
+} from './AePrimitive3d';
 import type { AeMarker } from './AeMarker';
 import {
     AeMarkerFromJSON,
@@ -83,6 +90,13 @@ import {
     AeTextToJSON,
     AeTextToJSONTyped,
 } from './AeText';
+import type { AePuppet } from './AePuppet';
+import {
+    AePuppetFromJSON,
+    AePuppetFromJSONTyped,
+    AePuppetToJSON,
+    AePuppetToJSONTyped,
+} from './AePuppet';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -274,6 +288,14 @@ export interface AeLayer {
      */
     path?: string | null;
     /**
+     * A parametric 3D primitive rendered with 2D CPU projection.
+     */
+    primitive?: AePrimitive3d | null;
+    /**
+     * Puppet pin deformation data.
+     */
+    puppet?: AePuppet | null;
+    /**
      * The render quality (`best`, `draft`, `wireframe`).
      */
     quality?: string | null;
@@ -399,6 +421,8 @@ export function AeLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): A
         'osbLayer': json['osbLayer'] === undefined ? undefined : json['osbLayer'] === null ? null : OsbLayerFromJSON(json['osbLayer']),
         'parentId': json['parentId'] === undefined ? undefined : json['parentId'] === null ? null : json['parentId'],
         'path': json['path'] === undefined ? undefined : json['path'] === null ? null : json['path'],
+        'primitive': json['primitive'] === undefined ? undefined : json['primitive'] === null ? null : AePrimitive3dFromJSON(json['primitive']),
+        'puppet': json['puppet'] === undefined ? undefined : json['puppet'] === null ? null : AePuppetFromJSON(json['puppet']),
         'quality': json['quality'] === undefined ? undefined : json['quality'] === null ? null : json['quality'],
         'sampling': json['sampling'] === undefined ? undefined : json['sampling'] === null ? null : json['sampling'],
         'shapes': json['shapes'] == null ? undefined : ((json['shapes'] as Array<any>).map(AeShapeFromJSON)),
@@ -470,6 +494,8 @@ export function AeLayerToJSONTyped(value?: AeLayer | null, ignoreDiscriminator: 
         'osbLayer': OsbLayerToJSON(value['osbLayer']),
         'parentId': value['parentId'],
         'path': value['path'],
+        'primitive': AePrimitive3dToJSON(value['primitive']),
+        'puppet': AePuppetToJSON(value['puppet']),
         'quality': value['quality'],
         'sampling': value['sampling'],
         'shapes': value['shapes'] == null ? undefined : ((value['shapes'] as Array<any>).map(AeShapeToJSON)),

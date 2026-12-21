@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,13 +28,15 @@ class AeBakeReport(BaseModel):
     """
     Details collected while baking an AE project into a storyboard.
     """ # noqa: E501
+    animations: Optional[List[StrictStr]] = Field(default=None, description="Automatically baked animation base storyboard paths (unique).")
+    baked_frames: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="Number of generated automatic animation frame images.", alias="bakedFrames")
     markers: Optional[List[StrictStr]] = Field(default=None, description="Layer markers mapped to loop/trigger groups.")
     parent_loops: Optional[List[StrictStr]] = Field(default=None, description="Parenting cycles that were broken during flattening.", alias="parentLoops")
     precomposition_loops: Optional[List[StrictStr]] = Field(default=None, description="Precomposition cycles that were skipped.", alias="precompositionLoops")
     textures: Optional[List[StrictStr]] = Field(default=None, description="Generated texture storyboard paths (unique).")
     time_remaps: Optional[List[StrictStr]] = Field(default=None, description="Time remaps that were resampled.", alias="timeRemaps")
     unsupported: Optional[List[StrictStr]] = Field(default=None, description="Unsupported features or renderer errors (reported, not fatal).")
-    __properties: ClassVar[List[str]] = ["markers", "parentLoops", "precompositionLoops", "textures", "timeRemaps", "unsupported"]
+    __properties: ClassVar[List[str]] = ["animations", "bakedFrames", "markers", "parentLoops", "precompositionLoops", "textures", "timeRemaps", "unsupported"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +89,8 @@ class AeBakeReport(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "animations": obj.get("animations"),
+            "bakedFrames": obj.get("bakedFrames") if obj.get("bakedFrames") is not None else 0,
             "markers": obj.get("markers"),
             "parentLoops": obj.get("parentLoops"),
             "precompositionLoops": obj.get("precompositionLoops"),

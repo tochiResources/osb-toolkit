@@ -665,6 +665,30 @@ inline std::string json(const ImportPlanModel& value) {
     return body;
 }
 
+inline std::string json(const AeBakeFilter& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.compositions) add("compositions", json(*value.compositions));
+    if (value.dimensions) add("dimensions", json(*value.dimensions));
+    if (value.exclude_channels) add("excludeChannels", json(*value.exclude_channels));
+    if (value.exclude_effects) add("excludeEffects", json(*value.exclude_effects));
+    if (value.exclude_layer_types) add("excludeLayerTypes", json(*value.exclude_layer_types));
+    if (value.exclude_layers) add("excludeLayers", json(*value.exclude_layers));
+    if (value.exclude_osb_layers) add("excludeOsbLayers", json(*value.exclude_osb_layers));
+    if (value.include_channels) add("includeChannels", json(*value.include_channels));
+    if (value.include_effects) add("includeEffects", json(*value.include_effects));
+    if (value.include_layer_types) add("includeLayerTypes", json(*value.include_layer_types));
+    if (value.include_layers) add("includeLayers", json(*value.include_layers));
+    if (value.include_osb_layers) add("includeOsbLayers", json(*value.include_osb_layers));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const AeStoryboardOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -673,8 +697,11 @@ inline std::string json(const AeStoryboardOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.animation_frame_rate) add("animationFrameRate", sdk::detail::number(*value.animation_frame_rate));
     if (value.asset_prefix) add("assetPrefix", sdk::detail::quote(*value.asset_prefix));
     if (value.asset_strip_prefix) add("assetStripPrefix", sdk::detail::quote(*value.asset_strip_prefix));
+    if (value.auto_bake_frames) add("autoBakeFrames", (*value.auto_bake_frames ? "true" : "false"));
+    if (value.bake_filter) add("bakeFilter", json(*value.bake_filter));
     if (value.bake_textures) add("bakeTextures", (*value.bake_textures ? "true" : "false"));
     if (value.clip_to_layer) add("clipToLayer", (*value.clip_to_layer ? "true" : "false"));
     if (value.composition) add("composition", sdk::detail::quote(*value.composition));
@@ -685,6 +712,7 @@ inline std::string json(const AeStoryboardOptions& value) {
     if (value.expression_max_steps) add("expressionMaxSteps", std::to_string(*value.expression_max_steps));
     if (value.expression_sample_step_ms) add("expressionSampleStepMs", sdk::detail::number(*value.expression_sample_step_ms));
     if (value.include_invisible) add("includeInvisible", (*value.include_invisible ? "true" : "false"));
+    if (value.max_baked_frames) add("maxBakedFrames", std::to_string(*value.max_baked_frames));
     if (value.per_glyph_text) add("perGlyphText", (*value.per_glyph_text ? "true" : "false"));
     if (value.texture_directory) add("textureDirectory", sdk::detail::quote(*value.texture_directory));
     if (value.texture_prefix) add("texturePrefix", sdk::detail::quote(*value.texture_prefix));
@@ -1022,6 +1050,63 @@ inline std::string json(const AeTrackMatte& value) {
     return body;
 }
 
+inline std::string json(const AePrimitive3d& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.color) add("color", sdk::detail::quote(*value.color));
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.rings) add("rings", std::to_string(*value.rings));
+    if (value.rotation_x) add("rotationX", sdk::detail::number(*value.rotation_x));
+    if (value.rotation_y) add("rotationY", sdk::detail::number(*value.rotation_y));
+    if (value.rotation_z) add("rotationZ", sdk::detail::number(*value.rotation_z));
+    if (value.segments) add("segments", std::to_string(*value.segments));
+    if (value.size_x) add("sizeX", sdk::detail::number(*value.size_x));
+    if (value.size_y) add("sizeY", sdk::detail::number(*value.size_y));
+    if (value.size_z) add("sizeZ", sdk::detail::number(*value.size_z));
+    if (value.wireframe) add("wireframe", (*value.wireframe ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AePuppetPin& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.advanced) add("advanced", *value.advanced);
+    if (value.bend) add("bend", sdk::detail::number(*value.bend));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.overlap) add("overlap", *value.overlap);
+    if (value.position) add("position", json(*value.position));
+    if (value.rest_position) add("restPosition", json(*value.rest_position));
+    if (value.starch) add("starch", sdk::detail::number(*value.starch));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AePuppet& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.enabled) add("enabled", (*value.enabled ? "true" : "false"));
+    if (value.mesh) add("mesh", *value.mesh);
+    if (value.pins) add("pins", json(*value.pins));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const AeShape& value) {
     std::string body = "{";
     bool first = true;
@@ -1338,6 +1423,8 @@ inline std::string json(const AeLayer& value) {
     if (value.osb_layer) add("osbLayer", sdk::detail::quote(sdk::to_string(*value.osb_layer)));
     if (value.parent_id) add("parentId", std::to_string(*value.parent_id));
     if (value.path) add("path", sdk::detail::quote(*value.path));
+    if (value.primitive) add("primitive", json(*value.primitive));
+    if (value.puppet) add("puppet", json(*value.puppet));
     if (value.quality) add("quality", sdk::detail::quote(*value.quality));
     if (value.sampling) add("sampling", sdk::detail::quote(*value.sampling));
     if (value.shapes) add("shapes", json(*value.shapes));

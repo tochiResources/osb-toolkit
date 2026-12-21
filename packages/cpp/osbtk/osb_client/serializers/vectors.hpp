@@ -266,6 +266,12 @@ inline std::string json(const std::vector<AeMaskPathKey>& value) {
     });
 }
 
+inline std::string json(const std::vector<AePuppetPin>& value) {
+    return detail::array_json(value, [](const AePuppetPin& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<AeTextSelector>& value) {
     return detail::array_json(value, [](const AeTextSelector& item) {
         return json(item);

@@ -3235,6 +3235,13 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.method(options)',
   },
   {
+    operation: 'ImportPlan.bakeAeProject',
+    tag: 'ImportPlan',
+    client: 'client',
+    method: 'bakeAeProject',
+    call: 'await client.method(options)',
+  },
+  {
     operation: 'Keyframe.alignKeyframes',
     tag: 'Keyframe',
     client: 'client',

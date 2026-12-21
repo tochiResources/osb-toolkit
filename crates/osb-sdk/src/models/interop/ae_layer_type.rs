@@ -29,6 +29,8 @@ pub enum AeLayerType {
     Camera,
     #[serde(rename = "Light")]
     Light,
+    #[serde(rename = "Environment")]
+    Environment,
     #[serde(rename = "Solid")]
     Solid,
     #[serde(rename = "Placeholder")]
@@ -67,6 +69,7 @@ impl std::fmt::Display for AeLayerType {
             Self::Adjustment => write!(f, "Adjustment"),
             Self::Camera => write!(f, "Camera"),
             Self::Light => write!(f, "Light"),
+            Self::Environment => write!(f, "Environment"),
             Self::Solid => write!(f, "Solid"),
             Self::Placeholder => write!(f, "Placeholder"),
             Self::Image => write!(f, "Image"),

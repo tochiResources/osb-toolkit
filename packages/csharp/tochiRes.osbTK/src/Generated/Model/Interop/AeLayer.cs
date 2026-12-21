@@ -100,6 +100,8 @@ namespace tochiRes.osbTK.Model
         /// <param name="osbLayer">The storyboard layer assigned to this layer, when one was assigned..</param>
         /// <param name="parentId">The parent layer id..</param>
         /// <param name="path">The source asset path (relative to the project), when known..</param>
+        /// <param name="primitive">A parametric 3D primitive rendered with 2D CPU projection..</param>
+        /// <param name="puppet">Puppet pin deformation data..</param>
         /// <param name="quality">The render quality (&#x60;best&#x60;, &#x60;draft&#x60;, &#x60;wireframe&#x60;)..</param>
         /// <param name="sampling">The sampling mode (&#x60;bilinear&#x60;, &#x60;bicubic&#x60;)..</param>
         /// <param name="shapes">Shape layer geometries..</param>
@@ -114,7 +116,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="threeD">Whether the layer is a 3D layer..</param>
         /// <param name="timeRemap">The time remap property, when present..</param>
         /// <param name="visible">Whether the layer is visible (video enabled)..</param>
-        public AeLayer(bool additive = default, bool adjustment = default, long? aeLayerId = default, bool audioEnabled = default, double? audioLevelLeft = default, double? audioLevelRight = default, bool autoGen = default, string blendingMode = default, AeCamera camera = default, List<AeChannel> channels = default, bool collapseTransformations = default, string comment = default, List<AeEffect> effects = default, bool effectsEnabled = default, double endTime = default, List<AeExpression> expressions = default, string frameBlending = default, double? frameRate = default, bool guide = default, int id = default, bool ignore = default, int index = default, int? label = default, string layerGroup = default, List<AeLayerStyle> layerStyles = default, AeLayerType layerType = default, AeLight light = default, bool locked = default, List<AeMarker> markers = default, List<AeMask> masks = default, AeTrackMatte matte = default, bool motionBlur = default, string name = default, OsbOrigin? origin = default, OsbLayer? osbLayer = default, int? parentId = default, string path = default, string quality = default, string sampling = default, List<AeShape> shapes = default, bool shy = default, AeSolid solid = default, bool solo = default, long? sourceAeItemId = default, int? sourceId = default, double startTime = default, double? stretch = default, AeText text = default, bool threeD = default, Object timeRemap = default, bool visible = default)
+        public AeLayer(bool additive = default, bool adjustment = default, long? aeLayerId = default, bool audioEnabled = default, double? audioLevelLeft = default, double? audioLevelRight = default, bool autoGen = default, string blendingMode = default, AeCamera camera = default, List<AeChannel> channels = default, bool collapseTransformations = default, string comment = default, List<AeEffect> effects = default, bool effectsEnabled = default, double endTime = default, List<AeExpression> expressions = default, string frameBlending = default, double? frameRate = default, bool guide = default, int id = default, bool ignore = default, int index = default, int? label = default, string layerGroup = default, List<AeLayerStyle> layerStyles = default, AeLayerType layerType = default, AeLight light = default, bool locked = default, List<AeMarker> markers = default, List<AeMask> masks = default, AeTrackMatte matte = default, bool motionBlur = default, string name = default, OsbOrigin? origin = default, OsbLayer? osbLayer = default, int? parentId = default, string path = default, AePrimitive3d primitive = default, AePuppet puppet = default, string quality = default, string sampling = default, List<AeShape> shapes = default, bool shy = default, AeSolid solid = default, bool solo = default, long? sourceAeItemId = default, int? sourceId = default, double startTime = default, double? stretch = default, AeText text = default, bool threeD = default, Object timeRemap = default, bool visible = default)
         {
             this.EndTime = endTime;
             this.Id = id;
@@ -159,6 +161,8 @@ namespace tochiRes.osbTK.Model
             this.OsbLayer = osbLayer;
             this.ParentId = parentId;
             this.Path = path;
+            this.Primitive = primitive;
+            this.Puppet = puppet;
             this.Quality = quality;
             this.Sampling = sampling;
             this.Shapes = shapes;
@@ -432,6 +436,20 @@ namespace tochiRes.osbTK.Model
         public string Path { get; set; }
 
         /// <summary>
+        /// A parametric 3D primitive rendered with 2D CPU projection.
+        /// </summary>
+        /// <value>A parametric 3D primitive rendered with 2D CPU projection.</value>
+        [DataMember(Name = "primitive", EmitDefaultValue = true)]
+        public AePrimitive3d Primitive { get; set; }
+
+        /// <summary>
+        /// Puppet pin deformation data.
+        /// </summary>
+        /// <value>Puppet pin deformation data.</value>
+        [DataMember(Name = "puppet", EmitDefaultValue = true)]
+        public AePuppet Puppet { get; set; }
+
+        /// <summary>
         /// The render quality (&#x60;best&#x60;, &#x60;draft&#x60;, &#x60;wireframe&#x60;).
         /// </summary>
         /// <value>The render quality (&#x60;best&#x60;, &#x60;draft&#x60;, &#x60;wireframe&#x60;).</value>
@@ -574,6 +592,8 @@ namespace tochiRes.osbTK.Model
             sb.Append("  OsbLayer: ").Append(OsbLayer).Append("\n");
             sb.Append("  ParentId: ").Append(ParentId).Append("\n");
             sb.Append("  Path: ").Append(Path).Append("\n");
+            sb.Append("  Primitive: ").Append(Primitive).Append("\n");
+            sb.Append("  Puppet: ").Append(Puppet).Append("\n");
             sb.Append("  Quality: ").Append(Quality).Append("\n");
             sb.Append("  Sampling: ").Append(Sampling).Append("\n");
             sb.Append("  Shapes: ").Append(Shapes).Append("\n");

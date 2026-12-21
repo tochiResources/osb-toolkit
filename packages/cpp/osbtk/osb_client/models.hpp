@@ -1944,12 +1944,46 @@ struct ImportPlanModel {
     double width = 0.0;
 };
 
+/// Fine-grained import/export selection for After Effects baking.
+struct AeBakeFilter {
+    /// Composition names/patterns to include (empty includes all).
+    std::optional<std::vector<std::string>> compositions;
+    /// Vector axes/dimensions to include (`x`, `y`, `z`; empty includes all).
+    std::optional<std::vector<std::string>> dimensions;
+    /// Channel/property names to exclude.
+    std::optional<std::vector<std::string>> exclude_channels;
+    /// Effect match/display names or effect types to exclude.
+    std::optional<std::vector<std::string>> exclude_effects;
+    /// Layer types to exclude.
+    std::optional<std::vector<std::string>> exclude_layer_types;
+    /// Layer names/patterns to exclude.
+    std::optional<std::vector<std::string>> exclude_layers;
+    /// Storyboard layer identifiers to exclude.
+    std::optional<std::vector<std::string>> exclude_osb_layers;
+    /// Channel/property names to include (e.g. `position`, `opacity`).
+    std::optional<std::vector<std::string>> include_channels;
+    /// Effect match/display names or effect types to include (empty includes all).
+    std::optional<std::vector<std::string>> include_effects;
+    /// Layer types to include (`shape`, `text`, `image`, `solid`, `composition`, ...).
+    std::optional<std::vector<std::string>> include_layer_types;
+    /// Layer names/patterns (`*`/`?` wildcards; `id:<n>` / `ae:<n>` ids).
+    std::optional<std::vector<std::string>> include_layers;
+    /// Storyboard layer identifiers (`Background`, `Foreground`, ...) to include.
+    std::optional<std::vector<std::string>> include_osb_layers;
+};
+
 /// Options for [`from_ae_project`].
 struct AeStoryboardOptions {
+    /// Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
+    std::optional<double> animation_frame_rate;
     /// Prepended to each asset path (e.g. `sb/`).
     std::optional<std::string> asset_prefix;
     /// Removed from the start of each asset path when present (e.g. `assets/`).
     std::optional<std::string> asset_strip_prefix;
+    /// Rasterize per-frame texture animations (CPU, no aerender) for layers whose effects or animated content cannot be represented by commands (default true when a rasterizer is supplied).
+    std::optional<bool> auto_bake_frames;
+    /// Fine-grained composition/layer/type/effect/channel/dimension selection.
+    std::optional<AeBakeFilter> bake_filter;
     /// Bake shape/text/solid layers into cached textures when a rasterizer is supplied (default true).
     std::optional<bool> bake_textures;
     /// Clip each sprite's commands to its layer's in/out points.
@@ -1970,6 +2004,8 @@ struct AeStoryboardOptions {
     std::optional<double> expression_sample_step_ms;
     /// Include layers that are not visible.
     std::optional<bool> include_invisible;
+    /// Maximum number of frames generated for one layer (default 600).
+    std::optional<int> max_baked_frames;
     /// Bake text layers as per-glyph sprites with M/S/R/F/C commands.
     std::optional<bool> per_glyph_text;
     /// Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.
@@ -2256,6 +2292,60 @@ struct AeTrackMatte {
     std::optional<std::string> layer_name;
     /// The matte mode (`alpha`, `alphaInverted`, `luma`, `lumaInverted`).
     std::optional<std::string> mode;
+};
+
+/// A native parametric 3D primitive layer rendered with a 2D CPU projection.
+struct AePrimitive3d {
+    /// Base color (`#rrggbb`).
+    std::optional<std::string> color;
+    /// `cube`, `sphere`, `plane`, `torus`, `cone` or `cylinder`.
+    std::optional<std::string> kind;
+    /// Latitude/ring segments.
+    std::optional<int> rings;
+    /// X rotation in degrees.
+    std::optional<double> rotation_x;
+    /// Y rotation in degrees.
+    std::optional<double> rotation_y;
+    /// Z rotation in degrees.
+    std::optional<double> rotation_z;
+    /// Longitude/radial segments.
+    std::optional<int> segments;
+    /// Width in composition pixels.
+    std::optional<double> size_x;
+    /// Height in composition pixels.
+    std::optional<double> size_y;
+    /// Depth in composition pixels.
+    std::optional<double> size_z;
+    /// Draw face outlines instead of filled faces.
+    std::optional<bool> wireframe;
+};
+
+/// One Puppet pin with position, starch, bend and advanced/overlap data.
+struct AePuppetPin {
+    /// Advanced puppet options as JSON.
+    std::optional<std::string> advanced;
+    /// Bend amount in percent/degrees.
+    std::optional<double> bend;
+    /// Pin name.
+    std::optional<std::string> name;
+    /// Overlap/overlay options as JSON.
+    std::optional<std::string> overlap;
+    /// Current pin position `[x, y]` (normalized `0..1` or pixels when > 2).
+    std::optional<std::vector<double>> position;
+    /// Rest position `[x, y]` at binding time.
+    std::optional<std::vector<double>> rest_position;
+    /// Starch amount in percent.
+    std::optional<double> starch;
+};
+
+/// Puppet pin data on a layer.
+struct AePuppet {
+    /// Whether the puppet effect is enabled.
+    std::optional<bool> enabled;
+    /// Raw mesh/advanced data as JSON.
+    std::optional<std::string> mesh;
+    /// The pins.
+    std::optional<std::vector<AePuppetPin>> pins;
 };
 
 /// A shape geometry item with its paint details.
@@ -2696,6 +2786,10 @@ struct AeLayer {
     std::optional<int> parent_id;
     /// The source asset path (relative to the project), when known.
     std::optional<std::string> path;
+    /// A parametric 3D primitive rendered with 2D CPU projection.
+    std::optional<AePrimitive3d> primitive;
+    /// Puppet pin deformation data.
+    std::optional<AePuppet> puppet;
     /// The render quality (`best`, `draft`, `wireframe`).
     std::optional<std::string> quality;
     /// The sampling mode (`bilinear`, `bicubic`).
