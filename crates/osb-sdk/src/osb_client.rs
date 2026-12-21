@@ -17818,33 +17818,6 @@ impl WorldCreateOptions {
     }
 }
 
-/// A world distance query (LOD/DOF).
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct WorldDistanceOptions {
-    /// The distance in world units.
-    pub distance: f64,
-}
-
-impl WorldDistanceOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(distance: f64) -> Self {
-        Self { distance }
-    }
-}
-
-impl From<f64> for WorldDistanceOptions {
-    fn from(value: f64) -> Self {
-        Self { distance: value }
-    }
-}
-
-impl From<(f64,)> for WorldDistanceOptions {
-    fn from(value: (f64,)) -> Self {
-        Self { distance: value.0 }
-    }
-}
-
 /// Wire request for `World.generate` with its payload fields.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -24044,7 +24017,7 @@ pub trait WorldOps: StoryboardObjectGeneratorOps {
         crate::client::call::<models::ActiveItemResult>(request)
     }
 
-    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
     fn add_camera(&self, options: impl Into<WorldAddCameraOptions>) -> Result<World, Error> {
         let options: WorldAddCameraOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
@@ -24086,22 +24059,6 @@ pub trait WorldOps: StoryboardObjectGeneratorOps {
         Ok(World::new(value))
     }
 
-    /// Sample world-space depth-of-field opacity and blur for a camera distance.
-    fn dof_at(
-        &self,
-        options: impl Into<WorldDistanceOptions>,
-    ) -> Result<models::WorldDofResult, Error> {
-        let options: WorldDistanceOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("world".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("World.dofAt"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::WorldDofResult>(request)
-    }
-
     /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     fn generate(
         &self,
@@ -24118,23 +24075,7 @@ pub trait WorldOps: StoryboardObjectGeneratorOps {
         crate::client::call::<models::Storyboard>(request)
     }
 
-    /// Select the world-space LOD level for a distance in world units.
-    fn lod_at(
-        &self,
-        options: impl Into<WorldDistanceOptions>,
-    ) -> Result<models::LodSampleResult, Error> {
-        let options: WorldDistanceOptions = options.into();
-        let mut request = match serde_json::to_value(options)? {
-            serde_json::Value::Object(object) => object,
-            _ => serde_json::Map::new(),
-        };
-        request.insert("world".to_string(), serde_json::to_value(self)?);
-        request.insert("op".to_string(), json!("World.lodAt"));
-        let request = serde_json::Value::Object(request);
-        crate::client::call::<models::LodSampleResult>(request)
-    }
-
-    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+    /// Resolve the world's initial space scale, size and transform matrices.
     fn space(&self) -> Result<models::WorldSpaceResult, Error> {
         let mut request = serde_json::Map::new();
         request.insert("world".to_string(), serde_json::to_value(self)?);
@@ -35896,7 +35837,7 @@ impl World {
         <Self as WorldOps>::active_timeline(self, options)
     }
 
-    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
     pub fn add_camera(&self, options: impl Into<WorldAddCameraOptions>) -> Result<World, Error> {
         <Self as WorldOps>::add_camera(self, options)
     }
@@ -35914,14 +35855,6 @@ impl World {
         <Self as WorldOps>::add_timeline(self, options)
     }
 
-    /// Sample world-space depth-of-field opacity and blur for a camera distance.
-    pub fn dof_at(
-        &self,
-        options: impl Into<WorldDistanceOptions>,
-    ) -> Result<models::WorldDofResult, Error> {
-        <Self as WorldOps>::dof_at(self, options)
-    }
-
     /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     pub fn generate(
         &self,
@@ -35930,15 +35863,7 @@ impl World {
         <Self as WorldOps>::generate(self, options)
     }
 
-    /// Select the world-space LOD level for a distance in world units.
-    pub fn lod_at(
-        &self,
-        options: impl Into<WorldDistanceOptions>,
-    ) -> Result<models::LodSampleResult, Error> {
-        <Self as WorldOps>::lod_at(self, options)
-    }
-
-    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+    /// Resolve the world's initial space scale, size and transform matrices.
     pub fn space(&self) -> Result<models::WorldSpaceResult, Error> {
         <Self as WorldOps>::space(self)
     }
@@ -36026,7 +35951,7 @@ impl World2d {
         <Self as WorldOps>::active_timeline(self, options)
     }
 
-    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
     pub fn add_camera(&self, options: impl Into<WorldAddCameraOptions>) -> Result<World, Error> {
         <Self as WorldOps>::add_camera(self, options)
     }
@@ -36044,14 +35969,6 @@ impl World2d {
         <Self as WorldOps>::add_timeline(self, options)
     }
 
-    /// Sample world-space depth-of-field opacity and blur for a camera distance.
-    pub fn dof_at(
-        &self,
-        options: impl Into<WorldDistanceOptions>,
-    ) -> Result<models::WorldDofResult, Error> {
-        <Self as WorldOps>::dof_at(self, options)
-    }
-
     /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     pub fn generate(
         &self,
@@ -36060,15 +35977,7 @@ impl World2d {
         <Self as WorldOps>::generate(self, options)
     }
 
-    /// Select the world-space LOD level for a distance in world units.
-    pub fn lod_at(
-        &self,
-        options: impl Into<WorldDistanceOptions>,
-    ) -> Result<models::LodSampleResult, Error> {
-        <Self as WorldOps>::lod_at(self, options)
-    }
-
-    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+    /// Resolve the world's initial space scale, size and transform matrices.
     pub fn space(&self) -> Result<models::WorldSpaceResult, Error> {
         <Self as WorldOps>::space(self)
     }
@@ -36157,7 +36066,7 @@ impl World3d {
         <Self as WorldOps>::active_timeline(self, options)
     }
 
-    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
     pub fn add_camera(&self, options: impl Into<WorldAddCameraOptions>) -> Result<World, Error> {
         <Self as WorldOps>::add_camera(self, options)
     }
@@ -36175,14 +36084,6 @@ impl World3d {
         <Self as WorldOps>::add_timeline(self, options)
     }
 
-    /// Sample world-space depth-of-field opacity and blur for a camera distance.
-    pub fn dof_at(
-        &self,
-        options: impl Into<WorldDistanceOptions>,
-    ) -> Result<models::WorldDofResult, Error> {
-        <Self as WorldOps>::dof_at(self, options)
-    }
-
     /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     pub fn generate(
         &self,
@@ -36191,15 +36092,7 @@ impl World3d {
         <Self as WorldOps>::generate(self, options)
     }
 
-    /// Select the world-space LOD level for a distance in world units.
-    pub fn lod_at(
-        &self,
-        options: impl Into<WorldDistanceOptions>,
-    ) -> Result<models::LodSampleResult, Error> {
-        <Self as WorldOps>::lod_at(self, options)
-    }
-
-    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+    /// Resolve the world's initial space scale, size and transform matrices.
     pub fn space(&self) -> Result<models::WorldSpaceResult, Error> {
         <Self as WorldOps>::space(self)
     }

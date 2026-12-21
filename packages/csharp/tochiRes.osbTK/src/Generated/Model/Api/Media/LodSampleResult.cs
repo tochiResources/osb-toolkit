@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// The LOD selected for a world-space distance.
+    /// The LOD selected for a camera distance.
     /// </summary>
     [DataContract(Name = "LodSampleResult")]
     public partial class LodSampleResult : IValidatableObject
@@ -46,7 +46,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="distance">The queried distance in world units. (required).</param>
         /// <param name="distanceToNext">Distance to the next LOD threshold, or &#x60;null&#x60; at the coarsest level..</param>
         /// <param name="level">The zero-based LOD level (0 is full detail). (required).</param>
-        /// <param name="ratio">The normalized distance relative to the world size. (required).</param>
+        /// <param name="ratio">The normalized distance relative to the camera extent. (required).</param>
         public LodSampleResult(double detailScale = default, double distance = default, double? distanceToNext = default, int level = default, double ratio = default)
         {
             this.DetailScale = detailScale;
@@ -100,9 +100,9 @@ namespace tochiRes.osbTK.Model
         public int Level { get; set; }
 
         /// <summary>
-        /// The normalized distance relative to the world size.
+        /// The normalized distance relative to the camera extent.
         /// </summary>
-        /// <value>The normalized distance relative to the world size.</value>
+        /// <value>The normalized distance relative to the camera extent.</value>
         [DataMember(Name = "ratio", IsRequired = true, EmitDefaultValue = true)]
         public double Ratio { get; set; }
 

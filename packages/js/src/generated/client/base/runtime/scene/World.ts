@@ -4,18 +4,16 @@ import { WorldAPI } from '../../../../api/scene/WorldAPI';
 import { StoryboardObjectGenerator as StoryboardObjectGeneratorBase } from '../storyboard/StoryboardObjectGenerator';
 import type { ActiveItemResult } from '../../../../models/api/timeline/ActiveItemResult';
 import type { BakeOptions } from '../../../../models/scene/BakeOptions';
-import type { LodSampleResult } from '../../../../models/api/media/LodSampleResult';
 import type { Scene } from '../../../../models/scene/Scene';
 import type { SceneCameraValue } from '../../../../models/scene/SceneCameraValue';
 import type { Storyboard } from '../../../../models/storyboard/Storyboard';
 import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { TimelineContext } from '../../../../models/timeline/TimelineContext';
 import type { World as WorldModel } from '../../../../models/scene/World';
-import type { WorldDofResult } from '../../../../models/api/scene/WorldDofResult';
 import type { WorldSpaceResult } from '../../../../models/api/scene/WorldSpaceResult';
 import type { World as WorldRuntime } from '../../../runtime/scene/World';
-import type { WorldAddCameraOptions, WorldAddSceneOptions, WorldAddTimelineOptions, WorldDistanceOptions, WorldGenerateOptions, WorldTimeOptions } from '../../../options';
-import { isWorldAddCameraOptions, isWorldAddSceneOptions, isWorldAddTimelineOptions, isWorldDistanceOptions, isWorldGenerateOptions, isWorldTimeOptions } from '../../../options';
+import type { WorldAddCameraOptions, WorldAddSceneOptions, WorldAddTimelineOptions, WorldGenerateOptions, WorldTimeOptions } from '../../../options';
+import { isWorldAddCameraOptions, isWorldAddSceneOptions, isWorldAddTimelineOptions, isWorldGenerateOptions, isWorldTimeOptions } from '../../../options';
 
 /**
  * The abstract osbClient `World` base client.
@@ -176,7 +174,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
      *
      * @param camera The camera to add.
      *
@@ -184,7 +182,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      */
     async addCamera(camera: SceneCameraValue): Promise<WorldRuntime>;
     /**
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
      *
      * @param options Wire request for `World.addCamera` with its payload fields.
      *
@@ -192,7 +190,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
      */
     async addCamera(options: WorldAddCameraOptions): Promise<WorldRuntime>;
     /**
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
      *
      * @param options Wire request for `World.addCamera` with its payload fields.
      *
@@ -284,41 +282,6 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
     }
 
     /**
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     *
-     * @param distance The distance in world units.
-     *
-     * @returns The world-space DOF sample
-     */
-    async dofAt(distance: number): Promise<WorldDofResult>;
-    /**
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     *
-     * @param options A world distance query (LOD/DOF).
-     *
-     * @returns The world-space DOF sample
-     */
-    async dofAt(options: WorldDistanceOptions): Promise<WorldDofResult>;
-    /**
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     *
-     * @param options A world distance query (LOD/DOF).
-     *
-     * @returns The world-space DOF sample
-     */
-    async dofAt(...args: unknown[]): Promise<WorldDofResult> {
-        const options: WorldDistanceOptions =
-            args.length === 1 && isWorldDistanceOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ distance: args[0] } as WorldDistanceOptions)
-            : (() => {
-                  throw new TypeError(`dofAt: unsupported arguments`);
-              })();
-        return new WorldAPI(this.configuration).dofAt({ ...options, world: this.value } as Parameters<WorldAPI['dofAt']>[0]);
-    }
-
-    /**
      * Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
      *
      * @returns The baked storyboard model
@@ -362,42 +325,7 @@ export abstract class World extends StoryboardObjectGeneratorBase implements Dis
     }
 
     /**
-     * Select the world-space LOD level for a distance in world units.
-     *
-     * @param distance The distance in world units.
-     *
-     * @returns The selected LOD level and detail scale
-     */
-    async lodAt(distance: number): Promise<LodSampleResult>;
-    /**
-     * Select the world-space LOD level for a distance in world units.
-     *
-     * @param options A world distance query (LOD/DOF).
-     *
-     * @returns The selected LOD level and detail scale
-     */
-    async lodAt(options: WorldDistanceOptions): Promise<LodSampleResult>;
-    /**
-     * Select the world-space LOD level for a distance in world units.
-     *
-     * @param options A world distance query (LOD/DOF).
-     *
-     * @returns The selected LOD level and detail scale
-     */
-    async lodAt(...args: unknown[]): Promise<LodSampleResult> {
-        const options: WorldDistanceOptions =
-            args.length === 1 && isWorldDistanceOptions(args[0])
-            ? args[0]
-            : args.length === 1
-            ? ({ distance: args[0] } as WorldDistanceOptions)
-            : (() => {
-                  throw new TypeError(`lodAt: unsupported arguments`);
-              })();
-        return new WorldAPI(this.configuration).lodAt({ ...options, world: this.value } as Parameters<WorldAPI['lodAt']>[0]);
-    }
-
-    /**
-     * Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+     * Resolve the world's initial space scale, size and transform matrices.
      *
      * @returns The resolved world space
      */

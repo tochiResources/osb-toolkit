@@ -29,13 +29,13 @@ _MODEL_FIELD_UNSET: Any = object()
 
 class LodSampleResult(BaseModel):
     """
-    The LOD selected for a world-space distance.
+    The LOD selected for a camera distance.
     """ # noqa: E501
     detail_scale: Union[StrictFloat, StrictInt] = Field(description="The detail scale for the selected level.", alias="detailScale")
     distance: Union[StrictFloat, StrictInt] = Field(description="The queried distance in world units.")
     distance_to_next: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Distance to the next LOD threshold, or `null` at the coarsest level.", alias="distanceToNext")
     level: Annotated[int, Field(strict=True, ge=0)] = Field(description="The zero-based LOD level (0 is full detail).")
-    ratio: Union[StrictFloat, StrictInt] = Field(description="The normalized distance relative to the world size.")
+    ratio: Union[StrictFloat, StrictInt] = Field(description="The normalized distance relative to the camera extent.")
     __properties: ClassVar[List[str]] = ["detailScale", "distance", "distanceToNext", "level", "ratio"]
 
     model_config = ConfigDict(

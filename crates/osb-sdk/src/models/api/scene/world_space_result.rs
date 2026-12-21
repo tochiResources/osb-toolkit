@@ -11,65 +11,35 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// WorldSpaceResult : The resolved world space shared by DOF, LOD and cameras.
+/// WorldSpaceResult : The resolved world space.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct WorldSpaceResult {
-    /// Default depth-of-field focus distance.
-    #[serde(rename = "dofFocus")]
-    pub dof_focus: f64,
-    /// Default depth-of-field maximum blur.
-    #[serde(rename = "dofMaxBlur")]
-    pub dof_max_blur: f64,
-    /// Default depth-of-field range.
-    #[serde(rename = "dofRange")]
-    pub dof_range: f64,
-    /// Resolved far clip plane; always covers every hosted camera's far clip range.
-    #[serde(rename = "farClip")]
-    pub far_clip: f64,
-    /// LOD distance thresholds in world units.
-    #[serde(rename = "lodDistances")]
-    pub lod_distances: Vec<f64>,
-    /// Number of LOD levels (`lodDistances` length plus the closest level).
-    #[serde(rename = "lodLevels")]
-    pub lod_levels: i32,
-    /// Resolved near clip plane; always covers every hosted camera's near clip range.
-    #[serde(rename = "nearClip")]
-    pub near_clip: f64,
+    /// The world space identity matrix.
+    #[serde(rename = "identity")]
+    pub identity: Box<models::Matrix4>,
+    /// The world space scene-to-world transform matrix.
+    #[serde(rename = "matrix")]
+    pub matrix: Box<models::Matrix4>,
     /// The uniform world/scene scale factor.
     #[serde(rename = "scale")]
     pub scale: f64,
-    /// The reference scene extent `[x, y, z]` in scene units.
-    #[serde(rename = "sceneSize")]
-    pub scene_size: Box<models::Vector3>,
     /// The world extent `[x, y, z]` in world units.
     #[serde(rename = "size")]
     pub size: Box<models::Vector3>,
 }
 
 impl WorldSpaceResult {
-    /// The resolved world space shared by DOF, LOD and cameras.
+    /// The resolved world space.
     pub fn new(
-        dof_focus: f64,
-        dof_max_blur: f64,
-        dof_range: f64,
-        far_clip: f64,
-        lod_distances: Vec<f64>,
-        lod_levels: i32,
-        near_clip: f64,
+        identity: models::Matrix4,
+        matrix: models::Matrix4,
         scale: f64,
-        scene_size: models::Vector3,
         size: models::Vector3,
     ) -> WorldSpaceResult {
         WorldSpaceResult {
-            dof_focus,
-            dof_max_blur,
-            dof_range,
-            far_clip,
-            lod_distances,
-            lod_levels,
-            near_clip,
+            identity: Box::new(identity),
+            matrix: Box::new(matrix),
             scale,
-            scene_size: Box::new(scene_size),
             size: Box::new(size),
         }
     }

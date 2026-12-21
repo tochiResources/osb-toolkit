@@ -19,26 +19,14 @@ import (
 // checks if the WorldSpaceResult type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &WorldSpaceResult{}
 
-// WorldSpaceResult The resolved world space shared by DOF, LOD and cameras.
+// WorldSpaceResult The resolved world space.
 type WorldSpaceResult struct {
-	// Default depth-of-field focus distance.
-	DofFocus float64 `json:"dofFocus"`
-	// Default depth-of-field maximum blur.
-	DofMaxBlur float64 `json:"dofMaxBlur"`
-	// Default depth-of-field range.
-	DofRange float64 `json:"dofRange"`
-	// Resolved far clip plane; always covers every hosted camera's far clip range.
-	FarClip float64 `json:"farClip"`
-	// LOD distance thresholds in world units.
-	LodDistances []float64 `json:"lodDistances"`
-	// Number of LOD levels (`lodDistances` length plus the closest level).
-	LodLevels int32 `json:"lodLevels"`
-	// Resolved near clip plane; always covers every hosted camera's near clip range.
-	NearClip float64 `json:"nearClip"`
+	// The world space identity matrix.
+	Identity Matrix4 `json:"identity"`
+	// The world space scene-to-world transform matrix.
+	Matrix Matrix4 `json:"matrix"`
 	// The uniform world/scene scale factor.
 	Scale float64 `json:"scale"`
-	// The reference scene extent `[x, y, z]` in scene units.
-	SceneSize Vector3 `json:"sceneSize"`
 	// The world extent `[x, y, z]` in world units.
 	Size Vector3 `json:"size"`
 }
@@ -49,17 +37,11 @@ type _WorldSpaceResult WorldSpaceResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorldSpaceResult(dofFocus float64, dofMaxBlur float64, dofRange float64, farClip float64, lodDistances []float64, lodLevels int32, nearClip float64, scale float64, sceneSize Vector3, size Vector3) *WorldSpaceResult {
+func NewWorldSpaceResult(identity Matrix4, matrix Matrix4, scale float64, size Vector3) *WorldSpaceResult {
 	this := WorldSpaceResult{}
-	this.DofFocus = dofFocus
-	this.DofMaxBlur = dofMaxBlur
-	this.DofRange = dofRange
-	this.FarClip = farClip
-	this.LodDistances = lodDistances
-	this.LodLevels = lodLevels
-	this.NearClip = nearClip
+	this.Identity = identity
+	this.Matrix = matrix
 	this.Scale = scale
-	this.SceneSize = sceneSize
 	this.Size = size
 	return &this
 }
@@ -72,172 +54,52 @@ func NewWorldSpaceResultWithDefaults() *WorldSpaceResult {
 	return &this
 }
 
-// GetDofFocus returns the DofFocus field value
-func (o *WorldSpaceResult) GetDofFocus() float64 {
+// GetIdentity returns the Identity field value
+func (o *WorldSpaceResult) GetIdentity() Matrix4 {
 	if o == nil {
-		var ret float64
+		var ret Matrix4
 		return ret
 	}
 
-	return o.DofFocus
+	return o.Identity
 }
 
-// GetDofFocusOk returns a tuple with the DofFocus field value
+// GetIdentityOk returns a tuple with the Identity field value
 // and a boolean to check if the value has been set.
-func (o *WorldSpaceResult) GetDofFocusOk() (*float64, bool) {
+func (o *WorldSpaceResult) GetIdentityOk() (*Matrix4, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DofFocus, true
+	return &o.Identity, true
 }
 
-// SetDofFocus sets field value
-func (o *WorldSpaceResult) SetDofFocus(v float64) {
-	o.DofFocus = v
+// SetIdentity sets field value
+func (o *WorldSpaceResult) SetIdentity(v Matrix4) {
+	o.Identity = v
 }
 
-// GetDofMaxBlur returns the DofMaxBlur field value
-func (o *WorldSpaceResult) GetDofMaxBlur() float64 {
+// GetMatrix returns the Matrix field value
+func (o *WorldSpaceResult) GetMatrix() Matrix4 {
 	if o == nil {
-		var ret float64
+		var ret Matrix4
 		return ret
 	}
 
-	return o.DofMaxBlur
+	return o.Matrix
 }
 
-// GetDofMaxBlurOk returns a tuple with the DofMaxBlur field value
+// GetMatrixOk returns a tuple with the Matrix field value
 // and a boolean to check if the value has been set.
-func (o *WorldSpaceResult) GetDofMaxBlurOk() (*float64, bool) {
+func (o *WorldSpaceResult) GetMatrixOk() (*Matrix4, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DofMaxBlur, true
+	return &o.Matrix, true
 }
 
-// SetDofMaxBlur sets field value
-func (o *WorldSpaceResult) SetDofMaxBlur(v float64) {
-	o.DofMaxBlur = v
-}
-
-// GetDofRange returns the DofRange field value
-func (o *WorldSpaceResult) GetDofRange() float64 {
-	if o == nil {
-		var ret float64
-		return ret
-	}
-
-	return o.DofRange
-}
-
-// GetDofRangeOk returns a tuple with the DofRange field value
-// and a boolean to check if the value has been set.
-func (o *WorldSpaceResult) GetDofRangeOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.DofRange, true
-}
-
-// SetDofRange sets field value
-func (o *WorldSpaceResult) SetDofRange(v float64) {
-	o.DofRange = v
-}
-
-// GetFarClip returns the FarClip field value
-func (o *WorldSpaceResult) GetFarClip() float64 {
-	if o == nil {
-		var ret float64
-		return ret
-	}
-
-	return o.FarClip
-}
-
-// GetFarClipOk returns a tuple with the FarClip field value
-// and a boolean to check if the value has been set.
-func (o *WorldSpaceResult) GetFarClipOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.FarClip, true
-}
-
-// SetFarClip sets field value
-func (o *WorldSpaceResult) SetFarClip(v float64) {
-	o.FarClip = v
-}
-
-// GetLodDistances returns the LodDistances field value
-func (o *WorldSpaceResult) GetLodDistances() []float64 {
-	if o == nil {
-		var ret []float64
-		return ret
-	}
-
-	return o.LodDistances
-}
-
-// GetLodDistancesOk returns a tuple with the LodDistances field value
-// and a boolean to check if the value has been set.
-func (o *WorldSpaceResult) GetLodDistancesOk() ([]float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.LodDistances, true
-}
-
-// SetLodDistances sets field value
-func (o *WorldSpaceResult) SetLodDistances(v []float64) {
-	o.LodDistances = v
-}
-
-// GetLodLevels returns the LodLevels field value
-func (o *WorldSpaceResult) GetLodLevels() int32 {
-	if o == nil {
-		var ret int32
-		return ret
-	}
-
-	return o.LodLevels
-}
-
-// GetLodLevelsOk returns a tuple with the LodLevels field value
-// and a boolean to check if the value has been set.
-func (o *WorldSpaceResult) GetLodLevelsOk() (*int32, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.LodLevels, true
-}
-
-// SetLodLevels sets field value
-func (o *WorldSpaceResult) SetLodLevels(v int32) {
-	o.LodLevels = v
-}
-
-// GetNearClip returns the NearClip field value
-func (o *WorldSpaceResult) GetNearClip() float64 {
-	if o == nil {
-		var ret float64
-		return ret
-	}
-
-	return o.NearClip
-}
-
-// GetNearClipOk returns a tuple with the NearClip field value
-// and a boolean to check if the value has been set.
-func (o *WorldSpaceResult) GetNearClipOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.NearClip, true
-}
-
-// SetNearClip sets field value
-func (o *WorldSpaceResult) SetNearClip(v float64) {
-	o.NearClip = v
+// SetMatrix sets field value
+func (o *WorldSpaceResult) SetMatrix(v Matrix4) {
+	o.Matrix = v
 }
 
 // GetScale returns the Scale field value
@@ -262,30 +124,6 @@ func (o *WorldSpaceResult) GetScaleOk() (*float64, bool) {
 // SetScale sets field value
 func (o *WorldSpaceResult) SetScale(v float64) {
 	o.Scale = v
-}
-
-// GetSceneSize returns the SceneSize field value
-func (o *WorldSpaceResult) GetSceneSize() Vector3 {
-	if o == nil {
-		var ret Vector3
-		return ret
-	}
-
-	return o.SceneSize
-}
-
-// GetSceneSizeOk returns a tuple with the SceneSize field value
-// and a boolean to check if the value has been set.
-func (o *WorldSpaceResult) GetSceneSizeOk() (*Vector3, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.SceneSize, true
-}
-
-// SetSceneSize sets field value
-func (o *WorldSpaceResult) SetSceneSize(v Vector3) {
-	o.SceneSize = v
 }
 
 // GetSize returns the Size field value
@@ -322,15 +160,9 @@ func (o WorldSpaceResult) MarshalJSON() ([]byte, error) {
 
 func (o WorldSpaceResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["dofFocus"] = o.DofFocus
-	toSerialize["dofMaxBlur"] = o.DofMaxBlur
-	toSerialize["dofRange"] = o.DofRange
-	toSerialize["farClip"] = o.FarClip
-	toSerialize["lodDistances"] = o.LodDistances
-	toSerialize["lodLevels"] = o.LodLevels
-	toSerialize["nearClip"] = o.NearClip
+	toSerialize["identity"] = o.Identity
+	toSerialize["matrix"] = o.Matrix
 	toSerialize["scale"] = o.Scale
-	toSerialize["sceneSize"] = o.SceneSize
 	toSerialize["size"] = o.Size
 	return toSerialize, nil
 }
@@ -340,15 +172,9 @@ func (o *WorldSpaceResult) UnmarshalJSON(data []byte) (err error) {
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
-		"dofFocus",
-		"dofMaxBlur",
-		"dofRange",
-		"farClip",
-		"lodDistances",
-		"lodLevels",
-		"nearClip",
+		"identity",
+		"matrix",
 		"scale",
-		"sceneSize",
 		"size",
 	}
 

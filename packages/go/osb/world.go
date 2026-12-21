@@ -370,9 +370,9 @@ func (r WorldAPIAddCameraRequest) Execute() (*World, *http.Response, error) {
 }
 
 /*
-AddCamera Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+AddCamera Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
 
-Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return WorldAPIAddCameraRequest
@@ -687,117 +687,6 @@ func (a *WorldService) addTimelineExecute(r WorldAPIAddTimelineRequest) (*World,
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type WorldAPIDofAtRequest struct {
-	ctx                  context.Context
-	ApiService           *WorldService
-	worldDistanceRequest *WorldDistanceRequest
-}
-
-func (r WorldAPIDofAtRequest) WorldDistanceRequest(worldDistanceRequest WorldDistanceRequest) WorldAPIDofAtRequest {
-	r.worldDistanceRequest = &worldDistanceRequest
-	return r
-}
-
-func (r WorldAPIDofAtRequest) Execute() (*WorldDofResult, *http.Response, error) {
-	return r.ApiService.dofAtExecute(r)
-}
-
-/*
-DofAt Sample world-space depth-of-field opacity and blur for a camera distance.
-
-Sample world-space depth-of-field opacity and blur for a camera distance.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return WorldAPIDofAtRequest
-*/
-func (a *WorldService) DofAt(ctx context.Context) WorldAPIDofAtRequest {
-	return WorldAPIDofAtRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return WorldDofResult
-func (a *WorldService) dofAtExecute(r WorldAPIDofAtRequest) (*WorldDofResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *WorldDofResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorldService.DofAt")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/bridge/World.dofAt"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.worldDistanceRequest == nil {
-		return localVarReturnValue, nil, reportError("worldDistanceRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.worldDistanceRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type WorldAPIGenerateRequest struct {
 	ctx                  context.Context
 	ApiService           *WorldService
@@ -909,117 +798,6 @@ func (a *WorldService) generateExecute(r WorldAPIGenerateRequest) (*Storyboard, 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type WorldAPILodAtRequest struct {
-	ctx                  context.Context
-	ApiService           *WorldService
-	worldDistanceRequest *WorldDistanceRequest
-}
-
-func (r WorldAPILodAtRequest) WorldDistanceRequest(worldDistanceRequest WorldDistanceRequest) WorldAPILodAtRequest {
-	r.worldDistanceRequest = &worldDistanceRequest
-	return r
-}
-
-func (r WorldAPILodAtRequest) Execute() (*LodSampleResult, *http.Response, error) {
-	return r.ApiService.lodAtExecute(r)
-}
-
-/*
-LodAt Select the world-space LOD level for a distance in world units.
-
-Select the world-space LOD level for a distance in world units.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return WorldAPILodAtRequest
-*/
-func (a *WorldService) LodAt(ctx context.Context) WorldAPILodAtRequest {
-	return WorldAPILodAtRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return LodSampleResult
-func (a *WorldService) lodAtExecute(r WorldAPILodAtRequest) (*LodSampleResult, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *LodSampleResult
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorldService.LodAt")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/bridge/World.lodAt"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.worldDistanceRequest == nil {
-		return localVarReturnValue, nil, reportError("worldDistanceRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.worldDistanceRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type WorldAPISpaceRequest struct {
 	ctx          context.Context
 	ApiService   *WorldService
@@ -1036,9 +814,9 @@ func (r WorldAPISpaceRequest) Execute() (*WorldSpaceResult, *http.Response, erro
 }
 
 /*
-Space Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+Space Resolve the world's initial space scale, size and transform matrices.
 
-Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+Resolve the world's initial space scale, size and transform matrices.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return WorldAPISpaceRequest

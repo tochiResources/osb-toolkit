@@ -781,7 +781,6 @@ inline std::string request_json(const WorldAddCameraOptions& value);
 inline std::string request_json(const WorldAddSceneOptions& value);
 inline std::string request_json(const WorldAddTimelineOptions& value);
 inline std::string request_json(const WorldCreateOptions& value);
-inline std::string request_json(const WorldDistanceOptions& value);
 inline std::string request_json(const WorldGenerateOptions& value);
 inline std::string request_json(const WorldTimeOptions& value);
 inline std::string request_json(const CreateAnimationOptions& value);

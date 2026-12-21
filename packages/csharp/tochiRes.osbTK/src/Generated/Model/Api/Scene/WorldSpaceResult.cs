@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// The resolved world space shared by DOF, LOD and cameras.
+    /// The resolved world space.
     /// </summary>
     [DataContract(Name = "WorldSpaceResult")]
     public partial class WorldSpaceResult : IValidatableObject
@@ -42,37 +42,25 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="WorldSpaceResult" /> class.
         /// </summary>
-        /// <param name="dofFocus">Default depth-of-field focus distance. (required).</param>
-        /// <param name="dofMaxBlur">Default depth-of-field maximum blur. (required).</param>
-        /// <param name="dofRange">Default depth-of-field range. (required).</param>
-        /// <param name="farClip">Resolved far clip plane; always covers every hosted camera&#39;s far clip range. (required).</param>
-        /// <param name="lodDistances">LOD distance thresholds in world units. (required).</param>
-        /// <param name="lodLevels">Number of LOD levels (&#x60;lodDistances&#x60; length plus the closest level). (required).</param>
-        /// <param name="nearClip">Resolved near clip plane; always covers every hosted camera&#39;s near clip range. (required).</param>
+        /// <param name="identity">The world space identity matrix. (required).</param>
+        /// <param name="matrix">The world space scene-to-world transform matrix. (required).</param>
         /// <param name="scale">The uniform world/scene scale factor. (required).</param>
-        /// <param name="sceneSize">The reference scene extent &#x60;[x, y, z]&#x60; in scene units. (required).</param>
         /// <param name="size">The world extent &#x60;[x, y, z]&#x60; in world units. (required).</param>
-        public WorldSpaceResult(double dofFocus = default, double dofMaxBlur = default, double dofRange = default, double farClip = default, List<double> lodDistances = default, int lodLevels = default, double nearClip = default, double scale = default, Vector3 sceneSize = default, Vector3 size = default)
+        public WorldSpaceResult(Matrix4 identity = default, Matrix4 matrix = default, double scale = default, Vector3 size = default)
         {
-            this.DofFocus = dofFocus;
-            this.DofMaxBlur = dofMaxBlur;
-            this.DofRange = dofRange;
-            this.FarClip = farClip;
-            // to ensure "lodDistances" is required (not null)
-            if (lodDistances == null)
+            // to ensure "identity" is required (not null)
+            if (identity == null)
             {
-                throw new ArgumentNullException("lodDistances is a required property for WorldSpaceResult and cannot be null");
+                throw new ArgumentNullException("identity is a required property for WorldSpaceResult and cannot be null");
             }
-            this.LodDistances = lodDistances;
-            this.LodLevels = lodLevels;
-            this.NearClip = nearClip;
+            this.Identity = identity;
+            // to ensure "matrix" is required (not null)
+            if (matrix == null)
+            {
+                throw new ArgumentNullException("matrix is a required property for WorldSpaceResult and cannot be null");
+            }
+            this.Matrix = matrix;
             this.Scale = scale;
-            // to ensure "sceneSize" is required (not null)
-            if (sceneSize == null)
-            {
-                throw new ArgumentNullException("sceneSize is a required property for WorldSpaceResult and cannot be null");
-            }
-            this.SceneSize = sceneSize;
             // to ensure "size" is required (not null)
             if (size == null)
             {
@@ -82,53 +70,18 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// Default depth-of-field focus distance.
+        /// The world space identity matrix.
         /// </summary>
-        /// <value>Default depth-of-field focus distance.</value>
-        [DataMember(Name = "dofFocus", IsRequired = true, EmitDefaultValue = true)]
-        public double DofFocus { get; set; }
+        /// <value>The world space identity matrix.</value>
+        [DataMember(Name = "identity", IsRequired = true, EmitDefaultValue = true)]
+        public Matrix4 Identity { get; set; }
 
         /// <summary>
-        /// Default depth-of-field maximum blur.
+        /// The world space scene-to-world transform matrix.
         /// </summary>
-        /// <value>Default depth-of-field maximum blur.</value>
-        [DataMember(Name = "dofMaxBlur", IsRequired = true, EmitDefaultValue = true)]
-        public double DofMaxBlur { get; set; }
-
-        /// <summary>
-        /// Default depth-of-field range.
-        /// </summary>
-        /// <value>Default depth-of-field range.</value>
-        [DataMember(Name = "dofRange", IsRequired = true, EmitDefaultValue = true)]
-        public double DofRange { get; set; }
-
-        /// <summary>
-        /// Resolved far clip plane; always covers every hosted camera&#39;s far clip range.
-        /// </summary>
-        /// <value>Resolved far clip plane; always covers every hosted camera&#39;s far clip range.</value>
-        [DataMember(Name = "farClip", IsRequired = true, EmitDefaultValue = true)]
-        public double FarClip { get; set; }
-
-        /// <summary>
-        /// LOD distance thresholds in world units.
-        /// </summary>
-        /// <value>LOD distance thresholds in world units.</value>
-        [DataMember(Name = "lodDistances", IsRequired = true, EmitDefaultValue = true)]
-        public List<double> LodDistances { get; set; }
-
-        /// <summary>
-        /// Number of LOD levels (&#x60;lodDistances&#x60; length plus the closest level).
-        /// </summary>
-        /// <value>Number of LOD levels (&#x60;lodDistances&#x60; length plus the closest level).</value>
-        [DataMember(Name = "lodLevels", IsRequired = true, EmitDefaultValue = true)]
-        public int LodLevels { get; set; }
-
-        /// <summary>
-        /// Resolved near clip plane; always covers every hosted camera&#39;s near clip range.
-        /// </summary>
-        /// <value>Resolved near clip plane; always covers every hosted camera&#39;s near clip range.</value>
-        [DataMember(Name = "nearClip", IsRequired = true, EmitDefaultValue = true)]
-        public double NearClip { get; set; }
+        /// <value>The world space scene-to-world transform matrix.</value>
+        [DataMember(Name = "matrix", IsRequired = true, EmitDefaultValue = true)]
+        public Matrix4 Matrix { get; set; }
 
         /// <summary>
         /// The uniform world/scene scale factor.
@@ -136,13 +89,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The uniform world/scene scale factor.</value>
         [DataMember(Name = "scale", IsRequired = true, EmitDefaultValue = true)]
         public double Scale { get; set; }
-
-        /// <summary>
-        /// The reference scene extent &#x60;[x, y, z]&#x60; in scene units.
-        /// </summary>
-        /// <value>The reference scene extent &#x60;[x, y, z]&#x60; in scene units.</value>
-        [DataMember(Name = "sceneSize", IsRequired = true, EmitDefaultValue = true)]
-        public Vector3 SceneSize { get; set; }
 
         /// <summary>
         /// The world extent &#x60;[x, y, z]&#x60; in world units.
@@ -159,15 +105,9 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class WorldSpaceResult {\n");
-            sb.Append("  DofFocus: ").Append(DofFocus).Append("\n");
-            sb.Append("  DofMaxBlur: ").Append(DofMaxBlur).Append("\n");
-            sb.Append("  DofRange: ").Append(DofRange).Append("\n");
-            sb.Append("  FarClip: ").Append(FarClip).Append("\n");
-            sb.Append("  LodDistances: ").Append(LodDistances).Append("\n");
-            sb.Append("  LodLevels: ").Append(LodLevels).Append("\n");
-            sb.Append("  NearClip: ").Append(NearClip).Append("\n");
+            sb.Append("  Identity: ").Append(Identity).Append("\n");
+            sb.Append("  Matrix: ").Append(Matrix).Append("\n");
             sb.Append("  Scale: ").Append(Scale).Append("\n");
-            sb.Append("  SceneSize: ").Append(SceneSize).Append("\n");
             sb.Append("  Size: ").Append(Size).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -189,12 +129,6 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
-            // LodLevels (int) minimum
-            if (this.LodLevels < (int)0)
-            {
-                yield return new ValidationResult("Invalid value for LodLevels, must be a value greater than or equal to 0.", new [] { "LodLevels" });
-            }
-
             yield break;
         }
     }

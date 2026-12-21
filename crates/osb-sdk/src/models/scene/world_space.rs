@@ -14,54 +14,22 @@ use serde::{Deserialize, Serialize};
 /// WorldSpace : Configuration for the world's initial space.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct WorldSpace {
-    /// Default depth-of-field focus distance in world units.
+    /// The world space identity matrix.
     #[serde(
-        rename = "dofFocus",
+        rename = "identity",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub dof_focus: Option<Option<f64>>,
-    /// Default depth-of-field maximum blur radius in pixels.
+    pub identity: Option<Option<Box<models::Matrix4>>>,
+    /// The world space scene-to-world transform matrix.
     #[serde(
-        rename = "dofMaxBlur",
+        rename = "matrix",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub dof_max_blur: Option<Option<f64>>,
-    /// Default depth-of-field sharp-band half-width in world units.
-    #[serde(
-        rename = "dofRange",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub dof_range: Option<Option<f64>>,
-    /// Default camera far clip plane in world units. A resolved world space always covers every hosted camera's far clip range, so it is never narrower than a camera's far clip.
-    #[serde(
-        rename = "farClip",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub far_clip: Option<Option<f64>>,
-    /// Explicit LOD distance thresholds in world units (ascending).
-    #[serde(
-        rename = "lodDistances",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub lod_distances: Option<Option<Vec<f64>>>,
-    /// Default camera near clip plane in world units. A resolved world space always covers every hosted camera's near clip range, so it is never narrower than a camera's near clip.
-    #[serde(
-        rename = "nearClip",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub near_clip: Option<Option<f64>>,
+    pub matrix: Option<Option<Box<models::Matrix4>>>,
     /// The uniform world/scene scale factor (default `20`; clamped to `10..=50`).
     #[serde(
         rename = "scale",
@@ -84,12 +52,8 @@ impl WorldSpace {
     /// Configuration for the world's initial space.
     pub fn new() -> WorldSpace {
         WorldSpace {
-            dof_focus: None,
-            dof_max_blur: None,
-            dof_range: None,
-            far_clip: None,
-            lod_distances: None,
-            near_clip: None,
+            identity: None,
+            matrix: None,
             scale: None,
             size: None,
         }

@@ -14,7 +14,7 @@
 
 import { mapValues } from '../../../runtime';
 /**
- * The LOD selected for a world-space distance.
+ * The LOD selected for a camera distance.
  * @export
  * @interface LodSampleResult
  */
@@ -36,7 +36,7 @@ export interface LodSampleResult {
      */
     level: number;
     /**
-     * The normalized distance relative to the world size.
+     * The normalized distance relative to the camera extent.
      */
     ratio: number;
 }

@@ -4246,18 +4246,10 @@ struct SceneCameraValue {
 
 /// Configuration for the world's initial space.
 struct WorldSpace {
-    /// Default depth-of-field focus distance in world units.
-    std::optional<double> dof_focus;
-    /// Default depth-of-field maximum blur radius in pixels.
-    std::optional<double> dof_max_blur;
-    /// Default depth-of-field sharp-band half-width in world units.
-    std::optional<double> dof_range;
-    /// Default camera far clip plane in world units. A resolved world space always covers every hosted camera's far clip range, so it is never narrower than a camera's far clip.
-    std::optional<double> far_clip;
-    /// Explicit LOD distance thresholds in world units (ascending).
-    std::optional<std::vector<double>> lod_distances;
-    /// Default camera near clip plane in world units. A resolved world space always covers every hosted camera's near clip range, so it is never narrower than a camera's near clip.
-    std::optional<double> near_clip;
+    /// The world space identity matrix.
+    std::optional<Matrix4> identity;
+    /// The world space scene-to-world transform matrix.
+    std::optional<Matrix4> matrix;
     /// The uniform world/scene scale factor (default `20`; clamped to `10..=50`).
     std::optional<double> scale;
     /// An explicit world extent `[x, y, z]`; overrides `scale` when present and has no upper bound (the derived default scale is the only clamped value).

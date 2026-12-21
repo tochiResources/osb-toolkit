@@ -20,6 +20,13 @@ import {
     Vector3ToJSON,
     Vector3ToJSONTyped,
 } from '../core/Vector3';
+import type { Matrix4 } from '../core/Matrix4';
+import {
+    Matrix4FromJSON,
+    Matrix4FromJSONTyped,
+    Matrix4ToJSON,
+    Matrix4ToJSONTyped,
+} from '../core/Matrix4';
 
 /**
  * Configuration for the world's initial space.
@@ -28,33 +35,13 @@ import {
  */
 export interface WorldSpace {
     /**
-     * Default depth-of-field focus distance in world units.
+     * The world space identity matrix.
      */
-    dofFocus?: number | null;
+    identity?: Matrix4 | null;
     /**
-     * Default depth-of-field maximum blur radius in pixels.
+     * The world space scene-to-world transform matrix.
      */
-    dofMaxBlur?: number | null;
-    /**
-     * Default depth-of-field sharp-band half-width in world units.
-     */
-    dofRange?: number | null;
-    /**
-     * Default camera far clip plane in world units. A resolved world space always
-     * covers every hosted camera's far clip range, so it is never narrower than a
-     * camera's far clip.
-     */
-    farClip?: number | null;
-    /**
-     * Explicit LOD distance thresholds in world units (ascending).
-     */
-    lodDistances?: Array<number> | null;
-    /**
-     * Default camera near clip plane in world units. A resolved world space always
-     * covers every hosted camera's near clip range, so it is never narrower than a
-     * camera's near clip.
-     */
-    nearClip?: number | null;
+    matrix?: Matrix4 | null;
     /**
      * The uniform world/scene scale factor (default `20`; clamped to `10..=50`).
      */
@@ -89,12 +76,8 @@ export function WorldSpaceFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     }
     return {
         
-        'dofFocus': json['dofFocus'] === undefined ? undefined : json['dofFocus'] === null ? null : json['dofFocus'],
-        'dofMaxBlur': json['dofMaxBlur'] === undefined ? undefined : json['dofMaxBlur'] === null ? null : json['dofMaxBlur'],
-        'dofRange': json['dofRange'] === undefined ? undefined : json['dofRange'] === null ? null : json['dofRange'],
-        'farClip': json['farClip'] === undefined ? undefined : json['farClip'] === null ? null : json['farClip'],
-        'lodDistances': json['lodDistances'] === undefined ? undefined : json['lodDistances'] === null ? null : json['lodDistances'],
-        'nearClip': json['nearClip'] === undefined ? undefined : json['nearClip'] === null ? null : json['nearClip'],
+        'identity': json['identity'] === undefined ? undefined : json['identity'] === null ? null : Matrix4FromJSON(json['identity']),
+        'matrix': json['matrix'] === undefined ? undefined : json['matrix'] === null ? null : Matrix4FromJSON(json['matrix']),
         'scale': json['scale'] === undefined ? undefined : json['scale'] === null ? null : json['scale'],
         'size': json['size'] === undefined ? undefined : json['size'] === null ? null : Vector3FromJSON(json['size']),
     };
@@ -117,12 +100,8 @@ export function WorldSpaceToJSONTyped(value?: WorldSpace | null, ignoreDiscrimin
 
     return {
         
-        'dofFocus': value['dofFocus'],
-        'dofMaxBlur': value['dofMaxBlur'],
-        'dofRange': value['dofRange'],
-        'farClip': value['farClip'],
-        'lodDistances': value['lodDistances'],
-        'nearClip': value['nearClip'],
+        'identity': Matrix4ToJSON(value['identity']),
+        'matrix': Matrix4ToJSON(value['matrix']),
         'scale': value['scale'],
         'size': Vector3ToJSON(value['size']),
     };

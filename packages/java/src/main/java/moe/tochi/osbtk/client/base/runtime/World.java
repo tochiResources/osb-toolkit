@@ -7,7 +7,6 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.WorldAPI;
 import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.BakeOptions;
-import moe.tochi.osbtk.model.LodSampleResult;
 import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.SceneCameraValue;
 import moe.tochi.osbtk.model.Storyboard;
@@ -16,8 +15,6 @@ import moe.tochi.osbtk.model.TimelineContext;
 import moe.tochi.osbtk.model.WorldAddCameraRequest;
 import moe.tochi.osbtk.model.WorldAddSceneRequest;
 import moe.tochi.osbtk.model.WorldAddTimelineRequest;
-import moe.tochi.osbtk.model.WorldDistanceRequest;
-import moe.tochi.osbtk.model.WorldDofResult;
 import moe.tochi.osbtk.model.WorldGenerateRequest;
 import moe.tochi.osbtk.model.WorldRequest;
 import moe.tochi.osbtk.model.WorldSpaceResult;
@@ -25,7 +22,6 @@ import moe.tochi.osbtk.model.WorldTimeRequest;
 import moe.tochi.osbtk.client.WorldAddCameraOptions;
 import moe.tochi.osbtk.client.WorldAddSceneOptions;
 import moe.tochi.osbtk.client.WorldAddTimelineOptions;
-import moe.tochi.osbtk.client.WorldDistanceOptions;
 import moe.tochi.osbtk.client.WorldGenerateOptions;
 import moe.tochi.osbtk.client.WorldTimeOptions;
 import java.util.List;
@@ -191,7 +187,7 @@ public abstract class World extends StoryboardObjectGenerator implements AutoClo
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
      *
      * @param camera The camera to add.
      *
@@ -202,7 +198,7 @@ public abstract class World extends StoryboardObjectGenerator implements AutoClo
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
      *
      * @param options Wire request for `World.addCamera` with its payload fields.
      *
@@ -263,30 +259,6 @@ public abstract class World extends StoryboardObjectGenerator implements AutoClo
     }
 
     /**
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     *
-     * @param distance The distance in world units.
-     *
-     * @return The world-space DOF sample
-     */
-    public moe.tochi.osbtk.model.WorldDofResult dofAt(Double distance) throws ApiException {
-        return dofAt(WorldDistanceOptions.builder().distance(distance).build());
-    }
-
-    /**
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     *
-     * @param options A world distance query (LOD/DOF).
-     *
-     * @return The world-space DOF sample
-     */
-    public moe.tochi.osbtk.model.WorldDofResult dofAt(WorldDistanceOptions options) throws ApiException {
-        return api.dofAt(new WorldDistanceRequest()
-            .distance(options.distance)
-            .world(bindValue(moe.tochi.osbtk.model.World.class, this.value)));
-    }
-
-    /**
      * Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
      *
      * @return The baked storyboard model
@@ -320,31 +292,7 @@ public abstract class World extends StoryboardObjectGenerator implements AutoClo
     }
 
     /**
-     * Select the world-space LOD level for a distance in world units.
-     *
-     * @param distance The distance in world units.
-     *
-     * @return The selected LOD level and detail scale
-     */
-    public moe.tochi.osbtk.model.LodSampleResult lodAt(Double distance) throws ApiException {
-        return lodAt(WorldDistanceOptions.builder().distance(distance).build());
-    }
-
-    /**
-     * Select the world-space LOD level for a distance in world units.
-     *
-     * @param options A world distance query (LOD/DOF).
-     *
-     * @return The selected LOD level and detail scale
-     */
-    public moe.tochi.osbtk.model.LodSampleResult lodAt(WorldDistanceOptions options) throws ApiException {
-        return api.lodAt(new WorldDistanceRequest()
-            .distance(options.distance)
-            .world(bindValue(moe.tochi.osbtk.model.World.class, this.value)));
-    }
-
-    /**
-     * Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+     * Resolve the world's initial space scale, size and transform matrices.
      *
      * @return The resolved world space
      */

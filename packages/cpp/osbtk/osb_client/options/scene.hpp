@@ -256,12 +256,6 @@ struct WorldAddTimelineOptions {
     TimelineContextModel timeline = {};
 };
 
-/// A world distance query (LOD/DOF).
-struct WorldDistanceOptions {
-    /// The distance in world units.
-    double distance = 0.0;
-};
-
 /// Wire request for `World.generate` with its payload fields.
 struct WorldGenerateOptions {
     /// The bake options.

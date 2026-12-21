@@ -48,7 +48,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * The LOD selected for a world-space distance.
+ * The LOD selected for a camera distance.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class LodSampleResult {
@@ -178,7 +178,7 @@ public class LodSampleResult {
   }
 
   /**
-   * The normalized distance relative to the world size.
+   * The normalized distance relative to the camera extent.
    * @return ratio
    */
   @javax.annotation.Nonnull

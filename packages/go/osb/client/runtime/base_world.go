@@ -88,7 +88,7 @@ func (c *worldBase) ActiveTimeline(ctx context.Context, options osbClient.WorldT
 	return c.api.ActiveTimeline(ctx).WorldTimeRequest(*body).Execute()
 }
 
-// AddCamera: Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+// AddCamera: Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
 //
 // ctx: The request context.
 // options: Wire request for `World.addCamera` with its payload fields.
@@ -133,17 +133,6 @@ func (c *worldBase) AddTimeline(ctx context.Context, options osbClient.WorldAddT
 	return newRuntimeValueClient(c.session, "World", value).(*World), resp, nil
 }
 
-// DofAt: Sample world-space depth-of-field opacity and blur for a camera distance.
-//
-// ctx: The request context.
-// options: A world distance query (LOD/DOF).
-//
-// returns: The world-space DOF sample
-func (c *worldBase) DofAt(ctx context.Context, options osbClient.WorldDistanceOptions) (*osb.WorldDofResult, *http.Response, error) {
-	body := osb.NewWorldDistanceRequest(options.Distance, runtimeBindingValue[osb.World](c.value))
-	return c.api.DofAt(ctx).WorldDistanceRequest(*body).Execute()
-}
-
 // Generate: Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 //
 // ctx: The request context.
@@ -158,18 +147,7 @@ func (c *worldBase) Generate(ctx context.Context, options osbClient.WorldGenerat
 	return c.api.Generate(ctx).WorldGenerateRequest(*body).Execute()
 }
 
-// LodAt: Select the world-space LOD level for a distance in world units.
-//
-// ctx: The request context.
-// options: A world distance query (LOD/DOF).
-//
-// returns: The selected LOD level and detail scale
-func (c *worldBase) LodAt(ctx context.Context, options osbClient.WorldDistanceOptions) (*osb.LodSampleResult, *http.Response, error) {
-	body := osb.NewWorldDistanceRequest(options.Distance, runtimeBindingValue[osb.World](c.value))
-	return c.api.LodAt(ctx).WorldDistanceRequest(*body).Execute()
-}
-
-// Space: Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+// Space: Resolve the world's initial space scale, size and transform matrices.
 //
 // ctx: The request context.
 //

@@ -88,8 +88,6 @@ mod world_add_timeline_request;
 pub use self::world_add_timeline_request::WorldAddTimelineRequest;
 mod world_create_request;
 pub use self::world_create_request::WorldCreateRequest;
-mod world_distance_request;
-pub use self::world_distance_request::WorldDistanceRequest;
 mod world_dof_result;
 pub use self::world_dof_result::WorldDofResult;
 mod world_generate_request;

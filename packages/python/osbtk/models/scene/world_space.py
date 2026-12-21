@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from osbtk.models.core.matrix4 import Matrix4
 from osbtk.models.core.vector3 import Vector3
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,15 +29,11 @@ class WorldSpace(BaseModel):
     """
     Configuration for the world's initial space.
     """ # noqa: E501
-    dof_focus: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Default depth-of-field focus distance in world units.", alias="dofFocus")
-    dof_max_blur: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Default depth-of-field maximum blur radius in pixels.", alias="dofMaxBlur")
-    dof_range: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Default depth-of-field sharp-band half-width in world units.", alias="dofRange")
-    far_clip: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Default camera far clip plane in world units. A resolved world space always covers every hosted camera's far clip range, so it is never narrower than a camera's far clip.", alias="farClip")
-    lod_distances: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="Explicit LOD distance thresholds in world units (ascending).", alias="lodDistances")
-    near_clip: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Default camera near clip plane in world units. A resolved world space always covers every hosted camera's near clip range, so it is never narrower than a camera's near clip.", alias="nearClip")
+    identity: Optional[Matrix4] = Field(default=None, description="The world space identity matrix.")
+    matrix: Optional[Matrix4] = Field(default=None, description="The world space scene-to-world transform matrix.")
     scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The uniform world/scene scale factor (default `20`; clamped to `10..=50`).")
     size: Optional[Vector3] = Field(default=None, description="An explicit world extent `[x, y, z]`; overrides `scale` when present and has no upper bound (the derived default scale is the only clamped value).")
-    __properties: ClassVar[List[str]] = ["dofFocus", "dofMaxBlur", "dofRange", "farClip", "lodDistances", "nearClip", "scale", "size"]
+    __properties: ClassVar[List[str]] = ["identity", "matrix", "scale", "size"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,38 +74,24 @@ class WorldSpace(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of identity
+        if self.identity:
+            _dict['identity'] = self.identity.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of matrix
+        if self.matrix:
+            _dict['matrix'] = self.matrix.to_dict()
         # override the default output from pydantic by calling `to_dict()` of size
         if self.size:
             _dict['size'] = self.size.to_dict()
-        # set to None if dof_focus (nullable) is None
+        # set to None if identity (nullable) is None
         # and model_fields_set contains the field
-        if self.dof_focus is None and "dof_focus" in self.model_fields_set:
-            _dict['dofFocus'] = None
+        if self.identity is None and "identity" in self.model_fields_set:
+            _dict['identity'] = None
 
-        # set to None if dof_max_blur (nullable) is None
+        # set to None if matrix (nullable) is None
         # and model_fields_set contains the field
-        if self.dof_max_blur is None and "dof_max_blur" in self.model_fields_set:
-            _dict['dofMaxBlur'] = None
-
-        # set to None if dof_range (nullable) is None
-        # and model_fields_set contains the field
-        if self.dof_range is None and "dof_range" in self.model_fields_set:
-            _dict['dofRange'] = None
-
-        # set to None if far_clip (nullable) is None
-        # and model_fields_set contains the field
-        if self.far_clip is None and "far_clip" in self.model_fields_set:
-            _dict['farClip'] = None
-
-        # set to None if lod_distances (nullable) is None
-        # and model_fields_set contains the field
-        if self.lod_distances is None and "lod_distances" in self.model_fields_set:
-            _dict['lodDistances'] = None
-
-        # set to None if near_clip (nullable) is None
-        # and model_fields_set contains the field
-        if self.near_clip is None and "near_clip" in self.model_fields_set:
-            _dict['nearClip'] = None
+        if self.matrix is None and "matrix" in self.model_fields_set:
+            _dict['matrix'] = None
 
         # set to None if scale (nullable) is None
         # and model_fields_set contains the field
@@ -132,12 +115,8 @@ class WorldSpace(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "dofFocus": obj.get("dofFocus"),
-            "dofMaxBlur": obj.get("dofMaxBlur"),
-            "dofRange": obj.get("dofRange"),
-            "farClip": obj.get("farClip"),
-            "lodDistances": obj.get("lodDistances"),
-            "nearClip": obj.get("nearClip"),
+            "identity": Matrix4.from_dict(obj["identity"]) if obj.get("identity") is not None else None,
+            "matrix": Matrix4.from_dict(obj["matrix"]) if obj.get("matrix") is not None else None,
             "scale": obj.get("scale"),
             "size": Vector3.from_dict(obj["size"]) if obj.get("size") is not None else None
         })

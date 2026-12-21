@@ -19,7 +19,7 @@ import (
 // checks if the LodSampleResult type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LodSampleResult{}
 
-// LodSampleResult The LOD selected for a world-space distance.
+// LodSampleResult The LOD selected for a camera distance.
 type LodSampleResult struct {
 	// The detail scale for the selected level.
 	DetailScale float64 `json:"detailScale"`
@@ -29,7 +29,7 @@ type LodSampleResult struct {
 	DistanceToNext NullableFloat64 `json:"distanceToNext,omitempty"`
 	// The zero-based LOD level (0 is full detail).
 	Level int32 `json:"level"`
-	// The normalized distance relative to the world size.
+	// The normalized distance relative to the camera extent.
 	Ratio float64 `json:"ratio"`
 }
 

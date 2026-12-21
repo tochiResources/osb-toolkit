@@ -90,10 +90,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="worldTimeRequest"></param>
         /// <returns>ApiResponse of ActiveItemResult</returns>
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
         /// </summary>
         /// <remarks>
-        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -101,10 +101,10 @@ namespace tochiRes.osbTK.Api
         World AddCamera(WorldAddCameraRequest worldAddCameraRequest);
 
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
         /// </summary>
         /// <remarks>
-        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -150,26 +150,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="worldAddTimelineRequest"></param>
         /// <returns>ApiResponse of World</returns>
         /// <summary>
-        /// Sample world-space depth-of-field opacity and blur for a camera distance.
-        /// </summary>
-        /// <remarks>
-        /// Sample world-space depth-of-field opacity and blur for a camera distance.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <returns>WorldDofResult</returns>
-        WorldDofResult DofAt(WorldDistanceRequest worldDistanceRequest);
-
-        /// <summary>
-        /// Sample world-space depth-of-field opacity and blur for a camera distance.
-        /// </summary>
-        /// <remarks>
-        /// Sample world-space depth-of-field opacity and blur for a camera distance.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <returns>ApiResponse of WorldDofResult</returns>
-        /// <summary>
         /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </summary>
         /// <remarks>
@@ -190,30 +170,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="worldGenerateRequest"></param>
         /// <returns>ApiResponse of Storyboard</returns>
         /// <summary>
-        /// Select the world-space LOD level for a distance in world units.
+        /// Resolve the world&#39;s initial space scale, size and transform matrices.
         /// </summary>
         /// <remarks>
-        /// Select the world-space LOD level for a distance in world units.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <returns>LodSampleResult</returns>
-        LodSampleResult LodAt(WorldDistanceRequest worldDistanceRequest);
-
-        /// <summary>
-        /// Select the world-space LOD level for a distance in world units.
-        /// </summary>
-        /// <remarks>
-        /// Select the world-space LOD level for a distance in world units.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <returns>ApiResponse of LodSampleResult</returns>
-        /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
-        /// </summary>
-        /// <remarks>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+        /// Resolve the world&#39;s initial space scale, size and transform matrices.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -221,10 +181,10 @@ namespace tochiRes.osbTK.Api
         WorldSpaceResult Space(WorldRequest worldRequest);
 
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+        /// Resolve the world&#39;s initial space scale, size and transform matrices.
         /// </summary>
         /// <remarks>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+        /// Resolve the world&#39;s initial space scale, size and transform matrices.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -325,10 +285,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ActiveItemResult)</returns>
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
         /// </summary>
         /// <remarks>
-        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -337,10 +297,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<World> AddCameraAsync(WorldAddCameraRequest worldAddCameraRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
         /// </summary>
         /// <remarks>
-        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -391,28 +351,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (World)</returns>
         /// <summary>
-        /// Sample world-space depth-of-field opacity and blur for a camera distance.
-        /// </summary>
-        /// <remarks>
-        /// Sample world-space depth-of-field opacity and blur for a camera distance.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of WorldDofResult</returns>
-        System.Threading.Tasks.Task<WorldDofResult> DofAtAsync(WorldDistanceRequest worldDistanceRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Sample world-space depth-of-field opacity and blur for a camera distance.
-        /// </summary>
-        /// <remarks>
-        /// Sample world-space depth-of-field opacity and blur for a camera distance.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (WorldDofResult)</returns>
-        /// <summary>
         /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </summary>
         /// <remarks>
@@ -435,32 +373,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Storyboard)</returns>
         /// <summary>
-        /// Select the world-space LOD level for a distance in world units.
+        /// Resolve the world&#39;s initial space scale, size and transform matrices.
         /// </summary>
         /// <remarks>
-        /// Select the world-space LOD level for a distance in world units.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of LodSampleResult</returns>
-        System.Threading.Tasks.Task<LodSampleResult> LodAtAsync(WorldDistanceRequest worldDistanceRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Select the world-space LOD level for a distance in world units.
-        /// </summary>
-        /// <remarks>
-        /// Select the world-space LOD level for a distance in world units.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (LodSampleResult)</returns>
-        /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
-        /// </summary>
-        /// <remarks>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+        /// Resolve the world&#39;s initial space scale, size and transform matrices.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -469,10 +385,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<WorldSpaceResult> SpaceAsync(WorldRequest worldRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+        /// Resolve the world&#39;s initial space scale, size and transform matrices.
         /// </summary>
         /// <remarks>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+        /// Resolve the world&#39;s initial space scale, size and transform matrices.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -1065,7 +981,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space. Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD. Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -1077,7 +993,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space. Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD. Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -1121,7 +1037,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space. Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD. Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -1134,7 +1050,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space. Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD. Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -1416,123 +1332,6 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Sample world-space depth-of-field opacity and blur for a camera distance. Sample world-space depth-of-field opacity and blur for a camera distance.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <returns>WorldDofResult</returns>
-        public WorldDofResult DofAt(WorldDistanceRequest worldDistanceRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<WorldDofResult> localVarResponse = _DofAtWithHttpInfo(worldDistanceRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Sample world-space depth-of-field opacity and blur for a camera distance. Sample world-space depth-of-field opacity and blur for a camera distance.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <returns>ApiResponse of WorldDofResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<WorldDofResult> _DofAtWithHttpInfo(WorldDistanceRequest worldDistanceRequest)
-        {
-            // verify the required parameter 'worldDistanceRequest' is set
-            if (worldDistanceRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'worldDistanceRequest' when calling WorldAPI->DofAt");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = worldDistanceRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<WorldDofResult>("/bridge/World.dofAt", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("DofAt", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Sample world-space depth-of-field opacity and blur for a camera distance. Sample world-space depth-of-field opacity and blur for a camera distance.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of WorldDofResult</returns>
-        public async System.Threading.Tasks.Task<WorldDofResult> DofAtAsync(WorldDistanceRequest worldDistanceRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<WorldDofResult> localVarResponse = await _DofAtWithHttpInfoAsync(worldDistanceRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Sample world-space depth-of-field opacity and blur for a camera distance. Sample world-space depth-of-field opacity and blur for a camera distance.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (WorldDofResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<WorldDofResult>> _DofAtWithHttpInfoAsync(WorldDistanceRequest worldDistanceRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'worldDistanceRequest' is set
-            if (worldDistanceRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'worldDistanceRequest' when calling WorldAPI->DofAt");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = worldDistanceRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<WorldDofResult>("/bridge/World.dofAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("DofAt", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
         /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model. Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1650,124 +1449,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Select the world-space LOD level for a distance in world units. Select the world-space LOD level for a distance in world units.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <returns>LodSampleResult</returns>
-        public LodSampleResult LodAt(WorldDistanceRequest worldDistanceRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<LodSampleResult> localVarResponse = _LodAtWithHttpInfo(worldDistanceRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Select the world-space LOD level for a distance in world units. Select the world-space LOD level for a distance in world units.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <returns>ApiResponse of LodSampleResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<LodSampleResult> _LodAtWithHttpInfo(WorldDistanceRequest worldDistanceRequest)
-        {
-            // verify the required parameter 'worldDistanceRequest' is set
-            if (worldDistanceRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'worldDistanceRequest' when calling WorldAPI->LodAt");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = worldDistanceRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<LodSampleResult>("/bridge/World.lodAt", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("LodAt", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Select the world-space LOD level for a distance in world units. Select the world-space LOD level for a distance in world units.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of LodSampleResult</returns>
-        public async System.Threading.Tasks.Task<LodSampleResult> LodAtAsync(WorldDistanceRequest worldDistanceRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<LodSampleResult> localVarResponse = await _LodAtWithHttpInfoAsync(worldDistanceRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Select the world-space LOD level for a distance in world units. Select the world-space LOD level for a distance in world units.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="worldDistanceRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (LodSampleResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<LodSampleResult>> _LodAtWithHttpInfoAsync(WorldDistanceRequest worldDistanceRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'worldDistanceRequest' is set
-            if (worldDistanceRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'worldDistanceRequest' when calling WorldAPI->LodAt");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = worldDistanceRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<LodSampleResult>("/bridge/World.lodAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("LodAt", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips. Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+        /// Resolve the world&#39;s initial space scale, size and transform matrices. Resolve the world&#39;s initial space scale, size and transform matrices.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -1779,7 +1461,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips. Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+        /// Resolve the world&#39;s initial space scale, size and transform matrices. Resolve the world&#39;s initial space scale, size and transform matrices.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -1823,7 +1505,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips. Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+        /// Resolve the world&#39;s initial space scale, size and transform matrices. Resolve the world&#39;s initial space scale, size and transform matrices.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -1836,7 +1518,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips. Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+        /// Resolve the world&#39;s initial space scale, size and transform matrices. Resolve the world&#39;s initial space scale, size and transform matrices.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>

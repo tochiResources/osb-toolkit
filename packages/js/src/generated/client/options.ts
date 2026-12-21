@@ -14044,21 +14044,6 @@ export function isWorldCreateOptions(value: unknown): value is WorldCreateOption
 }
 
 /**
- * A world distance query (LOD/DOF).
- */
-export interface WorldDistanceOptions {
-    /**
-     * The distance in world units.
-     */
-    distance: number;
-}
-
-/** Type guard for {@link WorldDistanceOptions}. */
-export function isWorldDistanceOptions(value: unknown): value is WorldDistanceOptions {
-    return typeof value === 'object' && value !== null && ('distance' in value);
-}
-
-/**
  * Wire request for `World.generate` with its payload fields.
  */
 export interface WorldGenerateOptions {

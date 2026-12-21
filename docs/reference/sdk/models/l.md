@@ -387,7 +387,7 @@ A summary of a loaded beatmap.
 
 ## LodSampleResult {#LodSampleResult}
 
-The LOD selected for a world-space distance.
+The LOD selected for a camera distance.
 
 | Name                                                                                                     | Type               | Required | Description                                                          |
 | -------------------------------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------------------------------- |
@@ -395,7 +395,7 @@ The LOD selected for a world-space distance.
 | `distance` (TypeScript, Java, Python, Rust, C++) · `Distance` (C#, Go)                                   | `number`           | yes      | The queried distance in world units.                                 |
 | `distanceToNext` (TypeScript, Java, Python) · `DistanceToNext` (C#, Go) · `distance_to_next` (Rust, C++) | `number` \| `null` |          | Distance to the next LOD threshold, or `null` at the coarsest level. |
 | `level` (TypeScript, Java, Python, Rust, C++) · `Level` (C#, Go)                                         | `integer`          | yes      | The zero-based LOD level (0 is full detail).                         |
-| `ratio` (TypeScript, Java, Python, Rust, C++) · `Ratio` (C#, Go)                                         | `number`           | yes      | The normalized distance relative to the world size.                  |
+| `ratio` (TypeScript, Java, Python, Rust, C++) · `Ratio` (C#, Go)                                         | `number`           | yes      | The normalized distance relative to the camera extent.               |
 
 ## LODSpriteInfo {#LODSpriteInfo}
 

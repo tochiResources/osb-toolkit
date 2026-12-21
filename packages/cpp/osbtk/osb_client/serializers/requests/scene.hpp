@@ -352,19 +352,6 @@ inline std::string request_json(const WorldAddTimelineOptions& value) {
     return body;
 }
 
-inline std::string request_json(const WorldDistanceOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("distance", sdk::detail::number(value.distance));
-    body += "}";
-    return body;
-}
-
 inline std::string request_json(const WorldGenerateOptions& value) {
     std::string body = "{";
     bool first = true;

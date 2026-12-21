@@ -35125,30 +35125,6 @@ public sealed class WorldCreateOptions
 }
 
 /// <summary>
-/// A world distance query (LOD/DOF).
-/// </summary>
-public sealed class WorldDistanceOptions
-{
-    /// <summary>
-    /// The distance in world units.
-    /// </summary>
-    public double Distance { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of WorldDistanceOptions.
-    /// </summary>
-    public WorldDistanceOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of WorldDistanceOptions with positional values.
-    /// </summary>
-    public WorldDistanceOptions(double Distance)
-    {
-        this.Distance = Distance;
-    }
-}
-
-/// <summary>
 /// Wire request for `World.generate` with its payload fields.
 /// </summary>
 public sealed class WorldGenerateOptions

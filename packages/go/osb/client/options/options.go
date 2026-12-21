@@ -8334,17 +8334,6 @@ type WorldCreateOptions struct {
 	ZDepth []osb.Keyframe1
 }
 
-// A world distance query (LOD/DOF).
-type WorldDistanceOptions struct {
-	// The distance in world units.
-	Distance float64
-}
-
-// NewWorldDistanceOptions creates WorldDistanceOptions with its required fields populated.
-func NewWorldDistanceOptions(distance float64) WorldDistanceOptions {
-	return WorldDistanceOptions{Distance: distance}
-}
-
 // Wire request for `World.generate` with its payload fields.
 type WorldGenerateOptions struct {
 	// The bake options.

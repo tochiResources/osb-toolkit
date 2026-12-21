@@ -20,49 +20,32 @@ import {
     Vector3ToJSON,
     Vector3ToJSONTyped,
 } from '../../core/Vector3';
+import type { Matrix4 } from '../../core/Matrix4';
+import {
+    Matrix4FromJSON,
+    Matrix4FromJSONTyped,
+    Matrix4ToJSON,
+    Matrix4ToJSONTyped,
+} from '../../core/Matrix4';
 
 /**
- * The resolved world space shared by DOF, LOD and cameras.
+ * The resolved world space.
  * @export
  * @interface WorldSpaceResult
  */
 export interface WorldSpaceResult {
     /**
-     * Default depth-of-field focus distance.
+     * The world space identity matrix.
      */
-    dofFocus: number;
+    identity: Matrix4;
     /**
-     * Default depth-of-field maximum blur.
+     * The world space scene-to-world transform matrix.
      */
-    dofMaxBlur: number;
-    /**
-     * Default depth-of-field range.
-     */
-    dofRange: number;
-    /**
-     * Resolved far clip plane; always covers every hosted camera's far clip range.
-     */
-    farClip: number;
-    /**
-     * LOD distance thresholds in world units.
-     */
-    lodDistances: Array<number>;
-    /**
-     * Number of LOD levels (`lodDistances` length plus the closest level).
-     */
-    lodLevels: number;
-    /**
-     * Resolved near clip plane; always covers every hosted camera's near clip range.
-     */
-    nearClip: number;
+    matrix: Matrix4;
     /**
      * The uniform world/scene scale factor.
      */
     scale: number;
-    /**
-     * The reference scene extent `[x, y, z]` in scene units.
-     */
-    sceneSize: Vector3;
     /**
      * The world extent `[x, y, z]` in world units.
      */
@@ -73,15 +56,9 @@ export interface WorldSpaceResult {
  * Check if a given object implements the WorldSpaceResult interface.
  */
 export function instanceOfWorldSpaceResult(value: object): value is WorldSpaceResult {
-    if (!('dofFocus' in value) || value['dofFocus'] === undefined) return false;
-    if (!('dofMaxBlur' in value) || value['dofMaxBlur'] === undefined) return false;
-    if (!('dofRange' in value) || value['dofRange'] === undefined) return false;
-    if (!('farClip' in value) || value['farClip'] === undefined) return false;
-    if (!('lodDistances' in value) || value['lodDistances'] === undefined) return false;
-    if (!('lodLevels' in value) || value['lodLevels'] === undefined) return false;
-    if (!('nearClip' in value) || value['nearClip'] === undefined) return false;
+    if (!('identity' in value) || value['identity'] === undefined) return false;
+    if (!('matrix' in value) || value['matrix'] === undefined) return false;
     if (!('scale' in value) || value['scale'] === undefined) return false;
-    if (!('sceneSize' in value) || value['sceneSize'] === undefined) return false;
     if (!('size' in value) || value['size'] === undefined) return false;
     return true;
 }
@@ -102,15 +79,9 @@ export function WorldSpaceResultFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
-        'dofFocus': json['dofFocus'],
-        'dofMaxBlur': json['dofMaxBlur'],
-        'dofRange': json['dofRange'],
-        'farClip': json['farClip'],
-        'lodDistances': json['lodDistances'],
-        'lodLevels': json['lodLevels'],
-        'nearClip': json['nearClip'],
+        'identity': Matrix4FromJSON(json['identity']),
+        'matrix': Matrix4FromJSON(json['matrix']),
         'scale': json['scale'],
-        'sceneSize': Vector3FromJSON(json['sceneSize']),
         'size': Vector3FromJSON(json['size']),
     };
 }
@@ -132,15 +103,9 @@ export function WorldSpaceResultToJSONTyped(value?: WorldSpaceResult | null, ign
 
     return {
         
-        'dofFocus': value['dofFocus'],
-        'dofMaxBlur': value['dofMaxBlur'],
-        'dofRange': value['dofRange'],
-        'farClip': value['farClip'],
-        'lodDistances': value['lodDistances'],
-        'lodLevels': value['lodLevels'],
-        'nearClip': value['nearClip'],
+        'identity': Matrix4ToJSON(value['identity']),
+        'matrix': Matrix4ToJSON(value['matrix']),
         'scale': value['scale'],
-        'sceneSize': Vector3ToJSON(value['sceneSize']),
         'size': Vector3ToJSON(value['size']),
     };
 }

@@ -83,15 +83,6 @@ Wire request for `World.create` / `Generator.createWorld` with its payload field
 | `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go)                   | [TransformTimeline3d](/reference/sdk/models/t#TransformTimeline3d) \| `null` |          | The world node's per-field transform timeline applied to elements in the world.           |
 | `zDepth` (TypeScript, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)          | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root depth-offset keyframes applied to elements in the world.                       |
 
-## WorldDistanceRequest {#WorldDistanceRequest}
-
-A world distance query (LOD/DOF).
-
-| Name                                                                   | Type                                   | Required | Description                  |
-| ---------------------------------------------------------------------- | -------------------------------------- | -------- | ---------------------------- |
-| `distance` (TypeScript, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                               | yes      | The distance in world units. |
-| `world` (TypeScript, Java, Python, Rust, C++) · `World` (C#, Go)       | [World](/reference/sdk/models/w#World) | yes      | The world to inspect.        |
-
 ## WorldDofResult {#WorldDofResult}
 
 A depth-of-field sample at a camera distance.
@@ -122,33 +113,23 @@ A world inspection request.
 
 Configuration for the world's initial space.
 
-| Name                                                                                              | Type                                                 | Required | Description                                                                                                                                                                   |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `dofFocus` (TypeScript, Java, Python) · `DofFocus` (C#, Go) · `dof_focus` (Rust, C++)             | `number` \| `null`                                   |          | Default depth-of-field focus distance in world units.                                                                                                                         |
-| `dofMaxBlur` (TypeScript, Java, Python) · `DofMaxBlur` (C#, Go) · `dof_max_blur` (Rust, C++)      | `number` \| `null`                                   |          | Default depth-of-field maximum blur radius in pixels.                                                                                                                         |
-| `dofRange` (TypeScript, Java, Python) · `DofRange` (C#, Go) · `dof_range` (Rust, C++)             | `number` \| `null`                                   |          | Default depth-of-field sharp-band half-width in world units.                                                                                                                  |
-| `farClip` (TypeScript, Java, Python) · `FarClip` (C#, Go) · `far_clip` (Rust, C++)                | `number` \| `null`                                   |          | Default camera far clip plane in world units. A resolved world space always covers every hosted camera's far clip range, so it is never narrower than a camera's far clip.    |
-| `lodDistances` (TypeScript, Java, Python) · `LodDistances` (C#, Go) · `lod_distances` (Rust, C++) | `number`[] \| `null`                                 |          | Explicit LOD distance thresholds in world units (ascending).                                                                                                                  |
-| `nearClip` (TypeScript, Java, Python) · `NearClip` (C#, Go) · `near_clip` (Rust, C++)             | `number` \| `null`                                   |          | Default camera near clip plane in world units. A resolved world space always covers every hosted camera's near clip range, so it is never narrower than a camera's near clip. |
-| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)                                  | `number` \| `null`                                   |          | The uniform world/scene scale factor (default `20`; clamped to `10..=50`).                                                                                                    |
-| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector3](/reference/sdk/models/v#Vector3) \| `null` |          | An explicit world extent `[x, y, z]`; overrides `scale` when present and has no upper bound (the derived default scale is the only clamped value).                            |
+| Name                                                                   | Type                                                 | Required | Description                                                                                                                                        |
+| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `identity` (TypeScript, Java, Python, Rust, C++) · `Identity` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) \| `null` |          | The world space identity matrix.                                                                                                                   |
+| `matrix` (TypeScript, Java, Python, Rust, C++) · `Matrix` (C#, Go)     | [Matrix4](/reference/sdk/models/m#Matrix4) \| `null` |          | The world space scene-to-world transform matrix.                                                                                                   |
+| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)       | `number` \| `null`                                   |          | The uniform world/scene scale factor (default `20`; clamped to `10..=50`).                                                                         |
+| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)         | [Vector3](/reference/sdk/models/v#Vector3) \| `null` |          | An explicit world extent `[x, y, z]`; overrides `scale` when present and has no upper bound (the derived default scale is the only clamped value). |
 
 ## WorldSpaceResult {#WorldSpaceResult}
 
-The resolved world space shared by DOF, LOD and cameras.
+The resolved world space.
 
-| Name                                                                                              | Type                                       | Required | Description                                                                    |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------------------------------------------ |
-| `dofFocus` (TypeScript, Java, Python) · `DofFocus` (C#, Go) · `dof_focus` (Rust, C++)             | `number`                                   | yes      | Default depth-of-field focus distance.                                         |
-| `dofMaxBlur` (TypeScript, Java, Python) · `DofMaxBlur` (C#, Go) · `dof_max_blur` (Rust, C++)      | `number`                                   | yes      | Default depth-of-field maximum blur.                                           |
-| `dofRange` (TypeScript, Java, Python) · `DofRange` (C#, Go) · `dof_range` (Rust, C++)             | `number`                                   | yes      | Default depth-of-field range.                                                  |
-| `farClip` (TypeScript, Java, Python) · `FarClip` (C#, Go) · `far_clip` (Rust, C++)                | `number`                                   | yes      | Resolved far clip plane; always covers every hosted camera's far clip range.   |
-| `lodDistances` (TypeScript, Java, Python) · `LodDistances` (C#, Go) · `lod_distances` (Rust, C++) | `number`[]                                 | yes      | LOD distance thresholds in world units.                                        |
-| `lodLevels` (TypeScript, Java, Python) · `LodLevels` (C#, Go) · `lod_levels` (Rust, C++)          | `integer`                                  | yes      | Number of LOD levels (`lodDistances` length plus the closest level).           |
-| `nearClip` (TypeScript, Java, Python) · `NearClip` (C#, Go) · `near_clip` (Rust, C++)             | `number`                                   | yes      | Resolved near clip plane; always covers every hosted camera's near clip range. |
-| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)                                  | `number`                                   | yes      | The uniform world/scene scale factor.                                          |
-| `sceneSize` (TypeScript, Java, Python) · `SceneSize` (C#, Go) · `scene_size` (Rust, C++)          | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The reference scene extent `[x, y, z]` in scene units.                         |
-| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The world extent `[x, y, z]` in world units.                                   |
+| Name                                                                   | Type                                       | Required | Description                                      |
+| ---------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------------ |
+| `identity` (TypeScript, Java, Python, Rust, C++) · `Identity` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The world space identity matrix.                 |
+| `matrix` (TypeScript, Java, Python, Rust, C++) · `Matrix` (C#, Go)     | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The world space scene-to-world transform matrix. |
+| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)       | `number`                                   | yes      | The uniform world/scene scale factor.            |
+| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)         | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The world extent `[x, y, z]` in world units.     |
 
 ## WorldTimeRequest {#WorldTimeRequest}
 

@@ -69,16 +69,6 @@ template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextMo
     return WorldBase::add_timeline(positional_options);
 }
 
-inline Json WorldBase::dof_at(const WorldDistanceOptions& options) {
-    return detail::call(*library_, "World.dofAt", detail::merge_json("{\"world\":" + detail::encode_json(value_) + "}", request_json(options)));
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json WorldBase::dof_at(T&& value) {
-    WorldDistanceOptions positional_options;
-    positional_options.distance = std::forward<T>(value);
-    return WorldBase::dof_at(positional_options);
-}
-
 inline Json WorldBase::generate(const WorldGenerateOptions& options) {
     return detail::call(*library_, "World.generate", detail::merge_json("{\"world\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
@@ -87,16 +77,6 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Bak
     WorldGenerateOptions positional_options;
     positional_options.options = std::forward<T>(value);
     return WorldBase::generate(positional_options);
-}
-
-inline Json WorldBase::lod_at(const WorldDistanceOptions& options) {
-    return detail::call(*library_, "World.lodAt", detail::merge_json("{\"world\":" + detail::encode_json(value_) + "}", request_json(options)));
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json WorldBase::lod_at(T&& value) {
-    WorldDistanceOptions positional_options;
-    positional_options.distance = std::forward<T>(value);
-    return WorldBase::lod_at(positional_options);
 }
 
 inline Json WorldBase::space() {

@@ -6375,12 +6375,6 @@ class WorldCreateOptions:
     zDepth: Optional[List[Keyframe1]] = None
 
 @dataclass
-class WorldDistanceOptions:
-    """A world distance query (LOD/DOF)."""
-    # The distance in world units.
-    distance: float
-
-@dataclass
 class WorldGenerateOptions:
     """Wire request for `World.generate` with its payload fields."""
     # The bake options.

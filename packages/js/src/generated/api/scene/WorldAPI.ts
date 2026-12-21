@@ -19,11 +19,6 @@ import {
     ActiveItemResultToJSON,
 } from '../../models/api/timeline/ActiveItemResult';
 import {
-    type LodSampleResult,
-    LodSampleResultFromJSON,
-    LodSampleResultToJSON,
-} from '../../models/api/media/LodSampleResult';
-import {
     type Storyboard,
     StoryboardFromJSON,
     StoryboardToJSON,
@@ -53,16 +48,6 @@ import {
     WorldAddTimelineRequestFromJSON,
     WorldAddTimelineRequestToJSON,
 } from '../../models/api/scene/WorldAddTimelineRequest';
-import {
-    type WorldDistanceRequest,
-    WorldDistanceRequestFromJSON,
-    WorldDistanceRequestToJSON,
-} from '../../models/api/scene/WorldDistanceRequest';
-import {
-    type WorldDofResult,
-    WorldDofResultFromJSON,
-    WorldDofResultToJSON,
-} from '../../models/api/scene/WorldDofResult';
 import {
     type WorldGenerateRequest,
     WorldGenerateRequestFromJSON,
@@ -126,25 +111,11 @@ export interface ApiWorldAPIAddTimelineRequest {
     worldAddTimelineRequest: WorldAddTimelineRequest;
 }
 
-export interface ApiWorldAPIDofAtRequest {
-    /**
-     * 
-     */
-    worldDistanceRequest: WorldDistanceRequest;
-}
-
 export interface ApiWorldAPIGenerateRequest {
     /**
      * 
      */
     worldGenerateRequest: WorldGenerateRequest;
-}
-
-export interface ApiWorldAPILodAtRequest {
-    /**
-     * 
-     */
-    worldDistanceRequest: WorldDistanceRequest;
 }
 
 export interface ApiWorldAPISpaceRequest {
@@ -343,8 +314,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
      */
     protected async _addCameraRaw(requestParameters: ApiWorldAPIAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
         const requestOptions = await this._addCameraRequestOpts(requestParameters);
@@ -354,8 +325,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
      */
     async addCamera(worldAddCameraRequest: WorldAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
         const response = await this._addCameraRaw({ worldAddCameraRequest: worldAddCameraRequest }, initOverrides);
@@ -461,55 +432,6 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for dofAt without sending the request
-     */
-    protected async _dofAtRequestOpts(requestParameters: ApiWorldAPIDofAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldDistanceRequest'] == null) {
-            throw new runtime.RequiredError(
-                'worldDistanceRequest',
-                'Required parameter "worldDistanceRequest" was null or undefined when calling dofAt().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/World.dofAt`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: WorldDistanceRequestToJSON(requestParameters['worldDistanceRequest']),
-        };
-    }
-
-    /**
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     */
-    protected async _dofAtRaw(requestParameters: ApiWorldAPIDofAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WorldDofResult>> {
-        const requestOptions = await this._dofAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldDofResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     */
-    async dofAt(worldDistanceRequest: WorldDistanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorldDofResult> {
-        const response = await this._dofAtRaw({ worldDistanceRequest: worldDistanceRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
      * Creates request options for generate without sending the request
      */
     protected async _generateRequestOpts(requestParameters: ApiWorldAPIGenerateRequest): Promise<runtime.RequestOpts> {
@@ -559,55 +481,6 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for lodAt without sending the request
-     */
-    protected async _lodAtRequestOpts(requestParameters: ApiWorldAPILodAtRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['worldDistanceRequest'] == null) {
-            throw new runtime.RequiredError(
-                'worldDistanceRequest',
-                'Required parameter "worldDistanceRequest" was null or undefined when calling lodAt().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/World.lodAt`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: WorldDistanceRequestToJSON(requestParameters['worldDistanceRequest']),
-        };
-    }
-
-    /**
-     * Select the world-space LOD level for a distance in world units.
-     * Select the world-space LOD level for a distance in world units.
-     */
-    protected async _lodAtRaw(requestParameters: ApiWorldAPILodAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LodSampleResult>> {
-        const requestOptions = await this._lodAtRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LodSampleResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Select the world-space LOD level for a distance in world units.
-     * Select the world-space LOD level for a distance in world units.
-     */
-    async lodAt(worldDistanceRequest: WorldDistanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LodSampleResult> {
-        const response = await this._lodAtRaw({ worldDistanceRequest: worldDistanceRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
      * Creates request options for space without sending the request
      */
     protected async _spaceRequestOpts(requestParameters: ApiWorldAPISpaceRequest): Promise<runtime.RequestOpts> {
@@ -637,8 +510,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Resolve the world\'s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world\'s hosted camera clips.
-     * Resolve the world\'s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world\'s hosted camera clips.
+     * Resolve the world\'s initial space scale, size and transform matrices.
+     * Resolve the world\'s initial space scale, size and transform matrices.
      */
     protected async _spaceRaw(requestParameters: ApiWorldAPISpaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WorldSpaceResult>> {
         const requestOptions = await this._spaceRequestOpts(requestParameters);
@@ -648,8 +521,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Resolve the world\'s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world\'s hosted camera clips.
-     * Resolve the world\'s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world\'s hosted camera clips.
+     * Resolve the world\'s initial space scale, size and transform matrices.
+     * Resolve the world\'s initial space scale, size and transform matrices.
      */
     async space(worldRequest: WorldRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorldSpaceResult> {
         const response = await this._spaceRaw({ worldRequest: worldRequest }, initOverrides);

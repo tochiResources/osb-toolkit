@@ -20,9 +20,8 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+import moe.tochi.osbtk.model.Matrix4;
 import moe.tochi.osbtk.model.Vector3;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -55,35 +54,15 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class WorldSpace {
-  public static final String SERIALIZED_NAME_DOF_FOCUS = "dofFocus";
-  @SerializedName(SERIALIZED_NAME_DOF_FOCUS)
+  public static final String SERIALIZED_NAME_IDENTITY = "identity";
+  @SerializedName(SERIALIZED_NAME_IDENTITY)
   @javax.annotation.Nullable
-  private Double dofFocus;
+  private Matrix4 identity;
 
-  public static final String SERIALIZED_NAME_DOF_MAX_BLUR = "dofMaxBlur";
-  @SerializedName(SERIALIZED_NAME_DOF_MAX_BLUR)
+  public static final String SERIALIZED_NAME_MATRIX = "matrix";
+  @SerializedName(SERIALIZED_NAME_MATRIX)
   @javax.annotation.Nullable
-  private Double dofMaxBlur;
-
-  public static final String SERIALIZED_NAME_DOF_RANGE = "dofRange";
-  @SerializedName(SERIALIZED_NAME_DOF_RANGE)
-  @javax.annotation.Nullable
-  private Double dofRange;
-
-  public static final String SERIALIZED_NAME_FAR_CLIP = "farClip";
-  @SerializedName(SERIALIZED_NAME_FAR_CLIP)
-  @javax.annotation.Nullable
-  private Double farClip;
-
-  public static final String SERIALIZED_NAME_LOD_DISTANCES = "lodDistances";
-  @SerializedName(SERIALIZED_NAME_LOD_DISTANCES)
-  @javax.annotation.Nullable
-  private List<Double> lodDistances;
-
-  public static final String SERIALIZED_NAME_NEAR_CLIP = "nearClip";
-  @SerializedName(SERIALIZED_NAME_NEAR_CLIP)
-  @javax.annotation.Nullable
-  private Double nearClip;
+  private Matrix4 matrix;
 
   public static final String SERIALIZED_NAME_SCALE = "scale";
   @SerializedName(SERIALIZED_NAME_SCALE)
@@ -98,125 +77,41 @@ public class WorldSpace {
   public WorldSpace() {
   }
 
-  public WorldSpace dofFocus(@javax.annotation.Nullable Double dofFocus) {
-    this.dofFocus = dofFocus;
+  public WorldSpace identity(@javax.annotation.Nullable Matrix4 identity) {
+    this.identity = identity;
     return this;
   }
 
   /**
-   * Default depth-of-field focus distance in world units.
-   * @return dofFocus
+   * The world space identity matrix.
+   * @return identity
    */
   @javax.annotation.Nullable
-  public Double getDofFocus() {
-    return dofFocus;
+  public Matrix4 getIdentity() {
+    return identity;
   }
 
-  public void setDofFocus(@javax.annotation.Nullable Double dofFocus) {
-    this.dofFocus = dofFocus;
+  public void setIdentity(@javax.annotation.Nullable Matrix4 identity) {
+    this.identity = identity;
   }
 
 
-  public WorldSpace dofMaxBlur(@javax.annotation.Nullable Double dofMaxBlur) {
-    this.dofMaxBlur = dofMaxBlur;
+  public WorldSpace matrix(@javax.annotation.Nullable Matrix4 matrix) {
+    this.matrix = matrix;
     return this;
   }
 
   /**
-   * Default depth-of-field maximum blur radius in pixels.
-   * @return dofMaxBlur
+   * The world space scene-to-world transform matrix.
+   * @return matrix
    */
   @javax.annotation.Nullable
-  public Double getDofMaxBlur() {
-    return dofMaxBlur;
+  public Matrix4 getMatrix() {
+    return matrix;
   }
 
-  public void setDofMaxBlur(@javax.annotation.Nullable Double dofMaxBlur) {
-    this.dofMaxBlur = dofMaxBlur;
-  }
-
-
-  public WorldSpace dofRange(@javax.annotation.Nullable Double dofRange) {
-    this.dofRange = dofRange;
-    return this;
-  }
-
-  /**
-   * Default depth-of-field sharp-band half-width in world units.
-   * @return dofRange
-   */
-  @javax.annotation.Nullable
-  public Double getDofRange() {
-    return dofRange;
-  }
-
-  public void setDofRange(@javax.annotation.Nullable Double dofRange) {
-    this.dofRange = dofRange;
-  }
-
-
-  public WorldSpace farClip(@javax.annotation.Nullable Double farClip) {
-    this.farClip = farClip;
-    return this;
-  }
-
-  /**
-   * Default camera far clip plane in world units. A resolved world space always covers every hosted camera&#39;s far clip range, so it is never narrower than a camera&#39;s far clip.
-   * @return farClip
-   */
-  @javax.annotation.Nullable
-  public Double getFarClip() {
-    return farClip;
-  }
-
-  public void setFarClip(@javax.annotation.Nullable Double farClip) {
-    this.farClip = farClip;
-  }
-
-
-  public WorldSpace lodDistances(@javax.annotation.Nullable List<Double> lodDistances) {
-    this.lodDistances = lodDistances;
-    return this;
-  }
-
-  public WorldSpace addLodDistancesItem(Double lodDistancesItem) {
-    if (this.lodDistances == null) {
-      this.lodDistances = new ArrayList<>();
-    }
-    this.lodDistances.add(lodDistancesItem);
-    return this;
-  }
-
-  /**
-   * Explicit LOD distance thresholds in world units (ascending).
-   * @return lodDistances
-   */
-  @javax.annotation.Nullable
-  public List<Double> getLodDistances() {
-    return lodDistances;
-  }
-
-  public void setLodDistances(@javax.annotation.Nullable List<Double> lodDistances) {
-    this.lodDistances = lodDistances;
-  }
-
-
-  public WorldSpace nearClip(@javax.annotation.Nullable Double nearClip) {
-    this.nearClip = nearClip;
-    return this;
-  }
-
-  /**
-   * Default camera near clip plane in world units. A resolved world space always covers every hosted camera&#39;s near clip range, so it is never narrower than a camera&#39;s near clip.
-   * @return nearClip
-   */
-  @javax.annotation.Nullable
-  public Double getNearClip() {
-    return nearClip;
-  }
-
-  public void setNearClip(@javax.annotation.Nullable Double nearClip) {
-    this.nearClip = nearClip;
+  public void setMatrix(@javax.annotation.Nullable Matrix4 matrix) {
+    this.matrix = matrix;
   }
 
 
@@ -268,12 +163,8 @@ public class WorldSpace {
       return false;
     }
     WorldSpace worldSpace = (WorldSpace) o;
-    return Objects.equals(this.dofFocus, worldSpace.dofFocus) &&
-        Objects.equals(this.dofMaxBlur, worldSpace.dofMaxBlur) &&
-        Objects.equals(this.dofRange, worldSpace.dofRange) &&
-        Objects.equals(this.farClip, worldSpace.farClip) &&
-        Objects.equals(this.lodDistances, worldSpace.lodDistances) &&
-        Objects.equals(this.nearClip, worldSpace.nearClip) &&
+    return Objects.equals(this.identity, worldSpace.identity) &&
+        Objects.equals(this.matrix, worldSpace.matrix) &&
         Objects.equals(this.scale, worldSpace.scale) &&
         Objects.equals(this.size, worldSpace.size);
   }
@@ -284,7 +175,7 @@ public class WorldSpace {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dofFocus, dofMaxBlur, dofRange, farClip, lodDistances, nearClip, scale, size);
+    return Objects.hash(identity, matrix, scale, size);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -298,12 +189,8 @@ public class WorldSpace {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class WorldSpace {\n");
-    sb.append("    dofFocus: ").append(toIndentedString(dofFocus)).append("\n");
-    sb.append("    dofMaxBlur: ").append(toIndentedString(dofMaxBlur)).append("\n");
-    sb.append("    dofRange: ").append(toIndentedString(dofRange)).append("\n");
-    sb.append("    farClip: ").append(toIndentedString(farClip)).append("\n");
-    sb.append("    lodDistances: ").append(toIndentedString(lodDistances)).append("\n");
-    sb.append("    nearClip: ").append(toIndentedString(nearClip)).append("\n");
+    sb.append("    identity: ").append(toIndentedString(identity)).append("\n");
+    sb.append("    matrix: ").append(toIndentedString(matrix)).append("\n");
     sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
     sb.append("    size: ").append(toIndentedString(size)).append("\n");
     sb.append("}");
@@ -324,7 +211,7 @@ public class WorldSpace {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("dofFocus", "dofMaxBlur", "dofRange", "farClip", "lodDistances", "nearClip", "scale", "size"));
+    openapiFields = new HashSet<String>(Arrays.asList("identity", "matrix", "scale", "size"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -351,9 +238,13 @@ public class WorldSpace {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // ensure the optional json data is an array if present
-      if (jsonObj.get("lodDistances") != null && !jsonObj.get("lodDistances").isJsonNull() && !jsonObj.get("lodDistances").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `lodDistances` to be an array in the JSON string but got `%s`", jsonObj.get("lodDistances").toString()));
+      // validate the optional field `identity`
+      if (jsonObj.get("identity") != null && !jsonObj.get("identity").isJsonNull()) {
+        Matrix4.validateJsonElement(jsonObj.get("identity"));
+      }
+      // validate the optional field `matrix`
+      if (jsonObj.get("matrix") != null && !jsonObj.get("matrix").isJsonNull()) {
+        Matrix4.validateJsonElement(jsonObj.get("matrix"));
       }
       // validate the optional field `size`
       if (jsonObj.get("size") != null && !jsonObj.get("size").isJsonNull()) {

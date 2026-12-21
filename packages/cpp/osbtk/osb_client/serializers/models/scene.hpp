@@ -204,12 +204,8 @@ inline std::string json(const WorldSpace& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    if (value.dof_focus) add("dofFocus", sdk::detail::number(*value.dof_focus));
-    if (value.dof_max_blur) add("dofMaxBlur", sdk::detail::number(*value.dof_max_blur));
-    if (value.dof_range) add("dofRange", sdk::detail::number(*value.dof_range));
-    if (value.far_clip) add("farClip", sdk::detail::number(*value.far_clip));
-    if (value.lod_distances) add("lodDistances", json(*value.lod_distances));
-    if (value.near_clip) add("nearClip", sdk::detail::number(*value.near_clip));
+    if (value.identity) add("identity", json(*value.identity));
+    if (value.matrix) add("matrix", json(*value.matrix));
     if (value.scale) add("scale", sdk::detail::number(*value.scale));
     if (value.size) add("size", json(*value.size));
     body += "}";

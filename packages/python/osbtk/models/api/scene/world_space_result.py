@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
-from typing_extensions import Annotated
+from osbtk.models.core.matrix4 import Matrix4
 from osbtk.models.core.vector3 import Vector3
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,19 +30,13 @@ _MODEL_FIELD_UNSET: Any = object()
 
 class WorldSpaceResult(BaseModel):
     """
-    The resolved world space shared by DOF, LOD and cameras.
+    The resolved world space.
     """ # noqa: E501
-    dof_focus: Union[StrictFloat, StrictInt] = Field(description="Default depth-of-field focus distance.", alias="dofFocus")
-    dof_max_blur: Union[StrictFloat, StrictInt] = Field(description="Default depth-of-field maximum blur.", alias="dofMaxBlur")
-    dof_range: Union[StrictFloat, StrictInt] = Field(description="Default depth-of-field range.", alias="dofRange")
-    far_clip: Union[StrictFloat, StrictInt] = Field(description="Resolved far clip plane; always covers every hosted camera's far clip range.", alias="farClip")
-    lod_distances: List[Union[StrictFloat, StrictInt]] = Field(description="LOD distance thresholds in world units.", alias="lodDistances")
-    lod_levels: Annotated[int, Field(strict=True, ge=0)] = Field(description="Number of LOD levels (`lodDistances` length plus the closest level).", alias="lodLevels")
-    near_clip: Union[StrictFloat, StrictInt] = Field(description="Resolved near clip plane; always covers every hosted camera's near clip range.", alias="nearClip")
+    identity: Matrix4 = Field(description="The world space identity matrix.")
+    matrix: Matrix4 = Field(description="The world space scene-to-world transform matrix.")
     scale: Union[StrictFloat, StrictInt] = Field(description="The uniform world/scene scale factor.")
-    scene_size: Vector3 = Field(description="The reference scene extent `[x, y, z]` in scene units.", alias="sceneSize")
     size: Vector3 = Field(description="The world extent `[x, y, z]` in world units.")
-    __properties: ClassVar[List[str]] = ["dofFocus", "dofMaxBlur", "dofRange", "farClip", "lodDistances", "lodLevels", "nearClip", "scale", "sceneSize", "size"]
+    __properties: ClassVar[List[str]] = ["identity", "matrix", "scale", "size"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -54,37 +48,19 @@ class WorldSpaceResult(BaseModel):
 
     def __init__(
         self,
-        dof_focus: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        dof_max_blur: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        dof_range: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        far_clip: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        lod_distances: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
-        lod_levels: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        near_clip: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        identity: Matrix4 = _MODEL_FIELD_UNSET,
+        matrix: Matrix4 = _MODEL_FIELD_UNSET,
         scale: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        scene_size: Vector3 = _MODEL_FIELD_UNSET,
         size: Vector3 = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
-        if dof_focus is not _MODEL_FIELD_UNSET:
-            data["dof_focus"] = dof_focus
-        if dof_max_blur is not _MODEL_FIELD_UNSET:
-            data["dof_max_blur"] = dof_max_blur
-        if dof_range is not _MODEL_FIELD_UNSET:
-            data["dof_range"] = dof_range
-        if far_clip is not _MODEL_FIELD_UNSET:
-            data["far_clip"] = far_clip
-        if lod_distances is not _MODEL_FIELD_UNSET:
-            data["lod_distances"] = lod_distances
-        if lod_levels is not _MODEL_FIELD_UNSET:
-            data["lod_levels"] = lod_levels
-        if near_clip is not _MODEL_FIELD_UNSET:
-            data["near_clip"] = near_clip
+        if identity is not _MODEL_FIELD_UNSET:
+            data["identity"] = identity
+        if matrix is not _MODEL_FIELD_UNSET:
+            data["matrix"] = matrix
         if scale is not _MODEL_FIELD_UNSET:
             data["scale"] = scale
-        if scene_size is not _MODEL_FIELD_UNSET:
-            data["scene_size"] = scene_size
         if size is not _MODEL_FIELD_UNSET:
             data["size"] = size
         super().__init__(**data)
@@ -120,9 +96,12 @@ class WorldSpaceResult(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of scene_size
-        if self.scene_size:
-            _dict['sceneSize'] = self.scene_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of identity
+        if self.identity:
+            _dict['identity'] = self.identity.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of matrix
+        if self.matrix:
+            _dict['matrix'] = self.matrix.to_dict()
         # override the default output from pydantic by calling `to_dict()` of size
         if self.size:
             _dict['size'] = self.size.to_dict()
@@ -138,15 +117,9 @@ class WorldSpaceResult(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "dofFocus": obj.get("dofFocus"),
-            "dofMaxBlur": obj.get("dofMaxBlur"),
-            "dofRange": obj.get("dofRange"),
-            "farClip": obj.get("farClip"),
-            "lodDistances": obj.get("lodDistances"),
-            "lodLevels": obj.get("lodLevels"),
-            "nearClip": obj.get("nearClip"),
+            "identity": Matrix4.from_dict(obj["identity"]) if obj.get("identity") is not None else None,
+            "matrix": Matrix4.from_dict(obj["matrix"]) if obj.get("matrix") is not None else None,
             "scale": obj.get("scale"),
-            "sceneSize": Vector3.from_dict(obj["sceneSize"]) if obj.get("sceneSize") is not None else None,
             "size": Vector3.from_dict(obj["size"]) if obj.get("size") is not None else None
         })
         return _obj

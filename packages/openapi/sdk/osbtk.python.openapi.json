@@ -20887,7 +20887,7 @@
         "type": "object"
       },
       "LodSampleResult": {
-        "description": "The LOD selected for a world-space distance.",
+        "description": "The LOD selected for a camera distance.",
         "properties": {
           "detailScale": {
             "description": "The detail scale for the selected level.",
@@ -20913,7 +20913,7 @@
             "type": "integer"
           },
           "ratio": {
-            "description": "The normalized distance relative to the world size.",
+            "description": "The normalized distance relative to the camera extent.",
             "format": "double",
             "type": "number"
           }
@@ -37881,25 +37881,6 @@
         },
         "type": "object"
       },
-      "WorldDistanceRequest": {
-        "description": "A world distance query (LOD/DOF).",
-        "properties": {
-          "distance": {
-            "description": "The distance in world units.",
-            "format": "double",
-            "type": "number"
-          },
-          "world": {
-            "$ref": "#/components/schemas/World",
-            "description": "The world to inspect."
-          }
-        },
-        "required": [
-          "world",
-          "distance"
-        ],
-        "type": "object"
-      },
       "WorldDofResult": {
         "description": "A depth-of-field sample at a camera distance.",
         "properties": {
@@ -37953,56 +37934,29 @@
       "WorldSpace": {
         "description": "Configuration for the world's initial space.",
         "properties": {
-          "dofFocus": {
-            "description": "Default depth-of-field focus distance in world units.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
+          "identity": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Matrix4",
+                "description": "The world space identity matrix."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The world space identity matrix."
           },
-          "dofMaxBlur": {
-            "description": "Default depth-of-field maximum blur radius in pixels.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "dofRange": {
-            "description": "Default depth-of-field sharp-band half-width in world units.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "farClip": {
-            "description": "Default camera far clip plane in world units. A resolved world space always\ncovers every hosted camera's far clip range, so it is never narrower than a\ncamera's far clip.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "lodDistances": {
-            "description": "Explicit LOD distance thresholds in world units (ascending).",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": [
-              "array",
-              "null"
-            ]
-          },
-          "nearClip": {
-            "description": "Default camera near clip plane in world units. A resolved world space always\ncovers every hosted camera's near clip range, so it is never narrower than a\ncamera's near clip.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
+          "matrix": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Matrix4",
+                "description": "The world space scene-to-world transform matrix."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The world space scene-to-world transform matrix."
           },
           "scale": {
             "description": "The uniform world/scene scale factor (default `20`; clamped to `10..=50`).",
@@ -38028,54 +37982,20 @@
         "type": "object"
       },
       "WorldSpaceResult": {
-        "description": "The resolved world space shared by DOF, LOD and cameras.",
+        "description": "The resolved world space.",
         "properties": {
-          "dofFocus": {
-            "description": "Default depth-of-field focus distance.",
-            "format": "double",
-            "type": "number"
+          "identity": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The world space identity matrix."
           },
-          "dofMaxBlur": {
-            "description": "Default depth-of-field maximum blur.",
-            "format": "double",
-            "type": "number"
-          },
-          "dofRange": {
-            "description": "Default depth-of-field range.",
-            "format": "double",
-            "type": "number"
-          },
-          "farClip": {
-            "description": "Resolved far clip plane; always covers every hosted camera's far clip range.",
-            "format": "double",
-            "type": "number"
-          },
-          "lodDistances": {
-            "description": "LOD distance thresholds in world units.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": "array"
-          },
-          "lodLevels": {
-            "description": "Number of LOD levels (`lodDistances` length plus the closest level).",
-            "minimum": 0,
-            "type": "integer"
-          },
-          "nearClip": {
-            "description": "Resolved near clip plane; always covers every hosted camera's near clip range.",
-            "format": "double",
-            "type": "number"
+          "matrix": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The world space scene-to-world transform matrix."
           },
           "scale": {
             "description": "The uniform world/scene scale factor.",
             "format": "double",
             "type": "number"
-          },
-          "sceneSize": {
-            "$ref": "#/components/schemas/Vector3",
-            "description": "The reference scene extent `[x, y, z]` in scene units."
           },
           "size": {
             "$ref": "#/components/schemas/Vector3",
@@ -38083,16 +38003,10 @@
           }
         },
         "required": [
-          "size",
-          "sceneSize",
           "scale",
-          "nearClip",
-          "farClip",
-          "dofFocus",
-          "dofRange",
-          "dofMaxBlur",
-          "lodDistances",
-          "lodLevels"
+          "size",
+          "identity",
+          "matrix"
         ],
         "type": "object"
       },
@@ -68916,7 +68830,7 @@
     },
     "/bridge/World.addCamera": {
       "post": {
-        "description": "Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.",
+        "description": "Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.",
         "operationId": "World.addCamera",
         "requestBody": {
           "content": {
@@ -68944,7 +68858,7 @@
           "World"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.",
+        "summary": "Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.",
         "x-osbtk-sdk-method": {
           "class": "World",
           "method": "add_camera",
@@ -69070,58 +68984,6 @@
         }
       }
     },
-    "/bridge/World.dofAt": {
-      "post": {
-        "description": "Sample world-space depth-of-field opacity and blur for a camera distance.",
-        "operationId": "World.dofAt",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/WorldDistanceRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/WorldDofResult"
-                }
-              }
-            },
-            "description": "The world-space DOF sample"
-          }
-        },
-        "tags": [
-          "World"
-        ],
-        "x-osbtk-runtime": true,
-        "summary": "Sample world-space depth-of-field opacity and blur for a camera distance.",
-        "x-osbtk-sdk-method": {
-          "class": "World",
-          "method": "dof_at",
-          "static": false,
-          "runtime": true,
-          "options": "WorldDistanceOptions",
-          "overloads": [
-            {
-              "parameters": [
-                {
-                  "name": "distance",
-                  "fields": [
-                    "distance"
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      }
-    },
     "/bridge/World.generate": {
       "post": {
         "description": "Bake a world's active scene or world elements through its active camera and world space into a storyboard model.",
@@ -69177,61 +69039,9 @@
         }
       }
     },
-    "/bridge/World.lodAt": {
-      "post": {
-        "description": "Select the world-space LOD level for a distance in world units.",
-        "operationId": "World.lodAt",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/WorldDistanceRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LodSampleResult"
-                }
-              }
-            },
-            "description": "The selected LOD level and detail scale"
-          }
-        },
-        "tags": [
-          "World"
-        ],
-        "x-osbtk-runtime": true,
-        "summary": "Select the world-space LOD level for a distance in world units.",
-        "x-osbtk-sdk-method": {
-          "class": "World",
-          "method": "lod_at",
-          "static": false,
-          "runtime": true,
-          "options": "WorldDistanceOptions",
-          "overloads": [
-            {
-              "parameters": [
-                {
-                  "name": "distance",
-                  "fields": [
-                    "distance"
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      }
-    },
     "/bridge/World.space": {
       "post": {
-        "description": "Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.",
+        "description": "Resolve the world's initial space scale, size and transform matrices.",
         "operationId": "World.space",
         "requestBody": {
           "content": {
@@ -69259,7 +69069,7 @@
           "World"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.",
+        "summary": "Resolve the world's initial space scale, size and transform matrices.",
         "x-osbtk-sdk-method": {
           "class": "World",
           "method": "space",

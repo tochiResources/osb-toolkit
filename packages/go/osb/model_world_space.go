@@ -19,18 +19,10 @@ var _ MappedNullable = &WorldSpace{}
 
 // WorldSpace Configuration for the world's initial space.
 type WorldSpace struct {
-	// Default depth-of-field focus distance in world units.
-	DofFocus NullableFloat64 `json:"dofFocus,omitempty"`
-	// Default depth-of-field maximum blur radius in pixels.
-	DofMaxBlur NullableFloat64 `json:"dofMaxBlur,omitempty"`
-	// Default depth-of-field sharp-band half-width in world units.
-	DofRange NullableFloat64 `json:"dofRange,omitempty"`
-	// Default camera far clip plane in world units. A resolved world space always covers every hosted camera's far clip range, so it is never narrower than a camera's far clip.
-	FarClip NullableFloat64 `json:"farClip,omitempty"`
-	// Explicit LOD distance thresholds in world units (ascending).
-	LodDistances []float64 `json:"lodDistances,omitempty"`
-	// Default camera near clip plane in world units. A resolved world space always covers every hosted camera's near clip range, so it is never narrower than a camera's near clip.
-	NearClip NullableFloat64 `json:"nearClip,omitempty"`
+	// The world space identity matrix.
+	Identity NullableMatrix4 `json:"identity,omitempty"`
+	// The world space scene-to-world transform matrix.
+	Matrix NullableMatrix4 `json:"matrix,omitempty"`
 	// The uniform world/scene scale factor (default `20`; clamped to `10..=50`).
 	Scale NullableFloat64 `json:"scale,omitempty"`
 	// An explicit world extent `[x, y, z]`; overrides `scale` when present and has no upper bound (the derived default scale is the only clamped value).
@@ -54,252 +46,90 @@ func NewWorldSpaceWithDefaults() *WorldSpace {
 	return &this
 }
 
-// GetDofFocus returns the DofFocus field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WorldSpace) GetDofFocus() float64 {
-	if o == nil || IsNil(o.DofFocus.Get()) {
-		var ret float64
+// GetIdentity returns the Identity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldSpace) GetIdentity() Matrix4 {
+	if o == nil || IsNil(o.Identity.Get()) {
+		var ret Matrix4
 		return ret
 	}
-	return *o.DofFocus.Get()
+	return *o.Identity.Get()
 }
 
-// GetDofFocusOk returns a tuple with the DofFocus field value if set, nil otherwise
+// GetIdentityOk returns a tuple with the Identity field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WorldSpace) GetDofFocusOk() (*float64, bool) {
+func (o *WorldSpace) GetIdentityOk() (*Matrix4, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.DofFocus.Get(), o.DofFocus.IsSet()
+	return o.Identity.Get(), o.Identity.IsSet()
 }
 
-// HasDofFocus returns a boolean if a field has been set.
-func (o *WorldSpace) HasDofFocus() bool {
-	if o != nil && o.DofFocus.IsSet() {
+// HasIdentity returns a boolean if a field has been set.
+func (o *WorldSpace) HasIdentity() bool {
+	if o != nil && o.Identity.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDofFocus gets a reference to the given NullableFloat64 and assigns it to the DofFocus field.
-func (o *WorldSpace) SetDofFocus(v float64) {
-	o.DofFocus.Set(&v)
+// SetIdentity gets a reference to the given NullableMatrix4 and assigns it to the Identity field.
+func (o *WorldSpace) SetIdentity(v Matrix4) {
+	o.Identity.Set(&v)
 }
 
-// SetDofFocusNil sets the value for DofFocus to be an explicit nil
-func (o *WorldSpace) SetDofFocusNil() {
-	o.DofFocus.Set(nil)
+// SetIdentityNil sets the value for Identity to be an explicit nil
+func (o *WorldSpace) SetIdentityNil() {
+	o.Identity.Set(nil)
 }
 
-// UnsetDofFocus ensures that no value is present for DofFocus, not even an explicit nil
-func (o *WorldSpace) UnsetDofFocus() {
-	o.DofFocus.Unset()
+// UnsetIdentity ensures that no value is present for Identity, not even an explicit nil
+func (o *WorldSpace) UnsetIdentity() {
+	o.Identity.Unset()
 }
 
-// GetDofMaxBlur returns the DofMaxBlur field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WorldSpace) GetDofMaxBlur() float64 {
-	if o == nil || IsNil(o.DofMaxBlur.Get()) {
-		var ret float64
+// GetMatrix returns the Matrix field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldSpace) GetMatrix() Matrix4 {
+	if o == nil || IsNil(o.Matrix.Get()) {
+		var ret Matrix4
 		return ret
 	}
-	return *o.DofMaxBlur.Get()
+	return *o.Matrix.Get()
 }
 
-// GetDofMaxBlurOk returns a tuple with the DofMaxBlur field value if set, nil otherwise
+// GetMatrixOk returns a tuple with the Matrix field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WorldSpace) GetDofMaxBlurOk() (*float64, bool) {
+func (o *WorldSpace) GetMatrixOk() (*Matrix4, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.DofMaxBlur.Get(), o.DofMaxBlur.IsSet()
+	return o.Matrix.Get(), o.Matrix.IsSet()
 }
 
-// HasDofMaxBlur returns a boolean if a field has been set.
-func (o *WorldSpace) HasDofMaxBlur() bool {
-	if o != nil && o.DofMaxBlur.IsSet() {
+// HasMatrix returns a boolean if a field has been set.
+func (o *WorldSpace) HasMatrix() bool {
+	if o != nil && o.Matrix.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetDofMaxBlur gets a reference to the given NullableFloat64 and assigns it to the DofMaxBlur field.
-func (o *WorldSpace) SetDofMaxBlur(v float64) {
-	o.DofMaxBlur.Set(&v)
+// SetMatrix gets a reference to the given NullableMatrix4 and assigns it to the Matrix field.
+func (o *WorldSpace) SetMatrix(v Matrix4) {
+	o.Matrix.Set(&v)
 }
 
-// SetDofMaxBlurNil sets the value for DofMaxBlur to be an explicit nil
-func (o *WorldSpace) SetDofMaxBlurNil() {
-	o.DofMaxBlur.Set(nil)
+// SetMatrixNil sets the value for Matrix to be an explicit nil
+func (o *WorldSpace) SetMatrixNil() {
+	o.Matrix.Set(nil)
 }
 
-// UnsetDofMaxBlur ensures that no value is present for DofMaxBlur, not even an explicit nil
-func (o *WorldSpace) UnsetDofMaxBlur() {
-	o.DofMaxBlur.Unset()
-}
-
-// GetDofRange returns the DofRange field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WorldSpace) GetDofRange() float64 {
-	if o == nil || IsNil(o.DofRange.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.DofRange.Get()
-}
-
-// GetDofRangeOk returns a tuple with the DofRange field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WorldSpace) GetDofRangeOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.DofRange.Get(), o.DofRange.IsSet()
-}
-
-// HasDofRange returns a boolean if a field has been set.
-func (o *WorldSpace) HasDofRange() bool {
-	if o != nil && o.DofRange.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetDofRange gets a reference to the given NullableFloat64 and assigns it to the DofRange field.
-func (o *WorldSpace) SetDofRange(v float64) {
-	o.DofRange.Set(&v)
-}
-
-// SetDofRangeNil sets the value for DofRange to be an explicit nil
-func (o *WorldSpace) SetDofRangeNil() {
-	o.DofRange.Set(nil)
-}
-
-// UnsetDofRange ensures that no value is present for DofRange, not even an explicit nil
-func (o *WorldSpace) UnsetDofRange() {
-	o.DofRange.Unset()
-}
-
-// GetFarClip returns the FarClip field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WorldSpace) GetFarClip() float64 {
-	if o == nil || IsNil(o.FarClip.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.FarClip.Get()
-}
-
-// GetFarClipOk returns a tuple with the FarClip field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WorldSpace) GetFarClipOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.FarClip.Get(), o.FarClip.IsSet()
-}
-
-// HasFarClip returns a boolean if a field has been set.
-func (o *WorldSpace) HasFarClip() bool {
-	if o != nil && o.FarClip.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetFarClip gets a reference to the given NullableFloat64 and assigns it to the FarClip field.
-func (o *WorldSpace) SetFarClip(v float64) {
-	o.FarClip.Set(&v)
-}
-
-// SetFarClipNil sets the value for FarClip to be an explicit nil
-func (o *WorldSpace) SetFarClipNil() {
-	o.FarClip.Set(nil)
-}
-
-// UnsetFarClip ensures that no value is present for FarClip, not even an explicit nil
-func (o *WorldSpace) UnsetFarClip() {
-	o.FarClip.Unset()
-}
-
-// GetLodDistances returns the LodDistances field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WorldSpace) GetLodDistances() []float64 {
-	if o == nil {
-		var ret []float64
-		return ret
-	}
-	return o.LodDistances
-}
-
-// GetLodDistancesOk returns a tuple with the LodDistances field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WorldSpace) GetLodDistancesOk() ([]float64, bool) {
-	if o == nil || IsNil(o.LodDistances) {
-		return nil, false
-	}
-	return o.LodDistances, true
-}
-
-// HasLodDistances returns a boolean if a field has been set.
-func (o *WorldSpace) HasLodDistances() bool {
-	if o != nil && !IsNil(o.LodDistances) {
-		return true
-	}
-
-	return false
-}
-
-// SetLodDistances gets a reference to the given []float64 and assigns it to the LodDistances field.
-func (o *WorldSpace) SetLodDistances(v []float64) {
-	o.LodDistances = v
-}
-
-// GetNearClip returns the NearClip field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WorldSpace) GetNearClip() float64 {
-	if o == nil || IsNil(o.NearClip.Get()) {
-		var ret float64
-		return ret
-	}
-	return *o.NearClip.Get()
-}
-
-// GetNearClipOk returns a tuple with the NearClip field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WorldSpace) GetNearClipOk() (*float64, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.NearClip.Get(), o.NearClip.IsSet()
-}
-
-// HasNearClip returns a boolean if a field has been set.
-func (o *WorldSpace) HasNearClip() bool {
-	if o != nil && o.NearClip.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetNearClip gets a reference to the given NullableFloat64 and assigns it to the NearClip field.
-func (o *WorldSpace) SetNearClip(v float64) {
-	o.NearClip.Set(&v)
-}
-
-// SetNearClipNil sets the value for NearClip to be an explicit nil
-func (o *WorldSpace) SetNearClipNil() {
-	o.NearClip.Set(nil)
-}
-
-// UnsetNearClip ensures that no value is present for NearClip, not even an explicit nil
-func (o *WorldSpace) UnsetNearClip() {
-	o.NearClip.Unset()
+// UnsetMatrix ensures that no value is present for Matrix, not even an explicit nil
+func (o *WorldSpace) UnsetMatrix() {
+	o.Matrix.Unset()
 }
 
 // GetScale returns the Scale field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -398,23 +228,11 @@ func (o WorldSpace) MarshalJSON() ([]byte, error) {
 
 func (o WorldSpace) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.DofFocus.IsSet() {
-		toSerialize["dofFocus"] = o.DofFocus.Get()
+	if o.Identity.IsSet() {
+		toSerialize["identity"] = o.Identity.Get()
 	}
-	if o.DofMaxBlur.IsSet() {
-		toSerialize["dofMaxBlur"] = o.DofMaxBlur.Get()
-	}
-	if o.DofRange.IsSet() {
-		toSerialize["dofRange"] = o.DofRange.Get()
-	}
-	if o.FarClip.IsSet() {
-		toSerialize["farClip"] = o.FarClip.Get()
-	}
-	if o.LodDistances != nil {
-		toSerialize["lodDistances"] = o.LodDistances
-	}
-	if o.NearClip.IsSet() {
-		toSerialize["nearClip"] = o.NearClip.Get()
+	if o.Matrix.IsSet() {
+		toSerialize["matrix"] = o.Matrix.Get()
 	}
 	if o.Scale.IsSet() {
 		toSerialize["scale"] = o.Scale.Get()

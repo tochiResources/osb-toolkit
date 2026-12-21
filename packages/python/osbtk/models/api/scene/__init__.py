@@ -49,7 +49,6 @@ _EXPORTS = {
     "WorldAddSceneRequest": "world_add_scene_request",
     "WorldAddTimelineRequest": "world_add_timeline_request",
     "WorldCreateRequest": "world_create_request",
-    "WorldDistanceRequest": "world_distance_request",
     "WorldDofResult": "world_dof_result",
     "WorldGenerateRequest": "world_generate_request",
     "WorldRequest": "world_request",

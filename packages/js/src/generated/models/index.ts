@@ -1038,7 +1038,6 @@ export * from './api/scene/WorldAddCameraRequest';
 export * from './api/scene/WorldAddSceneRequest';
 export * from './api/scene/WorldAddTimelineRequest';
 export * from './api/scene/WorldCreateRequest';
-export * from './api/scene/WorldDistanceRequest';
 export * from './api/scene/WorldDofResult';
 export * from './api/scene/WorldGenerateRequest';
 export * from './api/scene/WorldRequest';

@@ -41,10 +41,10 @@ public:
     /// Select the active world timeline: the active-command timeline with the largest index.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Json active_timeline(T&& value);
 
-    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
     World add_camera(const WorldAddCameraOptions& options);
 
-    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
     template <typename T, std::enable_if_t<std::is_constructible_v<SceneCameraValue, T>, int> = 0> World add_camera(T&& value);
 
     /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
@@ -59,25 +59,13 @@ public:
     /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
     template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextModel, T>, int> = 0> World add_timeline(T&& value);
 
-    /// Sample world-space depth-of-field opacity and blur for a camera distance.
-    Json dof_at(const WorldDistanceOptions& options);
-
-    /// Sample world-space depth-of-field opacity and blur for a camera distance.
-    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json dof_at(T&& value);
-
     /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     Json generate(const WorldGenerateOptions& options);
 
     /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BakeOptions>, T>, int> = 0> Json generate(T&& value);
 
-    /// Select the world-space LOD level for a distance in world units.
-    Json lod_at(const WorldDistanceOptions& options);
-
-    /// Select the world-space LOD level for a distance in world units.
-    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json lod_at(T&& value);
-
-    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+    /// Resolve the world's initial space scale, size and transform matrices.
     Json space();
 
     /// Return the keyframed time span across a world's scenes, cameras, timelines and world elements.

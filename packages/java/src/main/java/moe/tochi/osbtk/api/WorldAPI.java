@@ -28,15 +28,12 @@ import java.io.IOException;
 
 
 import moe.tochi.osbtk.model.ActiveItemResult;
-import moe.tochi.osbtk.model.LodSampleResult;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TimeRangeResult;
 import moe.tochi.osbtk.model.World;
 import moe.tochi.osbtk.model.WorldAddCameraRequest;
 import moe.tochi.osbtk.model.WorldAddSceneRequest;
 import moe.tochi.osbtk.model.WorldAddTimelineRequest;
-import moe.tochi.osbtk.model.WorldDistanceRequest;
-import moe.tochi.osbtk.model.WorldDofResult;
 import moe.tochi.osbtk.model.WorldGenerateRequest;
 import moe.tochi.osbtk.model.WorldRequest;
 import moe.tochi.osbtk.model.WorldSpaceResult;
@@ -536,8 +533,8 @@ public class WorldAPI {
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
      * @param worldAddCameraRequest  (required)
      * @return World
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -554,8 +551,8 @@ public class WorldAPI {
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
      * @param worldAddCameraRequest  (required)
      * @return ApiResponse&lt;World&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -573,8 +570,8 @@ public class WorldAPI {
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space. (asynchronously)
-     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD. (asynchronously)
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
      * @param worldAddCameraRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -848,133 +845,6 @@ public class WorldAPI {
         return localVarCall;
     }
     /**
-     * Build call for dofAt
-     * @param worldDistanceRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The world-space DOF sample </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call dofAtCall(@javax.annotation.Nonnull WorldDistanceRequest worldDistanceRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = worldDistanceRequest;
-
-        // create path and map variables
-        String localVarPath = "/bridge/World.dofAt";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {  };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call dofAtValidateBeforeCall(@javax.annotation.Nonnull WorldDistanceRequest worldDistanceRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'worldDistanceRequest' is set
-        if (worldDistanceRequest == null) {
-            throw new ApiException("Missing the required parameter 'worldDistanceRequest' when calling dofAt(Async)");
-        }
-
-        return dofAtCall(worldDistanceRequest, _callback);
-
-    }
-
-    /**
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     * @param worldDistanceRequest  (required)
-     * @return WorldDofResult
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The world-space DOF sample </td><td>  -  </td></tr>
-     </table>
-     */
-    public WorldDofResult dofAt(@javax.annotation.Nonnull WorldDistanceRequest worldDistanceRequest) throws ApiException {
-        ApiResponse<WorldDofResult> localVarResp = _dofAtWithHttpInfo(worldDistanceRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     * @param worldDistanceRequest  (required)
-     * @return ApiResponse&lt;WorldDofResult&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The world-space DOF sample </td><td>  -  </td></tr>
-     </table>
-     */
-    protected ApiResponse<WorldDofResult> _dofAtWithHttpInfo(@javax.annotation.Nonnull WorldDistanceRequest worldDistanceRequest) throws ApiException {
-        okhttp3.Call localVarCall = dofAtValidateBeforeCall(worldDistanceRequest, null);
-        Type localVarReturnType = new TypeToken<WorldDofResult>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Sample world-space depth-of-field opacity and blur for a camera distance. (asynchronously)
-     * Sample world-space depth-of-field opacity and blur for a camera distance.
-     * @param worldDistanceRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The world-space DOF sample </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call dofAtAsync(@javax.annotation.Nonnull WorldDistanceRequest worldDistanceRequest, final ApiCallback<WorldDofResult> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = dofAtValidateBeforeCall(worldDistanceRequest, _callback);
-        Type localVarReturnType = new TypeToken<WorldDofResult>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
      * Build call for generate
      * @param worldGenerateRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -1102,133 +972,6 @@ public class WorldAPI {
         return localVarCall;
     }
     /**
-     * Build call for lodAt
-     * @param worldDistanceRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The selected LOD level and detail scale </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call lodAtCall(@javax.annotation.Nonnull WorldDistanceRequest worldDistanceRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = worldDistanceRequest;
-
-        // create path and map variables
-        String localVarPath = "/bridge/World.lodAt";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {  };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call lodAtValidateBeforeCall(@javax.annotation.Nonnull WorldDistanceRequest worldDistanceRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'worldDistanceRequest' is set
-        if (worldDistanceRequest == null) {
-            throw new ApiException("Missing the required parameter 'worldDistanceRequest' when calling lodAt(Async)");
-        }
-
-        return lodAtCall(worldDistanceRequest, _callback);
-
-    }
-
-    /**
-     * Select the world-space LOD level for a distance in world units.
-     * Select the world-space LOD level for a distance in world units.
-     * @param worldDistanceRequest  (required)
-     * @return LodSampleResult
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The selected LOD level and detail scale </td><td>  -  </td></tr>
-     </table>
-     */
-    public LodSampleResult lodAt(@javax.annotation.Nonnull WorldDistanceRequest worldDistanceRequest) throws ApiException {
-        ApiResponse<LodSampleResult> localVarResp = _lodAtWithHttpInfo(worldDistanceRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * Select the world-space LOD level for a distance in world units.
-     * Select the world-space LOD level for a distance in world units.
-     * @param worldDistanceRequest  (required)
-     * @return ApiResponse&lt;LodSampleResult&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The selected LOD level and detail scale </td><td>  -  </td></tr>
-     </table>
-     */
-    protected ApiResponse<LodSampleResult> _lodAtWithHttpInfo(@javax.annotation.Nonnull WorldDistanceRequest worldDistanceRequest) throws ApiException {
-        okhttp3.Call localVarCall = lodAtValidateBeforeCall(worldDistanceRequest, null);
-        Type localVarReturnType = new TypeToken<LodSampleResult>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Select the world-space LOD level for a distance in world units. (asynchronously)
-     * Select the world-space LOD level for a distance in world units.
-     * @param worldDistanceRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The selected LOD level and detail scale </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call lodAtAsync(@javax.annotation.Nonnull WorldDistanceRequest worldDistanceRequest, final ApiCallback<LodSampleResult> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = lodAtValidateBeforeCall(worldDistanceRequest, _callback);
-        Type localVarReturnType = new TypeToken<LodSampleResult>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
      * Build call for space
      * @param worldRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -1298,8 +1041,8 @@ public class WorldAPI {
     }
 
     /**
-     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
-     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+     * Resolve the world&#39;s initial space scale, size and transform matrices.
+     * Resolve the world&#39;s initial space scale, size and transform matrices.
      * @param worldRequest  (required)
      * @return WorldSpaceResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1316,8 +1059,8 @@ public class WorldAPI {
     }
 
     /**
-     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
-     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+     * Resolve the world&#39;s initial space scale, size and transform matrices.
+     * Resolve the world&#39;s initial space scale, size and transform matrices.
      * @param worldRequest  (required)
      * @return ApiResponse&lt;WorldSpaceResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1335,8 +1078,8 @@ public class WorldAPI {
     }
 
     /**
-     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips. (asynchronously)
-     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+     * Resolve the world&#39;s initial space scale, size and transform matrices. (asynchronously)
+     * Resolve the world&#39;s initial space scale, size and transform matrices.
      * @param worldRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

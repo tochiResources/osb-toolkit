@@ -6,7 +6,6 @@ from osbtk.api.scene.world_api import WorldAPI
 from osbtk.client._base.runtime.storyboard.storyboard_object_generator import StoryboardObjectGenerator as StoryboardObjectGeneratorBase
 from osbtk.models.api.timeline.active_item_result import ActiveItemResult
 from osbtk.models.scene.bake_options import BakeOptions
-from osbtk.models.api.media.lod_sample_result import LodSampleResult
 from osbtk.models.scene.scene import Scene
 from osbtk.models.scene.scene_camera_value import SceneCameraValue
 from osbtk.models.storyboard.storyboard import Storyboard
@@ -16,14 +15,12 @@ from osbtk.models.scene.world import World as WorldModel
 from osbtk.models.api.scene.world_add_camera_request import WorldAddCameraRequest
 from osbtk.models.api.scene.world_add_scene_request import WorldAddSceneRequest
 from osbtk.models.api.scene.world_add_timeline_request import WorldAddTimelineRequest
-from osbtk.models.api.scene.world_distance_request import WorldDistanceRequest
-from osbtk.models.api.scene.world_dof_result import WorldDofResult
 from osbtk.models.api.scene.world_generate_request import WorldGenerateRequest
 from osbtk.models.api.scene.world_request import WorldRequest
 from osbtk.models.api.scene.world_space_result import WorldSpaceResult
 from osbtk.models.api.scene.world_time_request import WorldTimeRequest
 from osbtk.api_client import ApiClient
-from osbtk.client.options import WorldAddCameraOptions, WorldAddSceneOptions, WorldAddTimelineOptions, WorldDistanceOptions, WorldGenerateOptions, WorldTimeOptions, to_kwargs
+from osbtk.client.options import WorldAddCameraOptions, WorldAddSceneOptions, WorldAddTimelineOptions, WorldGenerateOptions, WorldTimeOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -202,7 +199,7 @@ class World(StoryboardObjectGeneratorBase, ABC):
 
     @overload
     def add_camera(self, camera: SceneCameraValue) -> WorldRuntime:
-        """Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        """Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
 
         Args:
             camera: The camera to add.
@@ -214,7 +211,7 @@ class World(StoryboardObjectGeneratorBase, ABC):
 
     @overload
     def add_camera(self, options: WorldAddCameraOptions) -> WorldRuntime:
-        """Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        """Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
 
         Args:
             options: Wire request for `World.addCamera` with its payload fields.
@@ -225,7 +222,7 @@ class World(StoryboardObjectGeneratorBase, ABC):
         ...
 
     def add_camera(self, *args: object, **kwargs: object) -> WorldRuntime:
-        """Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+        """Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
 
         Returns:
             The world with the camera added
@@ -300,39 +297,6 @@ class World(StoryboardObjectGeneratorBase, ABC):
         return self._create_value_client("World", WorldAPI(self._configuration).add_timeline(WorldAddTimelineRequest(**to_kwargs(options), world=self._bind_value(WorldModel, self._value))))
 
     @overload
-    def dof_at(self, distance: float) -> WorldDofResult:
-        """Sample world-space depth-of-field opacity and blur for a camera distance.
-
-        Args:
-            distance: The distance in world units.
-
-        Returns:
-            The world-space DOF sample
-        """
-        ...
-
-    @overload
-    def dof_at(self, options: WorldDistanceOptions) -> WorldDofResult:
-        """Sample world-space depth-of-field opacity and blur for a camera distance.
-
-        Args:
-            options: A world distance query (LOD/DOF).
-
-        Returns:
-            The world-space DOF sample
-        """
-        ...
-
-    def dof_at(self, *args: object, **kwargs: object) -> WorldDofResult:
-        """Sample world-space depth-of-field opacity and blur for a camera distance.
-
-        Returns:
-            The world-space DOF sample
-        """
-        options = args[0] if args and isinstance(args[0], WorldDistanceOptions) else WorldDistanceOptions(*args, **kwargs)
-        return WorldAPI(self._configuration).dof_at(WorldDistanceRequest(**to_kwargs(options), world=self._bind_value(WorldModel, self._value)))
-
-    @overload
     def generate(self) -> Storyboard:
         """Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
@@ -374,41 +338,8 @@ class World(StoryboardObjectGeneratorBase, ABC):
         options = args[0] if args and isinstance(args[0], WorldGenerateOptions) else WorldGenerateOptions(*args, **kwargs)
         return WorldAPI(self._configuration).generate(WorldGenerateRequest(**to_kwargs(options), world=self._bind_value(WorldModel, self._value)))
 
-    @overload
-    def lod_at(self, distance: float) -> LodSampleResult:
-        """Select the world-space LOD level for a distance in world units.
-
-        Args:
-            distance: The distance in world units.
-
-        Returns:
-            The selected LOD level and detail scale
-        """
-        ...
-
-    @overload
-    def lod_at(self, options: WorldDistanceOptions) -> LodSampleResult:
-        """Select the world-space LOD level for a distance in world units.
-
-        Args:
-            options: A world distance query (LOD/DOF).
-
-        Returns:
-            The selected LOD level and detail scale
-        """
-        ...
-
-    def lod_at(self, *args: object, **kwargs: object) -> LodSampleResult:
-        """Select the world-space LOD level for a distance in world units.
-
-        Returns:
-            The selected LOD level and detail scale
-        """
-        options = args[0] if args and isinstance(args[0], WorldDistanceOptions) else WorldDistanceOptions(*args, **kwargs)
-        return WorldAPI(self._configuration).lod_at(WorldDistanceRequest(**to_kwargs(options), world=self._bind_value(WorldModel, self._value)))
-
     def space(self) -> WorldSpaceResult:
-        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+        """Resolve the world's initial space scale, size and transform matrices.
 
         Returns:
             The resolved world space

@@ -93,7 +93,7 @@ public abstract class World : StoryboardObjectGenerator
     public Model.ActiveItemResult ActiveTimeline(WorldTimeOptions options) => (new WorldAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).ActiveTimeline(new Model.WorldTimeRequest(time: options.Time, world: BindModel<Model.World>(this.RawValue)));
 
     /// <summary>
-    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
     /// </summary>
     /// <param name="camera">The camera to add.</param>
     /// <returns>The world with the camera added</returns>
@@ -101,7 +101,7 @@ public abstract class World : StoryboardObjectGenerator
         this.AddCamera(new WorldAddCameraOptions { Camera = camera });
 
     /// <summary>
-    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
     /// </summary>
     /// <param name="options">Wire request for `World.addCamera` with its payload fields.</param>
     /// <returns>The world with the camera added</returns>
@@ -138,21 +138,6 @@ public abstract class World : StoryboardObjectGenerator
     public WorldRuntime AddTimeline(WorldAddTimelineOptions options) => (WorldRuntime)CreateValueClient("World", (new WorldAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AddTimeline(new Model.WorldAddTimelineRequest(timeline: options.Timeline, world: BindModel<Model.World>(this.RawValue))));
 
     /// <summary>
-    /// Sample world-space depth-of-field opacity and blur for a camera distance.
-    /// </summary>
-    /// <param name="distance">The distance in world units.</param>
-    /// <returns>The world-space DOF sample</returns>
-    public Model.WorldDofResult DofAt(double distance) =>
-        this.DofAt(new WorldDistanceOptions { Distance = distance });
-
-    /// <summary>
-    /// Sample world-space depth-of-field opacity and blur for a camera distance.
-    /// </summary>
-    /// <param name="options">A world distance query (LOD/DOF).</param>
-    /// <returns>The world-space DOF sample</returns>
-    public Model.WorldDofResult DofAt(WorldDistanceOptions options) => (new WorldAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).DofAt(new Model.WorldDistanceRequest(distance: options.Distance, world: BindModel<Model.World>(this.RawValue)));
-
-    /// <summary>
     /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     /// </summary>
     /// <returns>The baked storyboard model</returns>
@@ -175,22 +160,7 @@ public abstract class World : StoryboardObjectGenerator
     public Model.Storyboard Generate(WorldGenerateOptions options) => (new WorldAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Generate(new Model.WorldGenerateRequest(options: options.Options, world: BindModel<Model.World>(this.RawValue)));
 
     /// <summary>
-    /// Select the world-space LOD level for a distance in world units.
-    /// </summary>
-    /// <param name="distance">The distance in world units.</param>
-    /// <returns>The selected LOD level and detail scale</returns>
-    public Model.LodSampleResult LodAt(double distance) =>
-        this.LodAt(new WorldDistanceOptions { Distance = distance });
-
-    /// <summary>
-    /// Select the world-space LOD level for a distance in world units.
-    /// </summary>
-    /// <param name="options">A world distance query (LOD/DOF).</param>
-    /// <returns>The selected LOD level and detail scale</returns>
-    public Model.LodSampleResult LodAt(WorldDistanceOptions options) => (new WorldAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).LodAt(new Model.WorldDistanceRequest(distance: options.Distance, world: BindModel<Model.World>(this.RawValue)));
-
-    /// <summary>
-    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+    /// Resolve the world's initial space scale, size and transform matrices.
     /// </summary>
     /// <returns>The resolved world space</returns>
     public Model.WorldSpaceResult Space() => (new WorldAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Space(new Model.WorldRequest(world: BindModel<Model.World>(this.RawValue)));

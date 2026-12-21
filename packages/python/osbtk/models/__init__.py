@@ -419,7 +419,6 @@ from osbtk.models.api.scene.world_add_camera_request import WorldAddCameraReques
 from osbtk.models.api.scene.world_add_scene_request import WorldAddSceneRequest
 from osbtk.models.api.scene.world_add_timeline_request import WorldAddTimelineRequest
 from osbtk.models.api.scene.world_create_request import WorldCreateRequest
-from osbtk.models.api.scene.world_distance_request import WorldDistanceRequest
 from osbtk.models.api.scene.world_dof_result import WorldDofResult
 from osbtk.models.api.scene.world_generate_request import WorldGenerateRequest
 from osbtk.models.api.scene.world_request import WorldRequest

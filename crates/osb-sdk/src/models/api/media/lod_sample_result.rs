@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// LodSampleResult : The LOD selected for a world-space distance.
+/// LodSampleResult : The LOD selected for a camera distance.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct LodSampleResult {
     /// The detail scale for the selected level.
@@ -31,13 +31,13 @@ pub struct LodSampleResult {
     /// The zero-based LOD level (0 is full detail).
     #[serde(rename = "level")]
     pub level: i32,
-    /// The normalized distance relative to the world size.
+    /// The normalized distance relative to the camera extent.
     #[serde(rename = "ratio")]
     pub ratio: f64,
 }
 
 impl LodSampleResult {
-    /// The LOD selected for a world-space distance.
+    /// The LOD selected for a camera distance.
     pub fn new(detail_scale: f64, distance: f64, level: i32, ratio: f64) -> LodSampleResult {
         LodSampleResult {
             detail_scale,

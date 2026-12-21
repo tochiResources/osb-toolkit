@@ -7,19 +7,17 @@ outline: [2]
 
 A runtime object: its methods are called on an instance, which holds its state in the native engine.
 
-| Method                            | Summary                                                                                                                                                       |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [activeCamera](#activeCamera)     | Select the active world camera: the active-command camera with the largest index.                                                                             |
-| [activeScene](#activeScene)       | Select the active world scene: the active-command scene with the largest index.                                                                               |
-| [activeTimeline](#activeTimeline) | Select the active world timeline: the active-command timeline with the largest index.                                                                         |
-| [addCamera](#addCamera)           | Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.                                        |
-| [addScene](#addScene)             | Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.                                                                              |
-| [addTimeline](#addTimeline)       | Add a timeline context to a world; timelines may only belong to worlds and scenes.                                                                            |
-| [dofAt](#dofAt)                   | Sample world-space depth-of-field opacity and blur for a camera distance.                                                                                     |
-| [generate](#generate)             | Bake a world's active scene or world elements through its active camera and world space into a storyboard model.                                              |
-| [lodAt](#lodAt)                   | Select the world-space LOD level for a distance in world units.                                                                                               |
-| [space](#space)                   | Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips. |
-| [timeRange](#timeRange)           | Return the keyframed time span across a world's scenes, cameras, timelines and world elements.                                                                |
+| Method                            | Summary                                                                                                                      |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| [activeCamera](#activeCamera)     | Select the active world camera: the active-command camera with the largest index.                                            |
+| [activeScene](#activeScene)       | Select the active world scene: the active-command scene with the largest index.                                              |
+| [activeTimeline](#activeTimeline) | Select the active world timeline: the active-command timeline with the largest index.                                        |
+| [addCamera](#addCamera)           | Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD. |
+| [addScene](#addScene)             | Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.                                             |
+| [addTimeline](#addTimeline)       | Add a timeline context to a world; timelines may only belong to worlds and scenes.                                           |
+| [generate](#generate)             | Bake a world's active scene or world elements through its active camera and world space into a storyboard model.             |
+| [space](#space)                   | Resolve the world's initial space scale, size and transform matrices.                                                        |
+| [timeRange](#timeRange)           | Return the keyframed time span across a world's scenes, cameras, timelines and world elements.                               |
 
 ## activeCamera {#activeCamera}
 
@@ -173,7 +171,7 @@ auto result = world.active_timeline(time);
 
 ## addCamera {#addCamera}
 
-Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.
 
 ::: code-group
 
@@ -306,51 +304,6 @@ auto result = world.add_timeline(timeline);
 
 **Returns** [World](/reference/sdk/models/w#World): The world with the timeline added
 
-## dofAt {#dofAt}
-
-Sample world-space depth-of-field opacity and blur for a camera distance.
-
-::: code-group
-
-```ts [TypeScript]
-const result = await world.dofAt(distance);
-```
-
-```csharp [C#]
-var result = world.DofAt(distance);
-```
-
-```java [Java]
-var result = world.dofAt(distance);
-```
-
-```python [Python]
-result = world.dof_at(distance)
-```
-
-```go [Go]
-result, _, err := world.DofAt(ctx, options.WorldDistanceOptions{Distance: distance})
-```
-
-```rust [Rust]
-let result = world.dof_at(WorldDistanceOptions::new(distance))?;
-```
-
-```cpp [C++]
-auto result = world.dof_at(distance);
-```
-
-:::
-
-**Parameters** (the fields of `WorldDistanceOptions`)
-
-| Name                                                                   | Type                                   | Required | Description                  |
-| ---------------------------------------------------------------------- | -------------------------------------- | -------- | ---------------------------- |
-| `distance` (TypeScript, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                               | yes      | The distance in world units. |
-| `world` (TypeScript, Java, Python, Rust, C++) · `World` (C#, Go)       | [World](/reference/sdk/models/w#World) | yes      | The world to inspect.        |
-
-**Returns** [WorldDofResult](/reference/sdk/models/w#WorldDofResult): The world-space DOF sample
-
 ## generate {#generate}
 
 Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
@@ -401,54 +354,9 @@ auto result = world.generate(options);
 
 **Returns** [Storyboard](/reference/sdk/models/s#Storyboard): The baked storyboard model
 
-## lodAt {#lodAt}
-
-Select the world-space LOD level for a distance in world units.
-
-::: code-group
-
-```ts [TypeScript]
-const result = await world.lodAt(distance);
-```
-
-```csharp [C#]
-var result = world.LodAt(distance);
-```
-
-```java [Java]
-var result = world.lodAt(distance);
-```
-
-```python [Python]
-result = world.lod_at(distance)
-```
-
-```go [Go]
-result, _, err := world.LodAt(ctx, options.WorldDistanceOptions{Distance: distance})
-```
-
-```rust [Rust]
-let result = world.lod_at(WorldDistanceOptions::new(distance))?;
-```
-
-```cpp [C++]
-auto result = world.lod_at(distance);
-```
-
-:::
-
-**Parameters** (the fields of `WorldDistanceOptions`)
-
-| Name                                                                   | Type                                   | Required | Description                  |
-| ---------------------------------------------------------------------- | -------------------------------------- | -------- | ---------------------------- |
-| `distance` (TypeScript, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                               | yes      | The distance in world units. |
-| `world` (TypeScript, Java, Python, Rust, C++) · `World` (C#, Go)       | [World](/reference/sdk/models/w#World) | yes      | The world to inspect.        |
-
-**Returns** [LodSampleResult](/reference/sdk/models/l#LodSampleResult): The selected LOD level and detail scale
-
 ## space {#space}
 
-Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+Resolve the world's initial space scale, size and transform matrices.
 
 ::: code-group
 
