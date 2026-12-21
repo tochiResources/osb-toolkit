@@ -1,4 +1,5 @@
 use super::*;
+use osb_api::Color4;
 
 #[test]
 fn annotates_words_sentences_and_paragraphs() {
@@ -72,4 +73,110 @@ fn measures_an_installed_font_when_available() {
         metrics.width
     );
     assert!(metrics.ascent > 20.0);
+}
+
+#[test]
+fn style_runs_justification_box_and_caps_layout_and_render() {
+    let font = load_font(&TextFont::default()).unwrap();
+    let style = TextStyle {
+        size: 8.0,
+        box_width: Some(24.0),
+        box_height: Some(12.0),
+        justify: Some(TextJustify::FullAll),
+        runs: vec![
+            TextStyleRun {
+                length: 1,
+                size: None,
+                color: None,
+                tracking: Some(0.0),
+                baseline_shift: None,
+                faux_bold: false,
+                faux_italic: false,
+                caps: None,
+            },
+            TextStyleRun {
+                length: 1,
+                size: None,
+                color: None,
+                tracking: Some(0.0),
+                baseline_shift: Some(2.0),
+                faux_bold: false,
+                faux_italic: false,
+                caps: Some(TextCaps::All),
+            },
+        ],
+        ..TextStyle::default()
+    };
+    let metrics = measure(&font, "ab", &style);
+    assert_eq!(metrics.width, 24.0);
+    assert_eq!(metrics.height, 12.0);
+    assert_eq!(metrics.glyphs.len(), 2);
+    assert!(metrics.glyphs[1].position.x > metrics.glyphs[0].position.x + 8.0);
+    // The second glyph's baseline shift raises it by 2 pixels.
+    assert!((metrics.glyphs[0].baseline - metrics.glyphs[1].baseline - 2.0).abs() < 1e-9);
+
+    // FullLeft only justifies non-last lines; wrapped lines fill the box width.
+    let wrapped = TextStyle {
+        size: 8.0,
+        box_width: Some(24.0),
+        justify: Some(TextJustify::FullLeft),
+        ..TextStyle::default()
+    };
+    let wrapped_metrics = measure(&font, "ab cd", &wrapped);
+    assert!(wrapped_metrics.lines.len() >= 2);
+    assert!((wrapped_metrics.lines[0].size.x - 24.0).abs() < 1e-9);
+
+    // Per-run colors render independently.
+    let directory = std::env::temp_dir().join(format!("osbtk-text-runs-{}", std::process::id()));
+    osb_core::io::create_dir_all(&directory).unwrap();
+    let output = directory.join("runs.png");
+    let render_style = TextStyle {
+        size: 16.0,
+        runs: vec![
+            TextStyleRun {
+                length: 1,
+                size: None,
+                color: Some(Color4 {
+                    r: 1.0,
+                    g: 0.0,
+                    b: 0.0,
+                    a: 1.0,
+                }),
+                tracking: None,
+                baseline_shift: None,
+                faux_bold: true,
+                faux_italic: true,
+                caps: None,
+            },
+            TextStyleRun {
+                length: 1,
+                size: None,
+                color: Some(Color4 {
+                    r: 0.0,
+                    g: 0.0,
+                    b: 1.0,
+                    a: 1.0,
+                }),
+                tracking: None,
+                baseline_shift: None,
+                faux_bold: false,
+                faux_italic: false,
+                caps: None,
+            },
+        ],
+        ..TextStyle::default()
+    };
+    let image = render("AB", &render_style, output.to_str().unwrap()).unwrap();
+    assert!(image.width > 16 && image.height >= 16);
+    let pixels = image::open(&output).unwrap().to_rgba8();
+    let red = pixels
+        .pixels()
+        .filter(|pixel| pixel[0] > 150 && pixel[2] < 80)
+        .count();
+    let blue = pixels
+        .pixels()
+        .filter(|pixel| pixel[2] > 150 && pixel[0] < 80)
+        .count();
+    assert!(red > 0 && blue > 0, "red={red} blue={blue}");
+    let _ = std::fs::remove_dir_all(directory);
 }

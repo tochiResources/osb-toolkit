@@ -76,6 +76,66 @@ pub struct LinearGradient {
     pub angle: f64,
 }
 
+/// A multi-stop gradient color stop.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct GradientStop {
+    /// The stop position in `0.0..=1.0`.
+    pub offset: f64,
+    /// The stop color.
+    pub color: RgbaColor,
+}
+
+/// The geometry of a multi-stop gradient fill.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub enum GradientKind {
+    /// A linear gradient from `from` to `to`.
+    Linear,
+    /// A radial gradient centered at `from` with radius to `to`.
+    Radial,
+}
+
+/// A multi-stop linear or radial gradient fill, in offsets from the shape center.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct GradientFill {
+    /// Linear or radial.
+    pub kind: GradientKind,
+    /// The start point (linear) or center (radial), relative to the shape center.
+    pub from: Vector2,
+    /// The end point (linear) or edge point (radial), relative to the shape center.
+    pub to: Vector2,
+    /// The color stops (offset `0..=1`); unsorted stops are sorted by offset.
+    pub stops: Vec<GradientStop>,
+}
+
+/// How the interior of a shape with multiple contours is filled.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, ToSchema)]
+pub enum FillRule {
+    /// Winding-free non-zero rule across contours (default for parity).
+    #[default]
+    NonZero,
+    /// Alternating even-odd rule.
+    EvenOdd,
+}
+
+/// A variable stroke width profile: linear taper from `start` to `end` times a
+/// sine wave of `wave` amplitude at `wave_frequency` cycles over the path.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct StrokeTaper {
+    /// Width multiplier at the start of the stroke (1 = unchanged).
+    pub start: f64,
+    /// Width multiplier at the end of the stroke (1 = unchanged).
+    pub end: f64,
+    /// Wave amplitude as a fraction of the width (0 = no wave).
+    #[serde(default)]
+    pub wave: f64,
+    /// Wave frequency in cycles over the whole stroke.
+    #[serde(default)]
+    pub wave_frequency: f64,
+}
+
 /// The repeating pattern kinds that can fill a shape.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 pub enum ShapePatternKind {
@@ -137,6 +197,12 @@ pub struct Shape {
     /// A linear-gradient fill; overrides `fill`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fill_gradient: Option<LinearGradient>,
+    /// A multi-stop linear/radial gradient fill; highest fill priority.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fill_multi_gradient: Option<GradientFill>,
+    /// How multiple contours are filled (default `nonZero`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fill_rule: Option<FillRule>,
     /// A pattern fill; overrides `fill`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fill_pattern: Option<PatternFill>,
@@ -149,6 +215,12 @@ pub struct Shape {
     /// A dash pattern as `[dash, gap]` lengths.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dash: Option<[f64; 2]>,
+    /// Dash pattern offset in pixels (default `0`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dash_offset: Option<f64>,
+    /// A variable stroke taper/wave profile.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub stroke_taper: Option<StrokeTaper>,
     /// The stroke end cap (default `butt`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cap: Option<LineCap>,

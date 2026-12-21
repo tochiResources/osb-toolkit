@@ -2,6 +2,51 @@
 use super::*;
 
 pub(super) fn fill_color(shape: &Shape, x: f64, y: f64) -> Option<RgbaColor> {
+    if let Some(gradient) = &shape.fill_multi_gradient {
+        let (dx, dy) = (x - shape.center.x, y - shape.center.y);
+        let t = match gradient.kind {
+            osb_api::GradientKind::Linear => {
+                let ax = gradient.from.x;
+                let ay = gradient.from.y;
+                let bx = gradient.to.x - ax;
+                let by = gradient.to.y - ay;
+                let length_squared = bx * bx + by * by;
+                if length_squared <= 1e-12 {
+                    0.0
+                } else {
+                    ((dx - ax) * bx + (dy - ay) * by) / length_squared
+                }
+            }
+            osb_api::GradientKind::Radial => {
+                let radius = ((gradient.to.x - gradient.from.x).powi(2)
+                    + (gradient.to.y - gradient.from.y).powi(2))
+                .sqrt();
+                if radius <= 1e-12 {
+                    0.0
+                } else {
+                    ((dx - gradient.from.x).powi(2) + (dy - gradient.from.y).powi(2)).sqrt()
+                        / radius
+                }
+            }
+        };
+        let mut stops = gradient.stops.clone();
+        stops.sort_by(|a, b| a.offset.total_cmp(&b.offset));
+        if stops.is_empty() {
+            return shape.fill;
+        }
+        let t = t.clamp(0.0, 1.0);
+        if t <= stops[0].offset {
+            return Some(stops[0].color);
+        }
+        for pair in stops.windows(2) {
+            if t <= pair[1].offset {
+                let span = (pair[1].offset - pair[0].offset).max(1e-12);
+                let local = ((t - pair[0].offset) / span).clamp(0.0, 1.0);
+                return Some(lerp_color(pair[0].color, pair[1].color, local));
+            }
+        }
+        return Some(stops[stops.len() - 1].color);
+    }
     if let Some(gradient) = shape.fill_gradient {
         let direction = gradient.angle.to_radians();
         let (dx, dy) = (direction.cos(), direction.sin());
@@ -52,16 +97,65 @@ pub(super) fn lerp_color(from: RgbaColor, to: RgbaColor, t: f64) -> RgbaColor {
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 pub(super) fn stroke_contour(
     canvas: &mut RgbaImage,
     points: &[Vector2],
     width: f64,
     color: RgbaColor,
-    dash: Option<(f64, f64)>,
+    dash: Option<(f64, f64, f64)>,
     cap: LineCap,
     join: osb_api::LineJoin,
+    taper: Option<osb_api::StrokeTaper>,
 ) {
     if points.len() < 2 {
+        return;
+    }
+    if let Some(taper) = taper {
+        let total: f64 = points
+            .windows(2)
+            .map(|pair| distance(pair[0], pair[1]))
+            .sum::<f64>()
+            .max(1e-9);
+        let mut travelled = 0.0;
+        let profile = |t: f64| {
+            crate::vector::stroke_width_profile(
+                width,
+                t,
+                Some((taper.start, taper.end)),
+                taper.wave,
+                taper.wave_frequency,
+            )
+        };
+        for pair in points.windows(2) {
+            let segment_length = distance(pair[0], pair[1]);
+            if segment_length <= 0.0 {
+                continue;
+            }
+            let pieces = dash_segments(
+                pair[0],
+                pair[1],
+                dash.map(|(d, g, _)| (d, g)),
+                dash.map_or(0.0, |(_, _, offset)| offset + travelled),
+            );
+            for (start, end) in pieces {
+                let piece_length = distance(start, end);
+                let steps = (piece_length / 0.75).ceil().max(1.0) as usize;
+                for step in 0..steps {
+                    let a = lerp_point(start, end, step as f64 / steps as f64);
+                    let b = lerp_point(start, end, (step + 1) as f64 / steps as f64);
+                    let mid = travelled + (step as f64 + 0.5) / steps as f64 * piece_length;
+                    let piece_width = profile(mid / total);
+                    if piece_width > 0.01 {
+                        draw_thick_line(canvas, a, b, piece_width, color);
+                        if step + 1 < steps || cap == LineCap::Round {
+                            draw_disc(canvas, b, piece_width / 2.0, color);
+                        }
+                    }
+                }
+            }
+            travelled += segment_length;
+        }
         return;
     }
     if joins_round(join) {
@@ -73,10 +167,17 @@ pub(super) fn stroke_contour(
             draw_miter(canvas, window[0], window[1], window[2], width / 2.0, color);
         }
     }
+    let mut travelled = 0.0;
     for pair in points.windows(2) {
-        for (start, end) in dash_segments(pair[0], pair[1], dash) {
+        for (start, end) in dash_segments(
+            pair[0],
+            pair[1],
+            dash.map(|(d, g, _)| (d, g)),
+            dash.map_or(0.0, |(_, _, offset)| offset + travelled),
+        ) {
             draw_capped_line(canvas, start, end, width, color, cap);
         }
+        travelled += distance(pair[0], pair[1]);
     }
 }
 
@@ -167,6 +268,7 @@ pub(super) fn dash_segments(
     a: Vector2,
     b: Vector2,
     dash: Option<(f64, f64)>,
+    offset: f64,
 ) -> Vec<(Vector2, Vector2)> {
     let Some((dash_length, gap_length)) = dash.filter(|(dash, gap)| *dash > 0.0 && *gap >= 0.0)
     else {
@@ -180,24 +282,43 @@ pub(super) fn dash_segments(
         x: (b.x - a.x) / length,
         y: (b.y - a.y) / length,
     };
+    let period = dash_length + gap_length;
+    let mut local = offset.rem_euclid(period);
     let mut out = Vec::new();
     let mut travelled = 0.0;
     while travelled < length {
-        let start = travelled;
-        let end = (travelled + dash_length).min(length);
-        out.push((
-            Vector2 {
-                x: a.x + direction.x * start,
-                y: a.y + direction.y * start,
-            },
-            Vector2 {
-                x: a.x + direction.x * end,
-                y: a.y + direction.y * end,
-            },
-        ));
-        travelled += dash_length + gap_length;
+        let in_dash = local < dash_length;
+        let remaining = if in_dash {
+            dash_length - local
+        } else {
+            period - local
+        };
+        let step = remaining.max(1e-9).min(length - travelled);
+        if in_dash && step > 0.0 {
+            let start = travelled;
+            let end = (travelled + step).min(length);
+            out.push((
+                Vector2 {
+                    x: a.x + direction.x * start,
+                    y: a.y + direction.y * start,
+                },
+                Vector2 {
+                    x: a.x + direction.x * end,
+                    y: a.y + direction.y * end,
+                },
+            ));
+        }
+        travelled += step;
+        local = 0.0;
     }
     out
+}
+
+pub(super) fn lerp_point(a: Vector2, b: Vector2, t: f64) -> Vector2 {
+    Vector2 {
+        x: a.x + (b.x - a.x) * t,
+        y: a.y + (b.y - a.y) * t,
+    }
 }
 
 pub(super) fn draw_capped_line(

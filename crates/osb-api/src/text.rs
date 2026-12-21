@@ -67,6 +67,77 @@ pub enum TextUnit {
     All,
 }
 
+/// Capitalisation applied to a style run.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub enum TextCaps {
+    /// Leave characters unchanged.
+    Normal,
+    /// Uppercase all characters.
+    All,
+    /// Small caps (uppercase at reduced size).
+    Small,
+}
+
+/// Paragraph justification (After Effects and CSS-like full justification).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+pub enum TextJustify {
+    /// Align left.
+    Left,
+    /// Align right.
+    Right,
+    /// Center each line.
+    Center,
+    /// Justify all lines except the last, which is left-aligned.
+    FullLeft,
+    /// Justify all lines except the last, which is right-aligned.
+    FullRight,
+    /// Justify all lines except the last, which is centered.
+    FullCenter,
+    /// Justify every line including the last.
+    FullAll,
+}
+
+/// A style override over `length` characters (characters are counted from the
+/// start of the text; runs are applied in order).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct TextStyleRun {
+    /// The run length in characters.
+    pub length: u32,
+    /// Font size override.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub size: Option<f64>,
+    /// Fill color override.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub color: Option<Color4>,
+    /// Extra tracking in pixels between characters (replaces `letter_spacing`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tracking: Option<f64>,
+    /// Baseline shift in pixels (positive raises the baseline).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub baseline_shift: Option<f64>,
+    /// Faux bold.
+    #[serde(default)]
+    pub faux_bold: bool,
+    /// Faux italic.
+    #[serde(default)]
+    pub faux_italic: bool,
+    /// Capitalisation override.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub caps: Option<TextCaps>,
+}
+
+/// A manual kerning override over `length` characters (the amount is added
+/// before each character in the run, in pixels).
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct TextKernRun {
+    /// The run length in characters.
+    pub length: u32,
+    /// Extra horizontal advance in pixels.
+    pub amount: f64,
+}
+
 /// The look and layout of a text.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
@@ -98,6 +169,21 @@ pub struct TextStyle {
     /// Wrap horizontal lines longer than this many pixels at word boundaries.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub max_width: Option<f64>,
+    /// Paragraph justification; overrides `align` when set.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub justify: Option<TextJustify>,
+    /// Paragraph box width used for wrapping and alignment.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub box_width: Option<f64>,
+    /// Paragraph box height; glyphs outside are clipped when rendered.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub box_height: Option<f64>,
+    /// Per-character style runs.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub runs: Vec<TextStyleRun>,
+    /// Per-character manual kerning runs.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub kerning: Vec<TextKernRun>,
     /// Transparent pixels around each rendered image, leaving room for effects.
     #[serde(default)]
     pub padding: u32,
@@ -135,6 +221,11 @@ impl Default for TextStyle {
             align: TextAlign::default(),
             direction: TextDirection::default(),
             max_width: None,
+            justify: None,
+            box_width: None,
+            box_height: None,
+            runs: Vec::new(),
+            kerning: Vec::new(),
             padding: 0,
             effects: None,
         }

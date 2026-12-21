@@ -192,12 +192,47 @@ pub(super) fn contour_bounds(
     )
 }
 
-pub(super) fn point_in_contours(contours: &[Vec<Vector2>], x: f64, y: f64) -> bool {
-    !contours
-        .iter()
-        .filter(|contour| point_in_polygon(contour, x, y))
-        .count()
-        .is_multiple_of(2)
+pub(super) fn point_in_contours(contours: &[Vec<Vector2>], x: f64, y: f64, rule: FillRule) -> bool {
+    match rule {
+        FillRule::EvenOdd => {
+            contours
+                .iter()
+                .filter(|contour| point_in_polygon(contour, x, y))
+                .count()
+                % 2
+                == 1
+        }
+        FillRule::NonZero => {
+            contours
+                .iter()
+                .map(|contour| winding_number(contour, x, y))
+                .sum::<i32>()
+                != 0
+        }
+    }
+}
+
+pub(super) fn winding_number(points: &[Vector2], x: f64, y: f64) -> i32 {
+    let count = points.len();
+    if count < 3 {
+        return 0;
+    }
+    let mut winding = 0;
+    let mut j = count - 1;
+    for i in 0..count {
+        let (xi, yi) = (points[i].x, points[i].y);
+        let (xj, yj) = (points[j].x, points[j].y);
+        let cross = (xi - xj) * (y - yj) - (x - xj) * (yi - yj);
+        if yi <= y {
+            if yj > y && cross > 0.0 {
+                winding += 1;
+            }
+        } else if yj <= y && cross < 0.0 {
+            winding -= 1;
+        }
+        j = i;
+    }
+    winding
 }
 
 pub(super) fn point_in_polygon(points: &[Vector2], x: f64, y: f64) -> bool {

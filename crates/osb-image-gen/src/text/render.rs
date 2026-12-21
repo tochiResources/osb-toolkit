@@ -80,50 +80,72 @@ pub(super) fn draw_glyphs(
     glyphs: &[&TextGlyph],
     offset: (f64, f64),
 ) {
-    let size = style.size.max(1.0);
-    let color = [style.color.r, style.color.g, style.color.b, style.color.a];
     for glyph in glyphs.iter().filter(|glyph| !glyph.whitespace) {
         let Some(character) = glyph.character.chars().next() else {
             continue;
         };
+        let resolved = resolved_at(style, glyph.index);
+        let (visual, factor) = visual_char(character, resolved.caps);
+        let size = resolved.size.max(1.0) * factor;
+        let color = resolved.color;
         let x = glyph.position.x + offset.0;
         let baseline = glyph.baseline + offset.1;
+        let bold_offset = if resolved.faux_bold {
+            (size / 32.0).max(0.5)
+        } else {
+            0.0
+        };
+        let passes = if resolved.faux_bold { 2 } else { 1 };
         match &font.face {
             Some(face) => {
-                let positioned = face.glyph_id(character).with_scale_and_position(
-                    PxScale::from(size as f32),
-                    ab_glyph::point(x as f32, baseline as f32),
-                );
-                if let Some(outlined) = face.outline_glyph(positioned) {
-                    let bounds = outlined.px_bounds();
-                    outlined.draw(|gx, gy, coverage| {
-                        blend(
-                            canvas,
-                            bounds.min.x as i64 + gx as i64,
-                            bounds.min.y as i64 + gy as i64,
-                            color,
-                            coverage as f64,
-                        );
-                    });
+                for pass in 0..passes {
+                    let shift_x = if pass == 0 { 0.0 } else { bold_offset };
+                    let positioned = face.glyph_id(visual).with_scale_and_position(
+                        PxScale::from(size as f32),
+                        ab_glyph::point(x as f32, baseline as f32),
+                    );
+                    if let Some(outlined) = face.outline_glyph(positioned) {
+                        let bounds = outlined.px_bounds();
+                        outlined.draw(|gx, gy, coverage| {
+                            let py = bounds.min.y as i64 + gy as i64;
+                            let shear = if resolved.faux_italic {
+                                ((baseline - py as f64) * 0.2).round() as i64
+                            } else {
+                                0
+                            };
+                            let px =
+                                bounds.min.x as i64 + gx as i64 + shear + shift_x.round() as i64;
+                            blend(canvas, px, py, color, coverage as f64);
+                        });
+                    }
                 }
             }
             None => {
-                let Some(bits) = font8x8::UnicodeFonts::get(&font8x8::BASIC_FONTS, character)
-                    .or_else(|| font8x8::UnicodeFonts::get(&font8x8::LATIN_FONTS, character))
+                let Some(bits) = font8x8::UnicodeFonts::get(&font8x8::BASIC_FONTS, visual)
+                    .or_else(|| font8x8::UnicodeFonts::get(&font8x8::LATIN_FONTS, visual))
                 else {
                     continue;
                 };
                 let pixel = size / 8.0;
                 let top = baseline - size;
-                for (row, line) in bits.iter().enumerate() {
-                    for column in 0..8 {
-                        if line & (1 << column) == 0 {
-                            continue;
-                        }
-                        let (x0, y0) = (x + column as f64 * pixel, top + row as f64 * pixel);
-                        for py in y0.floor() as i64..(y0 + pixel).ceil() as i64 {
-                            for px in x0.floor() as i64..(x0 + pixel).ceil() as i64 {
-                                blend(canvas, px, py, color, 1.0);
+                for pass in 0..passes {
+                    let bold_x = if pass == 0 { 0.0 } else { bold_offset.max(1.0) };
+                    for (row, line) in bits.iter().enumerate() {
+                        let y0 = top + row as f64 * pixel;
+                        let shear = if resolved.faux_italic {
+                            ((baseline - y0) * 0.2).round()
+                        } else {
+                            0.0
+                        };
+                        for column in 0..8 {
+                            if line & (1 << column) == 0 {
+                                continue;
+                            }
+                            let x0 = x + shear + bold_x + column as f64 * pixel;
+                            for py in y0.floor() as i64..(y0 + pixel).ceil() as i64 {
+                                for px in x0.floor() as i64..(x0 + pixel).ceil() as i64 {
+                                    blend(canvas, px, py, color, 1.0);
+                                }
                             }
                         }
                     }

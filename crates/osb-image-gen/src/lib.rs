@@ -14,8 +14,8 @@ pub mod vector;
 use image::imageops::FilterType;
 use image::{DynamicImage, Rgba, RgbaImage};
 use osb_api::{
-    AtlasFrame, AtlasRequest, AtlasResult, ImageInfo, LineCap, PatternFill, RenderShapesRequest,
-    RgbaColor, Shape, ShapeKind, ShapePatternKind, Vector2,
+    AtlasFrame, AtlasRequest, AtlasResult, FillRule, ImageInfo, LineCap, PatternFill,
+    RenderShapesRequest, RgbaColor, Shape, ShapeKind, ShapePatternKind, Vector2,
 };
 use osb_core::curve::{boolean, Curve, Vec2};
 
@@ -83,14 +83,19 @@ fn draw_shape(canvas: &mut RgbaImage, shape: &Shape, scale: f64) {
     if contours.is_empty() {
         return;
     }
-    if shape.fill.is_some() || shape.fill_gradient.is_some() || shape.fill_pattern.is_some() {
+    if shape.fill.is_some()
+        || shape.fill_gradient.is_some()
+        || shape.fill_multi_gradient.is_some()
+        || shape.fill_pattern.is_some()
+    {
+        let rule = shape.fill_rule.unwrap_or_default();
         let (min_x, min_y, max_x, max_y) = contour_bounds(&contours, canvas);
         for y in min_y..=max_y {
             for x in min_x..=max_x {
                 let px = x as f64 + 0.5;
                 let py = y as f64 + 0.5;
-                if point_in_contours(&contours, px, py) {
-                    if let Some(color) = fill_color(shape, px, py) {
+                if point_in_contours(&contours, px, py, rule) {
+                    if let Some(color) = fill_color(shape, px / scale, py / scale) {
                         blend(canvas, x, y, color);
                     }
                 }
@@ -99,11 +104,26 @@ fn draw_shape(canvas: &mut RgbaImage, shape: &Shape, scale: f64) {
     }
     if let Some(stroke) = shape.stroke {
         let stroke_width = shape.stroke_width.unwrap_or(1.0).max(1.0) * scale;
-        let dash = shape.dash.map(|[dash, gap]| (dash * scale, gap * scale));
+        let dash = shape.dash.map(|[dash, gap]| {
+            (
+                dash * scale,
+                gap * scale,
+                shape.dash_offset.unwrap_or(0.0) * scale,
+            )
+        });
         let cap = shape.cap.unwrap_or(LineCap::Butt);
         let join = shape.join.unwrap_or(osb_api::LineJoin::Miter);
         for contour in &contours {
-            stroke_contour(canvas, contour, stroke_width, stroke, dash, cap, join);
+            stroke_contour(
+                canvas,
+                contour,
+                stroke_width,
+                stroke,
+                dash,
+                cap,
+                join,
+                shape.stroke_taper,
+            );
         }
     }
 }

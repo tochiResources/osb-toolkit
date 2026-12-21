@@ -8,8 +8,9 @@ use std::sync::{Mutex, OnceLock};
 use ab_glyph::{Font, FontVec, PxScale, ScaleFont};
 use image::{DynamicImage, Rgba, RgbaImage};
 use osb_api::{
-    TextAlign, TextDirection, TextFont, TextGlyph, TextImage, TextLine, TextMetrics, TextStyle,
-    TextUnit, TextUnitImage, TextUnitsRequest, TextUnitsResult, Vector2,
+    TextAlign, TextCaps, TextDirection, TextFont, TextGlyph, TextImage, TextJustify, TextLine,
+    TextMetrics, TextStyle, TextStyleRun, TextUnit, TextUnitImage, TextUnitsRequest,
+    TextUnitsResult, Vector2,
 };
 
 #[cfg(test)]
@@ -19,5 +20,7 @@ mod fonts;
 pub use fonts::*;
 mod measure;
 pub use measure::*;
+mod style;
+use style::*;
 mod render;
 pub use render::*;

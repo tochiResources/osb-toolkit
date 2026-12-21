@@ -1,5 +1,6 @@
 use super::*;
 use image::GenericImageView;
+use osb_api::{GradientFill, GradientKind, GradientStop, StrokeTaper};
 
 fn output_path(name: &str) -> std::path::PathBuf {
     let directory = osb_core::io::temp_dir().join("osbtk-image-gen-tests");
@@ -24,10 +25,14 @@ fn shape(kind: ShapeKind) -> Shape {
         boolean_operation: None,
         fill: None,
         fill_gradient: None,
+        fill_multi_gradient: None,
+        fill_rule: None,
         fill_pattern: None,
         stroke: None,
         stroke_width: None,
         dash: None,
+        dash_offset: None,
+        stroke_taper: None,
         cap: None,
         join: None,
     }
@@ -177,4 +182,127 @@ fn packs_frames_into_an_atlas() {
         .find(|frame| frame.path == first.to_str().unwrap())
         .unwrap();
     assert_eq!(atlas.get_pixel(red.x, red.y)[0], 255);
+}
+
+#[test]
+fn renders_multi_stop_gradients_fill_rules_tapers_and_dash_offsets() {
+    let output = output_path("phase4-shapes.png");
+    let mut linear = shape(ShapeKind::Rect);
+    linear.center = Vector2 { x: 32.0, y: 20.0 };
+    linear.size = Vector2 { x: 40.0, y: 20.0 };
+    linear.fill_multi_gradient = Some(GradientFill {
+        kind: GradientKind::Linear,
+        from: Vector2 { x: -20.0, y: 0.0 },
+        to: Vector2 { x: 20.0, y: 0.0 },
+        stops: vec![
+            GradientStop {
+                offset: 0.0,
+                color: color(255, 0, 0, 255),
+            },
+            GradientStop {
+                offset: 0.5,
+                color: color(0, 255, 0, 255),
+            },
+            GradientStop {
+                offset: 1.0,
+                color: color(0, 0, 255, 255),
+            },
+        ],
+    });
+    let mut radial = shape(ShapeKind::Rect);
+    radial.center = Vector2 { x: 32.0, y: 48.0 };
+    radial.size = Vector2 { x: 28.0, y: 24.0 };
+    radial.fill_multi_gradient = Some(GradientFill {
+        kind: GradientKind::Radial,
+        from: Vector2 { x: 0.0, y: 0.0 },
+        to: Vector2 { x: 12.0, y: 0.0 },
+        stops: vec![
+            GradientStop {
+                offset: 0.0,
+                color: color(255, 255, 255, 255),
+            },
+            GradientStop {
+                offset: 1.0,
+                color: color(0, 0, 0, 255),
+            },
+        ],
+    });
+    let mut tapered = shape(ShapeKind::Line);
+    tapered.center = Vector2 { x: 0.0, y: 0.0 };
+    tapered.size = Vector2 { x: 0.0, y: 0.0 };
+    tapered.points = Some(vec![
+        Vector2 { x: 4.0, y: 68.0 },
+        Vector2 { x: 60.0, y: 68.0 },
+    ]);
+    tapered.stroke = Some(color(255, 255, 0, 255));
+    tapered.stroke_width = Some(10.0);
+    tapered.stroke_taper = Some(StrokeTaper {
+        start: 1.0,
+        end: 0.1,
+        wave: 0.2,
+        wave_frequency: 2.0,
+    });
+    let mut dashed = shape(ShapeKind::Line);
+    dashed.center = Vector2 { x: 0.0, y: 0.0 };
+    dashed.size = Vector2 { x: 0.0, y: 0.0 };
+    dashed.points = Some(vec![
+        Vector2 { x: 4.0, y: 76.0 },
+        Vector2 { x: 60.0, y: 76.0 },
+    ]);
+    dashed.stroke = Some(color(0, 255, 255, 255));
+    dashed.stroke_width = Some(4.0);
+    dashed.dash = Some([8.0, 8.0]);
+    dashed.dash_offset = Some(8.0);
+    let request = RenderShapesRequest {
+        width: 64,
+        height: 80,
+        background: Some(color(0, 0, 0, 0)),
+        shapes: vec![linear, radial, tapered, dashed],
+        output: output.to_str().unwrap().to_string(),
+        supersample: None,
+    };
+    render(&request).unwrap();
+    let image = image::open(&output).unwrap();
+    let left = image.get_pixel(14, 20);
+    let middle = image.get_pixel(32, 20);
+    let right = image.get_pixel(50, 20);
+    assert!(left[0] > 200 && left[1] < 100);
+    assert!(middle[1] > 200);
+    assert!(right[2] > 200 && right[0] < 100);
+    let center = image.get_pixel(32, 48);
+    let corner = image.get_pixel(19, 37);
+    assert!(center[0] > 200, "center={center:?}");
+    assert!(corner[0] < 60);
+    // Tapered stroke: many more opaque pixels near the wide start than the thin end.
+    let column =
+        |x: u32| -> u32 { (62..75).filter(|y| image.get_pixel(x, *y)[3] > 32).count() as u32 };
+    assert!(column(8) > column(56) + 2);
+    // Dash offset starts the line in a gap.
+    assert_eq!(image.get_pixel(6, 76)[3], 0);
+    assert!(image.get_pixel(16, 76)[3] > 100);
+
+    // Fill rules distinguish even-odd from non-zero on same-direction overlaps.
+    let square = |offset: f64| {
+        vec![
+            Vector2 {
+                x: 0.0 + offset,
+                y: 0.0,
+            },
+            Vector2 {
+                x: 10.0 + offset,
+                y: 0.0,
+            },
+            Vector2 {
+                x: 10.0 + offset,
+                y: 10.0,
+            },
+            Vector2 {
+                x: 0.0 + offset,
+                y: 10.0,
+            },
+        ]
+    };
+    let contours = vec![square(0.0), square(5.0)];
+    assert!(point_in_contours(&contours, 7.0, 5.0, FillRule::NonZero));
+    assert!(!point_in_contours(&contours, 7.0, 5.0, FillRule::EvenOdd));
 }

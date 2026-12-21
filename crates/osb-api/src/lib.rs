@@ -69,8 +69,9 @@ pub use image::{
     ImageOptions, ImageOutline, ImagePattern, ImagePatternKind, ImageProcessRequest, PathRequest,
 };
 pub use image_gen::{
-    AtlasFrame, AtlasRequest, AtlasResult, LineCap, LineJoin, LinearGradient, PatternFill,
-    RenderShapesRequest, RgbaColor, Shape, ShapeKind, ShapePatternKind,
+    AtlasFrame, AtlasRequest, AtlasResult, FillRule, GradientFill, GradientKind, GradientStop,
+    LineCap, LineJoin, LinearGradient, PatternFill, RenderShapesRequest, RgbaColor, Shape,
+    ShapeKind, ShapePatternKind, StrokeTaper,
 };
 pub use io::{
     IoBlob, IoBuffer, IoCreateTempDirRequest, IoEntry, IoListEntriesRequest, IoListEntriesResult,

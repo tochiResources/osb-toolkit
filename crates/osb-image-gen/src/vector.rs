@@ -543,4 +543,24 @@ fn round_polyline(points: &[Vector2], closed: bool, radius: f64, segments: usize
     out
 }
 
+/// The variable stroke width profile at normalized path position `t`:
+/// `base * lerp(start, end, t) * (1 + wave * sin(TAU * frequency * t))`.
+pub fn stroke_width_profile(
+    base: f64,
+    t: f64,
+    taper: Option<(f64, f64)>,
+    wave: f64,
+    wave_frequency: f64,
+) -> f64 {
+    let t = t.clamp(0.0, 1.0);
+    let (start, end) = taper.unwrap_or((1.0, 1.0));
+    let linear = start + (end - start) * t;
+    let oscillate = if wave.abs() > 1e-12 && wave_frequency.abs() > 1e-12 {
+        1.0 + wave * (std::f64::consts::TAU * wave_frequency * t).sin()
+    } else {
+        1.0
+    };
+    (base * linear * oscillate).max(0.0)
+}
+
 pub use crate::selector::*;
