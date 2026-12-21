@@ -38,7 +38,7 @@ const storyboard = await createStoryboard(async generator => {
     x: 320,
     y: 240,
   });
-  await sprite.move(Easing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
+  await sprite.move(OsbEasing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
   await sprite.fade([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
   await sprite.endGroup();
   return generator.storyboard();
@@ -579,7 +579,7 @@ descendant sprite:
 ```ts
 const group = await foreground.createGroup();
 await group.rotate(Easing.OutSine, 0, 1000, 0, 0.35);
-await group.fade(Easing.OutQuad, 0, 1000, 1, 0.8);
+await group.fade(OsbEasing.OutQuad, 0, 1000, 1, 0.8);
 const child = await group.createSprite('sb/child.png', OsbOrigin.Centre);
 ```
 
