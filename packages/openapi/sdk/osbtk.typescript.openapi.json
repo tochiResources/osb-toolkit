@@ -5082,6 +5082,11 @@
               "null"
             ]
           },
+          "hardwareAcceleration": {
+            "default": true,
+            "description": "Enable GPU hardware acceleration where available (default true; false\nforces CPU processing and reports GPU-only effects as skipped).",
+            "type": "boolean"
+          },
           "includeInvisible": {
             "default": false,
             "description": "Include layers that are not visible.",
@@ -7213,7 +7218,8 @@
             "$ref": "#/components/schemas/ProcessingSettings",
             "default": {
               "backend": "auto",
-              "diskCache": false
+              "diskCache": false,
+              "hardwareAcceleration": true
             },
             "description": "Processing backend, resource and cache settings."
           },
@@ -14322,6 +14328,11 @@
               "null"
             ]
           },
+          "hardwareAcceleration": {
+            "default": true,
+            "description": "Enable GPU hardware acceleration where available (default true; false\nforces CPU processing and reports GPU-only effects as skipped).",
+            "type": "boolean"
+          },
           "include": {
             "oneOf": [
               {
@@ -14520,6 +14531,11 @@
               "integer",
               "null"
             ]
+          },
+          "hardwareAcceleration": {
+            "default": true,
+            "description": "Enable GPU hardware acceleration where available (default true; false\nforces CPU processing and reports GPU-only effects as skipped).",
+            "type": "boolean"
           },
           "include": {
             "oneOf": [
@@ -27711,6 +27727,11 @@
               "integer",
               "null"
             ]
+          },
+          "hardwareAcceleration": {
+            "default": true,
+            "description": "Enable GPU hardware acceleration where available (default true). When\nfalse, processing uses the CPU and GPU-only effects are reported as\nskipped.",
+            "type": "boolean"
           },
           "maxCpuCores": {
             "default": null,
@@ -74331,6 +74352,7 @@
                   "exclude",
                   "gpuAdapter",
                   "gpuIndex",
+                  "hardwareAcceleration",
                   "include",
                   "loops",
                   "maxCpuCores",

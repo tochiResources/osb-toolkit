@@ -133,6 +133,12 @@ pub struct AeStoryboardOptions {
         skip_serializing_if = "Option::is_none"
     )]
     pub gpu_index: Option<Option<i32>>,
+    /// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+    #[serde(
+        rename = "hardwareAcceleration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hardware_acceleration: Option<bool>,
     /// Include layers that are not visible.
     #[serde(rename = "includeInvisible", skip_serializing_if = "Option::is_none")]
     pub include_invisible: Option<bool>,
@@ -252,6 +258,7 @@ impl AeStoryboardOptions {
             expression_sample_step_ms: None,
             gpu_adapter: None,
             gpu_index: None,
+            hardware_acceleration: None,
             include_invisible: None,
             max_baked_frames: None,
             max_cpu_cores: None,

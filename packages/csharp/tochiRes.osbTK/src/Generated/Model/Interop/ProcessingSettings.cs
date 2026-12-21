@@ -50,11 +50,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="diskCache">Store generated textures/frames on disk instead of only in memory. (default to false).</param>
         /// <param name="gpuAdapter">Preferred GPU adapter name substring..</param>
         /// <param name="gpuIndex">Explicit GPU adapter index..</param>
+        /// <param name="hardwareAcceleration">Enable GPU hardware acceleration where available (default true). When false, processing uses the CPU and GPU-only effects are reported as skipped. (default to true).</param>
         /// <param name="maxCpuCores">Maximum CPU worker threads (clamped to the detected core count)..</param>
         /// <param name="maxGpuFrames">Maximum number of GPU frames allowed in flight..</param>
         /// <param name="maxGpuVramMb">Maximum GPU VRAM budget in MiB for working textures..</param>
         /// <param name="maxMemoryMb">Maximum CPU memory budget in MiB (advisory; used for cache/worker caps)..</param>
-        public ProcessingSettings(ProcessingBackend? backend = default, List<string> cacheDirectories = default, List<int> cpuCores = default, bool diskCache = false, string gpuAdapter = default, int? gpuIndex = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default)
+        public ProcessingSettings(ProcessingBackend? backend = default, List<string> cacheDirectories = default, List<int> cpuCores = default, bool diskCache = false, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default)
         {
             this.Backend = backend;
             this.CacheDirectories = cacheDirectories;
@@ -62,6 +63,7 @@ namespace tochiRes.osbTK.Model
             this.DiskCache = diskCache;
             this.GpuAdapter = gpuAdapter;
             this.GpuIndex = gpuIndex;
+            this.HardwareAcceleration = hardwareAcceleration;
             this.MaxCpuCores = maxCpuCores;
             this.MaxGpuFrames = maxGpuFrames;
             this.MaxGpuVramMb = maxGpuVramMb;
@@ -102,6 +104,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Explicit GPU adapter index.</value>
         [DataMember(Name = "gpuIndex", EmitDefaultValue = true)]
         public int? GpuIndex { get; set; }
+
+        /// <summary>
+        /// Enable GPU hardware acceleration where available (default true). When false, processing uses the CPU and GPU-only effects are reported as skipped.
+        /// </summary>
+        /// <value>Enable GPU hardware acceleration where available (default true). When false, processing uses the CPU and GPU-only effects are reported as skipped.</value>
+        [DataMember(Name = "hardwareAcceleration", EmitDefaultValue = true)]
+        public bool HardwareAcceleration { get; set; }
 
         /// <summary>
         /// Maximum CPU worker threads (clamped to the detected core count).
@@ -145,6 +154,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  DiskCache: ").Append(DiskCache).Append("\n");
             sb.Append("  GpuAdapter: ").Append(GpuAdapter).Append("\n");
             sb.Append("  GpuIndex: ").Append(GpuIndex).Append("\n");
+            sb.Append("  HardwareAcceleration: ").Append(HardwareAcceleration).Append("\n");
             sb.Append("  MaxCpuCores: ").Append(MaxCpuCores).Append("\n");
             sb.Append("  MaxGpuFrames: ").Append(MaxGpuFrames).Append("\n");
             sb.Append("  MaxGpuVramMb: ").Append(MaxGpuVramMb).Append("\n");

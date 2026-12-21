@@ -85,6 +85,11 @@ public class ProcessingSettings {
   @javax.annotation.Nullable
   private Integer gpuIndex;
 
+  public static final String SERIALIZED_NAME_HARDWARE_ACCELERATION = "hardwareAcceleration";
+  @SerializedName(SERIALIZED_NAME_HARDWARE_ACCELERATION)
+  @javax.annotation.Nullable
+  private Boolean hardwareAcceleration = true;
+
   public static final String SERIALIZED_NAME_MAX_CPU_CORES = "maxCpuCores";
   @SerializedName(SERIALIZED_NAME_MAX_CPU_CORES)
   @javax.annotation.Nullable
@@ -239,6 +244,25 @@ public class ProcessingSettings {
   }
 
 
+  public ProcessingSettings hardwareAcceleration(@javax.annotation.Nullable Boolean hardwareAcceleration) {
+    this.hardwareAcceleration = hardwareAcceleration;
+    return this;
+  }
+
+  /**
+   * Enable GPU hardware acceleration where available (default true). When false, processing uses the CPU and GPU-only effects are reported as skipped.
+   * @return hardwareAcceleration
+   */
+  @javax.annotation.Nullable
+  public Boolean getHardwareAcceleration() {
+    return hardwareAcceleration;
+  }
+
+  public void setHardwareAcceleration(@javax.annotation.Nullable Boolean hardwareAcceleration) {
+    this.hardwareAcceleration = hardwareAcceleration;
+  }
+
+
   public ProcessingSettings maxCpuCores(@javax.annotation.Nullable Integer maxCpuCores) {
     this.maxCpuCores = maxCpuCores;
     return this;
@@ -335,6 +359,7 @@ public class ProcessingSettings {
         Objects.equals(this.diskCache, processingSettings.diskCache) &&
         Objects.equals(this.gpuAdapter, processingSettings.gpuAdapter) &&
         Objects.equals(this.gpuIndex, processingSettings.gpuIndex) &&
+        Objects.equals(this.hardwareAcceleration, processingSettings.hardwareAcceleration) &&
         Objects.equals(this.maxCpuCores, processingSettings.maxCpuCores) &&
         Objects.equals(this.maxGpuFrames, processingSettings.maxGpuFrames) &&
         Objects.equals(this.maxGpuVramMb, processingSettings.maxGpuVramMb) &&
@@ -347,7 +372,7 @@ public class ProcessingSettings {
 
   @Override
   public int hashCode() {
-    return Objects.hash(backend, cacheDirectories, cpuCores, diskCache, gpuAdapter, gpuIndex, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb);
+    return Objects.hash(backend, cacheDirectories, cpuCores, diskCache, gpuAdapter, gpuIndex, hardwareAcceleration, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -367,6 +392,7 @@ public class ProcessingSettings {
     sb.append("    diskCache: ").append(toIndentedString(diskCache)).append("\n");
     sb.append("    gpuAdapter: ").append(toIndentedString(gpuAdapter)).append("\n");
     sb.append("    gpuIndex: ").append(toIndentedString(gpuIndex)).append("\n");
+    sb.append("    hardwareAcceleration: ").append(toIndentedString(hardwareAcceleration)).append("\n");
     sb.append("    maxCpuCores: ").append(toIndentedString(maxCpuCores)).append("\n");
     sb.append("    maxGpuFrames: ").append(toIndentedString(maxGpuFrames)).append("\n");
     sb.append("    maxGpuVramMb: ").append(toIndentedString(maxGpuVramMb)).append("\n");
@@ -389,7 +415,7 @@ public class ProcessingSettings {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("backend", "cacheDirectories", "cpuCores", "diskCache", "gpuAdapter", "gpuIndex", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb"));
+    openapiFields = new HashSet<String>(Arrays.asList("backend", "cacheDirectories", "cpuCores", "diskCache", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

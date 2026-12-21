@@ -286,6 +286,8 @@ struct GenerateOptionsCreateOptions {
     std::optional<std::string> gpu_adapter;
     /// Explicit GPU adapter index.
     std::optional<int> gpu_index;
+    /// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+    std::optional<bool> hardware_acceleration;
     /// What to keep, from `Generator.createGenerateFilter`.
     std::optional<GenerateFilter> include;
     /// Loop groups, from `Generator.createCommandLoop`.

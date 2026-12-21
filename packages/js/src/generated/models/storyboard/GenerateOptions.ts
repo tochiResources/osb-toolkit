@@ -122,6 +122,11 @@ export interface GenerateOptions {
      */
     gpuIndex?: number | null;
     /**
+     * Enable GPU hardware acceleration where available (default true; false
+     * forces CPU processing and reports GPU-only effects as skipped).
+     */
+    hardwareAcceleration?: boolean;
+    /**
      * What to keep (everything when absent).
      */
     include?: GenerateFilter | null;
@@ -217,6 +222,7 @@ export function GenerateOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : GenerateFilterFromJSON(json['exclude']),
         'gpuAdapter': json['gpuAdapter'] === undefined ? undefined : json['gpuAdapter'] === null ? null : json['gpuAdapter'],
         'gpuIndex': json['gpuIndex'] === undefined ? undefined : json['gpuIndex'] === null ? null : json['gpuIndex'],
+        'hardwareAcceleration': json['hardwareAcceleration'] == null ? undefined : json['hardwareAcceleration'],
         'include': json['include'] === undefined ? undefined : json['include'] === null ? null : GenerateFilterFromJSON(json['include']),
         'loops': json['loops'] == null ? undefined : ((json['loops'] as Array<any>).map(CommandLoopFromJSON)),
         'maxCpuCores': json['maxCpuCores'] === undefined ? undefined : json['maxCpuCores'] === null ? null : json['maxCpuCores'],
@@ -262,6 +268,7 @@ export function GenerateOptionsToJSONTyped(value?: GenerateOptions | null, ignor
         'exclude': GenerateFilterToJSON(value['exclude']),
         'gpuAdapter': value['gpuAdapter'],
         'gpuIndex': value['gpuIndex'],
+        'hardwareAcceleration': value['hardwareAcceleration'],
         'include': GenerateFilterToJSON(value['include']),
         'loops': value['loops'] == null ? undefined : ((value['loops'] as Array<any>).map(CommandLoopToJSON)),
         'maxCpuCores': value['maxCpuCores'],

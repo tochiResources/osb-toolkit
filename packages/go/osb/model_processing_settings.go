@@ -31,6 +31,8 @@ type ProcessingSettings struct {
 	GpuAdapter NullableString `json:"gpuAdapter,omitempty"`
 	// Explicit GPU adapter index.
 	GpuIndex NullableInt32 `json:"gpuIndex,omitempty"`
+	// Enable GPU hardware acceleration where available (default true). When false, processing uses the CPU and GPU-only effects are reported as skipped.
+	HardwareAcceleration *bool `json:"hardwareAcceleration,omitempty"`
 	// Maximum CPU worker threads (clamped to the detected core count).
 	MaxCpuCores NullableInt32 `json:"maxCpuCores,omitempty"`
 	// Maximum number of GPU frames allowed in flight.
@@ -51,6 +53,8 @@ func NewProcessingSettings() *ProcessingSettings {
 	this.Backend = &backend
 	var diskCache bool = false
 	this.DiskCache = &diskCache
+	var hardwareAcceleration bool = true
+	this.HardwareAcceleration = &hardwareAcceleration
 	return &this
 }
 
@@ -63,6 +67,8 @@ func NewProcessingSettingsWithDefaults() *ProcessingSettings {
 	this.Backend = &backend
 	var diskCache bool = false
 	this.DiskCache = &diskCache
+	var hardwareAcceleration bool = true
+	this.HardwareAcceleration = &hardwareAcceleration
 	return &this
 }
 
@@ -280,6 +286,38 @@ func (o *ProcessingSettings) UnsetGpuIndex() {
 	o.GpuIndex.Unset()
 }
 
+// GetHardwareAcceleration returns the HardwareAcceleration field value if set, zero value otherwise.
+func (o *ProcessingSettings) GetHardwareAcceleration() bool {
+	if o == nil || IsNil(o.HardwareAcceleration) {
+		var ret bool
+		return ret
+	}
+	return *o.HardwareAcceleration
+}
+
+// GetHardwareAccelerationOk returns a tuple with the HardwareAcceleration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProcessingSettings) GetHardwareAccelerationOk() (*bool, bool) {
+	if o == nil || IsNil(o.HardwareAcceleration) {
+		return nil, false
+	}
+	return o.HardwareAcceleration, true
+}
+
+// HasHardwareAcceleration returns a boolean if a field has been set.
+func (o *ProcessingSettings) HasHardwareAcceleration() bool {
+	if o != nil && !IsNil(o.HardwareAcceleration) {
+		return true
+	}
+
+	return false
+}
+
+// SetHardwareAcceleration gets a reference to the given bool and assigns it to the HardwareAcceleration field.
+func (o *ProcessingSettings) SetHardwareAcceleration(v bool) {
+	o.HardwareAcceleration = &v
+}
+
 // GetMaxCpuCores returns the MaxCpuCores field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ProcessingSettings) GetMaxCpuCores() int32 {
 	if o == nil || IsNil(o.MaxCpuCores.Get()) {
@@ -479,6 +517,9 @@ func (o ProcessingSettings) ToMap() (map[string]interface{}, error) {
 	}
 	if o.GpuIndex.IsSet() {
 		toSerialize["gpuIndex"] = o.GpuIndex.Get()
+	}
+	if !IsNil(o.HardwareAcceleration) {
+		toSerialize["hardwareAcceleration"] = o.HardwareAcceleration
 	}
 	if o.MaxCpuCores.IsSet() {
 		toSerialize["maxCpuCores"] = o.MaxCpuCores.Get()

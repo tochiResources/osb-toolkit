@@ -1706,6 +1706,8 @@ struct GenerateOptions {
     std::optional<std::string> gpu_adapter;
     /// Explicit GPU adapter index.
     std::optional<int> gpu_index;
+    /// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+    std::optional<bool> hardware_acceleration;
     /// What to keep (everything when absent).
     std::optional<GenerateFilter> include;
     /// Loop groups wrapping the generated commands.
@@ -2050,6 +2052,8 @@ struct AeStoryboardOptions {
     std::optional<std::string> gpu_adapter;
     /// Explicit GPU adapter index.
     std::optional<int> gpu_index;
+    /// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+    std::optional<bool> hardware_acceleration;
     /// Include layers that are not visible.
     std::optional<bool> include_invisible;
     /// Maximum number of frames generated for one layer (default 600).
@@ -3822,6 +3826,8 @@ struct ProcessingSettings {
     std::optional<std::string> gpu_adapter;
     /// Explicit GPU adapter index.
     std::optional<int> gpu_index;
+    /// Enable GPU hardware acceleration where available (default true). When false, processing uses the CPU and GPU-only effects are reported as skipped.
+    std::optional<bool> hardware_acceleration;
     /// Maximum CPU worker threads (clamped to the detected core count).
     std::optional<int> max_cpu_cores;
     /// Maximum number of GPU frames allowed in flight.

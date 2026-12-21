@@ -53,6 +53,12 @@ export interface ProcessingSettings {
      */
     gpuIndex?: number | null;
     /**
+     * Enable GPU hardware acceleration where available (default true). When
+     * false, processing uses the CPU and GPU-only effects are reported as
+     * skipped.
+     */
+    hardwareAcceleration?: boolean;
+    /**
      * Maximum CPU worker threads (clamped to the detected core count).
      */
     maxCpuCores?: number | null;
@@ -101,6 +107,7 @@ export function ProcessingSettingsFromJSONTyped(json: any, ignoreDiscriminator: 
         'diskCache': json['diskCache'] == null ? undefined : json['diskCache'],
         'gpuAdapter': json['gpuAdapter'] === undefined ? undefined : json['gpuAdapter'] === null ? null : json['gpuAdapter'],
         'gpuIndex': json['gpuIndex'] === undefined ? undefined : json['gpuIndex'] === null ? null : json['gpuIndex'],
+        'hardwareAcceleration': json['hardwareAcceleration'] == null ? undefined : json['hardwareAcceleration'],
         'maxCpuCores': json['maxCpuCores'] === undefined ? undefined : json['maxCpuCores'] === null ? null : json['maxCpuCores'],
         'maxGpuFrames': json['maxGpuFrames'] === undefined ? undefined : json['maxGpuFrames'] === null ? null : json['maxGpuFrames'],
         'maxGpuVramMb': json['maxGpuVramMb'] === undefined ? undefined : json['maxGpuVramMb'] === null ? null : json['maxGpuVramMb'],
@@ -131,6 +138,7 @@ export function ProcessingSettingsToJSONTyped(value?: ProcessingSettings | null,
         'diskCache': value['diskCache'],
         'gpuAdapter': value['gpuAdapter'],
         'gpuIndex': value['gpuIndex'],
+        'hardwareAcceleration': value['hardwareAcceleration'],
         'maxCpuCores': value['maxCpuCores'],
         'maxGpuFrames': value['maxGpuFrames'],
         'maxGpuVramMb': value['maxGpuVramMb'],

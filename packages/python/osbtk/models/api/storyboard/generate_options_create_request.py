@@ -47,6 +47,7 @@ class GenerateOptionsCreateRequest(BaseModel):
     exclude: Optional[GenerateFilter] = Field(default=None, description="What to drop, from `Generator.createGenerateFilter`.")
     gpu_adapter: Optional[StrictStr] = Field(default=None, description="Preferred GPU adapter name substring.", alias="gpuAdapter")
     gpu_index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Explicit GPU adapter index.", alias="gpuIndex")
+    hardware_acceleration: Optional[StrictBool] = Field(default=True, description="Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).", alias="hardwareAcceleration")
     include: Optional[GenerateFilter] = Field(default=None, description="What to keep, from `Generator.createGenerateFilter`.")
     loops: Optional[List[CommandLoop]] = Field(default=None, description="Loop groups, from `Generator.createCommandLoop`.")
     max_cpu_cores: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU worker threads.", alias="maxCpuCores")
@@ -61,7 +62,7 @@ class GenerateOptionsCreateRequest(BaseModel):
     sampling: Optional[CommandSampling] = Field(default=None, description="The command sampling, from `Generator.createSampling`.")
     sprite_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render resolution multiplier for generated sprites.", alias="spriteScale")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sample step in milliseconds for baked objects.", alias="timeStep")
-    __properties: ClassVar[List[str]] = ["animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"]
+    __properties: ClassVar[List[str]] = ["animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -220,6 +221,7 @@ class GenerateOptionsCreateRequest(BaseModel):
             "exclude": GenerateFilter.from_dict(obj["exclude"]) if obj.get("exclude") is not None else None,
             "gpuAdapter": obj.get("gpuAdapter"),
             "gpuIndex": obj.get("gpuIndex"),
+            "hardwareAcceleration": obj.get("hardwareAcceleration") if obj.get("hardwareAcceleration") is not None else True,
             "include": GenerateFilter.from_dict(obj["include"]) if obj.get("include") is not None else None,
             "loops": [CommandLoop.from_dict(_item) for _item in obj["loops"]] if obj.get("loops") is not None else None,
             "maxCpuCores": obj.get("maxCpuCores"),

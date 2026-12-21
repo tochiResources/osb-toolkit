@@ -5701,6 +5701,12 @@
             ],
             "x-osbtk-sdk-name": "GpuIndex"
           },
+          "hardwareAcceleration": {
+            "default": true,
+            "description": "Enable GPU hardware acceleration where available (default true; false\nforces CPU processing and reports GPU-only effects as skipped).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "HardwareAcceleration"
+          },
           "includeInvisible": {
             "default": false,
             "description": "Include layers that are not visible.",
@@ -8073,7 +8079,8 @@
             "$ref": "#/components/schemas/ProcessingSettings",
             "default": {
               "backend": "auto",
-              "diskCache": false
+              "diskCache": false,
+              "hardwareAcceleration": true
             },
             "description": "Processing backend, resource and cache settings.",
             "x-osbtk-sdk-name": "Processing"
@@ -15903,6 +15910,12 @@
             ],
             "x-osbtk-sdk-name": "GpuIndex"
           },
+          "hardwareAcceleration": {
+            "default": true,
+            "description": "Enable GPU hardware acceleration where available (default true; false\nforces CPU processing and reports GPU-only effects as skipped).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "HardwareAcceleration"
+          },
           "include": {
             "oneOf": [
               {
@@ -16126,6 +16139,12 @@
               "null"
             ],
             "x-osbtk-sdk-name": "GpuIndex"
+          },
+          "hardwareAcceleration": {
+            "default": true,
+            "description": "Enable GPU hardware acceleration where available (default true; false\nforces CPU processing and reports GPU-only effects as skipped).",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "HardwareAcceleration"
           },
           "include": {
             "oneOf": [
@@ -30507,6 +30526,12 @@
               "null"
             ],
             "x-osbtk-sdk-name": "GpuIndex"
+          },
+          "hardwareAcceleration": {
+            "default": true,
+            "description": "Enable GPU hardware acceleration where available (default true). When\nfalse, processing uses the CPU and GPU-only effects are reported as\nskipped.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "HardwareAcceleration"
           },
           "maxCpuCores": {
             "default": null,
@@ -78119,6 +78144,7 @@
                   "exclude",
                   "gpuAdapter",
                   "gpuIndex",
+                  "hardwareAcceleration",
                   "include",
                   "loops",
                   "maxCpuCores",

@@ -62,6 +62,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="exclude">What to drop, from &#x60;Generator.createGenerateFilter&#x60;..</param>
         /// <param name="gpuAdapter">Preferred GPU adapter name substring..</param>
         /// <param name="gpuIndex">Explicit GPU adapter index..</param>
+        /// <param name="hardwareAcceleration">Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped). (default to true).</param>
         /// <param name="include">What to keep, from &#x60;Generator.createGenerateFilter&#x60;..</param>
         /// <param name="loops">Loop groups, from &#x60;Generator.createCommandLoop&#x60;..</param>
         /// <param name="maxCpuCores">Maximum CPU worker threads..</param>
@@ -76,7 +77,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="sampling">The command sampling, from &#x60;Generator.createSampling&#x60;..</param>
         /// <param name="spriteScale">Render resolution multiplier for generated sprites..</param>
         /// <param name="timeStep">The sample step in milliseconds for baked objects..</param>
-        public GenerateOptionsCreateRequest(double? animationScale = default, ProcessingBackend? backend = default, bool cache = true, List<string> cacheDirectories = default, List<int> cpuCores = default, bool diskCache = default, EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, string gpuAdapter = default, int? gpuIndex = default, GenerateFilter include = default, List<CommandLoop> loops = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool multithreaded = true, List<CommandOffset> offsets = default, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, CommandSampling sampling = default, double? spriteScale = default, double? timeStep = default)
+        public GenerateOptionsCreateRequest(double? animationScale = default, ProcessingBackend? backend = default, bool cache = true, List<string> cacheDirectories = default, List<int> cpuCores = default, bool diskCache = default, EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, GenerateFilter include = default, List<CommandLoop> loops = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool multithreaded = true, List<CommandOffset> offsets = default, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, CommandSampling sampling = default, double? spriteScale = default, double? timeStep = default)
         {
             this.AnimationScale = animationScale;
             this.Backend = backend;
@@ -89,6 +90,7 @@ namespace tochiRes.osbTK.Model
             this.Exclude = exclude;
             this.GpuAdapter = gpuAdapter;
             this.GpuIndex = gpuIndex;
+            this.HardwareAcceleration = hardwareAcceleration;
             this.Include = include;
             this.Loops = loops;
             this.MaxCpuCores = maxCpuCores;
@@ -174,6 +176,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Explicit GPU adapter index.</value>
         [DataMember(Name = "gpuIndex", EmitDefaultValue = true)]
         public int? GpuIndex { get; set; }
+
+        /// <summary>
+        /// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+        /// </summary>
+        /// <value>Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).</value>
+        [DataMember(Name = "hardwareAcceleration", EmitDefaultValue = true)]
+        public bool HardwareAcceleration { get; set; }
 
         /// <summary>
         /// What to keep, from &#x60;Generator.createGenerateFilter&#x60;.
@@ -285,6 +294,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Exclude: ").Append(Exclude).Append("\n");
             sb.Append("  GpuAdapter: ").Append(GpuAdapter).Append("\n");
             sb.Append("  GpuIndex: ").Append(GpuIndex).Append("\n");
+            sb.Append("  HardwareAcceleration: ").Append(HardwareAcceleration).Append("\n");
             sb.Append("  Include: ").Append(Include).Append("\n");
             sb.Append("  Loops: ").Append(Loops).Append("\n");
             sb.Append("  MaxCpuCores: ").Append(MaxCpuCores).Append("\n");

@@ -719,6 +719,7 @@ inline std::string json(const AeStoryboardOptions& value) {
     if (value.expression_sample_step_ms) add("expressionSampleStepMs", sdk::detail::number(*value.expression_sample_step_ms));
     if (value.gpu_adapter) add("gpuAdapter", sdk::detail::quote(*value.gpu_adapter));
     if (value.gpu_index) add("gpuIndex", std::to_string(*value.gpu_index));
+    if (value.hardware_acceleration) add("hardwareAcceleration", (*value.hardware_acceleration ? "true" : "false"));
     if (value.include_invisible) add("includeInvisible", (*value.include_invisible ? "true" : "false"));
     if (value.max_baked_frames) add("maxBakedFrames", std::to_string(*value.max_baked_frames));
     if (value.max_cpu_cores) add("maxCpuCores", std::to_string(*value.max_cpu_cores));
@@ -1528,6 +1529,7 @@ inline std::string json(const ProcessingSettings& value) {
     if (value.disk_cache) add("diskCache", (*value.disk_cache ? "true" : "false"));
     if (value.gpu_adapter) add("gpuAdapter", sdk::detail::quote(*value.gpu_adapter));
     if (value.gpu_index) add("gpuIndex", std::to_string(*value.gpu_index));
+    if (value.hardware_acceleration) add("hardwareAcceleration", (*value.hardware_acceleration ? "true" : "false"));
     if (value.max_cpu_cores) add("maxCpuCores", std::to_string(*value.max_cpu_cores));
     if (value.max_gpu_frames) add("maxGpuFrames", std::to_string(*value.max_gpu_frames));
     if (value.max_gpu_vram_mb) add("maxGpuVramMb", std::to_string(*value.max_gpu_vram_mb));

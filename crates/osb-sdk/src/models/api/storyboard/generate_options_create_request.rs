@@ -72,6 +72,12 @@ pub struct GenerateOptionsCreateRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub gpu_index: Option<Option<i32>>,
+    /// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+    #[serde(
+        rename = "hardwareAcceleration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hardware_acceleration: Option<bool>,
     /// What to keep, from `Generator.createGenerateFilter`.
     #[serde(
         rename = "include",
@@ -174,6 +180,7 @@ impl GenerateOptionsCreateRequest {
             exclude: None,
             gpu_adapter: None,
             gpu_index: None,
+            hardware_acceleration: None,
             include: None,
             loops: None,
             max_cpu_cores: None,

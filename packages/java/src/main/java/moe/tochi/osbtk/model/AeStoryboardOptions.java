@@ -169,6 +169,11 @@ public class AeStoryboardOptions {
   @javax.annotation.Nullable
   private Integer gpuIndex;
 
+  public static final String SERIALIZED_NAME_HARDWARE_ACCELERATION = "hardwareAcceleration";
+  @SerializedName(SERIALIZED_NAME_HARDWARE_ACCELERATION)
+  @javax.annotation.Nullable
+  private Boolean hardwareAcceleration = true;
+
   public static final String SERIALIZED_NAME_INCLUDE_INVISIBLE = "includeInvisible";
   @SerializedName(SERIALIZED_NAME_INCLUDE_INVISIBLE)
   @javax.annotation.Nullable
@@ -688,6 +693,25 @@ public class AeStoryboardOptions {
   }
 
 
+  public AeStoryboardOptions hardwareAcceleration(@javax.annotation.Nullable Boolean hardwareAcceleration) {
+    this.hardwareAcceleration = hardwareAcceleration;
+    return this;
+  }
+
+  /**
+   * Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+   * @return hardwareAcceleration
+   */
+  @javax.annotation.Nullable
+  public Boolean getHardwareAcceleration() {
+    return hardwareAcceleration;
+  }
+
+  public void setHardwareAcceleration(@javax.annotation.Nullable Boolean hardwareAcceleration) {
+    this.hardwareAcceleration = hardwareAcceleration;
+  }
+
+
   public AeStoryboardOptions includeInvisible(@javax.annotation.Nullable Boolean includeInvisible) {
     this.includeInvisible = includeInvisible;
     return this;
@@ -1030,6 +1054,7 @@ public class AeStoryboardOptions {
         Objects.equals(this.expressionSampleStepMs, aeStoryboardOptions.expressionSampleStepMs) &&
         Objects.equals(this.gpuAdapter, aeStoryboardOptions.gpuAdapter) &&
         Objects.equals(this.gpuIndex, aeStoryboardOptions.gpuIndex) &&
+        Objects.equals(this.hardwareAcceleration, aeStoryboardOptions.hardwareAcceleration) &&
         Objects.equals(this.includeInvisible, aeStoryboardOptions.includeInvisible) &&
         Objects.equals(this.maxBakedFrames, aeStoryboardOptions.maxBakedFrames) &&
         Objects.equals(this.maxCpuCores, aeStoryboardOptions.maxCpuCores) &&
@@ -1054,7 +1079,7 @@ public class AeStoryboardOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, gpuAdapter, gpuIndex, includeInvisible, maxBakedFrames, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
+    return Objects.hash(animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, gpuAdapter, gpuIndex, hardwareAcceleration, includeInvisible, maxBakedFrames, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1090,6 +1115,7 @@ public class AeStoryboardOptions {
     sb.append("    expressionSampleStepMs: ").append(toIndentedString(expressionSampleStepMs)).append("\n");
     sb.append("    gpuAdapter: ").append(toIndentedString(gpuAdapter)).append("\n");
     sb.append("    gpuIndex: ").append(toIndentedString(gpuIndex)).append("\n");
+    sb.append("    hardwareAcceleration: ").append(toIndentedString(hardwareAcceleration)).append("\n");
     sb.append("    includeInvisible: ").append(toIndentedString(includeInvisible)).append("\n");
     sb.append("    maxBakedFrames: ").append(toIndentedString(maxBakedFrames)).append("\n");
     sb.append("    maxCpuCores: ").append(toIndentedString(maxCpuCores)).append("\n");
@@ -1124,7 +1150,7 @@ public class AeStoryboardOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
+    openapiFields = new HashSet<String>(Arrays.asList("animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

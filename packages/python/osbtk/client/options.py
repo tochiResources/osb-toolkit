@@ -1741,6 +1741,9 @@ class GenerateOptionsCreateOptions:
     gpuAdapter: Optional[str] = None
     # Explicit GPU adapter index.
     gpuIndex: Optional[int] = None
+    # Enable GPU hardware acceleration where available (default true; false
+    # forces CPU processing and reports GPU-only effects as skipped).
+    hardwareAcceleration: Optional[bool] = None
     # What to keep, from `Generator.createGenerateFilter`.
     include: Optional[GenerateFilter] = None
     # Loop groups, from `Generator.createCommandLoop`.

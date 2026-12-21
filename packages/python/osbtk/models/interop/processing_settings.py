@@ -35,11 +35,12 @@ class ProcessingSettings(BaseModel):
     disk_cache: Optional[StrictBool] = Field(default=False, description="Store generated textures/frames on disk instead of only in memory.", alias="diskCache")
     gpu_adapter: Optional[StrictStr] = Field(default=None, description="Preferred GPU adapter name substring.", alias="gpuAdapter")
     gpu_index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Explicit GPU adapter index.", alias="gpuIndex")
+    hardware_acceleration: Optional[StrictBool] = Field(default=True, description="Enable GPU hardware acceleration where available (default true). When false, processing uses the CPU and GPU-only effects are reported as skipped.", alias="hardwareAcceleration")
     max_cpu_cores: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU worker threads (clamped to the detected core count).", alias="maxCpuCores")
     max_gpu_frames: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum number of GPU frames allowed in flight.", alias="maxGpuFrames")
     max_gpu_vram_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum GPU VRAM budget in MiB for working textures.", alias="maxGpuVramMb")
     max_memory_mb: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Maximum CPU memory budget in MiB (advisory; used for cache/worker caps).", alias="maxMemoryMb")
-    __properties: ClassVar[List[str]] = ["backend", "cacheDirectories", "cpuCores", "diskCache", "gpuAdapter", "gpuIndex", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb"]
+    __properties: ClassVar[List[str]] = ["backend", "cacheDirectories", "cpuCores", "diskCache", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -128,6 +129,7 @@ class ProcessingSettings(BaseModel):
             "diskCache": obj.get("diskCache") if obj.get("diskCache") is not None else False,
             "gpuAdapter": obj.get("gpuAdapter"),
             "gpuIndex": obj.get("gpuIndex"),
+            "hardwareAcceleration": obj.get("hardwareAcceleration") if obj.get("hardwareAcceleration") is not None else True,
             "maxCpuCores": obj.get("maxCpuCores"),
             "maxGpuFrames": obj.get("maxGpuFrames"),
             "maxGpuVramMb": obj.get("maxGpuVramMb"),

@@ -63,6 +63,8 @@ type AeStoryboardOptions struct {
 	GpuAdapter NullableString `json:"gpuAdapter,omitempty"`
 	// Explicit GPU adapter index.
 	GpuIndex NullableInt32 `json:"gpuIndex,omitempty"`
+	// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+	HardwareAcceleration *bool `json:"hardwareAcceleration,omitempty"`
 	// Include layers that are not visible.
 	IncludeInvisible *bool `json:"includeInvisible,omitempty"`
 	// Maximum number of frames generated for one layer (default 600).
@@ -123,6 +125,8 @@ func NewAeStoryboardOptions() *AeStoryboardOptions {
 	this.ExpandPrecompositions = &expandPrecompositions
 	var expressionEnabled bool = true
 	this.ExpressionEnabled = &expressionEnabled
+	var hardwareAcceleration bool = true
+	this.HardwareAcceleration = &hardwareAcceleration
 	var includeInvisible bool = false
 	this.IncludeInvisible = &includeInvisible
 	var perGlyphText bool = false
@@ -167,6 +171,8 @@ func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	this.ExpandPrecompositions = &expandPrecompositions
 	var expressionEnabled bool = true
 	this.ExpressionEnabled = &expressionEnabled
+	var hardwareAcceleration bool = true
+	this.HardwareAcceleration = &hardwareAcceleration
 	var includeInvisible bool = false
 	this.IncludeInvisible = &includeInvisible
 	var perGlyphText bool = false
@@ -1000,6 +1006,38 @@ func (o *AeStoryboardOptions) UnsetGpuIndex() {
 	o.GpuIndex.Unset()
 }
 
+// GetHardwareAcceleration returns the HardwareAcceleration field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetHardwareAcceleration() bool {
+	if o == nil || IsNil(o.HardwareAcceleration) {
+		var ret bool
+		return ret
+	}
+	return *o.HardwareAcceleration
+}
+
+// GetHardwareAccelerationOk returns a tuple with the HardwareAcceleration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetHardwareAccelerationOk() (*bool, bool) {
+	if o == nil || IsNil(o.HardwareAcceleration) {
+		return nil, false
+	}
+	return o.HardwareAcceleration, true
+}
+
+// HasHardwareAcceleration returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasHardwareAcceleration() bool {
+	if o != nil && !IsNil(o.HardwareAcceleration) {
+		return true
+	}
+
+	return false
+}
+
+// SetHardwareAcceleration gets a reference to the given bool and assigns it to the HardwareAcceleration field.
+func (o *AeStoryboardOptions) SetHardwareAcceleration(v bool) {
+	o.HardwareAcceleration = &v
+}
+
 // GetIncludeInvisible returns the IncludeInvisible field value if set, zero value otherwise.
 func (o *AeStoryboardOptions) GetIncludeInvisible() bool {
 	if o == nil || IsNil(o.IncludeInvisible) {
@@ -1675,6 +1713,9 @@ func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	}
 	if o.GpuIndex.IsSet() {
 		toSerialize["gpuIndex"] = o.GpuIndex.Get()
+	}
+	if !IsNil(o.HardwareAcceleration) {
+		toSerialize["hardwareAcceleration"] = o.HardwareAcceleration
 	}
 	if !IsNil(o.IncludeInvisible) {
 		toSerialize["includeInvisible"] = o.IncludeInvisible

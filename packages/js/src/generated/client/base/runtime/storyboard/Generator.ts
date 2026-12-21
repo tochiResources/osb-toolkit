@@ -1778,7 +1778,7 @@ export abstract class Generator implements Disposable {
      *
      * @param sampling The command sampling, from `Generator.createSampling`.
      * @param timeStep The sample step in milliseconds for baked objects.
-     * @param options The remaining options (`animationScale`, `backend`, `cache`, `cacheDirectories`, `cpuCores`, `diskCache`, `easingBake`, `easingIntensities`, `exclude`, `gpuAdapter`, `gpuIndex`, `include`, `loops`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `multithreaded`, `offsets`, `projection`, `projectionDepthFade`, `projectionWarp`, `spriteScale`).
+     * @param options The remaining options (`animationScale`, `backend`, `cache`, `cacheDirectories`, `cpuCores`, `diskCache`, `easingBake`, `easingIntensities`, `exclude`, `gpuAdapter`, `gpuIndex`, `hardwareAcceleration`, `include`, `loops`, `maxCpuCores`, `maxGpuFrames`, `maxGpuVramMb`, `maxMemoryMb`, `multithreaded`, `offsets`, `projection`, `projectionDepthFade`, `projectionWarp`, `spriteScale`).
      *
      * @returns The generate options
      */

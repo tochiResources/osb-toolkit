@@ -1834,6 +1834,7 @@ public abstract class Generator implements AutoCloseable {
             .exclude(options.exclude)
             .gpuAdapter(options.gpuAdapter)
             .gpuIndex(options.gpuIndex)
+            .hardwareAcceleration(options.hardwareAcceleration)
             .include(options.include)
             .loops(options.loops)
             .maxCpuCores(options.maxCpuCores)

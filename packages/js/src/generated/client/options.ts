@@ -3718,6 +3718,11 @@ export interface GenerateOptionsCreateOptions {
      */
     gpuIndex?: number | null;
     /**
+     * Enable GPU hardware acceleration where available (default true; false
+     * forces CPU processing and reports GPU-only effects as skipped).
+     */
+    hardwareAcceleration?: boolean;
+    /**
      * What to keep, from `Generator.createGenerateFilter`.
      */
     include?: GenerateFilter | null;
@@ -3779,7 +3784,7 @@ export interface GenerateOptionsCreateOptions {
 
 /** Type guard for {@link GenerateOptionsCreateOptions}. */
 export function isGenerateOptionsCreateOptions(value: unknown): value is GenerateOptionsCreateOptions {
-    return typeof value === 'object' && value !== null && ('animationScale' in value || 'backend' in value || 'cache' in value || 'cacheDirectories' in value || 'cpuCores' in value || 'diskCache' in value || 'easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'gpuAdapter' in value || 'gpuIndex' in value || 'include' in value || 'loops' in value || 'maxCpuCores' in value || 'maxGpuFrames' in value || 'maxGpuVramMb' in value || 'maxMemoryMb' in value || 'multithreaded' in value || 'offsets' in value || 'projection' in value || 'projectionDepthFade' in value || 'projectionWarp' in value || 'sampling' in value || 'spriteScale' in value || 'timeStep' in value);
+    return typeof value === 'object' && value !== null && ('animationScale' in value || 'backend' in value || 'cache' in value || 'cacheDirectories' in value || 'cpuCores' in value || 'diskCache' in value || 'easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'gpuAdapter' in value || 'gpuIndex' in value || 'hardwareAcceleration' in value || 'include' in value || 'loops' in value || 'maxCpuCores' in value || 'maxGpuFrames' in value || 'maxGpuVramMb' in value || 'maxMemoryMb' in value || 'multithreaded' in value || 'offsets' in value || 'projection' in value || 'projectionDepthFade' in value || 'projectionWarp' in value || 'sampling' in value || 'spriteScale' in value || 'timeStep' in value);
 }
 
 /**

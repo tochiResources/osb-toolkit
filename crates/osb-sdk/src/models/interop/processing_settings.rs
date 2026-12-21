@@ -42,6 +42,12 @@ pub struct ProcessingSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub gpu_index: Option<Option<i32>>,
+    /// Enable GPU hardware acceleration where available (default true). When false, processing uses the CPU and GPU-only effects are reported as skipped.
+    #[serde(
+        rename = "hardwareAcceleration",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub hardware_acceleration: Option<bool>,
     /// Maximum CPU worker threads (clamped to the detected core count).
     #[serde(
         rename = "maxCpuCores",
@@ -86,6 +92,7 @@ impl ProcessingSettings {
             disk_cache: None,
             gpu_adapter: None,
             gpu_index: None,
+            hardware_acceleration: None,
             max_cpu_cores: None,
             max_gpu_frames: None,
             max_gpu_vram_mb: None,

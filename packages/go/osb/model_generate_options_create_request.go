@@ -41,6 +41,8 @@ type GenerateOptionsCreateRequest struct {
 	GpuAdapter NullableString `json:"gpuAdapter,omitempty"`
 	// Explicit GPU adapter index.
 	GpuIndex NullableInt32 `json:"gpuIndex,omitempty"`
+	// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+	HardwareAcceleration *bool `json:"hardwareAcceleration,omitempty"`
 	// What to keep, from `Generator.createGenerateFilter`.
 	Include NullableGenerateFilter `json:"include,omitempty"`
 	// Loop groups, from `Generator.createCommandLoop`.
@@ -79,6 +81,8 @@ func NewGenerateOptionsCreateRequest() *GenerateOptionsCreateRequest {
 	this := GenerateOptionsCreateRequest{}
 	var cache bool = true
 	this.Cache = &cache
+	var hardwareAcceleration bool = true
+	this.HardwareAcceleration = &hardwareAcceleration
 	var multithreaded bool = true
 	this.Multithreaded = &multithreaded
 	var projectionDepthFade bool = true
@@ -95,6 +99,8 @@ func NewGenerateOptionsCreateRequestWithDefaults() *GenerateOptionsCreateRequest
 	this := GenerateOptionsCreateRequest{}
 	var cache bool = true
 	this.Cache = &cache
+	var hardwareAcceleration bool = true
+	this.HardwareAcceleration = &hardwareAcceleration
 	var multithreaded bool = true
 	this.Multithreaded = &multithreaded
 	var projectionDepthFade bool = true
@@ -509,6 +515,38 @@ func (o *GenerateOptionsCreateRequest) SetGpuIndexNil() {
 // UnsetGpuIndex ensures that no value is present for GpuIndex, not even an explicit nil
 func (o *GenerateOptionsCreateRequest) UnsetGpuIndex() {
 	o.GpuIndex.Unset()
+}
+
+// GetHardwareAcceleration returns the HardwareAcceleration field value if set, zero value otherwise.
+func (o *GenerateOptionsCreateRequest) GetHardwareAcceleration() bool {
+	if o == nil || IsNil(o.HardwareAcceleration) {
+		var ret bool
+		return ret
+	}
+	return *o.HardwareAcceleration
+}
+
+// GetHardwareAccelerationOk returns a tuple with the HardwareAcceleration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateOptionsCreateRequest) GetHardwareAccelerationOk() (*bool, bool) {
+	if o == nil || IsNil(o.HardwareAcceleration) {
+		return nil, false
+	}
+	return o.HardwareAcceleration, true
+}
+
+// HasHardwareAcceleration returns a boolean if a field has been set.
+func (o *GenerateOptionsCreateRequest) HasHardwareAcceleration() bool {
+	if o != nil && !IsNil(o.HardwareAcceleration) {
+		return true
+	}
+
+	return false
+}
+
+// SetHardwareAcceleration gets a reference to the given bool and assigns it to the HardwareAcceleration field.
+func (o *GenerateOptionsCreateRequest) SetHardwareAcceleration(v bool) {
+	o.HardwareAcceleration = &v
 }
 
 // GetInclude returns the Include field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1089,6 +1127,9 @@ func (o GenerateOptionsCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.GpuIndex.IsSet() {
 		toSerialize["gpuIndex"] = o.GpuIndex.Get()
+	}
+	if !IsNil(o.HardwareAcceleration) {
+		toSerialize["hardwareAcceleration"] = o.HardwareAcceleration
 	}
 	if o.Include.IsSet() {
 		toSerialize["include"] = o.Include.Get()

@@ -532,6 +532,7 @@ inline std::string json(const GenerateOptions& value) {
     if (value.exclude) add("exclude", json(*value.exclude));
     if (value.gpu_adapter) add("gpuAdapter", sdk::detail::quote(*value.gpu_adapter));
     if (value.gpu_index) add("gpuIndex", std::to_string(*value.gpu_index));
+    if (value.hardware_acceleration) add("hardwareAcceleration", (*value.hardware_acceleration ? "true" : "false"));
     if (value.include) add("include", json(*value.include));
     if (value.loops) add("loops", json(*value.loops));
     if (value.max_cpu_cores) add("maxCpuCores", std::to_string(*value.max_cpu_cores));

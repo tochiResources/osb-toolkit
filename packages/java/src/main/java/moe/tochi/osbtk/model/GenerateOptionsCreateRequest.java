@@ -117,6 +117,11 @@ public class GenerateOptionsCreateRequest {
   @javax.annotation.Nullable
   private Integer gpuIndex;
 
+  public static final String SERIALIZED_NAME_HARDWARE_ACCELERATION = "hardwareAcceleration";
+  @SerializedName(SERIALIZED_NAME_HARDWARE_ACCELERATION)
+  @javax.annotation.Nullable
+  private Boolean hardwareAcceleration = true;
+
   public static final String SERIALIZED_NAME_INCLUDE = "include";
   @SerializedName(SERIALIZED_NAME_INCLUDE)
   @javax.annotation.Nullable
@@ -421,6 +426,25 @@ public class GenerateOptionsCreateRequest {
 
   public void setGpuIndex(@javax.annotation.Nullable Integer gpuIndex) {
     this.gpuIndex = gpuIndex;
+  }
+
+
+  public GenerateOptionsCreateRequest hardwareAcceleration(@javax.annotation.Nullable Boolean hardwareAcceleration) {
+    this.hardwareAcceleration = hardwareAcceleration;
+    return this;
+  }
+
+  /**
+   * Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+   * @return hardwareAcceleration
+   */
+  @javax.annotation.Nullable
+  public Boolean getHardwareAcceleration() {
+    return hardwareAcceleration;
+  }
+
+  public void setHardwareAcceleration(@javax.annotation.Nullable Boolean hardwareAcceleration) {
+    this.hardwareAcceleration = hardwareAcceleration;
   }
 
 
@@ -731,6 +755,7 @@ public class GenerateOptionsCreateRequest {
         Objects.equals(this.exclude, generateOptionsCreateRequest.exclude) &&
         Objects.equals(this.gpuAdapter, generateOptionsCreateRequest.gpuAdapter) &&
         Objects.equals(this.gpuIndex, generateOptionsCreateRequest.gpuIndex) &&
+        Objects.equals(this.hardwareAcceleration, generateOptionsCreateRequest.hardwareAcceleration) &&
         Objects.equals(this.include, generateOptionsCreateRequest.include) &&
         Objects.equals(this.loops, generateOptionsCreateRequest.loops) &&
         Objects.equals(this.maxCpuCores, generateOptionsCreateRequest.maxCpuCores) &&
@@ -753,7 +778,7 @@ public class GenerateOptionsCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(animationScale, backend, cache, cacheDirectories, cpuCores, diskCache, easingBake, easingIntensities, exclude, gpuAdapter, gpuIndex, include, loops, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, multithreaded, offsets, projection, projectionDepthFade, projectionWarp, sampling, spriteScale, timeStep);
+    return Objects.hash(animationScale, backend, cache, cacheDirectories, cpuCores, diskCache, easingBake, easingIntensities, exclude, gpuAdapter, gpuIndex, hardwareAcceleration, include, loops, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, multithreaded, offsets, projection, projectionDepthFade, projectionWarp, sampling, spriteScale, timeStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -778,6 +803,7 @@ public class GenerateOptionsCreateRequest {
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    gpuAdapter: ").append(toIndentedString(gpuAdapter)).append("\n");
     sb.append("    gpuIndex: ").append(toIndentedString(gpuIndex)).append("\n");
+    sb.append("    hardwareAcceleration: ").append(toIndentedString(hardwareAcceleration)).append("\n");
     sb.append("    include: ").append(toIndentedString(include)).append("\n");
     sb.append("    loops: ").append(toIndentedString(loops)).append("\n");
     sb.append("    maxCpuCores: ").append(toIndentedString(maxCpuCores)).append("\n");
@@ -810,7 +836,7 @@ public class GenerateOptionsCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"));
+    openapiFields = new HashSet<String>(Arrays.asList("animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

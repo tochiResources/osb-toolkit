@@ -87,7 +87,7 @@ public class BakePlanOptions {
   public static final String SERIALIZED_NAME_PROCESSING = "processing";
   @SerializedName(SERIALIZED_NAME_PROCESSING)
   @javax.annotation.Nullable
-  private ProcessingSettings processing = new ProcessingSettings().diskCache(false);
+  private ProcessingSettings processing = new ProcessingSettings().diskCache(false).hardwareAcceleration(true);
 
   public static final String SERIALIZED_NAME_SB_PREFIX = "sbPrefix";
   @SerializedName(SERIALIZED_NAME_SB_PREFIX)

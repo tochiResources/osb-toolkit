@@ -87,6 +87,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="expressionSampleStepMs">Expression sampling step in milliseconds (default 1000 / 60)..</param>
         /// <param name="gpuAdapter">Preferred GPU adapter name substring..</param>
         /// <param name="gpuIndex">Explicit GPU adapter index..</param>
+        /// <param name="hardwareAcceleration">Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped). (default to true).</param>
         /// <param name="includeInvisible">Include layers that are not visible. (default to false).</param>
         /// <param name="maxBakedFrames">Maximum number of frames generated for one layer (default 600)..</param>
         /// <param name="maxCpuCores">Maximum CPU worker threads..</param>
@@ -103,7 +104,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="textureDirectory">Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files..</param>
         /// <param name="texturePrefix">Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;)..</param>
         /// <param name="textureSupersample">Supersampling factor used for generated shape/solid textures. (default to 1).</param>
-        public AeStoryboardOptions(double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, string gpuAdapter = default, int? gpuIndex = default, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
+        public AeStoryboardOptions(double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
         {
             this.AnimationFrameRate = animationFrameRate;
             this.AnimationScale = animationScale;
@@ -129,6 +130,7 @@ namespace tochiRes.osbTK.Model
             this.ExpressionSampleStepMs = expressionSampleStepMs;
             this.GpuAdapter = gpuAdapter;
             this.GpuIndex = gpuIndex;
+            this.HardwareAcceleration = hardwareAcceleration;
             this.IncludeInvisible = includeInvisible;
             this.MaxBakedFrames = maxBakedFrames;
             this.MaxCpuCores = maxCpuCores;
@@ -281,6 +283,13 @@ namespace tochiRes.osbTK.Model
         public int? GpuIndex { get; set; }
 
         /// <summary>
+        /// Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).
+        /// </summary>
+        /// <value>Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped).</value>
+        [DataMember(Name = "hardwareAcceleration", EmitDefaultValue = true)]
+        public bool HardwareAcceleration { get; set; }
+
+        /// <summary>
         /// Include layers that are not visible.
         /// </summary>
         /// <value>Include layers that are not visible.</value>
@@ -415,6 +424,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  ExpressionSampleStepMs: ").Append(ExpressionSampleStepMs).Append("\n");
             sb.Append("  GpuAdapter: ").Append(GpuAdapter).Append("\n");
             sb.Append("  GpuIndex: ").Append(GpuIndex).Append("\n");
+            sb.Append("  HardwareAcceleration: ").Append(HardwareAcceleration).Append("\n");
             sb.Append("  IncludeInvisible: ").Append(IncludeInvisible).Append("\n");
             sb.Append("  MaxBakedFrames: ").Append(MaxBakedFrames).Append("\n");
             sb.Append("  MaxCpuCores: ").Append(MaxCpuCores).Append("\n");

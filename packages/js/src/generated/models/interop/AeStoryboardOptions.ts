@@ -150,6 +150,11 @@ export interface AeStoryboardOptions {
      */
     gpuIndex?: number | null;
     /**
+     * Enable GPU hardware acceleration where available (default true; false
+     * forces CPU processing and reports GPU-only effects as skipped).
+     */
+    hardwareAcceleration?: boolean;
+    /**
      * Include layers that are not visible.
      */
     includeInvisible?: boolean;
@@ -269,6 +274,7 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
         'expressionSampleStepMs': json['expressionSampleStepMs'] === undefined ? undefined : json['expressionSampleStepMs'] === null ? null : json['expressionSampleStepMs'],
         'gpuAdapter': json['gpuAdapter'] === undefined ? undefined : json['gpuAdapter'] === null ? null : json['gpuAdapter'],
         'gpuIndex': json['gpuIndex'] === undefined ? undefined : json['gpuIndex'] === null ? null : json['gpuIndex'],
+        'hardwareAcceleration': json['hardwareAcceleration'] == null ? undefined : json['hardwareAcceleration'],
         'includeInvisible': json['includeInvisible'] == null ? undefined : json['includeInvisible'],
         'maxBakedFrames': json['maxBakedFrames'] === undefined ? undefined : json['maxBakedFrames'] === null ? null : json['maxBakedFrames'],
         'maxCpuCores': json['maxCpuCores'] === undefined ? undefined : json['maxCpuCores'] === null ? null : json['maxCpuCores'],
@@ -327,6 +333,7 @@ export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | nul
         'expressionSampleStepMs': value['expressionSampleStepMs'],
         'gpuAdapter': value['gpuAdapter'],
         'gpuIndex': value['gpuIndex'],
+        'hardwareAcceleration': value['hardwareAcceleration'],
         'includeInvisible': value['includeInvisible'],
         'maxBakedFrames': value['maxBakedFrames'],
         'maxCpuCores': value['maxCpuCores'],

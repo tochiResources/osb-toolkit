@@ -1026,6 +1026,9 @@ func (c *generatorBase) CreateGenerateOptions(ctx context.Context, options osbCl
 	if options.GpuIndex != nil {
 		body.SetGpuIndex(*options.GpuIndex)
 	}
+	if options.HardwareAcceleration != nil {
+		body.SetHardwareAcceleration(*options.HardwareAcceleration)
+	}
 	if options.Include != nil {
 		body.SetInclude(*options.Include)
 	}

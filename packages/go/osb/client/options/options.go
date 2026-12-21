@@ -2221,6 +2221,9 @@ type GenerateOptionsCreateOptions struct {
 	GpuAdapter *string
 	// Explicit GPU adapter index.
 	GpuIndex *int32
+	// Enable GPU hardware acceleration where available (default true; false
+	// forces CPU processing and reports GPU-only effects as skipped).
+	HardwareAcceleration *bool
 	// What to keep, from `Generator.createGenerateFilter`.
 	Include *osb.GenerateFilter
 	// Loop groups, from `Generator.createCommandLoop`.
