@@ -3,6 +3,13 @@ import type { MediaInfoRequest, StoryboardVideoExportRequest } from '@tochii/osb
 import * as native from '@tochii/osb-sdk-wasm/runtime';
 import type { IO, IOContext } from '@tochii/osb-sdk-wasm/types';
 
+import {
+  createNativeBridgeRuntime,
+  nativeAddon,
+  nativeBridgeExec,
+  nativeTransportEnabled,
+  type NativeRuntimeBridge,
+} from '../native';
 import { Configuration, type FetchAPI, type Middleware } from './runtime';
 
 /** A filesystem option value accepted by the SDK factories and options. */
@@ -78,6 +85,55 @@ function withRequestFilesystem(request: unknown): unknown {
   };
 }
 
+function isNativeMode(): boolean {
+  return nativeTransportEnabled();
+}
+
+function nativeBackendAvailable(): boolean {
+  return isNativeMode() && nativeAddon() !== undefined;
+}
+
+function shouldUseNativeTransport(request: unknown): boolean {
+  if (!nativeBackendAvailable()) {
+    return false;
+  }
+  const scope = globalThis as { __osbtk_io_environment?: string };
+  if (scope.__osbtk_io_environment === 'browser' || scope.__osbtk_io_environment === 'memory') {
+    return false;
+  }
+  const fields =
+    typeof request === 'object' && request !== null && !Array.isArray(request)
+      ? (request as Record<string, unknown>)
+      : {};
+  const filesystem =
+    fields.filesystem === 'native' || fields.filesystem === 'memory'
+      ? fields.filesystem
+      : currentRequestFilesystem();
+  return filesystem === 'native';
+}
+
+function nativeResult(request: unknown, response: unknown): unknown {
+  if (typeof request !== 'object' || request === null || Array.isArray(request)) {
+    return response;
+  }
+  if (typeof response !== 'object' || response === null || Array.isArray(response)) {
+    return response;
+  }
+  const op = (request as Record<string, unknown>).op;
+  const result = response as Record<string, unknown>;
+  if ((op === 'IO.tempDir' || op === 'IO.tempDirSync') && typeof result.value === 'string') {
+    const value = result.value;
+    const rootDrive = /^[A-Za-z]:[\\/]$/.test(value);
+    const trimmed = value.replace(/[\\/]+$/, '');
+    return { ...result, value: rootDrive || trimmed.length === 0 ? value : trimmed };
+  }
+  return response;
+}
+
+function nativeRequest(request: unknown): unknown {
+  return nativeResult(request, nativeBridgeExec(request));
+}
+
 /**
  * The SDK's bridge transport helpers: route the generated OpenAPI clients to the
  * native JSON bridge instead of the network. Generated client supersets use
@@ -135,6 +191,10 @@ export function nativeFetch(): FetchAPI {
         ? (request as Record<string, unknown>)
         : undefined;
     const op = fields?.op;
+    const routed = withRequestFilesystem(request);
+    if (shouldUseNativeTransport(routed)) {
+      return nativeRequest(routed);
+    }
     if (op === 'Media.exportStoryboardVideo' || op === 'Media.info') {
       const payload: Record<string, unknown> = { ...fields };
       delete payload.op;
@@ -144,7 +204,7 @@ export function nativeFetch(): FetchAPI {
       }
       return await mediaInfo(payload as unknown as MediaInfoRequest);
     }
-    return native.invoke(withRequestFilesystem(request));
+    return native.invoke(routed);
   });
 }
 
@@ -193,15 +253,18 @@ let sharedIO: IO | undefined;
 /** Creates an IO host for one context. */
 export type IOHostFactory = () => IO;
 
-const ioHosts: Partial<Record<ResolvedIOContext, IOHostFactory>> = {};
+type RegisteredIOContext = ResolvedIOContext | 'native';
+
+const ioHosts: Partial<Record<RegisteredIOContext, IOHostFactory>> = {};
 
 /**
  * Installs the IO host of a context. The package entry points install theirs:
  * `@tochii/osb-sdk-js` installs both, `/node` installs the Node host plus the
- * in-memory browser host (for `filesystem: 'memory'`), and `/browser` installs
- * the browser host only.
+ * in-memory browser host (for `filesystem: 'memory'`), `/native` installs the
+ * native FFI host plus the WASM hosts for browser/memory switches, and
+ * `/browser` installs the browser host only.
  */
-export function registerIOHost(context: ResolvedIOContext, create: IOHostFactory): void {
+export function registerIOHost(context: RegisteredIOContext, create: IOHostFactory): void {
   ioHosts[context] = create;
 }
 
@@ -211,7 +274,7 @@ function detectIOContext(): ResolvedIOContext {
   return ioHosts.browser ? 'browser' : detected;
 }
 
-function createIO(context: ResolvedIOContext): IO {
+function createIO(context: RegisteredIOContext): IO {
   const create = ioHosts[context];
   if (!create) {
     throw new Error(
@@ -219,6 +282,13 @@ function createIO(context: ResolvedIOContext): IO {
     );
   }
   return create();
+}
+
+function createResolvedIO(context: ResolvedIOContext): IO {
+  if (isNativeMode() && context === 'node' && nativeBackendAvailable() && ioHosts.native) {
+    return createIO('native');
+  }
+  return createIO(context);
 }
 
 function resetSharedConfigurations(): void {
@@ -235,18 +305,28 @@ function resetSharedConfigurations(): void {
  * An explicit context selects that host; `'auto'` resolves the detected host.
  * Passing no context keeps the current shared host (or resolves it on first use).
  */
-export function resolveIO(context?: IOContext): IO {
-  if (context !== undefined) {
-    const resolved: ResolvedIOContext = context === 'auto' ? detectIOContext() : context;
-    sharedIO = createIO(resolved);
+export function resolveIO(context?: IOContext | 'native' | 'memory'): IO {
+  const select = (resolved: ResolvedIOContext): IO => {
+    sharedIO = createResolvedIO(resolved);
     requestContextState.filesystem = filesystemForContext(resolved);
-    resetSharedConfigurations();
+    if (resolved === 'node') {
+      (globalThis as { __osbtk_io_environment?: string }).__osbtk_io_environment = 'node';
+    }
     return sharedIO;
+  };
+  if (context !== undefined) {
+    const resolved: ResolvedIOContext =
+      context === 'auto'
+        ? detectIOContext()
+        : context === 'browser' || context === 'memory'
+          ? 'browser'
+          : 'node';
+    const io = select(resolved);
+    resetSharedConfigurations();
+    return io;
   }
   if (!sharedIO) {
-    const resolved = detectIOContext();
-    sharedIO = createIO(resolved);
-    requestContextState.filesystem = filesystemForContext(resolved);
+    return select(detectIOContext());
   }
   return sharedIO;
 }
@@ -303,12 +383,16 @@ export interface ResolvedClientConfiguration {
 }
 
 interface OwnedRuntime {
-  handle: native.Runtime;
+  handle: native.Runtime | NativeRuntimeBridge;
   configuration: Configuration;
   dispose(): void;
 }
 
-const finalizer = new FinalizationRegistry<native.Runtime>(handle => handle.dispose());
+interface FramedRuntime {
+  dispose(): void;
+}
+
+const finalizer = new FinalizationRegistry<FramedRuntime>(handle => handle.dispose());
 
 /**
  * Resolves the configuration for a stateless generated client superset. When no
@@ -338,17 +422,39 @@ export function resolveRuntimeConfiguration(
   if (configuration) {
     return { configuration, dispose: () => {} };
   }
-  const handle = new native.Runtime(width, height);
+  let handle: native.Runtime | NativeRuntimeBridge | undefined;
+  if (
+    isNativeMode() &&
+    currentRequestFilesystem() === 'native' &&
+    !(
+      (globalThis as { __osbtk_io_environment?: string }).__osbtk_io_environment === 'browser' ||
+      (globalThis as { __osbtk_io_environment?: string }).__osbtk_io_environment === 'memory'
+    )
+  ) {
+    handle = createNativeBridgeRuntime(width, height);
+  }
+  const runtimeHandle = handle ?? new native.Runtime(width, height);
   const owned: OwnedRuntime = {
-    handle,
-    configuration: runtimeConfiguration(handle),
+    handle: runtimeHandle,
+    configuration: runtimeConfiguration(runtimeHandle),
     dispose: () => {
       finalizer.unregister(owned);
-      handle.dispose();
+      runtimeHandle.dispose();
     },
   };
-  finalizer.register(owned, handle, owned);
+  finalizer.register(owned, runtimeHandle, owned);
   return { configuration: owned.configuration, dispose: owned.dispose };
+}
+
+/** The engine version from the active native or WASM transport. */
+export function engineVersion(): string {
+  resolveIO();
+  const request = withRequestFilesystem({ op: 'Engine.version' });
+  if (shouldUseNativeTransport(request)) {
+    const result = nativeRequest(request) as { version?: string };
+    if (typeof result.version === 'string') return result.version;
+  }
+  return (native.Stateless.Engine.version() as { version: string }).version;
 }
 
 interface ClientLifecycle {
@@ -402,5 +508,9 @@ function jsonResponse(value: unknown, status: number): Response {
  */
 export function syncIOExec(request: unknown): unknown {
   resolveIO();
-  return native.invoke(withRequestFilesystem(request));
+  const routed = withRequestFilesystem(request);
+  if (shouldUseNativeTransport(routed)) {
+    return nativeRequest(routed);
+  }
+  return native.invoke(routed);
 }

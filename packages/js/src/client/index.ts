@@ -1,8 +1,7 @@
-import * as native from '@tochii/osb-sdk-wasm/runtime';
 import type { IOContext } from '@tochii/osb-sdk-wasm/types';
 
 import { type Configuration } from '../generated';
-import { resolveIO } from '../generated/bridge';
+import { engineVersion, resolveIO } from '../generated/bridge';
 import {
   Adapter,
   AfterEffects,
@@ -213,12 +212,15 @@ export interface Client {
  * native bridge; pass a `Configuration` (e.g. an HTTP one) to talk to
  * `osb-server` instead, and to use as the fallback configuration for `create`.
  */
-export function createClient(configuration?: Configuration, context?: IOContext): Client {
+export function createClient(
+  configuration?: Configuration,
+  context?: IOContext | 'native' | 'memory'
+): Client {
   // Resolve and install the shared host-backed IO early for every library class.
   resolveIO(context);
 
   return {
-    version: (): string => (native.Stateless.Engine.version() as { version: string }).version,
+    version: (): string => engineVersion(),
     helpers: Helpers,
     create<T>(
       first: StoryboardOptions | StoryboardCallback<T> | number,

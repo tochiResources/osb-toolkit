@@ -12,6 +12,7 @@
 #[allow(warnings, clippy::all)]
 pub mod models;
 
+pub mod bridge;
 mod client;
 mod error;
 mod generator;

@@ -113,6 +113,17 @@
             },
             "default": "./dist/browser.js"
         },
+        "./native": {
+            "import": {
+                "types": "./dist/native.d.ts",
+                "default": "./dist/native.js"
+            },
+            "require": {
+                "types": "./dist/native.d.cts",
+                "default": "./dist/native.cjs"
+            },
+            "default": "./dist/native.js"
+        },
         "./package.json": "./package.json"
     }
 }

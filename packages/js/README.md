@@ -5,20 +5,35 @@ github: [tochiResources/osb-toolkit](https://github.com/tochiResources/osb-toolk
 
 ## Entry points
 
-Every entry point exports the same SDK. They differ in the IO hosts they install:
+Every entry point exports the same SDK. They differ in the bridge and the IO
+contexts they install:
 
-| Import                             | IO hosts                                               |
-| ---------------------------------- | ------------------------------------------------------ |
-| `@tochii/osb-sdk-js`               | Node and browser                                       |
-| `@tochii/osb-sdk-js/async`         | Node and browser, with an async WASM initializer       |
-| `@tochii/osb-sdk-js/async/node`    | Node, plus memory, with an async WASM initializer      |
-| `@tochii/osb-sdk-js/async/browser` | browser (in-memory), with an async WASM initializer    |
-| `@tochii/osb-sdk-js/node`          | Node, plus the in-memory host (`filesystem: 'memory'`) |
-| `@tochii/osb-sdk-js/browser`       | browser (in-memory) only                               |
-| `@tochii/osb-sdk-js/core`          | Node and browser (the non-runtime stateless API)       |
+| Import                             | Bridge / IO contexts                                                   |
+| ---------------------------------- | ---------------------------------------------------------------------- |
+| `@tochii/osb-sdk-js`               | WASM bridge, Node and browser                                          |
+| `@tochii/osb-sdk-js/async`         | WASM bridge, Node and browser, with an async WASM initializer         |
+| `@tochii/osb-sdk-js/async/node`    | WASM bridge, Node plus memory, with an async WASM initializer          |
+| `@tochii/osb-sdk-js/async/browser` | WASM bridge, browser (in-memory), with an async WASM initializer       |
+| `@tochii/osb-sdk-js/node`          | WASM bridge, Node plus the in-memory host (`filesystem: 'memory'`)     |
+| `@tochii/osb-sdk-js/native`        | native `osb-native-js` FFI bridge, native context by default; can switch to browser/memory |
+| `@tochii/osb-sdk-js/browser`       | WASM bridge, browser (in-memory) only                                  |
+| `@tochii/osb-sdk-js/core`          | WASM bridge, Node and browser (the non-runtime stateless API)          |
 
-The main entry point imports neither `/node` nor `/browser`, so a bundle ships
-only the hosts of the entry point it imports.
+The main entry point imports neither `/node`, `/native` nor `/browser`, so a
+bundle ships only the hosts of the entry point it imports.
+
+### Native FFI entry
+
+`@tochii/osb-sdk-js/native` uses the `osb-native-js` Node-API addon
+(`crates/osb-native-js`, built on the Rust `osb-sdk`) for synchronous calls
+directly into the native engine, avoiding the JS/memory/native file IO bridge.
+Its default IO context is `native` (the real filesystem); call
+`resolveFilesystem('memory')`, `createStoryboard({ filesystem: 'memory' }, ...)`
+or `createClient(undefined, 'browser')` to switch to the in-memory browser host,
+and `resolveFilesystem('native')` to switch back. The addon is loaded from
+`globalThis.__osbtk_native`, `globalThis.__osbtk_native_path`,
+`OSBTK_NATIVE_PATH`, or `osb_native_js.node` next to the package dist. When the
+addon is unavailable the entry falls back to the WASM bridge.
 
 ### Asynchronous loading
 

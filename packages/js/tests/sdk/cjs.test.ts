@@ -19,6 +19,7 @@ describe('@tochii/osb-sdk-js CommonJS build', () => {
     '@tochii/osb-sdk-js',
     '@tochii/osb-sdk-js/node',
     '@tochii/osb-sdk-js/browser',
+    '@tochii/osb-sdk-js/native',
   ]) {
     it(`requires ${entry}`, () => {
       expect(

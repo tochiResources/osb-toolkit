@@ -1,0 +1,41 @@
+import { describe, expect, it } from 'vitest';
+
+import { client, Engine, IO } from '../../src/node/index';
+import { resolveIO } from '../../src/generated/bridge';
+
+describe('@tochii/osb-sdk-js/node', () => {
+  it('keeps using the WASM bridge with the Node IO context when a native addon is present', async () => {
+    let nativeCalls = 0;
+    const scope = globalThis as { __osbtk_native?: unknown };
+    scope.__osbtk_native = {
+      version: () => {
+        nativeCalls += 1;
+        return 'native';
+      },
+      exec: () => {
+        nativeCalls += 1;
+        return '{}';
+      },
+      createRuntime: () => {
+        nativeCalls += 1;
+        return {};
+      },
+      runtimeExec: () => {
+        nativeCalls += 1;
+        return '{}';
+      },
+      runtimeFree: () => {
+        nativeCalls += 1;
+      },
+    };
+    try {
+      expect(await IO.environment()).toBe('node');
+      expect(resolveIO().environmentSync()).toBe('node');
+      expect(typeof client.version()).toBe('string');
+      expect(typeof (await Engine.version())).toBe('string');
+      expect(nativeCalls).toBe(0);
+    } finally {
+      delete scope.__osbtk_native;
+    }
+  });
+});
