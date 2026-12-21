@@ -87,10 +87,18 @@ pub(super) fn bake_ae(
 ) {
     let options = options.unwrap_or_default();
     let mut project = project;
+    let expression_options = options.expression_options();
     if let Some(generate) = generate {
         let context =
             crate::apply::ApplyContext::new(&osb_api::CommandSampling::default(), generate);
-        crate::apply::apply_ae_project(&mut project, &context, options.clip_to_layer);
+        crate::apply::apply_ae_project(
+            &mut project,
+            &context,
+            options.clip_to_layer,
+            options.expression_enabled.then_some(&expression_options),
+        );
+    } else if options.expression_enabled {
+        osb_runtime::after_effects::bake_ae_expressions(&mut project, &expression_options);
     }
     (project, options)
 }

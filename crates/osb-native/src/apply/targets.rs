@@ -175,14 +175,19 @@ fn apply_ae_layer(
     }
 }
 
-/// Applies the post-process to every numeric channel of an After Effects
-/// project's layers, before they are baked (`ImportPlan.fromAeProject`). With
-/// `clip`, each layer's in/out points bound its keys.
+/// Applies expression sampling and the post-process to every numeric channel
+/// of an After Effects project's layers, before they are baked
+/// (`ImportPlan.fromAeProject`). With `clip`, each layer's in/out points bound
+/// its keys.
 pub(crate) fn apply_ae_project(
     project: &mut osb_runtime::after_effects::AeProject,
     context: &ApplyContext,
     clip: bool,
+    expressions: Option<&osb_runtime::after_effects::ExpressionOptions>,
 ) {
+    if let Some(options) = expressions {
+        osb_runtime::after_effects::bake_ae_expressions(project, options);
+    }
     if context.options.multithreaded {
         use rayon::prelude::*;
         project.items.par_iter_mut().for_each(|item| {

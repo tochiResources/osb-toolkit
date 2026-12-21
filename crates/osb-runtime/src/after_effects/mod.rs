@@ -458,4 +458,10 @@ mod live_enrich_layer;
 mod live_enrich_map;
 mod live_enrich_merge;
 use channels::*;
+pub mod expressions;
+pub use expressions::{
+    bake_ae_expressions, parse_program, sample_channel_keyframes, AeHost, ExprContext, ExprError,
+    ExprHost, ExprLimits, ExprQuery, ExprResult, ExprSession, ExpressionErrorPolicy,
+    ExpressionOptions, MemoHost, Program, Value,
+};
 pub mod keyframes;

@@ -191,7 +191,7 @@ pub(super) fn static_layer(
         effects_enabled: layer.effects_enabled,
         label: Some(layer.label),
         time_remap: None,
-        expressions: Vec::new(),
+        expressions: collect_static_expressions(&layer.properties),
         masks: Vec::new(),
         matte: (layer.track_matte_type != 0).then(|| AeTrackMatte {
             mode: match layer.track_matte_type {
@@ -256,8 +256,8 @@ pub(super) fn transform_channels(
 ) -> Vec<AeChannel> {
     let position_x = |value: f64| value * field.scale - field.offset_x;
     let position_y = |value: f64| value * field.scale;
-    let scale = |value: f64| value / 100.0 * field.scale;
-    let opacity = |value: f64| value / 100.0;
+    let scale = |value: f64| value * field.scale;
+    let opacity = |value: f64| value;
     let rotation = |value: f64| value.to_radians();
 
     let mut channels = Vec::new();
@@ -464,4 +464,45 @@ pub(super) fn curved_sample_times(keys: &[osb_ae::Keyframe]) -> Vec<f64> {
     times.sort_by(f64::total_cmp);
     times.dedup_by(|a, b| (*a - *b).abs() <= 1e-9);
     times
+}
+
+fn collect_static_expressions(properties: &[osb_ae::Property]) -> Vec<AeExpression> {
+    fn walk(properties: &[osb_ae::Property], out: &mut Vec<AeExpression>, in_effect: bool) {
+        for property in properties {
+            let effect_parent = in_effect || property.match_name == "ADBE Effect Parade";
+            if !effect_parent {
+                if let Some(stream) = &property.stream {
+                    if let Some(source) = &stream.expression {
+                        if !source.trim().is_empty() {
+                            let name = if property.match_name.is_empty() {
+                                property.name.as_str()
+                            } else {
+                                property.match_name.as_str()
+                            };
+                            let (canonical, axis) =
+                                crate::after_effects::expressions::project_host::canonical_property(
+                                    name,
+                                );
+                            out.push(AeExpression {
+                                property: canonical,
+                                axis: axis.unwrap_or_default(),
+                                match_name: Some(property.match_name.clone()),
+                                effect_index: None,
+                                source: source.clone(),
+                                enabled: stream.expression_enabled,
+                                disabled: !stream.expression_enabled,
+                                error: None,
+                            });
+                        }
+                    }
+                }
+            }
+            if !property.properties.is_empty() {
+                walk(&property.properties, out, effect_parent);
+            }
+        }
+    }
+    let mut out = Vec::new();
+    walk(properties, &mut out, false);
+    out
 }

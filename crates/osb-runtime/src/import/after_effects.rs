@@ -6,8 +6,19 @@ use crate::after_effects::{AeItem, AeItemKind};
 // After Effects project -> storyboard
 // ---------------------------------------------------------------------------
 
+/// How expression errors are handled when baking.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub enum AeExpressionErrorMode {
+    /// Keep the keyed value and record a diagnostic (default).
+    #[default]
+    Fallback,
+    /// Keep the keyed value without recording an error diagnostic.
+    Ignore,
+}
+
 /// Options for [`from_ae_project`].
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]
 pub struct AeStoryboardOptions {
     /// Bake only the composition with this name (every composition when unset).
@@ -24,6 +35,57 @@ pub struct AeStoryboardOptions {
     pub asset_prefix: String,
     /// Clip each sprite's commands to its layer's in/out points.
     pub clip_to_layer: bool,
+    /// Evaluate enabled property expressions into sampled channels (default true).
+    pub expression_enabled: bool,
+    /// Expression sampling step in milliseconds (default 1000 / 60).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expression_sample_step_ms: Option<f64>,
+    /// Maximum expression samples per channel (default 10000).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expression_max_steps: Option<u32>,
+    /// Expression error policy (`fallback` by default).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expression_errors: Option<AeExpressionErrorMode>,
+}
+
+impl Default for AeStoryboardOptions {
+    fn default() -> Self {
+        AeStoryboardOptions {
+            composition: None,
+            include_invisible: false,
+            default_layer: None,
+            asset_strip_prefix: String::new(),
+            asset_prefix: String::new(),
+            clip_to_layer: false,
+            expression_enabled: true,
+            expression_sample_step_ms: None,
+            expression_max_steps: None,
+            expression_errors: None,
+        }
+    }
+}
+
+impl AeStoryboardOptions {
+    /// The runtime expression sampling options derived from these options.
+    pub fn expression_options(&self) -> crate::after_effects::ExpressionOptions {
+        let defaults = crate::after_effects::ExpressionOptions::default();
+        crate::after_effects::ExpressionOptions {
+            enabled: self.expression_enabled,
+            sample_step_ms: self
+                .expression_sample_step_ms
+                .unwrap_or(defaults.sample_step_ms),
+            max_steps: self.expression_max_steps.unwrap_or(defaults.max_steps),
+            error_policy: match self.expression_errors.unwrap_or_default() {
+                AeExpressionErrorMode::Fallback => {
+                    crate::after_effects::ExpressionErrorPolicy::Fallback
+                }
+                AeExpressionErrorMode::Ignore => {
+                    crate::after_effects::ExpressionErrorPolicy::Ignore
+                }
+            },
+            limits: defaults.limits,
+        }
+    }
 }
 
 pub(super) fn channel<'a>(layer: &'a AeLayer, property: &str, axis: &str) -> &'a [AeKeyframe] {
@@ -429,7 +491,32 @@ fn bake_structured_comp(
 /// structured `(Main)` compositions bake the nested `(Layer)` / `(Samples)`
 /// compositions instead of flattening them into placeholder sprites, and
 /// deduplicate their sync audio tracks.
+fn prepared_project<'a>(
+    project: &'a AeProject,
+    options: &AeStoryboardOptions,
+) -> std::borrow::Cow<'a, AeProject> {
+    let expression_options = options.expression_options();
+    let has_expressions = expression_options.enabled
+        && project.items.iter().any(|item| {
+            item.layers.iter().any(|layer| {
+                layer.expressions.iter().any(|expression| {
+                    expression.enabled
+                        && !expression.disabled
+                        && !expression.source.trim().is_empty()
+                })
+            })
+        });
+    if !has_expressions {
+        return std::borrow::Cow::Borrowed(project);
+    }
+    let mut prepared = project.clone();
+    crate::after_effects::bake_ae_expressions(&mut prepared, &expression_options);
+    std::borrow::Cow::Owned(prepared)
+}
+
 pub fn bake_ae_layers(project: &AeProject, options: &AeStoryboardOptions) -> Vec<BakedLayer> {
+    let prepared = prepared_project(project, options);
+    let project = prepared.as_ref();
     let compositions: Vec<&AeItem> = project.compositions().collect();
     let mut out = Vec::new();
     if let Some(name) = &options.composition {
