@@ -364,6 +364,11 @@ fn every_openapi_operation_is_dispatched() {
     for (_path, item) in spec["paths"].as_object().unwrap() {
         let op = item["post"]["operationId"].as_str().unwrap();
         openapi_ops.insert(op.to_string());
+        // Cache clear operations are covered by dedicated tests; running them
+        // here would clear the shared cache of tests running in parallel.
+        if matches!(op, "Generator.clearCache" | "AfterEffects.clearCache") {
+            continue;
+        }
         // An empty `Sqlite.open` is valid and would create the default database
         // in the working directory; read-only, it only reports it missing.
         let request = if op == "Sqlite.open" {

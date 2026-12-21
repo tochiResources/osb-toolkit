@@ -24,6 +24,7 @@ impl AeRasterizer for ImageGenRaster {
             per_glyph_text: request.per_glyph_text,
             supersample: request.supersample,
             animator_expression_weights: &request.animator_expression_weights,
+            primitive_distance: request.primitive_distance,
         };
         let rendered = osb_image_gen::ae::render_layer(request.layer, request.comp, &settings)?;
         Ok(AeLayerTexture {

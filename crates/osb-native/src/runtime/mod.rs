@@ -74,6 +74,8 @@ pub struct OsbTKRuntime {
     /// The command sampling baked layer objects use (`Generator.configureSampling*`).
     sampling: osb_api::CommandSampling,
     generator_cameras: Vec<SceneCameraValue>,
+    /// Shared memory/disk cache session owned by this runtime.
+    cache: osb_runtime::cache::CacheSession,
 }
 
 impl OsbTKRuntime {
@@ -95,6 +97,7 @@ impl OsbTKRuntime {
             backing_sprites: HashMap::new(),
             sampling: osb_api::CommandSampling::default(),
             generator_cameras: Vec::new(),
+            cache: osb_runtime::cache::CacheSession::new(),
         }
     }
 
@@ -167,6 +170,12 @@ impl OsbTKRuntime {
             }
             None => false,
         }
+    }
+}
+
+impl Drop for OsbTKRuntime {
+    fn drop(&mut self) {
+        let _ = self.cache.release();
     }
 }
 
@@ -301,6 +310,12 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
                     Err(error) => return error_json(&error.to_string()),
                 };
             match layer_objects::apply_generate(runtime, &request.resolve()) {
+                Ok(()) => to_json(&OkResult { ok: true }),
+                Err(error) => error_json(&error),
+            }
+        }
+        "Generator.clearCache" => {
+            match osb_runtime::cache::clear_shared().and_then(|_| runtime.cache.clear()) {
                 Ok(()) => to_json(&OkResult { ok: true }),
                 Err(error) => error_json(&error),
             }

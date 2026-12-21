@@ -34,6 +34,7 @@ pub(crate) fn dispatch(op: &str, value: &Value) -> Option<String> {
         "AfterEffects.parseDocument" => after_effects::parse_document(value),
         "AfterEffects.writeAep" => after_effects::write_aep(value),
         "AfterEffects.writeAepx" => after_effects::write_aepx(value),
+        "AfterEffects.clearCache" => after_effects::clear_cache(),
         "ImportPlan.create" => import_plan::import_plan_create(value),
         "ImportPlan.estimate" => import_plan::import_plan_estimate(value),
         "ImportPlan.baseName" => import_plan::import_plan_base_name(value),

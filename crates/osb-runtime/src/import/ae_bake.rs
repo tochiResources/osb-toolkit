@@ -1,5 +1,5 @@
 //! After Effects baking with texture rendering, parents, precomps, mattes,
-//! markers and camera/light projection.
+//! markers and 3D camera/light projection.
 
 use std::collections::HashSet;
 
@@ -95,7 +95,8 @@ pub fn bake_ae_layers_with<'a>(
         }
     }
     let disk_cache = options.disk_cache || !directories.is_empty();
-    let cache = crate::cache::CacheStore::new(disk_cache, &directories)?;
+    let cache =
+        crate::cache::CacheStore::new_with_enabled(disk_cache, &directories, options.cache)?;
     let mut report = AeBakeReport::default();
     report.notes.extend(processing.notes.clone());
     report.notes.push(format!(
@@ -111,7 +112,9 @@ pub fn bake_ae_layers_with<'a>(
     if let Some(info) = &processing.gpu_info {
         report.notes.push(format!("gpu-adapter: {info}"));
     }
-    if cache.is_disk() {
+    if !options.cache {
+        report.notes.push("cache: disabled".to_string());
+    } else if cache.is_disk() {
         report
             .notes
             .push(format!("cache: disk ({})", cache.directories().join(", ")));
@@ -252,6 +255,8 @@ impl BakeContext<'_> {
                 }
             }
         }
+        let primitive_distance =
+            super::ae_projection::primitive_distance(comp, layer, time_ms, self.options);
         let request = AeLayerRenderRequest {
             layer: &sampled,
             comp,
@@ -262,6 +267,7 @@ impl BakeContext<'_> {
             per_glyph_text: per_glyph,
             supersample,
             animator_expression_weights: weights.to_vec(),
+            primitive_distance,
         };
         let rasterizer = self.rasterizer.as_deref_mut()?;
         match rasterizer.render_layer(&request) {
@@ -291,14 +297,21 @@ impl BakeContext<'_> {
         let file_name = format!("{hash:016x}.png");
         let story_path = format!("{}{}", self.texture_prefix, file_name);
         if self.written.insert(story_path.clone()) {
-            if self.cache.load(&file_name).is_some() {
-                self.report.cache_hits = self.report.cache_hits.saturating_add(1);
-            } else {
+            if self.options.cache {
+                if self.cache.load(&file_name).is_some() {
+                    self.report.cache_hits = self.report.cache_hits.saturating_add(1);
+                } else {
+                    let bytes = encode_png(image)?;
+                    self.cache
+                        .store(&file_name, &bytes)
+                        .map_err(|error| error.to_string())?;
+                    self.report.cache_writes = self.report.cache_writes.saturating_add(1);
+                }
+            } else if self.cache.is_disk() {
                 let bytes = encode_png(image)?;
                 self.cache
                     .store(&file_name, &bytes)
                     .map_err(|error| error.to_string())?;
-                self.report.cache_writes = self.report.cache_writes.saturating_add(1);
             }
             self.report.textures.push(story_path.clone());
         }
@@ -399,12 +412,6 @@ impl BakeContext<'_> {
                 return;
             }
         }
-        if layer.three_d {
-            self.report.unsupported.push(format!(
-                "3d: advanced 3D internals skipped for `{}`, using 2D projection",
-                layer.name
-            ));
-        }
         let can_texture = self.rasterizer.is_some() && self.options.bake_textures;
         if !can_texture && !layer.effects.is_empty() && layer.effects_enabled {
             let skip_reason = if self.processing.use_gpu {
@@ -495,14 +502,36 @@ impl BakeContext<'_> {
                 layer.blending_mode, layer.name
             ));
         }
-        let mut flattened = transform::flatten_parent_layer(comp, layer, &mut self.report);
-        transform::project_camera_layer(comp, &mut flattened);
+        let projected_3d =
+            super::ae_projection::project_layer_3d(comp, layer, self.options, &mut self.report);
+        let source_layer = projected_3d.as_ref().map(|_| layer).filter(|_| {
+            layer.primitive.is_some()
+                || (can_texture
+                    && !matches!(layer.layer_type, AeLayerType::Audio)
+                    && super::ae_projection::needs_warp(comp, layer, self.options))
+        });
+        let flattened = if let Some(projected) = projected_3d {
+            projected
+        } else {
+            let mut flat = transform::flatten_parent_layer(comp, layer, &mut self.report);
+            transform::project_camera_layer(comp, &mut flat);
+            flat
+        };
+        let warp = source_layer.is_some() && layer.primitive.is_none();
         let vector_type = matches!(
             flattened.layer_type,
             AeLayerType::Shape | AeLayerType::Text | AeLayerType::Solid | AeLayerType::Vector
         );
-        if vector_type || super::ae_frames::needs_texture_bake(comp, &flattened) {
-            self.bake_vector_layer(composition_name, comp, &flattened, forced_layer, out);
+        if vector_type || super::ae_frames::needs_texture_bake(comp, &flattened) || warp {
+            self.bake_vector_layer(
+                composition_name,
+                comp,
+                &flattened,
+                forced_layer,
+                source_layer,
+                warp,
+                out,
+            );
         } else {
             self.bake_base(composition_name, &flattened, forced_layer, out);
         }

@@ -1,4 +1,4 @@
-//! Parent flattening, 2D camera/light projection and precomposition timing.
+//! Parent flattening, legacy flat-2D camera/light projection and precomposition timing.
 
 use image::RgbaImage;
 
@@ -265,7 +265,7 @@ fn parse_hex_color(text: &str) -> [f64; 3] {
     [byte(0), byte(2), byte(4)]
 }
 
-/// Apply the composition's 2D camera projection to a flattened layer.
+/// Apply the legacy flat-2D camera projection to a flattened layer.
 pub(super) fn project_camera_layer(comp: &AeItem, layer: &mut AeLayer) {
     if matches!(
         layer.layer_type,

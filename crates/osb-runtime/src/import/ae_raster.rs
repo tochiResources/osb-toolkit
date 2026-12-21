@@ -25,6 +25,9 @@ pub struct AeLayerRenderRequest<'a> {
     /// Per-animator expression-selector weights (one vector per animator; an
     /// empty vector lets the renderer use the range selectors).
     pub animator_expression_weights: Vec<Vec<f64>>,
+    /// Camera distance in storyboard units for perspective-projected 3D
+    /// primitives (`None` uses orthographic/flat projection).
+    pub primitive_distance: Option<f64>,
 }
 
 /// One per-glyph sprite produced by the renderer.

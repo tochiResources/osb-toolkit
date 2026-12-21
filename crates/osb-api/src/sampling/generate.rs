@@ -143,6 +143,24 @@ pub struct GenerateOptions {
     /// Render resolution multiplier for generated animation frames.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub animation_scale: Option<f64>,
+    /// Cache generated results in the shared memory/disk cache (true by
+    /// default; false disables cache reads and writes).
+    #[serde(default = "default_true")]
+    #[schema(default = true)]
+    pub cache: bool,
+    /// How 3D layers and cameras are projected (`auto`/`flat2d`/
+    /// `orthographic`/`perspective`).
+    #[serde(default)]
+    pub projection: crate::import_plan::AeProjectionMode,
+    /// Perspective-correctly warp baked 3D textures into screen space (default
+    /// true).
+    #[serde(default = "default_true")]
+    #[schema(default = true)]
+    pub projection_warp: bool,
+    /// Fade/clip layers near or behind the camera (default true).
+    #[serde(default = "default_true")]
+    #[schema(default = true)]
+    pub projection_depth_fade: bool,
 }
 
 impl GenerateOptions {
@@ -187,6 +205,10 @@ impl Default for GenerateOptions {
             cache_directories: Vec::new(),
             sprite_scale: None,
             animation_scale: None,
+            cache: true,
+            projection: crate::import_plan::AeProjectionMode::Auto,
+            projection_warp: true,
+            projection_depth_fade: true,
         }
     }
 }
@@ -282,6 +304,24 @@ pub struct GenerateOptionsCreateRequest {
     /// Render resolution multiplier for generated animation frames.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub animation_scale: Option<f64>,
+    /// Cache generated results in the shared memory/disk cache (true by
+    /// default; false disables cache reads and writes).
+    #[serde(default = "default_true")]
+    #[schema(default = true)]
+    pub cache: bool,
+    /// How 3D layers and cameras are projected (`auto`/`flat2d`/
+    /// `orthographic`/`perspective`).
+    #[serde(default)]
+    pub projection: crate::import_plan::AeProjectionMode,
+    /// Perspective-correctly warp baked 3D textures into screen space (default
+    /// true).
+    #[serde(default = "default_true")]
+    #[schema(default = true)]
+    pub projection_warp: bool,
+    /// Fade/clip layers near or behind the camera (default true).
+    #[serde(default = "default_true")]
+    #[schema(default = true)]
+    pub projection_depth_fade: bool,
 }
 
 impl Default for GenerateOptionsCreateRequest {
@@ -308,6 +348,10 @@ impl Default for GenerateOptionsCreateRequest {
             cache_directories: Vec::new(),
             sprite_scale: None,
             animation_scale: None,
+            cache: true,
+            projection: crate::import_plan::AeProjectionMode::Auto,
+            projection_warp: true,
+            projection_depth_fade: true,
         }
     }
 }
@@ -336,6 +380,10 @@ impl From<GenerateOptionsCreateRequest> for GenerateOptions {
             cache_directories: request.cache_directories,
             sprite_scale: request.sprite_scale,
             animation_scale: request.animation_scale,
+            cache: request.cache,
+            projection: request.projection,
+            projection_warp: request.projection_warp,
+            projection_depth_fade: request.projection_depth_fade,
         }
     }
 }

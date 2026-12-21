@@ -2,6 +2,7 @@
 use super::*;
 
 use osb_runtime::storyboarding::Activity;
+use serde::{Deserialize, Serialize};
 
 enum PreparedLayer<'a, T> {
     Plain(LayerObject),
@@ -14,6 +15,101 @@ enum PreparedLayer<'a, T> {
 }
 
 type ProcessedLayer<T> = Result<Option<(LayerObject, Option<T>)>, String>;
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+struct CachedLayerObject {
+    layer: usize,
+    index: usize,
+    sprite: Option<(usize, usize)>,
+    slot: usize,
+    order: usize,
+}
+
+impl From<&LayerObject> for CachedLayerObject {
+    fn from(object: &LayerObject) -> Self {
+        CachedLayerObject {
+            layer: object.layer,
+            index: object.index,
+            sprite: object.sprite.map(|handle| (handle.layer, handle.sprite)),
+            slot: object.slot,
+            order: object.order,
+        }
+    }
+}
+
+impl From<CachedLayerObject> for LayerObject {
+    fn from(object: CachedLayerObject) -> Self {
+        LayerObject {
+            layer: object.layer,
+            index: object.index,
+            sprite: object
+                .sprite
+                .map(|(layer, sprite)| SpriteHandle { layer, sprite }),
+            slot: object.slot,
+            order: object.order,
+        }
+    }
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+struct CachedRuntimeState {
+    layer_nodes2d: Vec<CachedLayerObject>,
+    layer_nodes3d: Vec<CachedLayerObject>,
+    generator_nodes2d: Vec<osb_api::Node2d>,
+    generator_nodes3d: Vec<osb_api::Node3d>,
+    storyboard: osb_api::Storyboard,
+    sampling: osb_api::CommandSampling,
+}
+
+fn snapshot_apply_state(runtime: &OsbTKRuntime) -> Result<Vec<u8>, String> {
+    let state = CachedRuntimeState {
+        layer_nodes2d: runtime
+            .layer_nodes2d
+            .iter()
+            .map(CachedLayerObject::from)
+            .collect(),
+        layer_nodes3d: runtime
+            .layer_nodes3d
+            .iter()
+            .map(CachedLayerObject::from)
+            .collect(),
+        generator_nodes2d: runtime.generator_nodes2d.clone(),
+        generator_nodes3d: runtime.generator_nodes3d.clone(),
+        storyboard: osb_api::Storyboard::from(&runtime.storyboard),
+        sampling: runtime.sampling.clone(),
+    };
+    serde_json::to_vec(&state).map_err(|error| error.to_string())
+}
+
+fn restore_apply_state(runtime: &mut OsbTKRuntime, bytes: &[u8]) -> Result<(), String> {
+    let state: CachedRuntimeState =
+        serde_json::from_slice(bytes).map_err(|error| error.to_string())?;
+    runtime.layer_nodes2d = state
+        .layer_nodes2d
+        .into_iter()
+        .map(LayerObject::from)
+        .collect();
+    runtime.layer_nodes3d = state
+        .layer_nodes3d
+        .into_iter()
+        .map(LayerObject::from)
+        .collect();
+    runtime.generator_nodes2d = state.generator_nodes2d;
+    runtime.generator_nodes3d = state.generator_nodes3d;
+    runtime.storyboard = state.storyboard.to_runtime();
+    runtime.sampling = state.sampling;
+    Ok(())
+}
+
+fn apply_generate_cache_key(options: &GenerateOptions, input_state: &[u8]) -> String {
+    let options_bytes = serde_json::to_vec(options).unwrap_or_default();
+    let mut hash = 0xcbf2_9ce4_8422_2325u64;
+    for byte in options_bytes.iter().chain(b"|").chain(input_state) {
+        hash ^= u64::from(*byte);
+        hash = hash.wrapping_mul(0x0100_0000_01b3);
+    }
+    format!("apply-generate-{hash:016x}.json")
+}
 
 // -- output ----------------------------------------------------------------
 
@@ -90,8 +186,11 @@ pub(crate) fn output_storyboard<'a>(
     // Validate/configure processing resources and make sure disk cache folders exist.
     let processing =
         osb_runtime::processing::ResolvedProcessing::resolve(&options.processing_settings());
-    let _cache =
-        osb_runtime::cache::CacheStore::new(options.disk_cache, &options.cache_directories)?;
+    let _cache = osb_runtime::cache::CacheStore::new_with_enabled(
+        options.disk_cache,
+        &options.cache_directories,
+        options.cache,
+    )?;
     let pool = (options.multithreaded && processing.use_cpu && processing.cpu_workers > 1)
         .then(|| {
             rayon::ThreadPoolBuilder::new()
@@ -267,8 +366,23 @@ pub(crate) fn apply_generate(
     };
     let processing =
         osb_runtime::processing::ResolvedProcessing::resolve(&options.processing_settings());
-    let _cache =
-        osb_runtime::cache::CacheStore::new(options.disk_cache, &options.cache_directories)?;
+    let caching = options.cache;
+    runtime
+        .cache
+        .configure(caching, options.disk_cache, &options.cache_directories)?;
+    let cache_key = if caching {
+        let input_state = snapshot_apply_state(runtime)?;
+        Some(apply_generate_cache_key(options, &input_state))
+    } else {
+        None
+    };
+    if let Some(key) = &cache_key {
+        if let Some(bytes) = runtime.cache.load(key) {
+            if restore_apply_state(runtime, &bytes).is_ok() {
+                return Ok(());
+            }
+        }
+    }
     let context = crate::apply::ApplyContext::new(&runtime.sampling, options);
     let parallel = options.multithreaded && processing.use_cpu && processing.cpu_workers > 1;
     let pool = parallel
@@ -445,6 +559,10 @@ pub(crate) fn apply_generate(
             sprite.commands = commands;
         }
         node.active_spans.clear();
+    }
+    if let Some(key) = &cache_key {
+        let output_state = snapshot_apply_state(runtime)?;
+        runtime.cache.store(key, &output_state)?;
     }
     Ok(())
 }

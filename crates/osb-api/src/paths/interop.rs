@@ -75,6 +75,17 @@ pub(crate) fn after_effects_write_aepx() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/AfterEffects.clearCache",
+    tag = "AfterEffects",
+    operation_id = "AfterEffects.clearCache",
+    description = "Clear the shared memory and disk cache used by After Effects baking and generator caching.",
+    responses((status = 200, description = "The cache was cleared", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn after_effects_clear_cache() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/ImportPlan.create",
     tag = "ImportPlan",
     operation_id = "ImportPlan.create",

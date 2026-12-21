@@ -1086,3 +1086,130 @@ fn animation_frames_use_their_own_scale_and_skip_report_lists_gpu_only_effects()
         .any(|note| note.contains("cpu=true, gpu=false")));
     let _ = std::fs::remove_dir_all(directory);
 }
+
+#[test]
+fn projects_3d_layers_with_camera_perspective_orthographic_and_flat_modes() {
+    let mut shape = shape_layer(10, "plane");
+    shape.three_d = true;
+    shape.channels.push(static_channel("position", "x", 500.0));
+    shape.channels.push(static_channel("position", "y", 240.0));
+    shape
+        .channels
+        .push(static_channel("position", "z", 2_666.666_666_666_666_5));
+    let project = make_project("Main", vec![shape]);
+    let directory = temp_dir("projection-modes");
+    let run = |mode: crate::import::AeProjectionMode| -> (Vec2, Vec2, bool) {
+        let options = AeStoryboardOptions {
+            texture_directory: Some(directory.to_string_lossy().to_string()),
+            projection: mode,
+            ..Default::default()
+        };
+        let mut raster = MockRasterizer::default();
+        let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+        let baked = sprites(baked);
+        let sprite = sprite_of(&baked[0]);
+        let scale = sprite
+            .commands()
+            .get(&CommandType::ScaleVec)
+            .and_then(|commands| commands.first())
+            .map(|command| command.end_value.as_vec2())
+            .unwrap_or(sprite.initial_scale);
+        (
+            sprite.initial_position,
+            scale,
+            report.unsupported.iter().any(|entry| entry.contains("3d:")),
+        )
+    };
+    let (perspective_pos, perspective_scale, perspective_warning) =
+        run(crate::import::AeProjectionMode::Perspective);
+    assert!(
+        (perspective_pos.x - 410.0).abs() < 1e-3,
+        "{perspective_pos:?}"
+    );
+    assert!(
+        (perspective_scale.x - 0.5).abs() < 1e-3,
+        "{perspective_scale:?}"
+    );
+    assert!(!perspective_warning);
+
+    let (ortho_pos, ortho_scale, _) = run(crate::import::AeProjectionMode::Orthographic);
+    assert!((ortho_pos.x - 500.0).abs() < 1e-3, "{ortho_pos:?}");
+    assert!((ortho_scale.x - 1.0).abs() < 1e-3, "{ortho_scale:?}");
+
+    let (flat_pos, flat_scale, _) = run(crate::import::AeProjectionMode::Flat2d);
+    assert!((flat_pos.x - 500.0).abs() < 1e-3, "{flat_pos:?}");
+    assert!((flat_scale.x - 1.0).abs() < 1e-3, "{flat_scale:?}");
+
+    // Auto uses perspective for 3D layers.
+    let (auto_pos, auto_scale, auto_warning) = run(crate::import::AeProjectionMode::Auto);
+    assert!((auto_pos.x - 410.0).abs() < 1e-3, "{auto_pos:?}");
+    assert!((auto_scale.x - 0.5).abs() < 1e-3, "{auto_scale:?}");
+    assert!(!auto_warning);
+    let _ = std::fs::remove_dir_all(directory);
+}
+
+#[test]
+fn perspective_warp_bakes_rotated_3d_layers_into_screen_space() {
+    let directory = temp_dir("projection-warp");
+    let mut shape = shape_layer(10, "rotated");
+    shape.three_d = true;
+    shape.channels.push(static_channel("position", "x", 320.0));
+    shape.channels.push(static_channel("position", "y", 240.0));
+    shape.channels.push(AeChannel {
+        property: "rotation".to_string(),
+        axis: "y".to_string(),
+        keyframes: vec![AeKeyframe {
+            time: 0.0,
+            value: 60.0_f64.to_radians(),
+            ..Default::default()
+        }],
+    });
+    let project = make_project("Main", vec![shape]);
+    let render = |warp: bool| -> (Vec2, (u32, u32)) {
+        let options = AeStoryboardOptions {
+            texture_directory: Some(directory.to_string_lossy().to_string()),
+            projection_warp: warp,
+            ..Default::default()
+        };
+        let mut raster = MockRasterizer::default();
+        let (baked, _report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+        let baked = sprites(baked);
+        let sprite = sprite_of(&baked[0]);
+        let file = directory.join(sprite.texture_path.strip_prefix("ae/").unwrap());
+        let dims = image::open(&file).unwrap().to_rgba8().dimensions();
+        (sprite.initial_position, dims)
+    };
+    let (warped_pos, warped_dims) = render(true);
+    let (affine_pos, affine_dims) = render(false);
+    assert_eq!(affine_dims, (4, 4));
+    assert_ne!(
+        warped_dims,
+        (4, 4),
+        "rotated texture should be warped: {warped_dims:?}"
+    );
+    assert!((warped_pos.y - affine_pos.y).abs() < 1e-6);
+    let _ = std::fs::remove_dir_all(directory);
+}
+
+#[test]
+fn ae_cache_option_disables_cache_hits_and_writes_but_keeps_outputs() {
+    let directory = temp_dir("cache-disabled");
+    let shape = shape_layer(10, "cached");
+    let project = make_project("Main", vec![shape]);
+    let options = AeStoryboardOptions {
+        texture_directory: Some(directory.to_string_lossy().to_string()),
+        cache: false,
+        ..Default::default()
+    };
+    let mut raster = MockRasterizer::default();
+    let (baked, report) = bake_ae_layers_with(&project, &options, Some(&mut raster)).unwrap();
+    assert_eq!(report.cache_hits, 0);
+    assert_eq!(report.cache_writes, 0);
+    assert!(report.notes.iter().any(|note| note == "cache: disabled"));
+    let baked = sprites(baked);
+    let sprite = sprite_of(&baked[0]);
+    assert!(directory
+        .join(sprite.texture_path.strip_prefix("ae/").unwrap())
+        .exists());
+    let _ = std::fs::remove_dir_all(directory);
+}

@@ -509,3 +509,41 @@ fn renders_extended_transition_plate_and_color_effects() {
     let pixel = neutral.get_pixel(0, 0);
     assert!(pixel[0] > 50, "{pixel:?}");
 }
+
+#[test]
+fn primitive_perspective_projection_changes_the_rendered_mesh() {
+    let comp = AeItem {
+        width: 640,
+        height: 480,
+        ..AeItem::default()
+    };
+    let layer = AeLayer {
+        layer_type: AeLayerType::ThreeD,
+        primitive: Some(AePrimitive3d {
+            kind: "cube".to_string(),
+            size_x: 100.0,
+            size_y: 100.0,
+            size_z: 100.0,
+            segments: 12,
+            rings: 8,
+            rotation_x: 20.0,
+            rotation_y: 35.0,
+            color: Some("#33ccff".to_string()),
+            ..Default::default()
+        }),
+        ..AeLayer::default()
+    };
+    let ortho = render_layer(&layer, &comp, &AeRenderSettings::default()).unwrap();
+    let perspective = render_layer(
+        &layer,
+        &comp,
+        &AeRenderSettings {
+            primitive_distance: Some(180.0),
+            ..AeRenderSettings::default()
+        },
+    )
+    .unwrap();
+    assert!(ortho.image.pixels().any(|pixel| pixel[3] > 200));
+    assert!(perspective.image.pixels().any(|pixel| pixel[3] > 200));
+    assert_ne!(ortho.image, perspective.image);
+}

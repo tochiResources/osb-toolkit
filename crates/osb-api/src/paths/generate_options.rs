@@ -39,6 +39,17 @@ pub(crate) fn generator_apply_generate() {}
 
 #[utoipa::path(
     post,
+    path = "/runtime/Generator.clearCache",
+    tag = "Generator",
+    operation_id = "Generator.clearCache",
+    description = "Clear the shared generator memory and disk cache, including cached `Generator.applyGenerate` results and cached textures.",
+    responses((status = 200, description = "The cache was cleared", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_clear_cache() {}
+
+#[utoipa::path(
+    post,
     path = "/runtime/Generator.configureSampling",
     tag = "Generator",
     operation_id = "Generator.configureSampling",

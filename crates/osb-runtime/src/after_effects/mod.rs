@@ -298,7 +298,7 @@ pub struct AeLayer {
     /// Layer styles (drop shadow, stroke, glows, bevel, overlays).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub layer_styles: Vec<AeLayerStyle>,
-    /// A parametric 3D primitive rendered with 2D CPU projection.
+    /// A parametric 3D primitive rendered with CPU 3D projection.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub primitive: Option<AePrimitive3d>,
     /// Puppet pin deformation data.

@@ -1439,3 +1439,154 @@ fn apply_generate_cuts_commands_crossing_a_loop_start() {
     assert_eq!(body["start"]["value"]["x"], 50.0, "{body}");
     assert_eq!(body["end"]["value"]["x"], 100.0, "{body}");
 }
+
+static CACHE_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+fn cached_apply_runtime() -> (OsbTKRuntime, Value) {
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let layer = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.getLayer2d", "name": "Foreground" }),
+    );
+    let text = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Layer2d.createText", "layer": layer, "text": "ab", "unit": "Letter",
+            "position": { "x": 100, "y": 100 }, "style": { "size": 16 }
+        }),
+    );
+    let moved = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Node2d.move", "object": text, "startTime": 0, "endTime": 1000,
+            "start": { "x": 100, "y": 100 }, "end": { "x": 300, "y": 100 } }),
+    );
+    assert_eq!(moved["ok"], true, "{moved}");
+    let configured = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Object2d.configure", "object": text,
+            "activeSpans": [{ "inPoint": 250, "outPoint": 750 }] }),
+    );
+    assert!(configured.get("error").is_none(), "{configured}");
+    (runtime, text)
+}
+
+fn cache_files(directory: &std::path::Path) -> usize {
+    std::fs::read_dir(directory)
+        .map(|entries| entries.flatten().count())
+        .unwrap_or(0)
+}
+
+#[test]
+fn apply_generate_uses_shared_cache_and_releases_it_on_clear_and_drop() {
+    let _guard = CACHE_TEST_LOCK
+        .lock()
+        .unwrap_or_else(|error| error.into_inner());
+    let directory =
+        std::env::temp_dir().join(format!("osbtk-apply-generate-cache-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&directory);
+    let options = serde_json::json!({
+        "offsets": [{ "offset": 1000 }],
+        "diskCache": true,
+        "cacheDirectories": [directory.to_string_lossy()]
+    });
+    let (mut first, _) = cached_apply_runtime();
+    let applied = run(
+        &mut first,
+        serde_json::json!({ "op": "Generator.applyGenerate", "options": options }),
+    );
+    assert_eq!(applied["ok"], true, "{applied}");
+    assert!(first.cache.writes() >= 1);
+    assert_eq!(cache_files(&directory), 1);
+
+    // A second identical runtime reuses the cached result.
+    let (mut second, text) = cached_apply_runtime();
+    let applied = run(
+        &mut second,
+        serde_json::json!({ "op": "Generator.applyGenerate", "options": options }),
+    );
+    assert_eq!(applied["ok"], true, "{applied}");
+    assert!(
+        second.cache.hits() >= 1,
+        "hits={} misses={} writes={} files={}",
+        second.cache.hits(),
+        second.cache.misses(),
+        second.cache.writes(),
+        cache_files(&directory)
+    );
+    let id = text["id"].as_u64().unwrap();
+    let node = second
+        .generator_nodes2d
+        .iter()
+        .find(|node| node.id == Some(id))
+        .unwrap();
+    let times: Vec<f64> = node
+        .transform
+        .as_ref()
+        .unwrap()
+        .position
+        .as_ref()
+        .unwrap()
+        .keys
+        .iter()
+        .map(|key| key.time)
+        .collect();
+    assert_eq!(times, vec![1250.0, 1750.0], "{times:?}");
+
+    let cleared = run(
+        &mut second,
+        serde_json::json!({ "op": "Generator.clearCache" }),
+    );
+    assert_eq!(cleared["ok"], true, "{cleared}");
+    assert_eq!(cache_files(&directory), 0);
+
+    // Runtime release removes the entries it wrote.
+    let (mut third, _) = cached_apply_runtime();
+    let applied = run(
+        &mut third,
+        serde_json::json!({ "op": "Generator.applyGenerate", "options": options }),
+    );
+    assert_eq!(applied["ok"], true, "{applied}");
+    assert_eq!(cache_files(&directory), 1);
+    drop(third);
+    assert_eq!(cache_files(&directory), 0);
+
+    // Caching can be disabled, and no cache artifacts are written.
+    let (mut uncached, _) = cached_apply_runtime();
+    let mut no_cache = options.clone();
+    no_cache["cache"] = Value::Bool(false);
+    let applied = run(
+        &mut uncached,
+        serde_json::json!({ "op": "Generator.applyGenerate", "options": no_cache }),
+    );
+    assert_eq!(applied["ok"], true, "{applied}");
+    assert_eq!(uncached.cache.writes(), 0);
+    assert_eq!(cache_files(&directory), 0);
+    let _ = std::fs::remove_dir_all(&directory);
+}
+
+#[test]
+fn after_effects_clear_cache_clears_shared_cache_artifacts() {
+    let _guard = CACHE_TEST_LOCK
+        .lock()
+        .unwrap_or_else(|error| error.into_inner());
+    let directory =
+        std::env::temp_dir().join(format!("osbtk-ae-clear-cache-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&directory);
+    let options = serde_json::json!({
+        "offsets": [{ "offset": 500 }],
+        "diskCache": true,
+        "cacheDirectories": [directory.to_string_lossy()]
+    });
+    let (mut runtime, _) = cached_apply_runtime();
+    let applied = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.applyGenerate", "options": options }),
+    );
+    assert_eq!(applied["ok"], true, "{applied}");
+    assert_eq!(cache_files(&directory), 1);
+    let response: Value =
+        serde_json::from_str(&crate::exec::exec(r#"{"op":"AfterEffects.clearCache"}"#)).unwrap();
+    assert_eq!(response["ok"], true, "{response}");
+    assert_eq!(cache_files(&directory), 0);
+    let _ = std::fs::remove_dir_all(&directory);
+}

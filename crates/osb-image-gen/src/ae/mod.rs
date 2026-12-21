@@ -67,6 +67,9 @@ pub struct AeRenderSettings<'a> {
     /// Per-animator expression-selector weights (empty when not an expression
     /// selector or expressions are disabled).
     pub animator_expression_weights: &'a [Vec<f64>],
+    /// Camera distance in storyboard units for perspective-projected 3D
+    /// primitives (`None` uses orthographic/flat projection).
+    pub primitive_distance: Option<f64>,
 }
 
 impl Default for AeRenderSettings<'_> {
@@ -80,6 +83,7 @@ impl Default for AeRenderSettings<'_> {
             per_glyph_text: false,
             supersample: 1,
             animator_expression_weights: &[],
+            primitive_distance: None,
         }
     }
 }
@@ -137,7 +141,12 @@ pub fn render_layer(
     let scale = field_scale(comp) * render_scale;
     let mut rendered = if let Some(primitive) = &layer.primitive {
         AeLayerImage {
-            image: primitives::render_primitive(primitive, scale)?,
+            image: primitives::render_primitive(
+                primitive,
+                scale,
+                render_scale,
+                settings.primitive_distance,
+            )?,
             glyphs: Vec::new(),
             warnings: Vec::new(),
             skipped: Vec::new(),

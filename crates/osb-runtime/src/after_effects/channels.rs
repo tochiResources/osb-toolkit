@@ -258,7 +258,8 @@ pub(super) fn transform_channels(
 ) -> Vec<AeChannel> {
     let position_x = |value: f64| value * field.scale - field.offset_x;
     let position_y = |value: f64| value * field.scale;
-    let scale = |value: f64| value * field.scale;
+    let position_z = |value: f64| value * field.scale;
+    let scale = |value: f64| value / 100.0 * field.scale;
     let opacity = |value: f64| value;
     let rotation = |value: f64| value.to_radians();
 
@@ -296,6 +297,16 @@ pub(super) fn transform_channels(
                 default: None,
             }],
         );
+        push(
+            "ADBE Position_2",
+            &[AxisMap {
+                property: "position",
+                axis: "z",
+                dimension: 0,
+                map: &position_z,
+                default: None,
+            }],
+        );
     } else {
         push(
             "ADBE Position",
@@ -313,6 +324,13 @@ pub(super) fn transform_channels(
                     dimension: 1,
                     map: &position_y,
                     default: None,
+                },
+                AxisMap {
+                    property: "position",
+                    axis: "z",
+                    dimension: 2,
+                    map: &position_z,
+                    default: Some(0.0),
                 },
             ],
         );
@@ -334,6 +352,13 @@ pub(super) fn transform_channels(
                 map: &scale,
                 default: Some(field.scale),
             },
+            AxisMap {
+                property: "scale",
+                axis: "z",
+                dimension: 2,
+                map: &scale,
+                default: Some(field.scale),
+            },
         ],
     );
     push(
@@ -346,6 +371,18 @@ pub(super) fn transform_channels(
             default: Some(0.0),
         }],
     );
+    for (match_name, axis) in [("ADBE Rotate X", "x"), ("ADBE Rotate Y", "y")] {
+        push(
+            match_name,
+            &[AxisMap {
+                property: "rotation",
+                axis,
+                dimension: 0,
+                map: &rotation,
+                default: Some(0.0),
+            }],
+        );
+    }
     push(
         "ADBE Opacity",
         &[AxisMap {
@@ -364,6 +401,14 @@ pub(super) fn stream_channel(
     axis: &AxisMap<'_>,
     to_ms: &dyn Fn(f64) -> f64,
 ) -> Option<AeChannel> {
+    let dimension_exists = stream.static_value.len() > axis.dimension
+        || stream
+            .keyframes
+            .first()
+            .is_some_and(|key| key.value.len() > axis.dimension);
+    if !dimension_exists {
+        return None;
+    }
     let keyframes: Vec<AeKeyframe> = if stream.animated && !stream.keyframes.is_empty() {
         let retimed = stream.keyframes.iter().any(|key| key.roving).then(|| {
             let mut keys = stream.keyframes.clone();

@@ -319,7 +319,7 @@ pub struct AeTextAnimator {
     pub selectors: Vec<AeTextSelector>,
 }
 
-/// A native parametric 3D primitive layer rendered with a 2D CPU projection.
+/// A native parametric 3D primitive layer rendered with CPU 3D projection.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]
 pub struct AePrimitive3d {

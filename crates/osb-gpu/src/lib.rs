@@ -173,6 +173,7 @@ fn describe(index: usize, info: &wgpu::AdapterInfo) -> GpuAdapterInfo {
 
 /// Enumerate all adapters visible to wgpu (including software adapters).
 pub fn adapters() -> Vec<GpuAdapterInfo> {
+    let _guard = WGPU_LOCK.lock().unwrap_or_else(|error| error.into_inner());
     let instance = instance();
     block_on(async move {
         instance
@@ -233,6 +234,7 @@ async fn select_adapter(
 impl Gpu {
     /// Request a headless GPU device matching `options`.
     pub fn try_new(options: &GpuOptions) -> GpuResult<Self> {
+        let _guard = WGPU_LOCK.lock().unwrap_or_else(|error| error.into_inner());
         let instance = instance();
         let (adapter, info) = block_on(select_adapter(&instance, options))?;
         let limits = adapter.limits();
@@ -347,7 +349,7 @@ pub fn probe(options: &GpuOptions) -> Option<GpuAdapterInfo> {
 static SHARED_DEVICES: LazyLock<Mutex<HashMap<String, Option<Gpu>>>> =
     LazyLock::new(|| Mutex::new(HashMap::new()));
 static DEVICE_INIT_LOCK: LazyLock<Mutex<()>> = LazyLock::new(|| Mutex::new(()));
-static GPU_RUN_LOCK: LazyLock<Mutex<()>> = LazyLock::new(|| Mutex::new(()));
+static WGPU_LOCK: LazyLock<Mutex<()>> = LazyLock::new(|| Mutex::new(()));
 
 fn device_key(options: &GpuOptions) -> String {
     format!(
@@ -440,9 +442,7 @@ impl Inner {
     }
 
     fn run(&self, effect: &GpuEffect, image: &GpuImage) -> GpuResult<Option<GpuImage>> {
-        let _run = GPU_RUN_LOCK
-            .lock()
-            .unwrap_or_else(|error| error.into_inner());
+        let _run = WGPU_LOCK.lock().unwrap_or_else(|error| error.into_inner());
         let (width, height) = (image.width, image.height);
         let layout = self.pipeline.get_bind_group_layout(0);
         let textures: Vec<wgpu::Texture> =

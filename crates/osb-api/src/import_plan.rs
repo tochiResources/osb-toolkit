@@ -13,6 +13,7 @@ use crate::after_effects::AeProject;
 use crate::sampling::GenerateOptions;
 use crate::storyboard::{Storyboard, StoryboardSample, StoryboardSprite};
 pub use crate::OsbLayer;
+pub use osb_runtime::import::AeProjectionMode;
 pub use osb_runtime::processing::ProcessingBackend;
 
 /// One planned host layer.

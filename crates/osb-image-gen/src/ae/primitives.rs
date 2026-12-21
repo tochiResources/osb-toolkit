@@ -1,5 +1,5 @@
-//! Native parametric 3D primitives rendered with a deterministic 2D CPU
-//! projection: cube, sphere, plane, torus, cone and cylinder.
+//! Native parametric 3D primitives rendered with deterministic CPU 3D
+//! perspective/orthographic projection: cube, sphere, plane, torus, cone and cylinder.
 
 use std::f64::consts::TAU;
 
@@ -238,7 +238,14 @@ fn fill_triangle(
 type FaceDraw = (f64, [u8; 4], Vec<(f64, f64)>);
 
 /// Render a parametric primitive into a centered transparent square texture.
-pub fn render_primitive(primitive: &AePrimitive3d, scale: f64) -> Result<RgbaImage, String> {
+/// When `perspective_distance` is set, vertices are projected perspectively
+/// from a camera at that storyboard-unit distance in front of the primitive.
+pub fn render_primitive(
+    primitive: &AePrimitive3d,
+    scale: f64,
+    render_scale: f64,
+    perspective_distance: Option<f64>,
+) -> Result<RgbaImage, String> {
     let sx = primitive.size_x.max(1.0) * scale;
     let sy = primitive.size_y.max(1.0) * scale;
     let sz = primitive.size_z.max(1.0) * scale;
@@ -257,10 +264,27 @@ pub fn render_primitive(primitive: &AePrimitive3d, scale: f64) -> Result<RgbaIma
         primitive.rotation_y,
         primitive.rotation_z,
     );
-    let extent = mesh
+    let project_vertex = |vertex: [f64; 3]| -> (f64, f64) {
+        match perspective_distance {
+            Some(distance) if distance.is_finite() && distance > 0.0 => {
+                let distance_px = (distance * render_scale).max(1.0);
+                let depth = (distance_px + vertex[2]).max(distance_px * 0.05);
+                (
+                    vertex[0] * distance_px / depth,
+                    vertex[1] * distance_px / depth,
+                )
+            }
+            _ => (vertex[0], vertex[1]),
+        }
+    };
+    let projected_vertices: Vec<(f64, f64)> = mesh
         .vertices
         .iter()
-        .map(|vertex| vertex[0].abs().max(vertex[1].abs()))
+        .map(|vertex| project_vertex(*vertex))
+        .collect();
+    let extent = projected_vertices
+        .iter()
+        .map(|vertex| vertex.0.abs().max(vertex.1.abs()))
         .fold(sx.max(sy).max(sz) * 0.5, f64::max)
         + 4.0;
     let side = (extent * 2.0).ceil().clamp(4.0, 4096.0) as u32;
@@ -310,13 +334,14 @@ pub fn render_primitive(primitive: &AePrimitive3d, scale: f64) -> Result<RgbaIma
         let projected: Vec<(f64, f64)> = face
             .iter()
             .map(|index| {
-                let vertex = mesh.vertices[*index];
-                (center + vertex[0], center - vertex[1])
+                let vertex = projected_vertices[*index];
+                (center + vertex.0, center - vertex.1)
             })
             .collect();
         faces.push((depth, color, projected));
     }
-    faces.sort_by(|a, b| a.0.total_cmp(&b.0));
+    // Far faces first (the camera looks along +Z from in front of the mesh).
+    faces.sort_by(|a, b| b.0.total_cmp(&a.0));
     for (_, color, points) in faces {
         for index in 1..points.len() - 1 {
             fill_triangle(

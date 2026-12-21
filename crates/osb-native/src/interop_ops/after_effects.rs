@@ -23,6 +23,13 @@ fn ae_document_json(
     }
 }
 
+pub(super) fn clear_cache() -> String {
+    match osb_runtime::cache::clear_shared() {
+        Ok(_) => to_json(&osb_api::OkResult { ok: true }),
+        Err(error) => error_json(&error),
+    }
+}
+
 pub(super) fn parse_aep(value: &Value) -> String {
     let request: osb_api::after_effects::AeParseAepRequest = request!(value);
     let options = request.options.unwrap_or_default();
@@ -130,6 +137,12 @@ pub(super) fn bake_ae(
         if options.animation_scale.is_none() {
             options.animation_scale = generate.animation_scale;
         }
+        options.cache &= generate.cache;
+        if options.projection == osb_api::import_plan::AeProjectionMode::Auto {
+            options.projection = generate.projection;
+        }
+        options.projection_warp &= generate.projection_warp;
+        options.projection_depth_fade &= generate.projection_depth_fade;
         let mut merge = |filter: &osb_api::GenerateFilter, include: bool| {
             if filter.names.is_empty() && filter.layers.is_empty() {
                 return;

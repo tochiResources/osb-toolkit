@@ -59,6 +59,10 @@ pub struct AeBakeFilter {
     pub dimensions: Vec<String>,
 }
 
+fn default_true() -> bool {
+    true
+}
+
 /// Options for [`from_ae_project`].
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]
@@ -165,6 +169,21 @@ pub struct AeStoryboardOptions {
     /// Cache folder paths (all created when missing; writes go to the first).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub cache_directories: Vec<String>,
+    /// Cache generated results and textures in the shared memory/disk cache
+    /// (true by default; false disables cache reads and writes).
+    #[serde(default = "default_true")]
+    pub cache: bool,
+    /// How 3D layers and cameras are projected (`auto` uses perspective 3D for
+    /// 3D layers/cameras and the flat 2D transform otherwise).
+    #[serde(default)]
+    pub projection: super::AeProjectionMode,
+    /// Perspective-correctly warp baked 3D textures into screen space (default
+    /// true). When false, 3D perspective is approximated by sprite channels.
+    #[serde(default = "default_true")]
+    pub projection_warp: bool,
+    /// Fade/clip layers near or behind the camera (default true).
+    #[serde(default = "default_true")]
+    pub projection_depth_fade: bool,
 }
 
 impl Default for AeStoryboardOptions {
@@ -204,6 +223,10 @@ impl Default for AeStoryboardOptions {
             max_memory_mb: None,
             disk_cache: false,
             cache_directories: Vec::new(),
+            cache: true,
+            projection: super::AeProjectionMode::Auto,
+            projection_warp: true,
+            projection_depth_fade: true,
         }
     }
 }
