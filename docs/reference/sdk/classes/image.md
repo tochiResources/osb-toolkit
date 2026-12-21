@@ -43,6 +43,10 @@ Bevel an image's alpha edges and write the result.
 const result = await Image.bevel(path, output, strength, highlight, shadow);
 ```
 
+```ts [WebAssembly]
+const result = Image.bevel(options);
+```
+
 ```csharp [C#]
 var result = Image.Bevel(path, output, strength, highlight, shadow);
 ```
@@ -81,6 +85,10 @@ Gaussian-blur an image by a sigma and write the result.
 const result = await Image.blur(path, output, amount);
 ```
 
+```ts [WebAssembly]
+const result = Image.blur(options);
+```
+
 ```csharp [C#]
 var result = Image.Blur(path, output, amount);
 ```
@@ -109,11 +117,11 @@ auto result = Image::blur(path, output, amount);
 
 **Parameters** (the fields of `ImageAdjustOptions`)
 
-| Name                                                               | Type     | Required | Description                                                                                       |
-| ------------------------------------------------------------------ | -------- | -------- | ------------------------------------------------------------------------------------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` | yes      | The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size). |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format).                                         |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                                                             |
+| Name                                                                            | Type     | Required | Description                                                                                       |
+| ------------------------------------------------------------------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` | yes      | The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size). |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format).                                         |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                                                             |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 
@@ -125,6 +133,10 @@ Change an image's brightness (`-1..=1`) and write the result.
 
 ```ts [TypeScript]
 const result = await Image.brightness(path, output, amount);
+```
+
+```ts [WebAssembly]
+const result = Image.brightness(options);
 ```
 
 ```csharp [C#]
@@ -155,11 +167,11 @@ auto result = Image::brightness(path, output, amount);
 
 **Parameters** (the fields of `ImageAdjustOptions`)
 
-| Name                                                               | Type     | Required | Description                                                                                       |
-| ------------------------------------------------------------------ | -------- | -------- | ------------------------------------------------------------------------------------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` | yes      | The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size). |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format).                                         |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                                                             |
+| Name                                                                            | Type     | Required | Description                                                                                       |
+| ------------------------------------------------------------------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` | yes      | The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size). |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format).                                         |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                                                             |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 
@@ -171,6 +183,10 @@ Change an image's contrast (`-1..=1`) and write the result.
 
 ```ts [TypeScript]
 const result = await Image.contrast(path, output, amount);
+```
+
+```ts [WebAssembly]
+const result = Image.contrast(options);
 ```
 
 ```csharp [C#]
@@ -201,11 +217,11 @@ auto result = Image::contrast(path, output, amount);
 
 **Parameters** (the fields of `ImageAdjustOptions`)
 
-| Name                                                               | Type     | Required | Description                                                                                       |
-| ------------------------------------------------------------------ | -------- | -------- | ------------------------------------------------------------------------------------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` | yes      | The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size). |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format).                                         |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                                                             |
+| Name                                                                            | Type     | Required | Description                                                                                       |
+| ------------------------------------------------------------------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` | yes      | The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size). |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format).                                         |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                                                             |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 
@@ -217,6 +233,10 @@ Create a reusable bevel effect.
 
 ```ts [TypeScript]
 const result = await Image.createBevel(strength, highlight, shadow);
+```
+
+```ts [WebAssembly]
+const result = Image.createBevel(options);
 ```
 
 ```csharp [C#]
@@ -257,6 +277,10 @@ Create an 8-bit RGBA image color.
 const result = await Image.createColor(r, g, b, a);
 ```
 
+```ts [WebAssembly]
+const result = Image.createColor(options);
+```
+
 ```csharp [C#]
 var result = Image.CreateColor(r, g, b, a);
 ```
@@ -293,6 +317,10 @@ Create a reusable drop-shadow effect.
 
 ```ts [TypeScript]
 const result = await Image.createDropShadow(offsetX, offsetY, blur, color);
+```
+
+```ts [WebAssembly]
+const result = Image.createDropShadow(options);
 ```
 
 ```csharp [C#]
@@ -333,6 +361,10 @@ Create a reusable glow effect.
 const result = await Image.createGlow(radius, color);
 ```
 
+```ts [WebAssembly]
+const result = Image.createGlow(options);
+```
+
 ```csharp [C#]
 var result = Image.CreateGlow(radius, color);
 ```
@@ -369,6 +401,10 @@ Create a reusable gradient-map effect.
 
 ```ts [TypeScript]
 const result = await Image.createGradientMap(black, white);
+```
+
+```ts [WebAssembly]
+const result = Image.createGradientMap(options);
 ```
 
 ```csharp [C#]
@@ -409,6 +445,10 @@ Create a reusable outline effect.
 const result = await Image.createOutline(width, color);
 ```
 
+```ts [WebAssembly]
+const result = Image.createOutline(options);
+```
+
 ```csharp [C#]
 var result = Image.CreateOutline(width, color);
 ```
@@ -445,6 +485,10 @@ Create a reusable pattern effect.
 
 ```ts [TypeScript]
 const result = await Image.createPattern(kind, size, color, opacity);
+```
+
+```ts [WebAssembly]
+const result = Image.createPattern(options);
 ```
 
 ```csharp [C#]
@@ -485,6 +529,10 @@ Draw a drop shadow behind an image and write the result.
 const result = await Image.dropShadow(path, output, offsetX, offsetY, blur, color);
 ```
 
+```ts [WebAssembly]
+const result = Image.dropShadow(options);
+```
+
 ```csharp [C#]
 var result = Image.DropShadow(path, output, offsetX, offsetY, blur, color);
 ```
@@ -521,6 +569,10 @@ Draw a glow behind an image and write the result.
 
 ```ts [TypeScript]
 const result = await Image.glow(path, output, radius, color);
+```
+
+```ts [WebAssembly]
+const result = Image.glow(options);
 ```
 
 ```csharp [C#]
@@ -561,6 +613,10 @@ Remap an image's luminance between two colors and write the result.
 const result = await Image.gradientMap(path, output, black, white);
 ```
 
+```ts [WebAssembly]
+const result = Image.gradientMap(options);
+```
+
 ```csharp [C#]
 var result = Image.GradientMap(path, output, black, white);
 ```
@@ -599,6 +655,10 @@ Convert an image to grayscale and write the result.
 const result = await Image.grayscale(path, output);
 ```
 
+```ts [WebAssembly]
+const result = Image.grayscale(options);
+```
+
 ```csharp [C#]
 var result = Image.Grayscale(path, output);
 ```
@@ -627,10 +687,10 @@ auto result = Image::grayscale(path, output);
 
 **Parameters** (the fields of `ImageFilterOptions`)
 
-| Name                                                               | Type     | Required | Description                                               |
-| ------------------------------------------------------------------ | -------- | -------- | --------------------------------------------------------- |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format). |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                     |
+| Name                                                                            | Type     | Required | Description                                               |
+| ------------------------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------- |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                     |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 
@@ -642,6 +702,10 @@ Read an image's dimensions and format metadata from a file path.
 
 ```ts [TypeScript]
 const result = await Image.info(path);
+```
+
+```ts [WebAssembly]
+const result = Image.info(options);
 ```
 
 ```csharp [C#]
@@ -672,9 +736,9 @@ auto result = Image::info(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The image's metadata
 
@@ -686,6 +750,10 @@ Invert an image's colors and write the result.
 
 ```ts [TypeScript]
 const result = await Image.invert(path, output);
+```
+
+```ts [WebAssembly]
+const result = Image.invert(options);
 ```
 
 ```csharp [C#]
@@ -716,10 +784,10 @@ auto result = Image::invert(path, output);
 
 **Parameters** (the fields of `ImageFilterOptions`)
 
-| Name                                                               | Type     | Required | Description                                               |
-| ------------------------------------------------------------------ | -------- | -------- | --------------------------------------------------------- |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format). |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                     |
+| Name                                                                            | Type     | Required | Description                                               |
+| ------------------------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------- |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                     |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 
@@ -731,6 +799,10 @@ Draw an outline behind an image and write the result.
 
 ```ts [TypeScript]
 const result = await Image.outline(path, output, width, color);
+```
+
+```ts [WebAssembly]
+const result = Image.outline(options);
 ```
 
 ```csharp [C#]
@@ -771,6 +843,10 @@ Overlay a repeating pattern on an image and write the result.
 const result = await Image.pattern(path, output, kind, size, color, opacity);
 ```
 
+```ts [WebAssembly]
+const result = Image.pattern(options);
+```
+
 ```csharp [C#]
 var result = Image.Pattern(path, output, kind, size, color, opacity);
 ```
@@ -809,6 +885,10 @@ Pixelate an image with a block size and write the result.
 const result = await Image.pixelate(path, output, amount);
 ```
 
+```ts [WebAssembly]
+const result = Image.pixelate(options);
+```
+
 ```csharp [C#]
 var result = Image.Pixelate(path, output, amount);
 ```
@@ -837,11 +917,11 @@ auto result = Image::pixelate(path, output, amount);
 
 **Parameters** (the fields of `ImageAdjustOptions`)
 
-| Name                                                               | Type     | Required | Description                                                                                       |
-| ------------------------------------------------------------------ | -------- | -------- | ------------------------------------------------------------------------------------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` | yes      | The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size). |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format).                                         |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                                                             |
+| Name                                                                            | Type     | Required | Description                                                                                       |
+| ------------------------------------------------------------------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` | yes      | The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size). |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format).                                         |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                                                             |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 
@@ -853,6 +933,10 @@ Apply image filters, transforms and effects and write the result to an output pa
 
 ```ts [TypeScript]
 const result = await Image.process(path, output, options);
+```
+
+```ts [WebAssembly]
+const result = Image.process(options);
 ```
 
 ```csharp [C#]
@@ -883,11 +967,11 @@ auto result = Image::process(path, output, options);
 
 **Parameters** (the fields of `ImageProcessOptions`)
 
-| Name                                                                 | Type                                                 | Required | Description                                              |
-| -------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------------------------------- |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go) | [ImageOptions](/reference/sdk/models/i#ImageOptions) | yes      | The processing options.                                  |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go)   | `string`                                             | yes      | The output file path (its extension selects the format). |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`                                             | yes      | The input file path.                                     |
+| Name                                                                              | Type                                                 | Required | Description                                              |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------------------------------- |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go) | [ImageOptions](/reference/sdk/models/i#ImageOptions) | yes      | The processing options.                                  |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go)   | `string`                                             | yes      | The output file path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`                                             | yes      | The input file path.                                     |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The processed image's metadata
 
@@ -901,6 +985,10 @@ Resize an image and write the result.
 const result = await Image.resize(path, output);
 const result = await Image.resize(path, output, width);
 const result = await Image.resize(path, output, width, height);
+```
+
+```ts [WebAssembly]
+const result = Image.resize(options);
 ```
 
 ```csharp [C#]
@@ -939,12 +1027,12 @@ auto result = Image::resize(path, output, width, height);
 
 **Parameters** (the fields of `ImageResizeOptions`)
 
-| Name                                                               | Type                | Required | Description                                               |
-| ------------------------------------------------------------------ | ------------------- | -------- | --------------------------------------------------------- |
-| `height` (TypeScript, Java, Python, Rust, C++) · `Height` (C#, Go) | `integer` \| `null` |          | The target height in pixels.                              |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go) | `string`            | yes      | The output image path (its extension selects the format). |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`            | yes      | The input image path.                                     |
-| `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)   | `integer` \| `null` |          | The target width in pixels.                               |
+| Name                                                                            | Type                | Required | Description                                               |
+| ------------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------- |
+| `height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Height` (C#, Go) | `integer` \| `null` |          | The target height in pixels.                              |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string`            | yes      | The output image path (its extension selects the format). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`            | yes      | The input image path.                                     |
+| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)   | `integer` \| `null` |          | The target width in pixels.                               |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata
 
@@ -956,6 +1044,10 @@ Unsharp-mask an image by a sigma and write the result.
 
 ```ts [TypeScript]
 const result = await Image.sharpen(path, output, amount);
+```
+
+```ts [WebAssembly]
+const result = Image.sharpen(options);
 ```
 
 ```csharp [C#]
@@ -986,10 +1078,10 @@ auto result = Image::sharpen(path, output, amount);
 
 **Parameters** (the fields of `ImageAdjustOptions`)
 
-| Name                                                               | Type     | Required | Description                                                                                       |
-| ------------------------------------------------------------------ | -------- | -------- | ------------------------------------------------------------------------------------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` | yes      | The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size). |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format).                                         |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                                                             |
+| Name                                                                            | Type     | Required | Description                                                                                       |
+| ------------------------------------------------------------------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` | yes      | The adjustment amount (blur/sharpen sigma, brightness/contrast in `-1..=1`, pixelate block size). |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string` | yes      | The output image path (its extension selects the format).                                         |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` | yes      | The input image path.                                                                             |
 
 **Returns** [ImageInfo](/reference/sdk/models/i#ImageInfo): The written image's metadata

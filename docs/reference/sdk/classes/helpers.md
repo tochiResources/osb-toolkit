@@ -24,6 +24,10 @@ const result = await Helpers.call(name);
 const result = await Helpers.call(name, input);
 ```
 
+```ts [WebAssembly]
+const result = Helpers.call(options);
+```
+
 ```csharp [C#]
 var result = Helpers.Call(name);
 var result = Helpers.Call(name, input);
@@ -56,10 +60,10 @@ auto result = Helpers::call(name, input);
 
 **Parameters** (the fields of `HelperOptions`)
 
-| Name                                                             | Type     | Required | Description                                                                 |
-| ---------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
+| Name                                                                          | Type     | Required | Description                                                                 |
+| ----------------------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
 **Returns** [HelperResult](/reference/sdk/models/h#HelperResult): The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
 
@@ -72,6 +76,10 @@ Dispatch a storyboard command helper such as select, shift or merge by name.
 ```ts [TypeScript]
 const result = await Helpers.commands(name);
 const result = await Helpers.commands(name, input);
+```
+
+```ts [WebAssembly]
+const result = Helpers.commands(options);
 ```
 
 ```csharp [C#]
@@ -106,10 +114,10 @@ auto result = Helpers::commands(name, input);
 
 **Parameters** (the fields of `HelperOptions`)
 
-| Name                                                             | Type     | Required | Description                                                                 |
-| ---------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
+| Name                                                                          | Type     | Required | Description                                                                 |
+| ----------------------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The transformed command list
 
@@ -122,6 +130,10 @@ Dispatch a keyframe channel helper such as flatten, scale or align by name.
 ```ts [TypeScript]
 const result = await Helpers.keyframes(name);
 const result = await Helpers.keyframes(name, input);
+```
+
+```ts [WebAssembly]
+const result = Helpers.keyframes(options);
 ```
 
 ```csharp [C#]
@@ -156,9 +168,9 @@ auto result = Helpers::keyframes(name, input);
 
 **Parameters** (the fields of `HelperOptions`)
 
-| Name                                                             | Type     | Required | Description                                                                 |
-| ---------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
+| Name                                                                          | Type     | Required | Description                                                                 |
+| ----------------------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
 **Returns** [HelperResult](/reference/sdk/models/h#HelperResult): The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper

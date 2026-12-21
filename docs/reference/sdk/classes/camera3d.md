@@ -35,6 +35,10 @@ Sample the 3d camera's anchor at a time.
 const result = await camera3d.anchorAt(time);
 ```
 
+```ts [WebAssembly]
+const result = camera3d.anchorAt(options);
+```
+
 ```csharp [C#]
 var result = camera3d.AnchorAt(time);
 ```
@@ -63,10 +67,10 @@ auto result = camera3d.anchor_at(time);
 
 **Parameters** (the fields of `Camera3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d camera's anchor at a time.
 
@@ -78,6 +82,10 @@ Sample the 3d camera's color at a time.
 
 ```ts [TypeScript]
 const result = await camera3d.colorAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera3d.colorAt(options);
 ```
 
 ```csharp [C#]
@@ -108,10 +116,10 @@ auto result = camera3d.color_at(time);
 
 **Parameters** (the fields of `Camera3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 3d camera's color at a time.
 
@@ -123,6 +131,10 @@ Set the 3d camera's static configuration (name, layer, export flags) and return 
 
 ```ts [TypeScript]
 const result = await camera3d.configure();
+```
+
+```ts [WebAssembly]
+const result = camera3d.configure();
 ```
 
 ```csharp [C#]
@@ -163,6 +175,10 @@ Sample depth-of-field opacity and blur for a 3d camera distance.
 const result = await camera3d.dofAt(distance);
 ```
 
+```ts [WebAssembly]
+const result = camera3d.dofAt(options);
+```
+
 ```csharp [C#]
 var result = camera3d.DofAt(distance);
 ```
@@ -191,10 +207,10 @@ auto result = camera3d.dof_at(distance);
 
 **Parameters** (the fields of `Camera3dDistanceOptions`)
 
-| Name                                                                   | Type                                         | Required | Description                  |
-| ---------------------------------------------------------------------- | -------------------------------------------- | -------- | ---------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go)     | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to query.      |
-| `distance` (TypeScript, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                                     | yes      | The distance in world units. |
+| Name                                                                                | Type                                         | Required | Description                  |
+| ----------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ---------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go)     | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to query.      |
+| `distance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                                     | yes      | The distance in world units. |
 
 **Returns** [WorldDofResult](/reference/sdk/models/w#WorldDofResult): Sample depth-of-field opacity and blur for a 3d camera distance.
 
@@ -206,6 +222,10 @@ Return the 3d camera's identity, transform and projection information.
 
 ```ts [TypeScript]
 const result = await camera3d.info();
+```
+
+```ts [WebAssembly]
+const result = camera3d.info();
 ```
 
 ```csharp [C#]
@@ -236,9 +256,9 @@ auto result = camera3d.info();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description               |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to inspect. |
+| Name                                                                            | Type                                         | Required | Description               |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to inspect. |
 
 **Returns** [Camera3dInfo](/reference/sdk/models/c#Camera3dInfo): Return the 3d camera's identity, transform and projection information.
 
@@ -250,6 +270,10 @@ Linearize a normalized device depth value through the camera's clip planes.
 
 ```ts [TypeScript]
 const result = await camera3d.linearizeZ(camera, z);
+```
+
+```ts [WebAssembly]
+const result = camera3d.linearizeZ(options);
 ```
 
 ```csharp [C#]
@@ -280,10 +304,10 @@ auto result = camera3d.linearize_z(camera, z);
 
 **Parameters** (the fields of `Camera3dLinearizeZOptions`)
 
-| Name                                                               | Type                                                   | Required | Description                  |
-| ------------------------------------------------------------------ | ------------------------------------------------------ | -------- | ---------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3dState](/reference/sdk/models/c#Camera3dState) | yes      | The sampled camera state.    |
-| `z` (TypeScript, Java, Python, Rust, C++) · `Z` (C#, Go)           | `number`                                               | yes      | The normalized device depth. |
+| Name                                                                            | Type                                                   | Required | Description                  |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ---------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3dState](/reference/sdk/models/c#Camera3dState) | yes      | The sampled camera state.    |
+| `z` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Z` (C#, Go)           | `number`                                               | yes      | The normalized device depth. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The linearized depth
 
@@ -295,6 +319,10 @@ Select the 3d camera LOD level for a distance.
 
 ```ts [TypeScript]
 const result = await camera3d.lodAt(distance);
+```
+
+```ts [WebAssembly]
+const result = camera3d.lodAt(options);
 ```
 
 ```csharp [C#]
@@ -325,10 +353,10 @@ auto result = camera3d.lod_at(distance);
 
 **Parameters** (the fields of `Camera3dDistanceOptions`)
 
-| Name                                                                   | Type                                         | Required | Description                  |
-| ---------------------------------------------------------------------- | -------------------------------------------- | -------- | ---------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go)     | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to query.      |
-| `distance` (TypeScript, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                                     | yes      | The distance in world units. |
+| Name                                                                                | Type                                         | Required | Description                  |
+| ----------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ---------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go)     | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to query.      |
+| `distance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                                     | yes      | The distance in world units. |
 
 **Returns** [LodSampleResult](/reference/sdk/models/l#LodSampleResult): Select the 3d camera LOD level for a distance.
 
@@ -340,6 +368,10 @@ Sample the 3d camera's opacity at a time.
 
 ```ts [TypeScript]
 const result = await camera3d.opacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera3d.opacityAt(options);
 ```
 
 ```csharp [C#]
@@ -370,10 +402,10 @@ auto result = camera3d.opacity_at(time);
 
 **Parameters** (the fields of `Camera3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3d camera's opacity at a time.
 
@@ -385,6 +417,10 @@ Sample the 3d camera's position at a time.
 
 ```ts [TypeScript]
 const result = await camera3d.positionAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera3d.positionAt(options);
 ```
 
 ```csharp [C#]
@@ -415,10 +451,10 @@ auto result = camera3d.position_at(time);
 
 **Parameters** (the fields of `Camera3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d camera's position at a time.
 
@@ -430,6 +466,10 @@ Sample the 3d camera's rotation at a time.
 
 ```ts [TypeScript]
 const result = await camera3d.rotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera3d.rotationAt(options);
 ```
 
 ```csharp [C#]
@@ -460,10 +500,10 @@ auto result = camera3d.rotation_at(time);
 
 **Parameters** (the fields of `Camera3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d camera's rotation at a time.
 
@@ -475,6 +515,10 @@ Sample a 3D camera's projection and view state at a time.
 
 ```ts [TypeScript]
 const result = await camera3d.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera3d.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -505,10 +549,10 @@ auto result = camera3d.state_at(time);
 
 **Parameters** (the fields of `Camera3dStateOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The camera to sample.            |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The camera to sample.            |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Camera3dState](/reference/sdk/models/c#Camera3dState): The sampled 3D camera
 
@@ -520,6 +564,10 @@ Project a 3D point through the camera into screen-space x, y, depth and w.
 
 ```ts [TypeScript]
 const result = await camera3d.toScreenSpace(camera, transform, point);
+```
+
+```ts [WebAssembly]
+const result = camera3d.toScreenSpace(options);
 ```
 
 ```csharp [C#]
@@ -550,11 +598,11 @@ auto result = camera3d.to_screen_space(camera, transform, point);
 
 **Parameters** (the fields of `Camera3dToScreenSpaceOptions`)
 
-| Name                                                                     | Type                                                   | Required | Description                          |
-| ------------------------------------------------------------------------ | ------------------------------------------------------ | -------- | ------------------------------------ |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go)       | [Camera3dState](/reference/sdk/models/c#Camera3dState) | yes      | The sampled camera state.            |
-| `point` (TypeScript, Java, Python, Rust, C++) · `Point` (C#, Go)         | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The world-space point to project.    |
-| `transform` (TypeScript, Java, Python, Rust, C++) · `Transform` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4)             | yes      | The world-view-projection transform. |
+| Name                                                                                  | Type                                                   | Required | Description                          |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------ |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go)       | [Camera3dState](/reference/sdk/models/c#Camera3dState) | yes      | The sampled camera state.            |
+| `point` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Point` (C#, Go)         | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The world-space point to project.    |
+| `transform` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Transform` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4)             | yes      | The world-view-projection transform. |
 
 **Returns** [Vector4](/reference/sdk/models/v#Vector4): The projected screen-space point `(x, y, depth, w)`
 
@@ -566,6 +614,10 @@ Sample the 3d camera's world position at a time.
 
 ```ts [TypeScript]
 const result = await camera3d.worldPositionAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera3d.worldPositionAt(options);
 ```
 
 ```csharp [C#]
@@ -596,10 +648,10 @@ auto result = camera3d.world_position_at(time);
 
 **Parameters** (the fields of `Camera3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d camera's world position at a time.
 
@@ -611,6 +663,10 @@ Sample the 3d camera's world rotation at a time.
 
 ```ts [TypeScript]
 const result = await camera3d.worldRotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera3d.worldRotationAt(options);
 ```
 
 ```csharp [C#]
@@ -641,10 +697,10 @@ auto result = camera3d.world_rotation_at(time);
 
 **Parameters** (the fields of `Camera3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d camera's world rotation at a time.
 
@@ -656,6 +712,10 @@ Sample the 3d camera's depth at a time.
 
 ```ts [TypeScript]
 const result = await camera3d.zDepthAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera3d.zDepthAt(options);
 ```
 
 ```csharp [C#]
@@ -686,9 +746,9 @@ auto result = camera3d.z_depth_at(time);
 
 **Parameters** (the fields of `Camera3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera3d](/reference/sdk/models/c#Camera3d) | yes      | The 3D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3d camera's depth at a time.

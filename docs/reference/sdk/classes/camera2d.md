@@ -33,6 +33,10 @@ Sample the 2d camera's anchor at a time.
 const result = await camera2d.anchorAt(time);
 ```
 
+```ts [WebAssembly]
+const result = camera2d.anchorAt(options);
+```
+
 ```csharp [C#]
 var result = camera2d.AnchorAt(time);
 ```
@@ -61,10 +65,10 @@ auto result = camera2d.anchor_at(time);
 
 **Parameters** (the fields of `Camera2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d camera's anchor at a time.
 
@@ -76,6 +80,10 @@ Sample the 2d camera's color at a time.
 
 ```ts [TypeScript]
 const result = await camera2d.colorAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera2d.colorAt(options);
 ```
 
 ```csharp [C#]
@@ -106,10 +114,10 @@ auto result = camera2d.color_at(time);
 
 **Parameters** (the fields of `Camera2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2d camera's color at a time.
 
@@ -121,6 +129,10 @@ Set the 2d camera's static configuration (name, layer, export flags) and return 
 
 ```ts [TypeScript]
 const result = await camera2d.configure();
+```
+
+```ts [WebAssembly]
+const result = camera2d.configure();
 ```
 
 ```csharp [C#]
@@ -161,6 +173,10 @@ Sample depth-of-field opacity and blur for a 2d camera distance.
 const result = await camera2d.dofAt(distance);
 ```
 
+```ts [WebAssembly]
+const result = camera2d.dofAt(options);
+```
+
 ```csharp [C#]
 var result = camera2d.DofAt(distance);
 ```
@@ -189,10 +205,10 @@ auto result = camera2d.dof_at(distance);
 
 **Parameters** (the fields of `Camera2dDistanceOptions`)
 
-| Name                                                                   | Type                                         | Required | Description                  |
-| ---------------------------------------------------------------------- | -------------------------------------------- | -------- | ---------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go)     | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to query.      |
-| `distance` (TypeScript, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                                     | yes      | The distance in world units. |
+| Name                                                                                | Type                                         | Required | Description                  |
+| ----------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ---------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go)     | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to query.      |
+| `distance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                                     | yes      | The distance in world units. |
 
 **Returns** [WorldDofResult](/reference/sdk/models/w#WorldDofResult): Sample depth-of-field opacity and blur for a 2d camera distance.
 
@@ -204,6 +220,10 @@ Return the 2d camera's identity, transform and projection information.
 
 ```ts [TypeScript]
 const result = await camera2d.info();
+```
+
+```ts [WebAssembly]
+const result = camera2d.info();
 ```
 
 ```csharp [C#]
@@ -234,9 +254,9 @@ auto result = camera2d.info();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description               |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to inspect. |
+| Name                                                                            | Type                                         | Required | Description               |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to inspect. |
 
 **Returns** [Camera2dInfo](/reference/sdk/models/c#Camera2dInfo): Return the 2d camera's identity, transform and projection information.
 
@@ -248,6 +268,10 @@ Select the 2d camera LOD level for a distance.
 
 ```ts [TypeScript]
 const result = await camera2d.lodAt(distance);
+```
+
+```ts [WebAssembly]
+const result = camera2d.lodAt(options);
 ```
 
 ```csharp [C#]
@@ -278,10 +302,10 @@ auto result = camera2d.lod_at(distance);
 
 **Parameters** (the fields of `Camera2dDistanceOptions`)
 
-| Name                                                                   | Type                                         | Required | Description                  |
-| ---------------------------------------------------------------------- | -------------------------------------------- | -------- | ---------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go)     | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to query.      |
-| `distance` (TypeScript, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                                     | yes      | The distance in world units. |
+| Name                                                                                | Type                                         | Required | Description                  |
+| ----------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ---------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go)     | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to query.      |
+| `distance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                                     | yes      | The distance in world units. |
 
 **Returns** [LodSampleResult](/reference/sdk/models/l#LodSampleResult): Select the 2d camera LOD level for a distance.
 
@@ -293,6 +317,10 @@ Sample the 2d camera's opacity at a time.
 
 ```ts [TypeScript]
 const result = await camera2d.opacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera2d.opacityAt(options);
 ```
 
 ```csharp [C#]
@@ -323,10 +351,10 @@ auto result = camera2d.opacity_at(time);
 
 **Parameters** (the fields of `Camera2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d camera's opacity at a time.
 
@@ -338,6 +366,10 @@ Sample the 2d camera's position at a time.
 
 ```ts [TypeScript]
 const result = await camera2d.positionAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera2d.positionAt(options);
 ```
 
 ```csharp [C#]
@@ -368,10 +400,10 @@ auto result = camera2d.position_at(time);
 
 **Parameters** (the fields of `Camera2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d camera's position at a time.
 
@@ -383,6 +415,10 @@ Sample the 2d camera's rotation at a time.
 
 ```ts [TypeScript]
 const result = await camera2d.rotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera2d.rotationAt(options);
 ```
 
 ```csharp [C#]
@@ -413,10 +449,10 @@ auto result = camera2d.rotation_at(time);
 
 **Parameters** (the fields of `Camera2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d camera's rotation at a time.
 
@@ -428,6 +464,10 @@ Sample a 2D camera's position, zoom and rotation at a time.
 
 ```ts [TypeScript]
 const result = await camera2d.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera2d.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -458,10 +498,10 @@ auto result = camera2d.state_at(time);
 
 **Parameters** (the fields of `Camera2dStateOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The camera to sample.            |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The camera to sample.            |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Camera2dState](/reference/sdk/models/c#Camera2dState): The sampled 2D camera
 
@@ -473,6 +513,10 @@ Sample the 2d camera's world position at a time.
 
 ```ts [TypeScript]
 const result = await camera2d.worldPositionAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera2d.worldPositionAt(options);
 ```
 
 ```csharp [C#]
@@ -503,10 +547,10 @@ auto result = camera2d.world_position_at(time);
 
 **Parameters** (the fields of `Camera2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d camera's world position at a time.
 
@@ -518,6 +562,10 @@ Sample the 2d camera's world rotation at a time.
 
 ```ts [TypeScript]
 const result = await camera2d.worldRotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera2d.worldRotationAt(options);
 ```
 
 ```csharp [C#]
@@ -548,10 +596,10 @@ auto result = camera2d.world_rotation_at(time);
 
 **Parameters** (the fields of `Camera2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d camera's world rotation at a time.
 
@@ -563,6 +611,10 @@ Sample the 2d camera's zoom at a time.
 
 ```ts [TypeScript]
 const result = await camera2d.zoomAt(time);
+```
+
+```ts [WebAssembly]
+const result = camera2d.zoomAt(options);
 ```
 
 ```csharp [C#]
@@ -593,9 +645,9 @@ auto result = camera2d.zoom_at(time);
 
 **Parameters** (the fields of `Camera2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [Camera2d](/reference/sdk/models/c#Camera2d) | yes      | The 2D camera to sample.         |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d camera's zoom at a time.

@@ -2,7 +2,7 @@
 // Generates the SDK reference (`docs/reference/sdk/`) from the per-SDK OpenAPI
 // documents in `packages/openapi/sdk/` (written by `yarn openapi`). Each document
 // carries `x-osbtk-sdk*` extensions with that SDK's class, method, overload and
-// member names, so one page set documents all seven SDKs side by side: a page per
+// member names, so one page set documents all eight SDKs side by side: a page per
 // class (each method with a call per SDK, its parameters and its return type), the
 // models grouped by initial letter, and an overview.
 //
@@ -63,6 +63,7 @@ interface Sdk {
 /** The SDKs in tab order, with the code-fence language of each. */
 const LANGUAGES: { id: string; fence: string }[] = [
   { id: 'typescript', fence: 'ts' },
+  { id: 'wasm', fence: 'ts' },
   { id: 'csharp', fence: 'csharp' },
   { id: 'java', fence: 'java' },
   { id: 'python', fence: 'python' },
@@ -221,6 +222,8 @@ function callLines(language: string, method: MethodExtension, returns: boolean):
     switch (language) {
       case 'typescript':
         return `${returns ? 'const result = ' : ''}await ${call};`;
+      case 'wasm':
+        return `${returns ? 'const result = ' : ''}${call};`;
       case 'csharp':
       case 'java':
         return `${returns ? 'var result = ' : ''}${call};`;
@@ -406,7 +409,8 @@ async function main(): Promise<void> {
     ),
     '',
     'Go calls take a `context.Context` and an options struct; Rust calls take an',
-    'options struct (`::new` takes its required fields) and return a `Result`.',
+    'options struct (`::new` takes its required fields) and return a `Result`;',
+    'WebAssembly calls take a `StatelessRequest` options object and run synchronously.',
     '',
     ...(['library', 'runtime', 'value'] as Kind[]).flatMap(kind => [
       `## ${{ library: 'Libraries', runtime: 'Runtime objects', value: 'Values' }[kind]}`,

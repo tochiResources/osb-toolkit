@@ -22,6 +22,10 @@ const result = await Render.planBakes(project);
 const result = await Render.planBakes(project, options);
 ```
 
+```ts [WebAssembly]
+const result = Render.planBakes(options);
+```
+
 ```csharp [C#]
 var result = Render.PlanBakes(project);
 var result = Render.PlanBakes(project, options);
@@ -54,9 +58,9 @@ auto result = Render::plan_bakes(project, options);
 
 **Parameters** (the fields of `RenderPlanBakesOptions`)
 
-| Name                                                                 | Type                                                                 | Required | Description                |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | -------------------------- |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go) | [BakePlanOptions](/reference/sdk/models/b#BakePlanOptions) \| `null` |          | The planning options.      |
-| `project` (TypeScript, Java, Python, Rust, C++) · `Project` (C#, Go) | [AeProject](/reference/sdk/models/a#AeProject)                       | yes      | The After Effects project. |
+| Name                                                                              | Type                                                                 | Required | Description                |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | -------------------------- |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go) | [BakePlanOptions](/reference/sdk/models/b#BakePlanOptions) \| `null` |          | The planning options.      |
+| `project` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Project` (C#, Go) | [AeProject](/reference/sdk/models/a#AeProject)                       | yes      | The After Effects project. |
 
 **Returns** [BakePlan](/reference/sdk/models/b#BakePlan): The plan

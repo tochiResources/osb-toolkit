@@ -51,6 +51,10 @@ const result = await Command.alignCommands(commands);
 const result = await Command.alignCommands(commands, options);
 ```
 
+```ts [WebAssembly]
+const result = Command.alignCommands(options);
+```
+
 ```csharp [C#]
 var result = Command.AlignCommands(commands);
 var result = Command.AlignCommands(commands, options);
@@ -83,13 +87,13 @@ auto result = Command::align_commands(commands, options);
 
 **Parameters** (the fields of `CommandAlignCommandsOptions`)
 
-| Name                                                                                     | Type                                                             | Required | Description                  |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ---------------------------- |
-| `beat` (TypeScript, Java, Python, Rust, C++) · `Beat` (C#, Go)                           | `number` \| `null`                                               |          | The beat duration.           |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go)                   | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.          |
-| `offset` (TypeScript, Java, Python, Rust, C++) · `Offset` (C#, Go)                       | `number` \| `null`                                               |          | The alignment offset.        |
-| `subdivision` (TypeScript, Java, Python, Rust, C++) · `Subdivision` (C#, Go)             | `integer` \| `null`                                              |          | The alignment subdivision.   |
-| `valueStep` (TypeScript, Java, Python) · `ValueStep` (C#, Go) · `value_step` (Rust, C++) | `number` \| `null`                                               |          | The value quantization step. |
+| Name                                                                                                  | Type                                                             | Required | Description                  |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ---------------------------- |
+| `beat` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beat` (C#, Go)                           | `number` \| `null`                                               |          | The beat duration.           |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go)                   | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.          |
+| `offset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Offset` (C#, Go)                       | `number` \| `null`                                               |          | The alignment offset.        |
+| `subdivision` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Subdivision` (C#, Go)             | `integer` \| `null`                                              |          | The alignment subdivision.   |
+| `valueStep` (TypeScript, WebAssembly, Java, Python) · `ValueStep` (C#, Go) · `value_step` (Rust, C++) | `number` \| `null`                                               |          | The value quantization step. |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list aligned to the beat grid and value step
 
@@ -102,6 +106,10 @@ Re-ease command spans using a cubic-bezier control curve.
 ```ts [TypeScript]
 const result = await Command.applyBezier(commands, kind, x1, y1, x2, y2);
 const result = await Command.applyBezier(commands, kind, x1, y1, x2, y2, options);
+```
+
+```ts [WebAssembly]
+const result = Command.applyBezier(options);
 ```
 
 ```csharp [C#]
@@ -136,15 +144,15 @@ auto result = Command::apply_bezier(commands, kind, x1, y1, x2, y2, options);
 
 **Parameters** (the fields of `CommandApplyBezierOptions`)
 
-| Name                                                                   | Type                                                                   | Required | Description                        |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ---------------------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]       | yes      | The input commands.                |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind.                  |
-| `samples` (TypeScript, Java, Python, Rust, C++) · `Samples` (C#, Go)   | `integer` \| `null`                                                    |          | The sample count.                  |
-| `x1` (TypeScript, Java, Python, Rust, C++) · `X1` (C#, Go)             | `number`                                                               | yes      | The cubic-bezier x1 control point. |
-| `x2` (TypeScript, Java, Python, Rust, C++) · `X2` (C#, Go)             | `number`                                                               | yes      | The cubic-bezier x2 control point. |
-| `y1` (TypeScript, Java, Python, Rust, C++) · `Y1` (C#, Go)             | `number`                                                               | yes      | The cubic-bezier y1 control point. |
-| `y2` (TypeScript, Java, Python, Rust, C++) · `Y2` (C#, Go)             | `number`                                                               | yes      | The cubic-bezier y2 control point. |
+| Name                                                                                | Type                                                                   | Required | Description                        |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ---------------------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]       | yes      | The input commands.                |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind.                  |
+| `samples` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Samples` (C#, Go)   | `integer` \| `null`                                                    |          | The sample count.                  |
+| `x1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X1` (C#, Go)             | `number`                                                               | yes      | The cubic-bezier x1 control point. |
+| `x2` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X2` (C#, Go)             | `number`                                                               | yes      | The cubic-bezier x2 control point. |
+| `y1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y1` (C#, Go)             | `number`                                                               | yes      | The cubic-bezier y1 control point. |
+| `y2` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y2` (C#, Go)             | `number`                                                               | yes      | The cubic-bezier y2 control point. |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list re-eased with the cubic-bezier curve
 
@@ -157,6 +165,10 @@ Re-ease command spans using the requested easing function.
 ```ts [TypeScript]
 const result = await Command.applyEasing(commands, kind, easing);
 const result = await Command.applyEasing(commands, kind, easing, options);
+```
+
+```ts [WebAssembly]
+const result = Command.applyEasing(options);
 ```
 
 ```csharp [C#]
@@ -191,12 +203,12 @@ auto result = Command::apply_easing(commands, kind, easing, options);
 
 **Parameters** (the fields of `CommandApplyEasingOptions`)
 
-| Name                                                                   | Type                                                                   | Required | Description          |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | -------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]       | yes      | The input commands.  |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)     | [EasingValue](/reference/sdk/models/e#EasingValue)                     | yes      | The easing function. |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind.    |
-| `samples` (TypeScript, Java, Python, Rust, C++) · `Samples` (C#, Go)   | `integer` \| `null`                                                    |          | The sample count.    |
+| Name                                                                                | Type                                                                   | Required | Description          |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | -------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]       | yes      | The input commands.  |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)     | [EasingValue](/reference/sdk/models/e#EasingValue)                     | yes      | The easing function. |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind.    |
+| `samples` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Samples` (C#, Go)   | `integer` \| `null`                                                    |          | The sample count.    |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list re-eased across the requested spans
 
@@ -209,6 +221,10 @@ Dispatch a raw storyboard command helper by name.
 ```ts [TypeScript]
 const result = await Command.call(name);
 const result = await Command.call(name, input);
+```
+
+```ts [WebAssembly]
+const result = Command.call(options);
 ```
 
 ```csharp [C#]
@@ -243,10 +259,10 @@ auto result = Command::call(name, input);
 
 **Parameters** (the fields of `HelperOptions`)
 
-| Name                                                             | Type     | Required | Description                                                                 |
-| ---------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
+| Name                                                                          | Type     | Required | Description                                                                 |
+| ----------------------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The transformed command list
 
@@ -260,6 +276,10 @@ Build an `anchor` command from start and end anchor offsets.
 const result = await Command.createAnchor(time, anchor);
 const result = await Command.createAnchor(startTime, endTime, startAnchor, endAnchor);
 const result = await Command.createAnchor(easing, startTime, endTime, startAnchor, endAnchor);
+```
+
+```ts [WebAssembly]
+const result = Command.createAnchor(options);
 ```
 
 ```csharp [C#]
@@ -298,13 +318,13 @@ auto result = Command::create_anchor(easing, start_time, end_time, start_anchor,
 
 **Parameters** (the fields of `CommandVectorCreateOptions`)
 
-| Name                                                                                     | Type                                                 | Required | Description                                                    |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)   |          | The easing function.                                           |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The end field of CommandVectorCreateRequest.                   |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                   |          | The command end time in milliseconds; defaults to `startTime`. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)           | yes      | The start field of CommandVectorCreateRequest.                 |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                             | yes      | The command start time in milliseconds.                        |
+| Name                                                                                                  | Type                                                 | Required | Description                                                    |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)   |          | The easing function.                                           |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The end field of CommandVectorCreateRequest.                   |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                   |          | The command end time in milliseconds; defaults to `startTime`. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)           | yes      | The start field of CommandVectorCreateRequest.                 |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                             | yes      | The command start time in milliseconds.                        |
 
 **Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand): The new `anchor` command
 
@@ -318,6 +338,10 @@ Build a `color` command from start and end RGB colors.
 const result = await Command.createColor(time, color);
 const result = await Command.createColor(startTime, endTime, startColor, endColor);
 const result = await Command.createColor(easing, startTime, endTime, startColor, endColor);
+```
+
+```ts [WebAssembly]
+const result = Command.createColor(options);
 ```
 
 ```csharp [C#]
@@ -356,13 +380,13 @@ auto result = Command::create_color(easing, start_time, end_time, start_color, e
 
 **Parameters** (the fields of `CommandColorCreateOptions`)
 
-| Name                                                                                     | Type                                               | Required | Description                                                    |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Color4](/reference/sdk/models/c#Color4) \| `null` |          | The end field of CommandColorCreateRequest.                    |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4)           | yes      | The start field of CommandColorCreateRequest.                  |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
+| Name                                                                                                  | Type                                               | Required | Description                                                    |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Color4](/reference/sdk/models/c#Color4) \| `null` |          | The end field of CommandColorCreateRequest.                    |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4)           | yes      | The start field of CommandColorCreateRequest.                  |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
 
 **Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand): The new `color` command
 
@@ -376,6 +400,10 @@ Build a `colorHsb` command from start and end HSB colors.
 const result = await Command.createColorHsb(time, color);
 const result = await Command.createColorHsb(startTime, endTime, startColor, endColor);
 const result = await Command.createColorHsb(easing, startTime, endTime, startColor, endColor);
+```
+
+```ts [WebAssembly]
+const result = Command.createColorHsb(options);
 ```
 
 ```csharp [C#]
@@ -414,13 +442,13 @@ auto result = Command::create_color_hsb(easing, start_time, end_time, start_colo
 
 **Parameters** (the fields of `CommandColorCreateOptions`)
 
-| Name                                                                                     | Type                                               | Required | Description                                                    |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Color4](/reference/sdk/models/c#Color4) \| `null` |          | The end field of CommandColorCreateRequest.                    |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4)           | yes      | The start field of CommandColorCreateRequest.                  |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
+| Name                                                                                                  | Type                                               | Required | Description                                                    |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Color4](/reference/sdk/models/c#Color4) \| `null` |          | The end field of CommandColorCreateRequest.                    |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4)           | yes      | The start field of CommandColorCreateRequest.                  |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
 
 **Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand): The new `colorHsb` command
 
@@ -434,6 +462,10 @@ Build a storyboard command of any kind from typed start and end values.
 const result = await Command.createCommand(kind, time, value);
 const result = await Command.createCommand(kind, startTime, endTime, startValue, endValue);
 const result = await Command.createCommand(kind, easing, startTime, endTime, startValue, endValue);
+```
+
+```ts [WebAssembly]
+const result = Command.createCommand(options);
 ```
 
 ```csharp [C#]
@@ -472,14 +504,14 @@ auto result = Command::create_command(kind, easing, start_time, end_time, start_
 
 **Parameters** (the fields of `CommandCreateOptions`)
 
-| Name                                                                                     | Type                                                                   | Required | Description                                                    |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)                     |          | The easing function.                                           |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`         |          | The value at the end time; defaults to `start`.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                                     |          | The command end time in milliseconds; defaults to `startTime`. |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                           | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind.                                              |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue)                   | yes      | The value at the start time.                                   |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                               | yes      | The command start time in milliseconds.                        |
+| Name                                                                                                  | Type                                                                   | Required | Description                                                    |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)                     |          | The easing function.                                           |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`         |          | The value at the end time; defaults to `start`.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                                     |          | The command end time in milliseconds; defaults to `startTime`. |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                           | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind.                                              |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue)                   | yes      | The value at the start time.                                   |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                               | yes      | The command start time in milliseconds.                        |
 
 **Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand): The new command
 
@@ -493,6 +525,10 @@ Build a `fade` command from start and end opacities.
 const result = await Command.createFade(time, fade);
 const result = await Command.createFade(startTime, endTime, startFade, endFade);
 const result = await Command.createFade(easing, startTime, endTime, startFade, endFade);
+```
+
+```ts [WebAssembly]
+const result = Command.createFade(options);
 ```
 
 ```csharp [C#]
@@ -531,13 +567,13 @@ auto result = Command::create_fade(easing, start_time, end_time, start_fade, end
 
 **Parameters** (the fields of `CommandScalarCreateOptions`)
 
-| Name                                                                                     | Type                                               | Required | Description                                                    |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number` \| `null`                                 |          | The end field of CommandScalarCreateRequest.                   |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                           | yes      | The start field of CommandScalarCreateRequest.                 |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
+| Name                                                                                                  | Type                                               | Required | Description                                                    |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number` \| `null`                                 |          | The end field of CommandScalarCreateRequest.                   |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                           | yes      | The start field of CommandScalarCreateRequest.                 |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
 
 **Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand): The new `fade` command
 
@@ -551,6 +587,10 @@ Build a `move` command from start and end positions.
 const result = await Command.createMove(time, position);
 const result = await Command.createMove(startTime, endTime, startPosition, endPosition);
 const result = await Command.createMove(easing, startTime, endTime, startPosition, endPosition);
+```
+
+```ts [WebAssembly]
+const result = Command.createMove(options);
 ```
 
 ```csharp [C#]
@@ -589,13 +629,13 @@ auto result = Command::create_move(easing, start_time, end_time, start_position,
 
 **Parameters** (the fields of `CommandVectorCreateOptions`)
 
-| Name                                                                                     | Type                                                 | Required | Description                                                    |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)   |          | The easing function.                                           |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The end field of CommandVectorCreateRequest.                   |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                   |          | The command end time in milliseconds; defaults to `startTime`. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)           | yes      | The start field of CommandVectorCreateRequest.                 |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                             | yes      | The command start time in milliseconds.                        |
+| Name                                                                                                  | Type                                                 | Required | Description                                                    |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)   |          | The easing function.                                           |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The end field of CommandVectorCreateRequest.                   |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                   |          | The command end time in milliseconds; defaults to `startTime`. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)           | yes      | The start field of CommandVectorCreateRequest.                 |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                             | yes      | The command start time in milliseconds.                        |
 
 **Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand): The new `move` command
 
@@ -609,6 +649,10 @@ Build a `moveX` command from start and end X positions.
 const result = await Command.createMoveX(time, x);
 const result = await Command.createMoveX(startTime, endTime, startX, endX);
 const result = await Command.createMoveX(easing, startTime, endTime, startX, endX);
+```
+
+```ts [WebAssembly]
+const result = Command.createMoveX(options);
 ```
 
 ```csharp [C#]
@@ -647,13 +691,13 @@ auto result = Command::create_move_x(easing, start_time, end_time, start_x, end_
 
 **Parameters** (the fields of `CommandScalarCreateOptions`)
 
-| Name                                                                                     | Type                                               | Required | Description                                                    |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number` \| `null`                                 |          | The end field of CommandScalarCreateRequest.                   |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                           | yes      | The start field of CommandScalarCreateRequest.                 |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
+| Name                                                                                                  | Type                                               | Required | Description                                                    |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number` \| `null`                                 |          | The end field of CommandScalarCreateRequest.                   |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                           | yes      | The start field of CommandScalarCreateRequest.                 |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
 
 **Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand): The new `moveX` command
 
@@ -667,6 +711,10 @@ Build a `moveY` command from start and end Y positions.
 const result = await Command.createMoveY(time, y);
 const result = await Command.createMoveY(startTime, endTime, startY, endY);
 const result = await Command.createMoveY(easing, startTime, endTime, startY, endY);
+```
+
+```ts [WebAssembly]
+const result = Command.createMoveY(options);
 ```
 
 ```csharp [C#]
@@ -705,13 +753,13 @@ auto result = Command::create_move_y(easing, start_time, end_time, start_y, end_
 
 **Parameters** (the fields of `CommandScalarCreateOptions`)
 
-| Name                                                                                     | Type                                               | Required | Description                                                    |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number` \| `null`                                 |          | The end field of CommandScalarCreateRequest.                   |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                           | yes      | The start field of CommandScalarCreateRequest.                 |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
+| Name                                                                                                  | Type                                               | Required | Description                                                    |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number` \| `null`                                 |          | The end field of CommandScalarCreateRequest.                   |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                           | yes      | The start field of CommandScalarCreateRequest.                 |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
 
 **Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand): The new `moveY` command
 
@@ -725,6 +773,10 @@ Build a `parameter` command (additive, flipH or flipV) over a time range.
 const result = await Command.createParameter(time, parameter);
 const result = await Command.createParameter(startTime, endTime, parameter);
 const result = await Command.createParameter(easing, startTime, endTime, parameter);
+```
+
+```ts [WebAssembly]
+const result = Command.createParameter(options);
 ```
 
 ```csharp [C#]
@@ -763,12 +815,12 @@ auto result = Command::create_parameter(easing, start_time, end_time, parameter)
 
 **Parameters** (the fields of `CommandParameterCreateOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                                                    |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | -------------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                                           |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                     |          | The command end time in milliseconds; defaults to `startTime`. |
-| `parameter` (TypeScript, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) | yes      | The parameter to apply.                                        |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds.                        |
+| Name                                                                                                  | Type                                                   | Required | Description                                                    |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | -------------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                                           |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                     |          | The command end time in milliseconds; defaults to `startTime`. |
+| `parameter` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) | yes      | The parameter to apply.                                        |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds.                        |
 
 **Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand): The new parameter command
 
@@ -782,6 +834,10 @@ Build a `rotate` command from start and end rotations in radians.
 const result = await Command.createRotate(time, rotation);
 const result = await Command.createRotate(startTime, endTime, startRotation, endRotation);
 const result = await Command.createRotate(easing, startTime, endTime, startRotation, endRotation);
+```
+
+```ts [WebAssembly]
+const result = Command.createRotate(options);
 ```
 
 ```csharp [C#]
@@ -820,13 +876,13 @@ auto result = Command::create_rotate(easing, start_time, end_time, start_rotatio
 
 **Parameters** (the fields of `CommandScalarCreateOptions`)
 
-| Name                                                                                     | Type                                               | Required | Description                                                    |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number` \| `null`                                 |          | The end field of CommandScalarCreateRequest.                   |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                           | yes      | The start field of CommandScalarCreateRequest.                 |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
+| Name                                                                                                  | Type                                               | Required | Description                                                    |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number` \| `null`                                 |          | The end field of CommandScalarCreateRequest.                   |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                           | yes      | The start field of CommandScalarCreateRequest.                 |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
 
 **Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand): The new `rotate` command
 
@@ -840,6 +896,10 @@ Build a uniform `scale` command from start and end scales.
 const result = await Command.createScale(time, scale);
 const result = await Command.createScale(startTime, endTime, startScale, endScale);
 const result = await Command.createScale(easing, startTime, endTime, startScale, endScale);
+```
+
+```ts [WebAssembly]
+const result = Command.createScale(options);
 ```
 
 ```csharp [C#]
@@ -878,13 +938,13 @@ auto result = Command::create_scale(easing, start_time, end_time, start_scale, e
 
 **Parameters** (the fields of `CommandScalarCreateOptions`)
 
-| Name                                                                                     | Type                                               | Required | Description                                                    |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number` \| `null`                                 |          | The end field of CommandScalarCreateRequest.                   |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                           | yes      | The start field of CommandScalarCreateRequest.                 |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
+| Name                                                                                                  | Type                                               | Required | Description                                                    |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function.                                           |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number` \| `null`                                 |          | The end field of CommandScalarCreateRequest.                   |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                 |          | The command end time in milliseconds; defaults to `startTime`. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                           | yes      | The start field of CommandScalarCreateRequest.                 |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                           | yes      | The command start time in milliseconds.                        |
 
 **Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand): The new `scale` command
 
@@ -898,6 +958,10 @@ Build a `scaleVec` command from start and end per-axis scales.
 const result = await Command.createScaleVec(time, scale);
 const result = await Command.createScaleVec(startTime, endTime, startScale, endScale);
 const result = await Command.createScaleVec(easing, startTime, endTime, startScale, endScale);
+```
+
+```ts [WebAssembly]
+const result = Command.createScaleVec(options);
 ```
 
 ```csharp [C#]
@@ -936,13 +1000,13 @@ auto result = Command::create_scale_vec(easing, start_time, end_time, start_scal
 
 **Parameters** (the fields of `CommandVectorCreateOptions`)
 
-| Name                                                                                     | Type                                                 | Required | Description                                                    |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)   |          | The easing function.                                           |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The end field of CommandVectorCreateRequest.                   |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                   |          | The command end time in milliseconds; defaults to `startTime`. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)           | yes      | The start field of CommandVectorCreateRequest.                 |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                             | yes      | The command start time in milliseconds.                        |
+| Name                                                                                                  | Type                                                 | Required | Description                                                    |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)   |          | The easing function.                                           |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The end field of CommandVectorCreateRequest.                   |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`                                   |          | The command end time in milliseconds; defaults to `startTime`. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)           | yes      | The start field of CommandVectorCreateRequest.                 |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                             | yes      | The command start time in milliseconds.                        |
 
 **Returns** [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand): The new `scaleVec` command
 
@@ -955,6 +1019,10 @@ Clone a command set several times, shifting each copy by an offset in millisecon
 ```ts [TypeScript]
 const result = await Command.duplicateCommands(commands);
 const result = await Command.duplicateCommands(commands, options);
+```
+
+```ts [WebAssembly]
+const result = Command.duplicateCommands(options);
 ```
 
 ```csharp [C#]
@@ -989,11 +1057,11 @@ auto result = Command::duplicate_commands(commands, options);
 
 **Parameters** (the fields of `CommandDuplicateCommandsOptions`)
 
-| Name                                                                   | Type                                                             | Required | Description                  |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ---------------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.          |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)       | `integer` \| `null`                                              |          | The duplication count.       |
-| `offset` (TypeScript, Java, Python, Rust, C++) · `Offset` (C#, Go)     | `number` \| `null`                                               |          | The duplication time offset. |
+| Name                                                                                | Type                                                             | Required | Description                  |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ---------------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.          |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)       | `integer` \| `null`                                              |          | The duplication count.       |
+| `offset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Offset` (C#, Go)     | `number` \| `null`                                               |          | The duplication time offset. |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list with duplicated copies appended
 
@@ -1006,6 +1074,10 @@ Keep only commands matching the kind or time range.
 ```ts [TypeScript]
 const result = await Command.filterCommands(commands);
 const result = await Command.filterCommands(commands, options);
+```
+
+```ts [WebAssembly]
+const result = Command.filterCommands(options);
 ```
 
 ```csharp [C#]
@@ -1040,12 +1112,12 @@ auto result = Command::filter_commands(commands, options);
 
 **Parameters** (the fields of `CommandFilterCommandsOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description            |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ---------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]                 | yes      | The input commands.    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)           | `number` \| `null`                                                               |          | The range end.         |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | A command kind filter. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                                               |          | The range start.       |
+| Name                                                                                | Type                                                                             | Required | Description            |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ---------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]                 | yes      | The input commands.    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)           | `number` \| `null`                                                               |          | The range end.         |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | A command kind filter. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                                               |          | The range start.       |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list after filtering matches
 
@@ -1058,6 +1130,10 @@ Collapse commands to a single constant span using the chosen flatten mode.
 ```ts [TypeScript]
 const result = await Command.flattenCommands(commands);
 const result = await Command.flattenCommands(commands, options);
+```
+
+```ts [WebAssembly]
+const result = Command.flattenCommands(options);
 ```
 
 ```csharp [C#]
@@ -1092,12 +1168,12 @@ auto result = Command::flatten_commands(commands, options);
 
 **Parameters** (the fields of `CommandFlattenCommandsOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description                                |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ------------------------------------------ |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]                 | yes      | The input commands.                        |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | A command kind filter.                     |
-| `mode` (TypeScript, Java, Python, Rust, C++) · `Mode` (C#, Go)         | [FlattenMode](/reference/sdk/models/f#FlattenMode) \| `null`                     |          | The flatten mode.                          |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go)       | `number` \| `null`                                                               |          | The constant value when `mode` is `value`. |
+| Name                                                                                | Type                                                                             | Required | Description                                |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ------------------------------------------ |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]                 | yes      | The input commands.                        |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | A command kind filter.                     |
+| `mode` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mode` (C#, Go)         | [FlattenMode](/reference/sdk/models/f#FlattenMode) \| `null`                     |          | The flatten mode.                          |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)       | `number` \| `null`                                                               |          | The constant value when `mode` is `value`. |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The commands flattened to a constant value or mode
 
@@ -1110,6 +1186,10 @@ Map scalar command values through a scale and offset transform.
 ```ts [TypeScript]
 const result = await Command.mapCommands(commands);
 const result = await Command.mapCommands(commands, options);
+```
+
+```ts [WebAssembly]
+const result = Command.mapCommands(options);
 ```
 
 ```csharp [C#]
@@ -1144,11 +1224,11 @@ auto result = Command::map_commands(commands, options);
 
 **Parameters** (the fields of `CommandMapCommandsOptions`)
 
-| Name                                                                                           | Type                                                             | Required | Description         |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go)                         | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands. |
-| `valueOffset` (TypeScript, Java, Python) · `ValueOffset` (C#, Go) · `value_offset` (Rust, C++) | `number` \| `null`                                               |          | The value offset.   |
-| `valueScale` (TypeScript, Java, Python) · `ValueScale` (C#, Go) · `value_scale` (Rust, C++)    | `number` \| `null`                                               |          | The value scale.    |
+| Name                                                                                                        | Type                                                             | Required | Description         |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go)                         | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands. |
+| `valueOffset` (TypeScript, WebAssembly, Java, Python) · `ValueOffset` (C#, Go) · `value_offset` (Rust, C++) | `number` \| `null`                                               |          | The value offset.   |
+| `valueScale` (TypeScript, WebAssembly, Java, Python) · `ValueScale` (C#, Go) · `value_scale` (Rust, C++)    | `number` \| `null`                                               |          | The value scale.    |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list with scalar values mapped
 
@@ -1161,6 +1241,10 @@ Merge adjacent continuous commands of the same kind within a tolerance.
 ```ts [TypeScript]
 const result = await Command.mergeCommands(commands);
 const result = await Command.mergeCommands(commands, options);
+```
+
+```ts [WebAssembly]
+const result = Command.mergeCommands(options);
 ```
 
 ```csharp [C#]
@@ -1195,10 +1279,10 @@ auto result = Command::merge_commands(commands, options);
 
 **Parameters** (the fields of `CommandMergeCommandsOptions`)
 
-| Name                                                                     | Type                                                             | Required | Description          |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------------- | -------- | -------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go)   | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.  |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go) | `number` \| `null`                                               |          | The merge tolerance. |
+| Name                                                                                  | Type                                                             | Required | Description          |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | -------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go)   | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.  |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go) | `number` \| `null`                                               |          | The merge tolerance. |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list with adjacent compatible commands merged
 
@@ -1211,6 +1295,10 @@ Round command times and scalar values to the requested steps.
 ```ts [TypeScript]
 const result = await Command.quantizeCommands(commands);
 const result = await Command.quantizeCommands(commands, options);
+```
+
+```ts [WebAssembly]
+const result = Command.quantizeCommands(options);
 ```
 
 ```csharp [C#]
@@ -1245,11 +1333,11 @@ auto result = Command::quantize_commands(commands, options);
 
 **Parameters** (the fields of `CommandQuantizeCommandsOptions`)
 
-| Name                                                                                     | Type                                                             | Required | Description                  |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ---------------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go)                   | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.          |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)    | `number` \| `null`                                               |          | The time quantization step.  |
-| `valueStep` (TypeScript, Java, Python) · `ValueStep` (C#, Go) · `value_step` (Rust, C++) | `number` \| `null`                                               |          | The value quantization step. |
+| Name                                                                                                  | Type                                                             | Required | Description                  |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ---------------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go)                   | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.          |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)    | `number` \| `null`                                               |          | The time quantization step.  |
+| `valueStep` (TypeScript, WebAssembly, Java, Python) · `ValueStep` (C#, Go) · `value_step` (Rust, C++) | `number` \| `null`                                               |          | The value quantization step. |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list quantized in time and value
 
@@ -1262,6 +1350,10 @@ Add seeded jitter to command endpoint values within a range.
 ```ts [TypeScript]
 const result = await Command.randomizeCommands(commands);
 const result = await Command.randomizeCommands(commands, options);
+```
+
+```ts [WebAssembly]
+const result = Command.randomizeCommands(options);
 ```
 
 ```csharp [C#]
@@ -1296,12 +1388,12 @@ auto result = Command::randomize_commands(commands, options);
 
 **Parameters** (the fields of `CommandRandomizeCommandsOptions`)
 
-| Name                                                                   | Type                                                             | Required | Description                           |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.                   |
-| `max` (TypeScript, Java, Python, Rust, C++) · `Max` (C#, Go)           | `number` \| `null`                                               |          | The randomization maximum.            |
-| `min` (TypeScript, Java, Python, Rust, C++) · `Min` (C#, Go)           | `number` \| `null`                                               |          | The randomization minimum.            |
-| `seed` (TypeScript, Java, Python, Rust, C++) · `Seed` (C#, Go)         | `integer` \| `null`                                              |          | The deterministic randomization seed. |
+| Name                                                                                | Type                                                             | Required | Description                           |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.                   |
+| `max` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Max` (C#, Go)           | `number` \| `null`                                               |          | The randomization maximum.            |
+| `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go)           | `number` \| `null`                                               |          | The randomization minimum.            |
+| `seed` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Seed` (C#, Go)         | `integer` \| `null`                                              |          | The deterministic randomization seed. |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list with seeded value jitter applied
 
@@ -1314,6 +1406,10 @@ Remove commands matching the kind or time range.
 ```ts [TypeScript]
 const result = await Command.removeCommands(commands);
 const result = await Command.removeCommands(commands, options);
+```
+
+```ts [WebAssembly]
+const result = Command.removeCommands(options);
 ```
 
 ```csharp [C#]
@@ -1348,12 +1444,12 @@ auto result = Command::remove_commands(commands, options);
 
 **Parameters** (the fields of `CommandRemoveCommandsOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description            |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ---------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]                 | yes      | The input commands.    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)           | `number` \| `null`                                                               |          | The range end.         |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | A command kind filter. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                                               |          | The range start.       |
+| Name                                                                                | Type                                                                             | Required | Description            |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ---------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]                 | yes      | The input commands.    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)           | `number` \| `null`                                                               |          | The range end.         |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | A command kind filter. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                                               |          | The range start.       |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list with matching commands removed
 
@@ -1365,6 +1461,10 @@ Reverse command order and values in time about a span.
 
 ```ts [TypeScript]
 const result = await Command.reverseCommands(commands, start, end);
+```
+
+```ts [WebAssembly]
+const result = Command.reverseCommands(options);
 ```
 
 ```csharp [C#]
@@ -1395,11 +1495,11 @@ auto result = Command::reverse_commands(commands, start, end);
 
 **Parameters** (the fields of `CommandReverseCommandsOptions`)
 
-| Name                                                                   | Type                                                             | Required | Description         |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands. |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)           | `number`                                                         | yes      | The range end.      |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number`                                                         | yes      | The range start.    |
+| Name                                                                                | Type                                                             | Required | Description         |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands. |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)           | `number`                                                         | yes      | The range end.      |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number`                                                         | yes      | The range start.    |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The reversed command list
 
@@ -1412,6 +1512,10 @@ Scale command times about an anchor by a factor.
 ```ts [TypeScript]
 const result = await Command.scaleCommands(commands, factor);
 const result = await Command.scaleCommands(commands, factor, options);
+```
+
+```ts [WebAssembly]
+const result = Command.scaleCommands(options);
 ```
 
 ```csharp [C#]
@@ -1446,11 +1550,11 @@ auto result = Command::scale_commands(commands, factor, options);
 
 **Parameters** (the fields of `CommandScaleCommandsOptions`)
 
-| Name                                                                   | Type                                                             | Required | Description              |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------------ |
-| `anchor` (TypeScript, Java, Python, Rust, C++) · `Anchor` (C#, Go)     | `number` \| `null`                                               |          | The scaling anchor time. |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.      |
-| `factor` (TypeScript, Java, Python, Rust, C++) · `Factor` (C#, Go)     | `number`                                                         | yes      | The scaling factor.      |
+| Name                                                                                | Type                                                             | Required | Description              |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------------ |
+| `anchor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Anchor` (C#, Go)     | `number` \| `null`                                               |          | The scaling anchor time. |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.      |
+| `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go)     | `number`                                                         | yes      | The scaling factor.      |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The commands with times scaled around the anchor
 
@@ -1463,6 +1567,10 @@ Select commands matching a kind and/or time range without mutating the input.
 ```ts [TypeScript]
 const result = await Command.selectCommands(commands);
 const result = await Command.selectCommands(commands, options);
+```
+
+```ts [WebAssembly]
+const result = Command.selectCommands(options);
 ```
 
 ```csharp [C#]
@@ -1497,12 +1605,12 @@ auto result = Command::select_commands(commands, options);
 
 **Parameters** (the fields of `CommandSelectCommandsOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description            |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ---------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]                 | yes      | The input commands.    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)           | `number` \| `null`                                                               |          | The range end.         |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | A command kind filter. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                                               |          | The range start.       |
+| Name                                                                                | Type                                                                             | Required | Description            |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ---------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[]                 | yes      | The input commands.    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)           | `number` \| `null`                                                               |          | The range end.         |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | A command kind filter. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                                               |          | The range start.       |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The commands matching the kind and time filter
 
@@ -1514,6 +1622,10 @@ Set the easing function on every command in the set.
 
 ```ts [TypeScript]
 const result = await Command.setEasing(commands, easing);
+```
+
+```ts [WebAssembly]
+const result = Command.setEasing(options);
 ```
 
 ```csharp [C#]
@@ -1544,10 +1656,10 @@ auto result = Command::set_easing(commands, easing);
 
 **Parameters** (the fields of `CommandSetEasingOptions`)
 
-| Name                                                                   | Type                                                             | Required | Description          |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | -------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.  |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)     | [EasingValue](/reference/sdk/models/e#EasingValue)               | yes      | The easing function. |
+| Name                                                                                | Type                                                             | Required | Description          |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | -------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands.  |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)     | [EasingValue](/reference/sdk/models/e#EasingValue)               | yes      | The easing function. |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list with the easing updated
 
@@ -1559,6 +1671,10 @@ Shift every command's start and end time by a delta in milliseconds.
 
 ```ts [TypeScript]
 const result = await Command.shiftCommands(commands, delta);
+```
+
+```ts [WebAssembly]
+const result = Command.shiftCommands(options);
 ```
 
 ```csharp [C#]
@@ -1589,10 +1705,10 @@ auto result = Command::shift_commands(commands, delta);
 
 **Parameters** (the fields of `CommandShiftCommandsOptions`)
 
-| Name                                                                   | Type                                                             | Required | Description         |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------- |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands. |
-| `delta` (TypeScript, Java, Python, Rust, C++) · `Delta` (C#, Go)       | `number`                                                         | yes      | The shift delta.    |
+| Name                                                                                | Type                                                             | Required | Description         |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------- |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands. |
+| `delta` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Delta` (C#, Go)       | `number`                                                         | yes      | The shift delta.    |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The commands with start and end times shifted
 
@@ -1604,6 +1720,10 @@ Split commands spanning a time into two linear pieces.
 
 ```ts [TypeScript]
 const result = await Command.splitCommands(commands, at);
+```
+
+```ts [WebAssembly]
+const result = Command.splitCommands(options);
 ```
 
 ```csharp [C#]
@@ -1634,9 +1754,9 @@ auto result = Command::split_commands(commands, at);
 
 **Parameters** (the fields of `CommandSplitCommandsOptions`)
 
-| Name                                                                   | Type                                                             | Required | Description         |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------- |
-| `at` (TypeScript, Java, Python, Rust, C++) · `At` (C#, Go)             | `number`                                                         | yes      | The split time.     |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands. |
+| Name                                                                                | Type                                                             | Required | Description         |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ------------------- |
+| `at` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `At` (C#, Go)             | `number`                                                         | yes      | The split time.     |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] | yes      | The input commands. |
 
 **Returns** [CommandListResult](/reference/sdk/models/c#CommandListResult): The command list split at the requested time

@@ -24,6 +24,10 @@ Return the center point of a 2D bounding box.
 const result = await Box2.center(value);
 ```
 
+```ts [WebAssembly]
+const result = Box2.center(options);
+```
+
 ```csharp [C#]
 var result = Box2.Center(value);
 ```
@@ -52,9 +56,9 @@ auto result = Box2::center(value);
 
 **Parameters** (the fields of `Box2CenterOptions`)
 
-| Name                                                             | Type                                 | Required | Description    |
-| ---------------------------------------------------------------- | ------------------------------------ | -------- | -------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | [Box2](/reference/sdk/models/b#Box2) | yes      | The input box. |
+| Name                                                                          | Type                                 | Required | Description    |
+| ----------------------------------------------------------------------------- | ------------------------------------ | -------- | -------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Box2](/reference/sdk/models/b#Box2) | yes      | The input box. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Return the center point of a 2D bounding box.
 
@@ -66,6 +70,10 @@ Return whether a point lies inside or on a 2D bounding box.
 
 ```ts [TypeScript]
 const result = await Box2.contains(point, value);
+```
+
+```ts [WebAssembly]
+const result = Box2.contains(options);
 ```
 
 ```csharp [C#]
@@ -96,10 +104,10 @@ auto result = Box2::contains(point, value);
 
 **Parameters** (the fields of `Box2ContainsOptions`)
 
-| Name                                                             | Type                                       | Required | Description        |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
-| `point` (TypeScript, Java, Python, Rust, C++) · `Point` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The point to test. |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | [Box2](/reference/sdk/models/b#Box2)       | yes      | The input box.     |
+| Name                                                                          | Type                                       | Required | Description        |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
+| `point` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Point` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The point to test. |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Box2](/reference/sdk/models/b#Box2)       | yes      | The input box.     |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Return whether a point lies inside or on a 2D bounding box.
 
@@ -111,6 +119,10 @@ Build a 2D bounding box from its center and size.
 
 ```ts [TypeScript]
 const result = await Box2.fromCenterSize(center, size);
+```
+
+```ts [WebAssembly]
+const result = Box2.fromCenterSize(options);
 ```
 
 ```csharp [C#]
@@ -141,10 +153,10 @@ auto result = Box2::from_center_size(center, size);
 
 **Parameters** (the fields of `Box2FromCenterSizeOptions`)
 
-| Name                                                               | Type                                       | Required | Description               |
-| ------------------------------------------------------------------ | ------------------------------------------ | -------- | ------------------------- |
-| `center` (TypeScript, Java, Python, Rust, C++) · `Center` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The box center.           |
-| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)     | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The box width and height. |
+| Name                                                                            | Type                                       | Required | Description               |
+| ------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------- |
+| `center` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Center` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The box center.           |
+| `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)     | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The box width and height. |
 
 **Returns** [Box2Result](/reference/sdk/models/b#Box2Result): Build a 2D bounding box from its center and size.
 
@@ -156,6 +168,10 @@ Return the width and height of a 2D bounding box as a vector.
 
 ```ts [TypeScript]
 const result = await Box2.size(value);
+```
+
+```ts [WebAssembly]
+const result = Box2.size(options);
 ```
 
 ```csharp [C#]
@@ -186,8 +202,8 @@ auto result = Box2::size(value);
 
 **Parameters** (the fields of `Box2SizeOptions`)
 
-| Name                                                             | Type                                 | Required | Description    |
-| ---------------------------------------------------------------- | ------------------------------------ | -------- | -------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | [Box2](/reference/sdk/models/b#Box2) | yes      | The input box. |
+| Name                                                                          | Type                                 | Required | Description    |
+| ----------------------------------------------------------------------------- | ------------------------------------ | -------- | -------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Box2](/reference/sdk/models/b#Box2) | yes      | The input box. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Return the width and height of a 2D bounding box as a vector.

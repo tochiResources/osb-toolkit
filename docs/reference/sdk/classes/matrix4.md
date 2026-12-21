@@ -36,6 +36,10 @@ Compute the determinant of a 4x4 matrix.
 const result = await Matrix4.determinant(value);
 ```
 
+```ts [WebAssembly]
+const result = Matrix4.determinant(options);
+```
+
 ```csharp [C#]
 var result = Matrix4.Determinant(value);
 ```
@@ -64,9 +68,9 @@ auto result = Matrix4::determinant(value);
 
 **Parameters** (the fields of `Matrix4DeterminantOptions`)
 
-| Name                                                             | Type                                       | Required | Description       |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The input matrix. |
+| Name                                                                          | Type                                       | Required | Description       |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The input matrix. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Compute the determinant of a 4x4 matrix.
 
@@ -78,6 +82,10 @@ Build a rotation matrix from intrinsic XYZ Euler angles (radians).
 
 ```ts [TypeScript]
 const result = await Matrix4.fromEuler(x, y, z);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.fromEuler(options);
 ```
 
 ```csharp [C#]
@@ -108,11 +116,11 @@ auto result = Matrix4::from_euler(x, y, z);
 
 **Parameters** (the fields of `Matrix4FromEulerOptions`)
 
-| Name                                                     | Type     | Required | Description                |
-| -------------------------------------------------------- | -------- | -------- | -------------------------- |
-| `x` (TypeScript, Java, Python, Rust, C++) · `X` (C#, Go) | `number` | yes      | The X rotation in radians. |
-| `y` (TypeScript, Java, Python, Rust, C++) · `Y` (C#, Go) | `number` | yes      | The Y rotation in radians. |
-| `z` (TypeScript, Java, Python, Rust, C++) · `Z` (C#, Go) | `number` | yes      | The Z rotation in radians. |
+| Name                                                                  | Type     | Required | Description                |
+| --------------------------------------------------------------------- | -------- | -------- | -------------------------- |
+| `x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X` (C#, Go) | `number` | yes      | The X rotation in radians. |
+| `y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y` (C#, Go) | `number` | yes      | The Y rotation in radians. |
+| `z` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Z` (C#, Go) | `number` | yes      | The Z rotation in radians. |
 
 **Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a rotation matrix from intrinsic XYZ Euler angles (radians).
 
@@ -124,6 +132,10 @@ Convert a quaternion to a rotation matrix.
 
 ```ts [TypeScript]
 const result = await Matrix4.fromQuaternion(quaternion);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.fromQuaternion(options);
 ```
 
 ```csharp [C#]
@@ -154,9 +166,9 @@ auto result = Matrix4::from_quaternion(quaternion);
 
 **Parameters** (the fields of `Matrix4FromQuaternionOptions`)
 
-| Name                                                                       | Type                                             | Required | Description                |
-| -------------------------------------------------------------------------- | ------------------------------------------------ | -------- | -------------------------- |
-| `quaternion` (TypeScript, Java, Python, Rust, C++) · `Quaternion` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The quaternion to convert. |
+| Name                                                                                    | Type                                             | Required | Description                |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | -------------------------- |
+| `quaternion` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Quaternion` (C#, Go) | [Quaternion](/reference/sdk/models/q#Quaternion) | yes      | The quaternion to convert. |
 
 **Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Convert a quaternion to a rotation matrix.
 
@@ -168,6 +180,10 @@ Return the 4x4 identity matrix.
 
 ```ts [TypeScript]
 const result = await Matrix4.identity();
+```
+
+```ts [WebAssembly]
+const result = Matrix4.identity();
 ```
 
 ```csharp [C#]
@@ -208,6 +224,10 @@ Build a right-handed look-at view matrix.
 const result = await Matrix4.lookAt(eye, target, up);
 ```
 
+```ts [WebAssembly]
+const result = Matrix4.lookAt(options);
+```
+
 ```csharp [C#]
 var result = Matrix4.LookAt(eye, target, up);
 ```
@@ -236,11 +256,11 @@ auto result = Matrix4::look_at(eye, target, up);
 
 **Parameters** (the fields of `Matrix4LookAtOptions`)
 
-| Name                                                               | Type                                       | Required | Description         |
-| ------------------------------------------------------------------ | ------------------------------------------ | -------- | ------------------- |
-| `eye` (TypeScript, Java, Python, Rust, C++) · `Eye` (C#, Go)       | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The eye position.   |
-| `target` (TypeScript, Java, Python, Rust, C++) · `Target` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The look-at target. |
-| `up` (TypeScript, Java, Python, Rust, C++) · `Up` (C#, Go)         | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The up vector.      |
+| Name                                                                            | Type                                       | Required | Description         |
+| ------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------- |
+| `eye` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Eye` (C#, Go)       | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The eye position.   |
+| `target` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Target` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The look-at target. |
+| `up` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Up` (C#, Go)         | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The up vector.      |
 
 **Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a right-handed look-at view matrix.
 
@@ -252,6 +272,10 @@ Multiply two 4x4 matrices.
 
 ```ts [TypeScript]
 const result = await Matrix4.multiply(a, b);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.multiply(options);
 ```
 
 ```csharp [C#]
@@ -282,10 +306,10 @@ auto result = Matrix4::multiply(a, b);
 
 **Parameters** (the fields of `Matrix4MultiplyOptions`)
 
-| Name                                                     | Type                                       | Required | Description       |
-| -------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
-| `a` (TypeScript, Java, Python, Rust, C++) · `A` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The left matrix.  |
-| `b` (TypeScript, Java, Python, Rust, C++) · `B` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The right matrix. |
+| Name                                                                  | Type                                       | Required | Description       |
+| --------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The left matrix.  |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The right matrix. |
 
 **Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Multiply two 4x4 matrices.
 
@@ -297,6 +321,10 @@ Build a right-handed orthographic projection matrix.
 
 ```ts [TypeScript]
 const result = await Matrix4.orthographic(left, right, bottom, top, near, far);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.orthographic(options);
 ```
 
 ```csharp [C#]
@@ -327,14 +355,14 @@ auto result = Matrix4::orthographic(left, right, bottom, top, near, far);
 
 **Parameters** (the fields of `Matrix4OrthographicOptions`)
 
-| Name                                                               | Type     | Required | Description             |
-| ------------------------------------------------------------------ | -------- | -------- | ----------------------- |
-| `bottom` (TypeScript, Java, Python, Rust, C++) · `Bottom` (C#, Go) | `number` | yes      | The bottom clip plane.  |
-| `far` (TypeScript, Java, Python, Rust, C++) · `Far` (C#, Go)       | `number` | yes      | The far clip distance.  |
-| `left` (TypeScript, Java, Python, Rust, C++) · `Left` (C#, Go)     | `number` | yes      | The left clip plane.    |
-| `near` (TypeScript, Java, Python, Rust, C++) · `Near` (C#, Go)     | `number` | yes      | The near clip distance. |
-| `right` (TypeScript, Java, Python, Rust, C++) · `Right` (C#, Go)   | `number` | yes      | The right clip plane.   |
-| `top` (TypeScript, Java, Python, Rust, C++) · `Top` (C#, Go)       | `number` | yes      | The top clip plane.     |
+| Name                                                                            | Type     | Required | Description             |
+| ------------------------------------------------------------------------------- | -------- | -------- | ----------------------- |
+| `bottom` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bottom` (C#, Go) | `number` | yes      | The bottom clip plane.  |
+| `far` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Far` (C#, Go)       | `number` | yes      | The far clip distance.  |
+| `left` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Left` (C#, Go)     | `number` | yes      | The left clip plane.    |
+| `near` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Near` (C#, Go)     | `number` | yes      | The near clip distance. |
+| `right` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Right` (C#, Go)   | `number` | yes      | The right clip plane.   |
+| `top` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Top` (C#, Go)       | `number` | yes      | The top clip plane.     |
 
 **Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a right-handed orthographic projection matrix.
 
@@ -346,6 +374,10 @@ Build a right-handed perspective projection matrix.
 
 ```ts [TypeScript]
 const result = await Matrix4.perspective(fovY, aspect, near, far);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.perspective(options);
 ```
 
 ```csharp [C#]
@@ -376,12 +408,12 @@ auto result = Matrix4::perspective(fov_y, aspect, near, far);
 
 **Parameters** (the fields of `Matrix4PerspectiveOptions`)
 
-| Name                                                                      | Type     | Required | Description                            |
-| ------------------------------------------------------------------------- | -------- | -------- | -------------------------------------- |
-| `aspect` (TypeScript, Java, Python, Rust, C++) · `Aspect` (C#, Go)        | `number` | yes      | The aspect ratio (width / height).     |
-| `far` (TypeScript, Java, Python, Rust, C++) · `Far` (C#, Go)              | `number` | yes      | The far clip distance.                 |
-| `fovY` (TypeScript, Java, Python) · `FovY` (C#, Go) · `fov_y` (Rust, C++) | `number` | yes      | The vertical field of view in radians. |
-| `near` (TypeScript, Java, Python, Rust, C++) · `Near` (C#, Go)            | `number` | yes      | The near clip distance.                |
+| Name                                                                                   | Type     | Required | Description                            |
+| -------------------------------------------------------------------------------------- | -------- | -------- | -------------------------------------- |
+| `aspect` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Aspect` (C#, Go)        | `number` | yes      | The aspect ratio (width / height).     |
+| `far` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Far` (C#, Go)              | `number` | yes      | The far clip distance.                 |
+| `fovY` (TypeScript, WebAssembly, Java, Python) · `FovY` (C#, Go) · `fov_y` (Rust, C++) | `number` | yes      | The vertical field of view in radians. |
+| `near` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Near` (C#, Go)            | `number` | yes      | The near clip distance.                |
 
 **Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a right-handed perspective projection matrix.
 
@@ -393,6 +425,10 @@ Build a rotation matrix around the X axis (radians).
 
 ```ts [TypeScript]
 const result = await Matrix4.rotationX(angle);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.rotationX(options);
 ```
 
 ```csharp [C#]
@@ -423,9 +459,9 @@ auto result = Matrix4::rotation_x(angle);
 
 **Parameters** (the fields of `Matrix4RotationXOptions`)
 
-| Name                                                             | Type     | Required | Description                    |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------------------ |
-| `angle` (TypeScript, Java, Python, Rust, C++) · `Angle` (C#, Go) | `number` | yes      | The rotation angle in radians. |
+| Name                                                                          | Type     | Required | Description                    |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------------------ |
+| `angle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Angle` (C#, Go) | `number` | yes      | The rotation angle in radians. |
 
 **Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a rotation matrix around the X axis (radians).
 
@@ -437,6 +473,10 @@ Build a rotation matrix around the Y axis (radians).
 
 ```ts [TypeScript]
 const result = await Matrix4.rotationY(angle);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.rotationY(options);
 ```
 
 ```csharp [C#]
@@ -467,9 +507,9 @@ auto result = Matrix4::rotation_y(angle);
 
 **Parameters** (the fields of `Matrix4RotationYOptions`)
 
-| Name                                                             | Type     | Required | Description                    |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------------------ |
-| `angle` (TypeScript, Java, Python, Rust, C++) · `Angle` (C#, Go) | `number` | yes      | The rotation angle in radians. |
+| Name                                                                          | Type     | Required | Description                    |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------------------ |
+| `angle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Angle` (C#, Go) | `number` | yes      | The rotation angle in radians. |
 
 **Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a rotation matrix around the Y axis (radians).
 
@@ -481,6 +521,10 @@ Build a rotation matrix around the Z axis (radians).
 
 ```ts [TypeScript]
 const result = await Matrix4.rotationZ(angle);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.rotationZ(options);
 ```
 
 ```csharp [C#]
@@ -511,9 +555,9 @@ auto result = Matrix4::rotation_z(angle);
 
 **Parameters** (the fields of `Matrix4RotationZOptions`)
 
-| Name                                                             | Type     | Required | Description                    |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------------------ |
-| `angle` (TypeScript, Java, Python, Rust, C++) · `Angle` (C#, Go) | `number` | yes      | The rotation angle in radians. |
+| Name                                                                          | Type     | Required | Description                    |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------------------ |
+| `angle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Angle` (C#, Go) | `number` | yes      | The rotation angle in radians. |
 
 **Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a rotation matrix around the Z axis (radians).
 
@@ -525,6 +569,10 @@ Build a scale matrix.
 
 ```ts [TypeScript]
 const result = await Matrix4.scale(scale);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.scale(options);
 ```
 
 ```csharp [C#]
@@ -555,9 +603,9 @@ auto result = Matrix4::scale(scale);
 
 **Parameters** (the fields of `Matrix4ScaleOptions`)
 
-| Name                                                             | Type                                       | Required | Description         |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------- |
-| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The per-axis scale. |
+| Name                                                                          | Type                                       | Required | Description         |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------- |
+| `scale` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The per-axis scale. |
 
 **Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a scale matrix.
 
@@ -569,6 +617,10 @@ Project a 3D point through a 4x4 matrix.
 
 ```ts [TypeScript]
 const result = await Matrix4.transformPoint(matrix, point);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.transformPoint(options);
 ```
 
 ```csharp [C#]
@@ -599,10 +651,10 @@ auto result = Matrix4::transform_point(matrix, point);
 
 **Parameters** (the fields of `Matrix4TransformPointOptions`)
 
-| Name                                                               | Type                                       | Required | Description             |
-| ------------------------------------------------------------------ | ------------------------------------------ | -------- | ----------------------- |
-| `matrix` (TypeScript, Java, Python, Rust, C++) · `Matrix` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The transform matrix.   |
-| `point` (TypeScript, Java, Python, Rust, C++) · `Point` (C#, Go)   | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The point to transform. |
+| Name                                                                            | Type                                       | Required | Description             |
+| ------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------- |
+| `matrix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Matrix` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The transform matrix.   |
+| `point` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Point` (C#, Go)   | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The point to transform. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Project a 3D point through a 4x4 matrix.
 
@@ -614,6 +666,10 @@ Transform a 4D vector by a 4x4 matrix.
 
 ```ts [TypeScript]
 const result = await Matrix4.transformVector(matrix, vector);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.transformVector(options);
 ```
 
 ```csharp [C#]
@@ -644,10 +700,10 @@ auto result = Matrix4::transform_vector(matrix, vector);
 
 **Parameters** (the fields of `Matrix4TransformVectorOptions`)
 
-| Name                                                               | Type                                       | Required | Description              |
-| ------------------------------------------------------------------ | ------------------------------------------ | -------- | ------------------------ |
-| `matrix` (TypeScript, Java, Python, Rust, C++) · `Matrix` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The transform matrix.    |
-| `vector` (TypeScript, Java, Python, Rust, C++) · `Vector` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The vector to transform. |
+| Name                                                                            | Type                                       | Required | Description              |
+| ------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
+| `matrix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Matrix` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The transform matrix.    |
+| `vector` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Vector` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The vector to transform. |
 
 **Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Transform a 4D vector by a 4x4 matrix.
 
@@ -659,6 +715,10 @@ Build a translation matrix.
 
 ```ts [TypeScript]
 const result = await Matrix4.translation(translation);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.translation(options);
 ```
 
 ```csharp [C#]
@@ -689,9 +749,9 @@ auto result = Matrix4::translation(translation);
 
 **Parameters** (the fields of `Matrix4TranslationOptions`)
 
-| Name                                                                         | Type                                       | Required | Description             |
-| ---------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------- |
-| `translation` (TypeScript, Java, Python, Rust, C++) · `Translation` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The translation vector. |
+| Name                                                                                      | Type                                       | Required | Description             |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------- |
+| `translation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Translation` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3) | yes      | The translation vector. |
 
 **Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Build a translation matrix.
 
@@ -703,6 +763,10 @@ Transpose a 4x4 matrix.
 
 ```ts [TypeScript]
 const result = await Matrix4.transpose(value);
+```
+
+```ts [WebAssembly]
+const result = Matrix4.transpose(options);
 ```
 
 ```csharp [C#]
@@ -733,8 +797,8 @@ auto result = Matrix4::transpose(value);
 
 **Parameters** (the fields of `Matrix4TransposeOptions`)
 
-| Name                                                             | Type                                       | Required | Description              |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The matrix to transpose. |
+| Name                                                                          | Type                                       | Required | Description              |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Matrix4](/reference/sdk/models/m#Matrix4) | yes      | The matrix to transpose. |
 
 **Returns** [Matrix4Result](/reference/sdk/models/m#Matrix4Result): Transpose a 4x4 matrix.

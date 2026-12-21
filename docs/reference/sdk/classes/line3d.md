@@ -36,6 +36,10 @@ Return whether the 3d line is additive at a time.
 const result = await line3d.additiveAt(time);
 ```
 
+```ts [WebAssembly]
+const result = line3d.additiveAt(options);
+```
+
 ```csharp [C#]
 var result = line3d.AdditiveAt(time);
 ```
@@ -64,10 +68,10 @@ auto result = line3d.additive_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Return whether the 3d line is additive at a time.
 
@@ -79,6 +83,10 @@ Sample the 3d line's local anchor at a time.
 
 ```ts [TypeScript]
 const result = await line3d.anchorAt(time);
+```
+
+```ts [WebAssembly]
+const result = line3d.anchorAt(options);
 ```
 
 ```csharp [C#]
@@ -109,10 +117,10 @@ auto result = line3d.anchor_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d line's local anchor at a time.
 
@@ -124,6 +132,10 @@ Sample the 3d line's color at a time.
 
 ```ts [TypeScript]
 const result = await line3d.colorAt(time);
+```
+
+```ts [WebAssembly]
+const result = line3d.colorAt(options);
 ```
 
 ```csharp [C#]
@@ -154,10 +166,10 @@ auto result = line3d.color_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 3d line's color at a time.
 
@@ -169,6 +181,10 @@ Set the 3d line's static configuration (name, layer, export flags, texture and g
 
 ```ts [TypeScript]
 const result = await line3d.configure();
+```
+
+```ts [WebAssembly]
+const result = line3d.configure();
 ```
 
 ```csharp [C#]
@@ -209,6 +225,10 @@ Return the 3d line's depth-of-field fallback information at a time.
 const result = await line3d.dofAt(time);
 ```
 
+```ts [WebAssembly]
+const result = line3d.dofAt(options);
+```
+
 ```csharp [C#]
 var result = line3d.DofAt(time);
 ```
@@ -237,10 +257,10 @@ auto result = line3d.dof_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [DOFSpriteInfo](/reference/sdk/models/d#DOFSpriteInfo): Return the 3d line's depth-of-field fallback information at a time.
 
@@ -252,6 +272,10 @@ Sample the 3d line's end point at a time.
 
 ```ts [TypeScript]
 const result = await line3d.endAt(time);
+```
+
+```ts [WebAssembly]
+const result = line3d.endAt(options);
 ```
 
 ```csharp [C#]
@@ -282,10 +306,10 @@ auto result = line3d.end_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d line's end point at a time.
 
@@ -297,6 +321,10 @@ Return the 3d line's identity, sprite, endpoint and thickness information.
 
 ```ts [TypeScript]
 const result = await line3d.info();
+```
+
+```ts [WebAssembly]
+const result = line3d.info();
 ```
 
 ```csharp [C#]
@@ -327,9 +355,9 @@ auto result = line3d.info();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description          |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
+| Name                                                                            | Type                                         | Required | Description          |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
 
 **Returns** [Line3dInfo](/reference/sdk/models/l#Line3dInfo): Return the 3d line's identity, sprite, endpoint and thickness information.
 
@@ -341,6 +369,10 @@ Return the 3d line's level-of-detail fallback information at a time.
 
 ```ts [TypeScript]
 const result = await line3d.lodAt(time);
+```
+
+```ts [WebAssembly]
+const result = line3d.lodAt(options);
 ```
 
 ```csharp [C#]
@@ -371,10 +403,10 @@ auto result = line3d.lod_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [LODSpriteInfo](/reference/sdk/models/l#LODSpriteInfo): Return the 3d line's level-of-detail fallback information at a time.
 
@@ -386,6 +418,10 @@ Sample the 3d line's opacity at a time.
 
 ```ts [TypeScript]
 const result = await line3d.opacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = line3d.opacityAt(options);
 ```
 
 ```csharp [C#]
@@ -416,10 +452,10 @@ auto result = line3d.opacity_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3d line's opacity at a time.
 
@@ -431,6 +467,10 @@ Sample the 3d line's local position at a time.
 
 ```ts [TypeScript]
 const result = await line3d.positionAt(time);
+```
+
+```ts [WebAssembly]
+const result = line3d.positionAt(options);
 ```
 
 ```csharp [C#]
@@ -461,10 +501,10 @@ auto result = line3d.position_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d line's local position at a time.
 
@@ -476,6 +516,10 @@ Sample the 3d line's local rotation at a time.
 
 ```ts [TypeScript]
 const result = await line3d.rotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = line3d.rotationAt(options);
 ```
 
 ```csharp [C#]
@@ -506,10 +550,10 @@ auto result = line3d.rotation_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d line's local rotation at a time.
 
@@ -521,6 +565,10 @@ Sample the 3d line's local scale at a time.
 
 ```ts [TypeScript]
 const result = await line3d.scaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = line3d.scaleAt(options);
 ```
 
 ```csharp [C#]
@@ -551,10 +599,10 @@ auto result = line3d.scale_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d line's local scale at a time.
 
@@ -566,6 +614,10 @@ Sample the 3d line's start point at a time.
 
 ```ts [TypeScript]
 const result = await line3d.startAt(time);
+```
+
+```ts [WebAssembly]
+const result = line3d.startAt(options);
 ```
 
 ```csharp [C#]
@@ -596,10 +648,10 @@ auto result = line3d.start_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d line's start point at a time.
 
@@ -611,6 +663,10 @@ Sample the 3d line's full sprite and line state at a time.
 
 ```ts [TypeScript]
 const result = await line3d.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = line3d.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -641,10 +697,10 @@ auto result = line3d.state_at(time);
 
 **Parameters** (the fields of `Object3dStateOptions`)
 
-| Name                                                           | Type                                     | Required | Description                      |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
-| `node` (TypeScript, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node3d](/reference/sdk/models/n#Node3d) | yes      | The node to sample.              |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
+| Name                                                                        | Type                                     | Required | Description                      |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
+| `node` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node3d](/reference/sdk/models/n#Node3d) | yes      | The node to sample.              |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
 
 **Returns** [Line3dState](/reference/sdk/models/l#Line3dState): Sample the 3d line's full sprite and line state at a time.
 
@@ -656,6 +712,10 @@ Return the 3d line's active texture path at a time.
 
 ```ts [TypeScript]
 const result = await line3d.texturePathAt(time);
+```
+
+```ts [WebAssembly]
+const result = line3d.texturePathAt(options);
 ```
 
 ```csharp [C#]
@@ -686,10 +746,10 @@ auto result = line3d.texture_path_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): Return the 3d line's active texture path at a time.
 
@@ -701,6 +761,10 @@ Sample the 3d line's thickness at a time.
 
 ```ts [TypeScript]
 const result = await line3d.thicknessAt(time);
+```
+
+```ts [WebAssembly]
+const result = line3d.thicknessAt(options);
 ```
 
 ```csharp [C#]
@@ -731,9 +795,9 @@ auto result = line3d.thickness_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3d line's thickness at a time.

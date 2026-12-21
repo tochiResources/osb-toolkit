@@ -26,6 +26,10 @@ const result = await Scriptgen.aebrew(storyboard, options);
 const result = await Scriptgen.aebrew(storyboard, options, moreOptions);
 ```
 
+```ts [WebAssembly]
+const result = Scriptgen.aebrew(options);
+```
+
 ```csharp [C#]
 var result = Scriptgen.Aebrew();
 var result = Scriptgen.Aebrew(storyboard);
@@ -66,13 +70,13 @@ auto result = Scriptgen::aebrew(storyboard, options, more_options);
 
 **Parameters** (the fields of `ScriptgenAeBrewOptions`)
 
-| Name                                                                       | Type                                                                         | Required | Description                                                            |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------- |
-| `bake` (TypeScript, Java, Python, Rust, C++) · `Bake` (C#, Go)             | [AeStoryboardOptions](/reference/sdk/models/a#AeStoryboardOptions) \| `null` |          | The baking options for `project`.                                      |
-| `generate` (TypeScript, Java, Python, Rust, C++) · `Generate` (C#, Go)     | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null`         |          | Generate options applied to `project`'s keyframes before baking.       |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go)       | [AeBrewScriptOptions](/reference/sdk/models/a#AeBrewScriptOptions) \| `null` |          | The script options.                                                    |
-| `project` (TypeScript, Java, Python, Rust, C++) · `Project` (C#, Go)       | [AeProject](/reference/sdk/models/a#AeProject) \| `null`                     |          | The After Effects project to bake (used when `storyboard` is omitted). |
-| `storyboard` (TypeScript, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard) \| `null`                   |          | The storyboard to mirror.                                              |
+| Name                                                                                    | Type                                                                         | Required | Description                                                            |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------- |
+| `bake` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bake` (C#, Go)             | [AeStoryboardOptions](/reference/sdk/models/a#AeStoryboardOptions) \| `null` |          | The baking options for `project`.                                      |
+| `generate` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Generate` (C#, Go)     | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null`         |          | Generate options applied to `project`'s keyframes before baking.       |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go)       | [AeBrewScriptOptions](/reference/sdk/models/a#AeBrewScriptOptions) \| `null` |          | The script options.                                                    |
+| `project` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Project` (C#, Go)       | [AeProject](/reference/sdk/models/a#AeProject) \| `null`                     |          | The After Effects project to bake (used when `storyboard` is omitted). |
+| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard) \| `null`                   |          | The storyboard to mirror.                                              |
 
 **Returns** [GeneratedFiles](/reference/sdk/models/g#GeneratedFiles): The files
 
@@ -86,6 +90,10 @@ Emit typed accessors (composition and layer constants) for an After Effects proj
 const result = await Scriptgen.sdk(project);
 const result = await Scriptgen.sdk(project, language);
 const result = await Scriptgen.sdk(project, language, module);
+```
+
+```ts [WebAssembly]
+const result = Scriptgen.sdk(options);
 ```
 
 ```csharp [C#]
@@ -124,11 +132,11 @@ auto result = Scriptgen::sdk(project, language, module);
 
 **Parameters** (the fields of `ScriptgenSdkOptions`)
 
-| Name                                                                   | Type                                               | Required | Description                                                |
-| ---------------------------------------------------------------------- | -------------------------------------------------- | -------- | ---------------------------------------------------------- |
-| `language` (TypeScript, Java, Python, Rust, C++) · `Language` (C#, Go) | [SdkLanguage](/reference/sdk/models/s#SdkLanguage) |          | The language to emit.                                      |
-| `module` (TypeScript, Java, Python, Rust, C++) · `Module` (C#, Go)     | `string` \| `null`                                 |          | The module (class/constant) name (`AeProject` by default). |
-| `project` (TypeScript, Java, Python, Rust, C++) · `Project` (C#, Go)   | [AeProject](/reference/sdk/models/a#AeProject)     | yes      | The After Effects project.                                 |
+| Name                                                                                | Type                                               | Required | Description                                                |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | ---------------------------------------------------------- |
+| `language` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Language` (C#, Go) | [SdkLanguage](/reference/sdk/models/s#SdkLanguage) |          | The language to emit.                                      |
+| `module` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Module` (C#, Go)     | `string` \| `null`                                 |          | The module (class/constant) name (`AeProject` by default). |
+| `project` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Project` (C#, Go)   | [AeProject](/reference/sdk/models/a#AeProject)     | yes      | The After Effects project.                                 |
 
 **Returns** [GeneratedFile](/reference/sdk/models/g#GeneratedFile): The file
 
@@ -143,6 +151,10 @@ const result = await Scriptgen.storybrew();
 const result = await Scriptgen.storybrew(storyboard);
 const result = await Scriptgen.storybrew(storyboard, options);
 const result = await Scriptgen.storybrew(storyboard, options, moreOptions);
+```
+
+```ts [WebAssembly]
+const result = Scriptgen.storybrew(options);
 ```
 
 ```csharp [C#]
@@ -185,12 +197,12 @@ auto result = Scriptgen::storybrew(storyboard, options, more_options);
 
 **Parameters** (the fields of `ScriptgenStorybrewOptions`)
 
-| Name                                                                       | Type                                                                               | Required | Description                                                            |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------- |
-| `bake` (TypeScript, Java, Python, Rust, C++) · `Bake` (C#, Go)             | [AeStoryboardOptions](/reference/sdk/models/a#AeStoryboardOptions) \| `null`       |          | The baking options for `project`.                                      |
-| `generate` (TypeScript, Java, Python, Rust, C++) · `Generate` (C#, Go)     | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null`               |          | Generate options applied to `project`'s keyframes before baking.       |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go)       | [StorybrewScriptOptions](/reference/sdk/models/s#StorybrewScriptOptions) \| `null` |          | The script options.                                                    |
-| `project` (TypeScript, Java, Python, Rust, C++) · `Project` (C#, Go)       | [AeProject](/reference/sdk/models/a#AeProject) \| `null`                           |          | The After Effects project to bake (used when `storyboard` is omitted). |
-| `storyboard` (TypeScript, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard) \| `null`                         |          | The storyboard to mirror.                                              |
+| Name                                                                                    | Type                                                                               | Required | Description                                                            |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------- |
+| `bake` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bake` (C#, Go)             | [AeStoryboardOptions](/reference/sdk/models/a#AeStoryboardOptions) \| `null`       |          | The baking options for `project`.                                      |
+| `generate` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Generate` (C#, Go)     | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null`               |          | Generate options applied to `project`'s keyframes before baking.       |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go)       | [StorybrewScriptOptions](/reference/sdk/models/s#StorybrewScriptOptions) \| `null` |          | The script options.                                                    |
+| `project` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Project` (C#, Go)       | [AeProject](/reference/sdk/models/a#AeProject) \| `null`                           |          | The After Effects project to bake (used when `storyboard` is omitted). |
+| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard) \| `null`                         |          | The storyboard to mirror.                                              |
 
 **Returns** [GeneratedFiles](/reference/sdk/models/g#GeneratedFiles): The files

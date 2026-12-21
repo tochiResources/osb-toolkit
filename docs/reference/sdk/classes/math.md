@@ -50,6 +50,10 @@ Return the absolute value.
 const result = await Math.abs(value);
 ```
 
+```ts [WebAssembly]
+const result = Math.abs(options);
+```
+
 ```csharp [C#]
 var result = Math.Abs(value);
 ```
@@ -78,9 +82,9 @@ auto result = Math::abs(value);
 
 **Parameters** (the fields of `MathAbsOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the absolute value.
 
@@ -92,6 +96,10 @@ Return the arccosine in radians.
 
 ```ts [TypeScript]
 const result = await Math.acos(value);
+```
+
+```ts [WebAssembly]
+const result = Math.acos(options);
 ```
 
 ```csharp [C#]
@@ -122,9 +130,9 @@ auto result = Math::acos(value);
 
 **Parameters** (the fields of `MathAcosOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the arccosine in radians.
 
@@ -136,6 +144,10 @@ Return the arcsine in radians.
 
 ```ts [TypeScript]
 const result = await Math.asin(value);
+```
+
+```ts [WebAssembly]
+const result = Math.asin(options);
 ```
 
 ```csharp [C#]
@@ -166,9 +178,9 @@ auto result = Math::asin(value);
 
 **Parameters** (the fields of `MathAsinOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the arcsine in radians.
 
@@ -180,6 +192,10 @@ Return the arctangent in radians.
 
 ```ts [TypeScript]
 const result = await Math.atan(value);
+```
+
+```ts [WebAssembly]
+const result = Math.atan(options);
 ```
 
 ```csharp [C#]
@@ -210,9 +226,9 @@ auto result = Math::atan(value);
 
 **Parameters** (the fields of `MathAtanOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the arctangent in radians.
 
@@ -224,6 +240,10 @@ Return the four-quadrant arctangent of `y / x`.
 
 ```ts [TypeScript]
 const result = await Math.atan2(y, x);
+```
+
+```ts [WebAssembly]
+const result = Math.atan2(options);
 ```
 
 ```csharp [C#]
@@ -254,10 +274,10 @@ auto result = Math::atan2(y, x);
 
 **Parameters** (the fields of `MathAtan2Options`)
 
-| Name                                                     | Type     | Required | Description                     |
-| -------------------------------------------------------- | -------- | -------- | ------------------------------- |
-| `x` (TypeScript, Java, Python, Rust, C++) · `X` (C#, Go) | `number` | yes      | The denominator (X coordinate). |
-| `y` (TypeScript, Java, Python, Rust, C++) · `Y` (C#, Go) | `number` | yes      | The numerator (Y coordinate).   |
+| Name                                                                  | Type     | Required | Description                     |
+| --------------------------------------------------------------------- | -------- | -------- | ------------------------------- |
+| `x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X` (C#, Go) | `number` | yes      | The denominator (X coordinate). |
+| `y` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y` (C#, Go) | `number` | yes      | The numerator (Y coordinate).   |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the four-quadrant arctangent of `y / x`.
 
@@ -269,6 +289,10 @@ Round up to the nearest integer.
 
 ```ts [TypeScript]
 const result = await Math.ceil(value);
+```
+
+```ts [WebAssembly]
+const result = Math.ceil(options);
 ```
 
 ```csharp [C#]
@@ -299,9 +323,9 @@ auto result = Math::ceil(value);
 
 **Parameters** (the fields of `MathCeilOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Round up to the nearest integer.
 
@@ -313,6 +337,10 @@ Clamp a value to the inclusive range `min..=max`.
 
 ```ts [TypeScript]
 const result = await Math.clamp(value, min, max);
+```
+
+```ts [WebAssembly]
+const result = Math.clamp(options);
 ```
 
 ```csharp [C#]
@@ -343,11 +371,11 @@ auto result = Math::clamp(value, min, max);
 
 **Parameters** (the fields of `MathClampOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `max` (TypeScript, Java, Python, Rust, C++) · `Max` (C#, Go)     | `number` | yes      | The upper bound.    |
-| `min` (TypeScript, Java, Python, Rust, C++) · `Min` (C#, Go)     | `number` | yes      | The lower bound.    |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The value to clamp. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `max` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Max` (C#, Go)     | `number` | yes      | The upper bound.    |
+| `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go)     | `number` | yes      | The lower bound.    |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The value to clamp. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Clamp a value to the inclusive range `min..=max`.
 
@@ -359,6 +387,10 @@ Clamp a value to the interval `0.0..=1.0`.
 
 ```ts [TypeScript]
 const result = await Math.clamp01(value);
+```
+
+```ts [WebAssembly]
+const result = Math.clamp01(options);
 ```
 
 ```csharp [C#]
@@ -389,9 +421,9 @@ auto result = Math::clamp01(value);
 
 **Parameters** (the fields of `MathClamp01Options`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The value to clamp. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The value to clamp. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Clamp a value to the interval `0.0..=1.0`.
 
@@ -403,6 +435,10 @@ Return the cosine of an angle in radians.
 
 ```ts [TypeScript]
 const result = await Math.cos(value);
+```
+
+```ts [WebAssembly]
+const result = Math.cos(options);
 ```
 
 ```csharp [C#]
@@ -433,9 +469,9 @@ auto result = Math::cos(value);
 
 **Parameters** (the fields of `MathCosOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the cosine of an angle in radians.
 
@@ -447,6 +483,10 @@ Convert radians to degrees.
 
 ```ts [TypeScript]
 const result = await Math.degrees(radians);
+```
+
+```ts [WebAssembly]
+const result = Math.degrees(options);
 ```
 
 ```csharp [C#]
@@ -477,9 +517,9 @@ auto result = Math::degrees(radians);
 
 **Parameters** (the fields of `MathDegreesOptions`)
 
-| Name                                                                 | Type     | Required | Description           |
-| -------------------------------------------------------------------- | -------- | -------- | --------------------- |
-| `radians` (TypeScript, Java, Python, Rust, C++) · `Radians` (C#, Go) | `number` | yes      | The angle in radians. |
+| Name                                                                              | Type     | Required | Description           |
+| --------------------------------------------------------------------------------- | -------- | -------- | --------------------- |
+| `radians` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Radians` (C#, Go) | `number` | yes      | The angle in radians. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Convert radians to degrees.
 
@@ -491,6 +531,10 @@ Return `e` raised to the value.
 
 ```ts [TypeScript]
 const result = await Math.exp(value);
+```
+
+```ts [WebAssembly]
+const result = Math.exp(options);
 ```
 
 ```csharp [C#]
@@ -521,9 +565,9 @@ auto result = Math::exp(value);
 
 **Parameters** (the fields of `MathExpOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return `e` raised to the value.
 
@@ -535,6 +579,10 @@ Round down to the nearest integer.
 
 ```ts [TypeScript]
 const result = await Math.floor(value);
+```
+
+```ts [WebAssembly]
+const result = Math.floor(options);
 ```
 
 ```csharp [C#]
@@ -565,9 +613,9 @@ auto result = Math::floor(value);
 
 **Parameters** (the fields of `MathFloorOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Round down to the nearest integer.
 
@@ -579,6 +627,10 @@ Return the Euclidean distance from the origin to the point `(a, b)`.
 
 ```ts [TypeScript]
 const result = await Math.hypot(a, b);
+```
+
+```ts [WebAssembly]
+const result = Math.hypot(options);
 ```
 
 ```csharp [C#]
@@ -609,10 +661,10 @@ auto result = Math::hypot(a, b);
 
 **Parameters** (the fields of `MathHypotOptions`)
 
-| Name                                                     | Type     | Required | Description     |
-| -------------------------------------------------------- | -------- | -------- | --------------- |
-| `a` (TypeScript, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The first leg.  |
-| `b` (TypeScript, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The second leg. |
+| Name                                                                  | Type     | Required | Description     |
+| --------------------------------------------------------------------- | -------- | -------- | --------------- |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The first leg.  |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The second leg. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the Euclidean distance from the origin to the point `(a, b)`.
 
@@ -624,6 +676,10 @@ Linearly interpolate between two scalars by `t`.
 
 ```ts [TypeScript]
 const result = await Math.lerp(a, b, t);
+```
+
+```ts [WebAssembly]
+const result = Math.lerp(options);
 ```
 
 ```csharp [C#]
@@ -654,11 +710,11 @@ auto result = Math::lerp(a, b, t);
 
 **Parameters** (the fields of `MathLerpOptions`)
 
-| Name                                                     | Type     | Required | Description               |
-| -------------------------------------------------------- | -------- | -------- | ------------------------- |
-| `a` (TypeScript, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The value at `t = 0`.     |
-| `b` (TypeScript, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The value at `t = 1`.     |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go) | `number` | yes      | The interpolation factor. |
+| Name                                                                  | Type     | Required | Description               |
+| --------------------------------------------------------------------- | -------- | -------- | ------------------------- |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The value at `t = 0`.     |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The value at `t = 1`.     |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go) | `number` | yes      | The interpolation factor. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Linearly interpolate between two scalars by `t`.
 
@@ -670,6 +726,10 @@ Return the natural logarithm.
 
 ```ts [TypeScript]
 const result = await Math.log(value);
+```
+
+```ts [WebAssembly]
+const result = Math.log(options);
 ```
 
 ```csharp [C#]
@@ -700,9 +760,9 @@ auto result = Math::log(value);
 
 **Parameters** (the fields of `MathLogOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the natural logarithm.
 
@@ -714,6 +774,10 @@ Return the base-10 logarithm.
 
 ```ts [TypeScript]
 const result = await Math.log10(value);
+```
+
+```ts [WebAssembly]
+const result = Math.log10(options);
 ```
 
 ```csharp [C#]
@@ -744,9 +808,9 @@ auto result = Math::log10(value);
 
 **Parameters** (the fields of `MathLog10Options`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the base-10 logarithm.
 
@@ -758,6 +822,10 @@ Return the base-2 logarithm.
 
 ```ts [TypeScript]
 const result = await Math.log2(value);
+```
+
+```ts [WebAssembly]
+const result = Math.log2(options);
 ```
 
 ```csharp [C#]
@@ -788,9 +856,9 @@ auto result = Math::log2(value);
 
 **Parameters** (the fields of `MathLog2Options`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the base-2 logarithm.
 
@@ -802,6 +870,10 @@ Remap a value from one range to another.
 
 ```ts [TypeScript]
 const result = await Math.mapRange(value, inMin, inMax, outMin, outMax);
+```
+
+```ts [WebAssembly]
+const result = Math.mapRange(options);
 ```
 
 ```csharp [C#]
@@ -832,13 +904,13 @@ auto result = Math::map_range(value, in_min, in_max, out_min, out_max);
 
 **Parameters** (the fields of `MathMapRangeOptions`)
 
-| Name                                                                            | Type     | Required | Description                  |
-| ------------------------------------------------------------------------------- | -------- | -------- | ---------------------------- |
-| `inMax` (TypeScript, Java, Python) · `InMax` (C#, Go) · `in_max` (Rust, C++)    | `number` | yes      | The input range end.         |
-| `inMin` (TypeScript, Java, Python) · `InMin` (C#, Go) · `in_min` (Rust, C++)    | `number` | yes      | The input range start.       |
-| `outMax` (TypeScript, Java, Python) · `OutMax` (C#, Go) · `out_max` (Rust, C++) | `number` | yes      | The output value at `inMax`. |
-| `outMin` (TypeScript, Java, Python) · `OutMin` (C#, Go) · `out_min` (Rust, C++) | `number` | yes      | The output value at `inMin`. |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go)                | `number` | yes      | The value to remap.          |
+| Name                                                                                         | Type     | Required | Description                  |
+| -------------------------------------------------------------------------------------------- | -------- | -------- | ---------------------------- |
+| `inMax` (TypeScript, WebAssembly, Java, Python) · `InMax` (C#, Go) · `in_max` (Rust, C++)    | `number` | yes      | The input range end.         |
+| `inMin` (TypeScript, WebAssembly, Java, Python) · `InMin` (C#, Go) · `in_min` (Rust, C++)    | `number` | yes      | The input range start.       |
+| `outMax` (TypeScript, WebAssembly, Java, Python) · `OutMax` (C#, Go) · `out_max` (Rust, C++) | `number` | yes      | The output value at `inMax`. |
+| `outMin` (TypeScript, WebAssembly, Java, Python) · `OutMin` (C#, Go) · `out_min` (Rust, C++) | `number` | yes      | The output value at `inMin`. |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)                | `number` | yes      | The value to remap.          |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Remap a value from one range to another.
 
@@ -850,6 +922,10 @@ Return the larger of two scalars.
 
 ```ts [TypeScript]
 const result = await Math.max(a, b);
+```
+
+```ts [WebAssembly]
+const result = Math.max(options);
 ```
 
 ```csharp [C#]
@@ -880,10 +956,10 @@ auto result = Math::max(a, b);
 
 **Parameters** (the fields of `MathMaxOptions`)
 
-| Name                                                     | Type     | Required | Description                |
-| -------------------------------------------------------- | -------- | -------- | -------------------------- |
-| `a` (TypeScript, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The first scalar operand.  |
-| `b` (TypeScript, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The second scalar operand. |
+| Name                                                                  | Type     | Required | Description                |
+| --------------------------------------------------------------------- | -------- | -------- | -------------------------- |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The first scalar operand.  |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The second scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the larger of two scalars.
 
@@ -895,6 +971,10 @@ Return the smaller of two scalars.
 
 ```ts [TypeScript]
 const result = await Math.min(a, b);
+```
+
+```ts [WebAssembly]
+const result = Math.min(options);
 ```
 
 ```csharp [C#]
@@ -925,10 +1005,10 @@ auto result = Math::min(a, b);
 
 **Parameters** (the fields of `MathMinOptions`)
 
-| Name                                                     | Type     | Required | Description                |
-| -------------------------------------------------------- | -------- | -------- | -------------------------- |
-| `a` (TypeScript, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The first scalar operand.  |
-| `b` (TypeScript, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The second scalar operand. |
+| Name                                                                  | Type     | Required | Description                |
+| --------------------------------------------------------------------- | -------- | -------- | -------------------------- |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The first scalar operand.  |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The second scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the smaller of two scalars.
 
@@ -940,6 +1020,10 @@ Raise `a` to the power `b`.
 
 ```ts [TypeScript]
 const result = await Math.pow(a, b);
+```
+
+```ts [WebAssembly]
+const result = Math.pow(options);
 ```
 
 ```csharp [C#]
@@ -970,10 +1054,10 @@ auto result = Math::pow(a, b);
 
 **Parameters** (the fields of `MathPowOptions`)
 
-| Name                                                     | Type     | Required | Description   |
-| -------------------------------------------------------- | -------- | -------- | ------------- |
-| `a` (TypeScript, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The base.     |
-| `b` (TypeScript, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The exponent. |
+| Name                                                                  | Type     | Required | Description   |
+| --------------------------------------------------------------------- | -------- | -------- | ------------- |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | `number` | yes      | The base.     |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | `number` | yes      | The exponent. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Raise `a` to the power `b`.
 
@@ -985,6 +1069,10 @@ Convert degrees to radians.
 
 ```ts [TypeScript]
 const result = await Math.radians(degrees);
+```
+
+```ts [WebAssembly]
+const result = Math.radians(options);
 ```
 
 ```csharp [C#]
@@ -1015,9 +1103,9 @@ auto result = Math::radians(degrees);
 
 **Parameters** (the fields of `MathRadiansOptions`)
 
-| Name                                                                 | Type     | Required | Description           |
-| -------------------------------------------------------------------- | -------- | -------- | --------------------- |
-| `degrees` (TypeScript, Java, Python, Rust, C++) · `Degrees` (C#, Go) | `number` | yes      | The angle in degrees. |
+| Name                                                                              | Type     | Required | Description           |
+| --------------------------------------------------------------------------------- | -------- | -------- | --------------------- |
+| `degrees` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Degrees` (C#, Go) | `number` | yes      | The angle in degrees. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Convert degrees to radians.
 
@@ -1029,6 +1117,10 @@ Round to the nearest integer.
 
 ```ts [TypeScript]
 const result = await Math.round(value);
+```
+
+```ts [WebAssembly]
+const result = Math.round(options);
 ```
 
 ```csharp [C#]
@@ -1059,9 +1151,9 @@ auto result = Math::round(value);
 
 **Parameters** (the fields of `MathRoundOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Round to the nearest integer.
 
@@ -1073,6 +1165,10 @@ Round a value to the requested number of decimal digits.
 
 ```ts [TypeScript]
 const result = await Math.roundTo(value, digits);
+```
+
+```ts [WebAssembly]
+const result = Math.roundTo(options);
 ```
 
 ```csharp [C#]
@@ -1103,10 +1199,10 @@ auto result = Math::round_to(value, digits);
 
 **Parameters** (the fields of `MathRoundToOptions`)
 
-| Name                                                               | Type      | Required | Description                   |
-| ------------------------------------------------------------------ | --------- | -------- | ----------------------------- |
-| `digits` (TypeScript, Java, Python, Rust, C++) · `Digits` (C#, Go) | `integer` | yes      | The number of decimal places. |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go)   | `number`  | yes      | The value to round.           |
+| Name                                                                            | Type      | Required | Description                   |
+| ------------------------------------------------------------------------------- | --------- | -------- | ----------------------------- |
+| `digits` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Digits` (C#, Go) | `integer` | yes      | The number of decimal places. |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)   | `number`  | yes      | The value to round.           |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Round a value to the requested number of decimal digits.
 
@@ -1118,6 +1214,10 @@ Return the sign of a value (`-1`, `0` or `1`).
 
 ```ts [TypeScript]
 const result = await Math.sign(value);
+```
+
+```ts [WebAssembly]
+const result = Math.sign(options);
 ```
 
 ```csharp [C#]
@@ -1148,9 +1248,9 @@ auto result = Math::sign(value);
 
 **Parameters** (the fields of `MathSignOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the sign of a value (`-1`, `0` or `1`).
 
@@ -1162,6 +1262,10 @@ Return the sine of an angle in radians.
 
 ```ts [TypeScript]
 const result = await Math.sin(value);
+```
+
+```ts [WebAssembly]
+const result = Math.sin(options);
 ```
 
 ```csharp [C#]
@@ -1192,9 +1296,9 @@ auto result = Math::sin(value);
 
 **Parameters** (the fields of `MathSinOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the sine of an angle in radians.
 
@@ -1206,6 +1310,10 @@ Evaluate a smooth Hermite interpolation between two edges.
 
 ```ts [TypeScript]
 const result = await Math.smoothstep(edge0, edge1, x);
+```
+
+```ts [WebAssembly]
+const result = Math.smoothstep(options);
 ```
 
 ```csharp [C#]
@@ -1236,11 +1344,11 @@ auto result = Math::smoothstep(edge0, edge1, x);
 
 **Parameters** (the fields of `MathSmoothstepOptions`)
 
-| Name                                                             | Type     | Required | Description       |
-| ---------------------------------------------------------------- | -------- | -------- | ----------------- |
-| `edge0` (TypeScript, Java, Python, Rust, C++) · `Edge0` (C#, Go) | `number` | yes      | The lower edge.   |
-| `edge1` (TypeScript, Java, Python, Rust, C++) · `Edge1` (C#, Go) | `number` | yes      | The upper edge.   |
-| `x` (TypeScript, Java, Python, Rust, C++) · `X` (C#, Go)         | `number` | yes      | The sample point. |
+| Name                                                                          | Type     | Required | Description       |
+| ----------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| `edge0` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Edge0` (C#, Go) | `number` | yes      | The lower edge.   |
+| `edge1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Edge1` (C#, Go) | `number` | yes      | The upper edge.   |
+| `x` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X` (C#, Go)         | `number` | yes      | The sample point. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Evaluate a smooth Hermite interpolation between two edges.
 
@@ -1252,6 +1360,10 @@ Return the square root.
 
 ```ts [TypeScript]
 const result = await Math.sqrt(value);
+```
+
+```ts [WebAssembly]
+const result = Math.sqrt(options);
 ```
 
 ```csharp [C#]
@@ -1282,9 +1394,9 @@ auto result = Math::sqrt(value);
 
 **Parameters** (the fields of `MathSqrtOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the square root.
 
@@ -1296,6 +1408,10 @@ Return the tangent of an angle in radians.
 
 ```ts [TypeScript]
 const result = await Math.tan(value);
+```
+
+```ts [WebAssembly]
+const result = Math.tan(options);
 ```
 
 ```csharp [C#]
@@ -1326,9 +1442,9 @@ auto result = Math::tan(value);
 
 **Parameters** (the fields of `MathTanOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the tangent of an angle in radians.
 
@@ -1340,6 +1456,10 @@ Truncate toward zero.
 
 ```ts [TypeScript]
 const result = await Math.trunc(value);
+```
+
+```ts [WebAssembly]
+const result = Math.trunc(options);
 ```
 
 ```csharp [C#]
@@ -1370,8 +1490,8 @@ auto result = Math::trunc(value);
 
 **Parameters** (the fields of `MathTruncOptions`)
 
-| Name                                                             | Type     | Required | Description         |
-| ---------------------------------------------------------------- | -------- | -------- | ------------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
+| Name                                                                          | Type     | Required | Description         |
+| ----------------------------------------------------------------------------- | -------- | -------- | ------------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `number` | yes      | The scalar operand. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Truncate toward zero.

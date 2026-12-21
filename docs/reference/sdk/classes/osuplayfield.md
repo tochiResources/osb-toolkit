@@ -30,6 +30,10 @@ Return the storyboard centre (320, 240).
 const result = await OsuPlayfield.getCentre();
 ```
 
+```ts [WebAssembly]
+const result = OsuPlayfield.getCentre();
+```
+
 ```csharp [C#]
 var result = OsuPlayfield.GetCentre();
 ```
@@ -66,6 +70,10 @@ Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on 
 
 ```ts [TypeScript]
 const result = await OsuPlayfield.getHitobjectStackingOffset();
+```
+
+```ts [WebAssembly]
+const result = OsuPlayfield.getHitobjectStackingOffset();
 ```
 
 ```csharp [C#]
@@ -106,6 +114,10 @@ Return the base osu! hit-object radius before circle-size scaling (64).
 const result = await OsuPlayfield.getObjectRadius();
 ```
 
+```ts [WebAssembly]
+const result = OsuPlayfield.getObjectRadius();
+```
+
 ```csharp [C#]
 var result = OsuPlayfield.GetObjectRadius();
 ```
@@ -142,6 +154,10 @@ Return the osu! playfield (editor grid) centre in playfield coordinates (256, 19
 
 ```ts [TypeScript]
 const result = await OsuPlayfield.getPlayfieldCentre();
+```
+
+```ts [WebAssembly]
+const result = OsuPlayfield.getPlayfieldCentre();
 ```
 
 ```csharp [C#]
@@ -182,6 +198,10 @@ Return the osu! playfield (editor grid) size in osu! pixels (512x384).
 const result = await OsuPlayfield.getSize();
 ```
 
+```ts [WebAssembly]
+const result = OsuPlayfield.getSize();
+```
+
 ```csharp [C#]
 var result = OsuPlayfield.GetSize();
 ```
@@ -218,6 +238,10 @@ Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 
 
 ```ts [TypeScript]
 const result = await OsuPlayfield.getStoryboardBounds();
+```
+
+```ts [WebAssembly]
+const result = OsuPlayfield.getStoryboardBounds();
 ```
 
 ```csharp [C#]
@@ -258,6 +282,10 @@ Return the offset added to playfield coordinates to produce storyboard coordinat
 const result = await OsuPlayfield.getStoryboardOffset();
 ```
 
+```ts [WebAssembly]
+const result = OsuPlayfield.getStoryboardOffset();
+```
+
 ```csharp [C#]
 var result = OsuPlayfield.GetStoryboardOffset();
 ```
@@ -294,6 +322,10 @@ Return the compact storyboard canvas size used for playfield conversion (640x480
 
 ```ts [TypeScript]
 const result = await OsuPlayfield.getStoryboardSize();
+```
+
+```ts [WebAssembly]
+const result = OsuPlayfield.getStoryboardSize();
 ```
 
 ```csharp [C#]
@@ -334,6 +366,10 @@ Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to 
 const result = await OsuPlayfield.getStoryboardWidescreenBounds();
 ```
 
+```ts [WebAssembly]
+const result = OsuPlayfield.getStoryboardWidescreenBounds();
+```
+
 ```csharp [C#]
 var result = OsuPlayfield.GetStoryboardWidescreenBounds();
 ```
@@ -370,6 +406,10 @@ Return the widescreen storyboard canvas size (854x480).
 
 ```ts [TypeScript]
 const result = await OsuPlayfield.getStoryboardWidescreenSize();
+```
+
+```ts [WebAssembly]
+const result = OsuPlayfield.getStoryboardWidescreenSize();
 ```
 
 ```csharp [C#]

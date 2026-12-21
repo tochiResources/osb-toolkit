@@ -91,6 +91,10 @@ const result = await node3d.additive(time);
 const result = await node3d.additive(startTime, endTime);
 ```
 
+```ts [WebAssembly]
+const result = node3d.additive(options);
+```
+
 ```csharp [C#]
 var result = node3d.Additive(time);
 var result = node3d.Additive(startTime, endTime);
@@ -123,11 +127,11 @@ auto result = node3d.additive(start_time, end_time);
 
 **Parameters** (the fields of `Node3dToggleCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                                                                           |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                                                              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
+| Name                                                                                                  | Type                                                   | Required | Description                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                                                              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Toggle additive blending on to the 3d node.
 
@@ -139,6 +143,10 @@ Sample the eased normalized progress (0..1) of the active additive command on th
 
 ```ts [TypeScript]
 const result = await node3d.additiveEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.additiveEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -169,10 +177,10 @@ auto result = node3d.additive_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active additive command on the Node3d at a time.
 
@@ -186,6 +194,10 @@ Append an anchor command to the 3d node.
 const result = await node3d.anchor(time, anchor);
 const result = await node3d.anchor(startTime, endTime, startAnchor, endAnchor);
 const result = await node3d.anchor(easing, startTime, endTime, startAnchor, endAnchor);
+```
+
+```ts [WebAssembly]
+const result = node3d.anchor(options);
 ```
 
 ```csharp [C#]
@@ -224,14 +236,14 @@ auto result = node3d.anchor(easing, start_time, end_time, start_anchor, end_anch
 
 **Parameters** (the fields of `Node3dVectorCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector3](/reference/sdk/models/v#Vector3)             |          | The ending vector value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The starting vector value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector3](/reference/sdk/models/v#Vector3)             |          | The ending vector value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The starting vector value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an anchor command to the 3d node.
 
@@ -243,6 +255,10 @@ Sample the 3d node's local anchor at a time.
 
 ```ts [TypeScript]
 const result = await node3d.anchorAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.anchorAt(options);
 ```
 
 ```csharp [C#]
@@ -273,10 +289,10 @@ auto result = node3d.anchor_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's local anchor at a time.
 
@@ -288,6 +304,10 @@ Sample the eased normalized progress (0..1) of the active anchor command on the 
 
 ```ts [TypeScript]
 const result = await node3d.anchorEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.anchorEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -318,10 +338,10 @@ auto result = node3d.anchor_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchor command on the Node3d at a time.
 
@@ -335,6 +355,10 @@ Append an X-axis anchor command to the 3d node.
 const result = await node3d.anchorX(time, anchorX);
 const result = await node3d.anchorX(startTime, endTime, startAnchorX, endAnchorX);
 const result = await node3d.anchorX(easing, startTime, endTime, startAnchorX, endAnchorX);
+```
+
+```ts [WebAssembly]
+const result = node3d.anchorX(options);
 ```
 
 ```csharp [C#]
@@ -373,14 +397,14 @@ auto result = node3d.anchor_x(easing, start_time, end_time, start_anchor_x, end_
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an X-axis anchor command to the 3d node.
 
@@ -392,6 +416,10 @@ Sample the eased normalized progress (0..1) of the active anchorX command on the
 
 ```ts [TypeScript]
 const result = await node3d.anchorXEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.anchorXEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -422,10 +450,10 @@ auto result = node3d.anchor_x_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchorX command on the Node3d at a time.
 
@@ -439,6 +467,10 @@ Append a Y-axis anchor command to the 3d node.
 const result = await node3d.anchorY(time, anchorY);
 const result = await node3d.anchorY(startTime, endTime, startAnchorY, endAnchorY);
 const result = await node3d.anchorY(easing, startTime, endTime, startAnchorY, endAnchorY);
+```
+
+```ts [WebAssembly]
+const result = node3d.anchorY(options);
 ```
 
 ```csharp [C#]
@@ -477,14 +509,14 @@ auto result = node3d.anchor_y(easing, start_time, end_time, start_anchor_y, end_
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Y-axis anchor command to the 3d node.
 
@@ -496,6 +528,10 @@ Sample the eased normalized progress (0..1) of the active anchorY command on the
 
 ```ts [TypeScript]
 const result = await node3d.anchorYEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.anchorYEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -526,10 +562,10 @@ auto result = node3d.anchor_y_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchorY command on the Node3d at a time.
 
@@ -543,6 +579,10 @@ Append a Z-axis anchor command to the 3d node.
 const result = await node3d.anchorZ(time, anchorZ);
 const result = await node3d.anchorZ(startTime, endTime, startAnchorZ, endAnchorZ);
 const result = await node3d.anchorZ(easing, startTime, endTime, startAnchorZ, endAnchorZ);
+```
+
+```ts [WebAssembly]
+const result = node3d.anchorZ(options);
 ```
 
 ```csharp [C#]
@@ -581,14 +621,14 @@ auto result = node3d.anchor_z(easing, start_time, end_time, start_anchor_z, end_
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Z-axis anchor command to the 3d node.
 
@@ -600,6 +640,10 @@ Sample the eased normalized progress (0..1) of the active anchorZ command on the
 
 ```ts [TypeScript]
 const result = await node3d.anchorZEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.anchorZEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -630,10 +674,10 @@ auto result = node3d.anchor_z_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchorZ command on the Node3d at a time.
 
@@ -647,6 +691,10 @@ Remove all commands from the 3d node.
 const result = await node3d.clearAllCommands();
 const result = await node3d.clearAllCommands(cleanCut);
 const result = await node3d.clearAllCommands(cleanCut, options);
+```
+
+```ts [WebAssembly]
+const result = node3d.clearAllCommands(options);
 ```
 
 ```csharp [C#]
@@ -685,13 +733,13 @@ auto result = node3d.clear_all_commands(clean_cut, options);
 
 **Parameters** (the fields of `Node3dClearOptions`)
 
-| Name                                                                                  | Type                                                                             | Required | Description                               |
-| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ----------------------------------------- |
-| `cleanCut` (TypeScript, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether overlapping commands are trimmed. |
-| `fromTime` (TypeScript, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                               |          | The range start in milliseconds.          |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The optional command kind to clear.       |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                    | [Object3d](/reference/sdk/models/o#Object3d) \| `null`                           |          | The 3D object to update.                  |
-| `toTime` (TypeScript, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                               |          | The range end in milliseconds.            |
+| Name                                                                                               | Type                                                                             | Required | Description                               |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ----------------------------------------- |
+| `cleanCut` (TypeScript, WebAssembly, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether overlapping commands are trimmed. |
+| `fromTime` (TypeScript, WebAssembly, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                               |          | The range start in milliseconds.          |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The optional command kind to clear.       |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                    | [Object3d](/reference/sdk/models/o#Object3d) \| `null`                           |          | The 3D object to update.                  |
+| `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                               |          | The range end in milliseconds.            |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Remove all commands from the 3d node.
 
@@ -705,6 +753,10 @@ Clear matching commands from the 3d node.
 const result = await node3d.clearCommands();
 const result = await node3d.clearCommands(cleanCut);
 const result = await node3d.clearCommands(cleanCut, options);
+```
+
+```ts [WebAssembly]
+const result = node3d.clearCommands(options);
 ```
 
 ```csharp [C#]
@@ -743,13 +795,13 @@ auto result = node3d.clear_commands(clean_cut, options);
 
 **Parameters** (the fields of `Node3dClearOptions`)
 
-| Name                                                                                  | Type                                                                             | Required | Description                               |
-| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ----------------------------------------- |
-| `cleanCut` (TypeScript, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether overlapping commands are trimmed. |
-| `fromTime` (TypeScript, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                               |          | The range start in milliseconds.          |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The optional command kind to clear.       |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                    | [Object3d](/reference/sdk/models/o#Object3d) \| `null`                           |          | The 3D object to update.                  |
-| `toTime` (TypeScript, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                               |          | The range end in milliseconds.            |
+| Name                                                                                               | Type                                                                             | Required | Description                               |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ----------------------------------------- |
+| `cleanCut` (TypeScript, WebAssembly, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether overlapping commands are trimmed. |
+| `fromTime` (TypeScript, WebAssembly, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                               |          | The range start in milliseconds.          |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The optional command kind to clear.       |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                    | [Object3d](/reference/sdk/models/o#Object3d) \| `null`                           |          | The 3D object to update.                  |
+| `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                               |          | The range end in milliseconds.            |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Clear matching commands from the 3d node.
 
@@ -772,6 +824,10 @@ const result = await node3d.command(
   endValue,
   options
 );
+```
+
+```ts [WebAssembly]
+const result = node3d.command(options);
 ```
 
 ```csharp [C#]
@@ -814,16 +870,16 @@ auto result = node3d.command(kind, easing, start_time, end_time, start_value, en
 
 **Parameters** (the fields of `Node3dCommandOptions`)
 
-| Name                                                                                     | Type                                                                   | Required | Description                                 |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)                     |          | The easing function.                        |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`         |          | The command's end value payload.            |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                               |          | The command end time in milliseconds.       |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                           | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) |          | The command kind.                           |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null`                 |          | The 3D object to update.                    |
-| `parameter` (TypeScript, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) \| `null`       |          | The parameter kind for a parameter command. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`         |          | The command's start value payload.          |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                               |          | The command start time in milliseconds.     |
+| Name                                                                                                  | Type                                                                   | Required | Description                                 |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)                     |          | The easing function.                        |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`         |          | The command's end value payload.            |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                               |          | The command end time in milliseconds.       |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                           | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) |          | The command kind.                           |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null`                 |          | The 3D object to update.                    |
+| `parameter` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) \| `null`       |          | The parameter kind for a parameter command. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`         |          | The command's start value payload.          |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                               |          | The command start time in milliseconds.     |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a transform command to the 3d node.
 
@@ -835,6 +891,10 @@ Return the 3d node's commands, loops and triggers.
 
 ```ts [TypeScript]
 const result = await node3d.commands();
+```
+
+```ts [WebAssembly]
+const result = node3d.commands();
 ```
 
 ```csharp [C#]
@@ -865,9 +925,9 @@ auto result = node3d.commands();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description               |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect. |
+| Name                                                                            | Type                                         | Required | Description               |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect. |
 
 **Returns** [SpriteCommandsResult](/reference/sdk/models/s#SpriteCommandsResult): Return the 3d node's commands, loops and triggers.
 
@@ -879,6 +939,10 @@ Return command statistics for the 3d node.
 
 ```ts [TypeScript]
 const result = await node3d.commandStats();
+```
+
+```ts [WebAssembly]
+const result = node3d.commandStats();
 ```
 
 ```csharp [C#]
@@ -909,9 +973,9 @@ auto result = node3d.command_stats();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description               |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect. |
+| Name                                                                            | Type                                         | Required | Description               |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect. |
 
 **Returns** [SpriteCommandStats](/reference/sdk/models/s#SpriteCommandStats): Return command statistics for the 3d node.
 
@@ -923,6 +987,10 @@ Set the 3d node's static configuration (name, layer, export flags) and return it
 
 ```ts [TypeScript]
 const result = await node3d.configure();
+```
+
+```ts [WebAssembly]
+const result = node3d.configure();
 ```
 
 ```csharp [C#]
@@ -963,6 +1031,10 @@ Sample the 3d node's dimensions at a time.
 const result = await node3d.dimensionsAt(time);
 ```
 
+```ts [WebAssembly]
+const result = node3d.dimensionsAt(options);
+```
+
 ```csharp [C#]
 var result = node3d.DimensionsAt(time);
 ```
@@ -991,10 +1063,10 @@ auto result = node3d.dimensions_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's dimensions at a time.
 
@@ -1006,6 +1078,10 @@ Close the most recent loop or trigger command group on the 3d node.
 
 ```ts [TypeScript]
 const result = await node3d.endGroup();
+```
+
+```ts [WebAssembly]
+const result = node3d.endGroup();
 ```
 
 ```csharp [C#]
@@ -1036,9 +1112,9 @@ auto result = node3d.end_group();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description               |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect. |
+| Name                                                                            | Type                                         | Required | Description               |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Close the most recent loop or trigger command group on the 3d node.
 
@@ -1051,6 +1127,10 @@ Toggle horizontal flipping on to the 3d node.
 ```ts [TypeScript]
 const result = await node3d.flipH(time);
 const result = await node3d.flipH(startTime, endTime);
+```
+
+```ts [WebAssembly]
+const result = node3d.flipH(options);
 ```
 
 ```csharp [C#]
@@ -1085,11 +1165,11 @@ auto result = node3d.flip_h(start_time, end_time);
 
 **Parameters** (the fields of `Node3dToggleCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                                                                           |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                                                              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
+| Name                                                                                                  | Type                                                   | Required | Description                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                                                              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Toggle horizontal flipping on to the 3d node.
 
@@ -1101,6 +1181,10 @@ Sample the eased normalized progress (0..1) of the active flipH command on the N
 
 ```ts [TypeScript]
 const result = await node3d.flipHEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.flipHEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1131,10 +1215,10 @@ auto result = node3d.flip_h_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active flipH command on the Node3d at a time.
 
@@ -1147,6 +1231,10 @@ Toggle vertical flipping on to the 3d node.
 ```ts [TypeScript]
 const result = await node3d.flipV(time);
 const result = await node3d.flipV(startTime, endTime);
+```
+
+```ts [WebAssembly]
+const result = node3d.flipV(options);
 ```
 
 ```csharp [C#]
@@ -1181,11 +1269,11 @@ auto result = node3d.flip_v(start_time, end_time);
 
 **Parameters** (the fields of `Node3dToggleCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                                                                           |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                                                              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
+| Name                                                                                                  | Type                                                   | Required | Description                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                                                              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Toggle vertical flipping on to the 3d node.
 
@@ -1197,6 +1285,10 @@ Sample the eased normalized progress (0..1) of the active flipV command on the N
 
 ```ts [TypeScript]
 const result = await node3d.flipVEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.flipVEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1227,10 +1319,10 @@ auto result = node3d.flip_v_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active flipV command on the Node3d at a time.
 
@@ -1242,6 +1334,10 @@ Return the 3d node's identity, hierarchy and transform information.
 
 ```ts [TypeScript]
 const result = await node3d.info();
+```
+
+```ts [WebAssembly]
+const result = node3d.info();
 ```
 
 ```csharp [C#]
@@ -1272,9 +1368,9 @@ auto result = node3d.info();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description          |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
+| Name                                                                            | Type                                         | Required | Description          |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
 
 **Returns** [Node3dInfo](/reference/sdk/models/n#Node3dInfo): Return the 3d node's identity, hierarchy and transform information.
 
@@ -1287,6 +1383,10 @@ Check whether the 3d node's sampled bounds intersect the screen.
 ```ts [TypeScript]
 const result = await node3d.inScreenBounds(time, size);
 const result = await node3d.inScreenBounds(time, size, options);
+```
+
+```ts [WebAssembly]
+const result = node3d.inScreenBounds(options);
 ```
 
 ```csharp [C#]
@@ -1321,13 +1421,13 @@ auto result = node3d.in_screen_bounds(time, size, options);
 
 **Parameters** (the fields of `Node3dBoundsOptions`)
 
-| Name                                                                                              | Type                                                 | Required | Description                      |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------- |
-| `bounds` (TypeScript, Java, Python, Rust, C++) · `Bounds` (C#, Go)                                | [Box2](/reference/sdk/models/b#Box2) \| `null`       |          | A custom bounds rectangle.       |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                                | [Object3d](/reference/sdk/models/o#Object3d)         | yes      | The 3D object to inspect.        |
-| `originOffset` (TypeScript, Java, Python) · `OriginOffset` (C#, Go) · `origin_offset` (Rust, C++) | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | An additional origin offset.     |
-| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector3](/reference/sdk/models/v#Vector3)           | yes      | The sprite size including depth. |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number`                                             | yes      | The sample time in milliseconds. |
+| Name                                                                                                           | Type                                                 | Required | Description                      |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------- |
+| `bounds` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bounds` (C#, Go)                                | [Box2](/reference/sdk/models/b#Box2) \| `null`       |          | A custom bounds rectangle.       |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                                | [Object3d](/reference/sdk/models/o#Object3d)         | yes      | The 3D object to inspect.        |
+| `originOffset` (TypeScript, WebAssembly, Java, Python) · `OriginOffset` (C#, Go) · `origin_offset` (Rust, C++) | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | An additional origin offset.     |
+| `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector3](/reference/sdk/models/v#Vector3)           | yes      | The sprite size including depth. |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number`                                             | yes      | The sample time in milliseconds. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Check whether the 3d node's sampled bounds intersect the screen.
 
@@ -1341,6 +1441,10 @@ Append a move command to the 3d node.
 const result = await node3d.move(time, position);
 const result = await node3d.move(startTime, endTime, startPosition, endPosition);
 const result = await node3d.move(easing, startTime, endTime, startPosition, endPosition);
+```
+
+```ts [WebAssembly]
+const result = node3d.move(options);
 ```
 
 ```csharp [C#]
@@ -1379,14 +1483,14 @@ auto result = node3d.move(easing, start_time, end_time, start_position, end_posi
 
 **Parameters** (the fields of `Node3dVectorCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector3](/reference/sdk/models/v#Vector3)             |          | The ending vector value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The starting vector value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector3](/reference/sdk/models/v#Vector3)             |          | The ending vector value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The starting vector value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a move command to the 3d node.
 
@@ -1398,6 +1502,10 @@ Sample the eased normalized progress (0..1) of the active move command on the No
 
 ```ts [TypeScript]
 const result = await node3d.moveEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.moveEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1428,10 +1536,10 @@ auto result = node3d.move_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active move command on the Node3d at a time.
 
@@ -1445,6 +1553,10 @@ Append a horizontal move command to the 3d node.
 const result = await node3d.moveX(time, x);
 const result = await node3d.moveX(startTime, endTime, startX, endX);
 const result = await node3d.moveX(easing, startTime, endTime, startX, endX);
+```
+
+```ts [WebAssembly]
+const result = node3d.moveX(options);
 ```
 
 ```csharp [C#]
@@ -1483,14 +1595,14 @@ auto result = node3d.move_x(easing, start_time, end_time, start_x, end_x);
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a horizontal move command to the 3d node.
 
@@ -1502,6 +1614,10 @@ Sample the eased normalized progress (0..1) of the active moveX command on the N
 
 ```ts [TypeScript]
 const result = await node3d.moveXEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.moveXEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1532,10 +1648,10 @@ auto result = node3d.move_x_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active moveX command on the Node3d at a time.
 
@@ -1549,6 +1665,10 @@ Append a vertical move command to the 3d node.
 const result = await node3d.moveY(time, y);
 const result = await node3d.moveY(startTime, endTime, startY, endY);
 const result = await node3d.moveY(easing, startTime, endTime, startY, endY);
+```
+
+```ts [WebAssembly]
+const result = node3d.moveY(options);
 ```
 
 ```csharp [C#]
@@ -1587,14 +1707,14 @@ auto result = node3d.move_y(easing, start_time, end_time, start_y, end_y);
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a vertical move command to the 3d node.
 
@@ -1606,6 +1726,10 @@ Sample the eased normalized progress (0..1) of the active moveY command on the N
 
 ```ts [TypeScript]
 const result = await node3d.moveYEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.moveYEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1636,10 +1760,10 @@ auto result = node3d.move_y_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active moveY command on the Node3d at a time.
 
@@ -1653,6 +1777,10 @@ Append a Z-axis move command to the 3d node.
 const result = await node3d.moveZ(time, z);
 const result = await node3d.moveZ(startTime, endTime, startZ, endZ);
 const result = await node3d.moveZ(easing, startTime, endTime, startZ, endZ);
+```
+
+```ts [WebAssembly]
+const result = node3d.moveZ(options);
 ```
 
 ```csharp [C#]
@@ -1691,14 +1819,14 @@ auto result = node3d.move_z(easing, start_time, end_time, start_z, end_z);
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Z-axis move command to the 3d node.
 
@@ -1710,6 +1838,10 @@ Sample the eased normalized progress (0..1) of the active moveZ command on the N
 
 ```ts [TypeScript]
 const result = await node3d.moveZEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.moveZEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1740,10 +1872,10 @@ auto result = node3d.move_z_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active moveZ command on the Node3d at a time.
 
@@ -1771,6 +1903,10 @@ const result = await node3d.orientation(
   endOrientation,
   options
 );
+```
+
+```ts [WebAssembly]
+const result = node3d.orientation(options);
 ```
 
 ```csharp [C#]
@@ -1813,15 +1949,15 @@ auto result = node3d.orientation(easing, start_time, end_time, start_orientation
 
 **Parameters** (the fields of `Node3dOrientationOptions`)
 
-| Name                                                                                        | Type                                                   | Required | Description                                      |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------ |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                          | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                             |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                                | [Vector4](/reference/sdk/models/v#Vector4)             |          | The ending orientation quaternion.               |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)          | `number`                                               |          | The command end time in milliseconds.            |
-| `lockedAxes` (TypeScript, Java, Python) · `LockedAxes` (C#, Go) · `locked_axes` (Rust, C++) | [ChannelAxis](/reference/sdk/models/c#ChannelAxis)[]   |          | The axes locked during quaternion interpolation. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                          | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                         |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                            | [Vector4](/reference/sdk/models/v#Vector4)             |          | The starting orientation quaternion.             |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++)    | `number`                                               |          | The command start time in milliseconds.          |
+| Name                                                                                                     | Type                                                   | Required | Description                                      |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------ |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                          | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                             |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                                | [Vector4](/reference/sdk/models/v#Vector4)             |          | The ending orientation quaternion.               |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)          | `number`                                               |          | The command end time in milliseconds.            |
+| `lockedAxes` (TypeScript, WebAssembly, Java, Python) · `LockedAxes` (C#, Go) · `locked_axes` (Rust, C++) | [ChannelAxis](/reference/sdk/models/c#ChannelAxis)[]   |          | The axes locked during quaternion interpolation. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                          | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                         |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                            | [Vector4](/reference/sdk/models/v#Vector4)             |          | The starting orientation quaternion.             |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++)    | `number`                                               |          | The command start time in milliseconds.          |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a quaternion orientation command to the 3d node.
 
@@ -1833,6 +1969,10 @@ Sample the 3d node's orientation quaternion at a time.
 
 ```ts [TypeScript]
 const result = await node3d.orientationAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.orientationAt(options);
 ```
 
 ```csharp [C#]
@@ -1863,10 +2003,10 @@ auto result = node3d.orientation_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Sample the 3d node's orientation quaternion at a time.
 
@@ -1878,6 +2018,10 @@ Sample the eased normalized progress (0..1) of the active orientation command on
 
 ```ts [TypeScript]
 const result = await node3d.orientationEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.orientationEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1908,10 +2052,10 @@ auto result = node3d.orientation_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active orientation command on the Node3d at a time.
 
@@ -1925,6 +2069,10 @@ Append a parameter command to the 3d node.
 const result = await node3d.parameter(time, parameter);
 const result = await node3d.parameter(startTime, endTime, parameter);
 const result = await node3d.parameter(easing, startTime, endTime, parameter);
+```
+
+```ts [WebAssembly]
+const result = node3d.parameter(options);
 ```
 
 ```csharp [C#]
@@ -1963,15 +2111,15 @@ auto result = node3d.parameter(easing, start_time, end_time, parameter);
 
 **Parameters** (the fields of `Node3dParameterCommandOptions`)
 
-| Name                                                                                     | Type                                                             | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)               |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                                         |          | The ending scalar amount.               |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                         |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null`           |          | The 3D object to update.                |
-| `parameter` (TypeScript, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) \| `null` |          | The parameter kind.                     |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                                         |          | The starting scalar amount.             |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                             | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)               |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                                         |          | The ending scalar amount.               |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                         |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null`           |          | The 3D object to update.                |
+| `parameter` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) \| `null` |          | The parameter kind.                     |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                                         |          | The starting scalar amount.             |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a parameter command to the 3d node.
 
@@ -1983,6 +2131,10 @@ Sample the eased normalized progress (0..1) of the active parameter command on t
 
 ```ts [TypeScript]
 const result = await node3d.parameterEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.parameterEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2013,10 +2165,10 @@ auto result = node3d.parameter_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active parameter command on the Node3d at a time.
 
@@ -2028,6 +2180,10 @@ Sample the 3d node's local position at a time.
 
 ```ts [TypeScript]
 const result = await node3d.positionAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.positionAt(options);
 ```
 
 ```csharp [C#]
@@ -2058,10 +2214,10 @@ auto result = node3d.position_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's local position at a time.
 
@@ -2075,6 +2231,10 @@ Append a rotation command to the 3d node.
 const result = await node3d.rotate(time, rotation);
 const result = await node3d.rotate(startTime, endTime, startRotation, endRotation);
 const result = await node3d.rotate(easing, startTime, endTime, startRotation, endRotation);
+```
+
+```ts [WebAssembly]
+const result = node3d.rotate(options);
 ```
 
 ```csharp [C#]
@@ -2113,14 +2273,14 @@ auto result = node3d.rotate(easing, start_time, end_time, start_rotation, end_ro
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a rotation command to the 3d node.
 
@@ -2132,6 +2292,10 @@ Sample the eased normalized progress (0..1) of the active rotate command on the 
 
 ```ts [TypeScript]
 const result = await node3d.rotateEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.rotateEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2162,10 +2326,10 @@ auto result = node3d.rotate_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotate command on the Node3d at a time.
 
@@ -2179,6 +2343,10 @@ Append an X-axis rotation command to the 3d node.
 const result = await node3d.rotateX(time, rotationX);
 const result = await node3d.rotateX(startTime, endTime, startRotationX, endRotationX);
 const result = await node3d.rotateX(easing, startTime, endTime, startRotationX, endRotationX);
+```
+
+```ts [WebAssembly]
+const result = node3d.rotateX(options);
 ```
 
 ```csharp [C#]
@@ -2217,14 +2385,14 @@ auto result = node3d.rotate_x(easing, start_time, end_time, start_rotation_x, en
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an X-axis rotation command to the 3d node.
 
@@ -2236,6 +2404,10 @@ Sample the eased normalized progress (0..1) of the active rotateX command on the
 
 ```ts [TypeScript]
 const result = await node3d.rotateXEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.rotateXEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2266,10 +2438,10 @@ auto result = node3d.rotate_x_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotateX command on the Node3d at a time.
 
@@ -2283,6 +2455,10 @@ Append a Y-axis rotation command to the 3d node.
 const result = await node3d.rotateY(time, rotationY);
 const result = await node3d.rotateY(startTime, endTime, startRotationY, endRotationY);
 const result = await node3d.rotateY(easing, startTime, endTime, startRotationY, endRotationY);
+```
+
+```ts [WebAssembly]
+const result = node3d.rotateY(options);
 ```
 
 ```csharp [C#]
@@ -2321,14 +2497,14 @@ auto result = node3d.rotate_y(easing, start_time, end_time, start_rotation_y, en
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Y-axis rotation command to the 3d node.
 
@@ -2340,6 +2516,10 @@ Sample the eased normalized progress (0..1) of the active rotateY command on the
 
 ```ts [TypeScript]
 const result = await node3d.rotateYEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.rotateYEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2370,10 +2550,10 @@ auto result = node3d.rotate_y_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotateY command on the Node3d at a time.
 
@@ -2387,6 +2567,10 @@ Append a Z-axis rotation command to the 3d node.
 const result = await node3d.rotateZ(time, rotationZ);
 const result = await node3d.rotateZ(startTime, endTime, startRotationZ, endRotationZ);
 const result = await node3d.rotateZ(easing, startTime, endTime, startRotationZ, endRotationZ);
+```
+
+```ts [WebAssembly]
+const result = node3d.rotateZ(options);
 ```
 
 ```csharp [C#]
@@ -2425,14 +2609,14 @@ auto result = node3d.rotate_z(easing, start_time, end_time, start_rotation_z, en
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Z-axis rotation command to the 3d node.
 
@@ -2444,6 +2628,10 @@ Sample the eased normalized progress (0..1) of the active rotateZ command on the
 
 ```ts [TypeScript]
 const result = await node3d.rotateZEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.rotateZEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2474,10 +2662,10 @@ auto result = node3d.rotate_z_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotateZ command on the Node3d at a time.
 
@@ -2489,6 +2677,10 @@ Sample the 3d node's local rotation at a time.
 
 ```ts [TypeScript]
 const result = await node3d.rotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.rotationAt(options);
 ```
 
 ```csharp [C#]
@@ -2519,10 +2711,10 @@ auto result = node3d.rotation_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's local rotation at a time.
 
@@ -2536,6 +2728,10 @@ Append a uniform scale command to the 3d node.
 const result = await node3d.scale(time, scale);
 const result = await node3d.scale(startTime, endTime, startScale, endScale);
 const result = await node3d.scale(easing, startTime, endTime, startScale, endScale);
+```
+
+```ts [WebAssembly]
+const result = node3d.scale(options);
 ```
 
 ```csharp [C#]
@@ -2574,14 +2770,14 @@ auto result = node3d.scale(easing, start_time, end_time, start_scale, end_scale)
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a uniform scale command to the 3d node.
 
@@ -2593,6 +2789,10 @@ Sample the 3d node's local scale at a time.
 
 ```ts [TypeScript]
 const result = await node3d.scaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.scaleAt(options);
 ```
 
 ```csharp [C#]
@@ -2623,10 +2823,10 @@ auto result = node3d.scale_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's local scale at a time.
 
@@ -2638,6 +2838,10 @@ Sample the eased normalized progress (0..1) of the active scale command on the N
 
 ```ts [TypeScript]
 const result = await node3d.scaleEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.scaleEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2668,10 +2872,10 @@ auto result = node3d.scale_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scale command on the Node3d at a time.
 
@@ -2685,6 +2889,10 @@ Append a per-axis scale command to the 3d node.
 const result = await node3d.scaleVec(time, scale);
 const result = await node3d.scaleVec(startTime, endTime, startScale, endScale);
 const result = await node3d.scaleVec(easing, startTime, endTime, startScale, endScale);
+```
+
+```ts [WebAssembly]
+const result = node3d.scaleVec(options);
 ```
 
 ```csharp [C#]
@@ -2723,14 +2931,14 @@ auto result = node3d.scale_vec(easing, start_time, end_time, start_scale, end_sc
 
 **Parameters** (the fields of `Node3dVectorCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector3](/reference/sdk/models/v#Vector3)             |          | The ending vector value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The starting vector value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector3](/reference/sdk/models/v#Vector3)             |          | The ending vector value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector3](/reference/sdk/models/v#Vector3)             | yes      | The starting vector value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a per-axis scale command to the 3d node.
 
@@ -2742,6 +2950,10 @@ Sample the eased normalized progress (0..1) of the active scaleVec command on th
 
 ```ts [TypeScript]
 const result = await node3d.scaleVecEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.scaleVecEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2772,10 +2984,10 @@ auto result = node3d.scale_vec_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleVec command on the Node3d at a time.
 
@@ -2789,6 +3001,10 @@ Append an X-axis scale command to the 3d node.
 const result = await node3d.scaleX(time, scaleX);
 const result = await node3d.scaleX(startTime, endTime, startScaleX, endScaleX);
 const result = await node3d.scaleX(easing, startTime, endTime, startScaleX, endScaleX);
+```
+
+```ts [WebAssembly]
+const result = node3d.scaleX(options);
 ```
 
 ```csharp [C#]
@@ -2827,14 +3043,14 @@ auto result = node3d.scale_x(easing, start_time, end_time, start_scale_x, end_sc
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an X-axis scale command to the 3d node.
 
@@ -2846,6 +3062,10 @@ Sample the eased normalized progress (0..1) of the active scaleX command on the 
 
 ```ts [TypeScript]
 const result = await node3d.scaleXEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.scaleXEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2876,10 +3096,10 @@ auto result = node3d.scale_x_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleX command on the Node3d at a time.
 
@@ -2893,6 +3113,10 @@ Append a Y-axis scale command to the 3d node.
 const result = await node3d.scaleY(time, scaleY);
 const result = await node3d.scaleY(startTime, endTime, startScaleY, endScaleY);
 const result = await node3d.scaleY(easing, startTime, endTime, startScaleY, endScaleY);
+```
+
+```ts [WebAssembly]
+const result = node3d.scaleY(options);
 ```
 
 ```csharp [C#]
@@ -2931,14 +3155,14 @@ auto result = node3d.scale_y(easing, start_time, end_time, start_scale_y, end_sc
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Y-axis scale command to the 3d node.
 
@@ -2950,6 +3174,10 @@ Sample the eased normalized progress (0..1) of the active scaleY command on the 
 
 ```ts [TypeScript]
 const result = await node3d.scaleYEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.scaleYEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2980,10 +3208,10 @@ auto result = node3d.scale_y_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleY command on the Node3d at a time.
 
@@ -2997,6 +3225,10 @@ Append a Z-axis scale command to the 3d node.
 const result = await node3d.scaleZ(time, scaleZ);
 const result = await node3d.scaleZ(startTime, endTime, startScaleZ, endScaleZ);
 const result = await node3d.scaleZ(easing, startTime, endTime, startScaleZ, endScaleZ);
+```
+
+```ts [WebAssembly]
+const result = node3d.scaleZ(options);
 ```
 
 ```csharp [C#]
@@ -3035,14 +3267,14 @@ auto result = node3d.scale_z(easing, start_time, end_time, start_scale_z, end_sc
 
 **Parameters** (the fields of `Node3dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Z-axis scale command to the 3d node.
 
@@ -3054,6 +3286,10 @@ Sample the eased normalized progress (0..1) of the active scaleZ command on the 
 
 ```ts [TypeScript]
 const result = await node3d.scaleZEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.scaleZEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -3084,10 +3320,10 @@ auto result = node3d.scale_z_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleZ command on the Node3d at a time.
 
@@ -3100,6 +3336,10 @@ Set the 3d node's display name.
 ```ts [TypeScript]
 const result = await node3d.setName();
 const result = await node3d.setName(name);
+```
+
+```ts [WebAssembly]
+const result = node3d.setName(options);
 ```
 
 ```csharp [C#]
@@ -3134,10 +3374,10 @@ auto result = node3d.set_name(name);
 
 **Parameters** (the fields of `Node3dNameOptions`)
 
-| Name                                                               | Type                                                   | Required | Description              |
-| ------------------------------------------------------------------ | ------------------------------------------------------ | -------- | ------------------------ |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)     | `string`                                               |          | The new display name.    |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update. |
+| Name                                                                            | Type                                                   | Required | Description              |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------ |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)     | `string`                                               |          | The new display name.    |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Set the 3d node's display name.
 
@@ -3151,6 +3391,10 @@ Start a loop command group on the 3d node.
 const result = await node3d.startLoopGroup();
 const result = await node3d.startLoopGroup(count);
 const result = await node3d.startLoopGroup(count, options);
+```
+
+```ts [WebAssembly]
+const result = node3d.startLoopGroup(options);
 ```
 
 ```csharp [C#]
@@ -3189,11 +3433,11 @@ auto result = node3d.start_loop_group(count, options);
 
 **Parameters** (the fields of `Node3dLoopOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                          |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------ |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                         | `number`                                               |          | The number of iterations.            |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.             |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The loop start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                          |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------ |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)                         | `number`                                               |          | The number of iterations.            |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.             |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The loop start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Start a loop command group on the 3d node.
 
@@ -3207,6 +3451,10 @@ Start a trigger command group on the 3d node.
 const result = await node3d.startTriggerGroup();
 const result = await node3d.startTriggerGroup(endTime);
 const result = await node3d.startTriggerGroup(endTime, options);
+```
+
+```ts [WebAssembly]
+const result = node3d.startTriggerGroup(options);
 ```
 
 ```csharp [C#]
@@ -3245,13 +3493,13 @@ auto result = node3d.start_trigger_group(end_time, options);
 
 **Parameters** (the fields of `Node3dTriggerOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The trigger end time in milliseconds.   |
-| `group` (TypeScript, Java, Python, Rust, C++) · `Group` (C#, Go)                         | `integer`                                              |          | The trigger group index.                |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string`                                               |          | The trigger name.                       |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The trigger start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The trigger end time in milliseconds.   |
+| `group` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group` (C#, Go)                         | `integer`                                              |          | The trigger group index.                |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string`                                               |          | The trigger name.                       |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The trigger start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Start a trigger command group on the 3d node.
 
@@ -3263,6 +3511,10 @@ Sample the 3d node's transform and object state at a time.
 
 ```ts [TypeScript]
 const result = await node3d.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -3293,10 +3545,10 @@ auto result = node3d.state_at(time);
 
 **Parameters** (the fields of `Object3dStateOptions`)
 
-| Name                                                           | Type                                     | Required | Description                      |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
-| `node` (TypeScript, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node3d](/reference/sdk/models/n#Node3d) | yes      | The node to sample.              |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
+| Name                                                                        | Type                                     | Required | Description                      |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
+| `node` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node3d](/reference/sdk/models/n#Node3d) | yes      | The node to sample.              |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
 
 **Returns** [Node3dState](/reference/sdk/models/n#Node3dState): Sample the 3d node's transform and object state at a time.
 
@@ -3308,6 +3560,10 @@ Sample the 3d node's world dimensions at a time.
 
 ```ts [TypeScript]
 const result = await node3d.worldDimensionsAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.worldDimensionsAt(options);
 ```
 
 ```csharp [C#]
@@ -3338,10 +3594,10 @@ auto result = node3d.world_dimensions_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's world dimensions at a time.
 
@@ -3353,6 +3609,10 @@ Sample the 3d node's world opacity at a time.
 
 ```ts [TypeScript]
 const result = await node3d.worldOpacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.worldOpacityAt(options);
 ```
 
 ```csharp [C#]
@@ -3383,10 +3643,10 @@ auto result = node3d.world_opacity_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3d node's world opacity at a time.
 
@@ -3398,6 +3658,10 @@ Sample the 3d node's world position at a time.
 
 ```ts [TypeScript]
 const result = await node3d.worldPositionAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.worldPositionAt(options);
 ```
 
 ```csharp [C#]
@@ -3428,10 +3692,10 @@ auto result = node3d.world_position_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's world position at a time.
 
@@ -3443,6 +3707,10 @@ Sample the 3d node's world rotation at a time.
 
 ```ts [TypeScript]
 const result = await node3d.worldRotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.worldRotationAt(options);
 ```
 
 ```csharp [C#]
@@ -3473,10 +3741,10 @@ auto result = node3d.world_rotation_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's world rotation at a time.
 
@@ -3488,6 +3756,10 @@ Sample the 3d node's world scale at a time.
 
 ```ts [TypeScript]
 const result = await node3d.worldScaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.worldScaleAt(options);
 ```
 
 ```csharp [C#]
@@ -3518,10 +3790,10 @@ auto result = node3d.world_scale_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d node's world scale at a time.
 
@@ -3533,6 +3805,10 @@ Sample the 3d node's world depth at a time.
 
 ```ts [TypeScript]
 const result = await node3d.worldZDepthAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.worldZDepthAt(options);
 ```
 
 ```csharp [C#]
@@ -3563,10 +3839,10 @@ auto result = node3d.world_z_depth_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3d node's world depth at a time.
 
@@ -3578,6 +3854,10 @@ Sample the 3d node's local depth at a time.
 
 ```ts [TypeScript]
 const result = await node3d.zDepthAt(time);
+```
+
+```ts [WebAssembly]
+const result = node3d.zDepthAt(options);
 ```
 
 ```csharp [C#]
@@ -3608,9 +3888,9 @@ auto result = node3d.z_depth_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3d node's local depth at a time.

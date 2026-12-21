@@ -30,6 +30,10 @@ const result = await Text.createStyle(size, color, font);
 const result = await Text.createStyle(size, color, font, options);
 ```
 
+```ts [WebAssembly]
+const result = Text.createStyle(options);
+```
+
 ```csharp [C#]
 var result = Text.CreateStyle();
 var result = Text.CreateStyle(size);
@@ -85,6 +89,10 @@ const result = await Text.layout(text, atlas);
 const result = await Text.layout(text, atlas, options);
 ```
 
+```ts [WebAssembly]
+const result = Text.layout(options);
+```
+
 ```csharp [C#]
 var result = Text.Layout(text, atlas);
 var result = Text.Layout(text, atlas, options);
@@ -117,11 +125,11 @@ auto result = Text::layout(text, atlas, options);
 
 **Parameters** (the fields of `TextLayoutOptions`)
 
-| Name                                                                                                 | Type                                               | Required | Description         |
-| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | ------------------- |
-| `atlas` (TypeScript, Java, Python, Rust, C++) · `Atlas` (C#, Go)                                     | [GlyphAtlas](/reference/sdk/models/g#GlyphAtlas)   | yes      | The glyph atlas.    |
-| `layoutOptions` (TypeScript, Java, Python) · `LayoutOptions` (C#, Go) · `layout_options` (Rust, C++) | [TextOptions](/reference/sdk/models/t#TextOptions) |          | The layout options. |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)                                       | `string`                                           | yes      | The text.           |
+| Name                                                                                                              | Type                                               | Required | Description         |
+| ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | ------------------- |
+| `atlas` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Atlas` (C#, Go)                                     | [GlyphAtlas](/reference/sdk/models/g#GlyphAtlas)   | yes      | The glyph atlas.    |
+| `layoutOptions` (TypeScript, WebAssembly, Java, Python) · `LayoutOptions` (C#, Go) · `layout_options` (Rust, C++) | [TextOptions](/reference/sdk/models/t#TextOptions) |          | The layout options. |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)                                       | `string`                                           | yes      | The text.           |
 
 **Returns** [TextLayoutResult](/reference/sdk/models/t#TextLayoutResult): The laid-out glyphs
 
@@ -134,6 +142,10 @@ Lay out a text and return its measured data (size, lines, baseline and every cha
 ```ts [TypeScript]
 const result = await Text.measure(text);
 const result = await Text.measure(text, style);
+```
+
+```ts [WebAssembly]
+const result = Text.measure(options);
 ```
 
 ```csharp [C#]
@@ -168,10 +180,10 @@ auto result = Text::measure(text, style);
 
 **Parameters** (the fields of `TextMeasureOptions`)
 
-| Name                                                             | Type                                           | Required | Description |
-| ---------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------- |
-| `style` (TypeScript, Java, Python, Rust, C++) · `Style` (C#, Go) | [TextStyle](/reference/sdk/models/t#TextStyle) |          | The style.  |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)   | `string`                                       | yes      | The text.   |
+| Name                                                                          | Type                                           | Required | Description |
+| ----------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------- |
+| `style` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Style` (C#, Go) | [TextStyle](/reference/sdk/models/t#TextStyle) |          | The style.  |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)   | `string`                                       | yes      | The text.   |
 
 **Returns** [TextMetrics](/reference/sdk/models/t#TextMetrics): The measured layout
 
@@ -184,6 +196,10 @@ Create a 3D text node ready to add to a scene from laid-out glyphs.
 ```ts [TypeScript]
 const result = await Text.plane(text, atlas);
 const result = await Text.plane(text, atlas, options);
+```
+
+```ts [WebAssembly]
+const result = Text.plane(options);
 ```
 
 ```csharp [C#]
@@ -218,11 +234,11 @@ auto result = Text::plane(text, atlas, options);
 
 **Parameters** (the fields of `TextLayoutOptions`)
 
-| Name                                                                                                 | Type                                               | Required | Description         |
-| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | ------------------- |
-| `atlas` (TypeScript, Java, Python, Rust, C++) · `Atlas` (C#, Go)                                     | [GlyphAtlas](/reference/sdk/models/g#GlyphAtlas)   | yes      | The glyph atlas.    |
-| `layoutOptions` (TypeScript, Java, Python) · `LayoutOptions` (C#, Go) · `layout_options` (Rust, C++) | [TextOptions](/reference/sdk/models/t#TextOptions) |          | The layout options. |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)                                       | `string`                                           | yes      | The text.           |
+| Name                                                                                                              | Type                                               | Required | Description         |
+| ----------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | ------------------- |
+| `atlas` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Atlas` (C#, Go)                                     | [GlyphAtlas](/reference/sdk/models/g#GlyphAtlas)   | yes      | The glyph atlas.    |
+| `layoutOptions` (TypeScript, WebAssembly, Java, Python) · `LayoutOptions` (C#, Go) · `layout_options` (Rust, C++) | [TextOptions](/reference/sdk/models/t#TextOptions) |          | The layout options. |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)                                       | `string`                                           | yes      | The text.           |
 
 **Returns** [Node3d](/reference/sdk/models/n#Node3d): A text node ready for a scene
 
@@ -235,6 +251,10 @@ Render a whole text into one image with a font, style and image effects.
 ```ts [TypeScript]
 const result = await Text.render(text, output);
 const result = await Text.render(text, output, style);
+```
+
+```ts [WebAssembly]
+const result = Text.render(options);
 ```
 
 ```csharp [C#]
@@ -269,11 +289,11 @@ auto result = Text::render(text, output, style);
 
 **Parameters** (the fields of `TextRenderOptions`)
 
-| Name                                                               | Type                                           | Required | Description                                               |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | --------------------------------------------------------- |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go) | `string`                                       | yes      | The output image path (its extension selects the format). |
-| `style` (TypeScript, Java, Python, Rust, C++) · `Style` (C#, Go)   | [TextStyle](/reference/sdk/models/t#TextStyle) |          | The style.                                                |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)     | `string`                                       | yes      | The text.                                                 |
+| Name                                                                            | Type                                           | Required | Description                                               |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | --------------------------------------------------------- |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string`                                       | yes      | The output image path (its extension selects the format). |
+| `style` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Style` (C#, Go)   | [TextStyle](/reference/sdk/models/t#TextStyle) |          | The style.                                                |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)     | `string`                                       | yes      | The text.                                                 |
 
 **Returns** [TextImage](/reference/sdk/models/t#TextImage): The rendered image and its layout
 
@@ -288,6 +308,10 @@ const result = await Text.renderUnits(text, directory);
 const result = await Text.renderUnits(text, directory, unit);
 const result = await Text.renderUnits(text, directory, unit, style);
 const result = await Text.renderUnits(text, directory, unit, style, options);
+```
+
+```ts [WebAssembly]
+const result = Text.renderUnits(options);
 ```
 
 ```csharp [C#]
@@ -330,14 +354,14 @@ auto result = Text::render_units(text, directory, unit, style, options);
 
 **Parameters** (the fields of `TextUnitsOptions`)
 
-| Name                                                                     | Type                                           | Required | Description                                                                    |
-| ------------------------------------------------------------------------ | ---------------------------------------------- | -------- | ------------------------------------------------------------------------------ |
-| `cache` (TypeScript, Java, Python, Rust, C++) · `Cache` (C#, Go)         | `boolean`                                      |          | Reuse an existing image with the same content hash instead of re-rendering it. |
-| `cleanup` (TypeScript, Java, Python, Rust, C++) · `Cleanup` (C#, Go)     | `boolean`                                      |          | Delete images in `directory` with `prefix` that this text no longer uses.      |
-| `directory` (TypeScript, Java, Python, Rust, C++) · `Directory` (C#, Go) | `string`                                       | yes      | The output folder for the unit images.                                         |
-| `prefix` (TypeScript, Java, Python, Rust, C++) · `Prefix` (C#, Go)       | `string`                                       |          | The file name prefix of the unit images.                                       |
-| `style` (TypeScript, Java, Python, Rust, C++) · `Style` (C#, Go)         | [TextStyle](/reference/sdk/models/t#TextStyle) |          | The style.                                                                     |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)           | `string`                                       | yes      | The text.                                                                      |
-| `unit` (TypeScript, Java, Python, Rust, C++) · `Unit` (C#, Go)           | [TextUnit](/reference/sdk/models/t#TextUnit)   |          | How the text is split.                                                         |
+| Name                                                                                  | Type                                           | Required | Description                                                                    |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ------------------------------------------------------------------------------ |
+| `cache` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Cache` (C#, Go)         | `boolean`                                      |          | Reuse an existing image with the same content hash instead of re-rendering it. |
+| `cleanup` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Cleanup` (C#, Go)     | `boolean`                                      |          | Delete images in `directory` with `prefix` that this text no longer uses.      |
+| `directory` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Directory` (C#, Go) | `string`                                       | yes      | The output folder for the unit images.                                         |
+| `prefix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Prefix` (C#, Go)       | `string`                                       |          | The file name prefix of the unit images.                                       |
+| `style` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Style` (C#, Go)         | [TextStyle](/reference/sdk/models/t#TextStyle) |          | The style.                                                                     |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)           | `string`                                       | yes      | The text.                                                                      |
+| `unit` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Unit` (C#, Go)           | [TextUnit](/reference/sdk/models/t#TextUnit)   |          | How the text is split.                                                         |
 
 **Returns** [TextUnitsResult](/reference/sdk/models/t#TextUnitsResult): The rendered units and the layout

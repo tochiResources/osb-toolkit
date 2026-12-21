@@ -25,6 +25,10 @@ Set the sample's static configuration (export flag and in/out points; a sample p
 const result = await sample.configure();
 ```
 
+```ts [WebAssembly]
+const result = sample.configure();
+```
+
 ```csharp [C#]
 var result = sample.Configure();
 ```
@@ -53,12 +57,12 @@ auto result = sample.configure();
 
 **Parameters**
 
-| Name                                                                                           | Type                                                         | Required | Description                                                                                                                                                                                                                                    |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `activeSpans` (TypeScript, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++) | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[] \| `null` |          | The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans. |
-| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go)                           | `boolean` \| `null`                                          |          | Whether the sample is excluded from output.                                                                                                                                                                                                    |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `integer`                                                    | yes      | The layer handle.                                                                                                                                                                                                                              |
-| `sample` (TypeScript, Java, Python, Rust, C++) · `Sample` (C#, Go)                             | `integer`                                                    | yes      | The sample handle.                                                                                                                                                                                                                             |
+| Name                                                                                                        | Type                                                         | Required | Description                                                                                                                                                                                                                                    |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeSpans` (TypeScript, WebAssembly, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++) | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[] \| `null` |          | The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans. |
+| `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go)                           | `boolean` \| `null`                                          |          | Whether the sample is excluded from output.                                                                                                                                                                                                    |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `integer`                                                    | yes      | The layer handle.                                                                                                                                                                                                                              |
+| `sample` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sample` (C#, Go)                             | `integer`                                                    | yes      | The sample handle.                                                                                                                                                                                                                             |
 
 **Returns** [SampleInfo](/reference/sdk/models/s#SampleInfo): The configured sample information
 
@@ -72,6 +76,10 @@ Create a sound sample on a target layer and return its handle.
 const result = await sample.create(path, time);
 const result = await sample.create(path, time, volume);
 const result = await sample.create(path, time, volume, layer);
+```
+
+```ts [WebAssembly]
+const result = sample.create(options);
 ```
 
 ```csharp [C#]
@@ -110,13 +118,13 @@ auto result = sample.create(path, time, volume, layer);
 
 **Parameters** (the fields of `CreateSampleOptions`)
 
-| Name                                                                                           | Type                | Required | Description                                              |
-| ---------------------------------------------------------------------------------------------- | ------------------- | -------- | -------------------------------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `string` \| `null`  |          | The target layer name.                                   |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null` |          | The target group handle (takes precedence over `layer`). |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`            | yes      | The sample path (relative to the mapset).                |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)                                 | `number`            | yes      | The sample time in milliseconds.                         |
-| `volume` (TypeScript, Java, Python, Rust, C++) · `Volume` (C#, Go)                             | `number` \| `null`  |          | The sample volume (`0..=100`).                           |
+| Name                                                                                                        | Type                | Required | Description                                              |
+| ----------------------------------------------------------------------------------------------------------- | ------------------- | -------- | -------------------------------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `string` \| `null`  |          | The target layer name.                                   |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null` |          | The target group handle (takes precedence over `layer`). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`            | yes      | The sample path (relative to the mapset).                |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                 | `number`            | yes      | The sample time in milliseconds.                         |
+| `volume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Volume` (C#, Go)                             | `number` \| `null`  |          | The sample volume (`0..=100`).                           |
 
 **Returns** [SampleHandle](/reference/sdk/models/s#SampleHandle): The created sample handle
 
@@ -128,6 +136,10 @@ Return a sample's path, time, volume and exclusion state.
 
 ```ts [TypeScript]
 const result = await sample.info();
+```
+
+```ts [WebAssembly]
+const result = sample.info();
 ```
 
 ```csharp [C#]
@@ -158,10 +170,10 @@ auto result = sample.info();
 
 **Parameters**
 
-| Name                                                               | Type      | Required | Description        |
-| ------------------------------------------------------------------ | --------- | -------- | ------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
-| `sample` (TypeScript, Java, Python, Rust, C++) · `Sample` (C#, Go) | `integer` | yes      | The sample handle. |
+| Name                                                                            | Type      | Required | Description        |
+| ------------------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
+| `sample` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sample` (C#, Go) | `integer` | yes      | The sample handle. |
 
 **Returns** [SampleInfo](/reference/sdk/models/s#SampleInfo): The sample's state and identity
 
@@ -173,6 +185,10 @@ Set whether a sample is excluded from storyboard output.
 
 ```ts [TypeScript]
 const result = await sample.setExclude(exclude);
+```
+
+```ts [WebAssembly]
+const result = sample.setExclude(options);
 ```
 
 ```csharp [C#]
@@ -203,11 +219,11 @@ auto result = sample.set_exclude(exclude);
 
 **Parameters** (the fields of `SampleExcludeOptions`)
 
-| Name                                                                 | Type      | Required | Description                                 |
-| -------------------------------------------------------------------- | --------- | -------- | ------------------------------------------- |
-| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go) | `boolean` | yes      | Whether the sample is excluded from output. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)     | `integer` | yes      | The layer handle.                           |
-| `sample` (TypeScript, Java, Python, Rust, C++) · `Sample` (C#, Go)   | `integer` | yes      | The sample handle.                          |
+| Name                                                                              | Type      | Required | Description                                 |
+| --------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------------- |
+| `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go) | `boolean` | yes      | Whether the sample is excluded from output. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)     | `integer` | yes      | The layer handle.                           |
+| `sample` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sample` (C#, Go)   | `integer` | yes      | The sample handle.                          |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The sample excluded flag was updated
 
@@ -220,6 +236,10 @@ Write a sample as its .osb line with optional export settings.
 ```ts [TypeScript]
 const result = await sample.writeOsb();
 const result = await sample.writeOsb(exportSettings);
+```
+
+```ts [WebAssembly]
+const result = sample.writeOsb(options);
 ```
 
 ```csharp [C#]
@@ -254,10 +274,10 @@ auto result = sample.write_osb(export_settings);
 
 **Parameters** (the fields of `SampleWriteOsbOptions`)
 
-| Name                                                                                                    | Type                                                               | Required | Description                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------- |
-| `exportSettings` (TypeScript, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                        | `integer`                                                          | yes      | The layer handle.                |
-| `sample` (TypeScript, Java, Python, Rust, C++) · `Sample` (C#, Go)                                      | `integer`                                                          | yes      | The sample handle.               |
+| Name                                                                                                                 | Type                                                               | Required | Description                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------- |
+| `exportSettings` (TypeScript, WebAssembly, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                        | `integer`                                                          | yes      | The layer handle.                |
+| `sample` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sample` (C#, Go)                                      | `integer`                                                          | yes      | The sample handle.               |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The sample's `.osb` line

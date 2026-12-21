@@ -29,6 +29,10 @@ Return the 3d animation's active frame index at a time.
 const result = await animation3d.animationFrameAt(time);
 ```
 
+```ts [WebAssembly]
+const result = animation3d.animationFrameAt(options);
+```
+
 ```csharp [C#]
 var result = animation3d.AnimationFrameAt(time);
 ```
@@ -57,10 +61,10 @@ auto result = animation3d.animation_frame_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [IntResult](/reference/sdk/models/i#IntResult): Return the 3d animation's active frame index at a time.
 
@@ -72,6 +76,10 @@ Return the 3d animation's active frame texture path at a time.
 
 ```ts [TypeScript]
 const result = await animation3d.animationFrameTexturePathAt(time);
+```
+
+```ts [WebAssembly]
+const result = animation3d.animationFrameTexturePathAt(options);
 ```
 
 ```csharp [C#]
@@ -102,10 +110,10 @@ auto result = animation3d.animation_frame_texture_path_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [OptionalStringResult](/reference/sdk/models/o#OptionalStringResult): Return the 3d animation's active frame texture path at a time.
 
@@ -117,6 +125,10 @@ Set the 3d animation sprite's static configuration (name, layer, export flags, t
 
 ```ts [TypeScript]
 const result = await animation3d.configure();
+```
+
+```ts [WebAssembly]
+const result = animation3d.configure();
 ```
 
 ```csharp [C#]
@@ -157,6 +169,10 @@ Return the effective end time of the 3d animation sprite.
 const result = await animation3d.endTime();
 ```
 
+```ts [WebAssembly]
+const result = animation3d.endTime();
+```
+
 ```csharp [C#]
 var result = animation3d.EndTime();
 ```
@@ -185,9 +201,9 @@ auto result = animation3d.end_time();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description          |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
+| Name                                                                            | Type                                         | Required | Description          |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return the effective end time of the 3d animation sprite.
 
@@ -199,6 +215,10 @@ Return the 3d animation frame active at a time.
 
 ```ts [TypeScript]
 const result = await animation3d.frameAt(time);
+```
+
+```ts [WebAssembly]
+const result = animation3d.frameAt(options);
 ```
 
 ```csharp [C#]
@@ -229,10 +249,10 @@ auto result = animation3d.frame_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [IntResult](/reference/sdk/models/i#IntResult): Return the 3d animation frame active at a time.
 
@@ -244,6 +264,10 @@ Return the 3d animation sprite's identity, animation and frame information.
 
 ```ts [TypeScript]
 const result = await animation3d.info();
+```
+
+```ts [WebAssembly]
+const result = animation3d.info();
 ```
 
 ```csharp [C#]
@@ -274,9 +298,9 @@ auto result = animation3d.info();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description          |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
+| Name                                                                            | Type                                         | Required | Description          |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
 
 **Returns** [Animation3dInfo](/reference/sdk/models/a#Animation3dInfo): Return the 3d animation sprite's identity, animation and frame information.
 
@@ -288,6 +312,10 @@ Return one 3d animation loop duration in milliseconds.
 
 ```ts [TypeScript]
 const result = await animation3d.loopDuration();
+```
+
+```ts [WebAssembly]
+const result = animation3d.loopDuration();
 ```
 
 ```csharp [C#]
@@ -318,9 +346,9 @@ auto result = animation3d.loop_duration();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description          |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
+| Name                                                                            | Type                                         | Required | Description          |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Return one 3d animation loop duration in milliseconds.
 
@@ -332,6 +360,10 @@ Sample the 3d animation sprite's state at a time.
 
 ```ts [TypeScript]
 const result = await animation3d.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = animation3d.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -362,10 +394,10 @@ auto result = animation3d.state_at(time);
 
 **Parameters** (the fields of `Object3dStateOptions`)
 
-| Name                                                           | Type                                     | Required | Description                      |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
-| `node` (TypeScript, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node3d](/reference/sdk/models/n#Node3d) | yes      | The node to sample.              |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
+| Name                                                                        | Type                                     | Required | Description                      |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
+| `node` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node3d](/reference/sdk/models/n#Node3d) | yes      | The node to sample.              |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
 
 **Returns** [Animation3dState](/reference/sdk/models/a#Animation3dState): Sample the 3d animation sprite's state at a time.
 
@@ -377,6 +409,10 @@ Return the 3d animation frame texture path active at a time.
 
 ```ts [TypeScript]
 const result = await animation3d.texturePathAt(time);
+```
+
+```ts [WebAssembly]
+const result = animation3d.texturePathAt(options);
 ```
 
 ```csharp [C#]
@@ -407,9 +443,9 @@ auto result = animation3d.texture_path_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): Return the 3d animation frame texture path active at a time.

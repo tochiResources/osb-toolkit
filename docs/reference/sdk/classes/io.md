@@ -110,6 +110,10 @@ Return the absolute, normalized form of a path. On the native file system the pa
 const result = await IO.absolute(path);
 ```
 
+```ts [WebAssembly]
+const result = IO.absolute(options);
+```
+
 ```csharp [C#]
 var result = IO.Absolute(path);
 ```
@@ -138,9 +142,9 @@ auto result = IO::absolute(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The absolute path
 
@@ -152,6 +156,10 @@ Return the absolute, normalized form of a path. On the native file system the pa
 
 ```ts [TypeScript]
 const result = await IO.absoluteSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.absoluteSync(options);
 ```
 
 ```csharp [C#]
@@ -182,9 +190,9 @@ auto result = IO::absolute_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The absolute path
 
@@ -196,6 +204,10 @@ Append bytes to a file, creating it when missing.
 
 ```ts [TypeScript]
 const result = await IO.append(path, content);
+```
+
+```ts [WebAssembly]
+const result = IO.append(options);
 ```
 
 ```csharp [C#]
@@ -226,10 +238,10 @@ auto result = IO::append(path, content);
 
 **Parameters** (the fields of `IoWriteOptions`)
 
-| Name                                                                 | Type        | Required | Description                |
-| -------------------------------------------------------------------- | ----------- | -------- | -------------------------- |
-| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to write.        |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`    | yes      | The destination file path. |
+| Name                                                                              | Type        | Required | Description                |
+| --------------------------------------------------------------------------------- | ----------- | -------- | -------------------------- |
+| `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to write.        |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`    | yes      | The destination file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The bytes were appended
 
@@ -241,6 +253,10 @@ Append a binary payload to a file, creating it when missing.
 
 ```ts [TypeScript]
 const result = await IO.appendBlob(path, blob);
+```
+
+```ts [WebAssembly]
+const result = IO.appendBlob(options);
 ```
 
 ```csharp [C#]
@@ -271,10 +287,10 @@ auto result = IO::append_blob(path, blob);
 
 **Parameters** (the fields of `IoWriteBlobOptions`)
 
-| Name                                                           | Type                                     | Required | Description                |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------- |
-| `blob` (TypeScript, Java, Python, Rust, C++) · `Blob` (C#, Go) | [IoBlob](/reference/sdk/models/i#IoBlob) | yes      | The blob to write.         |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string`                                 | yes      | The destination file path. |
+| Name                                                                        | Type                                     | Required | Description                |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------- |
+| `blob` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Blob` (C#, Go) | [IoBlob](/reference/sdk/models/i#IoBlob) | yes      | The blob to write.         |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string`                                 | yes      | The destination file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The blob was appended
 
@@ -286,6 +302,10 @@ Append a binary payload to a file, creating it when missing. Synchronous variant
 
 ```ts [TypeScript]
 const result = await IO.appendBlobSync(path, blob);
+```
+
+```ts [WebAssembly]
+const result = IO.appendBlobSync(options);
 ```
 
 ```csharp [C#]
@@ -316,10 +336,10 @@ auto result = IO::append_blob_sync(path, blob);
 
 **Parameters** (the fields of `IoWriteBlobOptions`)
 
-| Name                                                           | Type                                     | Required | Description                |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------- |
-| `blob` (TypeScript, Java, Python, Rust, C++) · `Blob` (C#, Go) | [IoBlob](/reference/sdk/models/i#IoBlob) | yes      | The blob to write.         |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string`                                 | yes      | The destination file path. |
+| Name                                                                        | Type                                     | Required | Description                |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------- |
+| `blob` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Blob` (C#, Go) | [IoBlob](/reference/sdk/models/i#IoBlob) | yes      | The blob to write.         |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string`                                 | yes      | The destination file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The blob was appended
 
@@ -331,6 +351,10 @@ Append a byte buffer to a file, creating it when missing.
 
 ```ts [TypeScript]
 const result = await IO.appendBuffer(path, buffer);
+```
+
+```ts [WebAssembly]
+const result = IO.appendBuffer(options);
 ```
 
 ```csharp [C#]
@@ -361,10 +385,10 @@ auto result = IO::append_buffer(path, buffer);
 
 **Parameters** (the fields of `IoWriteBufferOptions`)
 
-| Name                                                               | Type                                         | Required | Description                |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------- |
-| `buffer` (TypeScript, Java, Python, Rust, C++) · `Buffer` (C#, Go) | [IoBuffer](/reference/sdk/models/i#IoBuffer) | yes      | The buffer to write.       |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                     | yes      | The destination file path. |
+| Name                                                                            | Type                                         | Required | Description                |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------- |
+| `buffer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Buffer` (C#, Go) | [IoBuffer](/reference/sdk/models/i#IoBuffer) | yes      | The buffer to write.       |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                     | yes      | The destination file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The buffer was appended
 
@@ -376,6 +400,10 @@ Append a byte buffer to a file, creating it when missing. Synchronous variant of
 
 ```ts [TypeScript]
 const result = await IO.appendBufferSync(path, buffer);
+```
+
+```ts [WebAssembly]
+const result = IO.appendBufferSync(options);
 ```
 
 ```csharp [C#]
@@ -406,10 +434,10 @@ auto result = IO::append_buffer_sync(path, buffer);
 
 **Parameters** (the fields of `IoWriteBufferOptions`)
 
-| Name                                                               | Type                                         | Required | Description                |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------- |
-| `buffer` (TypeScript, Java, Python, Rust, C++) · `Buffer` (C#, Go) | [IoBuffer](/reference/sdk/models/i#IoBuffer) | yes      | The buffer to write.       |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                     | yes      | The destination file path. |
+| Name                                                                            | Type                                         | Required | Description                |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------- |
+| `buffer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Buffer` (C#, Go) | [IoBuffer](/reference/sdk/models/i#IoBuffer) | yes      | The buffer to write.       |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                     | yes      | The destination file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The buffer was appended
 
@@ -421,6 +449,10 @@ Append UTF-8 text to a file, creating it when missing.
 
 ```ts [TypeScript]
 const result = await IO.appendString(path, content);
+```
+
+```ts [WebAssembly]
+const result = IO.appendString(options);
 ```
 
 ```csharp [C#]
@@ -451,10 +483,10 @@ auto result = IO::append_string(path, content);
 
 **Parameters** (the fields of `IoWriteTextOptions`)
 
-| Name                                                                 | Type     | Required | Description                |
-| -------------------------------------------------------------------- | -------- | -------- | -------------------------- |
-| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `string` | yes      | The UTF-8 text to write.   |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` | yes      | The destination file path. |
+| Name                                                                              | Type     | Required | Description                |
+| --------------------------------------------------------------------------------- | -------- | -------- | -------------------------- |
+| `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `string` | yes      | The UTF-8 text to write.   |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` | yes      | The destination file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The text was appended
 
@@ -466,6 +498,10 @@ Append UTF-8 text to a file, creating it when missing. Synchronous variant of `I
 
 ```ts [TypeScript]
 const result = await IO.appendStringSync(path, content);
+```
+
+```ts [WebAssembly]
+const result = IO.appendStringSync(options);
 ```
 
 ```csharp [C#]
@@ -496,10 +532,10 @@ auto result = IO::append_string_sync(path, content);
 
 **Parameters** (the fields of `IoWriteTextOptions`)
 
-| Name                                                                 | Type     | Required | Description                |
-| -------------------------------------------------------------------- | -------- | -------- | -------------------------- |
-| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `string` | yes      | The UTF-8 text to write.   |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` | yes      | The destination file path. |
+| Name                                                                              | Type     | Required | Description                |
+| --------------------------------------------------------------------------------- | -------- | -------- | -------------------------- |
+| `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `string` | yes      | The UTF-8 text to write.   |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` | yes      | The destination file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The text was appended
 
@@ -511,6 +547,10 @@ Append bytes to a file, creating it when missing. Synchronous variant of `IO.app
 
 ```ts [TypeScript]
 const result = await IO.appendSync(path, content);
+```
+
+```ts [WebAssembly]
+const result = IO.appendSync(options);
 ```
 
 ```csharp [C#]
@@ -541,10 +581,10 @@ auto result = IO::append_sync(path, content);
 
 **Parameters** (the fields of `IoWriteOptions`)
 
-| Name                                                                 | Type        | Required | Description                |
-| -------------------------------------------------------------------- | ----------- | -------- | -------------------------- |
-| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to write.        |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`    | yes      | The destination file path. |
+| Name                                                                              | Type        | Required | Description                |
+| --------------------------------------------------------------------------------- | ----------- | -------- | -------------------------- |
+| `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to write.        |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`    | yes      | The destination file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The bytes were appended
 
@@ -556,6 +596,10 @@ Close and discard any open stream session without persisting a write stream's by
 
 ```ts [TypeScript]
 const result = await IO.cancelStream(id);
+```
+
+```ts [WebAssembly]
+const result = IO.cancelStream(options);
 ```
 
 ```csharp [C#]
@@ -586,9 +630,9 @@ auto result = IO::cancel_stream(id);
 
 **Parameters** (the fields of `IoStreamIdOptions`)
 
-| Name                                                       | Type     | Required | Description            |
-| ---------------------------------------------------------- | -------- | -------- | ---------------------- |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
+| Name                                                                    | Type     | Required | Description            |
+| ----------------------------------------------------------------------- | -------- | -------- | ---------------------- |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The stream session was discarded
 
@@ -600,6 +644,10 @@ Close and discard any open stream session without persisting a write stream's by
 
 ```ts [TypeScript]
 const result = await IO.cancelStreamSync(id);
+```
+
+```ts [WebAssembly]
+const result = IO.cancelStreamSync(options);
 ```
 
 ```csharp [C#]
@@ -630,9 +678,9 @@ auto result = IO::cancel_stream_sync(id);
 
 **Parameters** (the fields of `IoStreamIdOptions`)
 
-| Name                                                       | Type     | Required | Description            |
-| ---------------------------------------------------------- | -------- | -------- | ---------------------- |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
+| Name                                                                    | Type     | Required | Description            |
+| ----------------------------------------------------------------------- | -------- | -------- | ---------------------- |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The stream session was discarded
 
@@ -644,6 +692,10 @@ Close and release an open read stream session.
 
 ```ts [TypeScript]
 const result = await IO.closeReadStream(id);
+```
+
+```ts [WebAssembly]
+const result = IO.closeReadStream(options);
 ```
 
 ```csharp [C#]
@@ -674,9 +726,9 @@ auto result = IO::close_read_stream(id);
 
 **Parameters** (the fields of `IoStreamIdOptions`)
 
-| Name                                                       | Type     | Required | Description            |
-| ---------------------------------------------------------- | -------- | -------- | ---------------------- |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
+| Name                                                                    | Type     | Required | Description            |
+| ----------------------------------------------------------------------- | -------- | -------- | ---------------------- |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The read stream was closed
 
@@ -688,6 +740,10 @@ Close and release an open read stream session. Synchronous variant of `IO.closeR
 
 ```ts [TypeScript]
 const result = await IO.closeReadStreamSync(id);
+```
+
+```ts [WebAssembly]
+const result = IO.closeReadStreamSync(options);
 ```
 
 ```csharp [C#]
@@ -718,9 +774,9 @@ auto result = IO::close_read_stream_sync(id);
 
 **Parameters** (the fields of `IoStreamIdOptions`)
 
-| Name                                                       | Type     | Required | Description            |
-| ---------------------------------------------------------- | -------- | -------- | ---------------------- |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
+| Name                                                                    | Type     | Required | Description            |
+| ----------------------------------------------------------------------- | -------- | -------- | ---------------------- |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The read stream was closed
 
@@ -732,6 +788,10 @@ Close an open write stream, persisting its bytes and returning the write result.
 
 ```ts [TypeScript]
 const result = await IO.closeWriteStream(id);
+```
+
+```ts [WebAssembly]
+const result = IO.closeWriteStream(options);
 ```
 
 ```csharp [C#]
@@ -762,9 +822,9 @@ auto result = IO::close_write_stream(id);
 
 **Parameters** (the fields of `IoStreamIdOptions`)
 
-| Name                                                       | Type     | Required | Description            |
-| ---------------------------------------------------------- | -------- | -------- | ---------------------- |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
+| Name                                                                    | Type     | Required | Description            |
+| ----------------------------------------------------------------------- | -------- | -------- | ---------------------- |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
 
 **Returns** [IoWriteResult](/reference/sdk/models/i#IoWriteResult): The written bytes, resolved file path and persisted flag
 
@@ -776,6 +836,10 @@ Close an open write stream, persisting its bytes and returning the write result.
 
 ```ts [TypeScript]
 const result = await IO.closeWriteStreamSync(id);
+```
+
+```ts [WebAssembly]
+const result = IO.closeWriteStreamSync(options);
 ```
 
 ```csharp [C#]
@@ -806,9 +870,9 @@ auto result = IO::close_write_stream_sync(id);
 
 **Parameters** (the fields of `IoStreamIdOptions`)
 
-| Name                                                       | Type     | Required | Description            |
-| ---------------------------------------------------------- | -------- | -------- | ---------------------- |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
+| Name                                                                    | Type     | Required | Description            |
+| ----------------------------------------------------------------------- | -------- | -------- | ---------------------- |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The stream session id. |
 
 **Returns** [IoWriteResult](/reference/sdk/models/i#IoWriteResult): The written bytes, resolved file path and persisted flag
 
@@ -820,6 +884,10 @@ Copy a file from one path to another.
 
 ```ts [TypeScript]
 const result = await IO.copy(from, to);
+```
+
+```ts [WebAssembly]
+const result = IO.copy(options);
 ```
 
 ```csharp [C#]
@@ -850,10 +918,10 @@ auto result = IO::copy(from, to);
 
 **Parameters** (the fields of `IoTransferOptions`)
 
-| Name                                                           | Type     | Required | Description           |
-| -------------------------------------------------------------- | -------- | -------- | --------------------- |
-| `from` (TypeScript, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
-| `to` (TypeScript, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
+| Name                                                                        | Type     | Required | Description           |
+| --------------------------------------------------------------------------- | -------- | -------- | --------------------- |
+| `from` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
+| `to` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was copied
 
@@ -865,6 +933,10 @@ Copy a file from one path to another. Synchronous variant of `IO.copy`.
 
 ```ts [TypeScript]
 const result = await IO.copySync(from, to);
+```
+
+```ts [WebAssembly]
+const result = IO.copySync(options);
 ```
 
 ```csharp [C#]
@@ -895,10 +967,10 @@ auto result = IO::copy_sync(from, to);
 
 **Parameters** (the fields of `IoTransferOptions`)
 
-| Name                                                           | Type     | Required | Description           |
-| -------------------------------------------------------------- | -------- | -------- | --------------------- |
-| `from` (TypeScript, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
-| `to` (TypeScript, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
+| Name                                                                        | Type     | Required | Description           |
+| --------------------------------------------------------------------------- | -------- | -------- | --------------------- |
+| `from` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
+| `to` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was copied
 
@@ -910,6 +982,10 @@ Create a directory and any missing parents.
 
 ```ts [TypeScript]
 const result = await IO.createDirAll(path);
+```
+
+```ts [WebAssembly]
+const result = IO.createDirAll(options);
 ```
 
 ```csharp [C#]
@@ -940,9 +1016,9 @@ auto result = IO::create_dir_all(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was created
 
@@ -954,6 +1030,10 @@ Create a directory and any missing parents. Synchronous variant of `IO.createDir
 
 ```ts [TypeScript]
 const result = await IO.createDirAllSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.createDirAllSync(options);
 ```
 
 ```csharp [C#]
@@ -984,9 +1064,9 @@ auto result = IO::create_dir_all_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was created
 
@@ -999,6 +1079,10 @@ Create and return a unique temporary directory inside the temporary directory.
 ```ts [TypeScript]
 const result = await IO.createTempDir();
 const result = await IO.createTempDir(prefix);
+```
+
+```ts [WebAssembly]
+const result = IO.createTempDir(options);
 ```
 
 ```csharp [C#]
@@ -1033,9 +1117,9 @@ auto result = IO::create_temp_dir(prefix);
 
 **Parameters** (the fields of `IoCreateTempDirOptions`)
 
-| Name                                                               | Type               | Required | Description                                  |
-| ------------------------------------------------------------------ | ------------------ | -------- | -------------------------------------------- |
-| `prefix` (TypeScript, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The directory-name prefix (default `osbtk`). |
+| Name                                                                            | Type               | Required | Description                                  |
+| ------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------- |
+| `prefix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The directory-name prefix (default `osbtk`). |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The created temporary directory path
 
@@ -1048,6 +1132,10 @@ Create and return a unique temporary directory inside the temporary directory. S
 ```ts [TypeScript]
 const result = await IO.createTempDirSync();
 const result = await IO.createTempDirSync(prefix);
+```
+
+```ts [WebAssembly]
+const result = IO.createTempDirSync(options);
 ```
 
 ```csharp [C#]
@@ -1082,9 +1170,9 @@ auto result = IO::create_temp_dir_sync(prefix);
 
 **Parameters** (the fields of `IoCreateTempDirOptions`)
 
-| Name                                                               | Type               | Required | Description                                  |
-| ------------------------------------------------------------------ | ------------------ | -------- | -------------------------------------------- |
-| `prefix` (TypeScript, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The directory-name prefix (default `osbtk`). |
+| Name                                                                            | Type               | Required | Description                                  |
+| ------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------- |
+| `prefix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The directory-name prefix (default `osbtk`). |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The created temporary directory path
 
@@ -1096,6 +1184,10 @@ Detect the host environment the filesystem bridge is running in.
 
 ```ts [TypeScript]
 const result = await IO.environment();
+```
+
+```ts [WebAssembly]
+const result = IO.environment();
 ```
 
 ```csharp [C#]
@@ -1136,6 +1228,10 @@ Detect the host environment the filesystem bridge is running in. Synchronous var
 const result = await IO.environmentSync();
 ```
 
+```ts [WebAssembly]
+const result = IO.environmentSync();
+```
+
 ```csharp [C#]
 var result = IO.EnvironmentSync();
 ```
@@ -1174,6 +1270,10 @@ Whether a path exists.
 const result = await IO.exists(path);
 ```
 
+```ts [WebAssembly]
+const result = IO.exists(options);
+```
+
 ```csharp [C#]
 var result = IO.Exists(path);
 ```
@@ -1202,9 +1302,9 @@ auto result = IO::exists(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path exists
 
@@ -1216,6 +1316,10 @@ Whether a path exists. Synchronous variant of `IO.exists`.
 
 ```ts [TypeScript]
 const result = await IO.existsSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.existsSync(options);
 ```
 
 ```csharp [C#]
@@ -1246,9 +1350,9 @@ auto result = IO::exists_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path exists
 
@@ -1261,6 +1365,10 @@ Re-export .osb storyboard text using the requested writer settings.
 ```ts [TypeScript]
 const result = await IO.exportOsb(text);
 const result = await IO.exportOsb(text, options);
+```
+
+```ts [WebAssembly]
+const result = IO.exportOsb(options);
 ```
 
 ```csharp [C#]
@@ -1295,10 +1403,10 @@ auto result = IO::export_osb(text, options);
 
 **Parameters** (the fields of `ExportOsbOptions`)
 
-| Name                                                                                                    | Type                                                               | Required | Description                              |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | ---------------------------------------- |
-| `exportSettings` (TypeScript, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings.         |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)                                          | `string`                                                           | yes      | The `.osb` storyboard text to re-export. |
+| Name                                                                                                                 | Type                                                               | Required | Description                              |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | ---------------------------------------- |
+| `exportSettings` (TypeScript, WebAssembly, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings.         |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)                                          | `string`                                                           | yes      | The `.osb` storyboard text to re-export. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The exported `.osb` text
 
@@ -1310,6 +1418,10 @@ Serialize a beatmap model back to .osu text.
 
 ```ts [TypeScript]
 const result = await IO.exportOsu(beatmap);
+```
+
+```ts [WebAssembly]
+const result = IO.exportOsu(options);
 ```
 
 ```csharp [C#]
@@ -1340,9 +1452,9 @@ auto result = IO::export_osu(beatmap);
 
 **Parameters** (the fields of `ExportOsuOptions`)
 
-| Name                                                                 | Type                                       | Required | Description               |
-| -------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------- |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap to serialize. |
+| Name                                                                              | Type                                       | Required | Description               |
+| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------- |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap to serialize. |
 
 **Returns** [ExportOsuResult](/reference/sdk/models/e#ExportOsuResult): The serialized .osu text
 
@@ -1354,6 +1466,10 @@ Pack the listed files into an .osz archive and return its manifest.
 
 ```ts [TypeScript]
 const result = await IO.exportOsz(output, files);
+```
+
+```ts [WebAssembly]
+const result = IO.exportOsz(options);
 ```
 
 ```csharp [C#]
@@ -1384,10 +1500,10 @@ auto result = IO::export_osz(output, files);
 
 **Parameters** (the fields of `OszExportOptions`)
 
-| Name                                                               | Type       | Required | Description                                                 |
-| ------------------------------------------------------------------ | ---------- | -------- | ----------------------------------------------------------- |
-| `files` (TypeScript, Java, Python, Rust, C++) · `Files` (C#, Go)   | `string`[] | yes      | The files to pack (they are stored under their base names). |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go) | `string`   | yes      | The output `.osz` path.                                     |
+| Name                                                                            | Type       | Required | Description                                                 |
+| ------------------------------------------------------------------------------- | ---------- | -------- | ----------------------------------------------------------- |
+| `files` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Files` (C#, Go)   | `string`[] | yes      | The files to pack (they are stored under their base names). |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go) | `string`   | yes      | The output `.osz` path.                                     |
 
 **Returns** [OszManifest](/reference/sdk/models/o#OszManifest): The written archive manifest
 
@@ -1400,6 +1516,10 @@ Export a storyboard model to .osb text using the requested writer settings.
 ```ts [TypeScript]
 const result = await IO.exportStoryboard(storyboard);
 const result = await IO.exportStoryboard(storyboard, options);
+```
+
+```ts [WebAssembly]
+const result = IO.exportStoryboard(options);
 ```
 
 ```csharp [C#]
@@ -1434,10 +1554,10 @@ auto result = IO::export_storyboard(storyboard, options);
 
 **Parameters** (the fields of `ExportStoryboardOptions`)
 
-| Name                                                                                                    | Type                                                               | Required | Description                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------- |
-| `exportSettings` (TypeScript, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings. |
-| `storyboard` (TypeScript, Java, Python, Rust, C++) · `Storyboard` (C#, Go)                              | [Storyboard](/reference/sdk/models/s#Storyboard)                   | yes      | The storyboard model to export.  |
+| Name                                                                                                                 | Type                                                               | Required | Description                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------- |
+| `exportSettings` (TypeScript, WebAssembly, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings. |
+| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go)                              | [Storyboard](/reference/sdk/models/s#Storyboard)                   | yes      | The storyboard model to export.  |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The exported `.osb` text
 
@@ -1449,6 +1569,10 @@ Return the size of a file in bytes.
 
 ```ts [TypeScript]
 const result = await IO.fileSize(path);
+```
+
+```ts [WebAssembly]
+const result = IO.fileSize(options);
 ```
 
 ```csharp [C#]
@@ -1479,9 +1603,9 @@ auto result = IO::file_size(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The file size in bytes
 
@@ -1493,6 +1617,10 @@ Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.
 
 ```ts [TypeScript]
 const result = await IO.fileSizeSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.fileSizeSync(options);
 ```
 
 ```csharp [C#]
@@ -1523,9 +1651,9 @@ auto result = IO::file_size_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The file size in bytes
 
@@ -1537,6 +1665,10 @@ Read a .osb storyboard file and parse it into the typed storyboard model.
 
 ```ts [TypeScript]
 const result = await IO.importOsb(path);
+```
+
+```ts [WebAssembly]
+const result = IO.importOsb(options);
 ```
 
 ```csharp [C#]
@@ -1567,9 +1699,9 @@ auto result = IO::import_osb(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [Storyboard](/reference/sdk/models/s#Storyboard): The parsed storyboard
 
@@ -1581,6 +1713,10 @@ Read a .osu beatmap file and parse it into the typed beatmap model.
 
 ```ts [TypeScript]
 const result = await IO.importOsu(path);
+```
+
+```ts [WebAssembly]
+const result = IO.importOsu(options);
 ```
 
 ```csharp [C#]
@@ -1611,9 +1747,9 @@ auto result = IO::import_osu(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [Beatmap](/reference/sdk/models/b#Beatmap): The parsed beatmap
 
@@ -1625,6 +1761,10 @@ Extract an .osz archive into a directory and return its manifest.
 
 ```ts [TypeScript]
 const result = await IO.importOsz(path, outputDir);
+```
+
+```ts [WebAssembly]
+const result = IO.importOsz(options);
 ```
 
 ```csharp [C#]
@@ -1655,10 +1795,10 @@ auto result = IO::import_osz(path, output_dir);
 
 **Parameters** (the fields of `OszImportOptions`)
 
-| Name                                                                                     | Type     | Required | Description                    |
-| ---------------------------------------------------------------------------------------- | -------- | -------- | ------------------------------ |
-| `outputDir` (TypeScript, Java, Python) · `OutputDir` (C#, Go) · `output_dir` (Rust, C++) | `string` | yes      | The directory to extract into. |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                           | `string` | yes      | The `.osz` path.               |
+| Name                                                                                                  | Type     | Required | Description                    |
+| ----------------------------------------------------------------------------------------------------- | -------- | -------- | ------------------------------ |
+| `outputDir` (TypeScript, WebAssembly, Java, Python) · `OutputDir` (C#, Go) · `output_dir` (Rust, C++) | `string` | yes      | The directory to extract into. |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                           | `string` | yes      | The `.osz` path.               |
 
 **Returns** [OszManifest](/reference/sdk/models/o#OszManifest): The extracted archive manifest
 
@@ -1672,6 +1812,10 @@ Write a storyboard's events (optionally only the given osu! layers) at the end o
 const result = await IO.injectOsuEvents(osu, storyboard);
 const result = await IO.injectOsuEvents(osu, storyboard, layers);
 const result = await IO.injectOsuEvents(osu, storyboard, layers, options);
+```
+
+```ts [WebAssembly]
+const result = IO.injectOsuEvents(options);
 ```
 
 ```csharp [C#]
@@ -1710,12 +1854,12 @@ auto result = IO::inject_osu_events(osu, storyboard, layers, options);
 
 **Parameters** (the fields of `InjectOsuEventsOptions`)
 
-| Name                                                                                                    | Type                                                               | Required | Description                                                                                 |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------- |
-| `exportSettings` (TypeScript, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings.                                                            |
-| `layers` (TypeScript, Java, Python, Rust, C++) · `Layers` (C#, Go)                                      | [OsbLayer](/reference/sdk/models/o#OsbLayer)[]                     |          | Only the objects on these osu! layers (difficulty-specific layers); every layer when empty. |
-| `osu` (TypeScript, Java, Python, Rust, C++) · `Osu` (C#, Go)                                            | `string`                                                           | yes      | The `.osu` file text.                                                                       |
-| `storyboard` (TypeScript, Java, Python, Rust, C++) · `Storyboard` (C#, Go)                              | [Storyboard](/reference/sdk/models/s#Storyboard)                   | yes      | The storyboard whose events are written.                                                    |
+| Name                                                                                                                 | Type                                                               | Required | Description                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------- |
+| `exportSettings` (TypeScript, WebAssembly, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings.                                                            |
+| `layers` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layers` (C#, Go)                                      | [OsbLayer](/reference/sdk/models/o#OsbLayer)[]                     |          | Only the objects on these osu! layers (difficulty-specific layers); every layer when empty. |
+| `osu` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Osu` (C#, Go)                                            | `string`                                                           | yes      | The `.osu` file text.                                                                       |
+| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go)                              | [Storyboard](/reference/sdk/models/s#Storyboard)                   | yes      | The storyboard whose events are written.                                                    |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The `.osu` text with the storyboard events
 
@@ -1727,6 +1871,10 @@ Install a filesystem host from globalThis.__osbtk_io when the embedder provides 
 
 ```ts [TypeScript]
 const result = await IO.installGlobalHost();
+```
+
+```ts [WebAssembly]
+const result = IO.installGlobalHost();
 ```
 
 ```csharp [C#]
@@ -1767,6 +1915,10 @@ Install a filesystem host from globalThis.__osbtk_io when the embedder provides 
 const result = await IO.installGlobalHostSync();
 ```
 
+```ts [WebAssembly]
+const result = IO.installGlobalHostSync();
+```
+
 ```csharp [C#]
 var result = IO.InstallGlobalHostSync();
 ```
@@ -1805,6 +1957,10 @@ Whether a path is a directory.
 const result = await IO.isDir(path);
 ```
 
+```ts [WebAssembly]
+const result = IO.isDir(options);
+```
+
 ```csharp [C#]
 var result = IO.IsDir(path);
 ```
@@ -1833,9 +1989,9 @@ auto result = IO::is_dir(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path is a directory
 
@@ -1847,6 +2003,10 @@ Whether a path is a directory. Synchronous variant of `IO.isDir`.
 
 ```ts [TypeScript]
 const result = await IO.isDirSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.isDirSync(options);
 ```
 
 ```csharp [C#]
@@ -1877,9 +2037,9 @@ auto result = IO::is_dir_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path is a directory
 
@@ -1891,6 +2051,10 @@ Whether a path is a regular file.
 
 ```ts [TypeScript]
 const result = await IO.isFile(path);
+```
+
+```ts [WebAssembly]
+const result = IO.isFile(options);
 ```
 
 ```csharp [C#]
@@ -1921,9 +2085,9 @@ auto result = IO::is_file(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path is a file
 
@@ -1935,6 +2099,10 @@ Whether a path is a regular file. Synchronous variant of `IO.isFile`.
 
 ```ts [TypeScript]
 const result = await IO.isFileSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.isFileSync(options);
 ```
 
 ```csharp [C#]
@@ -1965,9 +2133,9 @@ auto result = IO::is_file_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path is a file
 
@@ -1979,6 +2147,10 @@ List a directory's entry names, sorted.
 
 ```ts [TypeScript]
 const result = await IO.list(path);
+```
+
+```ts [WebAssembly]
+const result = IO.list(options);
 ```
 
 ```csharp [C#]
@@ -2009,9 +2181,9 @@ auto result = IO::list(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoListResult](/reference/sdk/models/i#IoListResult): The sorted directory entry names
 
@@ -2024,6 +2196,10 @@ List a directory's entries with their stats, sorted by path; with `recursive`, e
 ```ts [TypeScript]
 const result = await IO.listEntries(path);
 const result = await IO.listEntries(path, options);
+```
+
+```ts [WebAssembly]
+const result = IO.listEntries(options);
 ```
 
 ```csharp [C#]
@@ -2058,10 +2234,10 @@ auto result = IO::list_entries(path, options);
 
 **Parameters** (the fields of `IoListEntriesOptions`)
 
-| Name                                                                     | Type                | Required | Description                                                          |
-| ------------------------------------------------------------------------ | ------------------- | -------- | -------------------------------------------------------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)           | `string`            | yes      | The directory path.                                                  |
-| `recursive` (TypeScript, Java, Python, Rust, C++) · `Recursive` (C#, Go) | `boolean` \| `null` |          | Whether to include everything below the directory (default `false`). |
+| Name                                                                                  | Type                | Required | Description                                                          |
+| ------------------------------------------------------------------------------------- | ------------------- | -------- | -------------------------------------------------------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)           | `string`            | yes      | The directory path.                                                  |
+| `recursive` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Recursive` (C#, Go) | `boolean` \| `null` |          | Whether to include everything below the directory (default `false`). |
 
 **Returns** [IoListEntriesResult](/reference/sdk/models/i#IoListEntriesResult): The directory entries with their stats
 
@@ -2074,6 +2250,10 @@ List a directory's entries with their stats, sorted by path; with `recursive`, e
 ```ts [TypeScript]
 const result = await IO.listEntriesSync(path);
 const result = await IO.listEntriesSync(path, options);
+```
+
+```ts [WebAssembly]
+const result = IO.listEntriesSync(options);
 ```
 
 ```csharp [C#]
@@ -2108,10 +2288,10 @@ auto result = IO::list_entries_sync(path, options);
 
 **Parameters** (the fields of `IoListEntriesOptions`)
 
-| Name                                                                     | Type                | Required | Description                                                          |
-| ------------------------------------------------------------------------ | ------------------- | -------- | -------------------------------------------------------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)           | `string`            | yes      | The directory path.                                                  |
-| `recursive` (TypeScript, Java, Python, Rust, C++) · `Recursive` (C#, Go) | `boolean` \| `null` |          | Whether to include everything below the directory (default `false`). |
+| Name                                                                                  | Type                | Required | Description                                                          |
+| ------------------------------------------------------------------------------------- | ------------------- | -------- | -------------------------------------------------------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)           | `string`            | yes      | The directory path.                                                  |
+| `recursive` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Recursive` (C#, Go) | `boolean` \| `null` |          | Whether to include everything below the directory (default `false`). |
 
 **Returns** [IoListEntriesResult](/reference/sdk/models/i#IoListEntriesResult): The directory entries with their stats
 
@@ -2123,6 +2303,10 @@ List a directory's entry names, sorted. Synchronous variant of `IO.list`.
 
 ```ts [TypeScript]
 const result = await IO.listSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.listSync(options);
 ```
 
 ```csharp [C#]
@@ -2153,9 +2337,9 @@ auto result = IO::list_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoListResult](/reference/sdk/models/i#IoListResult): The sorted directory entry names
 
@@ -2167,6 +2351,10 @@ Return when a file or directory was last modified, in milliseconds since the Uni
 
 ```ts [TypeScript]
 const result = await IO.modifiedTime(path);
+```
+
+```ts [WebAssembly]
+const result = IO.modifiedTime(options);
 ```
 
 ```csharp [C#]
@@ -2197,9 +2385,9 @@ auto result = IO::modified_time(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The modification time in milliseconds since the Unix epoch
 
@@ -2211,6 +2399,10 @@ Return when a file or directory was last modified, in milliseconds since the Uni
 
 ```ts [TypeScript]
 const result = await IO.modifiedTimeSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.modifiedTimeSync(options);
 ```
 
 ```csharp [C#]
@@ -2241,9 +2433,9 @@ auto result = IO::modified_time_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The modification time in milliseconds since the Unix epoch
 
@@ -2255,6 +2447,10 @@ Open a chunked read stream over a file and return its session handle.
 
 ```ts [TypeScript]
 const result = await IO.openReadStream(path);
+```
+
+```ts [WebAssembly]
+const result = IO.openReadStream(options);
 ```
 
 ```csharp [C#]
@@ -2285,9 +2481,9 @@ auto result = IO::open_read_stream(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoStreamHandle](/reference/sdk/models/i#IoStreamHandle): The opened stream session handle
 
@@ -2299,6 +2495,10 @@ Open a chunked read stream over a file and return its session handle. Synchronou
 
 ```ts [TypeScript]
 const result = await IO.openReadStreamSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.openReadStreamSync(options);
 ```
 
 ```csharp [C#]
@@ -2329,9 +2529,9 @@ auto result = IO::open_read_stream_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoStreamHandle](/reference/sdk/models/i#IoStreamHandle): The opened stream session handle
 
@@ -2343,6 +2543,10 @@ Open a chunked write stream targeting a file and return its session handle.
 
 ```ts [TypeScript]
 const result = await IO.openWriteStream(path);
+```
+
+```ts [WebAssembly]
+const result = IO.openWriteStream(options);
 ```
 
 ```csharp [C#]
@@ -2373,9 +2577,9 @@ auto result = IO::open_write_stream(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoStreamHandle](/reference/sdk/models/i#IoStreamHandle): The opened stream session handle
 
@@ -2387,6 +2591,10 @@ Open a chunked write stream targeting a file and return its session handle. Sync
 
 ```ts [TypeScript]
 const result = await IO.openWriteStreamSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.openWriteStreamSync(options);
 ```
 
 ```csharp [C#]
@@ -2417,9 +2625,9 @@ auto result = IO::open_write_stream_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoStreamHandle](/reference/sdk/models/i#IoStreamHandle): The opened stream session handle
 
@@ -2431,6 +2639,10 @@ Read a file into a byte array.
 
 ```ts [TypeScript]
 const result = await IO.read(path);
+```
+
+```ts [WebAssembly]
+const result = IO.read(options);
 ```
 
 ```csharp [C#]
@@ -2461,9 +2673,9 @@ auto result = IO::read(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoReadResult](/reference/sdk/models/i#IoReadResult): The file's bytes
 
@@ -2475,6 +2687,10 @@ Read a file as a binary payload with a media type inferred from its extension.
 
 ```ts [TypeScript]
 const result = await IO.readBlob(path);
+```
+
+```ts [WebAssembly]
+const result = IO.readBlob(options);
 ```
 
 ```csharp [C#]
@@ -2505,9 +2721,9 @@ auto result = IO::read_blob(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoBlob](/reference/sdk/models/i#IoBlob): The file's bytes and media type
 
@@ -2519,6 +2735,10 @@ Read a file as a binary payload with a media type inferred from its extension. S
 
 ```ts [TypeScript]
 const result = await IO.readBlobSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.readBlobSync(options);
 ```
 
 ```csharp [C#]
@@ -2549,9 +2769,9 @@ auto result = IO::read_blob_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoBlob](/reference/sdk/models/i#IoBlob): The file's bytes and media type
 
@@ -2563,6 +2783,10 @@ Read a file into an owned byte buffer.
 
 ```ts [TypeScript]
 const result = await IO.readBuffer(path);
+```
+
+```ts [WebAssembly]
+const result = IO.readBuffer(options);
 ```
 
 ```csharp [C#]
@@ -2593,9 +2817,9 @@ auto result = IO::read_buffer(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoBuffer](/reference/sdk/models/i#IoBuffer): The file's bytes as a buffer
 
@@ -2607,6 +2831,10 @@ Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.
 
 ```ts [TypeScript]
 const result = await IO.readBufferSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.readBufferSync(options);
 ```
 
 ```csharp [C#]
@@ -2637,9 +2865,9 @@ auto result = IO::read_buffer_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoBuffer](/reference/sdk/models/i#IoBuffer): The file's bytes as a buffer
 
@@ -2652,6 +2880,10 @@ Read the next chunk from an open read stream.
 ```ts [TypeScript]
 const result = await IO.readStreamChunk(id);
 const result = await IO.readStreamChunk(id, options);
+```
+
+```ts [WebAssembly]
+const result = IO.readStreamChunk(options);
 ```
 
 ```csharp [C#]
@@ -2686,10 +2918,10 @@ auto result = IO::read_stream_chunk(id, options);
 
 **Parameters** (the fields of `IoReadStreamChunkOptions`)
 
-| Name                                                                                  | Type               | Required | Description                                            |
-| ------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------ |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go)                            | `string`           | yes      | The stream session id returned by `IO.openReadStream`. |
-| `maxBytes` (TypeScript, Java, Python) · `MaxBytes` (C#, Go) · `max_bytes` (Rust, C++) | `number` \| `null` |          | The maximum number of bytes to return (default 65536). |
+| Name                                                                                               | Type               | Required | Description                                            |
+| -------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------ |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go)                            | `string`           | yes      | The stream session id returned by `IO.openReadStream`. |
+| `maxBytes` (TypeScript, WebAssembly, Java, Python) · `MaxBytes` (C#, Go) · `max_bytes` (Rust, C++) | `number` \| `null` |          | The maximum number of bytes to return (default 65536). |
 
 **Returns** [IoStreamChunk](/reference/sdk/models/i#IoStreamChunk): The next chunk and whether the stream ended
 
@@ -2702,6 +2934,10 @@ Read the next chunk from an open read stream. Synchronous variant of `IO.readStr
 ```ts [TypeScript]
 const result = await IO.readStreamChunkSync(id);
 const result = await IO.readStreamChunkSync(id, options);
+```
+
+```ts [WebAssembly]
+const result = IO.readStreamChunkSync(options);
 ```
 
 ```csharp [C#]
@@ -2736,10 +2972,10 @@ auto result = IO::read_stream_chunk_sync(id, options);
 
 **Parameters** (the fields of `IoReadStreamChunkOptions`)
 
-| Name                                                                                  | Type               | Required | Description                                            |
-| ------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------ |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go)                            | `string`           | yes      | The stream session id returned by `IO.openReadStream`. |
-| `maxBytes` (TypeScript, Java, Python) · `MaxBytes` (C#, Go) · `max_bytes` (Rust, C++) | `number` \| `null` |          | The maximum number of bytes to return (default 65536). |
+| Name                                                                                               | Type               | Required | Description                                            |
+| -------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------ |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go)                            | `string`           | yes      | The stream session id returned by `IO.openReadStream`. |
+| `maxBytes` (TypeScript, WebAssembly, Java, Python) · `MaxBytes` (C#, Go) · `max_bytes` (Rust, C++) | `number` \| `null` |          | The maximum number of bytes to return (default 65536). |
 
 **Returns** [IoStreamChunk](/reference/sdk/models/i#IoStreamChunk): The next chunk and whether the stream ended
 
@@ -2751,6 +2987,10 @@ Read a file into a UTF-8 string.
 
 ```ts [TypeScript]
 const result = await IO.readString(path);
+```
+
+```ts [WebAssembly]
+const result = IO.readString(options);
 ```
 
 ```csharp [C#]
@@ -2781,9 +3021,9 @@ auto result = IO::read_string(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The file's UTF-8 text
 
@@ -2795,6 +3035,10 @@ Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.
 
 ```ts [TypeScript]
 const result = await IO.readStringSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.readStringSync(options);
 ```
 
 ```csharp [C#]
@@ -2825,9 +3069,9 @@ auto result = IO::read_string_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The file's UTF-8 text
 
@@ -2839,6 +3083,10 @@ Read a file into a byte array. Synchronous variant of `IO.read`.
 
 ```ts [TypeScript]
 const result = await IO.readSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.readSync(options);
 ```
 
 ```csharp [C#]
@@ -2869,9 +3117,9 @@ auto result = IO::read_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoReadResult](/reference/sdk/models/i#IoReadResult): The file's bytes
 
@@ -2883,6 +3131,10 @@ Remove an empty directory.
 
 ```ts [TypeScript]
 const result = await IO.removeDir(path);
+```
+
+```ts [WebAssembly]
+const result = IO.removeDir(options);
 ```
 
 ```csharp [C#]
@@ -2913,9 +3165,9 @@ auto result = IO::remove_dir(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was removed
 
@@ -2927,6 +3179,10 @@ Remove a directory and everything inside it.
 
 ```ts [TypeScript]
 const result = await IO.removeDirAll(path);
+```
+
+```ts [WebAssembly]
+const result = IO.removeDirAll(options);
 ```
 
 ```csharp [C#]
@@ -2957,9 +3213,9 @@ auto result = IO::remove_dir_all(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was removed
 
@@ -2971,6 +3227,10 @@ Remove a directory and everything inside it. Synchronous variant of `IO.removeDi
 
 ```ts [TypeScript]
 const result = await IO.removeDirAllSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.removeDirAllSync(options);
 ```
 
 ```csharp [C#]
@@ -3001,9 +3261,9 @@ auto result = IO::remove_dir_all_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was removed
 
@@ -3015,6 +3275,10 @@ Remove an empty directory. Synchronous variant of `IO.removeDir`.
 
 ```ts [TypeScript]
 const result = await IO.removeDirSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.removeDirSync(options);
 ```
 
 ```csharp [C#]
@@ -3045,9 +3309,9 @@ auto result = IO::remove_dir_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The directory was removed
 
@@ -3059,6 +3323,10 @@ Remove a file.
 
 ```ts [TypeScript]
 const result = await IO.removeFile(path);
+```
+
+```ts [WebAssembly]
+const result = IO.removeFile(options);
 ```
 
 ```csharp [C#]
@@ -3089,9 +3357,9 @@ auto result = IO::remove_file(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was removed
 
@@ -3103,6 +3371,10 @@ Remove a file. Synchronous variant of `IO.removeFile`.
 
 ```ts [TypeScript]
 const result = await IO.removeFileSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.removeFileSync(options);
 ```
 
 ```csharp [C#]
@@ -3133,9 +3405,9 @@ auto result = IO::remove_file_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was removed
 
@@ -3147,6 +3419,10 @@ Rename or move a file from one path to another.
 
 ```ts [TypeScript]
 const result = await IO.rename(from, to);
+```
+
+```ts [WebAssembly]
+const result = IO.rename(options);
 ```
 
 ```csharp [C#]
@@ -3177,10 +3453,10 @@ auto result = IO::rename(from, to);
 
 **Parameters** (the fields of `IoTransferOptions`)
 
-| Name                                                           | Type     | Required | Description           |
-| -------------------------------------------------------------- | -------- | -------- | --------------------- |
-| `from` (TypeScript, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
-| `to` (TypeScript, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
+| Name                                                                        | Type     | Required | Description           |
+| --------------------------------------------------------------------------- | -------- | -------- | --------------------- |
+| `from` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
+| `to` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was renamed
 
@@ -3192,6 +3468,10 @@ Rename or move a file from one path to another. Synchronous variant of `IO.renam
 
 ```ts [TypeScript]
 const result = await IO.renameSync(from, to);
+```
+
+```ts [WebAssembly]
+const result = IO.renameSync(options);
 ```
 
 ```csharp [C#]
@@ -3222,10 +3502,10 @@ auto result = IO::rename_sync(from, to);
 
 **Parameters** (the fields of `IoTransferOptions`)
 
-| Name                                                           | Type     | Required | Description           |
-| -------------------------------------------------------------- | -------- | -------- | --------------------- |
-| `from` (TypeScript, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
-| `to` (TypeScript, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
+| Name                                                                        | Type     | Required | Description           |
+| --------------------------------------------------------------------------- | -------- | -------- | --------------------- |
+| `from` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `From` (C#, Go) | `string` | yes      | The source path.      |
+| `to` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `To` (C#, Go)     | `string` | yes      | The destination path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was renamed
 
@@ -3238,6 +3518,10 @@ Set when a file was last modified, in milliseconds since the Unix epoch (default
 ```ts [TypeScript]
 const result = await IO.setModifiedTime(path);
 const result = await IO.setModifiedTime(path, options);
+```
+
+```ts [WebAssembly]
+const result = IO.setModifiedTime(options);
 ```
 
 ```csharp [C#]
@@ -3272,10 +3556,10 @@ auto result = IO::set_modified_time(path, options);
 
 **Parameters** (the fields of `IoSetModifiedOptions`)
 
-| Name                                                                                        | Type               | Required | Description                                                                |
-| ------------------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------------------------------------- |
-| `modifiedMs` (TypeScript, Java, Python) · `ModifiedMs` (C#, Go) · `modified_ms` (Rust, C++) | `number` \| `null` |          | The modification time in milliseconds since the Unix epoch (default: now). |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                              | `string`           | yes      | The file path.                                                             |
+| Name                                                                                                     | Type               | Required | Description                                                                |
+| -------------------------------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------------------------------------- |
+| `modifiedMs` (TypeScript, WebAssembly, Java, Python) · `ModifiedMs` (C#, Go) · `modified_ms` (Rust, C++) | `number` \| `null` |          | The modification time in milliseconds since the Unix epoch (default: now). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                              | `string`           | yes      | The file path.                                                             |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The modification time was set
 
@@ -3288,6 +3572,10 @@ Set when a file was last modified, in milliseconds since the Unix epoch (default
 ```ts [TypeScript]
 const result = await IO.setModifiedTimeSync(path);
 const result = await IO.setModifiedTimeSync(path, options);
+```
+
+```ts [WebAssembly]
+const result = IO.setModifiedTimeSync(options);
 ```
 
 ```csharp [C#]
@@ -3322,10 +3610,10 @@ auto result = IO::set_modified_time_sync(path, options);
 
 **Parameters** (the fields of `IoSetModifiedOptions`)
 
-| Name                                                                                        | Type               | Required | Description                                                                |
-| ------------------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------------------------------------- |
-| `modifiedMs` (TypeScript, Java, Python) · `ModifiedMs` (C#, Go) · `modified_ms` (Rust, C++) | `number` \| `null` |          | The modification time in milliseconds since the Unix epoch (default: now). |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                              | `string`           | yes      | The file path.                                                             |
+| Name                                                                                                     | Type               | Required | Description                                                                |
+| -------------------------------------------------------------------------------------------------------- | ------------------ | -------- | -------------------------------------------------------------------------- |
+| `modifiedMs` (TypeScript, WebAssembly, Java, Python) · `ModifiedMs` (C#, Go) · `modified_ms` (Rust, C++) | `number` \| `null` |          | The modification time in milliseconds since the Unix epoch (default: now). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                              | `string`           | yes      | The file path.                                                             |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The modification time was set
 
@@ -3337,6 +3625,10 @@ Return what a path is (file, directory or symbolic link), its size in bytes and 
 
 ```ts [TypeScript]
 const result = await IO.stat(path);
+```
+
+```ts [WebAssembly]
+const result = IO.stat(options);
 ```
 
 ```csharp [C#]
@@ -3367,9 +3659,9 @@ auto result = IO::stat(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoStat](/reference/sdk/models/i#IoStat): The path stat
 
@@ -3381,6 +3673,10 @@ Return what a path is (file, directory or symbolic link), its size in bytes and 
 
 ```ts [TypeScript]
 const result = await IO.statSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.statSync(options);
 ```
 
 ```csharp [C#]
@@ -3411,9 +3707,9 @@ auto result = IO::stat_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [IoStat](/reference/sdk/models/i#IoStat): The path stat
 
@@ -3425,6 +3721,10 @@ Return the temporary directory used by the active filesystem context.
 
 ```ts [TypeScript]
 const result = await IO.tempDir();
+```
+
+```ts [WebAssembly]
+const result = IO.tempDir();
 ```
 
 ```csharp [C#]
@@ -3463,6 +3763,10 @@ Return the temporary directory used by the active filesystem context. Synchronou
 
 ```ts [TypeScript]
 const result = await IO.tempDirSync();
+```
+
+```ts [WebAssembly]
+const result = IO.tempDirSync();
 ```
 
 ```csharp [C#]
@@ -3504,6 +3808,10 @@ const result = await IO.tempPath();
 const result = await IO.tempPath(prefix);
 ```
 
+```ts [WebAssembly]
+const result = IO.tempPath(options);
+```
+
 ```csharp [C#]
 var result = IO.TempPath();
 var result = IO.TempPath(prefix);
@@ -3536,9 +3844,9 @@ auto result = IO::temp_path(prefix);
 
 **Parameters** (the fields of `IoTempPathOptions`)
 
-| Name                                                               | Type               | Required | Description                             |
-| ------------------------------------------------------------------ | ------------------ | -------- | --------------------------------------- |
-| `prefix` (TypeScript, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The file-name prefix (default `osbtk`). |
+| Name                                                                            | Type               | Required | Description                             |
+| ------------------------------------------------------------------------------- | ------------------ | -------- | --------------------------------------- |
+| `prefix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The file-name prefix (default `osbtk`). |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The unique temporary path
 
@@ -3551,6 +3859,10 @@ Return a unique path inside the temporary directory (not created). Synchronous v
 ```ts [TypeScript]
 const result = await IO.tempPathSync();
 const result = await IO.tempPathSync(prefix);
+```
+
+```ts [WebAssembly]
+const result = IO.tempPathSync(options);
 ```
 
 ```csharp [C#]
@@ -3585,9 +3897,9 @@ auto result = IO::temp_path_sync(prefix);
 
 **Parameters** (the fields of `IoTempPathOptions`)
 
-| Name                                                               | Type               | Required | Description                             |
-| ------------------------------------------------------------------ | ------------------ | -------- | --------------------------------------- |
-| `prefix` (TypeScript, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The file-name prefix (default `osbtk`). |
+| Name                                                                            | Type               | Required | Description                             |
+| ------------------------------------------------------------------------------- | ------------------ | -------- | --------------------------------------- |
+| `prefix` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Prefix` (C#, Go) | `string` \| `null` |          | The file-name prefix (default `osbtk`). |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The unique temporary path
 
@@ -3599,6 +3911,10 @@ Create a file when it is missing, then set its modification time to now.
 
 ```ts [TypeScript]
 const result = await IO.touch(path);
+```
+
+```ts [WebAssembly]
+const result = IO.touch(options);
 ```
 
 ```csharp [C#]
@@ -3629,9 +3945,9 @@ auto result = IO::touch(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was touched
 
@@ -3643,6 +3959,10 @@ Create a file when it is missing, then set its modification time to now. Synchro
 
 ```ts [TypeScript]
 const result = await IO.touchSync(path);
+```
+
+```ts [WebAssembly]
+const result = IO.touchSync(options);
 ```
 
 ```csharp [C#]
@@ -3673,9 +3993,9 @@ auto result = IO::touch_sync(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The file was touched
 
@@ -3687,6 +4007,10 @@ Write bytes to a file and return whether the content was written, the written co
 
 ```ts [TypeScript]
 const result = await IO.write(path, content);
+```
+
+```ts [WebAssembly]
+const result = IO.write(options);
 ```
 
 ```csharp [C#]
@@ -3717,10 +4041,10 @@ auto result = IO::write(path, content);
 
 **Parameters** (the fields of `IoWriteOptions`)
 
-| Name                                                                 | Type        | Required | Description                |
-| -------------------------------------------------------------------- | ----------- | -------- | -------------------------- |
-| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to write.        |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`    | yes      | The destination file path. |
+| Name                                                                              | Type        | Required | Description                |
+| --------------------------------------------------------------------------------- | ----------- | -------- | -------------------------- |
+| `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to write.        |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`    | yes      | The destination file path. |
 
 **Returns** [IoWriteResult](/reference/sdk/models/i#IoWriteResult): The written bytes, resolved file path and persisted flag
 
@@ -3732,6 +4056,10 @@ Write a binary payload to a file and return the written bytes' write result.
 
 ```ts [TypeScript]
 const result = await IO.writeBlob(path, blob);
+```
+
+```ts [WebAssembly]
+const result = IO.writeBlob(options);
 ```
 
 ```csharp [C#]
@@ -3762,10 +4090,10 @@ auto result = IO::write_blob(path, blob);
 
 **Parameters** (the fields of `IoWriteBlobOptions`)
 
-| Name                                                           | Type                                     | Required | Description                |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------- |
-| `blob` (TypeScript, Java, Python, Rust, C++) · `Blob` (C#, Go) | [IoBlob](/reference/sdk/models/i#IoBlob) | yes      | The blob to write.         |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string`                                 | yes      | The destination file path. |
+| Name                                                                        | Type                                     | Required | Description                |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------- |
+| `blob` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Blob` (C#, Go) | [IoBlob](/reference/sdk/models/i#IoBlob) | yes      | The blob to write.         |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string`                                 | yes      | The destination file path. |
 
 **Returns** [IoWriteResult](/reference/sdk/models/i#IoWriteResult): The written bytes, resolved file path and persisted flag
 
@@ -3777,6 +4105,10 @@ Write a binary payload to a file and return the written bytes' write result. Syn
 
 ```ts [TypeScript]
 const result = await IO.writeBlobSync(path, blob);
+```
+
+```ts [WebAssembly]
+const result = IO.writeBlobSync(options);
 ```
 
 ```csharp [C#]
@@ -3807,10 +4139,10 @@ auto result = IO::write_blob_sync(path, blob);
 
 **Parameters** (the fields of `IoWriteBlobOptions`)
 
-| Name                                                           | Type                                     | Required | Description                |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------- |
-| `blob` (TypeScript, Java, Python, Rust, C++) · `Blob` (C#, Go) | [IoBlob](/reference/sdk/models/i#IoBlob) | yes      | The blob to write.         |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string`                                 | yes      | The destination file path. |
+| Name                                                                        | Type                                     | Required | Description                |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------- |
+| `blob` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Blob` (C#, Go) | [IoBlob](/reference/sdk/models/i#IoBlob) | yes      | The blob to write.         |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string`                                 | yes      | The destination file path. |
 
 **Returns** [IoWriteResult](/reference/sdk/models/i#IoWriteResult): The written bytes, resolved file path and persisted flag
 
@@ -3822,6 +4154,10 @@ Write a byte buffer to a file and return the written buffer's write result.
 
 ```ts [TypeScript]
 const result = await IO.writeBuffer(path, buffer);
+```
+
+```ts [WebAssembly]
+const result = IO.writeBuffer(options);
 ```
 
 ```csharp [C#]
@@ -3852,10 +4188,10 @@ auto result = IO::write_buffer(path, buffer);
 
 **Parameters** (the fields of `IoWriteBufferOptions`)
 
-| Name                                                               | Type                                         | Required | Description                |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------- |
-| `buffer` (TypeScript, Java, Python, Rust, C++) · `Buffer` (C#, Go) | [IoBuffer](/reference/sdk/models/i#IoBuffer) | yes      | The buffer to write.       |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                     | yes      | The destination file path. |
+| Name                                                                            | Type                                         | Required | Description                |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------- |
+| `buffer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Buffer` (C#, Go) | [IoBuffer](/reference/sdk/models/i#IoBuffer) | yes      | The buffer to write.       |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                     | yes      | The destination file path. |
 
 **Returns** [IoWriteResult](/reference/sdk/models/i#IoWriteResult): The written bytes, resolved file path and persisted flag
 
@@ -3867,6 +4203,10 @@ Write a byte buffer to a file and return the written buffer's write result. Sync
 
 ```ts [TypeScript]
 const result = await IO.writeBufferSync(path, buffer);
+```
+
+```ts [WebAssembly]
+const result = IO.writeBufferSync(options);
 ```
 
 ```csharp [C#]
@@ -3897,10 +4237,10 @@ auto result = IO::write_buffer_sync(path, buffer);
 
 **Parameters** (the fields of `IoWriteBufferOptions`)
 
-| Name                                                               | Type                                         | Required | Description                |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------- |
-| `buffer` (TypeScript, Java, Python, Rust, C++) · `Buffer` (C#, Go) | [IoBuffer](/reference/sdk/models/i#IoBuffer) | yes      | The buffer to write.       |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                     | yes      | The destination file path. |
+| Name                                                                            | Type                                         | Required | Description                |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------- |
+| `buffer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Buffer` (C#, Go) | [IoBuffer](/reference/sdk/models/i#IoBuffer) | yes      | The buffer to write.       |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string`                                     | yes      | The destination file path. |
 
 **Returns** [IoWriteResult](/reference/sdk/models/i#IoWriteResult): The written bytes, resolved file path and persisted flag
 
@@ -3912,6 +4252,10 @@ Append a chunk of bytes to an open write stream.
 
 ```ts [TypeScript]
 const result = await IO.writeStreamChunk(id, content);
+```
+
+```ts [WebAssembly]
+const result = IO.writeStreamChunk(options);
 ```
 
 ```csharp [C#]
@@ -3942,10 +4286,10 @@ auto result = IO::write_stream_chunk(id, content);
 
 **Parameters** (the fields of `IoWriteStreamChunkOptions`)
 
-| Name                                                                 | Type        | Required | Description                                             |
-| -------------------------------------------------------------------- | ----------- | -------- | ------------------------------------------------------- |
-| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to append to the stream.                      |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go)           | `string`    | yes      | The stream session id returned by `IO.openWriteStream`. |
+| Name                                                                              | Type        | Required | Description                                             |
+| --------------------------------------------------------------------------------- | ----------- | -------- | ------------------------------------------------------- |
+| `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to append to the stream.                      |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go)           | `string`    | yes      | The stream session id returned by `IO.openWriteStream`. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The chunk was appended
 
@@ -3957,6 +4301,10 @@ Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writ
 
 ```ts [TypeScript]
 const result = await IO.writeStreamChunkSync(id, content);
+```
+
+```ts [WebAssembly]
+const result = IO.writeStreamChunkSync(options);
 ```
 
 ```csharp [C#]
@@ -3987,10 +4335,10 @@ auto result = IO::write_stream_chunk_sync(id, content);
 
 **Parameters** (the fields of `IoWriteStreamChunkOptions`)
 
-| Name                                                                 | Type        | Required | Description                                             |
-| -------------------------------------------------------------------- | ----------- | -------- | ------------------------------------------------------- |
-| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to append to the stream.                      |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go)           | `string`    | yes      | The stream session id returned by `IO.openWriteStream`. |
+| Name                                                                              | Type        | Required | Description                                             |
+| --------------------------------------------------------------------------------- | ----------- | -------- | ------------------------------------------------------- |
+| `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to append to the stream.                      |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go)           | `string`    | yes      | The stream session id returned by `IO.openWriteStream`. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The chunk was appended
 
@@ -4002,6 +4350,10 @@ Write a UTF-8 string to a file and return whether the content was written, the w
 
 ```ts [TypeScript]
 const result = await IO.writeString(path, content);
+```
+
+```ts [WebAssembly]
+const result = IO.writeString(options);
 ```
 
 ```csharp [C#]
@@ -4032,10 +4384,10 @@ auto result = IO::write_string(path, content);
 
 **Parameters** (the fields of `IoWriteTextOptions`)
 
-| Name                                                                 | Type     | Required | Description                |
-| -------------------------------------------------------------------- | -------- | -------- | -------------------------- |
-| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `string` | yes      | The UTF-8 text to write.   |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` | yes      | The destination file path. |
+| Name                                                                              | Type     | Required | Description                |
+| --------------------------------------------------------------------------------- | -------- | -------- | -------------------------- |
+| `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `string` | yes      | The UTF-8 text to write.   |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` | yes      | The destination file path. |
 
 **Returns** [IoWriteTextResult](/reference/sdk/models/i#IoWriteTextResult): The written text, resolved file path and persisted flag
 
@@ -4047,6 +4399,10 @@ Write a UTF-8 string to a file and return whether the content was written, the w
 
 ```ts [TypeScript]
 const result = await IO.writeStringSync(path, content);
+```
+
+```ts [WebAssembly]
+const result = IO.writeStringSync(options);
 ```
 
 ```csharp [C#]
@@ -4077,10 +4433,10 @@ auto result = IO::write_string_sync(path, content);
 
 **Parameters** (the fields of `IoWriteTextOptions`)
 
-| Name                                                                 | Type     | Required | Description                |
-| -------------------------------------------------------------------- | -------- | -------- | -------------------------- |
-| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `string` | yes      | The UTF-8 text to write.   |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` | yes      | The destination file path. |
+| Name                                                                              | Type     | Required | Description                |
+| --------------------------------------------------------------------------------- | -------- | -------- | -------------------------- |
+| `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `string` | yes      | The UTF-8 text to write.   |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` | yes      | The destination file path. |
 
 **Returns** [IoWriteTextResult](/reference/sdk/models/i#IoWriteTextResult): The written text, resolved file path and persisted flag
 
@@ -4092,6 +4448,10 @@ Write bytes to a file and return whether the content was written, the written co
 
 ```ts [TypeScript]
 const result = await IO.writeSync(path, content);
+```
+
+```ts [WebAssembly]
+const result = IO.writeSync(options);
 ```
 
 ```csharp [C#]
@@ -4122,9 +4482,9 @@ auto result = IO::write_sync(path, content);
 
 **Parameters** (the fields of `IoWriteOptions`)
 
-| Name                                                                 | Type        | Required | Description                |
-| -------------------------------------------------------------------- | ----------- | -------- | -------------------------- |
-| `content` (TypeScript, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to write.        |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`    | yes      | The destination file path. |
+| Name                                                                              | Type        | Required | Description                |
+| --------------------------------------------------------------------------------- | ----------- | -------- | -------------------------- |
+| `content` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Content` (C#, Go) | `integer`[] | yes      | The bytes to write.        |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string`    | yes      | The destination file path. |
 
 **Returns** [IoWriteResult](/reference/sdk/models/i#IoWriteResult): The written bytes, resolved file path and persisted flag

@@ -21,6 +21,10 @@ Resolve a sprite's screen-space rotation and scale from its orientation mode and
 const result = await Orientation.resolve(orientation, context);
 ```
 
+```ts [WebAssembly]
+const result = Orientation.resolve(options);
+```
+
 ```csharp [C#]
 var result = Orientation.Resolve(orientation, context);
 ```
@@ -49,9 +53,9 @@ auto result = Orientation::resolve(orientation, context);
 
 **Parameters** (the fields of `OrientationResolveOptions`)
 
-| Name                                                                         | Type                                                           | Required | Description                   |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ----------------------------- |
-| `context` (TypeScript, Java, Python, Rust, C++) · `Context` (C#, Go)         | [ProjectionContext](/reference/sdk/models/p#ProjectionContext) | yes      | The projected sprite context. |
-| `orientation` (TypeScript, Java, Python, Rust, C++) · `Orientation` (C#, Go) | [SpriteOrientation](/reference/sdk/models/s#SpriteOrientation) | yes      | The orientation algorithm.    |
+| Name                                                                                      | Type                                                           | Required | Description                   |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ----------------------------- |
+| `context` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Context` (C#, Go)         | [ProjectionContext](/reference/sdk/models/p#ProjectionContext) | yes      | The projected sprite context. |
+| `orientation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Orientation` (C#, Go) | [SpriteOrientation](/reference/sdk/models/s#SpriteOrientation) | yes      | The orientation algorithm.    |
 
 **Returns** [ResolvedSpriteOutput](/reference/sdk/models/r#ResolvedSpriteOutput): The resolved screen rotation and scale

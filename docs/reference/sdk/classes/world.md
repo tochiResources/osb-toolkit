@@ -30,6 +30,10 @@ const result = await world.activeCamera();
 const result = await world.activeCamera(time);
 ```
 
+```ts [WebAssembly]
+const result = world.activeCamera(options);
+```
+
 ```csharp [C#]
 var result = world.ActiveCamera();
 var result = world.ActiveCamera(time);
@@ -62,10 +66,10 @@ auto result = world.active_camera(time);
 
 **Parameters** (the fields of `WorldTimeOptions`)
 
-| Name                                                             | Type                                   | Required | Description                                             |
-| ---------------------------------------------------------------- | -------------------------------------- | -------- | ------------------------------------------------------- |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number` \| `null`                     |          | The query time in milliseconds (any time when omitted). |
-| `world` (TypeScript, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to inspect.                                   |
+| Name                                                                          | Type                                   | Required | Description                                             |
+| ----------------------------------------------------------------------------- | -------------------------------------- | -------- | ------------------------------------------------------- |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number` \| `null`                     |          | The query time in milliseconds (any time when omitted). |
+| `world` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to inspect.                                   |
 
 **Returns** [ActiveItemResult](/reference/sdk/models/a#ActiveItemResult): The active world camera selection
 
@@ -78,6 +82,10 @@ Select the active world scene: the active-command scene with the largest index.
 ```ts [TypeScript]
 const result = await world.activeScene();
 const result = await world.activeScene(time);
+```
+
+```ts [WebAssembly]
+const result = world.activeScene(options);
 ```
 
 ```csharp [C#]
@@ -112,10 +120,10 @@ auto result = world.active_scene(time);
 
 **Parameters** (the fields of `WorldTimeOptions`)
 
-| Name                                                             | Type                                   | Required | Description                                             |
-| ---------------------------------------------------------------- | -------------------------------------- | -------- | ------------------------------------------------------- |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number` \| `null`                     |          | The query time in milliseconds (any time when omitted). |
-| `world` (TypeScript, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to inspect.                                   |
+| Name                                                                          | Type                                   | Required | Description                                             |
+| ----------------------------------------------------------------------------- | -------------------------------------- | -------- | ------------------------------------------------------- |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number` \| `null`                     |          | The query time in milliseconds (any time when omitted). |
+| `world` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to inspect.                                   |
 
 **Returns** [ActiveItemResult](/reference/sdk/models/a#ActiveItemResult): The active world scene selection
 
@@ -128,6 +136,10 @@ Select the active world timeline: the active-command timeline with the largest i
 ```ts [TypeScript]
 const result = await world.activeTimeline();
 const result = await world.activeTimeline(time);
+```
+
+```ts [WebAssembly]
+const result = world.activeTimeline(options);
 ```
 
 ```csharp [C#]
@@ -162,10 +174,10 @@ auto result = world.active_timeline(time);
 
 **Parameters** (the fields of `WorldTimeOptions`)
 
-| Name                                                             | Type                                   | Required | Description                                             |
-| ---------------------------------------------------------------- | -------------------------------------- | -------- | ------------------------------------------------------- |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number` \| `null`                     |          | The query time in milliseconds (any time when omitted). |
-| `world` (TypeScript, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to inspect.                                   |
+| Name                                                                          | Type                                   | Required | Description                                             |
+| ----------------------------------------------------------------------------- | -------------------------------------- | -------- | ------------------------------------------------------- |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number` \| `null`                     |          | The query time in milliseconds (any time when omitted). |
+| `world` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to inspect.                                   |
 
 **Returns** [ActiveItemResult](/reference/sdk/models/a#ActiveItemResult): The active world timeline selection
 
@@ -177,6 +189,10 @@ Add a 2D or 3D camera node to a world; cameras belong only to worlds and control
 
 ```ts [TypeScript]
 const result = await world.addCamera(camera);
+```
+
+```ts [WebAssembly]
+const result = world.addCamera(options);
 ```
 
 ```csharp [C#]
@@ -207,10 +223,10 @@ auto result = world.add_camera(camera);
 
 **Parameters** (the fields of `WorldAddCameraOptions`)
 
-| Name                                                               | Type                                                         | Required | Description          |
-| ------------------------------------------------------------------ | ------------------------------------------------------------ | -------- | -------------------- |
-| `camera` (TypeScript, Java, Python, Rust, C++) · `Camera` (C#, Go) | [SceneCameraValue](/reference/sdk/models/s#SceneCameraValue) | yes      | The camera to add.   |
-| `world` (TypeScript, Java, Python, Rust, C++) · `World` (C#, Go)   | [World](/reference/sdk/models/w#World)                       | yes      | The world to update. |
+| Name                                                                            | Type                                                         | Required | Description          |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | -------------------- |
+| `camera` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Camera` (C#, Go) | [SceneCameraValue](/reference/sdk/models/s#SceneCameraValue) | yes      | The camera to add.   |
+| `world` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `World` (C#, Go)   | [World](/reference/sdk/models/w#World)                       | yes      | The world to update. |
 
 **Returns** [World](/reference/sdk/models/w#World): The world with the camera added
 
@@ -222,6 +238,10 @@ Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
 
 ```ts [TypeScript]
 const result = await world.addScene(scene);
+```
+
+```ts [WebAssembly]
+const result = world.addScene(options);
 ```
 
 ```csharp [C#]
@@ -252,10 +272,10 @@ auto result = world.add_scene(scene);
 
 **Parameters** (the fields of `WorldAddSceneOptions`)
 
-| Name                                                             | Type                                   | Required | Description          |
-| ---------------------------------------------------------------- | -------------------------------------- | -------- | -------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene](/reference/sdk/models/s#Scene) | yes      | The scene to add.    |
-| `world` (TypeScript, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to update. |
+| Name                                                                          | Type                                   | Required | Description          |
+| ----------------------------------------------------------------------------- | -------------------------------------- | -------- | -------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene](/reference/sdk/models/s#Scene) | yes      | The scene to add.    |
+| `world` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to update. |
 
 **Returns** [World](/reference/sdk/models/w#World): The world with the scene added
 
@@ -267,6 +287,10 @@ Add a timeline context to a world; timelines may only belong to worlds and scene
 
 ```ts [TypeScript]
 const result = await world.addTimeline(timeline);
+```
+
+```ts [WebAssembly]
+const result = world.addTimeline(options);
 ```
 
 ```csharp [C#]
@@ -297,10 +321,10 @@ auto result = world.add_timeline(timeline);
 
 **Parameters** (the fields of `WorldAddTimelineOptions`)
 
-| Name                                                                   | Type                                                       | Required | Description          |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------- |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to add. |
-| `world` (TypeScript, Java, Python, Rust, C++) · `World` (C#, Go)       | [World](/reference/sdk/models/w#World)                     | yes      | The world to update. |
+| Name                                                                                | Type                                                       | Required | Description          |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------- |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to add. |
+| `world` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `World` (C#, Go)       | [World](/reference/sdk/models/w#World)                     | yes      | The world to update. |
 
 **Returns** [World](/reference/sdk/models/w#World): The world with the timeline added
 
@@ -313,6 +337,10 @@ Bake a world's active scene or world elements through its active camera and worl
 ```ts [TypeScript]
 const result = await world.generate();
 const result = await world.generate(options);
+```
+
+```ts [WebAssembly]
+const result = world.generate(options);
 ```
 
 ```csharp [C#]
@@ -347,10 +375,10 @@ auto result = world.generate(options);
 
 **Parameters** (the fields of `WorldGenerateOptions`)
 
-| Name                                                                 | Type                                               | Required | Description        |
-| -------------------------------------------------------------------- | -------------------------------------------------- | -------- | ------------------ |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go) | [BakeOptions](/reference/sdk/models/b#BakeOptions) |          | The bake options.  |
-| `world` (TypeScript, Java, Python, Rust, C++) · `World` (C#, Go)     | [World](/reference/sdk/models/w#World)             | yes      | The world to bake. |
+| Name                                                                              | Type                                               | Required | Description        |
+| --------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | ------------------ |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go) | [BakeOptions](/reference/sdk/models/b#BakeOptions) |          | The bake options.  |
+| `world` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `World` (C#, Go)     | [World](/reference/sdk/models/w#World)             | yes      | The world to bake. |
 
 **Returns** [Storyboard](/reference/sdk/models/s#Storyboard): The baked storyboard model
 
@@ -362,6 +390,10 @@ Resolve the world's initial space scale, size and transform matrices.
 
 ```ts [TypeScript]
 const result = await world.space();
+```
+
+```ts [WebAssembly]
+const result = world.space();
 ```
 
 ```csharp [C#]
@@ -392,9 +424,9 @@ auto result = world.space();
 
 **Parameters**
 
-| Name                                                             | Type                                   | Required | Description           |
-| ---------------------------------------------------------------- | -------------------------------------- | -------- | --------------------- |
-| `world` (TypeScript, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to inspect. |
+| Name                                                                          | Type                                   | Required | Description           |
+| ----------------------------------------------------------------------------- | -------------------------------------- | -------- | --------------------- |
+| `world` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to inspect. |
 
 **Returns** [WorldSpaceResult](/reference/sdk/models/w#WorldSpaceResult): The resolved world space
 
@@ -406,6 +438,10 @@ Return the keyframed time span across a world's scenes, cameras, timelines and w
 
 ```ts [TypeScript]
 const result = await world.timeRange();
+```
+
+```ts [WebAssembly]
+const result = world.timeRange();
 ```
 
 ```csharp [C#]
@@ -436,8 +472,8 @@ auto result = world.time_range();
 
 **Parameters**
 
-| Name                                                             | Type                                   | Required | Description           |
-| ---------------------------------------------------------------- | -------------------------------------- | -------- | --------------------- |
-| `world` (TypeScript, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to inspect. |
+| Name                                                                          | Type                                   | Required | Description           |
+| ----------------------------------------------------------------------------- | -------------------------------------- | -------- | --------------------- |
+| `world` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `World` (C#, Go) | [World](/reference/sdk/models/w#World) | yes      | The world to inspect. |
 
 **Returns** [TimeRangeResult](/reference/sdk/models/t#TimeRangeResult): The world's keyframed span

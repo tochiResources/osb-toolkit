@@ -23,8 +23,9 @@ storybrew/AeBrew script generation (`osb-scriptgen`).
 ## 3. Native bridge
 
 `crates/osb-native` exposes the C ABI (`osbtk_exec` / `osbtk_runtime_exec`) over
-JSON, and `crates/osb-wasm` exposes the same engine to JavaScript and the
-browser. Both ship as the surfaces the generated SDKs drive.
+JSON, `crates/osb-native-js` exposes the Node-API addon for the JS/TS native
+entry point, and `crates/osb-wasm` exposes the standalone WebAssembly SDK to
+JavaScript and the browser. They ship as the surfaces the generated SDKs drive.
 
 ## 4. SDK layer
 

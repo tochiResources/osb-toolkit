@@ -38,6 +38,10 @@ const result = await Curve.arc(center, radius, startAngle, sweepAngle);
 const result = await Curve.arc(center, radius, startAngle, sweepAngle, count);
 ```
 
+```ts [WebAssembly]
+const result = Curve.arc(options);
+```
+
 ```csharp [C#]
 var result = Curve.Arc(center, radius, startAngle, sweepAngle);
 var result = Curve.Arc(center, radius, startAngle, sweepAngle, count);
@@ -70,13 +74,13 @@ auto result = Curve::arc(center, radius, start_angle, sweep_angle, count);
 
 **Parameters** (the fields of `ArcOptions`)
 
-| Name                                                                                        | Type                                       | Required | Description                          |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------ |
-| `center` (TypeScript, Java, Python, Rust, C++) · `Center` (C#, Go)                          | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The arc centre.                      |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                            | `integer` \| `null`                        |          | The number of points (default `64`). |
-| `radius` (TypeScript, Java, Python, Rust, C++) · `Radius` (C#, Go)                          | `number`                                   | yes      | The radius.                          |
-| `startAngle` (TypeScript, Java, Python) · `StartAngle` (C#, Go) · `start_angle` (Rust, C++) | `number`                                   | yes      | The start angle in degrees.          |
-| `sweepAngle` (TypeScript, Java, Python) · `SweepAngle` (C#, Go) · `sweep_angle` (Rust, C++) | `number`                                   | yes      | The sweep angle in degrees.          |
+| Name                                                                                                     | Type                                       | Required | Description                          |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------ |
+| `center` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Center` (C#, Go)                          | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The arc centre.                      |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)                            | `integer` \| `null`                        |          | The number of points (default `64`). |
+| `radius` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Radius` (C#, Go)                          | `number`                                   | yes      | The radius.                          |
+| `startAngle` (TypeScript, WebAssembly, Java, Python) · `StartAngle` (C#, Go) · `start_angle` (Rust, C++) | `number`                                   | yes      | The start angle in degrees.          |
+| `sweepAngle` (TypeScript, WebAssembly, Java, Python) · `SweepAngle` (C#, Go) · `sweep_angle` (Rust, C++) | `number`                                   | yes      | The sweep angle in degrees.          |
 
 **Returns** [PointListResult](/reference/sdk/models/p#PointListResult): Points along a circular arc
 
@@ -88,6 +92,10 @@ Combine two closed contours with a boolean polygon operation.
 
 ```ts [TypeScript]
 const result = await Curve.boolean(subject, clip, operation);
+```
+
+```ts [WebAssembly]
+const result = Curve.boolean(options);
 ```
 
 ```csharp [C#]
@@ -118,11 +126,11 @@ auto result = Curve::boolean(subject, clip, operation);
 
 **Parameters** (the fields of `BooleanOptions`)
 
-| Name                                                                     | Type                                                         | Required | Description             |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ----------------------- |
-| `clip` (TypeScript, Java, Python, Rust, C++) · `Clip` (C#, Go)           | [Vector2](/reference/sdk/models/v#Vector2)[]                 | yes      | The clip polygon.       |
-| `operation` (TypeScript, Java, Python, Rust, C++) · `Operation` (C#, Go) | [BooleanOperation](/reference/sdk/models/b#BooleanOperation) | yes      | The operation to apply. |
-| `subject` (TypeScript, Java, Python, Rust, C++) · `Subject` (C#, Go)     | [Vector2](/reference/sdk/models/v#Vector2)[]                 | yes      | The subject polygon.    |
+| Name                                                                                  | Type                                                         | Required | Description             |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ----------------------- |
+| `clip` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Clip` (C#, Go)           | [Vector2](/reference/sdk/models/v#Vector2)[]                 | yes      | The clip polygon.       |
+| `operation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Operation` (C#, Go) | [BooleanOperation](/reference/sdk/models/b#BooleanOperation) | yes      | The operation to apply. |
+| `subject` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Subject` (C#, Go)     | [Vector2](/reference/sdk/models/v#Vector2)[]                 | yes      | The subject polygon.    |
 
 **Returns** [ContourListResult](/reference/sdk/models/c#ContourListResult): The resulting contours
 
@@ -134,6 +142,10 @@ Return the axis-aligned bounding box of a curve or polyline.
 
 ```ts [TypeScript]
 const result = await Curve.boundingBox(curve);
+```
+
+```ts [WebAssembly]
+const result = Curve.boundingBox(options);
 ```
 
 ```csharp [C#]
@@ -164,9 +176,9 @@ auto result = Curve::bounding_box(curve);
 
 **Parameters** (the fields of `CurveOptions`)
 
-| Name                                                             | Type                                           | Required | Description |
-| ---------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------- |
-| `curve` (TypeScript, Java, Python, Rust, C++) · `Curve` (C#, Go) | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.  |
+| Name                                                                          | Type                                           | Required | Description |
+| ----------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------- |
+| `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go) | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.  |
 
 **Returns** [Box2](/reference/sdk/models/b#Box2): The curve's axis-aligned bounding box
 
@@ -179,6 +191,10 @@ Return the signed curvature of the curve at parameter t.
 ```ts [TypeScript]
 const result = await Curve.curvature(curve, t);
 const result = await Curve.curvature(curve, t, options);
+```
+
+```ts [WebAssembly]
+const result = Curve.curvature(options);
 ```
 
 ```csharp [C#]
@@ -213,11 +229,11 @@ auto result = Curve::curvature(curve, t, options);
 
 **Parameters** (the fields of `CurvePointOptions`)
 
-| Name                                                                                            | Type                                           | Required | Description                                                          |
-| ----------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | -------------------------------------------------------------------- |
-| `byArcLength` (TypeScript, Java, Python) · `ByArcLength` (C#, Go) · `by_arc_length` (Rust, C++) | `boolean` \| `null`                            |          | Sample by arc length instead of the raw parameter (default `false`). |
-| `curve` (TypeScript, Java, Python, Rust, C++) · `Curve` (C#, Go)                                | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                                           |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)                                        | `number`                                       | yes      | The position in `0.0..=1.0`.                                         |
+| Name                                                                                                         | Type                                           | Required | Description                                                          |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | -------- | -------------------------------------------------------------------- |
+| `byArcLength` (TypeScript, WebAssembly, Java, Python) · `ByArcLength` (C#, Go) · `by_arc_length` (Rust, C++) | `boolean` \| `null`                            |          | Sample by arc length instead of the raw parameter (default `false`). |
+| `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go)                                | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                                           |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)                                        | `number`                                       | yes      | The position in `0.0..=1.0`.                                         |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The curvature at `t`
 
@@ -229,6 +245,10 @@ Return the shortest distance from a point to the curve.
 
 ```ts [TypeScript]
 const result = await Curve.distanceTo(curve, point);
+```
+
+```ts [WebAssembly]
+const result = Curve.distanceTo(options);
 ```
 
 ```csharp [C#]
@@ -259,10 +279,10 @@ auto result = Curve::distance_to(curve, point);
 
 **Parameters** (the fields of `CurveDistanceOptions`)
 
-| Name                                                             | Type                                           | Required | Description      |
-| ---------------------------------------------------------------- | ---------------------------------------------- | -------- | ---------------- |
-| `curve` (TypeScript, Java, Python, Rust, C++) · `Curve` (C#, Go) | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.       |
-| `point` (TypeScript, Java, Python, Rust, C++) · `Point` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2)     | yes      | The query point. |
+| Name                                                                          | Type                                           | Required | Description      |
+| ----------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ---------------- |
+| `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go) | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.       |
+| `point` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Point` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2)     | yes      | The query point. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The distance from a point to the curve
 
@@ -275,6 +295,10 @@ Sample points around an ellipse defined by center and radii.
 ```ts [TypeScript]
 const result = await Curve.ellipse(center, radiusX, radiusY);
 const result = await Curve.ellipse(center, radiusX, radiusY, count);
+```
+
+```ts [WebAssembly]
+const result = Curve.ellipse(options);
 ```
 
 ```csharp [C#]
@@ -309,12 +333,12 @@ auto result = Curve::ellipse(center, radius_x, radius_y, count);
 
 **Parameters** (the fields of `EllipseOptions`)
 
-| Name                                                                               | Type                                       | Required | Description                          |
-| ---------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------ |
-| `center` (TypeScript, Java, Python, Rust, C++) · `Center` (C#, Go)                 | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The ellipse centre.                  |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                   | `integer` \| `null`                        |          | The number of points (default `64`). |
-| `radiusX` (TypeScript, Java, Python) · `RadiusX` (C#, Go) · `radius_x` (Rust, C++) | `number`                                   | yes      | The horizontal radius.               |
-| `radiusY` (TypeScript, Java, Python) · `RadiusY` (C#, Go) · `radius_y` (Rust, C++) | `number`                                   | yes      | The vertical radius.                 |
+| Name                                                                                            | Type                                       | Required | Description                          |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------ |
+| `center` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Center` (C#, Go)                 | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The ellipse centre.                  |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)                   | `integer` \| `null`                        |          | The number of points (default `64`). |
+| `radiusX` (TypeScript, WebAssembly, Java, Python) · `RadiusX` (C#, Go) · `radius_x` (Rust, C++) | `number`                                   | yes      | The horizontal radius.               |
+| `radiusY` (TypeScript, WebAssembly, Java, Python) · `RadiusY` (C#, Go) · `radius_y` (Rust, C++) | `number`                                   | yes      | The vertical radius.                 |
 
 **Returns** [PointListResult](/reference/sdk/models/p#PointListResult): Points around an ellipse
 
@@ -326,6 +350,10 @@ Fit cubic Bezier segments to a polyline within a tolerance.
 
 ```ts [TypeScript]
 const result = await Curve.fit(points, tolerance);
+```
+
+```ts [WebAssembly]
+const result = Curve.fit(options);
 ```
 
 ```csharp [C#]
@@ -356,10 +384,10 @@ auto result = Curve::fit(points, tolerance);
 
 **Parameters** (the fields of `FitOptions`)
 
-| Name                                                                     | Type                                         | Required | Description                    |
-| ------------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------------ |
-| `points` (TypeScript, Java, Python, Rust, C++) · `Points` (C#, Go)       | [Vector2](/reference/sdk/models/v#Vector2)[] | yes      | The points to fit.             |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go) | `number`                                     | yes      | The maximum allowed deviation. |
+| Name                                                                                  | Type                                         | Required | Description                    |
+| ------------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------------ |
+| `points` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Points` (C#, Go)       | [Vector2](/reference/sdk/models/v#Vector2)[] | yes      | The points to fit.             |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go) | `number`                                     | yes      | The maximum allowed deviation. |
 
 **Returns** [FitResult](/reference/sdk/models/f#FitResult): The fitted cubic Bézier segments
 
@@ -371,6 +399,10 @@ Flatten a curve into a polyline of points.
 
 ```ts [TypeScript]
 const result = await Curve.flatten(curve);
+```
+
+```ts [WebAssembly]
+const result = Curve.flatten(options);
 ```
 
 ```csharp [C#]
@@ -401,9 +433,9 @@ auto result = Curve::flatten(curve);
 
 **Parameters** (the fields of `CurveOptions`)
 
-| Name                                                             | Type                                           | Required | Description |
-| ---------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------- |
-| `curve` (TypeScript, Java, Python, Rust, C++) · `Curve` (C#, Go) | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.  |
+| Name                                                                          | Type                                           | Required | Description |
+| ----------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------- |
+| `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go) | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.  |
 
 **Returns** [PointListResult](/reference/sdk/models/p#PointListResult): The flattened polyline
 
@@ -415,6 +447,10 @@ Return the arc length of the curve.
 
 ```ts [TypeScript]
 const result = await Curve.length(curve);
+```
+
+```ts [WebAssembly]
+const result = Curve.length(options);
 ```
 
 ```csharp [C#]
@@ -445,9 +481,9 @@ auto result = Curve::length(curve);
 
 **Parameters** (the fields of `CurveOptions`)
 
-| Name                                                             | Type                                           | Required | Description |
-| ---------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------- |
-| `curve` (TypeScript, Java, Python, Rust, C++) · `Curve` (C#, Go) | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.  |
+| Name                                                                          | Type                                           | Required | Description |
+| ----------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------- |
+| `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go) | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.  |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The curve's arc length
 
@@ -459,6 +495,10 @@ Return the intersection of two line segments, or null when they do not cross.
 
 ```ts [TypeScript]
 const result = await Curve.lineIntersect(a1, a2, b1, b2);
+```
+
+```ts [WebAssembly]
+const result = Curve.lineIntersect(options);
 ```
 
 ```csharp [C#]
@@ -489,12 +529,12 @@ auto result = Curve::line_intersect(a1, a2, b1, b2);
 
 **Parameters** (the fields of `LineIntersectOptions`)
 
-| Name                                                       | Type                                       | Required | Description                 |
-| ---------------------------------------------------------- | ------------------------------------------ | -------- | --------------------------- |
-| `a1` (TypeScript, Java, Python, Rust, C++) · `A1` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The first segment's start.  |
-| `a2` (TypeScript, Java, Python, Rust, C++) · `A2` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The first segment's end.    |
-| `b1` (TypeScript, Java, Python, Rust, C++) · `B1` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second segment's start. |
-| `b2` (TypeScript, Java, Python, Rust, C++) · `B2` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second segment's end.   |
+| Name                                                                    | Type                                       | Required | Description                 |
+| ----------------------------------------------------------------------- | ------------------------------------------ | -------- | --------------------------- |
+| `a1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A1` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The first segment's start.  |
+| `a2` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A2` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The first segment's end.    |
+| `b1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B1` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second segment's start. |
+| `b2` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B2` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The second segment's end.   |
 
 **Returns** [OptionalPointResult](/reference/sdk/models/o#OptionalPointResult): The intersection point, or null
 
@@ -507,6 +547,10 @@ Return the unit normal vector at parameter t.
 ```ts [TypeScript]
 const result = await Curve.normal(curve, t);
 const result = await Curve.normal(curve, t, options);
+```
+
+```ts [WebAssembly]
+const result = Curve.normal(options);
 ```
 
 ```csharp [C#]
@@ -541,11 +585,11 @@ auto result = Curve::normal(curve, t, options);
 
 **Parameters** (the fields of `CurvePointOptions`)
 
-| Name                                                                                            | Type                                           | Required | Description                                                          |
-| ----------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | -------------------------------------------------------------------- |
-| `byArcLength` (TypeScript, Java, Python) · `ByArcLength` (C#, Go) · `by_arc_length` (Rust, C++) | `boolean` \| `null`                            |          | Sample by arc length instead of the raw parameter (default `false`). |
-| `curve` (TypeScript, Java, Python, Rust, C++) · `Curve` (C#, Go)                                | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                                           |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)                                        | `number`                                       | yes      | The position in `0.0..=1.0`.                                         |
+| Name                                                                                                         | Type                                           | Required | Description                                                          |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | -------- | -------------------------------------------------------------------- |
+| `byArcLength` (TypeScript, WebAssembly, Java, Python) · `ByArcLength` (C#, Go) · `by_arc_length` (Rust, C++) | `boolean` \| `null`                            |          | Sample by arc length instead of the raw parameter (default `false`). |
+| `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go)                                | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                                           |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)                                        | `number`                                       | yes      | The position in `0.0..=1.0`.                                         |
 
 **Returns** [Vector2](/reference/sdk/models/v#Vector2): The unit normal at `t`
 
@@ -557,6 +601,10 @@ Offset a curve along its normal by a distance.
 
 ```ts [TypeScript]
 const result = await Curve.offset(curve, distance);
+```
+
+```ts [WebAssembly]
+const result = Curve.offset(options);
 ```
 
 ```csharp [C#]
@@ -587,10 +635,10 @@ auto result = Curve::offset(curve, distance);
 
 **Parameters** (the fields of `CurveOffsetOptions`)
 
-| Name                                                                   | Type                                           | Required | Description                                       |
-| ---------------------------------------------------------------------- | ---------------------------------------------- | -------- | ------------------------------------------------- |
-| `curve` (TypeScript, Java, Python, Rust, C++) · `Curve` (C#, Go)       | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                        |
-| `distance` (TypeScript, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                                       | yes      | The signed offset along the curve's local normal. |
+| Name                                                                                | Type                                           | Required | Description                                       |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ------------------------------------------------- |
+| `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go)       | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                        |
+| `distance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Distance` (C#, Go) | `number`                                       | yes      | The signed offset along the curve's local normal. |
 
 **Returns** [PointListResult](/reference/sdk/models/p#PointListResult): The polyline offset along the curve's normal
 
@@ -603,6 +651,10 @@ Evaluate the curve at t parametrically or by arc length.
 ```ts [TypeScript]
 const result = await Curve.point(curve, t);
 const result = await Curve.point(curve, t, options);
+```
+
+```ts [WebAssembly]
+const result = Curve.point(options);
 ```
 
 ```csharp [C#]
@@ -637,11 +689,11 @@ auto result = Curve::point(curve, t, options);
 
 **Parameters** (the fields of `CurvePointOptions`)
 
-| Name                                                                                            | Type                                           | Required | Description                                                          |
-| ----------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | -------------------------------------------------------------------- |
-| `byArcLength` (TypeScript, Java, Python) · `ByArcLength` (C#, Go) · `by_arc_length` (Rust, C++) | `boolean` \| `null`                            |          | Sample by arc length instead of the raw parameter (default `false`). |
-| `curve` (TypeScript, Java, Python, Rust, C++) · `Curve` (C#, Go)                                | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                                           |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)                                        | `number`                                       | yes      | The position in `0.0..=1.0`.                                         |
+| Name                                                                                                         | Type                                           | Required | Description                                                          |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | -------- | -------------------------------------------------------------------- |
+| `byArcLength` (TypeScript, WebAssembly, Java, Python) · `ByArcLength` (C#, Go) · `by_arc_length` (Rust, C++) | `boolean` \| `null`                            |          | Sample by arc length instead of the raw parameter (default `false`). |
+| `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go)                                | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                                           |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)                                        | `number`                                       | yes      | The position in `0.0..=1.0`.                                         |
 
 **Returns** [Vector2](/reference/sdk/models/v#Vector2): The point at `t`, parametrically or by arc length
 
@@ -654,6 +706,10 @@ Sample evenly spaced points along the curve.
 ```ts [TypeScript]
 const result = await Curve.sample(curve, count);
 const result = await Curve.sample(curve, count, options);
+```
+
+```ts [WebAssembly]
+const result = Curve.sample(options);
 ```
 
 ```csharp [C#]
@@ -688,11 +744,11 @@ auto result = Curve::sample(curve, count, options);
 
 **Parameters** (the fields of `CurveSampleOptions`)
 
-| Name                                                                                            | Type                                           | Required | Description                                                          |
-| ----------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | -------------------------------------------------------------------- |
-| `byArcLength` (TypeScript, Java, Python) · `ByArcLength` (C#, Go) · `by_arc_length` (Rust, C++) | `boolean` \| `null`                            |          | Sample by arc length instead of the raw parameter (default `false`). |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                                | `integer`                                      | yes      | The number of points to sample.                                      |
-| `curve` (TypeScript, Java, Python, Rust, C++) · `Curve` (C#, Go)                                | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                                           |
+| Name                                                                                                         | Type                                           | Required | Description                                                          |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | -------- | -------------------------------------------------------------------- |
+| `byArcLength` (TypeScript, WebAssembly, Java, Python) · `ByArcLength` (C#, Go) · `by_arc_length` (Rust, C++) | `boolean` \| `null`                            |          | Sample by arc length instead of the raw parameter (default `false`). |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)                                | `integer`                                      | yes      | The number of points to sample.                                      |
+| `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go)                                | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                                           |
 
 **Returns** [PointListResult](/reference/sdk/models/p#PointListResult): `count` points along the curve
 
@@ -704,6 +760,10 @@ Simplify a polyline with Douglas-Peucker tolerance.
 
 ```ts [TypeScript]
 const result = await Curve.simplify(points, tolerance);
+```
+
+```ts [WebAssembly]
+const result = Curve.simplify(options);
 ```
 
 ```csharp [C#]
@@ -734,10 +794,10 @@ auto result = Curve::simplify(points, tolerance);
 
 **Parameters** (the fields of `SimplifyOptions`)
 
-| Name                                                                     | Type                                         | Required | Description                     |
-| ------------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------------- |
-| `points` (TypeScript, Java, Python, Rust, C++) · `Points` (C#, Go)       | [Vector2](/reference/sdk/models/v#Vector2)[] | yes      | The polyline to simplify.       |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go) | `number`                                     | yes      | The maximum deviation to allow. |
+| Name                                                                                  | Type                                         | Required | Description                     |
+| ------------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------------- |
+| `points` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Points` (C#, Go)       | [Vector2](/reference/sdk/models/v#Vector2)[] | yes      | The polyline to simplify.       |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go) | `number`                                     | yes      | The maximum deviation to allow. |
 
 **Returns** [PointListResult](/reference/sdk/models/p#PointListResult): The simplified polyline
 
@@ -750,6 +810,10 @@ Build the closed outline of a stroked polyline with the given width.
 ```ts [TypeScript]
 const result = await Curve.stroke(points, width);
 const result = await Curve.stroke(points, width, options);
+```
+
+```ts [WebAssembly]
+const result = Curve.stroke(options);
 ```
 
 ```csharp [C#]
@@ -784,11 +848,11 @@ auto result = Curve::stroke(points, width, options);
 
 **Parameters** (the fields of `StrokeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                                         |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | --------------------------------------------------- |
-| `closed` (TypeScript, Java, Python, Rust, C++) · `Closed` (C#, Go) | `boolean` \| `null`                          |          | Whether the centreline is closed (default `false`). |
-| `points` (TypeScript, Java, Python, Rust, C++) · `Points` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2)[] | yes      | The centreline points.                              |
-| `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                     | yes      | The total stroke width.                             |
+| Name                                                                            | Type                                         | Required | Description                                         |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | --------------------------------------------------- |
+| `closed` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Closed` (C#, Go) | `boolean` \| `null`                          |          | Whether the centreline is closed (default `false`). |
+| `points` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Points` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2)[] | yes      | The centreline points.                              |
+| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                     | yes      | The total stroke width.                             |
 
 **Returns** [PointListResult](/reference/sdk/models/p#PointListResult): The closed stroke outline
 
@@ -801,6 +865,10 @@ Return the unit tangent vector at parameter t.
 ```ts [TypeScript]
 const result = await Curve.tangent(curve, t);
 const result = await Curve.tangent(curve, t, options);
+```
+
+```ts [WebAssembly]
+const result = Curve.tangent(options);
 ```
 
 ```csharp [C#]
@@ -835,10 +903,10 @@ auto result = Curve::tangent(curve, t, options);
 
 **Parameters** (the fields of `CurvePointOptions`)
 
-| Name                                                                                            | Type                                           | Required | Description                                                          |
-| ----------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | -------------------------------------------------------------------- |
-| `byArcLength` (TypeScript, Java, Python) · `ByArcLength` (C#, Go) · `by_arc_length` (Rust, C++) | `boolean` \| `null`                            |          | Sample by arc length instead of the raw parameter (default `false`). |
-| `curve` (TypeScript, Java, Python, Rust, C++) · `Curve` (C#, Go)                                | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                                           |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)                                        | `number`                                       | yes      | The position in `0.0..=1.0`.                                         |
+| Name                                                                                                         | Type                                           | Required | Description                                                          |
+| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------- | -------- | -------------------------------------------------------------------- |
+| `byArcLength` (TypeScript, WebAssembly, Java, Python) · `ByArcLength` (C#, Go) · `by_arc_length` (Rust, C++) | `boolean` \| `null`                            |          | Sample by arc length instead of the raw parameter (default `false`). |
+| `curve` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Curve` (C#, Go)                                | [CurveSpec](/reference/sdk/models/c#CurveSpec) | yes      | The curve.                                                           |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)                                        | `number`                                       | yes      | The position in `0.0..=1.0`.                                         |
 
 **Returns** [Vector2](/reference/sdk/models/v#Vector2): The unit tangent at `t`

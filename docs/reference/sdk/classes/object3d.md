@@ -63,6 +63,10 @@ Append a child object to a 3D parent object and return the updated object.
 const result = await object3d.addChild(child);
 ```
 
+```ts [WebAssembly]
+const result = object3d.addChild(options);
+```
+
 ```csharp [C#]
 var result = object3d.AddChild(child);
 ```
@@ -91,10 +95,10 @@ auto result = object3d.add_child(child);
 
 **Parameters** (the fields of `Object3dAddChildOptions`)
 
-| Name                                                               | Type                                               | Required | Description                                                            |
-| ------------------------------------------------------------------ | -------------------------------------------------- | -------- | ---------------------------------------------------------------------- |
-| `child` (TypeScript, Java, Python, Rust, C++) · `Child` (C#, Go)   | [Node3dChild](/reference/sdk/models/n#Node3dChild) | yes      | The child node, storyboard sprite or storyboard layer/group to append. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d)       | yes      | The 3D object to update.                                               |
+| Name                                                                            | Type                                               | Required | Description                                                            |
+| ------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | ---------------------------------------------------------------------- |
+| `child` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Child` (C#, Go)   | [Node3dChild](/reference/sdk/models/n#Node3dChild) | yes      | The child node, storyboard sprite or storyboard layer/group to append. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d)       | yes      | The 3D object to update.                                               |
 
 **Returns** [Object3d](/reference/sdk/models/o#Object3d): Append a child object to a 3D parent object and return the updated object.
 
@@ -106,6 +110,10 @@ Append several children to a 3D parent object and return the updated object.
 
 ```ts [TypeScript]
 const result = await object3d.addChildren(children);
+```
+
+```ts [WebAssembly]
+const result = object3d.addChildren(options);
 ```
 
 ```csharp [C#]
@@ -136,10 +144,10 @@ auto result = object3d.add_children(children);
 
 **Parameters** (the fields of `Object3dAddChildrenOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description                                                                 |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | --------------------------------------------------------------------------- |
-| `children` (TypeScript, Java, Python, Rust, C++) · `Children` (C#, Go) | [Node3dChild](/reference/sdk/models/n#Node3dChild)[] | yes      | The child nodes, storyboard sprites and storyboard layers/groups to append. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)     | [Object3d](/reference/sdk/models/o#Object3d)         | yes      | The 3D object to update.                                                    |
+| Name                                                                                | Type                                                 | Required | Description                                                                 |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | --------------------------------------------------------------------------- |
+| `children` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Children` (C#, Go) | [Node3dChild](/reference/sdk/models/n#Node3dChild)[] | yes      | The child nodes, storyboard sprites and storyboard layers/groups to append. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)     | [Object3d](/reference/sdk/models/o#Object3d)         | yes      | The 3D object to update.                                                    |
 
 **Returns** [Object3d](/reference/sdk/models/o#Object3d): Append several children to a 3D parent object and return the updated object.
 
@@ -151,6 +159,10 @@ Sample the 2D (3D) object's local anchor at a time.
 
 ```ts [TypeScript]
 const result = await object3d.anchorAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.anchorAt(options);
 ```
 
 ```csharp [C#]
@@ -181,10 +193,10 @@ auto result = object3d.anchor_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 2D (3D) object's local anchor at a time.
 
@@ -196,6 +208,10 @@ Sample the 3D object's local X anchor at a time.
 
 ```ts [TypeScript]
 const result = await object3d.anchorXAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.anchorXAt(options);
 ```
 
 ```csharp [C#]
@@ -226,10 +242,10 @@ auto result = object3d.anchor_x_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3D object's local X anchor at a time.
 
@@ -241,6 +257,10 @@ Sample the 3D object's local Y anchor at a time.
 
 ```ts [TypeScript]
 const result = await object3d.anchorYAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.anchorYAt(options);
 ```
 
 ```csharp [C#]
@@ -271,10 +291,10 @@ auto result = object3d.anchor_y_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3D object's local Y anchor at a time.
 
@@ -286,6 +306,10 @@ Sample the 3D object's local Z anchor at a time.
 
 ```ts [TypeScript]
 const result = await object3d.anchorZAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.anchorZAt(options);
 ```
 
 ```csharp [C#]
@@ -316,10 +340,10 @@ auto result = object3d.anchor_z_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3D object's local Z anchor at a time.
 
@@ -333,6 +357,10 @@ Apply a color command to the 2D (3D) object and its descendants.
 const result = await object3d.color(time, color);
 const result = await object3d.color(startTime, endTime, startColor, endColor);
 const result = await object3d.color(easing, startTime, endTime, startColor, endColor);
+```
+
+```ts [WebAssembly]
+const result = object3d.color(options);
 ```
 
 ```csharp [C#]
@@ -371,15 +399,15 @@ auto result = object3d.color(easing, start_time, end_time, start_color, end_colo
 
 **Parameters** (the fields of `Object3dColorOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | A constant color value.                 |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | The color at the end.                   |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | The color at the start.                 |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | A constant color value.                 |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | The color at the end.                   |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | The color at the start.                 |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Apply a color command to the 2D (3D) object and its descendants.
 
@@ -391,6 +419,10 @@ Sample the 2D (3D) object's color at a time.
 
 ```ts [TypeScript]
 const result = await object3d.colorAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.colorAt(options);
 ```
 
 ```csharp [C#]
@@ -421,10 +453,10 @@ auto result = object3d.color_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2D (3D) object's color at a time.
 
@@ -436,6 +468,10 @@ Sample the eased normalized progress (0..1) of the active color command on the O
 
 ```ts [TypeScript]
 const result = await object3d.colorEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.colorEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -466,10 +502,10 @@ auto result = object3d.color_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active color command on the Object3d at a time.
 
@@ -483,6 +519,10 @@ Apply a color-HSB command to the 2D (3D) object and its descendants.
 const result = await object3d.colorHsb(time, color);
 const result = await object3d.colorHsb(startTime, endTime, startColor, endColor);
 const result = await object3d.colorHsb(easing, startTime, endTime, startColor, endColor);
+```
+
+```ts [WebAssembly]
+const result = object3d.colorHsb(options);
 ```
 
 ```csharp [C#]
@@ -521,15 +561,15 @@ auto result = object3d.color_hsb(easing, start_time, end_time, start_color, end_
 
 **Parameters** (the fields of `Object3dColorOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | A constant color value.                 |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | The color at the end.                   |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | The color at the start.                 |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | A constant color value.                 |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | The color at the end.                   |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Color4](/reference/sdk/models/c#Color4) \| `null`     |          | The color at the start.                 |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Apply a color-HSB command to the 2D (3D) object and its descendants.
 
@@ -541,6 +581,10 @@ Sample the 2D (3D) object's color-HSB value at a time.
 
 ```ts [TypeScript]
 const result = await object3d.colorHsbAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.colorHsbAt(options);
 ```
 
 ```csharp [C#]
@@ -571,10 +615,10 @@ auto result = object3d.color_hsb_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2D (3D) object's color-HSB value at a time.
 
@@ -586,6 +630,10 @@ Sample the eased normalized progress (0..1) of the active colorHsb command on th
 
 ```ts [TypeScript]
 const result = await object3d.colorHsbEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.colorHsbEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -616,10 +664,10 @@ auto result = object3d.color_hsb_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active colorHsb command on the Object3d at a time.
 
@@ -631,6 +679,10 @@ Set the 3D object's static configuration (name, layer, export flags) and return 
 
 ```ts [TypeScript]
 const result = await object3d.configure();
+```
+
+```ts [WebAssembly]
+const result = object3d.configure();
 ```
 
 ```csharp [C#]
@@ -673,6 +725,10 @@ const result = await object3d.fade(startTime, endTime, startFade, endFade);
 const result = await object3d.fade(easing, startTime, endTime, startFade, endFade);
 ```
 
+```ts [WebAssembly]
+const result = object3d.fade(options);
+```
+
 ```csharp [C#]
 var result = object3d.Fade(time, fade);
 var result = object3d.Fade(startTime, endTime, startFade, endFade);
@@ -709,15 +765,15 @@ auto result = object3d.fade(easing, start_time, end_time, start_fade, end_fade);
 
 **Parameters** (the fields of `Object3dFadeOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number` \| `null`                                     |          | The opacity at the end.                 |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
-| `opacity` (TypeScript, Java, Python, Rust, C++) · `Opacity` (C#, Go)                     | `number` \| `null`                                     |          | A constant opacity value.               |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number` \| `null`                                     |          | The opacity at the start.               |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number` \| `null`                                     |          | The opacity at the end.                 |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D object to update.                |
+| `opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Opacity` (C#, Go)                     | `number` \| `null`                                     |          | A constant opacity value.               |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number` \| `null`                                     |          | The opacity at the start.               |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Apply an opacity fade command to the 2D (3D) object and its descendants.
 
@@ -729,6 +785,10 @@ Sample the eased normalized progress (0..1) of the active fade command on the Ob
 
 ```ts [TypeScript]
 const result = await object3d.fadeEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.fadeEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -759,10 +819,10 @@ auto result = object3d.fade_easing_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active fade command on the Object3d at a time.
 
@@ -774,6 +834,10 @@ Return the child at an index of a 3D parent object, such as one unit of a text.
 
 ```ts [TypeScript]
 const result = await object3d.getChild(index);
+```
+
+```ts [WebAssembly]
+const result = object3d.getChild(options);
 ```
 
 ```csharp [C#]
@@ -804,10 +868,10 @@ auto result = object3d.get_child(index);
 
 **Parameters** (the fields of `Object3dGetChildOptions`)
 
-| Name                                                               | Type                                         | Required | Description                 |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | --------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)   | `integer`                                    | yes      | The zero-based child index. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D parent object.       |
+| Name                                                                            | Type                                         | Required | Description                 |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | --------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)   | `integer`                                    | yes      | The zero-based child index. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D parent object.       |
 
 **Returns** [Node3d](/reference/sdk/models/n#Node3d): Return the child at an index of a 3D parent object, such as one unit of a text.
 
@@ -819,6 +883,10 @@ Return the 2D (3D) object's identity, hierarchy and configuration information.
 
 ```ts [TypeScript]
 const result = await object3d.info();
+```
+
+```ts [WebAssembly]
+const result = object3d.info();
 ```
 
 ```csharp [C#]
@@ -849,9 +917,9 @@ auto result = object3d.info();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description          |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
+| Name                                                                            | Type                                         | Required | Description          |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
 
 **Returns** [Object3dInfo](/reference/sdk/models/o#Object3dInfo): Return the 2D (3D) object's identity, hierarchy and configuration information.
 
@@ -863,6 +931,10 @@ Return whether the 2D (3D) object has active commands at a time.
 
 ```ts [TypeScript]
 const result = await object3d.isActive(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.isActive(options);
 ```
 
 ```csharp [C#]
@@ -893,10 +965,10 @@ auto result = object3d.is_active(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Return whether the 2D (3D) object has active commands at a time.
 
@@ -908,6 +980,10 @@ Sample the 2D (3D) object's opacity at a time.
 
 ```ts [TypeScript]
 const result = await object3d.opacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.opacityAt(options);
 ```
 
 ```csharp [C#]
@@ -938,10 +1014,10 @@ auto result = object3d.opacity_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D (3D) object's opacity at a time.
 
@@ -955,6 +1031,10 @@ Return the 2D (3D) object's parent in its scene tree, when present.
 const result = await object3d.parent();
 const result = await object3d.parent(scene);
 const result = await object3d.parent(scene, options);
+```
+
+```ts [WebAssembly]
+const result = object3d.parent(options);
 ```
 
 ```csharp [C#]
@@ -993,12 +1073,12 @@ auto result = object3d.parent(scene, options);
 
 **Parameters** (the fields of `ParentOptions`)
 
-| Name                                                                 | Type                                                   | Required | Description                                             |
-| -------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------- |
-| `child` (TypeScript, Java, Python, Rust, C++) · `Child` (C#, Go)     | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The child object.                                       |
-| `child3d` (TypeScript, Java, Python, Rust, C++) · `Child3d` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The child 3D object.                                    |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null`   |          | The root scene, when resolving a scene child parent.    |
-| `scene3d` (TypeScript, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null`   |          | The root 3D scene, when resolving a scene child parent. |
+| Name                                                                              | Type                                                   | Required | Description                                             |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------- |
+| `child` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Child` (C#, Go)     | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The child object.                                       |
+| `child3d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Child3d` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The child 3D object.                                    |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null`   |          | The root scene, when resolving a scene child parent.    |
+| `scene3d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null`   |          | The root 3D scene, when resolving a scene child parent. |
 
 **Returns** [OptionalObject3dResult](/reference/sdk/models/o#OptionalObject3dResult): Return the 2D (3D) object's parent in its scene tree, when present.
 
@@ -1010,6 +1090,10 @@ Sample the 2D (3D) object's local position at a time.
 
 ```ts [TypeScript]
 const result = await object3d.positionAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.positionAt(options);
 ```
 
 ```csharp [C#]
@@ -1040,10 +1124,10 @@ auto result = object3d.position_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 2D (3D) object's local position at a time.
 
@@ -1055,6 +1139,10 @@ Sample the 3D object's local X position at a time.
 
 ```ts [TypeScript]
 const result = await object3d.positionXAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.positionXAt(options);
 ```
 
 ```csharp [C#]
@@ -1085,10 +1173,10 @@ auto result = object3d.position_x_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3D object's local X position at a time.
 
@@ -1100,6 +1188,10 @@ Sample the 3D object's local Y position at a time.
 
 ```ts [TypeScript]
 const result = await object3d.positionYAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.positionYAt(options);
 ```
 
 ```csharp [C#]
@@ -1130,10 +1222,10 @@ auto result = object3d.position_y_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3D object's local Y position at a time.
 
@@ -1145,6 +1237,10 @@ Sample the 3D object's local Z position at a time.
 
 ```ts [TypeScript]
 const result = await object3d.positionZAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.positionZAt(options);
 ```
 
 ```csharp [C#]
@@ -1175,10 +1271,10 @@ auto result = object3d.position_z_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3D object's local Z position at a time.
 
@@ -1190,6 +1286,10 @@ Remove a child by index from a 3D parent object and return the updated object.
 
 ```ts [TypeScript]
 const result = await object3d.removeChild(index);
+```
+
+```ts [WebAssembly]
+const result = object3d.removeChild(options);
 ```
 
 ```csharp [C#]
@@ -1220,10 +1320,10 @@ auto result = object3d.remove_child(index);
 
 **Parameters** (the fields of `Object3dRemoveChildOptions`)
 
-| Name                                                               | Type                                         | Required | Description                 |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | --------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)   | `integer`                                    | yes      | The zero-based child index. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to update.    |
+| Name                                                                            | Type                                         | Required | Description                 |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | --------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)   | `integer`                                    | yes      | The zero-based child index. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to update.    |
 
 **Returns** [Object3d](/reference/sdk/models/o#Object3d): Remove a child by index from a 3D parent object and return the updated object.
 
@@ -1235,6 +1335,10 @@ Remove several children by index from a 3D parent object and return the updated 
 
 ```ts [TypeScript]
 const result = await object3d.removeChildren(indexes);
+```
+
+```ts [WebAssembly]
+const result = object3d.removeChildren(options);
 ```
 
 ```csharp [C#]
@@ -1265,10 +1369,10 @@ auto result = object3d.remove_children(indexes);
 
 **Parameters** (the fields of `Object3dRemoveChildrenOptions`)
 
-| Name                                                                 | Type                                         | Required | Description                   |
-| -------------------------------------------------------------------- | -------------------------------------------- | -------- | ----------------------------- |
-| `indexes` (TypeScript, Java, Python, Rust, C++) · `Indexes` (C#, Go) | `integer`[]                                  | yes      | The zero-based child indexes. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)   | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to update.      |
+| Name                                                                              | Type                                         | Required | Description                   |
+| --------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ----------------------------- |
+| `indexes` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Indexes` (C#, Go) | `integer`[]                                  | yes      | The zero-based child indexes. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)   | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to update.      |
 
 **Returns** [Object3d](/reference/sdk/models/o#Object3d): Remove several children by index from a 3D parent object and return the updated object.
 
@@ -1280,6 +1384,10 @@ Sample the 2D (3D) object's local rotation at a time.
 
 ```ts [TypeScript]
 const result = await object3d.rotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.rotationAt(options);
 ```
 
 ```csharp [C#]
@@ -1310,10 +1418,10 @@ auto result = object3d.rotation_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 2D (3D) object's local rotation at a time.
 
@@ -1325,6 +1433,10 @@ Sample the 3D object's local X rotation at a time.
 
 ```ts [TypeScript]
 const result = await object3d.rotationXAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.rotationXAt(options);
 ```
 
 ```csharp [C#]
@@ -1355,10 +1467,10 @@ auto result = object3d.rotation_x_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3D object's local X rotation at a time.
 
@@ -1370,6 +1482,10 @@ Sample the 3D object's local Y rotation at a time.
 
 ```ts [TypeScript]
 const result = await object3d.rotationYAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.rotationYAt(options);
 ```
 
 ```csharp [C#]
@@ -1400,10 +1516,10 @@ auto result = object3d.rotation_y_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3D object's local Y rotation at a time.
 
@@ -1415,6 +1531,10 @@ Sample the 3D object's local Z rotation at a time.
 
 ```ts [TypeScript]
 const result = await object3d.rotationZAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.rotationZAt(options);
 ```
 
 ```csharp [C#]
@@ -1445,10 +1565,10 @@ auto result = object3d.rotation_z_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3D object's local Z rotation at a time.
 
@@ -1460,6 +1580,10 @@ Sample the 2D (3D) object's local scale at a time.
 
 ```ts [TypeScript]
 const result = await object3d.scaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.scaleAt(options);
 ```
 
 ```csharp [C#]
@@ -1490,10 +1614,10 @@ auto result = object3d.scale_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 2D (3D) object's local scale at a time.
 
@@ -1505,6 +1629,10 @@ Sample the 3D object's local X scale at a time.
 
 ```ts [TypeScript]
 const result = await object3d.scaleXAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.scaleXAt(options);
 ```
 
 ```csharp [C#]
@@ -1535,10 +1663,10 @@ auto result = object3d.scale_x_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3D object's local X scale at a time.
 
@@ -1550,6 +1678,10 @@ Sample the 3D object's local Y scale at a time.
 
 ```ts [TypeScript]
 const result = await object3d.scaleYAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.scaleYAt(options);
 ```
 
 ```csharp [C#]
@@ -1580,10 +1712,10 @@ auto result = object3d.scale_y_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3D object's local Y scale at a time.
 
@@ -1595,6 +1727,10 @@ Sample the 3D object's local Z scale at a time.
 
 ```ts [TypeScript]
 const result = await object3d.scaleZAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.scaleZAt(options);
 ```
 
 ```csharp [C#]
@@ -1625,10 +1761,10 @@ auto result = object3d.scale_z_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3D object's local Z scale at a time.
 
@@ -1640,6 +1776,10 @@ Set whether the 2D (3D) object is excluded from output.
 
 ```ts [TypeScript]
 const result = await object3d.setExclude(exclude);
+```
+
+```ts [WebAssembly]
+const result = object3d.setExclude(options);
 ```
 
 ```csharp [C#]
@@ -1670,10 +1810,10 @@ auto result = object3d.set_exclude(exclude);
 
 **Parameters** (the fields of `Object3dExcludeOptions`)
 
-| Name                                                                 | Type                                         | Required | Description                                 |
-| -------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------------------------- |
-| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go) | `boolean`                                    | yes      | Whether the object is excluded from output. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)   | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to update.                    |
+| Name                                                                              | Type                                         | Required | Description                                 |
+| --------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------------------------- |
+| `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go) | `boolean`                                    | yes      | Whether the object is excluded from output. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)   | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to update.                    |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Set whether the 2D (3D) object is excluded from output.
 
@@ -1685,6 +1825,10 @@ Sample a 3D object node's world transform, opacity and depth state at a time.
 
 ```ts [TypeScript]
 const result = await object3d.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -1715,10 +1859,10 @@ auto result = object3d.state_at(time);
 
 **Parameters** (the fields of `Object3dStateOptions`)
 
-| Name                                                           | Type                                     | Required | Description                      |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
-| `node` (TypeScript, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node3d](/reference/sdk/models/n#Node3d) | yes      | The node to sample.              |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
+| Name                                                                        | Type                                     | Required | Description                      |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
+| `node` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node3d](/reference/sdk/models/n#Node3d) | yes      | The node to sample.              |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
 
 **Returns** [Object3dState](/reference/sdk/models/o#Object3dState): The sampled 3D object state
 
@@ -1730,6 +1874,10 @@ Return the 2D (3D) object subtree's keyframed time span.
 
 ```ts [TypeScript]
 const result = await object3d.timeRange();
+```
+
+```ts [WebAssembly]
+const result = object3d.timeRange();
 ```
 
 ```csharp [C#]
@@ -1760,9 +1908,9 @@ auto result = object3d.time_range();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description               |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect. |
+| Name                                                                            | Type                                         | Required | Description               |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect. |
 
 **Returns** [TimeRangeResult](/reference/sdk/models/t#TimeRangeResult): Return the 2D (3D) object subtree's keyframed time span.
 
@@ -1774,6 +1922,10 @@ Sample the 2D (3D) object's world anchor at a time.
 
 ```ts [TypeScript]
 const result = await object3d.worldAnchorAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.worldAnchorAt(options);
 ```
 
 ```csharp [C#]
@@ -1804,10 +1956,10 @@ auto result = object3d.world_anchor_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 2D (3D) object's world anchor at a time.
 
@@ -1819,6 +1971,10 @@ Sample the 2D (3D) object's world color at a time.
 
 ```ts [TypeScript]
 const result = await object3d.worldColorAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.worldColorAt(options);
 ```
 
 ```csharp [C#]
@@ -1849,10 +2005,10 @@ auto result = object3d.world_color_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2D (3D) object's world color at a time.
 
@@ -1864,6 +2020,10 @@ Sample the 2D (3D) object's world opacity at a time.
 
 ```ts [TypeScript]
 const result = await object3d.worldOpacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.worldOpacityAt(options);
 ```
 
 ```csharp [C#]
@@ -1894,10 +2054,10 @@ auto result = object3d.world_opacity_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2D (3D) object's world opacity at a time.
 
@@ -1909,6 +2069,10 @@ Sample the 2D (3D) object's world position at a time.
 
 ```ts [TypeScript]
 const result = await object3d.worldPositionAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.worldPositionAt(options);
 ```
 
 ```csharp [C#]
@@ -1939,10 +2103,10 @@ auto result = object3d.world_position_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 2D (3D) object's world position at a time.
 
@@ -1954,6 +2118,10 @@ Sample the 2D (3D) object's world rotation at a time.
 
 ```ts [TypeScript]
 const result = await object3d.worldRotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.worldRotationAt(options);
 ```
 
 ```csharp [C#]
@@ -1984,10 +2152,10 @@ auto result = object3d.world_rotation_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 2D (3D) object's world rotation at a time.
 
@@ -1999,6 +2167,10 @@ Sample the 2D (3D) object's world scale at a time.
 
 ```ts [TypeScript]
 const result = await object3d.worldScaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = object3d.worldScaleAt(options);
 ```
 
 ```csharp [C#]
@@ -2029,9 +2201,9 @@ auto result = object3d.world_scale_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 2D (3D) object's world scale at a time.

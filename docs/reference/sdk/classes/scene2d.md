@@ -41,6 +41,10 @@ Add a timeline context to a 2D scene and return the updated scene.
 const result = await scene2d.addTimeline(timeline);
 ```
 
+```ts [WebAssembly]
+const result = scene2d.addTimeline(options);
+```
+
 ```csharp [C#]
 var result = scene2d.AddTimeline(timeline);
 ```
@@ -69,10 +73,10 @@ auto result = scene2d.add_timeline(timeline);
 
 **Parameters** (the fields of `Scene2dAddTimelineOptions`)
 
-| Name                                                                   | Type                                                       | Required | Description          |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)       | [Scene2d](/reference/sdk/models/s#Scene2d)                 | yes      | The scene to update. |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to add. |
+| Name                                                                                | Type                                                       | Required | Description          |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)       | [Scene2d](/reference/sdk/models/s#Scene2d)                 | yes      | The scene to update. |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to add. |
 
 **Returns** [Scene2d](/reference/sdk/models/s#Scene2d): The scene with the timeline added
 
@@ -84,6 +88,10 @@ Sample the 2d scene's color at a time.
 
 ```ts [TypeScript]
 const result = await scene2d.colorAt(time);
+```
+
+```ts [WebAssembly]
+const result = scene2d.colorAt(options);
 ```
 
 ```csharp [C#]
@@ -114,10 +122,10 @@ auto result = scene2d.color_at(time);
 
 **Parameters** (the fields of `Scene2dStateOptions`)
 
-| Name                                                             | Type                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2d scene's color at a time.
 
@@ -129,6 +137,10 @@ Set the 2d scene's static configuration (name, layer, export flags) and return i
 
 ```ts [TypeScript]
 const result = await scene2d.configure();
+```
+
+```ts [WebAssembly]
+const result = scene2d.configure();
 ```
 
 ```csharp [C#]
@@ -171,6 +183,10 @@ const result = await scene2d.createCamera2d(index);
 const result = await scene2d.createCamera2d(index, options);
 ```
 
+```ts [WebAssembly]
+const result = scene2d.createCamera2d(options);
+```
+
 ```csharp [C#]
 var result = scene2d.CreateCamera2d();
 var result = scene2d.CreateCamera2d(index);
@@ -207,10 +223,10 @@ auto result = scene2d.create_camera2d(index, options);
 
 **Parameters** (the fields of `SceneCameraCreateOptions`)
 
-| Name                                                             | Type                | Required | Description                         |
-| ---------------------------------------------------------------- | ------------------- | -------- | ----------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional camera selection index. |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional camera name.            |
+| Name                                                                          | Type                | Required | Description                         |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | ----------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional camera selection index. |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional camera name.            |
 
 **Returns** [Camera2d](/reference/sdk/models/c#Camera2d): Create a 2D camera value for the 2d scene.
 
@@ -224,6 +240,10 @@ Create a 3D camera value for the 2d scene.
 const result = await scene2d.createCamera3d();
 const result = await scene2d.createCamera3d(index);
 const result = await scene2d.createCamera3d(index, options);
+```
+
+```ts [WebAssembly]
+const result = scene2d.createCamera3d(options);
 ```
 
 ```csharp [C#]
@@ -262,11 +282,11 @@ auto result = scene2d.create_camera3d(index, options);
 
 **Parameters** (the fields of `SceneCamera3dCreateOptions`)
 
-| Name                                                             | Type                                                           | Required | Description                         |
-| ---------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ----------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                                            |          | An optional camera selection index. |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)   | [Camera3dKind](/reference/sdk/models/c#Camera3dKind) \| `null` |          | The 3D projection kind.             |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                                             |          | An optional camera name.            |
+| Name                                                                          | Type                                                           | Required | Description                         |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ----------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                                            |          | An optional camera selection index. |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)   | [Camera3dKind](/reference/sdk/models/c#Camera3dKind) \| `null` |          | The 3D projection kind.             |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                                             |          | An optional camera name.            |
 
 **Returns** [Camera3d](/reference/sdk/models/c#Camera3d): Create a 3D camera value for the 2d scene.
 
@@ -280,6 +300,10 @@ Create a group node in the 2d scene.
 const result = await scene2d.createNode();
 const result = await scene2d.createNode(layer);
 const result = await scene2d.createNode(layer, name);
+```
+
+```ts [WebAssembly]
+const result = scene2d.createNode(options);
 ```
 
 ```csharp [C#]
@@ -318,11 +342,11 @@ auto result = scene2d.create_node(layer, name);
 
 **Parameters** (the fields of `Node2dCreateOptions`)
 
-| Name                                                                                           | Type                                                   | Required | Description                                                              |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The target layer: an osu! layer assignment or a storyboard layer handle. |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
+| Name                                                                                                        | Type                                                   | Required | Description                                                              |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The target layer: an osu! layer assignment or a storyboard layer handle. |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
 
 **Returns** [Node2d](/reference/sdk/models/n#Node2d): Create a group node in the 2d scene.
 
@@ -336,6 +360,10 @@ Find a camera attached to the 2d scene by index or name.
 const result = await scene2d.getCamera();
 const result = await scene2d.getCamera(index);
 const result = await scene2d.getCamera(index, options);
+```
+
+```ts [WebAssembly]
+const result = scene2d.getCamera(options);
 ```
 
 ```csharp [C#]
@@ -374,12 +402,12 @@ auto result = scene2d.get_camera(index, options);
 
 **Parameters** (the fields of `SceneCameraLookupOptions`)
 
-| Name                                                                 | Type                                                 | Required | Description                  |
-| -------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ---------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)     | `integer` \| `null`                                  |          | The camera index to look up. |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)       | `string` \| `null`                                   |          | The camera name to look up.  |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene.            |
-| `scene3d` (TypeScript, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene.         |
+| Name                                                                              | Type                                                 | Required | Description                  |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ---------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)     | `integer` \| `null`                                  |          | The camera index to look up. |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)       | `string` \| `null`                                   |          | The camera name to look up.  |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene.            |
+| `scene3d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene.         |
 
 **Returns** [SceneCameraValue](/reference/sdk/models/s#SceneCameraValue): Find a camera attached to the 2d scene by index or name.
 
@@ -393,6 +421,10 @@ Find a 2D camera attached to the 2d scene by index or name.
 const result = await scene2d.getCamera2d();
 const result = await scene2d.getCamera2d(index);
 const result = await scene2d.getCamera2d(index, options);
+```
+
+```ts [WebAssembly]
+const result = scene2d.getCamera2d(options);
 ```
 
 ```csharp [C#]
@@ -431,12 +463,12 @@ auto result = scene2d.get_camera2d(index, options);
 
 **Parameters** (the fields of `SceneCameraLookupOptions`)
 
-| Name                                                                 | Type                                                 | Required | Description                  |
-| -------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ---------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)     | `integer` \| `null`                                  |          | The camera index to look up. |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)       | `string` \| `null`                                   |          | The camera name to look up.  |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene.            |
-| `scene3d` (TypeScript, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene.         |
+| Name                                                                              | Type                                                 | Required | Description                  |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ---------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)     | `integer` \| `null`                                  |          | The camera index to look up. |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)       | `string` \| `null`                                   |          | The camera name to look up.  |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene.            |
+| `scene3d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene.         |
 
 **Returns** [Camera2d](/reference/sdk/models/c#Camera2d): Find a 2D camera attached to the 2d scene by index or name.
 
@@ -450,6 +482,10 @@ Find a 3D camera attached to the 2d scene by index or name.
 const result = await scene2d.getCamera3d();
 const result = await scene2d.getCamera3d(index);
 const result = await scene2d.getCamera3d(index, options);
+```
+
+```ts [WebAssembly]
+const result = scene2d.getCamera3d(options);
 ```
 
 ```csharp [C#]
@@ -488,12 +524,12 @@ auto result = scene2d.get_camera3d(index, options);
 
 **Parameters** (the fields of `SceneCameraLookupOptions`)
 
-| Name                                                                 | Type                                                 | Required | Description                  |
-| -------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ---------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)     | `integer` \| `null`                                  |          | The camera index to look up. |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)       | `string` \| `null`                                   |          | The camera name to look up.  |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene.            |
-| `scene3d` (TypeScript, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene.         |
+| Name                                                                              | Type                                                 | Required | Description                  |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ---------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)     | `integer` \| `null`                                  |          | The camera index to look up. |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)       | `string` \| `null`                                   |          | The camera name to look up.  |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene.            |
+| `scene3d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene.         |
 
 **Returns** [Camera3d](/reference/sdk/models/c#Camera3d): Find a 3D camera attached to the 2d scene by index or name.
 
@@ -507,6 +543,10 @@ Find a node in the 2d scene by index or name.
 const result = await scene2d.getNode();
 const result = await scene2d.getNode(index);
 const result = await scene2d.getNode(index, options);
+```
+
+```ts [WebAssembly]
+const result = scene2d.getNode(options);
 ```
 
 ```csharp [C#]
@@ -545,12 +585,12 @@ auto result = scene2d.get_node(index, options);
 
 **Parameters** (the fields of `RuntimeObjectLookupOptions`)
 
-| Name                                                                 | Type                                                 | Required | Description                                             |
-| -------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)     | `integer` \| `null`                                  |          | The object index to look up.                            |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)       | `string` \| `null`                                   |          | The object name to look up.                             |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene, when looking inside a scene value.    |
-| `scene3d` (TypeScript, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene, when looking inside a scene value. |
+| Name                                                                              | Type                                                 | Required | Description                                             |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)     | `integer` \| `null`                                  |          | The object index to look up.                            |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)       | `string` \| `null`                                   |          | The object name to look up.                             |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene2d](/reference/sdk/models/s#Scene2d) \| `null` |          | The target scene, when looking inside a scene value.    |
+| `scene3d` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene3d` (C#, Go) | [Scene3d](/reference/sdk/models/s#Scene3d) \| `null` |          | The target 3D scene, when looking inside a scene value. |
 
 **Returns** [Node2d](/reference/sdk/models/n#Node2d): Find a node in the 2d scene by index or name.
 
@@ -562,6 +602,10 @@ Return the 2d scene's identity, root, timeline and bake information.
 
 ```ts [TypeScript]
 const result = await scene2d.info();
+```
+
+```ts [WebAssembly]
+const result = scene2d.info();
 ```
 
 ```csharp [C#]
@@ -592,9 +636,9 @@ auto result = scene2d.info();
 
 **Parameters**
 
-| Name                                                             | Type                                       | Required | Description              |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to inspect. |
+| Name                                                                          | Type                                       | Required | Description              |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to inspect. |
 
 **Returns** [Scene2dInfo](/reference/sdk/models/s#Scene2dInfo): Return the 2d scene's identity, root, timeline and bake information.
 
@@ -606,6 +650,10 @@ Sample the 2d scene's opacity at a time.
 
 ```ts [TypeScript]
 const result = await scene2d.opacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = scene2d.opacityAt(options);
 ```
 
 ```csharp [C#]
@@ -636,10 +684,10 @@ auto result = scene2d.opacity_at(time);
 
 **Parameters** (the fields of `Scene2dStateOptions`)
 
-| Name                                                             | Type                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d scene's opacity at a time.
 
@@ -651,6 +699,10 @@ Sample the 2d scene's position at a time.
 
 ```ts [TypeScript]
 const result = await scene2d.positionAt(time);
+```
+
+```ts [WebAssembly]
+const result = scene2d.positionAt(options);
 ```
 
 ```csharp [C#]
@@ -681,10 +733,10 @@ auto result = scene2d.position_at(time);
 
 **Parameters** (the fields of `Scene2dStateOptions`)
 
-| Name                                                             | Type                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d scene's position at a time.
 
@@ -696,6 +748,10 @@ Sample the 2d scene's rotation at a time.
 
 ```ts [TypeScript]
 const result = await scene2d.rotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = scene2d.rotationAt(options);
 ```
 
 ```csharp [C#]
@@ -726,10 +782,10 @@ auto result = scene2d.rotation_at(time);
 
 **Parameters** (the fields of `Scene2dStateOptions`)
 
-| Name                                                             | Type                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d scene's rotation at a time.
 
@@ -741,6 +797,10 @@ Sample the 2d scene's scale at a time.
 
 ```ts [TypeScript]
 const result = await scene2d.scaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = scene2d.scaleAt(options);
 ```
 
 ```csharp [C#]
@@ -771,10 +831,10 @@ auto result = scene2d.scale_at(time);
 
 **Parameters** (the fields of `Scene2dStateOptions`)
 
-| Name                                                             | Type                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d scene's scale at a time.
 
@@ -786,6 +846,10 @@ Sample the 2d scene's state at a time.
 
 ```ts [TypeScript]
 const result = await scene2d.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = scene2d.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -816,10 +880,10 @@ auto result = scene2d.state_at(time);
 
 **Parameters** (the fields of `Scene2dStateOptions`)
 
-| Name                                                             | Type                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
 **Returns** [Scene2dState](/reference/sdk/models/s#Scene2dState): Sample the 2d scene's state at a time.
 
@@ -831,6 +895,10 @@ Sample the 2d scene's world color at a time.
 
 ```ts [TypeScript]
 const result = await scene2d.worldColorAt(time);
+```
+
+```ts [WebAssembly]
+const result = scene2d.worldColorAt(options);
 ```
 
 ```csharp [C#]
@@ -861,10 +929,10 @@ auto result = scene2d.world_color_at(time);
 
 **Parameters** (the fields of `Scene2dStateOptions`)
 
-| Name                                                             | Type                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2d scene's world color at a time.
 
@@ -876,6 +944,10 @@ Sample the 2d scene's world opacity at a time.
 
 ```ts [TypeScript]
 const result = await scene2d.worldOpacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = scene2d.worldOpacityAt(options);
 ```
 
 ```csharp [C#]
@@ -906,10 +978,10 @@ auto result = scene2d.world_opacity_at(time);
 
 **Parameters** (the fields of `Scene2dStateOptions`)
 
-| Name                                                             | Type                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d scene's world opacity at a time.
 
@@ -921,6 +993,10 @@ Sample the 2d scene's world position at a time.
 
 ```ts [TypeScript]
 const result = await scene2d.worldPositionAt(time);
+```
+
+```ts [WebAssembly]
+const result = scene2d.worldPositionAt(options);
 ```
 
 ```csharp [C#]
@@ -951,10 +1027,10 @@ auto result = scene2d.world_position_at(time);
 
 **Parameters** (the fields of `Scene2dStateOptions`)
 
-| Name                                                             | Type                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d scene's world position at a time.
 
@@ -966,6 +1042,10 @@ Sample the 2d scene's world rotation at a time.
 
 ```ts [TypeScript]
 const result = await scene2d.worldRotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = scene2d.worldRotationAt(options);
 ```
 
 ```csharp [C#]
@@ -996,10 +1076,10 @@ auto result = scene2d.world_rotation_at(time);
 
 **Parameters** (the fields of `Scene2dStateOptions`)
 
-| Name                                                             | Type                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d scene's world rotation at a time.
 
@@ -1011,6 +1091,10 @@ Sample the 2d scene's world scale at a time.
 
 ```ts [TypeScript]
 const result = await scene2d.worldScaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = scene2d.worldScaleAt(options);
 ```
 
 ```csharp [C#]
@@ -1041,9 +1125,9 @@ auto result = scene2d.world_scale_at(time);
 
 **Parameters** (the fields of `Scene2dStateOptions`)
 
-| Name                                                             | Type                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go) | [Scene2d](/reference/sdk/models/s#Scene2d) | yes      | The 2D scene to sample.          |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`                                   | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d scene's world scale at a time.

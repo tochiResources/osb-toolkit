@@ -27,6 +27,10 @@ const result = await Parsing.parseGltf(bytes);
 const result = await Parsing.parseGltf(bytes, options);
 ```
 
+```ts [WebAssembly]
+const result = Parsing.parseGltf(options);
+```
+
 ```csharp [C#]
 var result = Parsing.ParseGltf(bytes);
 var result = Parsing.ParseGltf(bytes, options);
@@ -59,10 +63,10 @@ auto result = Parsing::parse_gltf(bytes, options);
 
 **Parameters** (the fields of `ParseBytesOptions`)
 
-| Name                                                                                              | Type                                                       | Required | Description               |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------- |
-| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go)                                  | `integer`[]                                                | yes      | The file bytes.           |
-| `parseOptions` (TypeScript, Java, Python) · `ParseOptions` (C#, Go) · `parse_options` (Rust, C++) | [ObjParseOptions](/reference/sdk/models/o#ObjParseOptions) |          | Parsing/material options. |
+| Name                                                                                                           | Type                                                       | Required | Description               |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------- |
+| `bytes` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bytes` (C#, Go)                                  | `integer`[]                                                | yes      | The file bytes.           |
+| `parseOptions` (TypeScript, WebAssembly, Java, Python) · `ParseOptions` (C#, Go) · `parse_options` (Rust, C++) | [ObjParseOptions](/reference/sdk/models/o#ObjParseOptions) |          | Parsing/material options. |
 
 **Returns** [Node3d](/reference/sdk/models/n#Node3d): The parsed mesh node
 
@@ -75,6 +79,10 @@ Parse Wavefront OBJ text into a 3D mesh node.
 ```ts [TypeScript]
 const result = await Parsing.parseObj(text);
 const result = await Parsing.parseObj(text, options);
+```
+
+```ts [WebAssembly]
+const result = Parsing.parseObj(options);
 ```
 
 ```csharp [C#]
@@ -109,10 +117,10 @@ auto result = Parsing::parse_obj(text, options);
 
 **Parameters** (the fields of `ParseObjOptions`)
 
-| Name                                                                                              | Type                                                       | Required | Description               |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------- |
-| `parseOptions` (TypeScript, Java, Python) · `ParseOptions` (C#, Go) · `parse_options` (Rust, C++) | [ObjParseOptions](/reference/sdk/models/o#ObjParseOptions) |          | Parsing/material options. |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)                                    | `string`                                                   | yes      | The OBJ text.             |
+| Name                                                                                                           | Type                                                       | Required | Description               |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------- |
+| `parseOptions` (TypeScript, WebAssembly, Java, Python) · `ParseOptions` (C#, Go) · `parse_options` (Rust, C++) | [ObjParseOptions](/reference/sdk/models/o#ObjParseOptions) |          | Parsing/material options. |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)                                    | `string`                                                   | yes      | The OBJ text.             |
 
 **Returns** [Node3d](/reference/sdk/models/n#Node3d): The parsed mesh node
 
@@ -124,6 +132,10 @@ Parse .osb storyboard text into a sprite-count summary.
 
 ```ts [TypeScript]
 const result = await Parsing.parseOsb(text);
+```
+
+```ts [WebAssembly]
+const result = Parsing.parseOsb(options);
 ```
 
 ```csharp [C#]
@@ -154,9 +166,9 @@ auto result = Parsing::parse_osb(text);
 
 **Parameters** (the fields of `TextRequestOptions`)
 
-| Name                                                           | Type     | Required | Description       |
-| -------------------------------------------------------------- | -------- | -------- | ----------------- |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
+| Name                                                                        | Type     | Required | Description       |
+| --------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
 
 **Returns** [ParseOsbResult](/reference/sdk/models/p#ParseOsbResult): The storyboard summary
 
@@ -168,6 +180,10 @@ Parse .osu beatmap text into the typed beatmap model.
 
 ```ts [TypeScript]
 const result = await Parsing.parseOsu(text);
+```
+
+```ts [WebAssembly]
+const result = Parsing.parseOsu(options);
 ```
 
 ```csharp [C#]
@@ -198,9 +214,9 @@ auto result = Parsing::parse_osu(text);
 
 **Parameters** (the fields of `TextRequestOptions`)
 
-| Name                                                           | Type     | Required | Description       |
-| -------------------------------------------------------------- | -------- | -------- | ----------------- |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
+| Name                                                                        | Type     | Required | Description       |
+| --------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
 
 **Returns** [Beatmap](/reference/sdk/models/b#Beatmap): The parsed beatmap
 
@@ -213,6 +229,10 @@ Parse binary or text STL mesh data into a 3D mesh node.
 ```ts [TypeScript]
 const result = await Parsing.parseStl(bytes);
 const result = await Parsing.parseStl(bytes, options);
+```
+
+```ts [WebAssembly]
+const result = Parsing.parseStl(options);
 ```
 
 ```csharp [C#]
@@ -247,10 +267,10 @@ auto result = Parsing::parse_stl(bytes, options);
 
 **Parameters** (the fields of `ParseBytesOptions`)
 
-| Name                                                                                              | Type                                                       | Required | Description               |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------- |
-| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go)                                  | `integer`[]                                                | yes      | The file bytes.           |
-| `parseOptions` (TypeScript, Java, Python) · `ParseOptions` (C#, Go) · `parse_options` (Rust, C++) | [ObjParseOptions](/reference/sdk/models/o#ObjParseOptions) |          | Parsing/material options. |
+| Name                                                                                                           | Type                                                       | Required | Description               |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------- |
+| `bytes` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bytes` (C#, Go)                                  | `integer`[]                                                | yes      | The file bytes.           |
+| `parseOptions` (TypeScript, WebAssembly, Java, Python) · `ParseOptions` (C#, Go) · `parse_options` (Rust, C++) | [ObjParseOptions](/reference/sdk/models/o#ObjParseOptions) |          | Parsing/material options. |
 
 **Returns** [Node3d](/reference/sdk/models/n#Node3d): The parsed mesh node
 
@@ -262,6 +282,10 @@ Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers,
 
 ```ts [TypeScript]
 const result = await Parsing.parseStoryboard(text);
+```
+
+```ts [WebAssembly]
+const result = Parsing.parseStoryboard(options);
 ```
 
 ```csharp [C#]
@@ -292,8 +316,8 @@ auto result = Parsing::parse_storyboard(text);
 
 **Parameters** (the fields of `TextRequestOptions`)
 
-| Name                                                           | Type     | Required | Description       |
-| -------------------------------------------------------------- | -------- | -------- | ----------------- |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
+| Name                                                                        | Type     | Required | Description       |
+| --------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
 
 **Returns** [Storyboard](/reference/sdk/models/s#Storyboard): The parsed storyboard

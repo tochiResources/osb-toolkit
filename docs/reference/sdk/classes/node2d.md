@@ -79,6 +79,10 @@ const result = await node2d.additive(time);
 const result = await node2d.additive(startTime, endTime);
 ```
 
+```ts [WebAssembly]
+const result = node2d.additive(options);
+```
+
 ```csharp [C#]
 var result = node2d.Additive(time);
 var result = node2d.Additive(startTime, endTime);
@@ -111,11 +115,11 @@ auto result = node2d.additive(start_time, end_time);
 
 **Parameters** (the fields of `Node2dToggleCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                                                                           |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                                                              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
+| Name                                                                                                  | Type                                                   | Required | Description                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                                                              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Toggle additive blending on to the 2d node.
 
@@ -127,6 +131,10 @@ Sample the eased normalized progress (0..1) of the active additive command on th
 
 ```ts [TypeScript]
 const result = await node2d.additiveEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.additiveEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -157,10 +165,10 @@ auto result = node2d.additive_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active additive command on the Node2d at a time.
 
@@ -174,6 +182,10 @@ Append an anchor command to the 2d node.
 const result = await node2d.anchor(time, anchor);
 const result = await node2d.anchor(startTime, endTime, startAnchor, endAnchor);
 const result = await node2d.anchor(easing, startTime, endTime, startAnchor, endAnchor);
+```
+
+```ts [WebAssembly]
+const result = node2d.anchor(options);
 ```
 
 ```csharp [C#]
@@ -212,14 +224,14 @@ auto result = node2d.anchor(easing, start_time, end_time, start_anchor, end_anch
 
 **Parameters** (the fields of `Node2dVectorCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector2](/reference/sdk/models/v#Vector2)             |          | The ending vector value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)             | yes      | The starting vector value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector2](/reference/sdk/models/v#Vector2)             |          | The ending vector value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)             | yes      | The starting vector value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an anchor command to the 2d node.
 
@@ -231,6 +243,10 @@ Sample the 2d node's local anchor at a time.
 
 ```ts [TypeScript]
 const result = await node2d.anchorAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.anchorAt(options);
 ```
 
 ```csharp [C#]
@@ -261,10 +277,10 @@ auto result = node2d.anchor_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d node's local anchor at a time.
 
@@ -276,6 +292,10 @@ Sample the eased normalized progress (0..1) of the active anchor command on the 
 
 ```ts [TypeScript]
 const result = await node2d.anchorEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.anchorEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -306,10 +326,10 @@ auto result = node2d.anchor_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchor command on the Node2d at a time.
 
@@ -323,6 +343,10 @@ Append an X-axis anchor command to the 2d node.
 const result = await node2d.anchorX(time, anchorX);
 const result = await node2d.anchorX(startTime, endTime, startAnchorX, endAnchorX);
 const result = await node2d.anchorX(easing, startTime, endTime, startAnchorX, endAnchorX);
+```
+
+```ts [WebAssembly]
+const result = node2d.anchorX(options);
 ```
 
 ```csharp [C#]
@@ -361,14 +385,14 @@ auto result = node2d.anchor_x(easing, start_time, end_time, start_anchor_x, end_
 
 **Parameters** (the fields of `Node2dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an X-axis anchor command to the 2d node.
 
@@ -380,6 +404,10 @@ Sample the eased normalized progress (0..1) of the active anchorX command on the
 
 ```ts [TypeScript]
 const result = await node2d.anchorXEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.anchorXEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -410,10 +438,10 @@ auto result = node2d.anchor_x_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchorX command on the Node2d at a time.
 
@@ -427,6 +455,10 @@ Append a Y-axis anchor command to the 2d node.
 const result = await node2d.anchorY(time, anchorY);
 const result = await node2d.anchorY(startTime, endTime, startAnchorY, endAnchorY);
 const result = await node2d.anchorY(easing, startTime, endTime, startAnchorY, endAnchorY);
+```
+
+```ts [WebAssembly]
+const result = node2d.anchorY(options);
 ```
 
 ```csharp [C#]
@@ -465,14 +497,14 @@ auto result = node2d.anchor_y(easing, start_time, end_time, start_anchor_y, end_
 
 **Parameters** (the fields of `Node2dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Y-axis anchor command to the 2d node.
 
@@ -484,6 +516,10 @@ Sample the eased normalized progress (0..1) of the active anchorY command on the
 
 ```ts [TypeScript]
 const result = await node2d.anchorYEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.anchorYEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -514,10 +550,10 @@ auto result = node2d.anchor_y_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active anchorY command on the Node2d at a time.
 
@@ -531,6 +567,10 @@ Remove all commands from the 2d node.
 const result = await node2d.clearAllCommands();
 const result = await node2d.clearAllCommands(cleanCut);
 const result = await node2d.clearAllCommands(cleanCut, options);
+```
+
+```ts [WebAssembly]
+const result = node2d.clearAllCommands(options);
 ```
 
 ```csharp [C#]
@@ -569,13 +609,13 @@ auto result = node2d.clear_all_commands(clean_cut, options);
 
 **Parameters** (the fields of `Node2dClearOptions`)
 
-| Name                                                                                  | Type                                                                             | Required | Description                               |
-| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ----------------------------------------- |
-| `cleanCut` (TypeScript, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether overlapping commands are trimmed. |
-| `fromTime` (TypeScript, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                               |          | The range start in milliseconds.          |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The optional command kind to clear.       |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                    | [Object2d](/reference/sdk/models/o#Object2d) \| `null`                           |          | The 2D object to update.                  |
-| `toTime` (TypeScript, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                               |          | The range end in milliseconds.            |
+| Name                                                                                               | Type                                                                             | Required | Description                               |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ----------------------------------------- |
+| `cleanCut` (TypeScript, WebAssembly, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether overlapping commands are trimmed. |
+| `fromTime` (TypeScript, WebAssembly, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                               |          | The range start in milliseconds.          |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The optional command kind to clear.       |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                    | [Object2d](/reference/sdk/models/o#Object2d) \| `null`                           |          | The 2D object to update.                  |
+| `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                               |          | The range end in milliseconds.            |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Remove all commands from the 2d node.
 
@@ -589,6 +629,10 @@ Clear matching commands from the 2d node.
 const result = await node2d.clearCommands();
 const result = await node2d.clearCommands(cleanCut);
 const result = await node2d.clearCommands(cleanCut, options);
+```
+
+```ts [WebAssembly]
+const result = node2d.clearCommands(options);
 ```
 
 ```csharp [C#]
@@ -627,13 +671,13 @@ auto result = node2d.clear_commands(clean_cut, options);
 
 **Parameters** (the fields of `Node2dClearOptions`)
 
-| Name                                                                                  | Type                                                                             | Required | Description                               |
-| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ----------------------------------------- |
-| `cleanCut` (TypeScript, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether overlapping commands are trimmed. |
-| `fromTime` (TypeScript, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                               |          | The range start in milliseconds.          |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The optional command kind to clear.       |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                    | [Object2d](/reference/sdk/models/o#Object2d) \| `null`                           |          | The 2D object to update.                  |
-| `toTime` (TypeScript, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                               |          | The range end in milliseconds.            |
+| Name                                                                                               | Type                                                                             | Required | Description                               |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | ----------------------------------------- |
+| `cleanCut` (TypeScript, WebAssembly, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether overlapping commands are trimmed. |
+| `fromTime` (TypeScript, WebAssembly, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                               |          | The range start in milliseconds.          |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The optional command kind to clear.       |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                    | [Object2d](/reference/sdk/models/o#Object2d) \| `null`                           |          | The 2D object to update.                  |
+| `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                               |          | The range end in milliseconds.            |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Clear matching commands from the 2d node.
 
@@ -656,6 +700,10 @@ const result = await node2d.command(
   endValue,
   options
 );
+```
+
+```ts [WebAssembly]
+const result = node2d.command(options);
 ```
 
 ```csharp [C#]
@@ -698,16 +746,16 @@ auto result = node2d.command(kind, easing, start_time, end_time, start_value, en
 
 **Parameters** (the fields of `Node2dCommandOptions`)
 
-| Name                                                                                     | Type                                                                   | Required | Description                                 |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)                     |          | The easing function.                        |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`         |          | The command's end value payload.            |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                               |          | The command end time in milliseconds.       |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                           | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) |          | The command kind.                           |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null`                 |          | The 2D object to update.                    |
-| `parameter` (TypeScript, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) \| `null`       |          | The parameter kind for a parameter command. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`         |          | The command's start value payload.          |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                               |          | The command start time in milliseconds.     |
+| Name                                                                                                  | Type                                                                   | Required | Description                                 |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)                     |          | The easing function.                        |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`         |          | The command's end value payload.            |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                               |          | The command end time in milliseconds.       |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                           | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) |          | The command kind.                           |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null`                 |          | The 2D object to update.                    |
+| `parameter` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) \| `null`       |          | The parameter kind for a parameter command. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`         |          | The command's start value payload.          |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                               |          | The command start time in milliseconds.     |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a transform command to the 2d node.
 
@@ -719,6 +767,10 @@ Return the 2d node's commands, loops and triggers.
 
 ```ts [TypeScript]
 const result = await node2d.commands();
+```
+
+```ts [WebAssembly]
+const result = node2d.commands();
 ```
 
 ```csharp [C#]
@@ -749,9 +801,9 @@ auto result = node2d.commands();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description               |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect. |
+| Name                                                                            | Type                                         | Required | Description               |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect. |
 
 **Returns** [SpriteCommandsResult](/reference/sdk/models/s#SpriteCommandsResult): Return the 2d node's commands, loops and triggers.
 
@@ -763,6 +815,10 @@ Return command statistics for the 2d node.
 
 ```ts [TypeScript]
 const result = await node2d.commandStats();
+```
+
+```ts [WebAssembly]
+const result = node2d.commandStats();
 ```
 
 ```csharp [C#]
@@ -793,9 +849,9 @@ auto result = node2d.command_stats();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description               |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect. |
+| Name                                                                            | Type                                         | Required | Description               |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect. |
 
 **Returns** [SpriteCommandStats](/reference/sdk/models/s#SpriteCommandStats): Return command statistics for the 2d node.
 
@@ -807,6 +863,10 @@ Set the 2d node's static configuration (name, layer, export flags) and return it
 
 ```ts [TypeScript]
 const result = await node2d.configure();
+```
+
+```ts [WebAssembly]
+const result = node2d.configure();
 ```
 
 ```csharp [C#]
@@ -847,6 +907,10 @@ Close the most recent loop or trigger command group on the 2d node.
 const result = await node2d.endGroup();
 ```
 
+```ts [WebAssembly]
+const result = node2d.endGroup();
+```
+
 ```csharp [C#]
 var result = node2d.EndGroup();
 ```
@@ -875,9 +939,9 @@ auto result = node2d.end_group();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description               |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | ------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect. |
+| Name                                                                            | Type                                         | Required | Description               |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | ------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Close the most recent loop or trigger command group on the 2d node.
 
@@ -890,6 +954,10 @@ Toggle horizontal flipping on to the 2d node.
 ```ts [TypeScript]
 const result = await node2d.flipH(time);
 const result = await node2d.flipH(startTime, endTime);
+```
+
+```ts [WebAssembly]
+const result = node2d.flipH(options);
 ```
 
 ```csharp [C#]
@@ -924,11 +992,11 @@ auto result = node2d.flip_h(start_time, end_time);
 
 **Parameters** (the fields of `Node2dToggleCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                                                                           |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                                                              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
+| Name                                                                                                  | Type                                                   | Required | Description                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                                                              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Toggle horizontal flipping on to the 2d node.
 
@@ -940,6 +1008,10 @@ Sample the eased normalized progress (0..1) of the active flipH command on the N
 
 ```ts [TypeScript]
 const result = await node2d.flipHEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.flipHEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -970,10 +1042,10 @@ auto result = node2d.flip_h_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active flipH command on the Node2d at a time.
 
@@ -986,6 +1058,10 @@ Toggle vertical flipping on to the 2d node.
 ```ts [TypeScript]
 const result = await node2d.flipV(time);
 const result = await node2d.flipV(startTime, endTime);
+```
+
+```ts [WebAssembly]
+const result = node2d.flipV(options);
 ```
 
 ```csharp [C#]
@@ -1020,11 +1096,11 @@ auto result = node2d.flip_v(start_time, end_time);
 
 **Parameters** (the fields of `Node2dToggleCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                                                                           |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                                                              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
+| Name                                                                                                  | Type                                                   | Required | Description                                                                           |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------- |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The time the toggle ends in milliseconds; equal to `startTime` for an instant toggle. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                                                              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The time the toggle starts in milliseconds.                                           |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Toggle vertical flipping on to the 2d node.
 
@@ -1036,6 +1112,10 @@ Sample the eased normalized progress (0..1) of the active flipV command on the N
 
 ```ts [TypeScript]
 const result = await node2d.flipVEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.flipVEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1066,10 +1146,10 @@ auto result = node2d.flip_v_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active flipV command on the Node2d at a time.
 
@@ -1081,6 +1161,10 @@ Return the 2d node's identity, hierarchy and transform information.
 
 ```ts [TypeScript]
 const result = await node2d.info();
+```
+
+```ts [WebAssembly]
+const result = node2d.info();
 ```
 
 ```csharp [C#]
@@ -1111,9 +1195,9 @@ auto result = node2d.info();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description          |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object value. |
+| Name                                                                            | Type                                         | Required | Description          |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object value. |
 
 **Returns** [Node2dInfo](/reference/sdk/models/n#Node2dInfo): Return the 2d node's identity, hierarchy and transform information.
 
@@ -1126,6 +1210,10 @@ Check whether the 2d node's sampled bounds intersect the screen.
 ```ts [TypeScript]
 const result = await node2d.inScreenBounds(time, size);
 const result = await node2d.inScreenBounds(time, size, options);
+```
+
+```ts [WebAssembly]
+const result = node2d.inScreenBounds(options);
 ```
 
 ```csharp [C#]
@@ -1160,13 +1248,13 @@ auto result = node2d.in_screen_bounds(time, size, options);
 
 **Parameters** (the fields of `Node2dBoundsOptions`)
 
-| Name                                                                                              | Type                                                 | Required | Description                      |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------- |
-| `bounds` (TypeScript, Java, Python, Rust, C++) · `Bounds` (C#, Go)                                | [Box2](/reference/sdk/models/b#Box2) \| `null`       |          | A custom bounds rectangle.       |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                                | [Object2d](/reference/sdk/models/o#Object2d)         | yes      | The 2D object to inspect.        |
-| `originOffset` (TypeScript, Java, Python) · `OriginOffset` (C#, Go) · `origin_offset` (Rust, C++) | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | An additional origin offset.     |
-| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector3](/reference/sdk/models/v#Vector3)           | yes      | The sprite size including depth. |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number`                                             | yes      | The sample time in milliseconds. |
+| Name                                                                                                           | Type                                                 | Required | Description                      |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | -------------------------------- |
+| `bounds` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bounds` (C#, Go)                                | [Box2](/reference/sdk/models/b#Box2) \| `null`       |          | A custom bounds rectangle.       |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                                | [Object2d](/reference/sdk/models/o#Object2d)         | yes      | The 2D object to inspect.        |
+| `originOffset` (TypeScript, WebAssembly, Java, Python) · `OriginOffset` (C#, Go) · `origin_offset` (Rust, C++) | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | An additional origin offset.     |
+| `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector3](/reference/sdk/models/v#Vector3)           | yes      | The sprite size including depth. |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number`                                             | yes      | The sample time in milliseconds. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Check whether the 2d node's sampled bounds intersect the screen.
 
@@ -1180,6 +1268,10 @@ Append a move command to the 2d node.
 const result = await node2d.move(time, position);
 const result = await node2d.move(startTime, endTime, startPosition, endPosition);
 const result = await node2d.move(easing, startTime, endTime, startPosition, endPosition);
+```
+
+```ts [WebAssembly]
+const result = node2d.move(options);
 ```
 
 ```csharp [C#]
@@ -1218,14 +1310,14 @@ auto result = node2d.move(easing, start_time, end_time, start_position, end_posi
 
 **Parameters** (the fields of `Node2dVectorCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector2](/reference/sdk/models/v#Vector2)             |          | The ending vector value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)             | yes      | The starting vector value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector2](/reference/sdk/models/v#Vector2)             |          | The ending vector value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)             | yes      | The starting vector value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a move command to the 2d node.
 
@@ -1237,6 +1329,10 @@ Sample the eased normalized progress (0..1) of the active move command on the No
 
 ```ts [TypeScript]
 const result = await node2d.moveEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.moveEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1267,10 +1363,10 @@ auto result = node2d.move_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active move command on the Node2d at a time.
 
@@ -1284,6 +1380,10 @@ Append a horizontal move command to the 2d node.
 const result = await node2d.moveX(time, x);
 const result = await node2d.moveX(startTime, endTime, startX, endX);
 const result = await node2d.moveX(easing, startTime, endTime, startX, endX);
+```
+
+```ts [WebAssembly]
+const result = node2d.moveX(options);
 ```
 
 ```csharp [C#]
@@ -1322,14 +1422,14 @@ auto result = node2d.move_x(easing, start_time, end_time, start_x, end_x);
 
 **Parameters** (the fields of `Node2dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a horizontal move command to the 2d node.
 
@@ -1341,6 +1441,10 @@ Sample the eased normalized progress (0..1) of the active moveX command on the N
 
 ```ts [TypeScript]
 const result = await node2d.moveXEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.moveXEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1371,10 +1475,10 @@ auto result = node2d.move_x_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active moveX command on the Node2d at a time.
 
@@ -1388,6 +1492,10 @@ Append a vertical move command to the 2d node.
 const result = await node2d.moveY(time, y);
 const result = await node2d.moveY(startTime, endTime, startY, endY);
 const result = await node2d.moveY(easing, startTime, endTime, startY, endY);
+```
+
+```ts [WebAssembly]
+const result = node2d.moveY(options);
 ```
 
 ```csharp [C#]
@@ -1426,14 +1534,14 @@ auto result = node2d.move_y(easing, start_time, end_time, start_y, end_y);
 
 **Parameters** (the fields of `Node2dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a vertical move command to the 2d node.
 
@@ -1445,6 +1553,10 @@ Sample the eased normalized progress (0..1) of the active moveY command on the N
 
 ```ts [TypeScript]
 const result = await node2d.moveYEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.moveYEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1475,10 +1587,10 @@ auto result = node2d.move_y_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active moveY command on the Node2d at a time.
 
@@ -1506,6 +1618,10 @@ const result = await node2d.orientation(
   endOrientation,
   options
 );
+```
+
+```ts [WebAssembly]
+const result = node2d.orientation(options);
 ```
 
 ```csharp [C#]
@@ -1548,15 +1664,15 @@ auto result = node2d.orientation(easing, start_time, end_time, start_orientation
 
 **Parameters** (the fields of `Node2dOrientationOptions`)
 
-| Name                                                                                        | Type                                                   | Required | Description                                      |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------ |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                          | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                             |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                                | [Vector4](/reference/sdk/models/v#Vector4)             |          | The ending orientation quaternion.               |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)          | `number`                                               |          | The command end time in milliseconds.            |
-| `lockedAxes` (TypeScript, Java, Python) · `LockedAxes` (C#, Go) · `locked_axes` (Rust, C++) | [ChannelAxis](/reference/sdk/models/c#ChannelAxis)[]   |          | The axes locked during quaternion interpolation. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                          | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                         |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                            | [Vector4](/reference/sdk/models/v#Vector4)             |          | The starting orientation quaternion.             |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++)    | `number`                                               |          | The command start time in milliseconds.          |
+| Name                                                                                                     | Type                                                   | Required | Description                                      |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------ |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                          | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                             |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                                | [Vector4](/reference/sdk/models/v#Vector4)             |          | The ending orientation quaternion.               |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)          | `number`                                               |          | The command end time in milliseconds.            |
+| `lockedAxes` (TypeScript, WebAssembly, Java, Python) · `LockedAxes` (C#, Go) · `locked_axes` (Rust, C++) | [ChannelAxis](/reference/sdk/models/c#ChannelAxis)[]   |          | The axes locked during quaternion interpolation. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                          | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                         |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                            | [Vector4](/reference/sdk/models/v#Vector4)             |          | The starting orientation quaternion.             |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++)    | `number`                                               |          | The command start time in milliseconds.          |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a quaternion orientation command to the 2d node.
 
@@ -1568,6 +1684,10 @@ Sample the 2d node's orientation quaternion at a time.
 
 ```ts [TypeScript]
 const result = await node2d.orientationAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.orientationAt(options);
 ```
 
 ```csharp [C#]
@@ -1598,10 +1718,10 @@ auto result = node2d.orientation_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Sample the 2d node's orientation quaternion at a time.
 
@@ -1613,6 +1733,10 @@ Sample the eased normalized progress (0..1) of the active orientation command on
 
 ```ts [TypeScript]
 const result = await node2d.orientationEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.orientationEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1643,10 +1767,10 @@ auto result = node2d.orientation_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active orientation command on the Node2d at a time.
 
@@ -1660,6 +1784,10 @@ Append a parameter command to the 2d node.
 const result = await node2d.parameter(time, parameter);
 const result = await node2d.parameter(startTime, endTime, parameter);
 const result = await node2d.parameter(easing, startTime, endTime, parameter);
+```
+
+```ts [WebAssembly]
+const result = node2d.parameter(options);
 ```
 
 ```csharp [C#]
@@ -1698,15 +1826,15 @@ auto result = node2d.parameter(easing, start_time, end_time, parameter);
 
 **Parameters** (the fields of `Node2dParameterCommandOptions`)
 
-| Name                                                                                     | Type                                                             | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)               |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                                         |          | The ending scalar amount.               |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                         |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null`           |          | The 2D object to update.                |
-| `parameter` (TypeScript, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) \| `null` |          | The parameter kind.                     |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                                         |          | The starting scalar amount.             |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                             | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)               |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                                         |          | The ending scalar amount.               |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                         |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null`           |          | The 2D object to update.                |
+| `parameter` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) \| `null` |          | The parameter kind.                     |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                                         |          | The starting scalar amount.             |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a parameter command to the 2d node.
 
@@ -1718,6 +1846,10 @@ Sample the eased normalized progress (0..1) of the active parameter command on t
 
 ```ts [TypeScript]
 const result = await node2d.parameterEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.parameterEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1748,10 +1880,10 @@ auto result = node2d.parameter_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active parameter command on the Node2d at a time.
 
@@ -1763,6 +1895,10 @@ Sample the 2d node's local position at a time.
 
 ```ts [TypeScript]
 const result = await node2d.positionAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.positionAt(options);
 ```
 
 ```csharp [C#]
@@ -1793,10 +1929,10 @@ auto result = node2d.position_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d node's local position at a time.
 
@@ -1810,6 +1946,10 @@ Append a rotation command to the 2d node.
 const result = await node2d.rotate(time, rotation);
 const result = await node2d.rotate(startTime, endTime, startRotation, endRotation);
 const result = await node2d.rotate(easing, startTime, endTime, startRotation, endRotation);
+```
+
+```ts [WebAssembly]
+const result = node2d.rotate(options);
 ```
 
 ```csharp [C#]
@@ -1848,14 +1988,14 @@ auto result = node2d.rotate(easing, start_time, end_time, start_rotation, end_ro
 
 **Parameters** (the fields of `Node2dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a rotation command to the 2d node.
 
@@ -1867,6 +2007,10 @@ Sample the eased normalized progress (0..1) of the active rotate command on the 
 
 ```ts [TypeScript]
 const result = await node2d.rotateEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.rotateEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1897,10 +2041,10 @@ auto result = node2d.rotate_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotate command on the Node2d at a time.
 
@@ -1914,6 +2058,10 @@ Append an X-axis rotation command to the 2d node.
 const result = await node2d.rotateX(time, rotationX);
 const result = await node2d.rotateX(startTime, endTime, startRotationX, endRotationX);
 const result = await node2d.rotateX(easing, startTime, endTime, startRotationX, endRotationX);
+```
+
+```ts [WebAssembly]
+const result = node2d.rotateX(options);
 ```
 
 ```csharp [C#]
@@ -1952,14 +2100,14 @@ auto result = node2d.rotate_x(easing, start_time, end_time, start_rotation_x, en
 
 **Parameters** (the fields of `Node2dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an X-axis rotation command to the 2d node.
 
@@ -1971,6 +2119,10 @@ Sample the eased normalized progress (0..1) of the active rotateX command on the
 
 ```ts [TypeScript]
 const result = await node2d.rotateXEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.rotateXEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2001,10 +2153,10 @@ auto result = node2d.rotate_x_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotateX command on the Node2d at a time.
 
@@ -2018,6 +2170,10 @@ Append a Y-axis rotation command to the 2d node.
 const result = await node2d.rotateY(time, rotationY);
 const result = await node2d.rotateY(startTime, endTime, startRotationY, endRotationY);
 const result = await node2d.rotateY(easing, startTime, endTime, startRotationY, endRotationY);
+```
+
+```ts [WebAssembly]
+const result = node2d.rotateY(options);
 ```
 
 ```csharp [C#]
@@ -2056,14 +2212,14 @@ auto result = node2d.rotate_y(easing, start_time, end_time, start_rotation_y, en
 
 **Parameters** (the fields of `Node2dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Y-axis rotation command to the 2d node.
 
@@ -2075,6 +2231,10 @@ Sample the eased normalized progress (0..1) of the active rotateY command on the
 
 ```ts [TypeScript]
 const result = await node2d.rotateYEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.rotateYEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2105,10 +2265,10 @@ auto result = node2d.rotate_y_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active rotateY command on the Node2d at a time.
 
@@ -2120,6 +2280,10 @@ Sample the 2d node's local rotation at a time.
 
 ```ts [TypeScript]
 const result = await node2d.rotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.rotationAt(options);
 ```
 
 ```csharp [C#]
@@ -2150,10 +2314,10 @@ auto result = node2d.rotation_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d node's local rotation at a time.
 
@@ -2167,6 +2331,10 @@ Append a uniform scale command to the 2d node.
 const result = await node2d.scale(time, scale);
 const result = await node2d.scale(startTime, endTime, startScale, endScale);
 const result = await node2d.scale(easing, startTime, endTime, startScale, endScale);
+```
+
+```ts [WebAssembly]
+const result = node2d.scale(options);
 ```
 
 ```csharp [C#]
@@ -2205,14 +2373,14 @@ auto result = node2d.scale(easing, start_time, end_time, start_scale, end_scale)
 
 **Parameters** (the fields of `Node2dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a uniform scale command to the 2d node.
 
@@ -2224,6 +2392,10 @@ Sample the 2d node's local scale at a time.
 
 ```ts [TypeScript]
 const result = await node2d.scaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.scaleAt(options);
 ```
 
 ```csharp [C#]
@@ -2254,10 +2426,10 @@ auto result = node2d.scale_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d node's local scale at a time.
 
@@ -2269,6 +2441,10 @@ Sample the eased normalized progress (0..1) of the active scale command on the N
 
 ```ts [TypeScript]
 const result = await node2d.scaleEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.scaleEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2299,10 +2475,10 @@ auto result = node2d.scale_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scale command on the Node2d at a time.
 
@@ -2316,6 +2492,10 @@ Append a per-axis scale command to the 2d node.
 const result = await node2d.scaleVec(time, scale);
 const result = await node2d.scaleVec(startTime, endTime, startScale, endScale);
 const result = await node2d.scaleVec(easing, startTime, endTime, startScale, endScale);
+```
+
+```ts [WebAssembly]
+const result = node2d.scaleVec(options);
 ```
 
 ```csharp [C#]
@@ -2354,14 +2534,14 @@ auto result = node2d.scale_vec(easing, start_time, end_time, start_scale, end_sc
 
 **Parameters** (the fields of `Node2dVectorCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector2](/reference/sdk/models/v#Vector2)             |          | The ending vector value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)             | yes      | The starting vector value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [Vector2](/reference/sdk/models/v#Vector2)             |          | The ending vector value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)             | yes      | The starting vector value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a per-axis scale command to the 2d node.
 
@@ -2373,6 +2553,10 @@ Sample the eased normalized progress (0..1) of the active scaleVec command on th
 
 ```ts [TypeScript]
 const result = await node2d.scaleVecEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.scaleVecEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2403,10 +2587,10 @@ auto result = node2d.scale_vec_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleVec command on the Node2d at a time.
 
@@ -2420,6 +2604,10 @@ Append an X-axis scale command to the 2d node.
 const result = await node2d.scaleX(time, scaleX);
 const result = await node2d.scaleX(startTime, endTime, startScaleX, endScaleX);
 const result = await node2d.scaleX(easing, startTime, endTime, startScaleX, endScaleX);
+```
+
+```ts [WebAssembly]
+const result = node2d.scaleX(options);
 ```
 
 ```csharp [C#]
@@ -2458,14 +2646,14 @@ auto result = node2d.scale_x(easing, start_time, end_time, start_scale_x, end_sc
 
 **Parameters** (the fields of `Node2dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append an X-axis scale command to the 2d node.
 
@@ -2477,6 +2665,10 @@ Sample the eased normalized progress (0..1) of the active scaleX command on the 
 
 ```ts [TypeScript]
 const result = await node2d.scaleXEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.scaleXEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2507,10 +2699,10 @@ auto result = node2d.scale_x_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleX command on the Node2d at a time.
 
@@ -2524,6 +2716,10 @@ Append a Y-axis scale command to the 2d node.
 const result = await node2d.scaleY(time, scaleY);
 const result = await node2d.scaleY(startTime, endTime, startScaleY, endScaleY);
 const result = await node2d.scaleY(easing, startTime, endTime, startScaleY, endScaleY);
+```
+
+```ts [WebAssembly]
+const result = node2d.scaleY(options);
 ```
 
 ```csharp [C#]
@@ -2562,14 +2758,14 @@ auto result = node2d.scale_y(easing, start_time, end_time, start_scale_y, end_sc
 
 **Parameters** (the fields of `Node2dScalarCommandOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | `number`                                               |          | The ending scalar value.                |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | `number`                                               | yes      | The starting scalar value.              |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               | yes      | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Append a Y-axis scale command to the 2d node.
 
@@ -2581,6 +2777,10 @@ Sample the eased normalized progress (0..1) of the active scaleY command on the 
 
 ```ts [TypeScript]
 const result = await node2d.scaleYEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.scaleYEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -2611,10 +2811,10 @@ auto result = node2d.scale_y_easing_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the eased normalized progress (0..1) of the active scaleY command on the Node2d at a time.
 
@@ -2627,6 +2827,10 @@ Set the 2d node's display name.
 ```ts [TypeScript]
 const result = await node2d.setName();
 const result = await node2d.setName(name);
+```
+
+```ts [WebAssembly]
+const result = node2d.setName(options);
 ```
 
 ```csharp [C#]
@@ -2661,10 +2865,10 @@ auto result = node2d.set_name(name);
 
 **Parameters** (the fields of `Node2dNameOptions`)
 
-| Name                                                               | Type                                                   | Required | Description              |
-| ------------------------------------------------------------------ | ------------------------------------------------------ | -------- | ------------------------ |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)     | `string`                                               |          | The new display name.    |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update. |
+| Name                                                                            | Type                                                   | Required | Description              |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------ |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)     | `string`                                               |          | The new display name.    |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Set the 2d node's display name.
 
@@ -2678,6 +2882,10 @@ Start a loop command group on the 2d node.
 const result = await node2d.startLoopGroup();
 const result = await node2d.startLoopGroup(count);
 const result = await node2d.startLoopGroup(count, options);
+```
+
+```ts [WebAssembly]
+const result = node2d.startLoopGroup(options);
 ```
 
 ```csharp [C#]
@@ -2716,11 +2924,11 @@ auto result = node2d.start_loop_group(count, options);
 
 **Parameters** (the fields of `Node2dLoopOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                          |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------ |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                         | `number`                                               |          | The number of iterations.            |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.             |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The loop start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                          |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------ |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)                         | `number`                                               |          | The number of iterations.            |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.             |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The loop start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Start a loop command group on the 2d node.
 
@@ -2734,6 +2942,10 @@ Start a trigger command group on the 2d node.
 const result = await node2d.startTriggerGroup();
 const result = await node2d.startTriggerGroup(endTime);
 const result = await node2d.startTriggerGroup(endTime, options);
+```
+
+```ts [WebAssembly]
+const result = node2d.startTriggerGroup(options);
 ```
 
 ```csharp [C#]
@@ -2772,13 +2984,13 @@ auto result = node2d.start_trigger_group(end_time, options);
 
 **Parameters** (the fields of `Node2dTriggerOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The trigger end time in milliseconds.   |
-| `group` (TypeScript, Java, Python, Rust, C++) · `Group` (C#, Go)                         | `integer`                                              |          | The trigger group index.                |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string`                                               |          | The trigger name.                       |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The trigger start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The trigger end time in milliseconds.   |
+| `group` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group` (C#, Go)                         | `integer`                                              |          | The trigger group index.                |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string`                                               |          | The trigger name.                       |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object2d](/reference/sdk/models/o#Object2d) \| `null` |          | The 2D object to update.                |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The trigger start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Start a trigger command group on the 2d node.
 
@@ -2790,6 +3002,10 @@ Sample the 2d node's transform and object state at a time.
 
 ```ts [TypeScript]
 const result = await node2d.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -2820,10 +3036,10 @@ auto result = node2d.state_at(time);
 
 **Parameters** (the fields of `Object2dStateOptions`)
 
-| Name                                                           | Type                                     | Required | Description                      |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
-| `node` (TypeScript, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node2d](/reference/sdk/models/n#Node2d) | yes      | The node to sample.              |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
+| Name                                                                        | Type                                     | Required | Description                      |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
+| `node` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node2d](/reference/sdk/models/n#Node2d) | yes      | The node to sample.              |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
 
 **Returns** [Node2dState](/reference/sdk/models/n#Node2dState): Sample the 2d node's transform and object state at a time.
 
@@ -2835,6 +3051,10 @@ Sample the 2d node's world opacity at a time.
 
 ```ts [TypeScript]
 const result = await node2d.worldOpacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.worldOpacityAt(options);
 ```
 
 ```csharp [C#]
@@ -2865,10 +3085,10 @@ auto result = node2d.world_opacity_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d node's world opacity at a time.
 
@@ -2880,6 +3100,10 @@ Sample the 2d node's world position at a time.
 
 ```ts [TypeScript]
 const result = await node2d.worldPositionAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.worldPositionAt(options);
 ```
 
 ```csharp [C#]
@@ -2910,10 +3134,10 @@ auto result = node2d.world_position_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d node's world position at a time.
 
@@ -2925,6 +3149,10 @@ Sample the 2d node's world rotation at a time.
 
 ```ts [TypeScript]
 const result = await node2d.worldRotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.worldRotationAt(options);
 ```
 
 ```csharp [C#]
@@ -2955,10 +3183,10 @@ auto result = node2d.world_rotation_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d node's world rotation at a time.
 
@@ -2970,6 +3198,10 @@ Sample the 2d node's world scale at a time.
 
 ```ts [TypeScript]
 const result = await node2d.worldScaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = node2d.worldScaleAt(options);
 ```
 
 ```csharp [C#]
@@ -3000,9 +3232,9 @@ auto result = node2d.world_scale_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d node's world scale at a time.

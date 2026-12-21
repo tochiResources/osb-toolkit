@@ -26,6 +26,10 @@ Add two 4D vectors.
 const result = await Vector4.add(a, b);
 ```
 
+```ts [WebAssembly]
+const result = Vector4.add(options);
+```
+
 ```csharp [C#]
 var result = Vector4.Add(a, b);
 ```
@@ -54,10 +58,10 @@ auto result = Vector4::add(a, b);
 
 **Parameters** (the fields of `Vector4AddOptions`)
 
-| Name                                                     | Type                                       | Required | Description           |
-| -------------------------------------------------------- | ------------------------------------------ | -------- | --------------------- |
-| `a` (TypeScript, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The first 4D vector.  |
-| `b` (TypeScript, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The second 4D vector. |
+| Name                                                                  | Type                                       | Required | Description           |
+| --------------------------------------------------------------------- | ------------------------------------------ | -------- | --------------------- |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The first 4D vector.  |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The second 4D vector. |
 
 **Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Add two 4D vectors.
 
@@ -69,6 +73,10 @@ Compute the dot product of two 4D vectors.
 
 ```ts [TypeScript]
 const result = await Vector4.dot(a, b);
+```
+
+```ts [WebAssembly]
+const result = Vector4.dot(options);
 ```
 
 ```csharp [C#]
@@ -99,10 +107,10 @@ auto result = Vector4::dot(a, b);
 
 **Parameters** (the fields of `Vector4DotOptions`)
 
-| Name                                                     | Type                                       | Required | Description           |
-| -------------------------------------------------------- | ------------------------------------------ | -------- | --------------------- |
-| `a` (TypeScript, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The first 4D vector.  |
-| `b` (TypeScript, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The second 4D vector. |
+| Name                                                                  | Type                                       | Required | Description           |
+| --------------------------------------------------------------------- | ------------------------------------------ | -------- | --------------------- |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The first 4D vector.  |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The second 4D vector. |
 
 **Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Compute the dot product of two 4D vectors.
 
@@ -114,6 +122,10 @@ Return the length of a 4D vector.
 
 ```ts [TypeScript]
 const result = await Vector4.length(value);
+```
+
+```ts [WebAssembly]
+const result = Vector4.length(options);
 ```
 
 ```csharp [C#]
@@ -144,9 +156,9 @@ auto result = Vector4::length(value);
 
 **Parameters** (the fields of `Vector4LengthOptions`)
 
-| Name                                                             | Type                                       | Required | Description       |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The input vector. |
+| Name                                                                          | Type                                       | Required | Description       |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------- |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The input vector. |
 
 **Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Return the length of a 4D vector.
 
@@ -158,6 +170,10 @@ Normalize a 4D vector to unit length.
 
 ```ts [TypeScript]
 const result = await Vector4.normalize(value);
+```
+
+```ts [WebAssembly]
+const result = Vector4.normalize(options);
 ```
 
 ```csharp [C#]
@@ -188,9 +204,9 @@ auto result = Vector4::normalize(value);
 
 **Parameters** (the fields of `Vector4NormalizeOptions`)
 
-| Name                                                             | Type                                       | Required | Description              |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The vector to normalize. |
+| Name                                                                          | Type                                       | Required | Description              |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------ |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The vector to normalize. |
 
 **Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Normalize a 4D vector to unit length.
 
@@ -202,6 +218,10 @@ Scale a 4D vector by a scalar.
 
 ```ts [TypeScript]
 const result = await Vector4.scale(value, factor);
+```
+
+```ts [WebAssembly]
+const result = Vector4.scale(options);
 ```
 
 ```csharp [C#]
@@ -232,10 +252,10 @@ auto result = Vector4::scale(value, factor);
 
 **Parameters** (the fields of `Vector4ScaleOptions`)
 
-| Name                                                               | Type                                       | Required | Description          |
-| ------------------------------------------------------------------ | ------------------------------------------ | -------- | -------------------- |
-| `factor` (TypeScript, Java, Python, Rust, C++) · `Factor` (C#, Go) | `number`                                   | yes      | The scale factor.    |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go)   | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The vector to scale. |
+| Name                                                                            | Type                                       | Required | Description          |
+| ------------------------------------------------------------------------------- | ------------------------------------------ | -------- | -------------------- |
+| `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go) | `number`                                   | yes      | The scale factor.    |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)   | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The vector to scale. |
 
 **Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Scale a 4D vector by a scalar.
 
@@ -247,6 +267,10 @@ Subtract two 4D vectors.
 
 ```ts [TypeScript]
 const result = await Vector4.subtract(a, b);
+```
+
+```ts [WebAssembly]
+const result = Vector4.subtract(options);
 ```
 
 ```csharp [C#]
@@ -277,9 +301,9 @@ auto result = Vector4::subtract(a, b);
 
 **Parameters** (the fields of `Vector4SubtractOptions`)
 
-| Name                                                     | Type                                       | Required | Description           |
-| -------------------------------------------------------- | ------------------------------------------ | -------- | --------------------- |
-| `a` (TypeScript, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The first 4D vector.  |
-| `b` (TypeScript, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The second 4D vector. |
+| Name                                                                  | Type                                       | Required | Description           |
+| --------------------------------------------------------------------- | ------------------------------------------ | -------- | --------------------- |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The first 4D vector.  |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The second 4D vector. |
 
 **Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Subtract two 4D vectors.

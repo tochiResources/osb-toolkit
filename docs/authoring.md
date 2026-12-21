@@ -70,8 +70,9 @@ The generated SDK packages live beside the other packages in `packages/`:
 - `packages/js` (`@tochii/osb-sdk-js`) with raw generated code under
   `src/generated/{models,api,client}` and the handwritten transport seam in
   `src/interceptor.ts`.
-- `packages/wasm` (`@tochii/osb-sdk-wasm`) with the WASM runtime, generated
-  stateless noun classes, node/browser IO hosts and public type subpaths.
+- `packages/wasm` (`@tochii/osb-sdk-wasm`, the standalone WebAssembly SDK) with
+  the WASM runtime, generated stateless noun classes, node/browser IO hosts and
+  public type subpaths.
 - `packages/csharp`, `packages/cpp`, `packages/go`, `packages/java`,
   `packages/python` for the native bindings and their generated SDKs, and
   `packages/openapi/osbtk.openapi.json` for the checked-in contract.

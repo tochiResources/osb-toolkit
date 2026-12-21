@@ -9,6 +9,13 @@
       "file": "osbtk.typescript.openapi.json"
     },
     {
+      "id": "wasm",
+      "language": "WebAssembly",
+      "package": "@tochii/osb-sdk-wasm",
+      "version": "0.15.0",
+      "file": "osbtk.wasm.openapi.json"
+    },
+    {
       "id": "csharp",
       "language": "C#",
       "package": "tochiRes.osbTK",

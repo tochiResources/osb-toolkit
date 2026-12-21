@@ -28,6 +28,10 @@ Return the active .osu beatmap selected by a timeline's mapset and difficulty co
 const result = await TimelineContext.activeBeatmap(timeline);
 ```
 
+```ts [WebAssembly]
+const result = TimelineContext.activeBeatmap(options);
+```
+
 ```csharp [C#]
 var result = TimelineContext.ActiveBeatmap(timeline);
 ```
@@ -56,9 +60,9 @@ auto result = TimelineContext::active_beatmap(timeline);
 
 **Parameters** (the fields of `TimelineContextOptions`)
 
-| Name                                                                   | Type                                                       | Required | Description              |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------ |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to inspect. |
+| Name                                                                                | Type                                                       | Required | Description              |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------ |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to inspect. |
 
 **Returns** [OptionalBeatmapResult](/reference/sdk/models/o#OptionalBeatmapResult): The active beatmap selected by the timeline context
 
@@ -70,6 +74,10 @@ Add a scene to a timeline context; scenes may belong to worlds and timelines.
 
 ```ts [TypeScript]
 const result = await TimelineContext.addScene(timeline, scene);
+```
+
+```ts [WebAssembly]
+const result = TimelineContext.addScene(options);
 ```
 
 ```csharp [C#]
@@ -100,10 +108,10 @@ auto result = TimelineContext::add_scene(timeline, scene);
 
 **Parameters** (the fields of `TimelineContextAddSceneOptions`)
 
-| Name                                                                   | Type                                                       | Required | Description             |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ----------------------- |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)       | [Scene](/reference/sdk/models/s#Scene)                     | yes      | The scene to add.       |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to update. |
+| Name                                                                                | Type                                                       | Required | Description             |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ----------------------- |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)       | [Scene](/reference/sdk/models/s#Scene)                     | yes      | The scene to add.       |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to update. |
 
 **Returns** [TimelineContext](/reference/sdk/models/t#TimelineContext): The timeline with the scene added
 
@@ -116,6 +124,10 @@ Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activ
 ```ts [TypeScript]
 const result = await TimelineContext.assignDifficulty(timeline, beatmap);
 const result = await TimelineContext.assignDifficulty(timeline, beatmap, options);
+```
+
+```ts [WebAssembly]
+const result = TimelineContext.assignDifficulty(options);
 ```
 
 ```csharp [C#]
@@ -150,12 +162,12 @@ auto result = TimelineContext::assign_difficulty(timeline, beatmap, options);
 
 **Parameters** (the fields of `TimelineContextAssignDifficultyOptions`)
 
-| Name                                                                   | Type                                                       | Required | Description                                                       |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ----------------------------------------------------------------- |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go)   | [Beatmap](/reference/sdk/models/b#Beatmap)                 | yes      | The `.osu` beatmap to assign as a difficulty.                     |
-| `mapset` (TypeScript, Java, Python, Rust, C++) · `Mapset` (C#, Go)     | `string` \| `null`                                         |          | The target mapset name (defaults to the active mapset).           |
-| `select` (TypeScript, Java, Python, Rust, C++) · `Select` (C#, Go)     | `boolean` \| `null`                                        |          | Whether to select the newly assigned difficulty (default `true`). |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to update.                                           |
+| Name                                                                                | Type                                                       | Required | Description                                                       |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ----------------------------------------------------------------- |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)   | [Beatmap](/reference/sdk/models/b#Beatmap)                 | yes      | The `.osu` beatmap to assign as a difficulty.                     |
+| `mapset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mapset` (C#, Go)     | `string` \| `null`                                         |          | The target mapset name (defaults to the active mapset).           |
+| `select` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Select` (C#, Go)     | `boolean` \| `null`                                        |          | Whether to select the newly assigned difficulty (default `true`). |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to update.                                           |
 
 **Returns** [TimelineContext](/reference/sdk/models/t#TimelineContext): The timeline with the difficulty assigned
 
@@ -168,6 +180,10 @@ Assign a named mapset with its .osu difficulties to a timeline and optionally ac
 ```ts [TypeScript]
 const result = await TimelineContext.assignMapset(timeline, mapset);
 const result = await TimelineContext.assignMapset(timeline, mapset, options);
+```
+
+```ts [WebAssembly]
+const result = TimelineContext.assignMapset(options);
 ```
 
 ```csharp [C#]
@@ -202,11 +218,11 @@ auto result = TimelineContext::assign_mapset(timeline, mapset, options);
 
 **Parameters** (the fields of `TimelineContextAssignMapsetOptions`)
 
-| Name                                                                   | Type                                                       | Required | Description                                                   |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------- |
-| `mapset` (TypeScript, Java, Python, Rust, C++) · `Mapset` (C#, Go)     | [Mapset](/reference/sdk/models/m#Mapset)                   | yes      | The mapset to assign (replaces a same-named mapset).          |
-| `select` (TypeScript, Java, Python, Rust, C++) · `Select` (C#, Go)     | `boolean` \| `null`                                        |          | Whether to select the newly assigned mapset (default `true`). |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to update.                                       |
+| Name                                                                                | Type                                                       | Required | Description                                                   |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------------- |
+| `mapset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mapset` (C#, Go)     | [Mapset](/reference/sdk/models/m#Mapset)                   | yes      | The mapset to assign (replaces a same-named mapset).          |
+| `select` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Select` (C#, Go)     | `boolean` \| `null`                                        |          | Whether to select the newly assigned mapset (default `true`). |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to update.                                       |
 
 **Returns** [TimelineContext](/reference/sdk/models/t#TimelineContext): The timeline with the mapset assigned
 
@@ -219,6 +235,10 @@ Return the active mapset, difficulty, beatmap metadata and sampled BPM of a time
 ```ts [TypeScript]
 const result = await TimelineContext.contextInfo(timeline);
 const result = await TimelineContext.contextInfo(timeline, options);
+```
+
+```ts [WebAssembly]
+const result = TimelineContext.contextInfo(options);
 ```
 
 ```csharp [C#]
@@ -253,10 +273,10 @@ auto result = TimelineContext::context_info(timeline, options);
 
 **Parameters** (the fields of `TimelineContextTimeOptions`)
 
-| Name                                                                   | Type                                                       | Required | Description                                                     |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | --------------------------------------------------------------- |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)         | `number` \| `null`                                         |          | The time in milliseconds used for the BPM sample (default `0`). |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to inspect.                                        |
+| Name                                                                                | Type                                                       | Required | Description                                                     |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | --------------------------------------------------------------- |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)         | `number` \| `null`                                         |          | The time in milliseconds used for the BPM sample (default `0`). |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to inspect.                                        |
 
 **Returns** [TimelineContextInfo](/reference/sdk/models/t#TimelineContextInfo): The timeline context information
 
@@ -270,6 +290,10 @@ Create an empty timeline context that can host scenes, mapsets and difficulties.
 const result = await TimelineContext.create();
 const result = await TimelineContext.create(endTime);
 const result = await TimelineContext.create(endTime, options);
+```
+
+```ts [WebAssembly]
+const result = TimelineContext.create(options);
 ```
 
 ```csharp [C#]
@@ -308,12 +332,12 @@ auto result = TimelineContext::create(end_time, options);
 
 **Parameters** (the fields of `TimelineContextCreateOptions`)
 
-| Name                                                                                     | Type                | Required | Description                                |
-| ---------------------------------------------------------------------------------------- | ------------------- | -------- | ------------------------------------------ |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`  |          | The timeline's end time in milliseconds.   |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)                         | `integer` \| `null` |          | The timeline's selection index.            |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string` \| `null`  |          | An optional label for the timeline.        |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number` \| `null`  |          | The timeline's start time in milliseconds. |
+| Name                                                                                                  | Type                | Required | Description                                |
+| ----------------------------------------------------------------------------------------------------- | ------------------- | -------- | ------------------------------------------ |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number` \| `null`  |          | The timeline's end time in milliseconds.   |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)                         | `integer` \| `null` |          | The timeline's selection index.            |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string` \| `null`  |          | An optional label for the timeline.        |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number` \| `null`  |          | The timeline's start time in milliseconds. |
 
 **Returns** [TimelineContext](/reference/sdk/models/t#TimelineContext): The new timeline context
 
@@ -326,6 +350,10 @@ Switch a timeline's active .osu difficulty by name.
 ```ts [TypeScript]
 const result = await TimelineContext.selectDifficulty(timeline, difficulty);
 const result = await TimelineContext.selectDifficulty(timeline, difficulty, options);
+```
+
+```ts [WebAssembly]
+const result = TimelineContext.selectDifficulty(options);
 ```
 
 ```csharp [C#]
@@ -360,11 +388,11 @@ auto result = TimelineContext::select_difficulty(timeline, difficulty, options);
 
 **Parameters** (the fields of `TimelineContextSelectDifficultyOptions`)
 
-| Name                                                                       | Type                                                       | Required | Description                                         |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | --------------------------------------------------- |
-| `difficulty` (TypeScript, Java, Python, Rust, C++) · `Difficulty` (C#, Go) | `string`                                                   | yes      | The difficulty name (`.osu` `version`) to activate. |
-| `mapset` (TypeScript, Java, Python, Rust, C++) · `Mapset` (C#, Go)         | `string` \| `null`                                         |          | The mapset name (defaults to the active mapset).    |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go)     | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to update.                             |
+| Name                                                                                    | Type                                                       | Required | Description                                         |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | --------------------------------------------------- |
+| `difficulty` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Difficulty` (C#, Go) | `string`                                                   | yes      | The difficulty name (`.osu` `version`) to activate. |
+| `mapset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mapset` (C#, Go)         | `string` \| `null`                                         |          | The mapset name (defaults to the active mapset).    |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go)     | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to update.                             |
 
 **Returns** [TimelineContext](/reference/sdk/models/t#TimelineContext): The timeline with the difficulty selected
 
@@ -376,6 +404,10 @@ Switch a timeline's active mapset by name.
 
 ```ts [TypeScript]
 const result = await TimelineContext.selectMapset(timeline, name);
+```
+
+```ts [WebAssembly]
+const result = TimelineContext.selectMapset(options);
 ```
 
 ```csharp [C#]
@@ -406,9 +438,9 @@ auto result = TimelineContext::select_mapset(timeline, name);
 
 **Parameters** (the fields of `TimelineContextSelectMapsetOptions`)
 
-| Name                                                                   | Type                                                       | Required | Description                  |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ---------------------------- |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)         | `string`                                                   | yes      | The mapset name to activate. |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to update.      |
+| Name                                                                                | Type                                                       | Required | Description                  |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ---------------------------- |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)         | `string`                                                   | yes      | The mapset name to activate. |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineContext](/reference/sdk/models/t#TimelineContext) | yes      | The timeline to update.      |
 
 **Returns** [TimelineContext](/reference/sdk/models/t#TimelineContext): The timeline with the mapset selected

@@ -24,6 +24,10 @@ Return the compact storyboard bounds (0, 0) to (640, 480).
 const result = await StoryboardField.getBoundsCompact();
 ```
 
+```ts [WebAssembly]
+const result = StoryboardField.getBoundsCompact();
+```
+
 ```csharp [C#]
 var result = StoryboardField.GetBoundsCompact();
 ```
@@ -60,6 +64,10 @@ Return the widescreen storyboard bounds (-107, 0) to (747, 480).
 
 ```ts [TypeScript]
 const result = await StoryboardField.getBoundsWidescreen();
+```
+
+```ts [WebAssembly]
+const result = StoryboardField.getBoundsWidescreen();
 ```
 
 ```csharp [C#]
@@ -100,6 +108,10 @@ Return the compact 4:3 storyboard canvas size (640x480).
 const result = await StoryboardField.getSizeCompact();
 ```
 
+```ts [WebAssembly]
+const result = StoryboardField.getSizeCompact();
+```
+
 ```csharp [C#]
 var result = StoryboardField.GetSizeCompact();
 ```
@@ -136,6 +148,10 @@ Return the widescreen 16:9 storyboard canvas size (854x480).
 
 ```ts [TypeScript]
 const result = await StoryboardField.getSizeWidescreen();
+```
+
+```ts [WebAssembly]
+const result = StoryboardField.getSizeWidescreen();
 ```
 
 ```csharp [C#]

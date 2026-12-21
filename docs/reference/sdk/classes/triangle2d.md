@@ -34,6 +34,10 @@ Return whether the 2d triangle is additive at a time.
 const result = await triangle2d.additiveAt(time);
 ```
 
+```ts [WebAssembly]
+const result = triangle2d.additiveAt(options);
+```
+
 ```csharp [C#]
 var result = triangle2d.AdditiveAt(time);
 ```
@@ -62,10 +66,10 @@ auto result = triangle2d.additive_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Return whether the 2d triangle is additive at a time.
 
@@ -77,6 +81,10 @@ Sample the 2d triangle's local anchor at a time.
 
 ```ts [TypeScript]
 const result = await triangle2d.anchorAt(time);
+```
+
+```ts [WebAssembly]
+const result = triangle2d.anchorAt(options);
 ```
 
 ```csharp [C#]
@@ -107,10 +115,10 @@ auto result = triangle2d.anchor_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d triangle's local anchor at a time.
 
@@ -122,6 +130,10 @@ Sample the 2d triangle's color at a time.
 
 ```ts [TypeScript]
 const result = await triangle2d.colorAt(time);
+```
+
+```ts [WebAssembly]
+const result = triangle2d.colorAt(options);
 ```
 
 ```csharp [C#]
@@ -152,10 +164,10 @@ auto result = triangle2d.color_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2d triangle's color at a time.
 
@@ -167,6 +179,10 @@ Set the 2d triangle's static configuration (name, layer, export flags, texture a
 
 ```ts [TypeScript]
 const result = await triangle2d.configure();
+```
+
+```ts [WebAssembly]
+const result = triangle2d.configure();
 ```
 
 ```csharp [C#]
@@ -207,6 +223,10 @@ Return the 2d triangle's depth-of-field fallback information at a time.
 const result = await triangle2d.dofAt(time);
 ```
 
+```ts [WebAssembly]
+const result = triangle2d.dofAt(options);
+```
+
 ```csharp [C#]
 var result = triangle2d.DofAt(time);
 ```
@@ -235,10 +255,10 @@ auto result = triangle2d.dof_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [DOFSpriteInfo](/reference/sdk/models/d#DOFSpriteInfo): Return the 2d triangle's depth-of-field fallback information at a time.
 
@@ -250,6 +270,10 @@ Return the 2d triangle's identity, sprite, points and bitmap-size information.
 
 ```ts [TypeScript]
 const result = await triangle2d.info();
+```
+
+```ts [WebAssembly]
+const result = triangle2d.info();
 ```
 
 ```csharp [C#]
@@ -280,9 +304,9 @@ auto result = triangle2d.info();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description          |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object value. |
+| Name                                                                            | Type                                         | Required | Description          |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object value. |
 
 **Returns** [Triangle2dInfo](/reference/sdk/models/t#Triangle2dInfo): Return the 2d triangle's identity, sprite, points and bitmap-size information.
 
@@ -294,6 +318,10 @@ Return the 2d triangle's level-of-detail fallback information at a time.
 
 ```ts [TypeScript]
 const result = await triangle2d.lodAt(time);
+```
+
+```ts [WebAssembly]
+const result = triangle2d.lodAt(options);
 ```
 
 ```csharp [C#]
@@ -324,10 +352,10 @@ auto result = triangle2d.lod_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [LODSpriteInfo](/reference/sdk/models/l#LODSpriteInfo): Return the 2d triangle's level-of-detail fallback information at a time.
 
@@ -339,6 +367,10 @@ Sample the 2d triangle's opacity at a time.
 
 ```ts [TypeScript]
 const result = await triangle2d.opacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = triangle2d.opacityAt(options);
 ```
 
 ```csharp [C#]
@@ -369,10 +401,10 @@ auto result = triangle2d.opacity_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d triangle's opacity at a time.
 
@@ -384,6 +416,10 @@ Sample the 2d triangle's points at a time.
 
 ```ts [TypeScript]
 const result = await triangle2d.pointsAt(time);
+```
+
+```ts [WebAssembly]
+const result = triangle2d.pointsAt(options);
 ```
 
 ```csharp [C#]
@@ -414,10 +450,10 @@ auto result = triangle2d.points_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [PointListResult](/reference/sdk/models/p#PointListResult): Sample the 2d triangle's points at a time.
 
@@ -429,6 +465,10 @@ Sample the 2d triangle's local position at a time.
 
 ```ts [TypeScript]
 const result = await triangle2d.positionAt(time);
+```
+
+```ts [WebAssembly]
+const result = triangle2d.positionAt(options);
 ```
 
 ```csharp [C#]
@@ -459,10 +499,10 @@ auto result = triangle2d.position_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d triangle's local position at a time.
 
@@ -474,6 +514,10 @@ Sample the 2d triangle's local rotation at a time.
 
 ```ts [TypeScript]
 const result = await triangle2d.rotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = triangle2d.rotationAt(options);
 ```
 
 ```csharp [C#]
@@ -504,10 +548,10 @@ auto result = triangle2d.rotation_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d triangle's local rotation at a time.
 
@@ -519,6 +563,10 @@ Sample the 2d triangle's local scale at a time.
 
 ```ts [TypeScript]
 const result = await triangle2d.scaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = triangle2d.scaleAt(options);
 ```
 
 ```csharp [C#]
@@ -549,10 +597,10 @@ auto result = triangle2d.scale_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d triangle's local scale at a time.
 
@@ -564,6 +612,10 @@ Sample the 2d triangle's full sprite and triangle state at a time.
 
 ```ts [TypeScript]
 const result = await triangle2d.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = triangle2d.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -594,10 +646,10 @@ auto result = triangle2d.state_at(time);
 
 **Parameters** (the fields of `Object2dStateOptions`)
 
-| Name                                                           | Type                                     | Required | Description                      |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
-| `node` (TypeScript, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node2d](/reference/sdk/models/n#Node2d) | yes      | The node to sample.              |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
+| Name                                                                        | Type                                     | Required | Description                      |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
+| `node` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node2d](/reference/sdk/models/n#Node2d) | yes      | The node to sample.              |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
 
 **Returns** [Triangle2dState](/reference/sdk/models/t#Triangle2dState): Sample the 2d triangle's full sprite and triangle state at a time.
 
@@ -609,6 +661,10 @@ Return the 2d triangle's active texture path at a time.
 
 ```ts [TypeScript]
 const result = await triangle2d.texturePathAt(time);
+```
+
+```ts [WebAssembly]
+const result = triangle2d.texturePathAt(options);
 ```
 
 ```csharp [C#]
@@ -639,9 +695,9 @@ auto result = triangle2d.texture_path_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): Return the 2d triangle's active texture path at a time.

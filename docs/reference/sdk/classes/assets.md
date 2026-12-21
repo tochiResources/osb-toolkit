@@ -23,6 +23,10 @@ Run a copy plan, creating target folders. Returns the number of files copied.
 const result = await Assets.copy(entries);
 ```
 
+```ts [WebAssembly]
+const result = Assets.copy(options);
+```
+
 ```csharp [C#]
 var result = Assets.Copy(entries);
 ```
@@ -51,9 +55,9 @@ auto result = Assets::copy(entries);
 
 **Parameters** (the fields of `AssetCopyOptions`)
 
-| Name                                                                 | Type                                                       | Required | Description                                 |
-| -------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------- |
-| `entries` (TypeScript, Java, Python, Rust, C++) · `Entries` (C#, Go) | [AssetCopyEntry](/reference/sdk/models/a#AssetCopyEntry)[] | yes      | The copies to run (from `Assets.copyPlan`). |
+| Name                                                                              | Type                                                       | Required | Description                                 |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------- |
+| `entries` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Entries` (C#, Go) | [AssetCopyEntry](/reference/sdk/models/a#AssetCopyEntry)[] | yes      | The copies to run (from `Assets.copyPlan`). |
 
 **Returns** [IntResult](/reference/sdk/models/i#IntResult): The number of files copied
 
@@ -65,6 +69,10 @@ Resolve a manifest into absolute copies from the project root to the mapset root
 
 ```ts [TypeScript]
 const result = await Assets.copyPlan(entries, projectRoot, mapsetRoot);
+```
+
+```ts [WebAssembly]
+const result = Assets.copyPlan(options);
 ```
 
 ```csharp [C#]
@@ -95,11 +103,11 @@ auto result = Assets::copy_plan(entries, project_root, mapset_root);
 
 **Parameters** (the fields of `AssetCopyPlanOptions`)
 
-| Name                                                                                           | Type                                                               | Required | Description                |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------- |
-| `entries` (TypeScript, Java, Python, Rust, C++) · `Entries` (C#, Go)                           | [AssetManifestEntry](/reference/sdk/models/a#AssetManifestEntry)[] | yes      | The manifest entries.      |
-| `mapsetRoot` (TypeScript, Java, Python) · `MapsetRoot` (C#, Go) · `mapset_root` (Rust, C++)    | `string`                                                           | yes      | The absolute mapset root.  |
-| `projectRoot` (TypeScript, Java, Python) · `ProjectRoot` (C#, Go) · `project_root` (Rust, C++) | `string`                                                           | yes      | The absolute project root. |
+| Name                                                                                                        | Type                                                               | Required | Description                |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------- |
+| `entries` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Entries` (C#, Go)                           | [AssetManifestEntry](/reference/sdk/models/a#AssetManifestEntry)[] | yes      | The manifest entries.      |
+| `mapsetRoot` (TypeScript, WebAssembly, Java, Python) · `MapsetRoot` (C#, Go) · `mapset_root` (Rust, C++)    | `string`                                                           | yes      | The absolute mapset root.  |
+| `projectRoot` (TypeScript, WebAssembly, Java, Python) · `ProjectRoot` (C#, Go) · `project_root` (Rust, C++) | `string`                                                           | yes      | The absolute project root. |
 
 **Returns** [AssetCopyPlan](/reference/sdk/models/a#AssetCopyPlan): The copies
 
@@ -112,6 +120,10 @@ Map project assets to their paths in the mapset's storyboard folder (a leading `
 ```ts [TypeScript]
 const result = await Assets.manifest(assets);
 const result = await Assets.manifest(assets, options);
+```
+
+```ts [WebAssembly]
+const result = Assets.manifest(options);
 ```
 
 ```csharp [C#]
@@ -146,9 +158,9 @@ auto result = Assets::manifest(assets, options);
 
 **Parameters** (the fields of `AssetManifestOptions`)
 
-| Name                                                                                  | Type                                                 | Required | Description                                                 |
-| ------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------------------- |
-| `assets` (TypeScript, Java, Python, Rust, C++) · `Assets` (C#, Go)                    | [AssetSource](/reference/sdk/models/a#AssetSource)[] | yes      | The project assets.                                         |
-| `sbPrefix` (TypeScript, Java, Python) · `SbPrefix` (C#, Go) · `sb_prefix` (Rust, C++) | `string` \| `null`                                   |          | The storyboard folder inside the mapset (`sb/` by default). |
+| Name                                                                                               | Type                                                 | Required | Description                                                 |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------------------- |
+| `assets` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Assets` (C#, Go)                    | [AssetSource](/reference/sdk/models/a#AssetSource)[] | yes      | The project assets.                                         |
+| `sbPrefix` (TypeScript, WebAssembly, Java, Python) · `SbPrefix` (C#, Go) · `sb_prefix` (Rust, C++) | `string` \| `null`                                   |          | The storyboard folder inside the mapset (`sb/` by default). |
 
 **Returns** [AssetManifest](/reference/sdk/models/a#AssetManifest): The manifest

@@ -23,6 +23,10 @@ const result = await Mask.layer(storyboard, layer, mask);
 const result = await Mask.layer(storyboard, layer, mask, options);
 ```
 
+```ts [WebAssembly]
+const result = Mask.layer(options);
+```
+
 ```csharp [C#]
 var result = Mask.Layer(storyboard, layer, mask);
 var result = Mask.Layer(storyboard, layer, mask, options);
@@ -55,12 +59,12 @@ auto result = Mask::layer(storyboard, layer, mask, options);
 
 **Parameters** (the fields of `MaskLayerOptions`)
 
-| Name                                                                       | Type                                                         | Required | Description                                           |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ----------------------------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)           | `string`                                                     | yes      | The identifier of the layer whose sprites are masked. |
-| `mask` (TypeScript, Java, Python, Rust, C++) · `Mask` (C#, Go)             | [Mask](/reference/sdk/models/m#Mask)                         | yes      | The mask.                                             |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go)       | [MaskOptions](/reference/sdk/models/m#MaskOptions) \| `null` |          | The masking options.                                  |
-| `storyboard` (TypeScript, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard)             | yes      | The storyboard.                                       |
+| Name                                                                                    | Type                                                         | Required | Description                                           |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ----------------------------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)           | `string`                                                     | yes      | The identifier of the layer whose sprites are masked. |
+| `mask` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mask` (C#, Go)             | [Mask](/reference/sdk/models/m#Mask)                         | yes      | The mask.                                             |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go)       | [MaskOptions](/reference/sdk/models/m#MaskOptions) \| `null` |          | The masking options.                                  |
+| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard)             | yes      | The storyboard.                                       |
 
 **Returns** [MaskLayerResult](/reference/sdk/models/m#MaskLayerResult): The masked storyboard
 
@@ -73,6 +77,10 @@ Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling i
 ```ts [TypeScript]
 const result = await Mask.sprite(sprite, mask);
 const result = await Mask.sprite(sprite, mask, options);
+```
+
+```ts [WebAssembly]
+const result = Mask.sprite(options);
 ```
 
 ```csharp [C#]
@@ -107,10 +115,10 @@ auto result = Mask::sprite(sprite, mask, options);
 
 **Parameters** (the fields of `MaskSpriteOptions`)
 
-| Name                                                                 | Type                                                         | Required | Description          |
-| -------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | -------------------- |
-| `mask` (TypeScript, Java, Python, Rust, C++) · `Mask` (C#, Go)       | [Mask](/reference/sdk/models/m#Mask)                         | yes      | The mask.            |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go) | [MaskOptions](/reference/sdk/models/m#MaskOptions) \| `null` |          | The masking options. |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)   | [StoryboardSprite](/reference/sdk/models/s#StoryboardSprite) | yes      | The sprite to mask.  |
+| Name                                                                              | Type                                                         | Required | Description          |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | -------------------- |
+| `mask` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mask` (C#, Go)       | [Mask](/reference/sdk/models/m#Mask)                         | yes      | The mask.            |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go) | [MaskOptions](/reference/sdk/models/m#MaskOptions) \| `null` |          | The masking options. |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)   | [StoryboardSprite](/reference/sdk/models/s#StoryboardSprite) | yes      | The sprite to mask.  |
 
 **Returns** [MaskSpriteResult](/reference/sdk/models/m#MaskSpriteResult): The masked sprite

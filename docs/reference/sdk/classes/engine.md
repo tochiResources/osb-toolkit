@@ -21,6 +21,10 @@ Return the native osbTK engine version string.
 const result = await Engine.version();
 ```
 
+```ts [WebAssembly]
+const result = Engine.version();
+```
+
 ```csharp [C#]
 var result = Engine.Version();
 ```

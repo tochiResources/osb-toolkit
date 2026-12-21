@@ -27,6 +27,10 @@ Set the animation's static configuration (name, export flags and After Effects-s
 const result = await animation.configure();
 ```
 
+```ts [WebAssembly]
+const result = animation.configure();
+```
+
 ```csharp [C#]
 var result = animation.Configure();
 ```
@@ -55,14 +59,14 @@ auto result = animation.configure();
 
 **Parameters**
 
-| Name                                                                                                                          | Type                                                         | Required | Description                                                                                                                                                                                                                                    |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `activeSpans` (TypeScript, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++)                                | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[] \| `null` |          | The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans. |
-| `commandSplitThreshold` (TypeScript, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number` \| `null`                                           |          | The command split threshold for `.osb` export.                                                                                                                                                                                                 |
-| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean` \| `null`                                          |          | Whether the sprite is excluded from output.                                                                                                                                                                                                    |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | `integer`                                                    | yes      | The layer handle.                                                                                                                                                                                                                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string` \| `null`                                           |          | The sprite's name.                                                                                                                                                                                                                             |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                                            | `integer`                                                    | yes      | The sprite handle.                                                                                                                                                                                                                             |
+| Name                                                                                                                                       | Type                                                         | Required | Description                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeSpans` (TypeScript, WebAssembly, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++)                                | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[] \| `null` |          | The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans. |
+| `commandSplitThreshold` (TypeScript, WebAssembly, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number` \| `null`                                           |          | The command split threshold for `.osb` export.                                                                                                                                                                                                 |
+| `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean` \| `null`                                          |          | Whether the sprite is excluded from output.                                                                                                                                                                                                    |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | `integer`                                                    | yes      | The layer handle.                                                                                                                                                                                                                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string` \| `null`                                           |          | The sprite's name.                                                                                                                                                                                                                             |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                                            | `integer`                                                    | yes      | The sprite handle.                                                                                                                                                                                                                             |
 
 **Returns** [AnimationInfo](/reference/sdk/models/a#AnimationInfo): The configured animation information
 
@@ -74,6 +78,10 @@ Return the effective end time of the animation sprite in milliseconds.
 
 ```ts [TypeScript]
 const result = await animation.endTime();
+```
+
+```ts [WebAssembly]
+const result = animation.endTime();
 ```
 
 ```csharp [C#]
@@ -104,10 +112,10 @@ auto result = animation.end_time();
 
 **Parameters**
 
-| Name                                                               | Type      | Required | Description        |
-| ------------------------------------------------------------------ | --------- | -------- | ------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
+| Name                                                                            | Type      | Required | Description        |
+| ------------------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The animation's effective end time in milliseconds
 
@@ -119,6 +127,10 @@ Return the frame index active at the requested time.
 
 ```ts [TypeScript]
 const result = await animation.frameAt(time);
+```
+
+```ts [WebAssembly]
+const result = animation.frameAt(options);
 ```
 
 ```csharp [C#]
@@ -149,11 +161,11 @@ auto result = animation.frame_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [FrameIndexResult](/reference/sdk/models/f#FrameIndexResult): The active animation frame
 
@@ -165,6 +177,10 @@ Return the animation sprite's initial state and frame metadata.
 
 ```ts [TypeScript]
 const result = await animation.info();
+```
+
+```ts [WebAssembly]
+const result = animation.info();
 ```
 
 ```csharp [C#]
@@ -195,10 +211,10 @@ auto result = animation.info();
 
 **Parameters**
 
-| Name                                                               | Type      | Required | Description        |
-| ------------------------------------------------------------------ | --------- | -------- | ------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
+| Name                                                                            | Type      | Required | Description        |
+| ------------------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
 **Returns** [AnimationInfo](/reference/sdk/models/a#AnimationInfo): The animation sprite's initial state and animation metadata
 
@@ -210,6 +226,10 @@ Return the duration of one complete animation loop in milliseconds.
 
 ```ts [TypeScript]
 const result = await animation.loopDuration();
+```
+
+```ts [WebAssembly]
+const result = animation.loopDuration();
 ```
 
 ```csharp [C#]
@@ -240,10 +260,10 @@ auto result = animation.loop_duration();
 
 **Parameters**
 
-| Name                                                               | Type      | Required | Description        |
-| ------------------------------------------------------------------ | --------- | -------- | ------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
+| Name                                                                            | Type      | Required | Description        |
+| ------------------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The duration of one animation loop in milliseconds
 
@@ -255,6 +275,10 @@ Sample the animation sprite's state at a time.
 
 ```ts [TypeScript]
 const result = await animation.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = animation.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -285,11 +309,11 @@ auto result = animation.state_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [AnimationState](/reference/sdk/models/a#AnimationState): The sampled animation sprite state
 
@@ -301,6 +325,10 @@ Return the frame-numbered texture path active at the requested time.
 
 ```ts [TypeScript]
 const result = await animation.texturePathAt(time);
+```
+
+```ts [WebAssembly]
+const result = animation.texturePathAt(options);
 ```
 
 ```csharp [C#]
@@ -331,10 +359,10 @@ auto result = animation.texture_path_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The frame-numbered texture path at the time

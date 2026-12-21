@@ -4,7 +4,7 @@
 >
 > - The architecture can be seen in the mermaid files at [docs/architecture/](./docs/architecture).
 
-SDKs that provides useful tools for osu! storyboarding development in `C#`, `Java`, `JS`/`TS`, `Go`, `Rust`, `Python`, and `C++`.
+SDKs that provides useful tools for osu! storyboarding development in `C#`, `Java`, `JS`/`TS`, `WASM`, `Go`, `Rust`, `Python`, and `C++`.
 
 See the full docs at [osbtk.tochi.moe/docs](https://osbtk.tochi.moe/docs).
 
@@ -21,6 +21,7 @@ See the full docs at [osbtk.tochi.moe/docs](https://osbtk.tochi.moe/docs).
 | -------- | ---------------------------- |
 | C#       | `tochiRes.osbTK`             |
 | JS/TS    | `@tochii/osb-sdk-js`         |
+| WASM     | `@tochii/osb-sdk-wasm`       |
 | Python   | `osbtk`                      |
 | Go       | `packages/go/osb`            |
 | Java     | `moe.tochi.osbtk`            |
@@ -52,7 +53,7 @@ app picks the 32-bit library:
 | macOS   | `x64`, `arm64` | none (macOS has no 32-bit apps)  |
 
 The C# package targets `netstandard2.0` (.NET Framework 4.6.1+, .NET Core 2.0+,
-Mono and Unity) and `net8.0`. The JS/TS SDK runs on WebAssembly 1.0, on Node 12+.
+Mono and Unity) and `net8.0`. The JS/TS SDK runs on Node 12+, and the standalone WASM SDK (`@tochii/osb-sdk-wasm`) runs on WebAssembly 1.0.
 See [docs/benchmarks.md](./docs/benchmarks.md) for each SDK's call overhead.
 
 ## Examples

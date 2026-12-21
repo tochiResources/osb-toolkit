@@ -41,6 +41,10 @@ const result = await sprite3d.additive(time);
 const result = await sprite3d.additive(startTime, endTime);
 ```
 
+```ts [WebAssembly]
+const result = sprite3d.additive(options);
+```
+
 ```csharp [C#]
 var result = sprite3d.Additive(time);
 var result = sprite3d.Additive(startTime, endTime);
@@ -73,13 +77,13 @@ auto result = sprite3d.additive(start_time, end_time);
 
 **Parameters** (the fields of `Object3dAdditiveOptions`)
 
-| Name                                                                                     | Type                                                   | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
-| `additive` (TypeScript, Java, Python, Rust, C++) · `Additive` (C#, Go)                   | `boolean` \| `null`                                    |          | Whether additive blending is enabled.   |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D sprite to update.                |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The command start time in milliseconds. |
+| Name                                                                                                  | Type                                                   | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | --------------------------------------- |
+| `additive` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Additive` (C#, Go)                   | `boolean` \| `null`                                    |          | Whether additive blending is enabled.   |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)     |          | The easing function.                    |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                               |          | The command end time in milliseconds.   |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                       | [Object3d](/reference/sdk/models/o#Object3d) \| `null` |          | The 3D sprite to update.                |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                               |          | The command start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): Apply an additive-blend command to the 3d sprite.
 
@@ -91,6 +95,10 @@ Return whether the 3d sprite is additive at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.additiveAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.additiveAt(options);
 ```
 
 ```csharp [C#]
@@ -121,10 +129,10 @@ auto result = sprite3d.additive_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Return whether the 3d sprite is additive at a time.
 
@@ -136,6 +144,10 @@ Sample the 3d sprite's local anchor at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.anchorAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.anchorAt(options);
 ```
 
 ```csharp [C#]
@@ -166,10 +178,10 @@ auto result = sprite3d.anchor_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d sprite's local anchor at a time.
 
@@ -181,6 +193,10 @@ Sample the 3d sprite's color at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.colorAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.colorAt(options);
 ```
 
 ```csharp [C#]
@@ -211,10 +227,10 @@ auto result = sprite3d.color_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 3d sprite's color at a time.
 
@@ -226,6 +242,10 @@ Set the 3d sprite's static configuration (name, layer, export flags, texture) an
 
 ```ts [TypeScript]
 const result = await sprite3d.configure();
+```
+
+```ts [WebAssembly]
+const result = sprite3d.configure();
 ```
 
 ```csharp [C#]
@@ -266,6 +286,10 @@ Return the 3d sprite's depth-of-field fallback information at a time.
 const result = await sprite3d.dofAt(time);
 ```
 
+```ts [WebAssembly]
+const result = sprite3d.dofAt(options);
+```
+
 ```csharp [C#]
 var result = sprite3d.DofAt(time);
 ```
@@ -294,10 +318,10 @@ auto result = sprite3d.dof_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [DOFSpriteInfo](/reference/sdk/models/d#DOFSpriteInfo): Return the 3d sprite's depth-of-field fallback information at a time.
 
@@ -309,6 +333,10 @@ Return the 3d sprite's identity, transform, texture and fallback information.
 
 ```ts [TypeScript]
 const result = await sprite3d.info();
+```
+
+```ts [WebAssembly]
+const result = sprite3d.info();
 ```
 
 ```csharp [C#]
@@ -339,9 +367,9 @@ auto result = sprite3d.info();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description          |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
+| Name                                                                            | Type                                         | Required | Description          |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object value. |
 
 **Returns** [Sprite3dInfo](/reference/sdk/models/s#Sprite3dInfo): Return the 3d sprite's identity, transform, texture and fallback information.
 
@@ -353,6 +381,10 @@ Return the 3d sprite's level-of-detail fallback information at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.lodAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.lodAt(options);
 ```
 
 ```csharp [C#]
@@ -383,10 +415,10 @@ auto result = sprite3d.lod_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [LODSpriteInfo](/reference/sdk/models/l#LODSpriteInfo): Return the 3d sprite's level-of-detail fallback information at a time.
 
@@ -398,6 +430,10 @@ Sample the 3d sprite's opacity at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.opacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.opacityAt(options);
 ```
 
 ```csharp [C#]
@@ -428,10 +464,10 @@ auto result = sprite3d.opacity_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3d sprite's opacity at a time.
 
@@ -443,6 +479,10 @@ Sample the 3d sprite's local position at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.positionAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.positionAt(options);
 ```
 
 ```csharp [C#]
@@ -473,10 +513,10 @@ auto result = sprite3d.position_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d sprite's local position at a time.
 
@@ -488,6 +528,10 @@ Sample the 3d sprite's local rotation at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.rotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.rotationAt(options);
 ```
 
 ```csharp [C#]
@@ -518,10 +562,10 @@ auto result = sprite3d.rotation_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d sprite's local rotation at a time.
 
@@ -533,6 +577,10 @@ Sample the 3d sprite's local scale at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.scaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.scaleAt(options);
 ```
 
 ```csharp [C#]
@@ -563,10 +611,10 @@ auto result = sprite3d.scale_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d sprite's local scale at a time.
 
@@ -578,6 +626,10 @@ Sample the 3d sprite's full state including texture, additive, animation DOF and
 
 ```ts [TypeScript]
 const result = await sprite3d.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -608,10 +660,10 @@ auto result = sprite3d.state_at(time);
 
 **Parameters** (the fields of `Object3dStateOptions`)
 
-| Name                                                           | Type                                     | Required | Description                      |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
-| `node` (TypeScript, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node3d](/reference/sdk/models/n#Node3d) | yes      | The node to sample.              |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
+| Name                                                                        | Type                                     | Required | Description                      |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
+| `node` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node3d](/reference/sdk/models/n#Node3d) | yes      | The node to sample.              |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
 
 **Returns** [Sprite3dState](/reference/sdk/models/s#Sprite3dState): Sample the 3d sprite's full state including texture, additive, animation DOF and LOD at a time.
 
@@ -623,6 +675,10 @@ Return the 3d sprite's active texture path at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.texturePathAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.texturePathAt(options);
 ```
 
 ```csharp [C#]
@@ -653,10 +709,10 @@ auto result = sprite3d.texture_path_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): Return the 3d sprite's active texture path at a time.
 
@@ -668,6 +724,10 @@ Sample the 3d sprite's world color at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.worldColorAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.worldColorAt(options);
 ```
 
 ```csharp [C#]
@@ -698,10 +758,10 @@ auto result = sprite3d.world_color_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 3d sprite's world color at a time.
 
@@ -713,6 +773,10 @@ Sample the 3d sprite's world opacity at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.worldOpacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.worldOpacityAt(options);
 ```
 
 ```csharp [C#]
@@ -743,10 +807,10 @@ auto result = sprite3d.world_opacity_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 3d sprite's world opacity at a time.
 
@@ -758,6 +822,10 @@ Sample the 3d sprite's world position at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.worldPositionAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.worldPositionAt(options);
 ```
 
 ```csharp [C#]
@@ -788,10 +856,10 @@ auto result = sprite3d.world_position_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d sprite's world position at a time.
 
@@ -803,6 +871,10 @@ Sample the 3d sprite's world rotation at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.worldRotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.worldRotationAt(options);
 ```
 
 ```csharp [C#]
@@ -833,10 +905,10 @@ auto result = sprite3d.world_rotation_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d sprite's world rotation at a time.
 
@@ -848,6 +920,10 @@ Sample the 3d sprite's world scale at a time.
 
 ```ts [TypeScript]
 const result = await sprite3d.worldScaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.worldScaleAt(options);
 ```
 
 ```csharp [C#]
@@ -878,10 +954,10 @@ auto result = sprite3d.world_scale_at(time);
 
 **Parameters** (the fields of `Object3dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object3d](/reference/sdk/models/o#Object3d) | yes      | The 3D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): Sample the 3d sprite's world scale at a time.
 
@@ -894,6 +970,10 @@ Write the 3d sprite as .osb text.
 ```ts [TypeScript]
 const result = await sprite3d.writeOsb();
 const result = await sprite3d.writeOsb(exportSettings);
+```
+
+```ts [WebAssembly]
+const result = sprite3d.writeOsb(options);
 ```
 
 ```csharp [C#]
@@ -928,9 +1008,9 @@ auto result = sprite3d.write_osb(export_settings);
 
 **Parameters** (the fields of `Object3dWriteOsbOptions`)
 
-| Name                                                                                                    | Type                                                               | Required | Description                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------- |
-| `exportSettings` (TypeScript, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings. |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go)                                      | [Object3d](/reference/sdk/models/o#Object3d) \| `null`             |          | The 3D object to write.          |
+| Name                                                                                                                 | Type                                                               | Required | Description                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------- |
+| `exportSettings` (TypeScript, WebAssembly, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings. |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go)                                      | [Object3d](/reference/sdk/models/o#Object3d) \| `null`             |          | The 3D object to write.          |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): Write the 3d sprite as .osb text.

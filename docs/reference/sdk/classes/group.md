@@ -49,6 +49,10 @@ Record a depth index on the group for ordering diagnostics and exports.
 const result = await group.addIndex(index);
 ```
 
+```ts [WebAssembly]
+const result = group.addIndex(options);
+```
+
 ```csharp [C#]
 var result = group.AddIndex(index);
 ```
@@ -77,10 +81,10 @@ auto result = group.add_index(index);
 
 **Parameters** (the fields of `GroupAddIndexOptions`)
 
-| Name                                                             | Type      | Required | Description          |
-| ---------------------------------------------------------------- | --------- | -------- | -------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `number`  | yes      | The index to record. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.    |
+| Name                                                                          | Type      | Required | Description          |
+| ----------------------------------------------------------------------------- | --------- | -------- | -------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `number`  | yes      | The index to record. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.    |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The depth index was recorded on the group
 
@@ -92,6 +96,10 @@ Move the group to a different standard osu! layer.
 
 ```ts [TypeScript]
 const result = await group.changePosition(osbLayer);
+```
+
+```ts [WebAssembly]
+const result = group.changePosition(options);
 ```
 
 ```csharp [C#]
@@ -122,10 +130,10 @@ auto result = group.change_position(osb_layer);
 
 **Parameters** (the fields of `GroupChangePositionOptions`)
 
-| Name                                                                                  | Type                                         | Required | Description                 |
-| ------------------------------------------------------------------------------------- | -------------------------------------------- | -------- | --------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                    | yes      | The group handle.           |
-| `osbLayer` (TypeScript, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++) | [OsbLayer](/reference/sdk/models/o#OsbLayer) | yes      | The destination osu! layer. |
+| Name                                                                                               | Type                                         | Required | Description                 |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------- | -------- | --------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                    | yes      | The group handle.           |
+| `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++) | [OsbLayer](/reference/sdk/models/o#OsbLayer) | yes      | The destination osu! layer. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The group was moved to the requested osu! layer
 
@@ -139,6 +147,10 @@ Remove all transform commands from the group and report whether any were cleared
 const result = await group.clearAllCommands();
 const result = await group.clearAllCommands(cleanCut);
 const result = await group.clearAllCommands(cleanCut, options);
+```
+
+```ts [WebAssembly]
+const result = group.clearAllCommands(options);
 ```
 
 ```csharp [C#]
@@ -177,12 +189,12 @@ auto result = group.clear_all_commands(clean_cut, options);
 
 **Parameters** (the fields of `GroupClearOptions`)
 
-| Name                                                                                  | Type                | Required | Description                                                             |
-| ------------------------------------------------------------------------------------- | ------------------- | -------- | ----------------------------------------------------------------------- |
-| `cleanCut` (TypeScript, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null` |          | Split/trim overlapping commands at the cut boundaries (default `true`). |
-| `fromTime` (TypeScript, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`  |          | The range start in milliseconds (unbounded when omitted).               |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`           | yes      | The group handle.                                                       |
-| `toTime` (TypeScript, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`  |          | The range end in milliseconds (unbounded when omitted).                 |
+| Name                                                                                               | Type                | Required | Description                                                             |
+| -------------------------------------------------------------------------------------------------- | ------------------- | -------- | ----------------------------------------------------------------------- |
+| `cleanCut` (TypeScript, WebAssembly, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null` |          | Split/trim overlapping commands at the cut boundaries (default `true`). |
+| `fromTime` (TypeScript, WebAssembly, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`  |          | The range start in milliseconds (unbounded when omitted).               |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`           | yes      | The group handle.                                                       |
+| `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`  |          | The range end in milliseconds (unbounded when omitted).                 |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether any commands were cleared
 
@@ -195,6 +207,10 @@ Clear group transform commands matching a kind or time range.
 ```ts [TypeScript]
 const result = await group.clearCommands(kind);
 const result = await group.clearCommands(kind, options);
+```
+
+```ts [WebAssembly]
+const result = group.clearCommands(options);
 ```
 
 ```csharp [C#]
@@ -229,13 +245,13 @@ auto result = group.clear_commands(kind, options);
 
 **Parameters** (the fields of `GroupClearCommandsOptions`)
 
-| Name                                                                                  | Type                                                                   | Required | Description                                                             |
-| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
-| `cleanCut` (TypeScript, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                    |          | Split/trim overlapping commands at the cut boundaries (default `true`). |
-| `fromTime` (TypeScript, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                     |          | The range start in milliseconds (unbounded when omitted).               |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind to clear.                                              |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                                              | yes      | The group handle.                                                       |
-| `toTime` (TypeScript, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                     |          | The range end in milliseconds (unbounded when omitted).                 |
+| Name                                                                                               | Type                                                                   | Required | Description                                                             |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
+| `cleanCut` (TypeScript, WebAssembly, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                    |          | Split/trim overlapping commands at the cut boundaries (default `true`). |
+| `fromTime` (TypeScript, WebAssembly, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                     |          | The range start in milliseconds (unbounded when omitted).               |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind to clear.                                              |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                                              | yes      | The group handle.                                                       |
+| `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                     |          | The range end in milliseconds (unbounded when omitted).                 |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether any commands were cleared
 
@@ -250,6 +266,10 @@ const result = await group.command(kind, time, value);
 const result = await group.command(kind, startTime, endTime, startValue, endValue);
 const result = await group.command(kind, easing, startTime, endTime, startValue, endValue);
 const result = await group.command(kind, easing, startTime, endTime, startValue, endValue, options);
+```
+
+```ts [WebAssembly]
+const result = group.command(options);
 ```
 
 ```csharp [C#]
@@ -292,16 +312,16 @@ auto result = group.command(kind, easing, start_time, end_time, start_value, end
 
 **Parameters** (the fields of `GroupCommandOptions`)
 
-| Name                                                                                     | Type                                                             | Required | Description                                                |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ---------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)               |          | The easing function or custom cubic-bezier curve.          |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`   |          | The typed end value (scalar, point, color or parameter).   |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                         | yes      | The command end time in milliseconds.                      |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                           | [CommandRequestKind](/reference/sdk/models/c#CommandRequestKind) | yes      | The command kind.                                          |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                         | `integer`                                                        | yes      | The group handle.                                          |
-| `parameter` (TypeScript, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) \| `null` |          | The parameter kind for a `parameter` command.              |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`   |          | The typed start value (scalar, point, color or parameter). |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The command start time in milliseconds.                    |
+| Name                                                                                                  | Type                                                             | Required | Description                                                |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ---------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)               |          | The easing function or custom cubic-bezier curve.          |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`   |          | The typed end value (scalar, point, color or parameter).   |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                         | yes      | The command end time in milliseconds.                      |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                           | [CommandRequestKind](/reference/sdk/models/c#CommandRequestKind) | yes      | The command kind.                                          |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                         | `integer`                                                        | yes      | The group handle.                                          |
+| `parameter` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) \| `null` |          | The parameter kind for a `parameter` command.              |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`   |          | The typed start value (scalar, point, color or parameter). |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The command start time in milliseconds.                    |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The transform command was appended to the group
 
@@ -313,6 +333,10 @@ Return the group's transform commands, loops and triggers.
 
 ```ts [TypeScript]
 const result = await group.commands();
+```
+
+```ts [WebAssembly]
+const result = group.commands();
 ```
 
 ```csharp [C#]
@@ -343,9 +367,9 @@ auto result = group.commands();
 
 **Parameters**
 
-| Name                                                             | Type      | Required | Description       |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
+| Name                                                                          | Type      | Required | Description       |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
 **Returns** [SpriteCommandsResult](/reference/sdk/models/s#SpriteCommandsResult): The group's commands, loops and triggers
 
@@ -357,6 +381,10 @@ Return command counts, costs, bounds and diagnostics for the group transform.
 
 ```ts [TypeScript]
 const result = await group.commandStats();
+```
+
+```ts [WebAssembly]
+const result = group.commandStats();
 ```
 
 ```csharp [C#]
@@ -387,9 +415,9 @@ auto result = group.command_stats();
 
 **Parameters**
 
-| Name                                                             | Type      | Required | Description       |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
+| Name                                                                          | Type      | Required | Description       |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
 **Returns** [SpriteCommandStats](/reference/sdk/models/s#SpriteCommandStats): The group's command statistics
 
@@ -410,6 +438,10 @@ const result = await group.createAnimation(
   position,
   layer
 );
+```
+
+```ts [WebAssembly]
+const result = group.createAnimation(options);
 ```
 
 ```csharp [C#]
@@ -444,16 +476,16 @@ auto result = group.create_animation(path, frames, frame_delay, loop_type, origi
 
 **Parameters** (the fields of `CreateAnimationOptions`)
 
-| Name                                                                                           | Type                                               | Required | Description                                              |
-| ---------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------- |
-| `frameDelay` (TypeScript, Java, Python) · `FrameDelay` (C#, Go) · `frame_delay` (Rust, C++)    | `number`                                           | yes      | Delay between frames, in milliseconds.                   |
-| `frames` (TypeScript, Java, Python, Rust, C++) · `Frames` (C#, Go)                             | `integer`                                          | yes      | The number of frames.                                    |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `string` \| `null`                                 |          | The target layer name.                                   |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                |          | The target group handle (takes precedence over `layer`). |
-| `loopType` (TypeScript, Java, Python) · `LoopType` (C#, Go) · `loop_type` (Rust, C++)          | [OsbLoopType](/reference/sdk/models/o#OsbLoopType) | yes      | How the animation loops.                                 |
-| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go)                             | [OsbOrigin](/reference/sdk/models/o#OsbOrigin)     | yes      | The sprite anchor origin.                                |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`                                           | yes      | The texture path (relative to the mapset).               |
-| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)         | yes      | The initial position.                                    |
+| Name                                                                                                        | Type                                               | Required | Description                                              |
+| ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | -------------------------------------------------------- |
+| `frameDelay` (TypeScript, WebAssembly, Java, Python) · `FrameDelay` (C#, Go) · `frame_delay` (Rust, C++)    | `number`                                           | yes      | Delay between frames, in milliseconds.                   |
+| `frames` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Frames` (C#, Go)                             | `integer`                                          | yes      | The number of frames.                                    |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `string` \| `null`                                 |          | The target layer name.                                   |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                |          | The target group handle (takes precedence over `layer`). |
+| `loopType` (TypeScript, WebAssembly, Java, Python) · `LoopType` (C#, Go) · `loop_type` (Rust, C++)          | [OsbLoopType](/reference/sdk/models/o#OsbLoopType) | yes      | How the animation loops.                                 |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)                             | [OsbOrigin](/reference/sdk/models/o#OsbOrigin)     | yes      | The sprite anchor origin.                                |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`                                           | yes      | The texture path (relative to the mapset).               |
+| `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2)         | yes      | The initial position.                                    |
 
 **Returns** [Handle](/reference/sdk/models/h#Handle): The new animation handle inside the group
 
@@ -465,6 +497,10 @@ Create a nested child group inside this group and return its handle.
 
 ```ts [TypeScript]
 const result = await group.createGroup();
+```
+
+```ts [WebAssembly]
+const result = group.createGroup();
 ```
 
 ```csharp [C#]
@@ -495,9 +531,9 @@ auto result = group.create_group();
 
 **Parameters**
 
-| Name                                                             | Type      | Required | Description       |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
+| Name                                                                          | Type      | Required | Description       |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
 **Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The created nested group handle under the layer or group
 
@@ -511,6 +547,10 @@ Create a sound sample inside this group and return its layer/sample handle.
 const result = await group.createSample(path, time);
 const result = await group.createSample(path, time, volume);
 const result = await group.createSample(path, time, volume, layer);
+```
+
+```ts [WebAssembly]
+const result = group.createSample(options);
 ```
 
 ```csharp [C#]
@@ -549,13 +589,13 @@ auto result = group.create_sample(path, time, volume, layer);
 
 **Parameters** (the fields of `CreateSampleOptions`)
 
-| Name                                                                                           | Type                | Required | Description                                              |
-| ---------------------------------------------------------------------------------------------- | ------------------- | -------- | -------------------------------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `string` \| `null`  |          | The target layer name.                                   |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null` |          | The target group handle (takes precedence over `layer`). |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`            | yes      | The sample path (relative to the mapset).                |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)                                 | `number`            | yes      | The sample time in milliseconds.                         |
-| `volume` (TypeScript, Java, Python, Rust, C++) · `Volume` (C#, Go)                             | `number` \| `null`  |          | The sample volume (`0..=100`).                           |
+| Name                                                                                                        | Type                | Required | Description                                              |
+| ----------------------------------------------------------------------------------------------------------- | ------------------- | -------- | -------------------------------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `string` \| `null`  |          | The target layer name.                                   |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null` |          | The target group handle (takes precedence over `layer`). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`            | yes      | The sample path (relative to the mapset).                |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                 | `number`            | yes      | The sample time in milliseconds.                         |
+| `volume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Volume` (C#, Go)                             | `number` \| `null`  |          | The sample volume (`0..=100`).                           |
 
 **Returns** [SampleHandle](/reference/sdk/models/s#SampleHandle): The new sample handle inside the group
 
@@ -569,6 +609,10 @@ Create a sprite inside this group and return its layer/sprite handle.
 const result = await group.createSprite(path, origin);
 const result = await group.createSprite(path, origin, position);
 const result = await group.createSprite(path, origin, position, layer);
+```
+
+```ts [WebAssembly]
+const result = group.createSprite(options);
 ```
 
 ```csharp [C#]
@@ -607,13 +651,13 @@ auto result = group.create_sprite(path, origin, position, layer);
 
 **Parameters** (the fields of `CreateSpriteOptions`)
 
-| Name                                                                                           | Type                                                 | Required | Description                                               |
-| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `string` \| `null`                                   |          | The target layer name.                                    |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                  |          | The target group handle (takes precedence over `layer`).  |
-| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go)                             | [OsbOrigin](/reference/sdk/models/o#OsbOrigin)       | yes      | The sprite anchor origin.                                 |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`                                             | yes      | The texture path (relative to the mapset).                |
-| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The initial position; omitted means the sprite's default. |
+| Name                                                                                                        | Type                                                 | Required | Description                                               |
+| ----------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `string` \| `null`                                   |          | The target layer name.                                    |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                  |          | The target group handle (takes precedence over `layer`).  |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)                             | [OsbOrigin](/reference/sdk/models/o#OsbOrigin)       | yes      | The sprite anchor origin.                                 |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string`                                             | yes      | The texture path (relative to the mapset).                |
+| `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)                         | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The initial position; omitted means the sprite's default. |
 
 **Returns** [Handle](/reference/sdk/models/h#Handle): The new sprite handle inside the group
 
@@ -629,6 +673,10 @@ const result = await group.createText(text, position);
 const result = await group.createText(text, position, unit);
 const result = await group.createText(text, position, unit, style);
 const result = await group.createText(text, position, unit, style, options);
+```
+
+```ts [WebAssembly]
+const result = group.createText(options);
 ```
 
 ```csharp [C#]
@@ -675,15 +723,15 @@ auto result = group.create_text(text, position, unit, style, options);
 
 **Parameters** (the fields of `LayerTextCreateOptions`)
 
-| Name                                                                     | Type                                           | Required | Description                                       |
-| ------------------------------------------------------------------------ | ---------------------------------------------- | -------- | ------------------------------------------------- |
-| `anchor` (TypeScript, Java, Python, Rust, C++) · `Anchor` (C#, Go)       | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) |          | Which point of the text block sits at `position`. |
-| `directory` (TypeScript, Java, Python, Rust, C++) · `Directory` (C#, Go) | `string`                                       |          | The unit image folder, relative to the mapset.    |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)         | `integer`                                      | yes      | The layer (or group) handle.                      |
-| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)   | [Vector2](/reference/sdk/models/v#Vector2)     |          | The group position in storyboard pixels.          |
-| `style` (TypeScript, Java, Python, Rust, C++) · `Style` (C#, Go)         | [TextStyle](/reference/sdk/models/t#TextStyle) |          | The style.                                        |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)           | `string`                                       | yes      | The text.                                         |
-| `unit` (TypeScript, Java, Python, Rust, C++) · `Unit` (C#, Go)           | [TextUnit](/reference/sdk/models/t#TextUnit)   |          | How the text is split into sprites.               |
+| Name                                                                                  | Type                                           | Required | Description                                       |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ------------------------------------------------- |
+| `anchor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Anchor` (C#, Go)       | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) |          | Which point of the text block sits at `position`. |
+| `directory` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Directory` (C#, Go) | `string`                                       |          | The unit image folder, relative to the mapset.    |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)         | `integer`                                      | yes      | The layer (or group) handle.                      |
+| `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)   | [Vector2](/reference/sdk/models/v#Vector2)     |          | The group position in storyboard pixels.          |
+| `style` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Style` (C#, Go)         | [TextStyle](/reference/sdk/models/t#TextStyle) |          | The style.                                        |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)           | `string`                                       | yes      | The text.                                         |
+| `unit` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Unit` (C#, Go)           | [TextUnit](/reference/sdk/models/t#TextUnit)   |          | How the text is split into sprites.               |
 
 **Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The group holding the text's unit sprites, in reading order
 
@@ -695,6 +743,10 @@ Discard the group and its contents from the storyboard, returning the top-level 
 
 ```ts [TypeScript]
 const result = await group.discard();
+```
+
+```ts [WebAssembly]
+const result = group.discard();
 ```
 
 ```csharp [C#]
@@ -725,9 +777,9 @@ auto result = group.discard();
 
 **Parameters**
 
-| Name                                                             | Type      | Required | Description       |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
+| Name                                                                          | Type      | Required | Description       |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
 **Returns** [GroupDiscardResult](/reference/sdk/models/g#GroupDiscardResult): The remaining top-level layer count
 
@@ -739,6 +791,10 @@ Exclude a direct child sprite of the group from output and report whether it exi
 
 ```ts [TypeScript]
 const result = await group.discardSprite();
+```
+
+```ts [WebAssembly]
+const result = group.discardSprite();
 ```
 
 ```csharp [C#]
@@ -769,10 +825,10 @@ auto result = group.discard_sprite();
 
 **Parameters**
 
-| Name                                                               | Type      | Required | Description        |
-| ------------------------------------------------------------------ | --------- | -------- | ------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
+| Name                                                                            | Type      | Required | Description        |
+| ------------------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the sprite was discarded
 
@@ -784,6 +840,10 @@ Flush zero-duration sprites from the group and return the removed count.
 
 ```ts [TypeScript]
 const result = await group.flush();
+```
+
+```ts [WebAssembly]
+const result = group.flush();
 ```
 
 ```csharp [C#]
@@ -814,9 +874,9 @@ auto result = group.flush();
 
 **Parameters**
 
-| Name                                                             | Type      | Required | Description       |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
+| Name                                                                          | Type      | Required | Description       |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
 **Returns** [GroupFlushResult](/reference/sdk/models/g#GroupFlushResult): The number of sprites removed
 
@@ -828,6 +888,10 @@ Look up a animation on the group by index.
 
 ```ts [TypeScript]
 const result = await group.getAnimation(index);
+```
+
+```ts [WebAssembly]
+const result = group.getAnimation(options);
 ```
 
 ```csharp [C#]
@@ -858,10 +922,10 @@ auto result = group.get_animation(index);
 
 **Parameters** (the fields of `LayerObjectOptions`)
 
-| Name                                                             | Type      | Required | Description                                                 |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
+| Name                                                                          | Type      | Required | Description                                                 |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
 
 **Returns** [Handle](/reference/sdk/models/h#Handle): The animation handle
 
@@ -873,6 +937,10 @@ Look up a sample on the group by index.
 
 ```ts [TypeScript]
 const result = await group.getSample(index);
+```
+
+```ts [WebAssembly]
+const result = group.getSample(options);
 ```
 
 ```csharp [C#]
@@ -903,10 +971,10 @@ auto result = group.get_sample(index);
 
 **Parameters** (the fields of `LayerObjectOptions`)
 
-| Name                                                             | Type      | Required | Description                                                 |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
+| Name                                                                          | Type      | Required | Description                                                 |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
 
 **Returns** [SampleHandle](/reference/sdk/models/s#SampleHandle): The sample handle
 
@@ -918,6 +986,10 @@ Look up a sprite (animations excluded) on the group by index.
 
 ```ts [TypeScript]
 const result = await group.getSprite(index);
+```
+
+```ts [WebAssembly]
+const result = group.getSprite(options);
 ```
 
 ```csharp [C#]
@@ -948,10 +1020,10 @@ auto result = group.get_sprite(index);
 
 **Parameters** (the fields of `LayerObjectOptions`)
 
-| Name                                                             | Type      | Required | Description                                                 |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
+| Name                                                                          | Type      | Required | Description                                                 |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The index among the layer's sprites, animations or samples. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The layer or group handle.                                  |
 
 **Returns** [Handle](/reference/sdk/models/h#Handle): The sprite handle
 
@@ -963,6 +1035,10 @@ Return the group's recorded depth indexes with their lowest and highest bounds.
 
 ```ts [TypeScript]
 const result = await group.indexes();
+```
+
+```ts [WebAssembly]
+const result = group.indexes();
 ```
 
 ```csharp [C#]
@@ -993,9 +1069,9 @@ auto result = group.indexes();
 
 **Parameters**
 
-| Name                                                             | Type      | Required | Description       |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
+| Name                                                                          | Type      | Required | Description       |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
 **Returns** [GroupIndexesResult](/reference/sdk/models/g#GroupIndexesResult): The group's indexes and bounds
 
@@ -1008,6 +1084,10 @@ Check whether the group's sampled bounds intersect the screen at a time.
 ```ts [TypeScript]
 const result = await group.inScreenBounds(time, size);
 const result = await group.inScreenBounds(time, size, options);
+```
+
+```ts [WebAssembly]
+const result = group.inScreenBounds(options);
 ```
 
 ```csharp [C#]
@@ -1042,13 +1122,13 @@ auto result = group.in_screen_bounds(time, size, options);
 
 **Parameters** (the fields of `GroupBoundsOptions`)
 
-| Name                                                                                              | Type                                                 | Required | Description                                                             |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
-| `bounds` (TypeScript, Java, Python, Rust, C++) · `Bounds` (C#, Go)                                | [Box2](/reference/sdk/models/b#Box2) \| `null`       |          | A custom storyboard bounds rectangle (defaults to the widescreen area). |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                  | `integer`                                            | yes      | The group handle.                                                       |
-| `originOffset` (TypeScript, Java, Python) · `OriginOffset` (C#, Go) · `origin_offset` (Rust, C++) | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | An additional origin offset in texture pixels.                          |
-| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector2](/reference/sdk/models/v#Vector2)           | yes      | The group bitmap size in pixels.                                        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number`                                             | yes      | The sample time in milliseconds.                                        |
+| Name                                                                                                           | Type                                                 | Required | Description                                                             |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
+| `bounds` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bounds` (C#, Go)                                | [Box2](/reference/sdk/models/b#Box2) \| `null`       |          | A custom storyboard bounds rectangle (defaults to the widescreen area). |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                  | `integer`                                            | yes      | The group handle.                                                       |
+| `originOffset` (TypeScript, WebAssembly, Java, Python) · `OriginOffset` (C#, Go) · `origin_offset` (Rust, C++) | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | An additional origin offset in texture pixels.                          |
+| `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector2](/reference/sdk/models/v#Vector2)           | yes      | The group bitmap size in pixels.                                        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number`                                             | yes      | The sample time in milliseconds.                                        |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the group's bounds intersect the screen
 
@@ -1060,6 +1140,10 @@ Return whether any group transform command is active at the requested time.
 
 ```ts [TypeScript]
 const result = await group.isActive(time);
+```
+
+```ts [WebAssembly]
+const result = group.isActive(options);
 ```
 
 ```csharp [C#]
@@ -1090,10 +1174,10 @@ auto result = group.is_active(time);
 
 **Parameters** (the fields of `GroupTimeOptions`)
 
-| Name                                                             | Type      | Required | Description                      |
-| ---------------------------------------------------------------- | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.                |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type      | Required | Description                      |
+| ----------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.                |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether a group command is active
 
@@ -1105,6 +1189,10 @@ Move the group first among its siblings so it draws below them.
 
 ```ts [TypeScript]
 const result = await group.moveToBottom();
+```
+
+```ts [WebAssembly]
+const result = group.moveToBottom();
 ```
 
 ```csharp [C#]
@@ -1135,9 +1223,9 @@ auto result = group.move_to_bottom();
 
 **Parameters**
 
-| Name                                                             | Type      | Required | Description       |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
+| Name                                                                          | Type      | Required | Description       |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The group was moved to draw below its siblings
 
@@ -1149,6 +1237,10 @@ Move the group last among its siblings so it draws above them.
 
 ```ts [TypeScript]
 const result = await group.moveToTop();
+```
+
+```ts [WebAssembly]
+const result = group.moveToTop();
 ```
 
 ```csharp [C#]
@@ -1179,9 +1271,9 @@ auto result = group.move_to_top();
 
 **Parameters**
 
-| Name                                                             | Type      | Required | Description       |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
+| Name                                                                          | Type      | Required | Description       |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The group was moved to draw above its siblings
 
@@ -1193,6 +1285,10 @@ Set whether the group's children are emitted in reverse depth order.
 
 ```ts [TypeScript]
 const result = await group.reverseDepth(value);
+```
+
+```ts [WebAssembly]
+const result = group.reverseDepth(options);
 ```
 
 ```csharp [C#]
@@ -1223,10 +1319,10 @@ auto result = group.reverse_depth(value);
 
 **Parameters** (the fields of `GroupReverseDepthOptions`)
 
-| Name                                                             | Type      | Required | Description                                    |
-| ---------------------------------------------------------------- | --------- | -------- | ---------------------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.                              |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | `boolean` | yes      | Whether children are emitted in reverse order. |
+| Name                                                                          | Type      | Required | Description                                    |
+| ----------------------------------------------------------------------------- | --------- | -------- | ---------------------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.                              |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | `boolean` | yes      | Whether children are emitted in reverse order. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The group reverse-depth flag was updated
 
@@ -1238,6 +1334,10 @@ Return the sound samples directly attached to this group.
 
 ```ts [TypeScript]
 const result = await group.samples();
+```
+
+```ts [WebAssembly]
+const result = group.samples();
 ```
 
 ```csharp [C#]
@@ -1268,9 +1368,9 @@ auto result = group.samples();
 
 **Parameters**
 
-| Name                                                             | Type      | Required | Description       |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
+| Name                                                                          | Type      | Required | Description       |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
 **Returns** [SamplesResult](/reference/sdk/models/s#SamplesResult): The group's sound samples
 
@@ -1284,6 +1384,10 @@ Update the group's initial position, scale, rotation, opacity, color, anchor or 
 const result = await group.setInitialState();
 const result = await group.setInitialState(additive);
 const result = await group.setInitialState(additive, options);
+```
+
+```ts [WebAssembly]
+const result = group.setInitialState(options);
 ```
 
 ```csharp [C#]
@@ -1322,18 +1426,18 @@ auto result = group.set_initial_state(additive, options);
 
 **Parameters** (the fields of `GroupInitialStateOptions`)
 
-| Name                                                                         | Type                                                 | Required | Description                           |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------------------------- |
-| `additive` (TypeScript, Java, Python, Rust, C++) · `Additive` (C#, Go)       | `boolean` \| `null`                                  |          | The new initial additive flag.        |
-| `anchor` (TypeScript, Java, Python, Rust, C++) · `Anchor` (C#, Go)           | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The new initial origin anchor offset. |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)             | [Color4](/reference/sdk/models/c#Color4) \| `null`   |          | The new initial color tint.           |
-| `flipH` (TypeScript, Java, Python) · `FlipH` (C#, Go) · `flip_h` (Rust, C++) | `boolean` \| `null`                                  |          | The new initial horizontal-flip flag. |
-| `flipV` (TypeScript, Java, Python) · `FlipV` (C#, Go) · `flip_v` (Rust, C++) | `boolean` \| `null`                                  |          | The new initial vertical-flip flag.   |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)             | `integer`                                            | yes      | The group handle.                     |
-| `opacity` (TypeScript, Java, Python, Rust, C++) · `Opacity` (C#, Go)         | `number` \| `null`                                   |          | The new initial opacity in `0..=1`.   |
-| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)       | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The new initial position.             |
-| `rotation` (TypeScript, Java, Python, Rust, C++) · `Rotation` (C#, Go)       | `number` \| `null`                                   |          | The new initial rotation in radians.  |
-| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)             | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The new initial scale.                |
+| Name                                                                                      | Type                                                 | Required | Description                           |
+| ----------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------------------------- |
+| `additive` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Additive` (C#, Go)       | `boolean` \| `null`                                  |          | The new initial additive flag.        |
+| `anchor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Anchor` (C#, Go)           | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The new initial origin anchor offset. |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)             | [Color4](/reference/sdk/models/c#Color4) \| `null`   |          | The new initial color tint.           |
+| `flipH` (TypeScript, WebAssembly, Java, Python) · `FlipH` (C#, Go) · `flip_h` (Rust, C++) | `boolean` \| `null`                                  |          | The new initial horizontal-flip flag. |
+| `flipV` (TypeScript, WebAssembly, Java, Python) · `FlipV` (C#, Go) · `flip_v` (Rust, C++) | `boolean` \| `null`                                  |          | The new initial vertical-flip flag.   |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)             | `integer`                                            | yes      | The group handle.                     |
+| `opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Opacity` (C#, Go)         | `number` \| `null`                                   |          | The new initial opacity in `0..=1`.   |
+| `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)       | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The new initial position.             |
+| `rotation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rotation` (C#, Go)       | `number` \| `null`                                   |          | The new initial rotation in radians.  |
+| `scale` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale` (C#, Go)             | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | The new initial scale.                |
 
 **Returns** [SpriteState](/reference/sdk/models/s#SpriteState): The updated group state
 
@@ -1345,6 +1449,10 @@ Return the sprites directly attached to this group.
 
 ```ts [TypeScript]
 const result = await group.sprites();
+```
+
+```ts [WebAssembly]
+const result = group.sprites();
 ```
 
 ```csharp [C#]
@@ -1375,9 +1483,9 @@ auto result = group.sprites();
 
 **Parameters**
 
-| Name                                                             | Type      | Required | Description       |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
+| Name                                                                          | Type      | Required | Description       |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
 **Returns** [SpritesResult](/reference/sdk/models/s#SpritesResult): The group's sprites
 
@@ -1389,6 +1497,10 @@ Sample the group's transform state at a time.
 
 ```ts [TypeScript]
 const result = await group.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = group.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -1419,10 +1531,10 @@ auto result = group.state_at(time);
 
 **Parameters** (the fields of `GroupTimeOptions`)
 
-| Name                                                             | Type      | Required | Description                      |
-| ---------------------------------------------------------------- | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.                |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                          | Type      | Required | Description                      |
+| ----------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle.                |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)   | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [SpriteState](/reference/sdk/models/s#SpriteState): The sampled group state
 
@@ -1434,6 +1546,10 @@ Return the group's transform command time span.
 
 ```ts [TypeScript]
 const result = await group.timeRange();
+```
+
+```ts [WebAssembly]
+const result = group.timeRange();
 ```
 
 ```csharp [C#]
@@ -1464,8 +1580,8 @@ auto result = group.time_range();
 
 **Parameters**
 
-| Name                                                             | Type      | Required | Description       |
-| ---------------------------------------------------------------- | --------- | -------- | ----------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
+| Name                                                                          | Type      | Required | Description       |
+| ----------------------------------------------------------------------------- | --------- | -------- | ----------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | `integer` | yes      | The group handle. |
 
 **Returns** [TimeRangeResult](/reference/sdk/models/t#TimeRangeResult): The group's transform time span

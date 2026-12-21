@@ -132,6 +132,10 @@ const result = await generator.activeContext(time);
 const result = await generator.activeContext(time, options);
 ```
 
+```ts [WebAssembly]
+const result = generator.activeContext(options);
+```
+
 ```csharp [C#]
 var result = generator.ActiveContext();
 var result = generator.ActiveContext(time);
@@ -168,10 +172,10 @@ auto result = generator.active_context(time, options);
 
 **Parameters** (the fields of `GeneratorTimelineInfoOptions`)
 
-| Name                                                                   | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)         | `number` \| `null`  |          | The time in milliseconds used for the BPM sample (default `0`). |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | `integer` \| `null` |          | The target timeline index (defaults to the active timeline).    |
+| Name                                                                                | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)         | `number` \| `null`  |          | The time in milliseconds used for the BPM sample (default `0`). |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | `integer` \| `null` |          | The target timeline index (defaults to the active timeline).    |
 
 **Returns** [TimelineContextInfo](/reference/sdk/models/t#TimelineContextInfo): The active timeline context information
 
@@ -185,6 +189,10 @@ Select the active timeline at a time: the active-command timeline with the large
 const result = await generator.activeTimeline();
 const result = await generator.activeTimeline(time);
 const result = await generator.activeTimeline(time, options);
+```
+
+```ts [WebAssembly]
+const result = generator.activeTimeline(options);
 ```
 
 ```csharp [C#]
@@ -223,10 +231,10 @@ auto result = generator.active_timeline(time, options);
 
 **Parameters** (the fields of `GeneratorTimelineInfoOptions`)
 
-| Name                                                                   | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)         | `number` \| `null`  |          | The time in milliseconds used for the BPM sample (default `0`). |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | `integer` \| `null` |          | The target timeline index (defaults to the active timeline).    |
+| Name                                                                                | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)         | `number` \| `null`  |          | The time in milliseconds used for the BPM sample (default `0`). |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | `integer` \| `null` |          | The target timeline index (defaults to the active timeline).    |
 
 **Returns** [ActiveItemResult](/reference/sdk/models/a#ActiveItemResult): The active timeline selection
 
@@ -238,6 +246,10 @@ Register a project-relative path as a generator dependency for host watching.
 
 ```ts [TypeScript]
 const result = await generator.addDependency(path);
+```
+
+```ts [WebAssembly]
+const result = generator.addDependency(options);
 ```
 
 ```csharp [C#]
@@ -268,9 +280,9 @@ auto result = generator.add_dependency(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The dependency was registered for host watching
 
@@ -283,6 +295,10 @@ Apply the generate post-process to the layer objects themselves instead of to a 
 ```ts [TypeScript]
 const result = await generator.applyGenerate();
 const result = await generator.applyGenerate(options);
+```
+
+```ts [WebAssembly]
+const result = generator.applyGenerate(options);
 ```
 
 ```csharp [C#]
@@ -317,9 +333,9 @@ auto result = generator.apply_generate(options);
 
 **Parameters** (the fields of `GeneratorGenerateOptions`)
 
-| Name                                                                 | Type                                                                 | Required | Description                                                                                                                         |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go) | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null` |          | The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`. |
+| Name                                                                              | Type                                                                 | Required | Description                                                                                                                         |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go) | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null` |          | The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The post-process was applied
 
@@ -332,6 +348,10 @@ Assign an .osu difficulty to a runtime timeline mapset and optionally activate i
 ```ts [TypeScript]
 const result = await generator.assignDifficulty(beatmap);
 const result = await generator.assignDifficulty(beatmap, options);
+```
+
+```ts [WebAssembly]
+const result = generator.assignDifficulty(options);
 ```
 
 ```csharp [C#]
@@ -366,12 +386,12 @@ auto result = generator.assign_difficulty(beatmap, options);
 
 **Parameters** (the fields of `GeneratorAssignDifficultyOptions`)
 
-| Name                                                                   | Type                                       | Required | Description                                                  |
-| ---------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------------------------ |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go)   | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The `.osu` beatmap difficulty to assign.                     |
-| `mapset` (TypeScript, Java, Python, Rust, C++) · `Mapset` (C#, Go)     | `string` \| `null`                         |          | The target mapset name (defaults to the active mapset).      |
-| `select` (TypeScript, Java, Python, Rust, C++) · `Select` (C#, Go)     | `boolean` \| `null`                        |          | Whether to activate the difficulty (default `true`).         |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | `integer` \| `null`                        |          | The target timeline index (defaults to the active timeline). |
+| Name                                                                                | Type                                       | Required | Description                                                  |
+| ----------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------------------------ |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)   | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The `.osu` beatmap difficulty to assign.                     |
+| `mapset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mapset` (C#, Go)     | `string` \| `null`                         |          | The target mapset name (defaults to the active mapset).      |
+| `select` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Select` (C#, Go)     | `boolean` \| `null`                        |          | Whether to activate the difficulty (default `true`).         |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | `integer` \| `null`                        |          | The target timeline index (defaults to the active timeline). |
 
 **Returns** [TimelineContextInfo](/reference/sdk/models/t#TimelineContextInfo): The updated timeline context information
 
@@ -384,6 +404,10 @@ Assign a mapset and its .osu difficulties to a runtime timeline and optionally a
 ```ts [TypeScript]
 const result = await generator.assignMapset(mapset);
 const result = await generator.assignMapset(mapset, options);
+```
+
+```ts [WebAssembly]
+const result = generator.assignMapset(options);
 ```
 
 ```csharp [C#]
@@ -418,11 +442,11 @@ auto result = generator.assign_mapset(mapset, options);
 
 **Parameters** (the fields of `GeneratorAssignMapsetOptions`)
 
-| Name                                                                   | Type                                     | Required | Description                                                  |
-| ---------------------------------------------------------------------- | ---------------------------------------- | -------- | ------------------------------------------------------------ |
-| `mapset` (TypeScript, Java, Python, Rust, C++) · `Mapset` (C#, Go)     | [Mapset](/reference/sdk/models/m#Mapset) | yes      | The mapset to assign.                                        |
-| `select` (TypeScript, Java, Python, Rust, C++) · `Select` (C#, Go)     | `boolean` \| `null`                      |          | Whether to activate the mapset (default `true`).             |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | `integer` \| `null`                      |          | The target timeline index (defaults to the active timeline). |
+| Name                                                                                | Type                                     | Required | Description                                                  |
+| ----------------------------------------------------------------------------------- | ---------------------------------------- | -------- | ------------------------------------------------------------ |
+| `mapset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mapset` (C#, Go)     | [Mapset](/reference/sdk/models/m#Mapset) | yes      | The mapset to assign.                                        |
+| `select` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Select` (C#, Go)     | `boolean` \| `null`                      |          | Whether to activate the mapset (default `true`).             |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | `integer` \| `null`                      |          | The target timeline index (defaults to the active timeline). |
 
 **Returns** [TimelineContextInfo](/reference/sdk/models/t#TimelineContextInfo): The updated timeline context information
 
@@ -434,6 +458,10 @@ Return the duration of the runtime's loaded audio in milliseconds.
 
 ```ts [TypeScript]
 const result = await generator.audioDuration();
+```
+
+```ts [WebAssembly]
+const result = generator.audioDuration();
 ```
 
 ```csharp [C#]
@@ -474,6 +502,10 @@ Return the active beatmap's beat duration at a time, preferring the active timel
 const result = await generator.beatDurationAt(time);
 ```
 
+```ts [WebAssembly]
+const result = generator.beatDurationAt(options);
+```
+
 ```csharp [C#]
 var result = generator.BeatDurationAt(time);
 ```
@@ -502,9 +534,9 @@ auto result = generator.beat_duration_at(time);
 
 **Parameters** (the fields of `TimeOptions`)
 
-| Name                                                           | Type     | Required | Description               |
-| -------------------------------------------------------------- | -------- | -------- | ------------------------- |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number` | yes      | The time in milliseconds. |
+| Name                                                                        | Type     | Required | Description               |
+| --------------------------------------------------------------------------- | -------- | -------- | ------------------------- |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number` | yes      | The time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The active beatmap beat duration at the queried time
 
@@ -516,6 +548,10 @@ Return the currently selected beatmap, or null when none is loaded.
 
 ```ts [TypeScript]
 const result = await generator.beatmap();
+```
+
+```ts [WebAssembly]
+const result = generator.beatmap();
 ```
 
 ```csharp [C#]
@@ -556,6 +592,10 @@ Return the number of beatmaps loaded into the generator context.
 const result = await generator.beatmapCount();
 ```
 
+```ts [WebAssembly]
+const result = generator.beatmapCount();
+```
+
 ```csharp [C#]
 var result = generator.BeatmapCount();
 ```
@@ -592,6 +632,10 @@ Return every beatmap loaded into the generator context.
 
 ```ts [TypeScript]
 const result = await generator.beatmaps();
+```
+
+```ts [WebAssembly]
+const result = generator.beatmaps();
 ```
 
 ```csharp [C#]
@@ -632,6 +676,10 @@ Snapshot the current storyboard so later changes can be rolled back.
 const result = await generator.beginTransaction();
 ```
 
+```ts [WebAssembly]
+const result = generator.beginTransaction();
+```
+
 ```csharp [C#]
 var result = generator.BeginTransaction();
 ```
@@ -670,6 +718,10 @@ Return the active beatmap's BPM at a time, preferring the active timeline diffic
 const result = await generator.bpmAt(time);
 ```
 
+```ts [WebAssembly]
+const result = generator.bpmAt(options);
+```
+
 ```csharp [C#]
 var result = generator.BpmAt(time);
 ```
@@ -698,9 +750,9 @@ auto result = generator.bpm_at(time);
 
 **Parameters** (the fields of `TimeOptions`)
 
-| Name                                                           | Type     | Required | Description               |
-| -------------------------------------------------------------- | -------- | -------- | ------------------------- |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number` | yes      | The time in milliseconds. |
+| Name                                                                        | Type     | Required | Description               |
+| --------------------------------------------------------------------------- | -------- | -------- | ------------------------- |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number` | yes      | The time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The active beatmap BPM at the queried time
 
@@ -712,6 +764,10 @@ Clear the shared generator memory and disk cache, including cached `Generator.ap
 
 ```ts [TypeScript]
 const result = await generator.clearCache();
+```
+
+```ts [WebAssembly]
+const result = generator.clearCache();
 ```
 
 ```csharp [C#]
@@ -750,6 +806,10 @@ Accept the most recent transaction snapshot and keep its changes.
 
 ```ts [TypeScript]
 const result = await generator.commitTransaction();
+```
+
+```ts [WebAssembly]
+const result = generator.commitTransaction();
 ```
 
 ```csharp [C#]
@@ -792,6 +852,10 @@ const result = await generator.configureContext(baseName);
 const result = await generator.configureContext(baseName, options);
 ```
 
+```ts [WebAssembly]
+const result = generator.configureContext(options);
+```
+
 ```csharp [C#]
 var result = generator.ConfigureContext();
 var result = generator.ConfigureContext(baseName);
@@ -828,18 +892,18 @@ auto result = generator.configure_context(base_name, options);
 
 **Parameters** (the fields of `GeneratorContextOptions`)
 
-| Name                                                                                                          | Type                                                                     | Required | Description                                                      |
-| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------- |
-| `baseName` (TypeScript, Java, Python) · `BaseName` (C#, Go) · `base_name` (Rust, C++)                         | `string` \| `null`                                                       |          | The script base identifier.                                      |
-| `filesystem` (TypeScript, Java, Python, Rust, C++) · `Filesystem` (C#, Go)                                    | [FilesystemContext](/reference/sdk/models/f#FilesystemContext) \| `null` |          | The filesystem context (`native` or `memory`; default `native`). |
-| `height` (TypeScript, Java, Python, Rust, C++) · `Height` (C#, Go)                                            | `number` \| `null`                                                       |          | The storyboard height in pixels (default `480`).                 |
-| `mapsetPath` (TypeScript, Java, Python) · `MapsetPath` (C#, Go) · `mapset_path` (Rust, C++)                   | `string` \| `null`                                                       |          | The mapset root directory.                                       |
-| `multithreaded` (TypeScript, Java, Python, Rust, C++) · `Multithreaded` (C#, Go)                              | `boolean` \| `null`                                                      |          | Whether the effect is marked multithreaded (default `true`).     |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                                | `string` \| `null`                                                       |          | The script name.                                                 |
-| `projectPath` (TypeScript, Java, Python) · `ProjectPath` (C#, Go) · `project_path` (Rust, C++)                | `string` \| `null`                                                       |          | The project root directory.                                      |
-| `randomSeed` (TypeScript, Java, Python) · `RandomSeed` (C#, Go) · `random_seed` (Rust, C++)                   | `integer` \| `null`                                                      |          | Optionally reseed the deterministic RNG.                         |
-| `storyboardFolder` (TypeScript, Java, Python) · `StoryboardFolder` (C#, Go) · `storyboard_folder` (Rust, C++) | `string` \| `null`                                                       |          | The storyboard folder name.                                      |
-| `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)                                              | `number` \| `null`                                                       |          | The storyboard width in pixels (default `640`).                  |
+| Name                                                                                                                       | Type                                                                     | Required | Description                                                      |
+| -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------- |
+| `baseName` (TypeScript, WebAssembly, Java, Python) · `BaseName` (C#, Go) · `base_name` (Rust, C++)                         | `string` \| `null`                                                       |          | The script base identifier.                                      |
+| `filesystem` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Filesystem` (C#, Go)                                    | [FilesystemContext](/reference/sdk/models/f#FilesystemContext) \| `null` |          | The filesystem context (`native` or `memory`; default `native`). |
+| `height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Height` (C#, Go)                                            | `number` \| `null`                                                       |          | The storyboard height in pixels (default `480`).                 |
+| `mapsetPath` (TypeScript, WebAssembly, Java, Python) · `MapsetPath` (C#, Go) · `mapset_path` (Rust, C++)                   | `string` \| `null`                                                       |          | The mapset root directory.                                       |
+| `multithreaded` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Multithreaded` (C#, Go)                              | `boolean` \| `null`                                                      |          | Whether the effect is marked multithreaded (default `true`).     |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                                | `string` \| `null`                                                       |          | The script name.                                                 |
+| `projectPath` (TypeScript, WebAssembly, Java, Python) · `ProjectPath` (C#, Go) · `project_path` (Rust, C++)                | `string` \| `null`                                                       |          | The project root directory.                                      |
+| `randomSeed` (TypeScript, WebAssembly, Java, Python) · `RandomSeed` (C#, Go) · `random_seed` (Rust, C++)                   | `integer` \| `null`                                                      |          | Optionally reseed the deterministic RNG.                         |
+| `storyboardFolder` (TypeScript, WebAssembly, Java, Python) · `StoryboardFolder` (C#, Go) · `storyboard_folder` (Rust, C++) | `string` \| `null`                                                       |          | The storyboard folder name.                                      |
+| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)                                              | `number` \| `null`                                                       |          | The storyboard width in pixels (default `640`).                  |
 
 **Returns** [GeneratorContextInfo](/reference/sdk/models/g#GeneratorContextInfo): The updated generator context metadata
 
@@ -854,6 +918,10 @@ const result = await generator.configureSampling();
 const result = await generator.configureSampling(algorithm);
 const result = await generator.configureSampling(algorithm, timeStep);
 const result = await generator.configureSampling(algorithm, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.configureSampling(options);
 ```
 
 ```csharp [C#]
@@ -896,25 +964,25 @@ auto result = generator.configure_sampling(algorithm, time_step, options);
 
 **Parameters** (the fields of `SamplingOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                   |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------- |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The default reduction algorithm for every kind.                               |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                                        | [ColorSampling](/reference/sdk/models/c#ColorSampling) \| `null`         |          | `color` sampling.                                                             |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | The default decimal places for every kind.                                    |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts selected easings into sampled linear commands (disabled by default). |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | The default end threshold (ms before the last keyframe kept as sampled).      |
-| `fade` (TypeScript, Java, Python, Rust, C++) · `Fade` (C#, Go)                                          | [FadeSampling](/reference/sdk/models/f#FadeSampling) \| `null`           |          | `fade` sampling.                                                              |
-| `move` (TypeScript, Java, Python, Rust, C++) · `Move` (C#, Go)                                          | [MoveSampling](/reference/sdk/models/m#MoveSampling) \| `null`           |          | `move` sampling.                                                              |
-| `moveX` (TypeScript, Java, Python) · `MoveX` (C#, Go) · `move_x` (Rust, C++)                            | [MoveXSampling](/reference/sdk/models/m#MoveXSampling) \| `null`         |          | `moveX` sampling.                                                             |
-| `moveY` (TypeScript, Java, Python) · `MoveY` (C#, Go) · `move_y` (Rust, C++)                            | [MoveYSampling](/reference/sdk/models/m#MoveYSampling) \| `null`         |          | `moveY` sampling.                                                             |
-| `rotate` (TypeScript, Java, Python, Rust, C++) · `Rotate` (C#, Go)                                      | [RotateSampling](/reference/sdk/models/r#RotateSampling) \| `null`       |          | `rotate` sampling.                                                            |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null`     |          | A sampling value to start from; the other fields override it.                 |
-| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)                                        | [ScaleSampling](/reference/sdk/models/s#ScaleSampling) \| `null`         |          | `scale` sampling.                                                             |
-| `scaleVec` (TypeScript, Java, Python) · `ScaleVec` (C#, Go) · `scale_vec` (Rust, C++)                   | [ScaleVecSampling](/reference/sdk/models/s#ScaleVecSampling) \| `null`   |          | `scaleVec` sampling.                                                          |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | The default jitter smoothing for every kind (off by default).                 |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | The default start threshold (ms from the first keyframe kept as sampled).     |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | The default start and end threshold (ms kept as sampled) for every kind.      |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The default sample step in milliseconds for every kind.                       |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                   |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------- |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The default reduction algorithm for every kind.                               |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                                        | [ColorSampling](/reference/sdk/models/c#ColorSampling) \| `null`         |          | `color` sampling.                                                             |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | The default decimal places for every kind.                                    |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts selected easings into sampled linear commands (disabled by default). |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | The default end threshold (ms before the last keyframe kept as sampled).      |
+| `fade` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Fade` (C#, Go)                                          | [FadeSampling](/reference/sdk/models/f#FadeSampling) \| `null`           |          | `fade` sampling.                                                              |
+| `move` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Move` (C#, Go)                                          | [MoveSampling](/reference/sdk/models/m#MoveSampling) \| `null`           |          | `move` sampling.                                                              |
+| `moveX` (TypeScript, WebAssembly, Java, Python) · `MoveX` (C#, Go) · `move_x` (Rust, C++)                            | [MoveXSampling](/reference/sdk/models/m#MoveXSampling) \| `null`         |          | `moveX` sampling.                                                             |
+| `moveY` (TypeScript, WebAssembly, Java, Python) · `MoveY` (C#, Go) · `move_y` (Rust, C++)                            | [MoveYSampling](/reference/sdk/models/m#MoveYSampling) \| `null`         |          | `moveY` sampling.                                                             |
+| `rotate` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rotate` (C#, Go)                                      | [RotateSampling](/reference/sdk/models/r#RotateSampling) \| `null`       |          | `rotate` sampling.                                                            |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null`     |          | A sampling value to start from; the other fields override it.                 |
+| `scale` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale` (C#, Go)                                        | [ScaleSampling](/reference/sdk/models/s#ScaleSampling) \| `null`         |          | `scale` sampling.                                                             |
+| `scaleVec` (TypeScript, WebAssembly, Java, Python) · `ScaleVec` (C#, Go) · `scale_vec` (Rust, C++)                   | [ScaleVecSampling](/reference/sdk/models/s#ScaleVecSampling) \| `null`   |          | `scaleVec` sampling.                                                          |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | The default jitter smoothing for every kind (off by default).                 |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | The default start threshold (ms from the first keyframe kept as sampled).     |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | The default start and end threshold (ms kept as sampled) for every kind.      |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The default sample step in milliseconds for every kind.                       |
 
 **Returns** [CommandSampling](/reference/sdk/models/c#CommandSampling): The configured command sampling
 
@@ -930,6 +998,10 @@ const result = await generator.configureSamplingColor(algorithm);
 const result = await generator.configureSamplingColor(algorithm, tolerance);
 const result = await generator.configureSamplingColor(algorithm, tolerance, timeStep);
 const result = await generator.configureSamplingColor(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.configureSamplingColor(options);
 ```
 
 ```csharp [C#]
@@ -976,18 +1048,18 @@ auto result = generator.configure_sampling_color(algorithm, tolerance, time_step
 
 **Parameters** (the fields of `SamplingColorOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ColorSampling](/reference/sdk/models/c#ColorSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ColorSampling](/reference/sdk/models/c#ColorSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [CommandSampling](/reference/sdk/models/c#CommandSampling): The configured command sampling
 
@@ -1003,6 +1075,10 @@ const result = await generator.configureSamplingFade(algorithm);
 const result = await generator.configureSamplingFade(algorithm, tolerance);
 const result = await generator.configureSamplingFade(algorithm, tolerance, timeStep);
 const result = await generator.configureSamplingFade(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.configureSamplingFade(options);
 ```
 
 ```csharp [C#]
@@ -1049,18 +1125,18 @@ auto result = generator.configure_sampling_fade(algorithm, tolerance, time_step,
 
 **Parameters** (the fields of `SamplingFadeOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [FadeSampling](/reference/sdk/models/f#FadeSampling) \| `null`           |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [FadeSampling](/reference/sdk/models/f#FadeSampling) \| `null`           |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [CommandSampling](/reference/sdk/models/c#CommandSampling): The configured command sampling
 
@@ -1076,6 +1152,10 @@ const result = await generator.configureSamplingMove(algorithm);
 const result = await generator.configureSamplingMove(algorithm, tolerance);
 const result = await generator.configureSamplingMove(algorithm, tolerance, timeStep);
 const result = await generator.configureSamplingMove(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.configureSamplingMove(options);
 ```
 
 ```csharp [C#]
@@ -1122,18 +1202,18 @@ auto result = generator.configure_sampling_move(algorithm, tolerance, time_step,
 
 **Parameters** (the fields of `SamplingMoveOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveSampling](/reference/sdk/models/m#MoveSampling) \| `null`           |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveSampling](/reference/sdk/models/m#MoveSampling) \| `null`           |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [CommandSampling](/reference/sdk/models/c#CommandSampling): The configured command sampling
 
@@ -1149,6 +1229,10 @@ const result = await generator.configureSamplingMoveX(algorithm);
 const result = await generator.configureSamplingMoveX(algorithm, tolerance);
 const result = await generator.configureSamplingMoveX(algorithm, tolerance, timeStep);
 const result = await generator.configureSamplingMoveX(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.configureSamplingMoveX(options);
 ```
 
 ```csharp [C#]
@@ -1195,18 +1279,18 @@ auto result = generator.configure_sampling_move_x(algorithm, tolerance, time_ste
 
 **Parameters** (the fields of `SamplingMoveXOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveXSampling](/reference/sdk/models/m#MoveXSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveXSampling](/reference/sdk/models/m#MoveXSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [CommandSampling](/reference/sdk/models/c#CommandSampling): The configured command sampling
 
@@ -1222,6 +1306,10 @@ const result = await generator.configureSamplingMoveY(algorithm);
 const result = await generator.configureSamplingMoveY(algorithm, tolerance);
 const result = await generator.configureSamplingMoveY(algorithm, tolerance, timeStep);
 const result = await generator.configureSamplingMoveY(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.configureSamplingMoveY(options);
 ```
 
 ```csharp [C#]
@@ -1268,18 +1356,18 @@ auto result = generator.configure_sampling_move_y(algorithm, tolerance, time_ste
 
 **Parameters** (the fields of `SamplingMoveYOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveYSampling](/reference/sdk/models/m#MoveYSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveYSampling](/reference/sdk/models/m#MoveYSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [CommandSampling](/reference/sdk/models/c#CommandSampling): The configured command sampling
 
@@ -1295,6 +1383,10 @@ const result = await generator.configureSamplingRotate(algorithm);
 const result = await generator.configureSamplingRotate(algorithm, tolerance);
 const result = await generator.configureSamplingRotate(algorithm, tolerance, timeStep);
 const result = await generator.configureSamplingRotate(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.configureSamplingRotate(options);
 ```
 
 ```csharp [C#]
@@ -1341,18 +1433,18 @@ auto result = generator.configure_sampling_rotate(algorithm, tolerance, time_ste
 
 **Parameters** (the fields of `SamplingRotateOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [RotateSampling](/reference/sdk/models/r#RotateSampling) \| `null`       |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [RotateSampling](/reference/sdk/models/r#RotateSampling) \| `null`       |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [CommandSampling](/reference/sdk/models/c#CommandSampling): The configured command sampling
 
@@ -1368,6 +1460,10 @@ const result = await generator.configureSamplingScale(algorithm);
 const result = await generator.configureSamplingScale(algorithm, tolerance);
 const result = await generator.configureSamplingScale(algorithm, tolerance, timeStep);
 const result = await generator.configureSamplingScale(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.configureSamplingScale(options);
 ```
 
 ```csharp [C#]
@@ -1414,18 +1510,18 @@ auto result = generator.configure_sampling_scale(algorithm, tolerance, time_step
 
 **Parameters** (the fields of `SamplingScaleOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ScaleSampling](/reference/sdk/models/s#ScaleSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ScaleSampling](/reference/sdk/models/s#ScaleSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [CommandSampling](/reference/sdk/models/c#CommandSampling): The configured command sampling
 
@@ -1441,6 +1537,10 @@ const result = await generator.configureSamplingScaleVec(algorithm);
 const result = await generator.configureSamplingScaleVec(algorithm, tolerance);
 const result = await generator.configureSamplingScaleVec(algorithm, tolerance, timeStep);
 const result = await generator.configureSamplingScaleVec(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.configureSamplingScaleVec(options);
 ```
 
 ```csharp [C#]
@@ -1487,18 +1587,18 @@ auto result = generator.configure_sampling_scale_vec(algorithm, tolerance, time_
 
 **Parameters** (the fields of `SamplingScaleVecOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ScaleVecSampling](/reference/sdk/models/s#ScaleVecSampling) \| `null`   |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ScaleVecSampling](/reference/sdk/models/s#ScaleVecSampling) \| `null`   |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [CommandSampling](/reference/sdk/models/c#CommandSampling): The configured command sampling
 
@@ -1510,6 +1610,10 @@ Return the generator context metadata, log and tracked dependencies.
 
 ```ts [TypeScript]
 const result = await generator.contextInfo();
+```
+
+```ts [WebAssembly]
+const result = generator.contextInfo();
 ```
 
 ```csharp [C#]
@@ -1550,6 +1654,10 @@ Return the control point active in the loaded beatmap at a time.
 const result = await generator.controlPointAt(time);
 ```
 
+```ts [WebAssembly]
+const result = generator.controlPointAt(options);
+```
+
 ```csharp [C#]
 var result = generator.ControlPointAt(time);
 ```
@@ -1578,9 +1686,9 @@ auto result = generator.control_point_at(time);
 
 **Parameters** (the fields of `TimeOptions`)
 
-| Name                                                           | Type     | Required | Description               |
-| -------------------------------------------------------------- | -------- | -------- | ------------------------- |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number` | yes      | The time in milliseconds. |
+| Name                                                                        | Type     | Required | Description               |
+| --------------------------------------------------------------------------- | -------- | -------- | ------------------------- |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number` | yes      | The time in milliseconds. |
 
 **Returns** [ControlPoint](/reference/sdk/models/c#ControlPoint): The active control point, or null
 
@@ -1592,6 +1700,10 @@ Return all control points from the loaded beatmap.
 
 ```ts [TypeScript]
 const result = await generator.controlPoints();
+```
+
+```ts [WebAssembly]
+const result = generator.controlPoints();
 ```
 
 ```csharp [C#]
@@ -1630,6 +1742,10 @@ Create an audio client bound to this generator's runtime.
 
 ```ts [TypeScript]
 const result = await generator.createAudio();
+```
+
+```ts [WebAssembly]
+const result = generator.createAudio();
 ```
 
 ```csharp [C#]
@@ -1672,6 +1788,10 @@ const result = await generator.createBeatmap(approachRate);
 const result = await generator.createBeatmap(approachRate, options);
 ```
 
+```ts [WebAssembly]
+const result = generator.createBeatmap(options);
+```
+
 ```csharp [C#]
 var result = generator.CreateBeatmap();
 var result = generator.CreateBeatmap(approachRate);
@@ -1708,36 +1828,36 @@ auto result = generator.create_beatmap(approach_rate, options);
 
 **Parameters** (the fields of `BeatmapCreateOptions`)
 
-| Name                                                                                                             | Type                                                   | Required | Description                                                  |
-| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------ |
-| `approachRate` (TypeScript, Java, Python) · `ApproachRate` (C#, Go) · `approach_rate` (Rust, C++)                | `number`                                               |          | Approach rate.                                               |
-| `artist` (TypeScript, Java, Python, Rust, C++) · `Artist` (C#, Go)                                               | `string`                                               |          | The map artist.                                              |
-| `artistUnicode` (TypeScript, Java, Python) · `ArtistUnicode` (C#, Go) · `artist_unicode` (Rust, C++)             | `string`                                               |          | The map artist in its original script.                       |
-| `audioFilename` (TypeScript, Java, Python) · `AudioFilename` (C#, Go) · `audio_filename` (Rust, C++)             | `string`                                               |          | The audio filename.                                          |
-| `audioLeadIn` (TypeScript, Java, Python) · `AudioLeadIn` (C#, Go) · `audio_lead_in` (Rust, C++)                  | `number`                                               |          | `[General]` `AudioLeadIn` in milliseconds.                   |
-| `backgroundPath` (TypeScript, Java, Python) · `BackgroundPath` (C#, Go) · `background_path` (Rust, C++)          | `string` \| `null`                                     |          | The mapset background filename.                              |
-| `beatmapSetId` (TypeScript, Java, Python) · `BeatmapSetId` (C#, Go) · `beatmap_set_id` (Rust, C++)               | `integer`                                              |          | The beatmap set id.                                          |
-| `bookmarks` (TypeScript, Java, Python, Rust, C++) · `Bookmarks` (C#, Go)                                         | `number`[]                                             |          | Editor bookmark timestamps.                                  |
-| `breaks` (TypeScript, Java, Python, Rust, C++) · `Breaks` (C#, Go)                                               | [BeatmapBreak](/reference/sdk/models/b#BeatmapBreak)[] |          | Break intervals.                                             |
-| `circleSize` (TypeScript, Java, Python) · `CircleSize` (C#, Go) · `circle_size` (Rust, C++)                      | `number`                                               |          | Circle size.                                                 |
-| `comboColors` (TypeScript, Java, Python) · `ComboColors` (C#, Go) · `combo_colors` (Rust, C++)                   | [Color4](/reference/sdk/models/c#Color4)[]             |          | Combo colors.                                                |
-| `creator` (TypeScript, Java, Python, Rust, C++) · `Creator` (C#, Go)                                             | `string`                                               |          | The map creator.                                             |
-| `formatVersion` (TypeScript, Java, Python) · `FormatVersion` (C#, Go) · `format_version` (Rust, C++)             | `integer`                                              |          | The `.osu` format version.                                   |
-| `hitObjects` (TypeScript, Java, Python) · `HitObjects` (C#, Go) · `hit_objects` (Rust, C++)                      | [HitObject](/reference/sdk/models/h#HitObject)[]       |          | Hit objects.                                                 |
-| `hpDrainRate` (TypeScript, Java, Python) · `HpDrainRate` (C#, Go) · `hp_drain_rate` (Rust, C++)                  | `number`                                               |          | HP drain rate.                                               |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go)                                                       | `integer`                                              |          | The beatmap id.                                              |
-| `mode` (TypeScript, Java, Python, Rust, C++) · `Mode` (C#, Go)                                                   | `integer`                                              |          | The ruleset mode.                                            |
-| `overallDifficulty` (TypeScript, Java, Python) · `OverallDifficulty` (C#, Go) · `overall_difficulty` (Rust, C++) | `number`                                               |          | Overall difficulty.                                          |
-| `previewTime` (TypeScript, Java, Python) · `PreviewTime` (C#, Go) · `preview_time` (Rust, C++)                   | `number`                                               |          | `[General]` `PreviewTime` in milliseconds (`-1` when unset). |
-| `sliderMultiplier` (TypeScript, Java, Python) · `SliderMultiplier` (C#, Go) · `slider_multiplier` (Rust, C++)    | `number`                                               |          | Slider velocity multiplier.                                  |
-| `sliderTickRate` (TypeScript, Java, Python) · `SliderTickRate` (C#, Go) · `slider_tick_rate` (Rust, C++)         | `number`                                               |          | Slider tick rate.                                            |
-| `source` (TypeScript, Java, Python, Rust, C++) · `Source` (C#, Go)                                               | `string`                                               |          | The map's source.                                            |
-| `stackLeniency` (TypeScript, Java, Python) · `StackLeniency` (C#, Go) · `stack_leniency` (Rust, C++)             | `number`                                               |          | Stack leniency.                                              |
-| `tags` (TypeScript, Java, Python, Rust, C++) · `Tags` (C#, Go)                                                   | `string`                                               |          | The map's tags.                                              |
-| `timingPoints` (TypeScript, Java, Python) · `TimingPoints` (C#, Go) · `timing_points` (Rust, C++)                | [ControlPoint](/reference/sdk/models/c#ControlPoint)[] |          | Timing points.                                               |
-| `title` (TypeScript, Java, Python, Rust, C++) · `Title` (C#, Go)                                                 | `string`                                               |          | The map title.                                               |
-| `titleUnicode` (TypeScript, Java, Python) · `TitleUnicode` (C#, Go) · `title_unicode` (Rust, C++)                | `string`                                               |          | The map title in its original script.                        |
-| `version` (TypeScript, Java, Python, Rust, C++) · `Version` (C#, Go)                                             | `string`                                               |          | The difficulty name.                                         |
+| Name                                                                                                                          | Type                                                   | Required | Description                                                  |
+| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------ |
+| `approachRate` (TypeScript, WebAssembly, Java, Python) · `ApproachRate` (C#, Go) · `approach_rate` (Rust, C++)                | `number`                                               |          | Approach rate.                                               |
+| `artist` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Artist` (C#, Go)                                               | `string`                                               |          | The map artist.                                              |
+| `artistUnicode` (TypeScript, WebAssembly, Java, Python) · `ArtistUnicode` (C#, Go) · `artist_unicode` (Rust, C++)             | `string`                                               |          | The map artist in its original script.                       |
+| `audioFilename` (TypeScript, WebAssembly, Java, Python) · `AudioFilename` (C#, Go) · `audio_filename` (Rust, C++)             | `string`                                               |          | The audio filename.                                          |
+| `audioLeadIn` (TypeScript, WebAssembly, Java, Python) · `AudioLeadIn` (C#, Go) · `audio_lead_in` (Rust, C++)                  | `number`                                               |          | `[General]` `AudioLeadIn` in milliseconds.                   |
+| `backgroundPath` (TypeScript, WebAssembly, Java, Python) · `BackgroundPath` (C#, Go) · `background_path` (Rust, C++)          | `string` \| `null`                                     |          | The mapset background filename.                              |
+| `beatmapSetId` (TypeScript, WebAssembly, Java, Python) · `BeatmapSetId` (C#, Go) · `beatmap_set_id` (Rust, C++)               | `integer`                                              |          | The beatmap set id.                                          |
+| `bookmarks` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bookmarks` (C#, Go)                                         | `number`[]                                             |          | Editor bookmark timestamps.                                  |
+| `breaks` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Breaks` (C#, Go)                                               | [BeatmapBreak](/reference/sdk/models/b#BeatmapBreak)[] |          | Break intervals.                                             |
+| `circleSize` (TypeScript, WebAssembly, Java, Python) · `CircleSize` (C#, Go) · `circle_size` (Rust, C++)                      | `number`                                               |          | Circle size.                                                 |
+| `comboColors` (TypeScript, WebAssembly, Java, Python) · `ComboColors` (C#, Go) · `combo_colors` (Rust, C++)                   | [Color4](/reference/sdk/models/c#Color4)[]             |          | Combo colors.                                                |
+| `creator` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Creator` (C#, Go)                                             | `string`                                               |          | The map creator.                                             |
+| `formatVersion` (TypeScript, WebAssembly, Java, Python) · `FormatVersion` (C#, Go) · `format_version` (Rust, C++)             | `integer`                                              |          | The `.osu` format version.                                   |
+| `hitObjects` (TypeScript, WebAssembly, Java, Python) · `HitObjects` (C#, Go) · `hit_objects` (Rust, C++)                      | [HitObject](/reference/sdk/models/h#HitObject)[]       |          | Hit objects.                                                 |
+| `hpDrainRate` (TypeScript, WebAssembly, Java, Python) · `HpDrainRate` (C#, Go) · `hp_drain_rate` (Rust, C++)                  | `number`                                               |          | HP drain rate.                                               |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go)                                                       | `integer`                                              |          | The beatmap id.                                              |
+| `mode` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mode` (C#, Go)                                                   | `integer`                                              |          | The ruleset mode.                                            |
+| `overallDifficulty` (TypeScript, WebAssembly, Java, Python) · `OverallDifficulty` (C#, Go) · `overall_difficulty` (Rust, C++) | `number`                                               |          | Overall difficulty.                                          |
+| `previewTime` (TypeScript, WebAssembly, Java, Python) · `PreviewTime` (C#, Go) · `preview_time` (Rust, C++)                   | `number`                                               |          | `[General]` `PreviewTime` in milliseconds (`-1` when unset). |
+| `sliderMultiplier` (TypeScript, WebAssembly, Java, Python) · `SliderMultiplier` (C#, Go) · `slider_multiplier` (Rust, C++)    | `number`                                               |          | Slider velocity multiplier.                                  |
+| `sliderTickRate` (TypeScript, WebAssembly, Java, Python) · `SliderTickRate` (C#, Go) · `slider_tick_rate` (Rust, C++)         | `number`                                               |          | Slider tick rate.                                            |
+| `source` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Source` (C#, Go)                                               | `string`                                               |          | The map's source.                                            |
+| `stackLeniency` (TypeScript, WebAssembly, Java, Python) · `StackLeniency` (C#, Go) · `stack_leniency` (Rust, C++)             | `number`                                               |          | Stack leniency.                                              |
+| `tags` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tags` (C#, Go)                                                   | `string`                                               |          | The map's tags.                                              |
+| `timingPoints` (TypeScript, WebAssembly, Java, Python) · `TimingPoints` (C#, Go) · `timing_points` (Rust, C++)                | [ControlPoint](/reference/sdk/models/c#ControlPoint)[] |          | Timing points.                                               |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                                 | `string`                                               |          | The map title.                                               |
+| `titleUnicode` (TypeScript, WebAssembly, Java, Python) · `TitleUnicode` (C#, Go) · `title_unicode` (Rust, C++)                | `string`                                               |          | The map title in its original script.                        |
+| `version` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Version` (C#, Go)                                             | `string`                                               |          | The difficulty name.                                         |
 
 **Returns** [Beatmap](/reference/sdk/models/b#Beatmap): Create a beatmap value from typed fields and return the runtime Beatmap client.
 
@@ -1751,6 +1871,10 @@ Create an empty 2D camera value for use in a world.
 const result = await generator.createCamera2d();
 const result = await generator.createCamera2d(index);
 const result = await generator.createCamera2d(index, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createCamera2d(options);
 ```
 
 ```csharp [C#]
@@ -1789,10 +1913,10 @@ auto result = generator.create_camera2d(index, options);
 
 **Parameters** (the fields of `GeneratorCamera2dCreateOptions`)
 
-| Name                                                             | Type                | Required | Description                                    |
-| ---------------------------------------------------------------- | ------------------- | -------- | ---------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional camera selection index.            |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional camera name for generator lookups. |
+| Name                                                                          | Type                | Required | Description                                    |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | ---------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional camera selection index.            |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional camera name for generator lookups. |
 
 **Returns** [Camera2d](/reference/sdk/models/c#Camera2d): A new 2D camera value
 
@@ -1806,6 +1930,10 @@ Create an empty 3D camera value for use in a world.
 const result = await generator.createCamera3d();
 const result = await generator.createCamera3d(index);
 const result = await generator.createCamera3d(index, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createCamera3d(options);
 ```
 
 ```csharp [C#]
@@ -1844,11 +1972,11 @@ auto result = generator.create_camera3d(index, options);
 
 **Parameters** (the fields of `GeneratorCamera3dCreateOptions`)
 
-| Name                                                             | Type                                                           | Required | Description                                    |
-| ---------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ---------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                                            |          | An optional camera selection index.            |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)   | [Camera3dKind](/reference/sdk/models/c#Camera3dKind) \| `null` |          | The 3D projection kind (default perspective).  |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                                             |          | An optional camera name for generator lookups. |
+| Name                                                                          | Type                                                           | Required | Description                                    |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ---------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                                            |          | An optional camera selection index.            |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)   | [Camera3dKind](/reference/sdk/models/c#Camera3dKind) \| `null` |          | The 3D projection kind (default perspective).  |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                                             |          | An optional camera name for generator lookups. |
 
 **Returns** [Camera3d](/reference/sdk/models/c#Camera3d): A new 3D camera value
 
@@ -1862,6 +1990,10 @@ Create a loop that wraps generated commands (every top-level command, or the lis
 const result = await generator.createCommandLoop(count);
 const result = await generator.createCommandLoop(count, startTime);
 const result = await generator.createCommandLoop(count, startTime, kinds);
+```
+
+```ts [WebAssembly]
+const result = generator.createCommandLoop(options);
 ```
 
 ```csharp [C#]
@@ -1900,11 +2032,11 @@ auto result = generator.create_command_loop(count, start_time, kinds);
 
 **Parameters** (the fields of `CommandLoopCreateOptions`)
 
-| Name                                                                                     | Type                                                                     | Required | Description                                                               |
-| ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------- |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                         | `integer`                                                                | yes      | How many times the loop repeats.                                          |
-| `kinds` (TypeScript, Java, Python, Rust, C++) · `Kinds` (C#, Go)                         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind)[] |          | The command kinds to wrap (default: every top-level command).             |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number` \| `null`                                                       |          | The loop start time in milliseconds (default: the first wrapped command). |
+| Name                                                                                                  | Type                                                                     | Required | Description                                                               |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------- |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)                         | `integer`                                                                | yes      | How many times the loop repeats.                                          |
+| `kinds` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kinds` (C#, Go)                         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind)[] |          | The command kinds to wrap (default: every top-level command).             |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number` \| `null`                                                       |          | The loop start time in milliseconds (default: the first wrapped command). |
 
 **Returns** [CommandLoop](/reference/sdk/models/c#CommandLoop): The command loop
 
@@ -1917,6 +2049,10 @@ Create a time offset for generated commands (every command, or the listed kinds)
 ```ts [TypeScript]
 const result = await generator.createCommandOffset(offset);
 const result = await generator.createCommandOffset(offset, kinds);
+```
+
+```ts [WebAssembly]
+const result = generator.createCommandOffset(options);
 ```
 
 ```csharp [C#]
@@ -1951,10 +2087,10 @@ auto result = generator.create_command_offset(offset, kinds);
 
 **Parameters** (the fields of `CommandOffsetCreateOptions`)
 
-| Name                                                               | Type                                                                     | Required | Description                                          |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------ | -------- | ---------------------------------------------------- |
-| `kinds` (TypeScript, Java, Python, Rust, C++) · `Kinds` (C#, Go)   | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind)[] |          | The command kinds to shift (default: every command). |
-| `offset` (TypeScript, Java, Python, Rust, C++) · `Offset` (C#, Go) | `number`                                                                 | yes      | The offset in milliseconds.                          |
+| Name                                                                            | Type                                                                     | Required | Description                                          |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ---------------------------------------------------- |
+| `kinds` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kinds` (C#, Go)   | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind)[] |          | The command kinds to shift (default: every command). |
+| `offset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Offset` (C#, Go) | `number`                                                                 | yes      | The offset in milliseconds.                          |
 
 **Returns** [CommandOffset](/reference/sdk/models/c#CommandOffset): The command offset
 
@@ -1968,6 +2104,10 @@ Create a control-point value from typed fields and return the runtime ControlPoi
 const result = await generator.createControlPoint();
 const result = await generator.createControlPoint(beatDuration);
 const result = await generator.createControlPoint(beatDuration, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createControlPoint(options);
 ```
 
 ```csharp [C#]
@@ -2006,19 +2146,19 @@ auto result = generator.create_control_point(beat_duration, options);
 
 **Parameters** (the fields of `ControlPointCreateOptions`)
 
-| Name                                                                                                            | Type                                           | Required | Description                             |
-| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | --------------------------------------- |
-| `beatDuration` (TypeScript, Java, Python) · `BeatDuration` (C#, Go) · `beat_duration` (Rust, C++)               | `number`                                       |          | Beat duration in milliseconds.          |
-| `beatPerMeasure` (TypeScript, Java, Python) · `BeatPerMeasure` (C#, Go) · `beat_per_measure` (Rust, C++)        | `integer`                                      |          | Beats per measure.                      |
-| `customSampleSet` (TypeScript, Java, Python) · `CustomSampleSet` (C#, Go) · `custom_sample_set` (Rust, C++)     | `integer`                                      |          | The custom sample-set index.            |
-| `effectFlags` (TypeScript, Java, Python) · `EffectFlags` (C#, Go) · `effect_flags` (Rust, C++)                  | `integer`                                      |          | The osu! effect flags bitfield.         |
-| `isKiai` (TypeScript, Java, Python) · `IsKiai` (C#, Go) · `is_kiai` (Rust, C++)                                 | `boolean`                                      |          | Whether kiai time is active.            |
-| `omitFirstBarLine` (TypeScript, Java, Python) · `OmitFirstBarLine` (C#, Go) · `omit_first_bar_line` (Rust, C++) | `boolean`                                      |          | Whether the first bar line is omitted.  |
-| `sampleSet` (TypeScript, Java, Python) · `SampleSet` (C#, Go) · `sample_set` (Rust, C++)                        | [SampleSet](/reference/sdk/models/s#SampleSet) |          | The sample set.                         |
-| `speedMultiplier` (TypeScript, Java, Python) · `SpeedMultiplier` (C#, Go) · `speed_multiplier` (Rust, C++)      | `number`                                       |          | Slider velocity multiplier.             |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)                                                  | `number`                                       |          | The point's start time in milliseconds. |
-| `timingChange` (TypeScript, Java, Python) · `TimingChange` (C#, Go) · `timing_change` (Rust, C++)               | `boolean`                                      |          | Whether this is a red line.             |
-| `volume` (TypeScript, Java, Python, Rust, C++) · `Volume` (C#, Go)                                              | `number`                                       |          | The default sample volume.              |
+| Name                                                                                                                         | Type                                           | Required | Description                             |
+| ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | --------------------------------------- |
+| `beatDuration` (TypeScript, WebAssembly, Java, Python) · `BeatDuration` (C#, Go) · `beat_duration` (Rust, C++)               | `number`                                       |          | Beat duration in milliseconds.          |
+| `beatPerMeasure` (TypeScript, WebAssembly, Java, Python) · `BeatPerMeasure` (C#, Go) · `beat_per_measure` (Rust, C++)        | `integer`                                      |          | Beats per measure.                      |
+| `customSampleSet` (TypeScript, WebAssembly, Java, Python) · `CustomSampleSet` (C#, Go) · `custom_sample_set` (Rust, C++)     | `integer`                                      |          | The custom sample-set index.            |
+| `effectFlags` (TypeScript, WebAssembly, Java, Python) · `EffectFlags` (C#, Go) · `effect_flags` (Rust, C++)                  | `integer`                                      |          | The osu! effect flags bitfield.         |
+| `isKiai` (TypeScript, WebAssembly, Java, Python) · `IsKiai` (C#, Go) · `is_kiai` (Rust, C++)                                 | `boolean`                                      |          | Whether kiai time is active.            |
+| `omitFirstBarLine` (TypeScript, WebAssembly, Java, Python) · `OmitFirstBarLine` (C#, Go) · `omit_first_bar_line` (Rust, C++) | `boolean`                                      |          | Whether the first bar line is omitted.  |
+| `sampleSet` (TypeScript, WebAssembly, Java, Python) · `SampleSet` (C#, Go) · `sample_set` (Rust, C++)                        | [SampleSet](/reference/sdk/models/s#SampleSet) |          | The sample set.                         |
+| `speedMultiplier` (TypeScript, WebAssembly, Java, Python) · `SpeedMultiplier` (C#, Go) · `speed_multiplier` (Rust, C++)      | `number`                                       |          | Slider velocity multiplier.             |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                                  | `number`                                       |          | The point's start time in milliseconds. |
+| `timingChange` (TypeScript, WebAssembly, Java, Python) · `TimingChange` (C#, Go) · `timing_change` (Rust, C++)               | `boolean`                                      |          | Whether this is a red line.             |
+| `volume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Volume` (C#, Go)                                              | `number`                                       |          | The default sample volume.              |
 
 **Returns** [ControlPoint](/reference/sdk/models/c#ControlPoint): Create a control-point value from typed fields and return the runtime ControlPoint client.
 
@@ -2031,6 +2171,10 @@ Create an easing intensity for generated commands (every command, or the listed 
 ```ts [TypeScript]
 const result = await generator.createEasingIntensity(intensity);
 const result = await generator.createEasingIntensity(intensity, kinds);
+```
+
+```ts [WebAssembly]
+const result = generator.createEasingIntensity(options);
 ```
 
 ```csharp [C#]
@@ -2065,10 +2209,10 @@ auto result = generator.create_easing_intensity(intensity, kinds);
 
 **Parameters** (the fields of `EasingIntensityCreateOptions`)
 
-| Name                                                                     | Type                                                                     | Required | Description                                            |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------ |
-| `intensity` (TypeScript, Java, Python, Rust, C++) · `Intensity` (C#, Go) | `number`                                                                 | yes      | The easing intensity.                                  |
-| `kinds` (TypeScript, Java, Python, Rust, C++) · `Kinds` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind)[] |          | The command kinds to re-ease (default: every command). |
+| Name                                                                                  | Type                                                                     | Required | Description                                            |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------ |
+| `intensity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Intensity` (C#, Go) | `number`                                                                 | yes      | The easing intensity.                                  |
+| `kinds` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kinds` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind)[] |          | The command kinds to re-ease (default: every command). |
 
 **Returns** [EasingIntensity](/reference/sdk/models/e#EasingIntensity): The easing intensity
 
@@ -2082,6 +2226,10 @@ Create an include or exclude filter for `Generator.generate`: layers, sprites an
 const result = await generator.createGenerateFilter();
 const result = await generator.createGenerateFilter(names);
 const result = await generator.createGenerateFilter(names, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createGenerateFilter(options);
 ```
 
 ```csharp [C#]
@@ -2120,13 +2268,13 @@ auto result = generator.create_generate_filter(names, options);
 
 **Parameters** (the fields of `GenerateFilterCreateOptions`)
 
-| Name                                                                                              | Type                                                                     | Required | Description                   |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ----------------------------- |
-| `ids` (TypeScript, Java, Python, Rust, C++) · `Ids` (C#, Go)                                      | `integer`[]                                                              |          | Stored object ids.            |
-| `kinds` (TypeScript, Java, Python, Rust, C++) · `Kinds` (C#, Go)                                  | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind)[] |          | Command kinds.                |
-| `layers` (TypeScript, Java, Python, Rust, C++) · `Layers` (C#, Go)                                | `string`[]                                                               |          | Storyboard layer identifiers. |
-| `names` (TypeScript, Java, Python, Rust, C++) · `Names` (C#, Go)                                  | `string`[]                                                               |          | Sprite or object names.       |
-| `texturePaths` (TypeScript, Java, Python) · `TexturePaths` (C#, Go) · `texture_paths` (Rust, C++) | `string`[]                                                               |          | Sprite texture paths.         |
+| Name                                                                                                           | Type                                                                     | Required | Description                   |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ----------------------------- |
+| `ids` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Ids` (C#, Go)                                      | `integer`[]                                                              |          | Stored object ids.            |
+| `kinds` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kinds` (C#, Go)                                  | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind)[] |          | Command kinds.                |
+| `layers` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layers` (C#, Go)                                | `string`[]                                                               |          | Storyboard layer identifiers. |
+| `names` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Names` (C#, Go)                                  | `string`[]                                                               |          | Sprite or object names.       |
+| `texturePaths` (TypeScript, WebAssembly, Java, Python) · `TexturePaths` (C#, Go) · `texture_paths` (Rust, C++) | `string`[]                                                               |          | Sprite texture paths.         |
 
 **Returns** [GenerateFilter](/reference/sdk/models/g#GenerateFilter): The generate filter
 
@@ -2141,6 +2289,10 @@ const result = await generator.createGenerateOptions();
 const result = await generator.createGenerateOptions(sampling);
 const result = await generator.createGenerateOptions(sampling, timeStep);
 const result = await generator.createGenerateOptions(sampling, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createGenerateOptions(options);
 ```
 
 ```csharp [C#]
@@ -2183,37 +2335,37 @@ auto result = generator.create_generate_options(sampling, time_step, options);
 
 **Parameters** (the fields of `GenerateOptionsCreateOptions`)
 
-| Name                                                                                                                                       | Type                                                                 | Required | Description                                                                                                                           |
-| ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `adobeDiskCache` (TypeScript, Java, Python) · `AdobeDiskCache` (C#, Go) · `adobe_disk_cache` (Rust, C++)                                   | `boolean`                                                            |          | Use Adobe After Effects disk-cache composition frames (default true).                                                                 |
-| `adobeDiskCacheDirectories` (TypeScript, Java, Python) · `AdobeDiskCacheDirectories` (C#, Go) · `adobe_disk_cache_directories` (Rust, C++) | `string`[]                                                           |          | Additional Adobe After Effects disk-cache folders to search.                                                                          |
-| `adobeDiskCacheDirectory` (TypeScript, Java, Python) · `AdobeDiskCacheDirectory` (C#, Go) · `adobe_disk_cache_directory` (Rust, C++)       | `string` \| `null`                                                   |          | Adobe After Effects disk-cache folder (created when missing).                                                                         |
-| `animationScale` (TypeScript, Java, Python) · `AnimationScale` (C#, Go) · `animation_scale` (Rust, C++)                                    | `number` \| `null`                                                   |          | Render resolution multiplier for generated animation frames.                                                                          |
-| `backend` (TypeScript, Java, Python, Rust, C++) · `Backend` (C#, Go)                                                                       | [ProcessingBackend](/reference/sdk/models/p#ProcessingBackend)       |          | Processing backend preference (`auto`/`cpu`/`gpu`).                                                                                   |
-| `cache` (TypeScript, Java, Python, Rust, C++) · `Cache` (C#, Go)                                                                           | `boolean`                                                            |          | Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).                     |
-| `cacheDirectories` (TypeScript, Java, Python) · `CacheDirectories` (C#, Go) · `cache_directories` (Rust, C++)                              | `string`[]                                                           |          | Cache folder paths.                                                                                                                   |
-| `cpuCores` (TypeScript, Java, Python) · `CpuCores` (C#, Go) · `cpu_cores` (Rust, C++)                                                      | `integer`[]                                                          |          | Explicit logical CPU core indices.                                                                                                    |
-| `diskCache` (TypeScript, Java, Python) · `DiskCache` (C#, Go) · `disk_cache` (Rust, C++)                                                   | `boolean`                                                            |          | Store generated artifacts in a disk cache.                                                                                            |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)                                                | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`           |          | Converts selected easings into sampled linear commands (disabled by default).                                                         |
-| `easingIntensities` (TypeScript, Java, Python) · `EasingIntensities` (C#, Go) · `easing_intensities` (Rust, C++)                           | [EasingIntensity](/reference/sdk/models/e#EasingIntensity)[]         |          | Easing intensities, from `Generator.createEasingIntensity`.                                                                           |
-| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                                       | [GenerateFilter](/reference/sdk/models/g#GenerateFilter) \| `null`   |          | What to drop, from `Generator.createGenerateFilter`.                                                                                  |
-| `gpuAdapter` (TypeScript, Java, Python) · `GpuAdapter` (C#, Go) · `gpu_adapter` (Rust, C++)                                                | `string` \| `null`                                                   |          | Preferred GPU adapter name substring.                                                                                                 |
-| `gpuIndex` (TypeScript, Java, Python) · `GpuIndex` (C#, Go) · `gpu_index` (Rust, C++)                                                      | `integer` \| `null`                                                  |          | Explicit GPU adapter index.                                                                                                           |
-| `hardwareAcceleration` (TypeScript, Java, Python) · `HardwareAcceleration` (C#, Go) · `hardware_acceleration` (Rust, C++)                  | `boolean`                                                            |          | Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped). |
-| `include` (TypeScript, Java, Python, Rust, C++) · `Include` (C#, Go)                                                                       | [GenerateFilter](/reference/sdk/models/g#GenerateFilter) \| `null`   |          | What to keep, from `Generator.createGenerateFilter`.                                                                                  |
-| `loops` (TypeScript, Java, Python, Rust, C++) · `Loops` (C#, Go)                                                                           | [CommandLoop](/reference/sdk/models/c#CommandLoop)[]                 |          | Loop groups, from `Generator.createCommandLoop`.                                                                                      |
-| `maxCpuCores` (TypeScript, Java, Python) · `MaxCpuCores` (C#, Go) · `max_cpu_cores` (Rust, C++)                                            | `integer` \| `null`                                                  |          | Maximum CPU worker threads.                                                                                                           |
-| `maxGpuFrames` (TypeScript, Java, Python) · `MaxGpuFrames` (C#, Go) · `max_gpu_frames` (Rust, C++)                                         | `integer` \| `null`                                                  |          | Maximum GPU frames allowed in flight.                                                                                                 |
-| `maxGpuVramMb` (TypeScript, Java, Python) · `MaxGpuVramMb` (C#, Go) · `max_gpu_vram_mb` (Rust, C++)                                        | `integer` \| `null`                                                  |          | Maximum GPU VRAM budget in MiB.                                                                                                       |
-| `maxMemoryMb` (TypeScript, Java, Python) · `MaxMemoryMb` (C#, Go) · `max_memory_mb` (Rust, C++)                                            | `integer` \| `null`                                                  |          | Maximum CPU memory budget in MiB.                                                                                                     |
-| `multithreaded` (TypeScript, Java, Python, Rust, C++) · `Multithreaded` (C#, Go)                                                           | `boolean`                                                            |          | Generate concurrently with multiple threads (default `true`).                                                                         |
-| `offsets` (TypeScript, Java, Python, Rust, C++) · `Offsets` (C#, Go)                                                                       | [CommandOffset](/reference/sdk/models/c#CommandOffset)[]             |          | Time offsets, from `Generator.createCommandOffset`.                                                                                   |
-| `projection` (TypeScript, Java, Python, Rust, C++) · `Projection` (C#, Go)                                                                 | [AeProjectionMode](/reference/sdk/models/a#AeProjectionMode)         |          | How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).                                              |
-| `projectionDepthFade` (TypeScript, Java, Python) · `ProjectionDepthFade` (C#, Go) · `projection_depth_fade` (Rust, C++)                    | `boolean`                                                            |          | Fade/clip layers near or behind the camera (default true).                                                                            |
-| `projectionWarp` (TypeScript, Java, Python) · `ProjectionWarp` (C#, Go) · `projection_warp` (Rust, C++)                                    | `boolean`                                                            |          | Perspective-correctly warp baked 3D textures into screen space (default true).                                                        |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                                                     | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null` |          | The command sampling, from `Generator.createSampling`.                                                                                |
-| `spriteScale` (TypeScript, Java, Python) · `SpriteScale` (C#, Go) · `sprite_scale` (Rust, C++)                                             | `number` \| `null`                                                   |          | Render resolution multiplier for generated sprites.                                                                                   |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                                                      | `number` \| `null`                                                   |          | The sample step in milliseconds for baked objects.                                                                                    |
+| Name                                                                                                                                                    | Type                                                                 | Required | Description                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `adobeDiskCache` (TypeScript, WebAssembly, Java, Python) · `AdobeDiskCache` (C#, Go) · `adobe_disk_cache` (Rust, C++)                                   | `boolean`                                                            |          | Use Adobe After Effects disk-cache composition frames (default true).                                                                 |
+| `adobeDiskCacheDirectories` (TypeScript, WebAssembly, Java, Python) · `AdobeDiskCacheDirectories` (C#, Go) · `adobe_disk_cache_directories` (Rust, C++) | `string`[]                                                           |          | Additional Adobe After Effects disk-cache folders to search.                                                                          |
+| `adobeDiskCacheDirectory` (TypeScript, WebAssembly, Java, Python) · `AdobeDiskCacheDirectory` (C#, Go) · `adobe_disk_cache_directory` (Rust, C++)       | `string` \| `null`                                                   |          | Adobe After Effects disk-cache folder (created when missing).                                                                         |
+| `animationScale` (TypeScript, WebAssembly, Java, Python) · `AnimationScale` (C#, Go) · `animation_scale` (Rust, C++)                                    | `number` \| `null`                                                   |          | Render resolution multiplier for generated animation frames.                                                                          |
+| `backend` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Backend` (C#, Go)                                                                       | [ProcessingBackend](/reference/sdk/models/p#ProcessingBackend)       |          | Processing backend preference (`auto`/`cpu`/`gpu`).                                                                                   |
+| `cache` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Cache` (C#, Go)                                                                           | `boolean`                                                            |          | Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).                     |
+| `cacheDirectories` (TypeScript, WebAssembly, Java, Python) · `CacheDirectories` (C#, Go) · `cache_directories` (Rust, C++)                              | `string`[]                                                           |          | Cache folder paths.                                                                                                                   |
+| `cpuCores` (TypeScript, WebAssembly, Java, Python) · `CpuCores` (C#, Go) · `cpu_cores` (Rust, C++)                                                      | `integer`[]                                                          |          | Explicit logical CPU core indices.                                                                                                    |
+| `diskCache` (TypeScript, WebAssembly, Java, Python) · `DiskCache` (C#, Go) · `disk_cache` (Rust, C++)                                                   | `boolean`                                                            |          | Store generated artifacts in a disk cache.                                                                                            |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)                                                | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`           |          | Converts selected easings into sampled linear commands (disabled by default).                                                         |
+| `easingIntensities` (TypeScript, WebAssembly, Java, Python) · `EasingIntensities` (C#, Go) · `easing_intensities` (Rust, C++)                           | [EasingIntensity](/reference/sdk/models/e#EasingIntensity)[]         |          | Easing intensities, from `Generator.createEasingIntensity`.                                                                           |
+| `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                                       | [GenerateFilter](/reference/sdk/models/g#GenerateFilter) \| `null`   |          | What to drop, from `Generator.createGenerateFilter`.                                                                                  |
+| `gpuAdapter` (TypeScript, WebAssembly, Java, Python) · `GpuAdapter` (C#, Go) · `gpu_adapter` (Rust, C++)                                                | `string` \| `null`                                                   |          | Preferred GPU adapter name substring.                                                                                                 |
+| `gpuIndex` (TypeScript, WebAssembly, Java, Python) · `GpuIndex` (C#, Go) · `gpu_index` (Rust, C++)                                                      | `integer` \| `null`                                                  |          | Explicit GPU adapter index.                                                                                                           |
+| `hardwareAcceleration` (TypeScript, WebAssembly, Java, Python) · `HardwareAcceleration` (C#, Go) · `hardware_acceleration` (Rust, C++)                  | `boolean`                                                            |          | Enable GPU hardware acceleration where available (default true; false forces CPU processing and reports GPU-only effects as skipped). |
+| `include` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Include` (C#, Go)                                                                       | [GenerateFilter](/reference/sdk/models/g#GenerateFilter) \| `null`   |          | What to keep, from `Generator.createGenerateFilter`.                                                                                  |
+| `loops` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Loops` (C#, Go)                                                                           | [CommandLoop](/reference/sdk/models/c#CommandLoop)[]                 |          | Loop groups, from `Generator.createCommandLoop`.                                                                                      |
+| `maxCpuCores` (TypeScript, WebAssembly, Java, Python) · `MaxCpuCores` (C#, Go) · `max_cpu_cores` (Rust, C++)                                            | `integer` \| `null`                                                  |          | Maximum CPU worker threads.                                                                                                           |
+| `maxGpuFrames` (TypeScript, WebAssembly, Java, Python) · `MaxGpuFrames` (C#, Go) · `max_gpu_frames` (Rust, C++)                                         | `integer` \| `null`                                                  |          | Maximum GPU frames allowed in flight.                                                                                                 |
+| `maxGpuVramMb` (TypeScript, WebAssembly, Java, Python) · `MaxGpuVramMb` (C#, Go) · `max_gpu_vram_mb` (Rust, C++)                                        | `integer` \| `null`                                                  |          | Maximum GPU VRAM budget in MiB.                                                                                                       |
+| `maxMemoryMb` (TypeScript, WebAssembly, Java, Python) · `MaxMemoryMb` (C#, Go) · `max_memory_mb` (Rust, C++)                                            | `integer` \| `null`                                                  |          | Maximum CPU memory budget in MiB.                                                                                                     |
+| `multithreaded` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Multithreaded` (C#, Go)                                                           | `boolean`                                                            |          | Generate concurrently with multiple threads (default `true`).                                                                         |
+| `offsets` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Offsets` (C#, Go)                                                                       | [CommandOffset](/reference/sdk/models/c#CommandOffset)[]             |          | Time offsets, from `Generator.createCommandOffset`.                                                                                   |
+| `projection` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Projection` (C#, Go)                                                                 | [AeProjectionMode](/reference/sdk/models/a#AeProjectionMode)         |          | How 3D layers and cameras are projected (`auto`/`flat2d`/ `orthographic`/`perspective`).                                              |
+| `projectionDepthFade` (TypeScript, WebAssembly, Java, Python) · `ProjectionDepthFade` (C#, Go) · `projection_depth_fade` (Rust, C++)                    | `boolean`                                                            |          | Fade/clip layers near or behind the camera (default true).                                                                            |
+| `projectionWarp` (TypeScript, WebAssembly, Java, Python) · `ProjectionWarp` (C#, Go) · `projection_warp` (Rust, C++)                                    | `boolean`                                                            |          | Perspective-correctly warp baked 3D textures into screen space (default true).                                                        |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                                                     | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null` |          | The command sampling, from `Generator.createSampling`.                                                                                |
+| `spriteScale` (TypeScript, WebAssembly, Java, Python) · `SpriteScale` (C#, Go) · `sprite_scale` (Rust, C++)                                             | `number` \| `null`                                                   |          | Render resolution multiplier for generated sprites.                                                                                   |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                                                      | `number` \| `null`                                                   |          | The sample step in milliseconds for baked objects.                                                                                    |
 
 **Returns** [GenerateOptions](/reference/sdk/models/g#GenerateOptions): The generate options
 
@@ -2228,6 +2380,10 @@ const result = await generator.createGroup();
 const result = await generator.createGroup(name);
 const result = await generator.createGroup(name, osbLayer);
 const result = await generator.createGroup(name, osbLayer, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createGroup(options);
 ```
 
 ```csharp [C#]
@@ -2270,12 +2426,12 @@ auto result = generator.create_group(name, osb_layer, options);
 
 **Parameters** (the fields of `LayerHandleOptions`)
 
-| Name                                                                                           | Type                                                   | Required | Description                                                                                                                                                                                                                          |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)                               | `integer` \| `null`                                    |          | The layer index to look up, optionally constrained by `osbLayer`.                                                                                                                                                                    |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An already-resolved layer handle supplied by clients when binding a layer value.                                                                                                                                                     |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
-| `osbLayer` (TypeScript, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
+| Name                                                                                                        | Type                                                   | Required | Description                                                                                                                                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)                               | `integer` \| `null`                                    |          | The layer index to look up, optionally constrained by `osbLayer`.                                                                                                                                                                    |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An already-resolved layer handle supplied by clients when binding a layer value.                                                                                                                                                     |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
+| `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
 **Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The created group handle
 
@@ -2289,6 +2445,10 @@ Create an empty 2D group node with an optional layer and name.
 const result = await generator.createNode2d();
 const result = await generator.createNode2d(layer);
 const result = await generator.createNode2d(layer, name);
+```
+
+```ts [WebAssembly]
+const result = generator.createNode2d(options);
 ```
 
 ```csharp [C#]
@@ -2327,11 +2487,11 @@ auto result = generator.create_node2d(layer, name);
 
 **Parameters** (the fields of `Node2dCreateOptions`)
 
-| Name                                                                                           | Type                                                   | Required | Description                                                              |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The target layer: an osu! layer assignment or a storyboard layer handle. |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
+| Name                                                                                                        | Type                                                   | Required | Description                                                              |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The target layer: an osu! layer assignment or a storyboard layer handle. |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
 
 **Returns** [Node2d](/reference/sdk/models/n#Node2d): A new 2D group node value
 
@@ -2345,6 +2505,10 @@ Create an empty 3D group node with an optional layer and name.
 const result = await generator.createNode3d();
 const result = await generator.createNode3d(layer);
 const result = await generator.createNode3d(layer, name);
+```
+
+```ts [WebAssembly]
+const result = generator.createNode3d(options);
 ```
 
 ```csharp [C#]
@@ -2383,11 +2547,11 @@ auto result = generator.create_node3d(layer, name);
 
 **Parameters** (the fields of `Node3dCreateOptions`)
 
-| Name                                                                                           | Type                                                   | Required | Description                                                              |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The target layer: an osu! layer assignment or a storyboard layer handle. |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
+| Name                                                                                                        | Type                                                   | Required | Description                                                              |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The target layer: an osu! layer assignment or a storyboard layer handle. |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
 
 **Returns** [Node3d](/reference/sdk/models/n#Node3d): A new 3D group node value
 
@@ -2401,6 +2565,10 @@ Create an empty 2D object value.
 const result = await generator.createObject2d();
 const result = await generator.createObject2d(layer);
 const result = await generator.createObject2d(layer, name);
+```
+
+```ts [WebAssembly]
+const result = generator.createObject2d(options);
 ```
 
 ```csharp [C#]
@@ -2439,11 +2607,11 @@ auto result = generator.create_object2d(layer, name);
 
 **Parameters** (the fields of `Node2dCreateOptions`)
 
-| Name                                                                                           | Type                                                   | Required | Description                                                              |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The target layer: an osu! layer assignment or a storyboard layer handle. |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
+| Name                                                                                                        | Type                                                   | Required | Description                                                              |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The target layer: an osu! layer assignment or a storyboard layer handle. |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
 
 **Returns** [Object2d](/reference/sdk/models/o#Object2d): Create an empty 2D object value.
 
@@ -2457,6 +2625,10 @@ Create an empty 3D object value.
 const result = await generator.createObject3d();
 const result = await generator.createObject3d(layer);
 const result = await generator.createObject3d(layer, name);
+```
+
+```ts [WebAssembly]
+const result = generator.createObject3d(options);
 ```
 
 ```csharp [C#]
@@ -2495,11 +2667,11 @@ auto result = generator.create_object3d(layer, name);
 
 **Parameters** (the fields of `Node3dCreateOptions`)
 
-| Name                                                                                           | Type                                                   | Required | Description                                                              |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The target layer: an osu! layer assignment or a storyboard layer handle. |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
+| Name                                                                                                        | Type                                                   | Required | Description                                                              |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The target layer: an osu! layer assignment or a storyboard layer handle. |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An existing storyboard layer handle to bind the node to.                 |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | A label for debugging.                                                   |
 
 **Returns** [Object3d](/reference/sdk/models/o#Object3d): Create an empty 3D object value.
 
@@ -2514,6 +2686,10 @@ const result = await generator.createSampling();
 const result = await generator.createSampling(algorithm);
 const result = await generator.createSampling(algorithm, timeStep);
 const result = await generator.createSampling(algorithm, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createSampling(options);
 ```
 
 ```csharp [C#]
@@ -2556,25 +2732,25 @@ auto result = generator.create_sampling(algorithm, time_step, options);
 
 **Parameters** (the fields of `SamplingOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                   |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------- |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The default reduction algorithm for every kind.                               |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                                        | [ColorSampling](/reference/sdk/models/c#ColorSampling) \| `null`         |          | `color` sampling.                                                             |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | The default decimal places for every kind.                                    |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts selected easings into sampled linear commands (disabled by default). |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | The default end threshold (ms before the last keyframe kept as sampled).      |
-| `fade` (TypeScript, Java, Python, Rust, C++) · `Fade` (C#, Go)                                          | [FadeSampling](/reference/sdk/models/f#FadeSampling) \| `null`           |          | `fade` sampling.                                                              |
-| `move` (TypeScript, Java, Python, Rust, C++) · `Move` (C#, Go)                                          | [MoveSampling](/reference/sdk/models/m#MoveSampling) \| `null`           |          | `move` sampling.                                                              |
-| `moveX` (TypeScript, Java, Python) · `MoveX` (C#, Go) · `move_x` (Rust, C++)                            | [MoveXSampling](/reference/sdk/models/m#MoveXSampling) \| `null`         |          | `moveX` sampling.                                                             |
-| `moveY` (TypeScript, Java, Python) · `MoveY` (C#, Go) · `move_y` (Rust, C++)                            | [MoveYSampling](/reference/sdk/models/m#MoveYSampling) \| `null`         |          | `moveY` sampling.                                                             |
-| `rotate` (TypeScript, Java, Python, Rust, C++) · `Rotate` (C#, Go)                                      | [RotateSampling](/reference/sdk/models/r#RotateSampling) \| `null`       |          | `rotate` sampling.                                                            |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null`     |          | A sampling value to start from; the other fields override it.                 |
-| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)                                        | [ScaleSampling](/reference/sdk/models/s#ScaleSampling) \| `null`         |          | `scale` sampling.                                                             |
-| `scaleVec` (TypeScript, Java, Python) · `ScaleVec` (C#, Go) · `scale_vec` (Rust, C++)                   | [ScaleVecSampling](/reference/sdk/models/s#ScaleVecSampling) \| `null`   |          | `scaleVec` sampling.                                                          |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | The default jitter smoothing for every kind (off by default).                 |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | The default start threshold (ms from the first keyframe kept as sampled).     |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | The default start and end threshold (ms kept as sampled) for every kind.      |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The default sample step in milliseconds for every kind.                       |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                   |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------- |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The default reduction algorithm for every kind.                               |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                                        | [ColorSampling](/reference/sdk/models/c#ColorSampling) \| `null`         |          | `color` sampling.                                                             |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | The default decimal places for every kind.                                    |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts selected easings into sampled linear commands (disabled by default). |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | The default end threshold (ms before the last keyframe kept as sampled).      |
+| `fade` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Fade` (C#, Go)                                          | [FadeSampling](/reference/sdk/models/f#FadeSampling) \| `null`           |          | `fade` sampling.                                                              |
+| `move` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Move` (C#, Go)                                          | [MoveSampling](/reference/sdk/models/m#MoveSampling) \| `null`           |          | `move` sampling.                                                              |
+| `moveX` (TypeScript, WebAssembly, Java, Python) · `MoveX` (C#, Go) · `move_x` (Rust, C++)                            | [MoveXSampling](/reference/sdk/models/m#MoveXSampling) \| `null`         |          | `moveX` sampling.                                                             |
+| `moveY` (TypeScript, WebAssembly, Java, Python) · `MoveY` (C#, Go) · `move_y` (Rust, C++)                            | [MoveYSampling](/reference/sdk/models/m#MoveYSampling) \| `null`         |          | `moveY` sampling.                                                             |
+| `rotate` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rotate` (C#, Go)                                      | [RotateSampling](/reference/sdk/models/r#RotateSampling) \| `null`       |          | `rotate` sampling.                                                            |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [CommandSampling](/reference/sdk/models/c#CommandSampling) \| `null`     |          | A sampling value to start from; the other fields override it.                 |
+| `scale` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale` (C#, Go)                                        | [ScaleSampling](/reference/sdk/models/s#ScaleSampling) \| `null`         |          | `scale` sampling.                                                             |
+| `scaleVec` (TypeScript, WebAssembly, Java, Python) · `ScaleVec` (C#, Go) · `scale_vec` (Rust, C++)                   | [ScaleVecSampling](/reference/sdk/models/s#ScaleVecSampling) \| `null`   |          | `scaleVec` sampling.                                                          |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | The default jitter smoothing for every kind (off by default).                 |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | The default start threshold (ms from the first keyframe kept as sampled).     |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | The default start and end threshold (ms kept as sampled) for every kind.      |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The default sample step in milliseconds for every kind.                       |
 
 **Returns** [CommandSampling](/reference/sdk/models/c#CommandSampling): The command sampling
 
@@ -2590,6 +2766,10 @@ const result = await generator.createSamplingColor(algorithm);
 const result = await generator.createSamplingColor(algorithm, tolerance);
 const result = await generator.createSamplingColor(algorithm, tolerance, timeStep);
 const result = await generator.createSamplingColor(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createSamplingColor(options);
 ```
 
 ```csharp [C#]
@@ -2636,18 +2816,18 @@ auto result = generator.create_sampling_color(algorithm, tolerance, time_step, o
 
 **Parameters** (the fields of `SamplingColorOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ColorSampling](/reference/sdk/models/c#ColorSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ColorSampling](/reference/sdk/models/c#ColorSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [ColorSampling](/reference/sdk/models/c#ColorSampling): The `color` sampling
 
@@ -2663,6 +2843,10 @@ const result = await generator.createSamplingFade(algorithm);
 const result = await generator.createSamplingFade(algorithm, tolerance);
 const result = await generator.createSamplingFade(algorithm, tolerance, timeStep);
 const result = await generator.createSamplingFade(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createSamplingFade(options);
 ```
 
 ```csharp [C#]
@@ -2709,18 +2893,18 @@ auto result = generator.create_sampling_fade(algorithm, tolerance, time_step, op
 
 **Parameters** (the fields of `SamplingFadeOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [FadeSampling](/reference/sdk/models/f#FadeSampling) \| `null`           |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [FadeSampling](/reference/sdk/models/f#FadeSampling) \| `null`           |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [FadeSampling](/reference/sdk/models/f#FadeSampling): The `fade` sampling
 
@@ -2736,6 +2920,10 @@ const result = await generator.createSamplingMove(algorithm);
 const result = await generator.createSamplingMove(algorithm, tolerance);
 const result = await generator.createSamplingMove(algorithm, tolerance, timeStep);
 const result = await generator.createSamplingMove(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createSamplingMove(options);
 ```
 
 ```csharp [C#]
@@ -2782,18 +2970,18 @@ auto result = generator.create_sampling_move(algorithm, tolerance, time_step, op
 
 **Parameters** (the fields of `SamplingMoveOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveSampling](/reference/sdk/models/m#MoveSampling) \| `null`           |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveSampling](/reference/sdk/models/m#MoveSampling) \| `null`           |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [MoveSampling](/reference/sdk/models/m#MoveSampling): The `move` sampling
 
@@ -2809,6 +2997,10 @@ const result = await generator.createSamplingMoveX(algorithm);
 const result = await generator.createSamplingMoveX(algorithm, tolerance);
 const result = await generator.createSamplingMoveX(algorithm, tolerance, timeStep);
 const result = await generator.createSamplingMoveX(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createSamplingMoveX(options);
 ```
 
 ```csharp [C#]
@@ -2855,18 +3047,18 @@ auto result = generator.create_sampling_move_x(algorithm, tolerance, time_step, 
 
 **Parameters** (the fields of `SamplingMoveXOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveXSampling](/reference/sdk/models/m#MoveXSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveXSampling](/reference/sdk/models/m#MoveXSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [MoveXSampling](/reference/sdk/models/m#MoveXSampling): The `moveX` sampling
 
@@ -2882,6 +3074,10 @@ const result = await generator.createSamplingMoveY(algorithm);
 const result = await generator.createSamplingMoveY(algorithm, tolerance);
 const result = await generator.createSamplingMoveY(algorithm, tolerance, timeStep);
 const result = await generator.createSamplingMoveY(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createSamplingMoveY(options);
 ```
 
 ```csharp [C#]
@@ -2928,18 +3124,18 @@ auto result = generator.create_sampling_move_y(algorithm, tolerance, time_step, 
 
 **Parameters** (the fields of `SamplingMoveYOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveYSampling](/reference/sdk/models/m#MoveYSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [MoveYSampling](/reference/sdk/models/m#MoveYSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [MoveYSampling](/reference/sdk/models/m#MoveYSampling): The `moveY` sampling
 
@@ -2955,6 +3151,10 @@ const result = await generator.createSamplingRotate(algorithm);
 const result = await generator.createSamplingRotate(algorithm, tolerance);
 const result = await generator.createSamplingRotate(algorithm, tolerance, timeStep);
 const result = await generator.createSamplingRotate(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createSamplingRotate(options);
 ```
 
 ```csharp [C#]
@@ -3001,18 +3201,18 @@ auto result = generator.create_sampling_rotate(algorithm, tolerance, time_step, 
 
 **Parameters** (the fields of `SamplingRotateOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [RotateSampling](/reference/sdk/models/r#RotateSampling) \| `null`       |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [RotateSampling](/reference/sdk/models/r#RotateSampling) \| `null`       |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [RotateSampling](/reference/sdk/models/r#RotateSampling): The `rotate` sampling
 
@@ -3028,6 +3228,10 @@ const result = await generator.createSamplingScale(algorithm);
 const result = await generator.createSamplingScale(algorithm, tolerance);
 const result = await generator.createSamplingScale(algorithm, tolerance, timeStep);
 const result = await generator.createSamplingScale(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createSamplingScale(options);
 ```
 
 ```csharp [C#]
@@ -3074,18 +3278,18 @@ auto result = generator.create_sampling_scale(algorithm, tolerance, time_step, o
 
 **Parameters** (the fields of `SamplingScaleOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ScaleSampling](/reference/sdk/models/s#ScaleSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ScaleSampling](/reference/sdk/models/s#ScaleSampling) \| `null`         |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [ScaleSampling](/reference/sdk/models/s#ScaleSampling): The `scale` sampling
 
@@ -3101,6 +3305,10 @@ const result = await generator.createSamplingScaleVec(algorithm);
 const result = await generator.createSamplingScaleVec(algorithm, tolerance);
 const result = await generator.createSamplingScaleVec(algorithm, tolerance, timeStep);
 const result = await generator.createSamplingScaleVec(algorithm, tolerance, timeStep, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createSamplingScaleVec(options);
 ```
 
 ```csharp [C#]
@@ -3147,18 +3355,18 @@ auto result = generator.create_sampling_scale_vec(algorithm, tolerance, time_ste
 
 **Parameters** (the fields of `SamplingScaleVecOptions`)
 
-| Name                                                                                                    | Type                                                                     | Required | Description                                                                                                                                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `algorithm` (TypeScript, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
-| `easingBake` (TypeScript, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
-| `endThreshold` (TypeScript, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
-| `sampling` (TypeScript, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ScaleVecSampling](/reference/sdk/models/s#ScaleVecSampling) \| `null`   |          | A sampling value to start from; the other fields override it.                                                                                    |
-| `smoothing` (TypeScript, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
-| `startThreshold` (TypeScript, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
-| `threshold` (TypeScript, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
-| `timeStep` (TypeScript, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
+| Name                                                                                                                 | Type                                                                     | Required | Description                                                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `algorithm` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Algorithm` (C#, Go)                                | [SamplingAlgorithm](/reference/sdk/models/s#SamplingAlgorithm) \| `null` |          | The reduction algorithm.                                                                                                                         |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)                                  | `integer` \| `null`                                                      |          | Decimal places each value is rounded to.                                                                                                         |
+| `easingBake` (TypeScript, WebAssembly, Java, Python) · `EasingBake` (C#, Go) · `easing_bake` (Rust, C++)             | [EasingBake](/reference/sdk/models/e#EasingBake) \| `null`               |          | Converts easings into sampled linear commands (disabled by default).                                                                             |
+| `endThreshold` (TypeScript, WebAssembly, Java, Python) · `EndThreshold` (C#, Go) · `end_threshold` (Rust, C++)       | `number` \| `null`                                                       |          | Milliseconds before the last keyframe kept as sampled (not reduced).                                                                             |
+| `sampling` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sampling` (C#, Go)                                  | [ScaleVecSampling](/reference/sdk/models/s#ScaleVecSampling) \| `null`   |          | A sampling value to start from; the other fields override it.                                                                                    |
+| `smoothing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Smoothing` (C#, Go)                                | [MotionSmoothing](/reference/sdk/models/m#MotionSmoothing) \| `null`     |          | Removes jitter before reducing (inherits the sampling default; off by default).                                                                  |
+| `startThreshold` (TypeScript, WebAssembly, Java, Python) · `StartThreshold` (C#, Go) · `start_threshold` (Rust, C++) | `number` \| `null`                                                       |          | Milliseconds from the first keyframe kept as sampled (not reduced).                                                                              |
+| `threshold` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Threshold` (C#, Go)                                | `number` \| `null`                                                       |          | Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset. |
+| `timeStep` (TypeScript, WebAssembly, Java, Python) · `TimeStep` (C#, Go) · `time_step` (Rust, C++)                   | `number` \| `null`                                                       |          | The sample step in milliseconds.                                                                                                                 |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go)                                | `number` \| `null`                                                       |          | The largest error a reduced command may have, in this kind's units.                                                                              |
 
 **Returns** [ScaleVecSampling](/reference/sdk/models/s#ScaleVecSampling): The `scaleVec` sampling
 
@@ -3172,6 +3380,10 @@ Create an empty 2D scene value for building a baked storyboard.
 const result = await generator.createScene2d();
 const result = await generator.createScene2d(index);
 const result = await generator.createScene2d(index, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createScene2d(options);
 ```
 
 ```csharp [C#]
@@ -3210,10 +3422,10 @@ auto result = generator.create_scene2d(index, options);
 
 **Parameters** (the fields of `SceneCreateOptions`)
 
-| Name                                                             | Type                | Required | Description                                   |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional scene selection index.            |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional scene name for generator lookups. |
+| Name                                                                          | Type                | Required | Description                                   |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional scene selection index.            |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional scene name for generator lookups. |
 
 **Returns** [Scene2d](/reference/sdk/models/s#Scene2d): A new empty 2D scene value
 
@@ -3227,6 +3439,10 @@ Create an empty 3D scene value for building a baked storyboard.
 const result = await generator.createScene3d();
 const result = await generator.createScene3d(index);
 const result = await generator.createScene3d(index, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createScene3d(options);
 ```
 
 ```csharp [C#]
@@ -3265,10 +3481,10 @@ auto result = generator.create_scene3d(index, options);
 
 **Parameters** (the fields of `SceneCreateOptions`)
 
-| Name                                                             | Type                | Required | Description                                   |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional scene selection index.            |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional scene name for generator lookups. |
+| Name                                                                          | Type                | Required | Description                                   |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | An optional scene selection index.            |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional scene name for generator lookups. |
 
 **Returns** [Scene3d](/reference/sdk/models/s#Scene3d): A new empty 3D scene value
 
@@ -3282,6 +3498,10 @@ Create a timeline context and append it to the runtime's world when one exists.
 const result = await generator.createTimeline();
 const result = await generator.createTimeline(index);
 const result = await generator.createTimeline(index, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createTimeline(options);
 ```
 
 ```csharp [C#]
@@ -3320,10 +3540,10 @@ auto result = generator.create_timeline(index, options);
 
 **Parameters** (the fields of `GeneratorTimelineCreateOptions`)
 
-| Name                                                             | Type                | Required | Description                         |
-| ---------------------------------------------------------------- | ------------------- | -------- | ----------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The timeline's selection index.     |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional label for the timeline. |
+| Name                                                                          | Type                | Required | Description                         |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | ----------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The timeline's selection index.     |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | An optional label for the timeline. |
 
 **Returns** [TimelineContext](/reference/sdk/models/t#TimelineContext): The new timeline context
 
@@ -3337,6 +3557,10 @@ Create the runtime's single world (fails in a live runtime when a world already 
 const result = await generator.createWorld();
 const result = await generator.createWorld(children);
 const result = await generator.createWorld(children, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createWorld(options);
 ```
 
 ```csharp [C#]
@@ -3375,23 +3599,23 @@ auto result = generator.create_world(children, options);
 
 **Parameters** (the fields of `WorldCreateOptions`)
 
-| Name                                                                                     | Type                                                                         | Required | Description                                                                               |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
-| `children` (TypeScript, Java, Python, Rust, C++) · `Children` (C#, Go)                   | [Node3d](/reference/sdk/models/n#Node3d)[]                                   |          | Top-level nodes hosted by the world; they inherit the world node transform.               |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                         | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root tint keyframes applied to elements in the world.                               |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string` \| `null`                                                           |          | An optional label for the world.                                                          |
-| `opacity` (TypeScript, Java, Python, Rust, C++) · `Opacity` (C#, Go)                     | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root opacity keyframes applied to elements in the world.                            |
-| `orientation` (TypeScript, Java, Python, Rust, C++) · `Orientation` (C#, Go)             | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world. |
-| `pivot` (TypeScript, Java, Python, Rust, C++) · `Pivot` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root pivot keyframes applied to elements in the world.                              |
-| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root position keyframes applied to elements in the world.                           |
-| `rotation` (TypeScript, Java, Python, Rust, C++) · `Rotation` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root Euler rotation keyframes in radians applied to elements in the world.          |
-| `rotationX` (TypeScript, Java, Python) · `RotationX` (C#, Go) · `rotation_x` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root X-axis rotation keyframes applied to elements in the world.                    |
-| `rotationY` (TypeScript, Java, Python) · `RotationY` (C#, Go) · `rotation_y` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Y-axis rotation keyframes applied to elements in the world.                    |
-| `rotationZ` (TypeScript, Java, Python) · `RotationZ` (C#, Go) · `rotation_z` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Z-axis rotation keyframes applied to elements in the world.                    |
-| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root scale keyframes applied to elements in the world.                              |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)                         | [WorldSpace](/reference/sdk/models/w#WorldSpace) \| `null`                   |          | The world space configuration.                                                            |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go)                   | [TransformTimeline3d](/reference/sdk/models/t#TransformTimeline3d) \| `null` |          | The world node's per-field transform timeline applied to elements in the world.           |
-| `zDepth` (TypeScript, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)          | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root depth-offset keyframes applied to elements in the world.                       |
+| Name                                                                                                  | Type                                                                         | Required | Description                                                                               |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `children` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Children` (C#, Go)                   | [Node3d](/reference/sdk/models/n#Node3d)[]                                   |          | Top-level nodes hosted by the world; they inherit the world node transform.               |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                         | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root tint keyframes applied to elements in the world.                               |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string` \| `null`                                                           |          | An optional label for the world.                                                          |
+| `opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Opacity` (C#, Go)                     | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root opacity keyframes applied to elements in the world.                            |
+| `orientation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Orientation` (C#, Go)             | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world. |
+| `pivot` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pivot` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root pivot keyframes applied to elements in the world.                              |
+| `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root position keyframes applied to elements in the world.                           |
+| `rotation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rotation` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root Euler rotation keyframes in radians applied to elements in the world.          |
+| `rotationX` (TypeScript, WebAssembly, Java, Python) · `RotationX` (C#, Go) · `rotation_x` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root X-axis rotation keyframes applied to elements in the world.                    |
+| `rotationY` (TypeScript, WebAssembly, Java, Python) · `RotationY` (C#, Go) · `rotation_y` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Y-axis rotation keyframes applied to elements in the world.                    |
+| `rotationZ` (TypeScript, WebAssembly, Java, Python) · `RotationZ` (C#, Go) · `rotation_z` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Z-axis rotation keyframes applied to elements in the world.                    |
+| `scale` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root scale keyframes applied to elements in the world.                              |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)                         | [WorldSpace](/reference/sdk/models/w#WorldSpace) \| `null`                   |          | The world space configuration.                                                            |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go)                   | [TransformTimeline3d](/reference/sdk/models/t#TransformTimeline3d) \| `null` |          | The world node's per-field transform timeline applied to elements in the world.           |
+| `zDepth` (TypeScript, WebAssembly, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)          | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root depth-offset keyframes applied to elements in the world.                       |
 
 **Returns** [World](/reference/sdk/models/w#World): The created world value
 
@@ -3405,6 +3629,10 @@ Create the runtime's single world (fails when a world already exists) with an in
 const result = await generator.createWorld2d();
 const result = await generator.createWorld2d(children);
 const result = await generator.createWorld2d(children, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createWorld2d(options);
 ```
 
 ```csharp [C#]
@@ -3443,23 +3671,23 @@ auto result = generator.create_world2d(children, options);
 
 **Parameters** (the fields of `WorldCreateOptions`)
 
-| Name                                                                                     | Type                                                                         | Required | Description                                                                               |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
-| `children` (TypeScript, Java, Python, Rust, C++) · `Children` (C#, Go)                   | [Node3d](/reference/sdk/models/n#Node3d)[]                                   |          | Top-level nodes hosted by the world; they inherit the world node transform.               |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                         | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root tint keyframes applied to elements in the world.                               |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string` \| `null`                                                           |          | An optional label for the world.                                                          |
-| `opacity` (TypeScript, Java, Python, Rust, C++) · `Opacity` (C#, Go)                     | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root opacity keyframes applied to elements in the world.                            |
-| `orientation` (TypeScript, Java, Python, Rust, C++) · `Orientation` (C#, Go)             | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world. |
-| `pivot` (TypeScript, Java, Python, Rust, C++) · `Pivot` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root pivot keyframes applied to elements in the world.                              |
-| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root position keyframes applied to elements in the world.                           |
-| `rotation` (TypeScript, Java, Python, Rust, C++) · `Rotation` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root Euler rotation keyframes in radians applied to elements in the world.          |
-| `rotationX` (TypeScript, Java, Python) · `RotationX` (C#, Go) · `rotation_x` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root X-axis rotation keyframes applied to elements in the world.                    |
-| `rotationY` (TypeScript, Java, Python) · `RotationY` (C#, Go) · `rotation_y` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Y-axis rotation keyframes applied to elements in the world.                    |
-| `rotationZ` (TypeScript, Java, Python) · `RotationZ` (C#, Go) · `rotation_z` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Z-axis rotation keyframes applied to elements in the world.                    |
-| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root scale keyframes applied to elements in the world.                              |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)                         | [WorldSpace](/reference/sdk/models/w#WorldSpace) \| `null`                   |          | The world space configuration.                                                            |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go)                   | [TransformTimeline3d](/reference/sdk/models/t#TransformTimeline3d) \| `null` |          | The world node's per-field transform timeline applied to elements in the world.           |
-| `zDepth` (TypeScript, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)          | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root depth-offset keyframes applied to elements in the world.                       |
+| Name                                                                                                  | Type                                                                         | Required | Description                                                                               |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `children` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Children` (C#, Go)                   | [Node3d](/reference/sdk/models/n#Node3d)[]                                   |          | Top-level nodes hosted by the world; they inherit the world node transform.               |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                         | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root tint keyframes applied to elements in the world.                               |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string` \| `null`                                                           |          | An optional label for the world.                                                          |
+| `opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Opacity` (C#, Go)                     | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root opacity keyframes applied to elements in the world.                            |
+| `orientation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Orientation` (C#, Go)             | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world. |
+| `pivot` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pivot` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root pivot keyframes applied to elements in the world.                              |
+| `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root position keyframes applied to elements in the world.                           |
+| `rotation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rotation` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root Euler rotation keyframes in radians applied to elements in the world.          |
+| `rotationX` (TypeScript, WebAssembly, Java, Python) · `RotationX` (C#, Go) · `rotation_x` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root X-axis rotation keyframes applied to elements in the world.                    |
+| `rotationY` (TypeScript, WebAssembly, Java, Python) · `RotationY` (C#, Go) · `rotation_y` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Y-axis rotation keyframes applied to elements in the world.                    |
+| `rotationZ` (TypeScript, WebAssembly, Java, Python) · `RotationZ` (C#, Go) · `rotation_z` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Z-axis rotation keyframes applied to elements in the world.                    |
+| `scale` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root scale keyframes applied to elements in the world.                              |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)                         | [WorldSpace](/reference/sdk/models/w#WorldSpace) \| `null`                   |          | The world space configuration.                                                            |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go)                   | [TransformTimeline3d](/reference/sdk/models/t#TransformTimeline3d) \| `null` |          | The world node's per-field transform timeline applied to elements in the world.           |
+| `zDepth` (TypeScript, WebAssembly, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)          | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root depth-offset keyframes applied to elements in the world.                       |
 
 **Returns** [World](/reference/sdk/models/w#World): Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.
 
@@ -3473,6 +3701,10 @@ Create the runtime's single world (fails when a world already exists) with an in
 const result = await generator.createWorld3d();
 const result = await generator.createWorld3d(children);
 const result = await generator.createWorld3d(children, options);
+```
+
+```ts [WebAssembly]
+const result = generator.createWorld3d(options);
 ```
 
 ```csharp [C#]
@@ -3511,23 +3743,23 @@ auto result = generator.create_world3d(children, options);
 
 **Parameters** (the fields of `WorldCreateOptions`)
 
-| Name                                                                                     | Type                                                                         | Required | Description                                                                               |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
-| `children` (TypeScript, Java, Python, Rust, C++) · `Children` (C#, Go)                   | [Node3d](/reference/sdk/models/n#Node3d)[]                                   |          | Top-level nodes hosted by the world; they inherit the world node transform.               |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                         | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root tint keyframes applied to elements in the world.                               |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string` \| `null`                                                           |          | An optional label for the world.                                                          |
-| `opacity` (TypeScript, Java, Python, Rust, C++) · `Opacity` (C#, Go)                     | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root opacity keyframes applied to elements in the world.                            |
-| `orientation` (TypeScript, Java, Python, Rust, C++) · `Orientation` (C#, Go)             | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world. |
-| `pivot` (TypeScript, Java, Python, Rust, C++) · `Pivot` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root pivot keyframes applied to elements in the world.                              |
-| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root position keyframes applied to elements in the world.                           |
-| `rotation` (TypeScript, Java, Python, Rust, C++) · `Rotation` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root Euler rotation keyframes in radians applied to elements in the world.          |
-| `rotationX` (TypeScript, Java, Python) · `RotationX` (C#, Go) · `rotation_x` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root X-axis rotation keyframes applied to elements in the world.                    |
-| `rotationY` (TypeScript, Java, Python) · `RotationY` (C#, Go) · `rotation_y` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Y-axis rotation keyframes applied to elements in the world.                    |
-| `rotationZ` (TypeScript, Java, Python) · `RotationZ` (C#, Go) · `rotation_z` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Z-axis rotation keyframes applied to elements in the world.                    |
-| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root scale keyframes applied to elements in the world.                              |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)                         | [WorldSpace](/reference/sdk/models/w#WorldSpace) \| `null`                   |          | The world space configuration.                                                            |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go)                   | [TransformTimeline3d](/reference/sdk/models/t#TransformTimeline3d) \| `null` |          | The world node's per-field transform timeline applied to elements in the world.           |
-| `zDepth` (TypeScript, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)          | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root depth-offset keyframes applied to elements in the world.                       |
+| Name                                                                                                  | Type                                                                         | Required | Description                                                                               |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------- |
+| `children` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Children` (C#, Go)                   | [Node3d](/reference/sdk/models/n#Node3d)[]                                   |          | Top-level nodes hosted by the world; they inherit the world node transform.               |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                         | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root tint keyframes applied to elements in the world.                               |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string` \| `null`                                                           |          | An optional label for the world.                                                          |
+| `opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Opacity` (C#, Go)                     | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root opacity keyframes applied to elements in the world.                            |
+| `orientation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Orientation` (C#, Go)             | [Keyframe4](/reference/sdk/models/k#Keyframe4)[]                             |          | World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world. |
+| `pivot` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pivot` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root pivot keyframes applied to elements in the world.                              |
+| `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root position keyframes applied to elements in the world.                           |
+| `rotation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rotation` (C#, Go)                   | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root Euler rotation keyframes in radians applied to elements in the world.          |
+| `rotationX` (TypeScript, WebAssembly, Java, Python) · `RotationX` (C#, Go) · `rotation_x` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root X-axis rotation keyframes applied to elements in the world.                    |
+| `rotationY` (TypeScript, WebAssembly, Java, Python) · `RotationY` (C#, Go) · `rotation_y` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Y-axis rotation keyframes applied to elements in the world.                    |
+| `rotationZ` (TypeScript, WebAssembly, Java, Python) · `RotationZ` (C#, Go) · `rotation_z` (Rust, C++) | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root Z-axis rotation keyframes applied to elements in the world.                    |
+| `scale` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale` (C#, Go)                         | [Keyframe3](/reference/sdk/models/k#Keyframe3)[]                             |          | World-root scale keyframes applied to elements in the world.                              |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)                         | [WorldSpace](/reference/sdk/models/w#WorldSpace) \| `null`                   |          | The world space configuration.                                                            |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go)                   | [TransformTimeline3d](/reference/sdk/models/t#TransformTimeline3d) \| `null` |          | The world node's per-field transform timeline applied to elements in the world.           |
+| `zDepth` (TypeScript, WebAssembly, Java, Python) · `ZDepth` (C#, Go) · `z_depth` (Rust, C++)          | [Keyframe1](/reference/sdk/models/k#Keyframe1)[]                             |          | World-root depth-offset keyframes applied to elements in the world.                       |
 
 **Returns** [World](/reference/sdk/models/w#World): Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
 
@@ -3540,6 +3772,10 @@ Build and return the storyboard model authored through the generator runtime. Ba
 ```ts [TypeScript]
 const result = await generator.generate();
 const result = await generator.generate(options);
+```
+
+```ts [WebAssembly]
+const result = generator.generate(options);
 ```
 
 ```csharp [C#]
@@ -3574,9 +3810,9 @@ auto result = generator.generate(options);
 
 **Parameters** (the fields of `GeneratorGenerateOptions`)
 
-| Name                                                                 | Type                                                                 | Required | Description                                                                                                                         |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go) | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null` |          | The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`. |
+| Name                                                                              | Type                                                                 | Required | Description                                                                                                                         |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go) | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null` |          | The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`. |
 
 **Returns** [Storyboard](/reference/sdk/models/s#Storyboard): The built storyboard model
 
@@ -3589,6 +3825,10 @@ Bake a 2D or 3D scene into a storyboard model, with optional time step, command 
 ```ts [TypeScript]
 const result = await generator.generateScene(scene);
 const result = await generator.generateScene(scene, options);
+```
+
+```ts [WebAssembly]
+const result = generator.generateScene(options);
 ```
 
 ```csharp [C#]
@@ -3623,10 +3863,10 @@ auto result = generator.generate_scene(scene, options);
 
 **Parameters** (the fields of `SceneGenerateOptions`)
 
-| Name                                                                 | Type                                                                 | Required | Description                                                                                                                         |
-| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go) | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null` |          | The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`. |
-| `scene` (TypeScript, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene](/reference/sdk/models/s#Scene)                               | yes      | The 2D or 3D scene.                                                                                                                 |
+| Name                                                                              | Type                                                                 | Required | Description                                                                                                                         |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go) | [GenerateOptions](/reference/sdk/models/g#GenerateOptions) \| `null` |          | The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`. |
+| `scene` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scene` (C#, Go)     | [Scene](/reference/sdk/models/s#Scene)                               | yes      | The 2D or 3D scene.                                                                                                                 |
 
 **Returns** [Storyboard](/reference/sdk/models/s#Storyboard): The baked storyboard model
 
@@ -3638,6 +3878,10 @@ Return a loaded beatmap by difficulty name, or null when it is missing.
 
 ```ts [TypeScript]
 const result = await generator.getBeatmap(name);
+```
+
+```ts [WebAssembly]
+const result = generator.getBeatmap(options);
 ```
 
 ```csharp [C#]
@@ -3668,9 +3912,9 @@ auto result = generator.get_beatmap(name);
 
 **Parameters** (the fields of `BeatmapNameOptions`)
 
-| Name                                                           | Type     | Required | Description                              |
-| -------------------------------------------------------------- | -------- | -------- | ---------------------------------------- |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go) | `string` | yes      | The beatmap difficulty name (`version`). |
+| Name                                                                        | Type     | Required | Description                              |
+| --------------------------------------------------------------------------- | -------- | -------- | ---------------------------------------- |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go) | `string` | yes      | The beatmap difficulty name (`version`). |
 
 **Returns** [Beatmap](/reference/sdk/models/b#Beatmap): The named beatmap, or null
 
@@ -3682,6 +3926,10 @@ Read image dimensions and metadata from an arbitrary file path.
 
 ```ts [TypeScript]
 const result = await generator.getBitmap(path);
+```
+
+```ts [WebAssembly]
+const result = generator.getBitmap(options);
 ```
 
 ```csharp [C#]
@@ -3712,9 +3960,9 @@ auto result = generator.get_bitmap(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [BitmapInfo](/reference/sdk/models/b#BitmapInfo): The image dimensions at an arbitrary path
 
@@ -3726,6 +3974,10 @@ Find a generator or world camera by index or name.
 
 ```ts [TypeScript]
 const result = await generator.getCamera();
+```
+
+```ts [WebAssembly]
+const result = generator.getCamera();
 ```
 
 ```csharp [C#]
@@ -3756,10 +4008,10 @@ auto result = generator.get_camera();
 
 **Parameters**
 
-| Name                                                             | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
+| Name                                                                          | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
 **Returns** [SceneCameraValue](/reference/sdk/models/s#SceneCameraValue): The matching camera value
 
@@ -3771,6 +4023,10 @@ Find a 2D generator or world camera by index or name.
 
 ```ts [TypeScript]
 const result = await generator.getCamera2d();
+```
+
+```ts [WebAssembly]
+const result = generator.getCamera2d();
 ```
 
 ```csharp [C#]
@@ -3801,10 +4057,10 @@ auto result = generator.get_camera2d();
 
 **Parameters**
 
-| Name                                                             | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
+| Name                                                                          | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
 **Returns** [Camera2d](/reference/sdk/models/c#Camera2d): The matching 2D camera value
 
@@ -3816,6 +4072,10 @@ Find a 3D generator or world camera by index or name.
 
 ```ts [TypeScript]
 const result = await generator.getCamera3d();
+```
+
+```ts [WebAssembly]
+const result = generator.getCamera3d();
 ```
 
 ```csharp [C#]
@@ -3846,10 +4106,10 @@ auto result = generator.get_camera3d();
 
 **Parameters**
 
-| Name                                                             | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
+| Name                                                                          | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
 **Returns** [Camera3d](/reference/sdk/models/c#Camera3d): The matching 3D camera value
 
@@ -3861,6 +4121,10 @@ Find a control point in the generator's active beatmap by index or name.
 
 ```ts [TypeScript]
 const result = await generator.getControlPoint();
+```
+
+```ts [WebAssembly]
+const result = generator.getControlPoint();
 ```
 
 ```csharp [C#]
@@ -3891,10 +4155,10 @@ auto result = generator.get_control_point();
 
 **Parameters**
 
-| Name                                                             | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
+| Name                                                                          | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
 **Returns** [ControlPoint](/reference/sdk/models/c#ControlPoint): Find a control point in the generator's active beatmap by index or name.
 
@@ -3909,6 +4173,10 @@ const result = await generator.getFft(time, magnitudes);
 const result = await generator.getFft(time, magnitudes, cutoff);
 const result = await generator.getFft(time, magnitudes, cutoff, easing);
 const result = await generator.getFft(time, magnitudes, cutoff, easing, options);
+```
+
+```ts [WebAssembly]
+const result = generator.getFft(options);
 ```
 
 ```csharp [C#]
@@ -3951,18 +4219,18 @@ auto result = generator.get_fft(time, magnitudes, cutoff, easing, options);
 
 **Parameters** (the fields of `GetFftOptions`)
 
-| Name                                                                                                                    | Type                                                     | Required | Description                                                                              |
-| ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------- |
-| `cutoff` (TypeScript, Java, Python, Rust, C++) · `Cutoff` (C#, Go)                                                      | `number` \| `null`                                       |          | A normalization cut-off fraction in `0..=1`.                                             |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                                                      | [OsbEasing](/reference/sdk/models/o#OsbEasing) \| `null` |          | The easing applied across the bins.                                                      |
-| `floatingPointValues` (TypeScript, Java, Python) · `FloatingPointValues` (C#, Go) · `floating_point_values` (Rust, C++) | `integer` \| `null`                                      |          | Number of raw FFT floating-point values (default 1024).                                  |
-| `frequencyCutoff` (TypeScript, Java, Python) · `FrequencyCutoff` (C#, Go) · `frequency_cutoff` (Rust, C++)              | `number` \| `null`                                       |          | A frequency cut-off in hertz (enables advanced spectrum sampling).                       |
-| `lengthMultiplier` (TypeScript, Java, Python) · `LengthMultiplier` (C#, Go) · `length_multiplier` (Rust, C++)           | `integer` \| `null`                                      |          | Output length multiplier (source default 10 for advanced sampling).                      |
-| `magnitudes` (TypeScript, Java, Python, Rust, C++) · `Magnitudes` (C#, Go)                                              | `integer`                                                | yes      | Number of frequency bins.                                                                |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                                          | `string` \| `null`                                       |          | Optional audio path (relative to the mapset root) to sample instead of the loaded audio. |
-| `splitChannels` (TypeScript, Java, Python) · `SplitChannels` (C#, Go) · `split_channels` (Rust, C++)                    | `boolean` \| `null`                                      |          | Whether to duplicate each bin into separate channel values.                              |
-| `stretch` (TypeScript, Java, Python, Rust, C++) · `Stretch` (C#, Go)                                                    | `number` \| `null`                                       |          | Spectrum stretch factor (1.0 by default).                                                |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)                                                          | `number`                                                 | yes      | Sample time in milliseconds.                                                             |
+| Name                                                                                                                                 | Type                                                     | Required | Description                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------- |
+| `cutoff` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Cutoff` (C#, Go)                                                      | `number` \| `null`                                       |          | A normalization cut-off fraction in `0..=1`.                                             |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                                                      | [OsbEasing](/reference/sdk/models/o#OsbEasing) \| `null` |          | The easing applied across the bins.                                                      |
+| `floatingPointValues` (TypeScript, WebAssembly, Java, Python) · `FloatingPointValues` (C#, Go) · `floating_point_values` (Rust, C++) | `integer` \| `null`                                      |          | Number of raw FFT floating-point values (default 1024).                                  |
+| `frequencyCutoff` (TypeScript, WebAssembly, Java, Python) · `FrequencyCutoff` (C#, Go) · `frequency_cutoff` (Rust, C++)              | `number` \| `null`                                       |          | A frequency cut-off in hertz (enables advanced spectrum sampling).                       |
+| `lengthMultiplier` (TypeScript, WebAssembly, Java, Python) · `LengthMultiplier` (C#, Go) · `length_multiplier` (Rust, C++)           | `integer` \| `null`                                      |          | Output length multiplier (source default 10 for advanced sampling).                      |
+| `magnitudes` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Magnitudes` (C#, Go)                                              | `integer`                                                | yes      | Number of frequency bins.                                                                |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                                          | `string` \| `null`                                       |          | Optional audio path (relative to the mapset root) to sample instead of the loaded audio. |
+| `splitChannels` (TypeScript, WebAssembly, Java, Python) · `SplitChannels` (C#, Go) · `split_channels` (Rust, C++)                    | `boolean` \| `null`                                      |          | Whether to duplicate each bin into separate channel values.                              |
+| `stretch` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stretch` (C#, Go)                                                    | `number` \| `null`                                       |          | Spectrum stretch factor (1.0 by default).                                                |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                                          | `number`                                                 | yes      | Sample time in milliseconds.                                                             |
 
 **Returns** [FftResult](/reference/sdk/models/f#FftResult): The FFT magnitudes
 
@@ -3976,6 +4244,10 @@ Return the dominant or custom FFT frequency for the loaded audio.
 const result = await generator.getFftFrequency();
 const result = await generator.getFftFrequency(customFrequency);
 const result = await generator.getFftFrequency(customFrequency, options);
+```
+
+```ts [WebAssembly]
+const result = generator.getFftFrequency(options);
 ```
 
 ```csharp [C#]
@@ -4014,10 +4286,10 @@ auto result = generator.get_fft_frequency(custom_frequency, options);
 
 **Parameters** (the fields of `FftFrequencyOptions`)
 
-| Name                                                                                                       | Type               | Required | Description                                                   |
-| ---------------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------------- |
-| `customFrequency` (TypeScript, Java, Python) · `CustomFrequency` (C#, Go) · `custom_frequency` (Rust, C++) | `number` \| `null` |          | A positive custom frequency override in hertz.                |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                             | `string` \| `null` |          | Optional audio path (relative to the mapset root) to inspect. |
+| Name                                                                                                                    | Type               | Required | Description                                                   |
+| ----------------------------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------------------- |
+| `customFrequency` (TypeScript, WebAssembly, Java, Python) · `CustomFrequency` (C#, Go) · `custom_frequency` (Rust, C++) | `number` \| `null` |          | A positive custom frequency override in hertz.                |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                             | `string` \| `null` |          | Optional audio path (relative to the mapset root) to inspect. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The FFT frequency in hertz
 
@@ -4029,6 +4301,10 @@ Find a storyboard group by index or name.
 
 ```ts [TypeScript]
 const result = await generator.getGroup();
+```
+
+```ts [WebAssembly]
+const result = generator.getGroup();
 ```
 
 ```csharp [C#]
@@ -4059,10 +4335,10 @@ auto result = generator.get_group();
 
 **Parameters**
 
-| Name                                                             | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
+| Name                                                                          | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
 **Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The matching group handle
 
@@ -4077,6 +4353,10 @@ const result = await generator.getLayer();
 const result = await generator.getLayer(name);
 const result = await generator.getLayer(name, osbLayer);
 const result = await generator.getLayer(name, osbLayer, options);
+```
+
+```ts [WebAssembly]
+const result = generator.getLayer(options);
 ```
 
 ```csharp [C#]
@@ -4119,12 +4399,12 @@ auto result = generator.get_layer(name, osb_layer, options);
 
 **Parameters** (the fields of `LayerHandleOptions`)
 
-| Name                                                                                           | Type                                                   | Required | Description                                                                                                                                                                                                                          |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)                               | `integer` \| `null`                                    |          | The layer index to look up, optionally constrained by `osbLayer`.                                                                                                                                                                    |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An already-resolved layer handle supplied by clients when binding a layer value.                                                                                                                                                     |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
-| `osbLayer` (TypeScript, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
+| Name                                                                                                        | Type                                                   | Required | Description                                                                                                                                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)                               | `integer` \| `null`                                    |          | The layer index to look up, optionally constrained by `osbLayer`.                                                                                                                                                                    |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An already-resolved layer handle supplied by clients when binding a layer value.                                                                                                                                                     |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
+| `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
 **Returns** [LayerHandle](/reference/sdk/models/l#LayerHandle): The resolved layer handle
 
@@ -4139,6 +4419,10 @@ const result = await generator.getLayer2d();
 const result = await generator.getLayer2d(name);
 const result = await generator.getLayer2d(name, osbLayer);
 const result = await generator.getLayer2d(name, osbLayer, options);
+```
+
+```ts [WebAssembly]
+const result = generator.getLayer2d(options);
 ```
 
 ```csharp [C#]
@@ -4181,12 +4465,12 @@ auto result = generator.get_layer2d(name, osb_layer, options);
 
 **Parameters** (the fields of `LayerHandleOptions`)
 
-| Name                                                                                           | Type                                                   | Required | Description                                                                                                                                                                                                                          |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)                               | `integer` \| `null`                                    |          | The layer index to look up, optionally constrained by `osbLayer`.                                                                                                                                                                    |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An already-resolved layer handle supplied by clients when binding a layer value.                                                                                                                                                     |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
-| `osbLayer` (TypeScript, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
+| Name                                                                                                        | Type                                                   | Required | Description                                                                                                                                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)                               | `integer` \| `null`                                    |          | The layer index to look up, optionally constrained by `osbLayer`.                                                                                                                                                                    |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An already-resolved layer handle supplied by clients when binding a layer value.                                                                                                                                                     |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
+| `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
 **Returns** [Layer2d](/reference/sdk/models/l#Layer2d): Resolve or create a storyboard layer by name or index and bind it to the 2D object model.
 
@@ -4201,6 +4485,10 @@ const result = await generator.getLayer3d();
 const result = await generator.getLayer3d(name);
 const result = await generator.getLayer3d(name, osbLayer);
 const result = await generator.getLayer3d(name, osbLayer, options);
+```
+
+```ts [WebAssembly]
+const result = generator.getLayer3d(options);
 ```
 
 ```csharp [C#]
@@ -4243,12 +4531,12 @@ auto result = generator.get_layer3d(name, osb_layer, options);
 
 **Parameters** (the fields of `LayerHandleOptions`)
 
-| Name                                                                                           | Type                                                   | Required | Description                                                                                                                                                                                                                          |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go)                               | `integer` \| `null`                                    |          | The layer index to look up, optionally constrained by `osbLayer`.                                                                                                                                                                    |
-| `layerHandle` (TypeScript, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An already-resolved layer handle supplied by clients when binding a layer value.                                                                                                                                                     |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
-| `osbLayer` (TypeScript, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
+| Name                                                                                                        | Type                                                   | Required | Description                                                                                                                                                                                                                          |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go)                               | `integer` \| `null`                                    |          | The layer index to look up, optionally constrained by `osbLayer`.                                                                                                                                                                    |
+| `layerHandle` (TypeScript, WebAssembly, Java, Python) · `LayerHandle` (C#, Go) · `layer_handle` (Rust, C++) | `integer` \| `null`                                    |          | An already-resolved layer handle supplied by clients when binding a layer value.                                                                                                                                                     |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                 | `string` \| `null`                                     |          | The layer name. When supplied without an index, the layer is created on first use.                                                                                                                                                   |
+| `osbLayer` (TypeScript, WebAssembly, Java, Python) · `OsbLayer` (C#, Go) · `osb_layer` (Rust, C++)          | [OsbLayer](/reference/sdk/models/o#OsbLayer) \| `null` |          | The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`. |
 
 **Returns** [Layer3d](/reference/sdk/models/l#Layer3d): Resolve or create a storyboard layer by name or index and bind it to the 3D object model.
 
@@ -4260,6 +4548,10 @@ Read image dimensions from a path relative to the mapset root.
 
 ```ts [TypeScript]
 const result = await generator.getMapsetBitmap(path);
+```
+
+```ts [WebAssembly]
+const result = generator.getMapsetBitmap(options);
 ```
 
 ```csharp [C#]
@@ -4290,9 +4582,9 @@ auto result = generator.get_mapset_bitmap(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [BitmapInfo](/reference/sdk/models/b#BitmapInfo): The mapset image dimensions
 
@@ -4304,6 +4596,10 @@ Find a generator or scene node by index or name.
 
 ```ts [TypeScript]
 const result = await generator.getNode();
+```
+
+```ts [WebAssembly]
+const result = generator.getNode();
 ```
 
 ```csharp [C#]
@@ -4334,10 +4630,10 @@ auto result = generator.get_node();
 
 **Parameters**
 
-| Name                                                             | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
+| Name                                                                          | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
 **Returns** [Node3d](/reference/sdk/models/n#Node3d): The matching node value
 
@@ -4349,6 +4645,10 @@ Find a generator or 2D scene node by index or name.
 
 ```ts [TypeScript]
 const result = await generator.getNode2d();
+```
+
+```ts [WebAssembly]
+const result = generator.getNode2d();
 ```
 
 ```csharp [C#]
@@ -4379,10 +4679,10 @@ auto result = generator.get_node2d();
 
 **Parameters**
 
-| Name                                                             | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
+| Name                                                                          | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
 **Returns** [Node2d](/reference/sdk/models/n#Node2d): The matching 2D node value
 
@@ -4394,6 +4694,10 @@ Find a generator or 3D scene node by index or name.
 
 ```ts [TypeScript]
 const result = await generator.getNode3d();
+```
+
+```ts [WebAssembly]
+const result = generator.getNode3d();
 ```
 
 ```csharp [C#]
@@ -4424,10 +4728,10 @@ auto result = generator.get_node3d();
 
 **Parameters**
 
-| Name                                                             | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
+| Name                                                                          | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
 **Returns** [Node3d](/reference/sdk/models/n#Node3d): The matching 3D node value
 
@@ -4439,6 +4743,10 @@ Find a object object in the generator's 2d scene by index or name.
 
 ```ts [TypeScript]
 const result = await generator.getObject2d();
+```
+
+```ts [WebAssembly]
+const result = generator.getObject2d();
 ```
 
 ```csharp [C#]
@@ -4469,10 +4777,10 @@ auto result = generator.get_object2d();
 
 **Parameters**
 
-| Name                                                             | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
+| Name                                                                          | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
 **Returns** [Object2d](/reference/sdk/models/o#Object2d): Find a object object in the generator's 2d scene by index or name.
 
@@ -4484,6 +4792,10 @@ Find a object object in the generator's 3d scene by index or name.
 
 ```ts [TypeScript]
 const result = await generator.getObject3d();
+```
+
+```ts [WebAssembly]
+const result = generator.getObject3d();
 ```
 
 ```csharp [C#]
@@ -4514,10 +4826,10 @@ auto result = generator.get_object3d();
 
 **Parameters**
 
-| Name                                                             | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
+| Name                                                                          | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
 **Returns** [Object3d](/reference/sdk/models/o#Object3d): Find a object object in the generator's 3d scene by index or name.
 
@@ -4529,6 +4841,10 @@ Read image dimensions from a path relative to the project root.
 
 ```ts [TypeScript]
 const result = await generator.getProjectBitmap(path);
+```
+
+```ts [WebAssembly]
+const result = generator.getProjectBitmap(options);
 ```
 
 ```csharp [C#]
@@ -4559,9 +4875,9 @@ auto result = generator.get_project_bitmap(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [BitmapInfo](/reference/sdk/models/b#BitmapInfo): The project image dimensions
 
@@ -4573,6 +4889,10 @@ Find a generator scene by index or name.
 
 ```ts [TypeScript]
 const result = await generator.getScene();
+```
+
+```ts [WebAssembly]
+const result = generator.getScene();
 ```
 
 ```csharp [C#]
@@ -4603,10 +4923,10 @@ auto result = generator.get_scene();
 
 **Parameters**
 
-| Name                                                             | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
+| Name                                                                          | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
 **Returns** [Scene](/reference/sdk/models/s#Scene): The matching scene value
 
@@ -4618,6 +4938,10 @@ Find the generator runtime's world by index or name.
 
 ```ts [TypeScript]
 const result = await generator.getWorld();
+```
+
+```ts [WebAssembly]
+const result = generator.getWorld();
 ```
 
 ```csharp [C#]
@@ -4648,10 +4972,10 @@ auto result = generator.get_world();
 
 **Parameters**
 
-| Name                                                             | Type                | Required | Description                                                     |
-| ---------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
+| Name                                                                          | Type                | Required | Description                                                     |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The object index to look up.                                    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The object name to look up. Objects without a name never match. |
 
 **Returns** [World](/reference/sdk/models/w#World): The matching world value
 
@@ -4663,6 +4987,10 @@ Return the hit objects from the loaded beatmap.
 
 ```ts [TypeScript]
 const result = await generator.hitObjects();
+```
+
+```ts [WebAssembly]
+const result = generator.hitObjects();
 ```
 
 ```csharp [C#]
@@ -4703,6 +5031,10 @@ Import a .osb storyboard file (read through `IO.importOsb`) into the active stor
 const result = await generator.importOsb(path);
 ```
 
+```ts [WebAssembly]
+const result = generator.importOsb(options);
+```
+
 ```csharp [C#]
 var result = generator.ImportOsb(path);
 ```
@@ -4731,9 +5063,9 @@ auto result = generator.import_osb(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [ImportOsbResult](/reference/sdk/models/i#ImportOsbResult): The sprite count after import
 
@@ -4745,6 +5077,10 @@ Return whether a path is registered as a generator dependency.
 
 ```ts [TypeScript]
 const result = await generator.isWatched(path);
+```
+
+```ts [WebAssembly]
+const result = generator.isWatched(options);
 ```
 
 ```csharp [C#]
@@ -4775,9 +5111,9 @@ auto result = generator.is_watched(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the path is a registered dependency
 
@@ -4789,6 +5125,10 @@ Load a WAV audio file into the generator context and return its duration.
 
 ```ts [TypeScript]
 const result = await generator.loadAudio(path);
+```
+
+```ts [WebAssembly]
+const result = generator.loadAudio(options);
 ```
 
 ```csharp [C#]
@@ -4819,9 +5159,9 @@ auto result = generator.load_audio(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [AudioDurationResult](/reference/sdk/models/a#AudioDurationResult): The loaded audio duration in milliseconds
 
@@ -4833,6 +5173,10 @@ Parse .osu text and make it the active beatmap.
 
 ```ts [TypeScript]
 const result = await generator.loadBeatmap(text);
+```
+
+```ts [WebAssembly]
+const result = generator.loadBeatmap(options);
 ```
 
 ```csharp [C#]
@@ -4863,9 +5207,9 @@ auto result = generator.load_beatmap(text);
 
 **Parameters** (the fields of `TextRequestOptions`)
 
-| Name                                                           | Type     | Required | Description       |
-| -------------------------------------------------------------- | -------- | -------- | ----------------- |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
+| Name                                                                        | Type     | Required | Description       |
+| --------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
 
 **Returns** [LoadBeatmapResult](/reference/sdk/models/l#LoadBeatmapResult): A summary of the loaded beatmap
 
@@ -4877,6 +5221,10 @@ Parse a .osu file and make it the active beatmap.
 
 ```ts [TypeScript]
 const result = await generator.loadBeatmapFile(path);
+```
+
+```ts [WebAssembly]
+const result = generator.loadBeatmapFile(options);
 ```
 
 ```csharp [C#]
@@ -4907,9 +5255,9 @@ auto result = generator.load_beatmap_file(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [LoadBeatmapResult](/reference/sdk/models/l#LoadBeatmapResult): A summary of the loaded beatmap
 
@@ -4921,6 +5269,10 @@ Load every .osu file from a mapset directory into the context.
 
 ```ts [TypeScript]
 const result = await generator.loadMapset(path);
+```
+
+```ts [WebAssembly]
+const result = generator.loadMapset(options);
 ```
 
 ```csharp [C#]
@@ -4951,9 +5303,9 @@ auto result = generator.load_mapset(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [BeatmapsResult](/reference/sdk/models/b#BeatmapsResult): The beatmaps loaded from the mapset directory
 
@@ -4965,6 +5317,10 @@ Append a line to the generator log.
 
 ```ts [TypeScript]
 const result = await generator.log(text);
+```
+
+```ts [WebAssembly]
+const result = generator.log(options);
 ```
 
 ```csharp [C#]
@@ -4995,9 +5351,9 @@ auto result = generator.log(text);
 
 **Parameters** (the fields of `TextRequestOptions`)
 
-| Name                                                           | Type     | Required | Description       |
-| -------------------------------------------------------------- | -------- | -------- | ----------------- |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
+| Name                                                                        | Type     | Required | Description       |
+| --------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The line was appended to the generator log
 
@@ -5009,6 +5365,10 @@ Return the accumulated generator log text.
 
 ```ts [TypeScript]
 const result = await generator.logText();
+```
+
+```ts [WebAssembly]
+const result = generator.logText();
 ```
 
 ```csharp [C#]
@@ -5049,6 +5409,10 @@ Return a deterministic random number in the requested range.
 const result = await generator.random(min, max);
 ```
 
+```ts [WebAssembly]
+const result = generator.random(options);
+```
+
 ```csharp [C#]
 var result = generator.Random(min, max);
 ```
@@ -5077,10 +5441,10 @@ auto result = generator.random(min, max);
 
 **Parameters** (the fields of `RandomOptions`)
 
-| Name                                                         | Type     | Required | Description                |
-| ------------------------------------------------------------ | -------- | -------- | -------------------------- |
-| `max` (TypeScript, Java, Python, Rust, C++) · `Max` (C#, Go) | `number` | yes      | The exclusive upper bound. |
-| `min` (TypeScript, Java, Python, Rust, C++) · `Min` (C#, Go) | `number` | yes      | The inclusive lower bound. |
+| Name                                                                      | Type     | Required | Description                |
+| ------------------------------------------------------------------------- | -------- | -------- | -------------------------- |
+| `max` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Max` (C#, Go) | `number` | yes      | The exclusive upper bound. |
+| `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go) | `number` | yes      | The inclusive lower bound. |
 
 **Returns** [RandomResult](/reference/sdk/models/r#RandomResult): A deterministic random value
 
@@ -5092,6 +5456,10 @@ Return a deterministic random 64-bit integer in the requested range.
 
 ```ts [TypeScript]
 const result = await generator.randomInt(min, max);
+```
+
+```ts [WebAssembly]
+const result = generator.randomInt(options);
 ```
 
 ```csharp [C#]
@@ -5122,10 +5490,10 @@ auto result = generator.random_int(min, max);
 
 **Parameters** (the fields of `RandomIntOptions`)
 
-| Name                                                         | Type      | Required | Description                |
-| ------------------------------------------------------------ | --------- | -------- | -------------------------- |
-| `max` (TypeScript, Java, Python, Rust, C++) · `Max` (C#, Go) | `integer` | yes      | The exclusive upper bound. |
-| `min` (TypeScript, Java, Python, Rust, C++) · `Min` (C#, Go) | `integer` | yes      | The inclusive lower bound. |
+| Name                                                                      | Type      | Required | Description                |
+| ------------------------------------------------------------------------- | --------- | -------- | -------------------------- |
+| `max` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Max` (C#, Go) | `integer` | yes      | The exclusive upper bound. |
+| `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go) | `integer` | yes      | The inclusive lower bound. |
 
 **Returns** [IntResult](/reference/sdk/models/i#IntResult): A deterministic random integer in min..max
 
@@ -5137,6 +5505,10 @@ Return the current deterministic RNG seed.
 
 ```ts [TypeScript]
 const result = await generator.randomSeed();
+```
+
+```ts [WebAssembly]
+const result = generator.randomSeed();
 ```
 
 ```csharp [C#]
@@ -5177,6 +5549,10 @@ Read a text file relative to the mapset root.
 const result = await generator.readMapsetFile(path);
 ```
 
+```ts [WebAssembly]
+const result = generator.readMapsetFile(options);
+```
+
 ```csharp [C#]
 var result = generator.ReadMapsetFile(path);
 ```
@@ -5205,9 +5581,9 @@ auto result = generator.read_mapset_file(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The mapset file's text contents
 
@@ -5219,6 +5595,10 @@ Read a text file relative to the project root.
 
 ```ts [TypeScript]
 const result = await generator.readProjectFile(path);
+```
+
+```ts [WebAssembly]
+const result = generator.readProjectFile(options);
 ```
 
 ```csharp [C#]
@@ -5249,9 +5629,9 @@ auto result = generator.read_project_file(path);
 
 **Parameters** (the fields of `PathOptions`)
 
-| Name                                                           | Type     | Required | Description          |
-| -------------------------------------------------------------- | -------- | -------- | -------------------- |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
+| Name                                                                        | Type     | Required | Description          |
+| --------------------------------------------------------------------------- | -------- | -------- | -------------------- |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go) | `string` | yes      | The input file path. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The project file's text contents
 
@@ -5263,6 +5643,10 @@ Restore the storyboard to the most recent transaction snapshot.
 
 ```ts [TypeScript]
 const result = await generator.rollbackTransaction();
+```
+
+```ts [WebAssembly]
+const result = generator.rollbackTransaction();
 ```
 
 ```csharp [C#]
@@ -5303,6 +5687,10 @@ Return the generator's configured command sampling.
 const result = await generator.sampling();
 ```
 
+```ts [WebAssembly]
+const result = generator.sampling();
+```
+
 ```csharp [C#]
 var result = generator.Sampling();
 ```
@@ -5339,6 +5727,10 @@ Return the scenes created in the runtime and their count.
 
 ```ts [TypeScript]
 const result = await generator.scenes();
+```
+
+```ts [WebAssembly]
+const result = generator.scenes();
 ```
 
 ```csharp [C#]
@@ -5379,6 +5771,10 @@ Set the generator's deterministic RNG seed and return it.
 const result = await generator.seed(seed);
 ```
 
+```ts [WebAssembly]
+const result = generator.seed(options);
+```
+
 ```csharp [C#]
 var result = generator.Seed(seed);
 ```
@@ -5407,9 +5803,9 @@ auto result = generator.seed(seed);
 
 **Parameters** (the fields of `RandomSeedOptions`)
 
-| Name                                                           | Type      | Required | Description       |
-| -------------------------------------------------------------- | --------- | -------- | ----------------- |
-| `seed` (TypeScript, Java, Python, Rust, C++) · `Seed` (C#, Go) | `integer` | yes      | The new RNG seed. |
+| Name                                                                        | Type      | Required | Description       |
+| --------------------------------------------------------------------------- | --------- | -------- | ----------------- |
+| `seed` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Seed` (C#, Go) | `integer` | yes      | The new RNG seed. |
 
 **Returns** [SeedResult](/reference/sdk/models/s#SeedResult): The applied RNG seed
 
@@ -5421,6 +5817,10 @@ Select a loaded beatmap by difficulty name and report whether it exists.
 
 ```ts [TypeScript]
 const result = await generator.selectBeatmap(name);
+```
+
+```ts [WebAssembly]
+const result = generator.selectBeatmap(options);
 ```
 
 ```csharp [C#]
@@ -5451,9 +5851,9 @@ auto result = generator.select_beatmap(name);
 
 **Parameters** (the fields of `BeatmapNameOptions`)
 
-| Name                                                           | Type     | Required | Description                              |
-| -------------------------------------------------------------- | -------- | -------- | ---------------------------------------- |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go) | `string` | yes      | The beatmap difficulty name (`version`). |
+| Name                                                                        | Type     | Required | Description                              |
+| --------------------------------------------------------------------------- | -------- | -------- | ---------------------------------------- |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go) | `string` | yes      | The beatmap difficulty name (`version`). |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether a beatmap with the name exists and is now active
 
@@ -5466,6 +5866,10 @@ Switch the active .osu difficulty of a runtime timeline context by name.
 ```ts [TypeScript]
 const result = await generator.selectDifficulty(difficulty);
 const result = await generator.selectDifficulty(difficulty, options);
+```
+
+```ts [WebAssembly]
+const result = generator.selectDifficulty(options);
 ```
 
 ```csharp [C#]
@@ -5500,11 +5904,11 @@ auto result = generator.select_difficulty(difficulty, options);
 
 **Parameters** (the fields of `GeneratorSelectDifficultyOptions`)
 
-| Name                                                                       | Type                | Required | Description                                                  |
-| -------------------------------------------------------------------------- | ------------------- | -------- | ------------------------------------------------------------ |
-| `difficulty` (TypeScript, Java, Python, Rust, C++) · `Difficulty` (C#, Go) | `string`            | yes      | The difficulty name (`.osu` `version`) to activate.          |
-| `mapset` (TypeScript, Java, Python, Rust, C++) · `Mapset` (C#, Go)         | `string` \| `null`  |          | The mapset name (defaults to the active mapset).             |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go)     | `integer` \| `null` |          | The target timeline index (defaults to the active timeline). |
+| Name                                                                                    | Type                | Required | Description                                                  |
+| --------------------------------------------------------------------------------------- | ------------------- | -------- | ------------------------------------------------------------ |
+| `difficulty` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Difficulty` (C#, Go) | `string`            | yes      | The difficulty name (`.osu` `version`) to activate.          |
+| `mapset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mapset` (C#, Go)         | `string` \| `null`  |          | The mapset name (defaults to the active mapset).             |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go)     | `integer` \| `null` |          | The target timeline index (defaults to the active timeline). |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the difficulty was selected
 
@@ -5517,6 +5921,10 @@ Switch the active mapset of a runtime timeline context by name.
 ```ts [TypeScript]
 const result = await generator.selectMapset(name);
 const result = await generator.selectMapset(name, options);
+```
+
+```ts [WebAssembly]
+const result = generator.selectMapset(options);
 ```
 
 ```csharp [C#]
@@ -5551,10 +5959,10 @@ auto result = generator.select_mapset(name, options);
 
 **Parameters** (the fields of `GeneratorSelectMapsetOptions`)
 
-| Name                                                                   | Type                | Required | Description                                                  |
-| ---------------------------------------------------------------------- | ------------------- | -------- | ------------------------------------------------------------ |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)         | `string`            | yes      | The mapset name to activate.                                 |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | `integer` \| `null` |          | The target timeline index (defaults to the active timeline). |
+| Name                                                                                | Type                | Required | Description                                                  |
+| ----------------------------------------------------------------------------------- | ------------------- | -------- | ------------------------------------------------------------ |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)         | `string`            | yes      | The mapset name to activate.                                 |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | `integer` \| `null` |          | The target timeline index (defaults to the active timeline). |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the mapset was selected
 
@@ -5568,6 +5976,10 @@ Select the active timeline context by index or name for generator context querie
 const result = await generator.selectTimeline();
 const result = await generator.selectTimeline(index);
 const result = await generator.selectTimeline(index, options);
+```
+
+```ts [WebAssembly]
+const result = generator.selectTimeline(options);
 ```
 
 ```csharp [C#]
@@ -5606,10 +6018,10 @@ auto result = generator.select_timeline(index, options);
 
 **Parameters** (the fields of `GeneratorTimelineSelectOptions`)
 
-| Name                                                             | Type                | Required | Description                                                            |
-| ---------------------------------------------------------------- | ------------------- | -------- | ---------------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The timeline index to select (by list position when `name` is absent). |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The timeline name to select.                                           |
+| Name                                                                          | Type                | Required | Description                                                            |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | ---------------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null` |          | The timeline index to select (by list position when `name` is absent). |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`  |          | The timeline name to select.                                           |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether a matching timeline was selected
 
@@ -5621,6 +6033,10 @@ Replace the generator log text.
 
 ```ts [TypeScript]
 const result = await generator.setLog(text);
+```
+
+```ts [WebAssembly]
+const result = generator.setLog(options);
 ```
 
 ```csharp [C#]
@@ -5651,9 +6067,9 @@ auto result = generator.set_log(text);
 
 **Parameters** (the fields of `TextRequestOptions`)
 
-| Name                                                           | Type     | Required | Description       |
-| -------------------------------------------------------------- | -------- | -------- | ----------------- |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
+| Name                                                                        | Type     | Required | Description       |
+| --------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The generator log text was replaced
 
@@ -5665,6 +6081,10 @@ Return the number of sprites in the generated storyboard.
 
 ```ts [TypeScript]
 const result = await generator.spriteCount();
+```
+
+```ts [WebAssembly]
+const result = generator.spriteCount();
 ```
 
 ```csharp [C#]
@@ -5705,6 +6125,10 @@ Return the current storyboard model built by the generator.
 const result = await generator.storyboard();
 ```
 
+```ts [WebAssembly]
+const result = generator.storyboard();
+```
+
 ```csharp [C#]
 var result = generator.Storyboard();
 ```
@@ -5743,6 +6167,10 @@ Return the red timing point active in the loaded beatmap at a time.
 const result = await generator.timingPointAt(time);
 ```
 
+```ts [WebAssembly]
+const result = generator.timingPointAt(options);
+```
+
 ```csharp [C#]
 var result = generator.TimingPointAt(time);
 ```
@@ -5771,9 +6199,9 @@ auto result = generator.timing_point_at(time);
 
 **Parameters** (the fields of `TimeOptions`)
 
-| Name                                                           | Type     | Required | Description               |
-| -------------------------------------------------------------- | -------- | -------- | ------------------------- |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number` | yes      | The time in milliseconds. |
+| Name                                                                        | Type     | Required | Description               |
+| --------------------------------------------------------------------------- | -------- | -------- | ------------------------- |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number` | yes      | The time in milliseconds. |
 
 **Returns** [ControlPoint](/reference/sdk/models/c#ControlPoint): The active red timing point
 
@@ -5785,6 +6213,10 @@ Return the red timing points from the loaded beatmap.
 
 ```ts [TypeScript]
 const result = await generator.timingPoints();
+```
+
+```ts [WebAssembly]
+const result = generator.timingPoints();
 ```
 
 ```csharp [C#]
@@ -5825,6 +6257,10 @@ Generate timing ticks over a span using the loaded beatmap.
 const result = await generator.timingTicks(startTime, endTime, snapDivisor);
 ```
 
+```ts [WebAssembly]
+const result = generator.timingTicks(options);
+```
+
 ```csharp [C#]
 var result = generator.TimingTicks(startTime, endTime, snapDivisor);
 ```
@@ -5853,11 +6289,11 @@ auto result = generator.timing_ticks(start_time, end_time, snap_divisor);
 
 **Parameters** (the fields of `TimingTickSpanOptions`)
 
-| Name                                                                                           | Type      | Required | Description                                                         |
-| ---------------------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------------------------------------- |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)             | `number`  | yes      | The range end time in milliseconds.                                 |
-| `snapDivisor` (TypeScript, Java, Python) · `SnapDivisor` (C#, Go) · `snap_divisor` (Rust, C++) | `integer` | yes      | The subdivision count per beat (for example `4` for quarter beats). |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++)       | `number`  | yes      | The range start time in milliseconds.                               |
+| Name                                                                                                        | Type      | Required | Description                                                         |
+| ----------------------------------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------------------------------------- |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)             | `number`  | yes      | The range end time in milliseconds.                                 |
+| `snapDivisor` (TypeScript, WebAssembly, Java, Python) · `SnapDivisor` (C#, Go) · `snap_divisor` (Rust, C++) | `integer` | yes      | The subdivision count per beat (for example `4` for quarter beats). |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++)       | `number`  | yes      | The range start time in milliseconds.                               |
 
 **Returns** [TimingTicksResult](/reference/sdk/models/t#TimingTicksResult): The timing ticks in the requested range
 
@@ -5869,6 +6305,10 @@ Return the runtime's single world, or null when no world has been created yet.
 
 ```ts [TypeScript]
 const result = await generator.world();
+```
+
+```ts [WebAssembly]
+const result = generator.world();
 ```
 
 ```csharp [C#]

@@ -25,6 +25,10 @@ Diagnose a beatmap model for timing, structure and metadata issues.
 const result = await Diagnostics.diagnoseBeatmap(beatmap);
 ```
 
+```ts [WebAssembly]
+const result = Diagnostics.diagnoseBeatmap(options);
+```
+
 ```csharp [C#]
 var result = Diagnostics.DiagnoseBeatmap(beatmap);
 ```
@@ -53,9 +57,9 @@ auto result = Diagnostics::diagnose_beatmap(beatmap);
 
 **Parameters** (the fields of `DiagnoseBeatmapOptions`)
 
-| Name                                                                 | Type                                       | Required | Description        |
-| -------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
+| Name                                                                              | Type                                       | Required | Description        |
+| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
 
 **Returns** [DiagnosticReport](/reference/sdk/models/d#DiagnosticReport): Diagnostics for the beatmap model
 
@@ -67,6 +71,10 @@ Diagnose .osb storyboard text for parse and authoring issues.
 
 ```ts [TypeScript]
 const result = await Diagnostics.diagnoseOsb(text);
+```
+
+```ts [WebAssembly]
+const result = Diagnostics.diagnoseOsb(options);
 ```
 
 ```csharp [C#]
@@ -97,9 +105,9 @@ auto result = Diagnostics::diagnose_osb(text);
 
 **Parameters** (the fields of `TextRequestOptions`)
 
-| Name                                                           | Type     | Required | Description       |
-| -------------------------------------------------------------- | -------- | -------- | ----------------- |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
+| Name                                                                        | Type     | Required | Description       |
+| --------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
 
 **Returns** [DiagnosticReport](/reference/sdk/models/d#DiagnosticReport): Diagnostics for an `.osb` storyboard
 
@@ -111,6 +119,10 @@ Diagnose .osu beatmap text for timing and structure issues.
 
 ```ts [TypeScript]
 const result = await Diagnostics.diagnoseOsu(text);
+```
+
+```ts [WebAssembly]
+const result = Diagnostics.diagnoseOsu(options);
 ```
 
 ```csharp [C#]
@@ -141,9 +153,9 @@ auto result = Diagnostics::diagnose_osu(text);
 
 **Parameters** (the fields of `TextRequestOptions`)
 
-| Name                                                           | Type     | Required | Description       |
-| -------------------------------------------------------------- | -------- | -------- | ----------------- |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
+| Name                                                                        | Type     | Required | Description       |
+| --------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
 
 **Returns** [DiagnosticReport](/reference/sdk/models/d#DiagnosticReport): Diagnostics for an `.osu` beatmap
 
@@ -155,6 +167,10 @@ Diagnose a storyboard model for command, timing and overlap issues.
 
 ```ts [TypeScript]
 const result = await Diagnostics.diagnoseStoryboard(storyboard);
+```
+
+```ts [WebAssembly]
+const result = Diagnostics.diagnoseStoryboard(options);
 ```
 
 ```csharp [C#]
@@ -185,9 +201,9 @@ auto result = Diagnostics::diagnose_storyboard(storyboard);
 
 **Parameters** (the fields of `DiagnoseStoryboardOptions`)
 
-| Name                                                                       | Type                                             | Required | Description           |
-| -------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------- |
-| `storyboard` (TypeScript, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard) | yes      | The storyboard model. |
+| Name                                                                                    | Type                                             | Required | Description           |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | --------------------- |
+| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard) | yes      | The storyboard model. |
 
 **Returns** [DiagnosticReport](/reference/sdk/models/d#DiagnosticReport): Diagnostics for the storyboard model
 
@@ -200,6 +216,10 @@ Sample a storyboard model's frames for load: active sprites and commands, comman
 ```ts [TypeScript]
 const result = await Diagnostics.frameStats(storyboard);
 const result = await Diagnostics.frameStats(storyboard, options);
+```
+
+```ts [WebAssembly]
+const result = Diagnostics.frameStats(options);
 ```
 
 ```csharp [C#]
@@ -234,9 +254,9 @@ auto result = Diagnostics::frame_stats(storyboard, options);
 
 **Parameters** (the fields of `FrameStatsRequestOptions`)
 
-| Name                                                                       | Type                                                                     | Required | Description                                                              |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go)       | [FrameStatsOptions](/reference/sdk/models/f#FrameStatsOptions) \| `null` |          | How the frames are sampled (every 100ms over the storyboard by default). |
-| `storyboard` (TypeScript, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard)                         | yes      | The storyboard model.                                                    |
+| Name                                                                                    | Type                                                                     | Required | Description                                                              |
+| --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------ |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go)       | [FrameStatsOptions](/reference/sdk/models/f#FrameStatsOptions) \| `null` |          | How the frames are sampled (every 100ms over the storyboard by default). |
+| `storyboard` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Storyboard` (C#, Go) | [Storyboard](/reference/sdk/models/s#Storyboard)                         | yes      | The storyboard model.                                                    |
 
 **Returns** [FrameStatsResult](/reference/sdk/models/f#FrameStatsResult): The worst frames and the frame-load findings

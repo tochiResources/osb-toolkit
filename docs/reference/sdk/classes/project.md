@@ -30,6 +30,10 @@ List a project archive's entries without extracting them.
 const result = await Project.list(bytes);
 ```
 
+```ts [WebAssembly]
+const result = Project.list(options);
+```
+
 ```csharp [C#]
 var result = Project.List(bytes);
 ```
@@ -58,9 +62,9 @@ auto result = Project::list(bytes);
 
 **Parameters** (the fields of `ProjectBytesOptions`)
 
-| Name                                                             | Type        | Required | Description        |
-| ---------------------------------------------------------------- | ----------- | -------- | ------------------ |
-| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go) | `integer`[] | yes      | The archive bytes. |
+| Name                                                                          | Type        | Required | Description        |
+| ----------------------------------------------------------------------------- | ----------- | -------- | ------------------ |
+| `bytes` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bytes` (C#, Go) | `integer`[] | yes      | The archive bytes. |
 
 **Returns** [ProjectArchiveListing](/reference/sdk/models/p#ProjectArchiveListing): The entries
 
@@ -73,6 +77,10 @@ Open a project folder: its manifest, asset files and whether its database exists
 ```ts [TypeScript]
 const result = await Project.open(root);
 const result = await Project.open(root, options);
+```
+
+```ts [WebAssembly]
+const result = Project.open(options);
 ```
 
 ```csharp [C#]
@@ -107,10 +115,10 @@ auto result = Project::open(root, options);
 
 **Parameters** (the fields of `ProjectFolderOptions`)
 
-| Name                                                                                              | Type               | Required | Description                                      |
-| ------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------ |
-| `manifestFile` (TypeScript, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null` |          | The manifest file name (`osbp.yaml` by default). |
-| `root` (TypeScript, Java, Python, Rust, C++) · `Root` (C#, Go)                                    | `string`           | yes      | The project root.                                |
+| Name                                                                                                           | Type               | Required | Description                                      |
+| -------------------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------ |
+| `manifestFile` (TypeScript, WebAssembly, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null` |          | The manifest file name (`osbp.yaml` by default). |
+| `root` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Root` (C#, Go)                                    | `string`           | yes      | The project root.                                |
 
 **Returns** [ProjectInfo](/reference/sdk/models/p#ProjectInfo): The project
 
@@ -123,6 +131,10 @@ Pack files into a gzipped project archive.
 ```ts [TypeScript]
 const result = await Project.pack(entries);
 const result = await Project.pack(entries, options);
+```
+
+```ts [WebAssembly]
+const result = Project.pack(options);
 ```
 
 ```csharp [C#]
@@ -157,10 +169,10 @@ auto result = Project::pack(entries, options);
 
 **Parameters** (the fields of `ProjectPackOptions`)
 
-| Name                                                                 | Type                                                   | Required | Description                      |
-| -------------------------------------------------------------------- | ------------------------------------------------------ | -------- | -------------------------------- |
-| `entries` (TypeScript, Java, Python, Rust, C++) · `Entries` (C#, Go) | [ArchiveEntry](/reference/sdk/models/a#ArchiveEntry)[] | yes      | The files to archive.            |
-| `level` (TypeScript, Java, Python, Rust, C++) · `Level` (C#, Go)     | `integer` \| `null`                                    |          | The gzip level (0-9, default 6). |
+| Name                                                                              | Type                                                   | Required | Description                      |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | -------------------------------- |
+| `entries` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Entries` (C#, Go) | [ArchiveEntry](/reference/sdk/models/a#ArchiveEntry)[] | yes      | The files to archive.            |
+| `level` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Level` (C#, Go)     | `integer` \| `null`                                    |          | The gzip level (0-9, default 6). |
 
 **Returns** [ProjectArchive](/reference/sdk/models/p#ProjectArchive): The archive
 
@@ -173,6 +185,10 @@ Pack a project folder (manifest, database and assets, plus extra files) into an 
 ```ts [TypeScript]
 const result = await Project.packFolder(root);
 const result = await Project.packFolder(root, options);
+```
+
+```ts [WebAssembly]
+const result = Project.packFolder(options);
 ```
 
 ```csharp [C#]
@@ -207,13 +223,13 @@ auto result = Project::pack_folder(root, options);
 
 **Parameters** (the fields of `ProjectPackFolderOptions`)
 
-| Name                                                                                              | Type                                                   | Required | Description                                                                                 |
-| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------- |
-| `extraEntries` (TypeScript, Java, Python) · `ExtraEntries` (C#, Go) · `extra_entries` (Rust, C++) | [ArchiveEntry](/reference/sdk/models/a#ArchiveEntry)[] |          | Extra files (e.g. the After Effects project), replacing collected files with the same path. |
-| `level` (TypeScript, Java, Python, Rust, C++) · `Level` (C#, Go)                                  | `integer` \| `null`                                    |          | The gzip level (0-9, default 6).                                                            |
-| `manifestFile` (TypeScript, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null`                                     |          | The manifest file name (`osbp.yaml` by default).                                            |
-| `output` (TypeScript, Java, Python, Rust, C++) · `Output` (C#, Go)                                | `string` \| `null`                                     |          | Write the archive to this file instead of returning its bytes.                              |
-| `root` (TypeScript, Java, Python, Rust, C++) · `Root` (C#, Go)                                    | `string`                                               | yes      | The project root.                                                                           |
+| Name                                                                                                           | Type                                                   | Required | Description                                                                                 |
+| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------- |
+| `extraEntries` (TypeScript, WebAssembly, Java, Python) · `ExtraEntries` (C#, Go) · `extra_entries` (Rust, C++) | [ArchiveEntry](/reference/sdk/models/a#ArchiveEntry)[] |          | Extra files (e.g. the After Effects project), replacing collected files with the same path. |
+| `level` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Level` (C#, Go)                                  | `integer` \| `null`                                    |          | The gzip level (0-9, default 6).                                                            |
+| `manifestFile` (TypeScript, WebAssembly, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null`                                     |          | The manifest file name (`osbp.yaml` by default).                                            |
+| `output` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Output` (C#, Go)                                | `string` \| `null`                                     |          | Write the archive to this file instead of returning its bytes.                              |
+| `root` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Root` (C#, Go)                                    | `string`                                               | yes      | The project root.                                                                           |
 
 **Returns** [ProjectArchive](/reference/sdk/models/p#ProjectArchive): The archive
 
@@ -225,6 +241,10 @@ Parse project manifest YAML; unknown fields are kept verbatim.
 
 ```ts [TypeScript]
 const result = await Project.parseManifest(text);
+```
+
+```ts [WebAssembly]
+const result = Project.parseManifest(options);
 ```
 
 ```csharp [C#]
@@ -255,9 +275,9 @@ auto result = Project::parse_manifest(text);
 
 **Parameters** (the fields of `TextRequestOptions`)
 
-| Name                                                           | Type     | Required | Description       |
-| -------------------------------------------------------------- | -------- | -------- | ----------------- |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
+| Name                                                                        | Type     | Required | Description       |
+| --------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go) | `string` | yes      | The text payload. |
 
 **Returns** [ProjectManifest](/reference/sdk/models/p#ProjectManifest): The manifest
 
@@ -269,6 +289,10 @@ Set (or with `null` remove) an adapter's data in a manifest's `extensions`.
 
 ```ts [TypeScript]
 const result = await Project.setExtension(manifest, adapterId, value);
+```
+
+```ts [WebAssembly]
+const result = Project.setExtension(options);
 ```
 
 ```csharp [C#]
@@ -299,11 +323,11 @@ auto result = Project::set_extension(manifest, adapter_id, value);
 
 **Parameters** (the fields of `ProjectSetExtensionOptions`)
 
-| Name                                                                                     | Type                                                       | Required | Description                             |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | --------------------------------------- |
-| `adapterId` (TypeScript, Java, Python) · `AdapterId` (C#, Go) · `adapter_id` (Rust, C++) | `string`                                                   | yes      | The adapter id.                         |
-| `manifest` (TypeScript, Java, Python, Rust, C++) · `Manifest` (C#, Go)                   | [ProjectManifest](/reference/sdk/models/p#ProjectManifest) | yes      | The manifest.                           |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go)                         | `object`                                                   | yes      | The adapter's data (`null` removes it). |
+| Name                                                                                                  | Type                                                       | Required | Description                             |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | --------------------------------------- |
+| `adapterId` (TypeScript, WebAssembly, Java, Python) · `AdapterId` (C#, Go) · `adapter_id` (Rust, C++) | `string`                                                   | yes      | The adapter id.                         |
+| `manifest` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Manifest` (C#, Go)                   | [ProjectManifest](/reference/sdk/models/p#ProjectManifest) | yes      | The manifest.                           |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)                         | `object`                                                   | yes      | The adapter's data (`null` removes it). |
 
 **Returns** [ProjectManifest](/reference/sdk/models/p#ProjectManifest): The manifest
 
@@ -316,6 +340,10 @@ Read the live-extraction rows (compositions, layers, keyframes) of a project fol
 ```ts [TypeScript]
 const result = await Project.snapshotAe(root);
 const result = await Project.snapshotAe(root, options);
+```
+
+```ts [WebAssembly]
+const result = Project.snapshotAe(options);
 ```
 
 ```csharp [C#]
@@ -350,10 +378,10 @@ auto result = Project::snapshot_ae(root, options);
 
 **Parameters** (the fields of `ProjectFolderOptions`)
 
-| Name                                                                                              | Type               | Required | Description                                      |
-| ------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------ |
-| `manifestFile` (TypeScript, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null` |          | The manifest file name (`osbp.yaml` by default). |
-| `root` (TypeScript, Java, Python, Rust, C++) · `Root` (C#, Go)                                    | `string`           | yes      | The project root.                                |
+| Name                                                                                                           | Type               | Required | Description                                      |
+| -------------------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------ |
+| `manifestFile` (TypeScript, WebAssembly, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null` |          | The manifest file name (`osbp.yaml` by default). |
+| `root` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Root` (C#, Go)                                    | `string`           | yes      | The project root.                                |
 
 **Returns** [AeLiveSnapshot](/reference/sdk/models/a#AeLiveSnapshot): The rows
 
@@ -365,6 +393,10 @@ Unpack a project archive's files (unsafe paths are rejected).
 
 ```ts [TypeScript]
 const result = await Project.unpack(bytes);
+```
+
+```ts [WebAssembly]
+const result = Project.unpack(options);
 ```
 
 ```csharp [C#]
@@ -395,9 +427,9 @@ auto result = Project::unpack(bytes);
 
 **Parameters** (the fields of `ProjectBytesOptions`)
 
-| Name                                                             | Type        | Required | Description        |
-| ---------------------------------------------------------------- | ----------- | -------- | ------------------ |
-| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go) | `integer`[] | yes      | The archive bytes. |
+| Name                                                                          | Type        | Required | Description        |
+| ----------------------------------------------------------------------------- | ----------- | -------- | ------------------ |
+| `bytes` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bytes` (C#, Go) | `integer`[] | yes      | The archive bytes. |
 
 **Returns** [ProjectArchiveEntries](/reference/sdk/models/p#ProjectArchiveEntries): The files
 
@@ -410,6 +442,10 @@ Extract a project archive (bytes or file) into a folder and return its manifest.
 ```ts [TypeScript]
 const result = await Project.unpackFolder(target);
 const result = await Project.unpackFolder(target, options);
+```
+
+```ts [WebAssembly]
+const result = Project.unpackFolder(options);
 ```
 
 ```csharp [C#]
@@ -444,12 +480,12 @@ auto result = Project::unpack_folder(target, options);
 
 **Parameters** (the fields of `ProjectUnpackFolderOptions`)
 
-| Name                                                                                              | Type               | Required | Description                                      |
-| ------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------ |
-| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go)                                  | `integer`[]        |          | The archive bytes (used when `path` is absent).  |
-| `manifestFile` (TypeScript, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null` |          | The manifest file name (`osbp.yaml` by default). |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                    | `string` \| `null` |          | The archive file.                                |
-| `target` (TypeScript, Java, Python, Rust, C++) · `Target` (C#, Go)                                | `string`           | yes      | The folder to extract into.                      |
+| Name                                                                                                           | Type               | Required | Description                                      |
+| -------------------------------------------------------------------------------------------------------------- | ------------------ | -------- | ------------------------------------------------ |
+| `bytes` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bytes` (C#, Go)                                  | `integer`[]        |          | The archive bytes (used when `path` is absent).  |
+| `manifestFile` (TypeScript, WebAssembly, Java, Python) · `ManifestFile` (C#, Go) · `manifest_file` (Rust, C++) | `string` \| `null` |          | The manifest file name (`osbp.yaml` by default). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                    | `string` \| `null` |          | The archive file.                                |
+| `target` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Target` (C#, Go)                                | `string`           | yes      | The folder to extract into.                      |
 
 **Returns** [ProjectManifest](/reference/sdk/models/p#ProjectManifest): The manifest
 
@@ -461,6 +497,10 @@ Write a project manifest as YAML.
 
 ```ts [TypeScript]
 const result = await Project.writeManifest(manifest);
+```
+
+```ts [WebAssembly]
+const result = Project.writeManifest(options);
 ```
 
 ```csharp [C#]
@@ -491,8 +531,8 @@ auto result = Project::write_manifest(manifest);
 
 **Parameters** (the fields of `ProjectManifestOptions`)
 
-| Name                                                                   | Type                                                       | Required | Description   |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------- |
-| `manifest` (TypeScript, Java, Python, Rust, C++) · `Manifest` (C#, Go) | [ProjectManifest](/reference/sdk/models/p#ProjectManifest) | yes      | The manifest. |
+| Name                                                                                | Type                                                       | Required | Description   |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------- |
+| `manifest` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Manifest` (C#, Go) | [ProjectManifest](/reference/sdk/models/p#ProjectManifest) | yes      | The manifest. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The YAML

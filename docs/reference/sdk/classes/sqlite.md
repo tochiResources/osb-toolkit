@@ -36,6 +36,10 @@ Save (see `Sqlite.save`) and close a database; a mounted database is unmounted f
 const result = await Sqlite.close(handle);
 ```
 
+```ts [WebAssembly]
+const result = Sqlite.close(options);
+```
+
 ```csharp [C#]
 var result = Sqlite.Close(handle);
 ```
@@ -64,9 +68,9 @@ auto result = Sqlite::close(handle);
 
 **Parameters** (the fields of `SqliteHandleOptions`)
 
-| Name                                                               | Type      | Required | Description                             |
-| ------------------------------------------------------------------ | --------- | -------- | --------------------------------------- |
-| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
+| Name                                                                            | Type      | Required | Description                             |
+| ------------------------------------------------------------------------------- | --------- | -------- | --------------------------------------- |
+| `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The database was closed
 
@@ -78,6 +82,10 @@ Return the settings the `Sqlite` operations use when a request leaves them out: 
 
 ```ts [TypeScript]
 const result = await Sqlite.defaults();
+```
+
+```ts [WebAssembly]
+const result = Sqlite.defaults();
 ```
 
 ```csharp [C#]
@@ -119,6 +127,10 @@ const result = await Sqlite.execute(handle, sql);
 const result = await Sqlite.execute(handle, sql, options);
 ```
 
+```ts [WebAssembly]
+const result = Sqlite.execute(options);
+```
+
 ```csharp [C#]
 var result = Sqlite.Execute(handle, sql);
 var result = Sqlite.Execute(handle, sql, options);
@@ -151,11 +163,11 @@ auto result = Sqlite::execute(handle, sql, options);
 
 **Parameters** (the fields of `SqliteStatementOptions`)
 
-| Name                                                               | Type      | Required | Description                                                                                                                                                                                                                                                                                  |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`.                                                                                                                                                                                                                                                      |
-| `params` (TypeScript, Java, Python, Rust, C++) · `Params` (C#, Go) | `object`  |          | The parameters: an array for `?` placeholders, or an object for named ones (`:name`, `@name` or `$name`, with or without the prefix). Values are `null`, booleans (stored as `0`/`1`), numbers, strings, or blobs as `{"$blob": [bytes]}`; other arrays and objects are stored as JSON text. |
-| `sql` (TypeScript, Java, Python, Rust, C++) · `Sql` (C#, Go)       | `string`  | yes      | The SQL statement.                                                                                                                                                                                                                                                                           |
+| Name                                                                            | Type      | Required | Description                                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`.                                                                                                                                                                                                                                                      |
+| `params` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Params` (C#, Go) | `object`  |          | The parameters: an array for `?` placeholders, or an object for named ones (`:name`, `@name` or `$name`, with or without the prefix). Values are `null`, booleans (stored as `0`/`1`), numbers, strings, or blobs as `{"$blob": [bytes]}`; other arrays and objects are stored as JSON text. |
+| `sql` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sql` (C#, Go)       | `string`  | yes      | The SQL statement.                                                                                                                                                                                                                                                                           |
 
 **Returns** [SqliteExecuteResult](/reference/sdk/models/s#SqliteExecuteResult): What the statement changed
 
@@ -167,6 +179,10 @@ Run several `;`-separated SQL statements without parameters (schema setup, migra
 
 ```ts [TypeScript]
 const result = await Sqlite.executeBatch(handle, sql);
+```
+
+```ts [WebAssembly]
+const result = Sqlite.executeBatch(options);
 ```
 
 ```csharp [C#]
@@ -197,10 +213,10 @@ auto result = Sqlite::execute_batch(handle, sql);
 
 **Parameters** (the fields of `SqliteBatchOptions`)
 
-| Name                                                               | Type      | Required | Description                             |
-| ------------------------------------------------------------------ | --------- | -------- | --------------------------------------- |
-| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
-| `sql` (TypeScript, Java, Python, Rust, C++) · `Sql` (C#, Go)       | `string`  | yes      | The SQL statements.                     |
+| Name                                                                            | Type      | Required | Description                             |
+| ------------------------------------------------------------------------------- | --------- | -------- | --------------------------------------- |
+| `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
+| `sql` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sql` (C#, Go)       | `string`  | yes      | The SQL statements.                     |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The statements ran
 
@@ -213,6 +229,10 @@ Migrate a database's schema: run, in version order and in one transaction, every
 ```ts [TypeScript]
 const result = await Sqlite.migrate(handle, migrations);
 const result = await Sqlite.migrate(handle, migrations, options);
+```
+
+```ts [WebAssembly]
+const result = Sqlite.migrate(options);
 ```
 
 ```csharp [C#]
@@ -247,11 +267,11 @@ auto result = Sqlite::migrate(handle, migrations, options);
 
 **Parameters** (the fields of `SqliteMigrateOptions`)
 
-| Name                                                                                                 | Type                                                         | Required | Description                                                                                                 |
-| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------- |
-| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go)                                   | `integer`                                                    | yes      | The database handle from `Sqlite.open`.                                                                     |
-| `migrations` (TypeScript, Java, Python, Rust, C++) · `Migrations` (C#, Go)                           | [SqliteMigration](/reference/sdk/models/s#SqliteMigration)[] | yes      | The migrations, in any order; those above the database's version and up to the target run in version order. |
-| `targetVersion` (TypeScript, Java, Python) · `TargetVersion` (C#, Go) · `target_version` (Rust, C++) | `integer` \| `null`                                          |          | The version to end at (default: the highest migration version).                                             |
+| Name                                                                                                              | Type                                                         | Required | Description                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ----------------------------------------------------------------------------------------------------------- |
+| `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go)                                   | `integer`                                                    | yes      | The database handle from `Sqlite.open`.                                                                     |
+| `migrations` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Migrations` (C#, Go)                           | [SqliteMigration](/reference/sdk/models/s#SqliteMigration)[] | yes      | The migrations, in any order; those above the database's version and up to the target run in version order. |
+| `targetVersion` (TypeScript, WebAssembly, Java, Python) · `TargetVersion` (C#, Go) · `target_version` (Rust, C++) | `integer` \| `null`                                          |          | The version to end at (default: the highest migration version).                                             |
 
 **Returns** [SqliteMigrateResult](/reference/sdk/models/s#SqliteMigrateResult): What the run did
 
@@ -264,6 +284,10 @@ Make a database the file system of every `IO` operation (and the project tools) 
 ```ts [TypeScript]
 const result = await Sqlite.mount(handle);
 const result = await Sqlite.mount(handle, options);
+```
+
+```ts [WebAssembly]
+const result = Sqlite.mount(options);
 ```
 
 ```csharp [C#]
@@ -298,11 +322,11 @@ auto result = Sqlite::mount(handle, options);
 
 **Parameters** (the fields of `SqliteMountOptions`)
 
-| Name                                                                 | Type                                                                     | Required | Description                                                                                                                                                                                        |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `columns` (TypeScript, Java, Python, Rust, C++) · `Columns` (C#, Go) | [SqliteFileColumns](/reference/sdk/models/s#SqliteFileColumns) \| `null` |          | The column names (each defaults to the configured default column).                                                                                                                                 |
-| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go)   | `integer`                                                                | yes      | The database handle from `Sqlite.open`.                                                                                                                                                            |
-| `table` (TypeScript, Java, Python, Rust, C++) · `Table` (C#, Go)     | `string` \| `null`                                                       |          | The table that holds the files (default: the configured default table, `osbtk_files` unless changed; created when missing). ASCII letters, digits and `_`, not starting with a digit or `sqlite_`. |
+| Name                                                                              | Type                                                                     | Required | Description                                                                                                                                                                                        |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `columns` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Columns` (C#, Go) | [SqliteFileColumns](/reference/sdk/models/s#SqliteFileColumns) \| `null` |          | The column names (each defaults to the configured default column).                                                                                                                                 |
+| `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go)   | `integer`                                                                | yes      | The database handle from `Sqlite.open`.                                                                                                                                                            |
+| `table` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Table` (C#, Go)     | `string` \| `null`                                                       |          | The table that holds the files (default: the configured default table, `osbtk_files` unless changed; created when missing). ASCII letters, digits and `_`, not starting with a digit or `sqlite_`. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The database was mounted
 
@@ -316,6 +340,10 @@ Open a SQLite database by path (`:memory:` for one that lives only in memory; wi
 const result = await Sqlite.open();
 const result = await Sqlite.open(create);
 const result = await Sqlite.open(create, options);
+```
+
+```ts [WebAssembly]
+const result = Sqlite.open(options);
 ```
 
 ```csharp [C#]
@@ -354,11 +382,11 @@ auto result = Sqlite::open(create, options);
 
 **Parameters** (the fields of `SqliteOpenOptions`)
 
-| Name                                                                   | Type                | Required | Description                                                                                                                                                                 |
-| ---------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `create` (TypeScript, Java, Python, Rust, C++) · `Create` (C#, Go)     | `boolean` \| `null` |          | Create the file when it is missing (default `true`; ignored when read-only).                                                                                                |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)         | `string` \| `null`  |          | The database file path, or `:memory:` for a database that lives only in memory (default: the configured default path, `osbtk.db` unless changed with `Sqlite.setDefaults`). |
-| `readonly` (TypeScript, Java, Python, Rust, C++) · `Readonly` (C#, Go) | `boolean` \| `null` |          | Open the database read-only (default `false`).                                                                                                                              |
+| Name                                                                                | Type                | Required | Description                                                                                                                                                                 |
+| ----------------------------------------------------------------------------------- | ------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `create` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Create` (C#, Go)     | `boolean` \| `null` |          | Create the file when it is missing (default `true`; ignored when read-only).                                                                                                |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)         | `string` \| `null`  |          | The database file path, or `:memory:` for a database that lives only in memory (default: the configured default path, `osbtk.db` unless changed with `Sqlite.setDefaults`). |
+| `readonly` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Readonly` (C#, Go) | `boolean` \| `null` |          | Open the database read-only (default `false`).                                                                                                                              |
 
 **Returns** [SqliteHandleResult](/reference/sdk/models/s#SqliteHandleResult): The database handle
 
@@ -371,6 +399,10 @@ Run one query with optional parameters and return its column names and every row
 ```ts [TypeScript]
 const result = await Sqlite.query(handle, sql);
 const result = await Sqlite.query(handle, sql, options);
+```
+
+```ts [WebAssembly]
+const result = Sqlite.query(options);
 ```
 
 ```csharp [C#]
@@ -405,11 +437,11 @@ auto result = Sqlite::query(handle, sql, options);
 
 **Parameters** (the fields of `SqliteStatementOptions`)
 
-| Name                                                               | Type      | Required | Description                                                                                                                                                                                                                                                                                  |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`.                                                                                                                                                                                                                                                      |
-| `params` (TypeScript, Java, Python, Rust, C++) · `Params` (C#, Go) | `object`  |          | The parameters: an array for `?` placeholders, or an object for named ones (`:name`, `@name` or `$name`, with or without the prefix). Values are `null`, booleans (stored as `0`/`1`), numbers, strings, or blobs as `{"$blob": [bytes]}`; other arrays and objects are stored as JSON text. |
-| `sql` (TypeScript, Java, Python, Rust, C++) · `Sql` (C#, Go)       | `string`  | yes      | The SQL statement.                                                                                                                                                                                                                                                                           |
+| Name                                                                            | Type      | Required | Description                                                                                                                                                                                                                                                                                  |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`.                                                                                                                                                                                                                                                      |
+| `params` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Params` (C#, Go) | `object`  |          | The parameters: an array for `?` placeholders, or an object for named ones (`:name`, `@name` or `$name`, with or without the prefix). Values are `null`, booleans (stored as `0`/`1`), numbers, strings, or blobs as `{"$blob": [bytes]}`; other arrays and objects are stored as JSON text. |
+| `sql` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sql` (C#, Go)       | `string`  | yes      | The SQL statement.                                                                                                                                                                                                                                                                           |
 
 **Returns** [SqliteQueryResult](/reference/sdk/models/s#SqliteQueryResult): The column names and rows
 
@@ -421,6 +453,10 @@ Restore the built-in defaults (`osbtk.db`, the `osbtk_files` table with `path`, 
 
 ```ts [TypeScript]
 const result = await Sqlite.resetDefaults();
+```
+
+```ts [WebAssembly]
+const result = Sqlite.resetDefaults();
 ```
 
 ```csharp [C#]
@@ -461,6 +497,10 @@ Write an in-memory copy of a database file back to its path through the IO layer
 const result = await Sqlite.save(handle);
 ```
 
+```ts [WebAssembly]
+const result = Sqlite.save(options);
+```
+
 ```csharp [C#]
 var result = Sqlite.Save(handle);
 ```
@@ -489,9 +529,9 @@ auto result = Sqlite::save(handle);
 
 **Parameters** (the fields of `SqliteHandleOptions`)
 
-| Name                                                               | Type      | Required | Description                             |
-| ------------------------------------------------------------------ | --------- | -------- | --------------------------------------- |
-| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
+| Name                                                                            | Type      | Required | Description                             |
+| ------------------------------------------------------------------------------- | --------- | -------- | --------------------------------------- |
+| `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the database was written
 
@@ -503,6 +543,10 @@ Return the serialized bytes of a database (the content of a `.db` file).
 
 ```ts [TypeScript]
 const result = await Sqlite.serialize(handle);
+```
+
+```ts [WebAssembly]
+const result = Sqlite.serialize(options);
 ```
 
 ```csharp [C#]
@@ -533,9 +577,9 @@ auto result = Sqlite::serialize(handle);
 
 **Parameters** (the fields of `SqliteHandleOptions`)
 
-| Name                                                               | Type      | Required | Description                             |
-| ------------------------------------------------------------------ | --------- | -------- | --------------------------------------- |
-| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
+| Name                                                                            | Type      | Required | Description                             |
+| ------------------------------------------------------------------------------- | --------- | -------- | --------------------------------------- |
+| `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
 
 **Returns** [IoReadResult](/reference/sdk/models/i#IoReadResult): The database file bytes
 
@@ -549,6 +593,10 @@ Change the defaults for the whole process; only the given fields change. Names a
 const result = await Sqlite.setDefaults();
 const result = await Sqlite.setDefaults(columns);
 const result = await Sqlite.setDefaults(columns, options);
+```
+
+```ts [WebAssembly]
+const result = Sqlite.setDefaults(options);
 ```
 
 ```csharp [C#]
@@ -587,12 +635,12 @@ auto result = Sqlite::set_defaults(columns, options);
 
 **Parameters** (the fields of `SqliteSetDefaultsOptions`)
 
-| Name                                                                                           | Type                                                                     | Required | Description                                                                        |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------- |
-| `columns` (TypeScript, Java, Python, Rust, C++) · `Columns` (C#, Go)                           | [SqliteFileColumns](/reference/sdk/models/s#SqliteFileColumns) \| `null` |          | The file table's column names; only the given ones change.                         |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string` \| `null`                                                       |          | The database `Sqlite.open` uses when given no path.                                |
-| `table` (TypeScript, Java, Python, Rust, C++) · `Table` (C#, Go)                               | `string` \| `null`                                                       |          | The file table `Sqlite.mount` uses.                                                |
-| `userVersion` (TypeScript, Java, Python) · `UserVersion` (C#, Go) · `user_version` (Rust, C++) | `integer` \| `null`                                                      |          | The schema version stamped on databases `Sqlite.open` creates; `0` stamps nothing. |
+| Name                                                                                                        | Type                                                                     | Required | Description                                                                        |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------- |
+| `columns` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Columns` (C#, Go)                           | [SqliteFileColumns](/reference/sdk/models/s#SqliteFileColumns) \| `null` |          | The file table's column names; only the given ones change.                         |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string` \| `null`                                                       |          | The database `Sqlite.open` uses when given no path.                                |
+| `table` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Table` (C#, Go)                               | `string` \| `null`                                                       |          | The file table `Sqlite.mount` uses.                                                |
+| `userVersion` (TypeScript, WebAssembly, Java, Python) · `UserVersion` (C#, Go) · `user_version` (Rust, C++) | `integer` \| `null`                                                      |          | The schema version stamped on databases `Sqlite.open` creates; `0` stamps nothing. |
 
 **Returns** [SqliteDefaults](/reference/sdk/models/s#SqliteDefaults): The defaults after the change
 
@@ -604,6 +652,10 @@ Set a database's schema version (`PRAGMA user_version`).
 
 ```ts [TypeScript]
 const result = await Sqlite.setUserVersion(handle, version);
+```
+
+```ts [WebAssembly]
+const result = Sqlite.setUserVersion(options);
 ```
 
 ```csharp [C#]
@@ -634,10 +686,10 @@ auto result = Sqlite::set_user_version(handle, version);
 
 **Parameters** (the fields of `SqliteUserVersionOptions`)
 
-| Name                                                                 | Type      | Required | Description                                 |
-| -------------------------------------------------------------------- | --------- | -------- | ------------------------------------------- |
-| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go)   | `integer` | yes      | The database handle from `Sqlite.open`.     |
-| `version` (TypeScript, Java, Python, Rust, C++) · `Version` (C#, Go) | `integer` | yes      | The schema version (`PRAGMA user_version`). |
+| Name                                                                              | Type      | Required | Description                                 |
+| --------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------------- |
+| `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go)   | `integer` | yes      | The database handle from `Sqlite.open`.     |
+| `version` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Version` (C#, Go) | `integer` | yes      | The schema version (`PRAGMA user_version`). |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The schema version was set
 
@@ -649,6 +701,10 @@ Return the `IO` operations to the file system below the mounted database.
 
 ```ts [TypeScript]
 const result = await Sqlite.unmount();
+```
+
+```ts [WebAssembly]
+const result = Sqlite.unmount();
 ```
 
 ```csharp [C#]
@@ -689,6 +745,10 @@ Return a database's schema version (`PRAGMA user_version`), for migrations.
 const result = await Sqlite.userVersion(handle);
 ```
 
+```ts [WebAssembly]
+const result = Sqlite.userVersion(options);
+```
+
 ```csharp [C#]
 var result = Sqlite.UserVersion(handle);
 ```
@@ -717,9 +777,9 @@ auto result = Sqlite::user_version(handle);
 
 **Parameters** (the fields of `SqliteHandleOptions`)
 
-| Name                                                               | Type      | Required | Description                             |
-| ------------------------------------------------------------------ | --------- | -------- | --------------------------------------- |
-| `handle` (TypeScript, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
+| Name                                                                            | Type      | Required | Description                             |
+| ------------------------------------------------------------------------------- | --------- | -------- | --------------------------------------- |
+| `handle` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Handle` (C#, Go) | `integer` | yes      | The database handle from `Sqlite.open`. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The schema version
 
@@ -731,6 +791,10 @@ Return the bundled SQLite library version.
 
 ```ts [TypeScript]
 const result = await Sqlite.version();
+```
+
+```ts [WebAssembly]
+const result = Sqlite.version();
 ```
 
 ```csharp [C#]

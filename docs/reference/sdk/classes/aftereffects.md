@@ -27,6 +27,10 @@ Clear the shared memory and disk cache used by After Effects baking and generato
 const result = await AfterEffects.clearCache();
 ```
 
+```ts [WebAssembly]
+const result = AfterEffects.clearCache();
+```
+
 ```csharp [C#]
 var result = AfterEffects.ClearCache();
 ```
@@ -67,6 +71,10 @@ const result = await AfterEffects.parseAep(bytes);
 const result = await AfterEffects.parseAep(bytes, options);
 ```
 
+```ts [WebAssembly]
+const result = AfterEffects.parseAep(options);
+```
+
 ```csharp [C#]
 var result = AfterEffects.ParseAep();
 var result = AfterEffects.ParseAep(bytes);
@@ -103,11 +111,11 @@ auto result = AfterEffects::parse_aep(bytes, options);
 
 **Parameters** (the fields of `AeParseAepOptions`)
 
-| Name                                                                 | Type                                                               | Required | Description                                              |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------------------------------- |
-| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go)     | `integer`[]                                                        |          | The `.aep` file bytes.                                   |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go) | [AeParseOptions](/reference/sdk/models/a#AeParseOptions) \| `null` |          | How keyframes are parsed (custom easing intensity, ...). |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` \| `null`                                                 |          | The `.aep` file path (used when `bytes` is empty).       |
+| Name                                                                              | Type                                                               | Required | Description                                              |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------------------------------- |
+| `bytes` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bytes` (C#, Go)     | `integer`[]                                                        |          | The `.aep` file bytes.                                   |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go) | [AeParseOptions](/reference/sdk/models/a#AeParseOptions) \| `null` |          | How keyframes are parsed (custom easing intensity, ...). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` \| `null`                                                 |          | The `.aep` file path (used when `bytes` is empty).       |
 
 **Returns** [AeProject](/reference/sdk/models/a#AeProject): The project
 
@@ -121,6 +129,10 @@ Parse an XML After Effects project (.aepx) into the same project model as `parse
 const result = await AfterEffects.parseAepx();
 const result = await AfterEffects.parseAepx(options);
 const result = await AfterEffects.parseAepx(options, moreOptions);
+```
+
+```ts [WebAssembly]
+const result = AfterEffects.parseAepx(options);
 ```
 
 ```csharp [C#]
@@ -159,11 +171,11 @@ auto result = AfterEffects::parse_aepx(options, more_options);
 
 **Parameters** (the fields of `AeParseAepxOptions`)
 
-| Name                                                                 | Type                                                               | Required | Description                                              |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------------------------------- |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go) | [AeParseOptions](/reference/sdk/models/a#AeParseOptions) \| `null` |          | How keyframes are parsed (custom easing intensity, ...). |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` \| `null`                                                 |          | The `.aepx` file path (used when `text` is absent).      |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)       | `string` \| `null`                                                 |          | The `.aepx` document text.                               |
+| Name                                                                              | Type                                                               | Required | Description                                              |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------------------------------- |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go) | [AeParseOptions](/reference/sdk/models/a#AeParseOptions) \| `null` |          | How keyframes are parsed (custom easing intensity, ...). |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)       | `string` \| `null`                                                 |          | The `.aepx` file path (used when `text` is absent).      |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)       | `string` \| `null`                                                 |          | The `.aepx` document text.                               |
 
 **Returns** [AeProject](/reference/sdk/models/a#AeProject): The project
 
@@ -177,6 +189,10 @@ Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless doc
 const result = await AfterEffects.parseDocument();
 const result = await AfterEffects.parseDocument(bytes);
 const result = await AfterEffects.parseDocument(bytes, options);
+```
+
+```ts [WebAssembly]
+const result = AfterEffects.parseDocument(options);
 ```
 
 ```csharp [C#]
@@ -215,11 +231,11 @@ auto result = AfterEffects::parse_document(bytes, options);
 
 **Parameters** (the fields of `AeDocumentParseOptions`)
 
-| Name                                                               | Type                                                                   | Required | Description                                                          |
-| ------------------------------------------------------------------ | ---------------------------------------------------------------------- | -------- | -------------------------------------------------------------------- |
-| `bytes` (TypeScript, Java, Python, Rust, C++) · `Bytes` (C#, Go)   | `integer`[]                                                            |          | The file bytes.                                                      |
-| `format` (TypeScript, Java, Python, Rust, C++) · `Format` (C#, Go) | [AeDocumentFormat](/reference/sdk/models/a#AeDocumentFormat) \| `null` |          | The format; inferred from the path extension or content when absent. |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` \| `null`                                                     |          | The file path (used when `bytes` is empty).                          |
+| Name                                                                            | Type                                                                   | Required | Description                                                          |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | -------------------------------------------------------------------- |
+| `bytes` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bytes` (C#, Go)   | `integer`[]                                                            |          | The file bytes.                                                      |
+| `format` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Format` (C#, Go) | [AeDocumentFormat](/reference/sdk/models/a#AeDocumentFormat) \| `null` |          | The format; inferred from the path extension or content when absent. |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)     | `string` \| `null`                                                     |          | The file path (used when `bytes` is empty).                          |
 
 **Returns** [AeDocument](/reference/sdk/models/a#AeDocument): The lossless document
 
@@ -232,6 +248,10 @@ Build the project model from the rows of a live After Effects extraction (the co
 ```ts [TypeScript]
 const result = await AfterEffects.parseLive(snapshot);
 const result = await AfterEffects.parseLive(snapshot, options);
+```
+
+```ts [WebAssembly]
+const result = AfterEffects.parseLive(options);
 ```
 
 ```csharp [C#]
@@ -266,11 +286,11 @@ auto result = AfterEffects::parse_live(snapshot, options);
 
 **Parameters** (the fields of `AeParseLiveOptions`)
 
-| Name                                                                       | Type                                                                   | Required | Description                                                                                                                                      |
-| -------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `enrichment` (TypeScript, Java, Python, Rust, C++) · `Enrichment` (C#, Go) | [AeLiveEnrichment](/reference/sdk/models/a#AeLiveEnrichment) \| `null` |          | An optional static `.aep`/`.aepx` project used to fill missing structural metadata and act as a differential oracle; live values and timing win. |
-| `options` (TypeScript, Java, Python, Rust, C++) · `Options` (C#, Go)       | [AeParseOptions](/reference/sdk/models/a#AeParseOptions) \| `null`     |          | How keyframes are parsed (custom easing intensity, ...).                                                                                         |
-| `snapshot` (TypeScript, Java, Python, Rust, C++) · `Snapshot` (C#, Go)     | [AeLiveSnapshot](/reference/sdk/models/a#AeLiveSnapshot)               | yes      | The rows (from `Project.snapshotAe` or a live extraction).                                                                                       |
+| Name                                                                                    | Type                                                                   | Required | Description                                                                                                                                      |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `enrichment` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Enrichment` (C#, Go) | [AeLiveEnrichment](/reference/sdk/models/a#AeLiveEnrichment) \| `null` |          | An optional static `.aep`/`.aepx` project used to fill missing structural metadata and act as a differential oracle; live values and timing win. |
+| `options` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Options` (C#, Go)       | [AeParseOptions](/reference/sdk/models/a#AeParseOptions) \| `null`     |          | How keyframes are parsed (custom easing intensity, ...).                                                                                         |
+| `snapshot` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Snapshot` (C#, Go)     | [AeLiveSnapshot](/reference/sdk/models/a#AeLiveSnapshot)               | yes      | The rows (from `Project.snapshotAe` or a live extraction).                                                                                       |
 
 **Returns** [AeProject](/reference/sdk/models/a#AeProject): The project
 
@@ -283,6 +303,10 @@ Write an After Effects document chunk tree as a binary `.aep` RIFX container, op
 ```ts [TypeScript]
 const result = await AfterEffects.writeAep(document);
 const result = await AfterEffects.writeAep(document, options);
+```
+
+```ts [WebAssembly]
+const result = AfterEffects.writeAep(options);
 ```
 
 ```csharp [C#]
@@ -317,11 +341,11 @@ auto result = AfterEffects::write_aep(document, options);
 
 **Parameters** (the fields of `AeWriteDocumentOptions`)
 
-| Name                                                                                           | Type                                             | Required | Description                                                       |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ----------------------------------------------------------------- |
-| `allowLosses` (TypeScript, Java, Python) · `AllowLosses` (C#, Go) · `allow_losses` (Rust, C++) | `boolean`                                        |          | Write even when the target format reports losses (default false). |
-| `document` (TypeScript, Java, Python, Rust, C++) · `Document` (C#, Go)                         | [AeDocument](/reference/sdk/models/a#AeDocument) | yes      | The document to serialise.                                        |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string` \| `null`                               |          | Optional file path to write the bytes to as well.                 |
+| Name                                                                                                        | Type                                             | Required | Description                                                       |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `allowLosses` (TypeScript, WebAssembly, Java, Python) · `AllowLosses` (C#, Go) · `allow_losses` (Rust, C++) | `boolean`                                        |          | Write even when the target format reports losses (default false). |
+| `document` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Document` (C#, Go)                         | [AeDocument](/reference/sdk/models/a#AeDocument) | yes      | The document to serialise.                                        |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string` \| `null`                               |          | Optional file path to write the bytes to as well.                 |
 
 **Returns** [AeWriteResult](/reference/sdk/models/a#AeWriteResult): The written bytes and loss report
 
@@ -334,6 +358,10 @@ Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output 
 ```ts [TypeScript]
 const result = await AfterEffects.writeAepx(document);
 const result = await AfterEffects.writeAepx(document, options);
+```
+
+```ts [WebAssembly]
+const result = AfterEffects.writeAepx(options);
 ```
 
 ```csharp [C#]
@@ -368,10 +396,10 @@ auto result = AfterEffects::write_aepx(document, options);
 
 **Parameters** (the fields of `AeWriteDocumentOptions`)
 
-| Name                                                                                           | Type                                             | Required | Description                                                       |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ----------------------------------------------------------------- |
-| `allowLosses` (TypeScript, Java, Python) · `AllowLosses` (C#, Go) · `allow_losses` (Rust, C++) | `boolean`                                        |          | Write even when the target format reports losses (default false). |
-| `document` (TypeScript, Java, Python, Rust, C++) · `Document` (C#, Go)                         | [AeDocument](/reference/sdk/models/a#AeDocument) | yes      | The document to serialise.                                        |
-| `path` (TypeScript, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string` \| `null`                               |          | Optional file path to write the bytes to as well.                 |
+| Name                                                                                                        | Type                                             | Required | Description                                                       |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `allowLosses` (TypeScript, WebAssembly, Java, Python) · `AllowLosses` (C#, Go) · `allow_losses` (Rust, C++) | `boolean`                                        |          | Write even when the target format reports losses (default false). |
+| `document` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Document` (C#, Go)                         | [AeDocument](/reference/sdk/models/a#AeDocument) | yes      | The document to serialise.                                        |
+| `path` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Path` (C#, Go)                                 | `string` \| `null`                               |          | Optional file path to write the bytes to as well.                 |
 
 **Returns** [AeWriteResult](/reference/sdk/models/a#AeWriteResult): The written bytes and loss report

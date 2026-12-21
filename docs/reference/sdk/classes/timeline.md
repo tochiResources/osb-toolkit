@@ -38,6 +38,10 @@ const result = await Timeline.add(timeline, channel);
 const result = await Timeline.add(timeline, channel, options);
 ```
 
+```ts [WebAssembly]
+const result = Timeline.add(options);
+```
+
 ```csharp [C#]
 var result = Timeline.Add(timeline, channel);
 var result = Timeline.Add(timeline, channel, options);
@@ -70,11 +74,11 @@ auto result = Timeline::add(timeline, channel, options);
 
 **Parameters** (the fields of `TimelineAddOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description                   |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d)       | yes      | The channel to add as a clip. |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                   |          | The clip start time.          |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree.            |
+| Name                                                                                | Type                                                 | Required | Description                   |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d)       | yes      | The channel to add as a clip. |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                   |          | The clip start time.          |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree.            |
 
 **Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The timeline with the clip added
 
@@ -86,6 +90,10 @@ Return every clip in a timeline tree in shared time coordinates.
 
 ```ts [TypeScript]
 const result = await Timeline.allClips(timeline);
+```
+
+```ts [WebAssembly]
+const result = Timeline.allClips(options);
 ```
 
 ```csharp [C#]
@@ -116,9 +124,9 @@ auto result = Timeline::all_clips(timeline);
 
 **Parameters** (the fields of `TimelineAllClipsOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description        |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
+| Name                                                                                | Type                                                 | Required | Description        |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
 **Returns** [TimelineClipListResult](/reference/sdk/models/t#TimelineClipListResult): Every timeline clip in shared time coordinates
 
@@ -131,6 +139,10 @@ Dispatch a raw timeline helper by name.
 ```ts [TypeScript]
 const result = await Timeline.call(name);
 const result = await Timeline.call(name, input);
+```
+
+```ts [WebAssembly]
+const result = Timeline.call(options);
 ```
 
 ```csharp [C#]
@@ -165,10 +177,10 @@ auto result = Timeline::call(name, input);
 
 **Parameters** (the fields of `HelperOptions`)
 
-| Name                                                             | Type     | Required | Description                                                                 |
-| ---------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
+| Name                                                                          | Type     | Required | Description                                                                 |
+| ----------------------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
 **Returns** [HelperResult](/reference/sdk/models/h#HelperResult): The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
 
@@ -180,6 +192,10 @@ Return the number of direct child timelines.
 
 ```ts [TypeScript]
 const result = await Timeline.childCount(timeline);
+```
+
+```ts [WebAssembly]
+const result = Timeline.childCount(options);
 ```
 
 ```csharp [C#]
@@ -210,9 +226,9 @@ auto result = Timeline::child_count(timeline);
 
 **Parameters** (the fields of `TimelineChildCountOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description        |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
+| Name                                                                                | Type                                                 | Required | Description        |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The number of direct child timelines
 
@@ -224,6 +240,10 @@ Return the total number of clips across a timeline tree.
 
 ```ts [TypeScript]
 const result = await Timeline.clipCount(timeline);
+```
+
+```ts [WebAssembly]
+const result = Timeline.clipCount(options);
 ```
 
 ```csharp [C#]
@@ -254,9 +274,9 @@ auto result = Timeline::clip_count(timeline);
 
 **Parameters** (the fields of `TimelineClipCountOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description        |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
+| Name                                                                                | Type                                                 | Required | Description        |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The total number of clips in the timeline tree
 
@@ -268,6 +288,10 @@ Return a timeline tree's latest clip end time.
 
 ```ts [TypeScript]
 const result = await Timeline.duration(timeline);
+```
+
+```ts [WebAssembly]
+const result = Timeline.duration(options);
 ```
 
 ```csharp [C#]
@@ -298,9 +322,9 @@ auto result = Timeline::duration(timeline);
 
 **Parameters** (the fields of `TimelineDurationOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description        |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
+| Name                                                                                | Type                                                 | Required | Description        |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The latest clip end time in milliseconds
 
@@ -312,6 +336,10 @@ Flatten a timeline tree and resolve every clip to absolute time.
 
 ```ts [TypeScript]
 const result = await Timeline.flush(timeline);
+```
+
+```ts [WebAssembly]
+const result = Timeline.flush(options);
 ```
 
 ```csharp [C#]
@@ -342,9 +370,9 @@ auto result = Timeline::flush(timeline);
 
 **Parameters** (the fields of `TimelineFlushOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description        |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
+| Name                                                                                | Type                                                 | Required | Description        |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
 **Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The flattened timeline tree with absolute clip times
 
@@ -357,6 +385,10 @@ Add a child timeline group and return the updated timeline.
 ```ts [TypeScript]
 const result = await Timeline.group(timeline);
 const result = await Timeline.group(timeline, options);
+```
+
+```ts [WebAssembly]
+const result = Timeline.group(options);
 ```
 
 ```csharp [C#]
@@ -391,10 +423,10 @@ auto result = Timeline::group(timeline, options);
 
 **Parameters** (the fields of `TimelineGroupOptions`)
 
-| Name                                                                   | Type                                                           | Required | Description                  |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ---------------------------- |
-| `child` (TypeScript, Java, Python, Rust, C++) · `Child` (C#, Go)       | [TimelineTree](/reference/sdk/models/t#TimelineTree) \| `null` |          | The child timeline to group. |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree)           | yes      | The timeline tree.           |
+| Name                                                                                | Type                                                           | Required | Description                  |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ---------------------------- |
+| `child` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Child` (C#, Go)       | [TimelineTree](/reference/sdk/models/t#TimelineTree) \| `null` |          | The child timeline to group. |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree)           | yes      | The timeline tree.           |
 
 **Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The timeline with the child group added
 
@@ -406,6 +438,10 @@ Overlay another timeline's clips and children onto a timeline.
 
 ```ts [TypeScript]
 const result = await Timeline.merge(timeline, other);
+```
+
+```ts [WebAssembly]
+const result = Timeline.merge(options);
 ```
 
 ```csharp [C#]
@@ -436,10 +472,10 @@ auto result = Timeline::merge(timeline, other);
 
 **Parameters** (the fields of `TimelineMergeOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description         |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------- |
-| `other` (TypeScript, Java, Python, Rust, C++) · `Other` (C#, Go)       | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The other timeline. |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree.  |
+| Name                                                                                | Type                                                 | Required | Description         |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------- |
+| `other` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Other` (C#, Go)       | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The other timeline. |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree.  |
 
 **Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The timeline with the other tree overlaid
 
@@ -451,6 +487,10 @@ Create an empty timeline model.
 
 ```ts [TypeScript]
 const result = await Timeline.new();
+```
+
+```ts [WebAssembly]
+const result = Timeline.new();
 ```
 
 ```csharp [C#]
@@ -492,6 +532,10 @@ const result = await Timeline.repeat(timeline);
 const result = await Timeline.repeat(timeline, options);
 ```
 
+```ts [WebAssembly]
+const result = Timeline.repeat(options);
+```
+
 ```csharp [C#]
 var result = Timeline.Repeat(timeline);
 var result = Timeline.Repeat(timeline, options);
@@ -524,11 +568,11 @@ auto result = Timeline::repeat(timeline, options);
 
 **Parameters** (the fields of `TimelineRepeatOptions`)
 
-| Name                                                                                  | Type                                                 | Required | Description                           |
-| ------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------------------------- |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                      | `integer` \| `null`                                  |          | The repeat count.                     |
-| `pingPong` (TypeScript, Java, Python) · `PingPong` (C#, Go) · `ping_pong` (Rust, C++) | `boolean` \| `null`                                  |          | Whether alternating copies ping-pong. |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go)                | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree.                    |
+| Name                                                                                               | Type                                                 | Required | Description                           |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------------------------- |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)                      | `integer` \| `null`                                  |          | The repeat count.                     |
+| `pingPong` (TypeScript, WebAssembly, Java, Python) · `PingPong` (C#, Go) · `ping_pong` (Rust, C++) | `boolean` \| `null`                                  |          | Whether alternating copies ping-pong. |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go)                | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree.                    |
 
 **Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The repeated timeline tree
 
@@ -541,6 +585,10 @@ Reverse a timeline in time about a start and end time.
 ```ts [TypeScript]
 const result = await Timeline.reverse(timeline);
 const result = await Timeline.reverse(timeline, options);
+```
+
+```ts [WebAssembly]
+const result = Timeline.reverse(options);
 ```
 
 ```csharp [C#]
@@ -575,11 +623,11 @@ auto result = Timeline::reverse(timeline, options);
 
 **Parameters** (the fields of `TimelineReverseOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description        |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)           | `number` \| `null`                                   |          | The range end.     |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                   |          | The range start.   |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
+| Name                                                                                | Type                                                 | Required | Description        |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)           | `number` \| `null`                                   |          | The range end.     |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                   |          | The range start.   |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
 **Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The time-reversed timeline tree
 
@@ -592,6 +640,10 @@ Scale a timeline in time about an anchor by a factor.
 ```ts [TypeScript]
 const result = await Timeline.scale(timeline, factor);
 const result = await Timeline.scale(timeline, factor, options);
+```
+
+```ts [WebAssembly]
+const result = Timeline.scale(options);
 ```
 
 ```csharp [C#]
@@ -626,11 +678,11 @@ auto result = Timeline::scale(timeline, factor, options);
 
 **Parameters** (the fields of `TimelineScaleOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description              |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------------ |
-| `anchor` (TypeScript, Java, Python, Rust, C++) · `Anchor` (C#, Go)     | `number` \| `null`                                   |          | The scaling anchor time. |
-| `factor` (TypeScript, Java, Python, Rust, C++) · `Factor` (C#, Go)     | `number`                                             | yes      | The scaling factor.      |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree.       |
+| Name                                                                                | Type                                                 | Required | Description              |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------------ |
+| `anchor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Anchor` (C#, Go)     | `number` \| `null`                                   |          | The scaling anchor time. |
+| `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go)     | `number`                                             | yes      | The scaling factor.      |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree.       |
 
 **Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The time-scaled timeline tree
 
@@ -642,6 +694,10 @@ Shift a timeline and its children by a delta in milliseconds.
 
 ```ts [TypeScript]
 const result = await Timeline.shift(timeline, delta);
+```
+
+```ts [WebAssembly]
+const result = Timeline.shift(options);
 ```
 
 ```csharp [C#]
@@ -672,10 +728,10 @@ auto result = Timeline::shift(timeline, delta);
 
 **Parameters** (the fields of `TimelineShiftOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description        |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
-| `delta` (TypeScript, Java, Python, Rust, C++) · `Delta` (C#, Go)       | `number`                                             | yes      | The shift delta.   |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
+| Name                                                                                | Type                                                 | Required | Description        |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
+| `delta` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Delta` (C#, Go)       | `number`                                             | yes      | The shift delta.   |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
 **Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The shifted timeline tree
 
@@ -688,6 +744,10 @@ Extract a sub-timeline over a time range and rebase it to zero.
 ```ts [TypeScript]
 const result = await Timeline.slice(timeline, start);
 const result = await Timeline.slice(timeline, start, options);
+```
+
+```ts [WebAssembly]
+const result = Timeline.slice(options);
 ```
 
 ```csharp [C#]
@@ -722,11 +782,11 @@ auto result = Timeline::slice(timeline, start, options);
 
 **Parameters** (the fields of `TimelineSliceOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description        |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)           | `number` \| `null`                                   |          | The slice end.     |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number`                                             | yes      | The slice start.   |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
+| Name                                                                                | Type                                                 | Required | Description        |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)           | `number` \| `null`                                   |          | The slice end.     |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number`                                             | yes      | The slice start.   |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
 **Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The sliced sub-timeline rebased to zero
 
@@ -738,6 +798,10 @@ Offset each clip in a timeline by an index times a step.
 
 ```ts [TypeScript]
 const result = await Timeline.stagger(timeline, step);
+```
+
+```ts [WebAssembly]
+const result = Timeline.stagger(options);
 ```
 
 ```csharp [C#]
@@ -768,10 +832,10 @@ auto result = Timeline::stagger(timeline, step);
 
 **Parameters** (the fields of `TimelineStaggerOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description        |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
-| `step` (TypeScript, Java, Python, Rust, C++) · `Step` (C#, Go)         | `number`                                             | yes      | The stagger step.  |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
+| Name                                                                                | Type                                                 | Required | Description        |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
+| `step` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Step` (C#, Go)         | `number`                                             | yes      | The stagger step.  |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
 **Returns** [TimelineResult](/reference/sdk/models/t#TimelineResult): The staggered timeline tree
 
@@ -783,6 +847,10 @@ Return a timeline's occupied start and end time, or null when empty.
 
 ```ts [TypeScript]
 const result = await Timeline.timeRange(timeline);
+```
+
+```ts [WebAssembly]
+const result = Timeline.timeRange(options);
 ```
 
 ```csharp [C#]
@@ -813,8 +881,8 @@ auto result = Timeline::time_range(timeline);
 
 **Parameters** (the fields of `TimelineTimeRangeOptions`)
 
-| Name                                                                   | Type                                                 | Required | Description        |
-| ---------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
-| `timeline` (TypeScript, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
+| Name                                                                                | Type                                                 | Required | Description        |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------ |
+| `timeline` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Timeline` (C#, Go) | [TimelineTree](/reference/sdk/models/t#TimelineTree) | yes      | The timeline tree. |
 
 **Returns** [OptionalTimeRangeResult](/reference/sdk/models/o#OptionalTimeRangeResult): The occupied start and end time, or `null` when empty

@@ -36,6 +36,10 @@ Return whether the 2d line is additive at a time.
 const result = await line2d.additiveAt(time);
 ```
 
+```ts [WebAssembly]
+const result = line2d.additiveAt(options);
+```
+
 ```csharp [C#]
 var result = line2d.AdditiveAt(time);
 ```
@@ -64,10 +68,10 @@ auto result = line2d.additive_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Return whether the 2d line is additive at a time.
 
@@ -79,6 +83,10 @@ Sample the 2d line's local anchor at a time.
 
 ```ts [TypeScript]
 const result = await line2d.anchorAt(time);
+```
+
+```ts [WebAssembly]
+const result = line2d.anchorAt(options);
 ```
 
 ```csharp [C#]
@@ -109,10 +117,10 @@ auto result = line2d.anchor_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d line's local anchor at a time.
 
@@ -124,6 +132,10 @@ Sample the 2d line's color at a time.
 
 ```ts [TypeScript]
 const result = await line2d.colorAt(time);
+```
+
+```ts [WebAssembly]
+const result = line2d.colorAt(options);
 ```
 
 ```csharp [C#]
@@ -154,10 +166,10 @@ auto result = line2d.color_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2d line's color at a time.
 
@@ -169,6 +181,10 @@ Set the 2d line's static configuration (name, layer, export flags, texture and g
 
 ```ts [TypeScript]
 const result = await line2d.configure();
+```
+
+```ts [WebAssembly]
+const result = line2d.configure();
 ```
 
 ```csharp [C#]
@@ -209,6 +225,10 @@ Return the 2d line's depth-of-field fallback information at a time.
 const result = await line2d.dofAt(time);
 ```
 
+```ts [WebAssembly]
+const result = line2d.dofAt(options);
+```
+
 ```csharp [C#]
 var result = line2d.DofAt(time);
 ```
@@ -237,10 +257,10 @@ auto result = line2d.dof_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [DOFSpriteInfo](/reference/sdk/models/d#DOFSpriteInfo): Return the 2d line's depth-of-field fallback information at a time.
 
@@ -252,6 +272,10 @@ Sample the 2d line's end point at a time.
 
 ```ts [TypeScript]
 const result = await line2d.endAt(time);
+```
+
+```ts [WebAssembly]
+const result = line2d.endAt(options);
 ```
 
 ```csharp [C#]
@@ -282,10 +306,10 @@ auto result = line2d.end_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d line's end point at a time.
 
@@ -297,6 +321,10 @@ Return the 2d line's identity, sprite, endpoint and thickness information.
 
 ```ts [TypeScript]
 const result = await line2d.info();
+```
+
+```ts [WebAssembly]
+const result = line2d.info();
 ```
 
 ```csharp [C#]
@@ -327,9 +355,9 @@ auto result = line2d.info();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description          |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object value. |
+| Name                                                                            | Type                                         | Required | Description          |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object value. |
 
 **Returns** [Line2dInfo](/reference/sdk/models/l#Line2dInfo): Return the 2d line's identity, sprite, endpoint and thickness information.
 
@@ -341,6 +369,10 @@ Return the 2d line's level-of-detail fallback information at a time.
 
 ```ts [TypeScript]
 const result = await line2d.lodAt(time);
+```
+
+```ts [WebAssembly]
+const result = line2d.lodAt(options);
 ```
 
 ```csharp [C#]
@@ -371,10 +403,10 @@ auto result = line2d.lod_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [LODSpriteInfo](/reference/sdk/models/l#LODSpriteInfo): Return the 2d line's level-of-detail fallback information at a time.
 
@@ -386,6 +418,10 @@ Sample the 2d line's opacity at a time.
 
 ```ts [TypeScript]
 const result = await line2d.opacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = line2d.opacityAt(options);
 ```
 
 ```csharp [C#]
@@ -416,10 +452,10 @@ auto result = line2d.opacity_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d line's opacity at a time.
 
@@ -431,6 +467,10 @@ Sample the 2d line's local position at a time.
 
 ```ts [TypeScript]
 const result = await line2d.positionAt(time);
+```
+
+```ts [WebAssembly]
+const result = line2d.positionAt(options);
 ```
 
 ```csharp [C#]
@@ -461,10 +501,10 @@ auto result = line2d.position_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d line's local position at a time.
 
@@ -476,6 +516,10 @@ Sample the 2d line's local rotation at a time.
 
 ```ts [TypeScript]
 const result = await line2d.rotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = line2d.rotationAt(options);
 ```
 
 ```csharp [C#]
@@ -506,10 +550,10 @@ auto result = line2d.rotation_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d line's local rotation at a time.
 
@@ -521,6 +565,10 @@ Sample the 2d line's local scale at a time.
 
 ```ts [TypeScript]
 const result = await line2d.scaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = line2d.scaleAt(options);
 ```
 
 ```csharp [C#]
@@ -551,10 +599,10 @@ auto result = line2d.scale_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d line's local scale at a time.
 
@@ -566,6 +614,10 @@ Sample the 2d line's start point at a time.
 
 ```ts [TypeScript]
 const result = await line2d.startAt(time);
+```
+
+```ts [WebAssembly]
+const result = line2d.startAt(options);
 ```
 
 ```csharp [C#]
@@ -596,10 +648,10 @@ auto result = line2d.start_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d line's start point at a time.
 
@@ -611,6 +663,10 @@ Sample the 2d line's full sprite and line state at a time.
 
 ```ts [TypeScript]
 const result = await line2d.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = line2d.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -641,10 +697,10 @@ auto result = line2d.state_at(time);
 
 **Parameters** (the fields of `Object2dStateOptions`)
 
-| Name                                                           | Type                                     | Required | Description                      |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
-| `node` (TypeScript, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node2d](/reference/sdk/models/n#Node2d) | yes      | The node to sample.              |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
+| Name                                                                        | Type                                     | Required | Description                      |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
+| `node` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node2d](/reference/sdk/models/n#Node2d) | yes      | The node to sample.              |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
 
 **Returns** [Line2dState](/reference/sdk/models/l#Line2dState): Sample the 2d line's full sprite and line state at a time.
 
@@ -656,6 +712,10 @@ Return the 2d line's active texture path at a time.
 
 ```ts [TypeScript]
 const result = await line2d.texturePathAt(time);
+```
+
+```ts [WebAssembly]
+const result = line2d.texturePathAt(options);
 ```
 
 ```csharp [C#]
@@ -686,10 +746,10 @@ auto result = line2d.texture_path_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): Return the 2d line's active texture path at a time.
 
@@ -701,6 +761,10 @@ Sample the 2d line's thickness at a time.
 
 ```ts [TypeScript]
 const result = await line2d.thicknessAt(time);
+```
+
+```ts [WebAssembly]
+const result = line2d.thicknessAt(options);
 ```
 
 ```csharp [C#]
@@ -731,9 +795,9 @@ auto result = line2d.thickness_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d line's thickness at a time.

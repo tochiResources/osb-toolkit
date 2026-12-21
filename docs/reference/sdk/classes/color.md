@@ -59,6 +59,10 @@ Rotate a color's HSL hue by the given angle in degrees.
 const result = await Color.adjustHue(color, degrees);
 ```
 
+```ts [WebAssembly]
+const result = Color.adjustHue(options);
+```
+
 ```csharp [C#]
 var result = Color.AdjustHue(color, degrees);
 ```
@@ -87,10 +91,10 @@ auto result = Color::adjust_hue(color, degrees);
 
 **Parameters** (the fields of `ColorAdjustHueOptions`)
 
-| Name                                                                 | Type                                     | Required | Description                  |
-| -------------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)     | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.             |
-| `degrees` (TypeScript, Java, Python, Rust, C++) · `Degrees` (C#, Go) | `number`                                 | yes      | The hue rotation in degrees. |
+| Name                                                                              | Type                                     | Required | Description                  |
+| --------------------------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)     | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.             |
+| `degrees` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Degrees` (C#, Go) | `number`                                 | yes      | The hue rotation in degrees. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with its HSL hue rotated
 
@@ -103,6 +107,10 @@ Apply a named color operation to a single color.
 ```ts [TypeScript]
 const result = await Color.apply(color, op);
 const result = await Color.apply(color, op, options);
+```
+
+```ts [WebAssembly]
+const result = Color.apply(options);
 ```
 
 ```csharp [C#]
@@ -137,18 +145,18 @@ auto result = Color::apply(color, op, options);
 
 **Parameters** (the fields of `ColorApplyOptions`)
 
-| Name                                                                     | Type                                                       | Required | Description                                            |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------- | -------- | ------------------------------------------------------ |
-| `alpha` (TypeScript, Java, Python, Rust, C++) · `Alpha` (C#, Go)         | `number` \| `null`                                         |          | The target alpha.                                      |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go)       | `number` \| `null`                                         |          | The operation amount.                                  |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)         | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                                       |
-| `component` (TypeScript, Java, Python, Rust, C++) · `Component` (C#, Go) | `integer` \| `null`                                        |          | The component index.                                   |
-| `degrees` (TypeScript, Java, Python, Rust, C++) · `Degrees` (C#, Go)     | `number` \| `null`                                         |          | The hue rotation in degrees.                           |
-| `op` (TypeScript, Java, Python, Rust, C++) · `Op` (C#, Go)               | [ColorApplyOp](/reference/sdk/models/c#ColorApplyOp)       | yes      | The named color operation.                             |
-| `other` (TypeScript, Java, Python, Rust, C++) · `Other` (C#, Go)         | [Color4](/reference/sdk/models/c#Color4) \| `null`         |          | The second color for `mix`.                            |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)         | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space.                                       |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go)         | `number` \| `null`                                         |          | The numeric component operand for the color operation. |
-| `weight` (TypeScript, Java, Python, Rust, C++) · `Weight` (C#, Go)       | `number` \| `null`                                         |          | The mixing weight.                                     |
+| Name                                                                                  | Type                                                       | Required | Description                                            |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------------------------ |
+| `alpha` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Alpha` (C#, Go)         | `number` \| `null`                                         |          | The target alpha.                                      |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go)       | `number` \| `null`                                         |          | The operation amount.                                  |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)         | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                                       |
+| `component` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Component` (C#, Go) | `integer` \| `null`                                        |          | The component index.                                   |
+| `degrees` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Degrees` (C#, Go)     | `number` \| `null`                                         |          | The hue rotation in degrees.                           |
+| `op` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Op` (C#, Go)               | [ColorApplyOp](/reference/sdk/models/c#ColorApplyOp)       | yes      | The named color operation.                             |
+| `other` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Other` (C#, Go)         | [Color4](/reference/sdk/models/c#Color4) \| `null`         |          | The second color for `mix`.                            |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)         | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space.                                       |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)         | `number` \| `null`                                         |          | The numeric component operand for the color operation. |
+| `weight` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Weight` (C#, Go)       | `number` \| `null`                                         |          | The mixing weight.                                     |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color after applying the named operation
 
@@ -161,6 +169,10 @@ Apply a named color operation to every keyframe in a color channel.
 ```ts [TypeScript]
 const result = await Color.applyChannel(channel, op);
 const result = await Color.applyChannel(channel, op, options);
+```
+
+```ts [WebAssembly]
+const result = Color.applyChannel(options);
 ```
 
 ```csharp [C#]
@@ -195,18 +207,18 @@ auto result = Color::apply_channel(channel, op, options);
 
 **Parameters** (the fields of `ColorApplyChannelOptions`)
 
-| Name                                                                     | Type                                                       | Required | Description                                                     |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------- | -------- | --------------------------------------------------------------- |
-| `alpha` (TypeScript, Java, Python, Rust, C++) · `Alpha` (C#, Go)         | `number` \| `null`                                         |          | The target alpha.                                               |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go)       | `number` \| `null`                                         |          | The operation amount.                                           |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)     | [Channel2d](/reference/sdk/models/c#Channel2d)             | yes      | The color keyframe channel.                                     |
-| `component` (TypeScript, Java, Python, Rust, C++) · `Component` (C#, Go) | `integer` \| `null`                                        |          | The component index.                                            |
-| `degrees` (TypeScript, Java, Python, Rust, C++) · `Degrees` (C#, Go)     | `number` \| `null`                                         |          | The hue rotation in degrees.                                    |
-| `op` (TypeScript, Java, Python, Rust, C++) · `Op` (C#, Go)               | [ColorApplyOp](/reference/sdk/models/c#ColorApplyOp)       | yes      | The named color operation.                                      |
-| `other` (TypeScript, Java, Python, Rust, C++) · `Other` (C#, Go)         | [Color4](/reference/sdk/models/c#Color4) \| `null`         |          | The second color for `mix`.                                     |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)         | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space.                                                |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go)         | `number` \| `null`                                         |          | The numeric component operand applied to each channel keyframe. |
-| `weight` (TypeScript, Java, Python, Rust, C++) · `Weight` (C#, Go)       | `number` \| `null`                                         |          | The mixing weight.                                              |
+| Name                                                                                  | Type                                                       | Required | Description                                                     |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | --------------------------------------------------------------- |
+| `alpha` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Alpha` (C#, Go)         | `number` \| `null`                                         |          | The target alpha.                                               |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go)       | `number` \| `null`                                         |          | The operation amount.                                           |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)     | [Channel2d](/reference/sdk/models/c#Channel2d)             | yes      | The color keyframe channel.                                     |
+| `component` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Component` (C#, Go) | `integer` \| `null`                                        |          | The component index.                                            |
+| `degrees` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Degrees` (C#, Go)     | `number` \| `null`                                         |          | The hue rotation in degrees.                                    |
+| `op` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Op` (C#, Go)               | [ColorApplyOp](/reference/sdk/models/c#ColorApplyOp)       | yes      | The named color operation.                                      |
+| `other` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Other` (C#, Go)         | [Color4](/reference/sdk/models/c#Color4) \| `null`         |          | The second color for `mix`.                                     |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)         | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space.                                                |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)         | `number` \| `null`                                         |          | The numeric component operand applied to each channel keyframe. |
+| `weight` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Weight` (C#, Go)       | `number` \| `null`                                         |          | The mixing weight.                                              |
 
 **Returns** [ChannelResult](/reference/sdk/models/c#ChannelResult): The color channel after applying the named operation to every keyframe
 
@@ -219,6 +231,10 @@ Dispatch a raw color helper by name.
 ```ts [TypeScript]
 const result = await Color.call(name);
 const result = await Color.call(name, input);
+```
+
+```ts [WebAssembly]
+const result = Color.call(options);
 ```
 
 ```csharp [C#]
@@ -253,10 +269,10 @@ auto result = Color::call(name, input);
 
 **Parameters** (the fields of `HelperOptions`)
 
-| Name                                                             | Type     | Required | Description                                                                 |
-| ---------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
+| Name                                                                          | Type     | Required | Description                                                                 |
+| ----------------------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
 **Returns** [HelperResult](/reference/sdk/models/h#HelperResult): The color, color channel, or component tuple returned by the invoked color helper
 
@@ -268,6 +284,10 @@ Return the color with its HSL hue rotated by 180 degrees.
 
 ```ts [TypeScript]
 const result = await Color.complement(color);
+```
+
+```ts [WebAssembly]
+const result = Color.complement(options);
 ```
 
 ```csharp [C#]
@@ -298,9 +318,9 @@ auto result = Color::complement(color);
 
 **Parameters** (the fields of `ColorComplementOptions`)
 
-| Name                                                             | Type                                     | Required | Description      |
-| ---------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color. |
+| Name                                                                          | Type                                     | Required | Description      |
+| ----------------------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The complementary color, 180 degrees around the hue wheel
 
@@ -312,6 +332,10 @@ Reduce a color's HSL lightness by the given amount.
 
 ```ts [TypeScript]
 const result = await Color.darken(color, amount);
+```
+
+```ts [WebAssembly]
+const result = Color.darken(options);
 ```
 
 ```csharp [C#]
@@ -342,10 +366,10 @@ auto result = Color::darken(color, amount);
 
 **Parameters** (the fields of `ColorDarkenOptions`)
 
-| Name                                                               | Type                                     | Required | Description           |
-| ------------------------------------------------------------------ | ---------------------------------------- | -------- | --------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
+| Name                                                                            | Type                                     | Required | Description           |
+| ------------------------------------------------------------------------------- | ---------------------------------------- | -------- | --------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with its HSL lightness reduced
 
@@ -357,6 +381,10 @@ Reduce a color's HSL saturation by the given amount.
 
 ```ts [TypeScript]
 const result = await Color.desaturate(color, amount);
+```
+
+```ts [WebAssembly]
+const result = Color.desaturate(options);
 ```
 
 ```csharp [C#]
@@ -387,10 +415,10 @@ auto result = Color::desaturate(color, amount);
 
 **Parameters** (the fields of `ColorDesaturateOptions`)
 
-| Name                                                               | Type                                     | Required | Description           |
-| ------------------------------------------------------------------ | ---------------------------------------- | -------- | --------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
+| Name                                                                            | Type                                     | Required | Description           |
+| ------------------------------------------------------------------------------- | ---------------------------------------- | -------- | --------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with its HSL saturation reduced
 
@@ -402,6 +430,10 @@ Set a color's alpha channel to the given alpha value.
 
 ```ts [TypeScript]
 const result = await Color.fade(color, alpha);
+```
+
+```ts [WebAssembly]
+const result = Color.fade(options);
 ```
 
 ```csharp [C#]
@@ -432,10 +464,10 @@ auto result = Color::fade(color, alpha);
 
 **Parameters** (the fields of `ColorFadeOptions`)
 
-| Name                                                             | Type                                     | Required | Description       |
-| ---------------------------------------------------------------- | ---------------------------------------- | -------- | ----------------- |
-| `alpha` (TypeScript, Java, Python, Rust, C++) · `Alpha` (C#, Go) | `number`                                 | yes      | The target alpha. |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.  |
+| Name                                                                          | Type                                     | Required | Description       |
+| ----------------------------------------------------------------------------- | ---------------------------------------- | -------- | ----------------- |
+| `alpha` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Alpha` (C#, Go) | `number`                                 | yes      | The target alpha. |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.  |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with alpha set to the requested value
 
@@ -447,6 +479,10 @@ Raise a color's alpha channel by the given amount.
 
 ```ts [TypeScript]
 const result = await Color.fadeIn(color, amount);
+```
+
+```ts [WebAssembly]
+const result = Color.fadeIn(options);
 ```
 
 ```csharp [C#]
@@ -477,10 +513,10 @@ auto result = Color::fade_in(color, amount);
 
 **Parameters** (the fields of `ColorFadeInOptions`)
 
-| Name                                                               | Type                                     | Required | Description           |
-| ------------------------------------------------------------------ | ---------------------------------------- | -------- | --------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
+| Name                                                                            | Type                                     | Required | Description           |
+| ------------------------------------------------------------------------------- | ---------------------------------------- | -------- | --------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with raised alpha
 
@@ -492,6 +528,10 @@ Lower a color's alpha channel by the given amount.
 
 ```ts [TypeScript]
 const result = await Color.fadeOut(color, amount);
+```
+
+```ts [WebAssembly]
+const result = Color.fadeOut(options);
 ```
 
 ```csharp [C#]
@@ -522,10 +562,10 @@ auto result = Color::fade_out(color, amount);
 
 **Parameters** (the fields of `ColorFadeOutOptions`)
 
-| Name                                                               | Type                                     | Required | Description           |
-| ------------------------------------------------------------------ | ---------------------------------------- | -------- | --------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
+| Name                                                                            | Type                                     | Required | Description           |
+| ------------------------------------------------------------------------------- | ---------------------------------------- | -------- | --------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with lowered alpha
 
@@ -537,6 +577,10 @@ Build a color from hue/saturation/brightness/alpha components.
 
 ```ts [TypeScript]
 const result = await Color.fromHsb(hue, saturation, brightness, alpha);
+```
+
+```ts [WebAssembly]
+const result = Color.fromHsb(options);
 ```
 
 ```csharp [C#]
@@ -567,12 +611,12 @@ auto result = Color::from_hsb(hue, saturation, brightness, alpha);
 
 **Parameters** (the fields of `ColorFromHsbOptions`)
 
-| Name                                                                       | Type     | Required | Description       |
-| -------------------------------------------------------------------------- | -------- | -------- | ----------------- |
-| `alpha` (TypeScript, Java, Python, Rust, C++) · `Alpha` (C#, Go)           | `number` | yes      | The alpha.        |
-| `brightness` (TypeScript, Java, Python, Rust, C++) · `Brightness` (C#, Go) | `number` | yes      | The brightness.   |
-| `hue` (TypeScript, Java, Python, Rust, C++) · `Hue` (C#, Go)               | `number` | yes      | The hue in turns. |
-| `saturation` (TypeScript, Java, Python, Rust, C++) · `Saturation` (C#, Go) | `number` | yes      | The saturation.   |
+| Name                                                                                    | Type     | Required | Description       |
+| --------------------------------------------------------------------------------------- | -------- | -------- | ----------------- |
+| `alpha` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Alpha` (C#, Go)           | `number` | yes      | The alpha.        |
+| `brightness` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Brightness` (C#, Go) | `number` | yes      | The brightness.   |
+| `hue` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Hue` (C#, Go)               | `number` | yes      | The hue in turns. |
+| `saturation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Saturation` (C#, Go) | `number` | yes      | The saturation.   |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Build a color from hue/saturation/brightness/alpha components.
 
@@ -584,6 +628,10 @@ Build a color from an HSL vector `[h, s, l, a]`.
 
 ```ts [TypeScript]
 const result = await Color.fromHsl(hsl);
+```
+
+```ts [WebAssembly]
+const result = Color.fromHsl(options);
 ```
 
 ```csharp [C#]
@@ -614,9 +662,9 @@ auto result = Color::from_hsl(hsl);
 
 **Parameters** (the fields of `ColorFromHslOptions`)
 
-| Name                                                         | Type                                       | Required | Description                                |
-| ------------------------------------------------------------ | ------------------------------------------ | -------- | ------------------------------------------ |
-| `hsl` (TypeScript, Java, Python, Rust, C++) · `Hsl` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The hue/saturation/lightness/alpha vector. |
+| Name                                                                      | Type                                       | Required | Description                                |
+| ------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------ |
+| `hsl` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Hsl` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4) | yes      | The hue/saturation/lightness/alpha vector. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Build a color from an HSL vector `[h, s, l, a]`.
 
@@ -629,6 +677,10 @@ Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 ```ts [TypeScript]
 const result = await Color.fromSpace(value);
 const result = await Color.fromSpace(value, options);
+```
+
+```ts [WebAssembly]
+const result = Color.fromSpace(options);
 ```
 
 ```csharp [C#]
@@ -663,10 +715,10 @@ auto result = Color::from_space(value, options);
 
 **Parameters** (the fields of `ColorFromSpaceOptions`)
 
-| Name                                                             | Type                                                       | Required | Description                               |
-| ---------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ----------------------------------------- |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go) | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`).          |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4)                 | yes      | The color components in the source space. |
+| Name                                                                          | Type                                                       | Required | Description                               |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ----------------------------------------- |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go) | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`).          |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4)                 | yes      | The color components in the source space. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color converted from the requested color space
 
@@ -679,6 +731,10 @@ Sample a multi-stop gradient at a normalized time in the chosen color space.
 ```ts [TypeScript]
 const result = await Color.gradient(stops, t);
 const result = await Color.gradient(stops, t, options);
+```
+
+```ts [WebAssembly]
+const result = Color.gradient(options);
 ```
 
 ```csharp [C#]
@@ -713,12 +769,12 @@ auto result = Color::gradient(stops, t, options);
 
 **Parameters** (the fields of `ColorGradientOptions`)
 
-| Name                                                               | Type                                                       | Required | Description                      |
-| ------------------------------------------------------------------ | ---------------------------------------------------------- | -------- | -------------------------------- |
-| `repeat` (TypeScript, Java, Python, Rust, C++) · `Repeat` (C#, Go) | `boolean` \| `null`                                        |          | Whether the gradient repeats.    |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)   | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
-| `stops` (TypeScript, Java, Python, Rust, C++) · `Stops` (C#, Go)   | [ColorStop](/reference/sdk/models/c#ColorStop)[]           | yes      | The gradient stops.              |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                                   | yes      | The sample time.                 |
+| Name                                                                            | Type                                                       | Required | Description                      |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
+| `repeat` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Repeat` (C#, Go) | `boolean` \| `null`                                        |          | Whether the gradient repeats.    |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)   | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
+| `stops` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stops` (C#, Go)   | [ColorStop](/reference/sdk/models/c#ColorStop)[]           | yes      | The gradient stops.              |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                                   | yes      | The sample time.                 |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color sampled from the gradient at the requested time
 
@@ -731,6 +787,10 @@ Build a color keyframe channel by sampling a gradient across a time range.
 ```ts [TypeScript]
 const result = await Color.gradientChannel(stops);
 const result = await Color.gradientChannel(stops, options);
+```
+
+```ts [WebAssembly]
+const result = Color.gradientChannel(options);
 ```
 
 ```csharp [C#]
@@ -765,14 +825,14 @@ auto result = Color::gradient_channel(stops, options);
 
 **Parameters** (the fields of `ColorGradientChannelOptions`)
 
-| Name                                                               | Type                                                       | Required | Description                      |
-| ------------------------------------------------------------------ | ---------------------------------------------------------- | -------- | -------------------------------- |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)   | `integer` \| `null`                                        |          | The sample count (default `16`). |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)       | `number` \| `null`                                         |          | The range end.                   |
-| `repeat` (TypeScript, Java, Python, Rust, C++) · `Repeat` (C#, Go) | `boolean` \| `null`                                        |          | Whether the gradient repeats.    |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)   | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)   | `number` \| `null`                                         |          | The range start.                 |
-| `stops` (TypeScript, Java, Python, Rust, C++) · `Stops` (C#, Go)   | [ColorStop](/reference/sdk/models/c#ColorStop)[]           | yes      | The gradient stops.              |
+| Name                                                                            | Type                                                       | Required | Description                      |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)   | `integer` \| `null`                                        |          | The sample count (default `16`). |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)       | `number` \| `null`                                         |          | The range end.                   |
+| `repeat` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Repeat` (C#, Go) | `boolean` \| `null`                                        |          | Whether the gradient repeats.    |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)   | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)   | `number` \| `null`                                         |          | The range start.                 |
+| `stops` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Stops` (C#, Go)   | [ColorStop](/reference/sdk/models/c#ColorStop)[]           | yes      | The gradient stops.              |
 
 **Returns** [ChannelResult](/reference/sdk/models/c#ChannelResult): The color channel sampled from the gradient over the requested range
 
@@ -784,6 +844,10 @@ Drop HSL saturation to zero while preserving lightness and alpha.
 
 ```ts [TypeScript]
 const result = await Color.grayscale(color);
+```
+
+```ts [WebAssembly]
+const result = Color.grayscale(options);
 ```
 
 ```csharp [C#]
@@ -814,9 +878,9 @@ auto result = Color::grayscale(color);
 
 **Parameters** (the fields of `ColorGrayscaleOptions`)
 
-| Name                                                             | Type                                     | Required | Description      |
-| ---------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color. |
+| Name                                                                          | Type                                     | Required | Description      |
+| ----------------------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with HSL saturation removed
 
@@ -828,6 +892,10 @@ Invert RGB channels while keeping alpha unchanged.
 
 ```ts [TypeScript]
 const result = await Color.invert(color);
+```
+
+```ts [WebAssembly]
+const result = Color.invert(options);
 ```
 
 ```csharp [C#]
@@ -858,9 +926,9 @@ auto result = Color::invert(color);
 
 **Parameters** (the fields of `ColorInvertOptions`)
 
-| Name                                                             | Type                                     | Required | Description      |
-| ---------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color. |
+| Name                                                                          | Type                                     | Required | Description      |
+| ----------------------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with RGB channels inverted
 
@@ -872,6 +940,10 @@ Linearly interpolate between two colors.
 
 ```ts [TypeScript]
 const result = await Color.lerp(a, b, t);
+```
+
+```ts [WebAssembly]
+const result = Color.lerp(options);
 ```
 
 ```csharp [C#]
@@ -902,11 +974,11 @@ auto result = Color::lerp(a, b, t);
 
 **Parameters** (the fields of `ColorLerpOptions`)
 
-| Name                                                     | Type                                     | Required | Description               |
-| -------------------------------------------------------- | ---------------------------------------- | -------- | ------------------------- |
-| `a` (TypeScript, Java, Python, Rust, C++) · `A` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The color at `t = 0`.     |
-| `b` (TypeScript, Java, Python, Rust, C++) · `B` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The color at `t = 1`.     |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go) | `number`                                 | yes      | The interpolation factor. |
+| Name                                                                  | Type                                     | Required | Description               |
+| --------------------------------------------------------------------- | ---------------------------------------- | -------- | ------------------------- |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The color at `t = 0`.     |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The color at `t = 1`.     |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go) | `number`                                 | yes      | The interpolation factor. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Linearly interpolate between two colors.
 
@@ -918,6 +990,10 @@ Raise a color's HSL lightness by the given amount.
 
 ```ts [TypeScript]
 const result = await Color.lighten(color, amount);
+```
+
+```ts [WebAssembly]
+const result = Color.lighten(options);
 ```
 
 ```csharp [C#]
@@ -948,10 +1024,10 @@ auto result = Color::lighten(color, amount);
 
 **Parameters** (the fields of `ColorLightenOptions`)
 
-| Name                                                               | Type                                     | Required | Description           |
-| ------------------------------------------------------------------ | ---------------------------------------- | -------- | --------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
+| Name                                                                            | Type                                     | Required | Description           |
+| ------------------------------------------------------------------------------- | ---------------------------------------- | -------- | --------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with its HSL lightness raised
 
@@ -964,6 +1040,10 @@ Blend two colors using a weighted mix that accounts for alpha.
 ```ts [TypeScript]
 const result = await Color.mix(color, other);
 const result = await Color.mix(color, other, options);
+```
+
+```ts [WebAssembly]
+const result = Color.mix(options);
 ```
 
 ```csharp [C#]
@@ -998,12 +1078,12 @@ auto result = Color::mix(color, other, options);
 
 **Parameters** (the fields of `ColorMixOptions`)
 
-| Name                                                               | Type                                                       | Required | Description                        |
-| ------------------------------------------------------------------ | ---------------------------------------------------------- | -------- | ---------------------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                   |
-| `other` (TypeScript, Java, Python, Rust, C++) · `Other` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The second color.                  |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)   | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`).   |
-| `weight` (TypeScript, Java, Python, Rust, C++) · `Weight` (C#, Go) | `number` \| `null`                                         |          | The mixing weight (default `0.5`). |
+| Name                                                                            | Type                                                       | Required | Description                        |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ---------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                   |
+| `other` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Other` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The second color.                  |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)   | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`).   |
+| `weight` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Weight` (C#, Go) | `number` \| `null`                                         |          | The mixing weight (default `0.5`). |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The blended color
 
@@ -1015,6 +1095,10 @@ Multiply a color RGB channels by a factor, preserving alpha.
 
 ```ts [TypeScript]
 const result = await Color.multiplyRgb(color, factor);
+```
+
+```ts [WebAssembly]
+const result = Color.multiplyRgb(options);
 ```
 
 ```csharp [C#]
@@ -1045,10 +1129,10 @@ auto result = Color::multiply_rgb(color, factor);
 
 **Parameters** (the fields of `ColorMultiplyRgbOptions`)
 
-| Name                                                               | Type                                     | Required | Description         |
-| ------------------------------------------------------------------ | ---------------------------------------- | -------- | ------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.    |
-| `factor` (TypeScript, Java, Python, Rust, C++) · `Factor` (C#, Go) | `number`                                 | yes      | The RGB multiplier. |
+| Name                                                                            | Type                                     | Required | Description         |
+| ------------------------------------------------------------------------------- | ---------------------------------------- | -------- | ------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.    |
+| `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go) | `number`                                 | yes      | The RGB multiplier. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Multiply a color RGB channels by a factor, preserving alpha.
 
@@ -1060,6 +1144,10 @@ Return a named color from the OpenTK palette.
 
 ```ts [TypeScript]
 const result = await Color.named(name);
+```
+
+```ts [WebAssembly]
+const result = Color.named(options);
 ```
 
 ```csharp [C#]
@@ -1090,9 +1178,9 @@ auto result = Color::named(name);
 
 **Parameters** (the fields of `ColorNamedOptions`)
 
-| Name                                                           | Type                                           | Required | Description             |
-| -------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------------------- |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go) | [ColorName](/reference/sdk/models/c#ColorName) | yes      | The palette color name. |
+| Name                                                                        | Type                                           | Required | Description             |
+| --------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------------------- |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go) | [ColorName](/reference/sdk/models/c#ColorName) | yes      | The palette color name. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Return a named color from the OpenTK palette.
 
@@ -1105,6 +1193,10 @@ Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 ```ts [TypeScript]
 const result = await Color.offset(color, delta);
 const result = await Color.offset(color, delta, options);
+```
+
+```ts [WebAssembly]
+const result = Color.offset(options);
 ```
 
 ```csharp [C#]
@@ -1139,11 +1231,11 @@ auto result = Color::offset(color, delta, options);
 
 **Parameters** (the fields of `ColorOffsetOptions`)
 
-| Name                                                             | Type                                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                 |
-| `delta` (TypeScript, Java, Python, Rust, C++) · `Delta` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4)                 | yes      | The per-component delta.         |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go) | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
+| Name                                                                          | Type                                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                 |
+| `delta` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Delta` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4)                 | yes      | The per-component delta.         |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go) | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with the component delta applied
 
@@ -1156,6 +1248,10 @@ Offset every keyframe in a color channel by a per-component delta.
 ```ts [TypeScript]
 const result = await Color.offsetChannel(channel, delta);
 const result = await Color.offsetChannel(channel, delta, options);
+```
+
+```ts [WebAssembly]
+const result = Color.offsetChannel(options);
 ```
 
 ```csharp [C#]
@@ -1190,11 +1286,11 @@ auto result = Color::offset_channel(channel, delta, options);
 
 **Parameters** (the fields of `ColorOffsetChannelOptions`)
 
-| Name                                                                 | Type                                                       | Required | Description                      |
-| -------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go) | [Channel2d](/reference/sdk/models/c#Channel2d)             | yes      | The color keyframe channel.      |
-| `delta` (TypeScript, Java, Python, Rust, C++) · `Delta` (C#, Go)     | [Vector4](/reference/sdk/models/v#Vector4)                 | yes      | The per-component delta.         |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)     | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
+| Name                                                                              | Type                                                       | Required | Description                      |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go) | [Channel2d](/reference/sdk/models/c#Channel2d)             | yes      | The color keyframe channel.      |
+| `delta` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Delta` (C#, Go)     | [Vector4](/reference/sdk/models/v#Vector4)                 | yes      | The per-component delta.         |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)     | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
 
 **Returns** [ChannelResult](/reference/sdk/models/c#ChannelResult): The color channel with the delta applied to every keyframe
 
@@ -1206,6 +1302,10 @@ Increase a color's alpha channel by the given amount.
 
 ```ts [TypeScript]
 const result = await Color.opacify(color, amount);
+```
+
+```ts [WebAssembly]
+const result = Color.opacify(options);
 ```
 
 ```csharp [C#]
@@ -1236,10 +1336,10 @@ auto result = Color::opacify(color, amount);
 
 **Parameters** (the fields of `ColorOpacifyOptions`)
 
-| Name                                                               | Type                                     | Required | Description           |
-| ------------------------------------------------------------------ | ---------------------------------------- | -------- | --------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
+| Name                                                                            | Type                                     | Required | Description           |
+| ------------------------------------------------------------------------------- | ---------------------------------------- | -------- | --------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with increased alpha
 
@@ -1252,6 +1352,10 @@ Jitter a color's components within seeded per-component ranges in the chosen spa
 ```ts [TypeScript]
 const result = await Color.randomize(color);
 const result = await Color.randomize(color, options);
+```
+
+```ts [WebAssembly]
+const result = Color.randomize(options);
 ```
 
 ```csharp [C#]
@@ -1286,13 +1390,13 @@ auto result = Color::randomize(color, options);
 
 **Parameters** (the fields of `ColorRandomizeOptions`)
 
-| Name                                                             | Type                                                       | Required | Description                           |
-| ---------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                      |
-| `max` (TypeScript, Java, Python, Rust, C++) · `Max` (C#, Go)     | [Vector4](/reference/sdk/models/v#Vector4) \| `null`       |          | The maximum component offset.         |
-| `min` (TypeScript, Java, Python, Rust, C++) · `Min` (C#, Go)     | [Vector4](/reference/sdk/models/v#Vector4) \| `null`       |          | The minimum component offset.         |
-| `seed` (TypeScript, Java, Python, Rust, C++) · `Seed` (C#, Go)   | `integer` \| `null`                                        |          | The deterministic randomization seed. |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go) | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`).      |
+| Name                                                                          | Type                                                       | Required | Description                           |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                      |
+| `max` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Max` (C#, Go)     | [Vector4](/reference/sdk/models/v#Vector4) \| `null`       |          | The maximum component offset.         |
+| `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go)     | [Vector4](/reference/sdk/models/v#Vector4) \| `null`       |          | The minimum component offset.         |
+| `seed` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Seed` (C#, Go)   | `integer` \| `null`                                        |          | The deterministic randomization seed. |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go) | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`).      |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with seeded jitter applied
 
@@ -1305,6 +1409,10 @@ Jitter every keyframe of a color channel within seeded per-component ranges.
 ```ts [TypeScript]
 const result = await Color.randomizeChannel(channel);
 const result = await Color.randomizeChannel(channel, options);
+```
+
+```ts [WebAssembly]
+const result = Color.randomizeChannel(options);
 ```
 
 ```csharp [C#]
@@ -1339,13 +1447,13 @@ auto result = Color::randomize_channel(channel, options);
 
 **Parameters** (the fields of `ColorRandomizeChannelOptions`)
 
-| Name                                                                 | Type                                                       | Required | Description                           |
-| -------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go) | [Channel2d](/reference/sdk/models/c#Channel2d)             | yes      | The color keyframe channel.           |
-| `max` (TypeScript, Java, Python, Rust, C++) · `Max` (C#, Go)         | [Vector4](/reference/sdk/models/v#Vector4) \| `null`       |          | The maximum component offset.         |
-| `min` (TypeScript, Java, Python, Rust, C++) · `Min` (C#, Go)         | [Vector4](/reference/sdk/models/v#Vector4) \| `null`       |          | The minimum component offset.         |
-| `seed` (TypeScript, Java, Python, Rust, C++) · `Seed` (C#, Go)       | `integer` \| `null`                                        |          | The deterministic randomization seed. |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)     | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`).      |
+| Name                                                                              | Type                                                       | Required | Description                           |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | ------------------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go) | [Channel2d](/reference/sdk/models/c#Channel2d)             | yes      | The color keyframe channel.           |
+| `max` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Max` (C#, Go)         | [Vector4](/reference/sdk/models/v#Vector4) \| `null`       |          | The maximum component offset.         |
+| `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go)         | [Vector4](/reference/sdk/models/v#Vector4) \| `null`       |          | The minimum component offset.         |
+| `seed` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Seed` (C#, Go)       | `integer` \| `null`                                        |          | The deterministic randomization seed. |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)     | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`).      |
 
 **Returns** [ChannelResult](/reference/sdk/models/c#ChannelResult): The color channel with seeded jitter applied to every keyframe
 
@@ -1357,6 +1465,10 @@ Rotate a color's HSL hue by the given angle in degrees.
 
 ```ts [TypeScript]
 const result = await Color.rotateHue(color, degrees);
+```
+
+```ts [WebAssembly]
+const result = Color.rotateHue(options);
 ```
 
 ```csharp [C#]
@@ -1387,10 +1499,10 @@ auto result = Color::rotate_hue(color, degrees);
 
 **Parameters** (the fields of `ColorRotateHueOptions`)
 
-| Name                                                                 | Type                                     | Required | Description                  |
-| -------------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)     | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.             |
-| `degrees` (TypeScript, Java, Python, Rust, C++) · `Degrees` (C#, Go) | `number`                                 | yes      | The hue rotation in degrees. |
+| Name                                                                              | Type                                     | Required | Description                  |
+| --------------------------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)     | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.             |
+| `degrees` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Degrees` (C#, Go) | `number`                                 | yes      | The hue rotation in degrees. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with its HSL hue rotated
 
@@ -1402,6 +1514,10 @@ Raise a color's HSL saturation by the given amount.
 
 ```ts [TypeScript]
 const result = await Color.saturate(color, amount);
+```
+
+```ts [WebAssembly]
+const result = Color.saturate(options);
 ```
 
 ```csharp [C#]
@@ -1432,10 +1548,10 @@ auto result = Color::saturate(color, amount);
 
 **Parameters** (the fields of `ColorSaturateOptions`)
 
-| Name                                                               | Type                                     | Required | Description           |
-| ------------------------------------------------------------------ | ---------------------------------------- | -------- | --------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
+| Name                                                                            | Type                                     | Required | Description           |
+| ------------------------------------------------------------------------------- | ---------------------------------------- | -------- | --------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with its HSL saturation raised
 
@@ -1448,6 +1564,10 @@ Multiply a color's components by a per-component factor in the chosen color spac
 ```ts [TypeScript]
 const result = await Color.scale(color, factor);
 const result = await Color.scale(color, factor, options);
+```
+
+```ts [WebAssembly]
+const result = Color.scale(options);
 ```
 
 ```csharp [C#]
@@ -1482,11 +1602,11 @@ auto result = Color::scale(color, factor, options);
 
 **Parameters** (the fields of `ColorScaleOptions`)
 
-| Name                                                               | Type                                                       | Required | Description                      |
-| ------------------------------------------------------------------ | ---------------------------------------------------------- | -------- | -------------------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                 |
-| `factor` (TypeScript, Java, Python, Rust, C++) · `Factor` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4)                 | yes      | The per-component factor.        |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)   | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
+| Name                                                                            | Type                                                       | Required | Description                      |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                 |
+| `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go) | [Vector4](/reference/sdk/models/v#Vector4)                 | yes      | The per-component factor.        |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)   | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with the component factors applied
 
@@ -1499,6 +1619,10 @@ Multiply every keyframe of a color channel by a per-component factor.
 ```ts [TypeScript]
 const result = await Color.scaleChannel(channel, factor);
 const result = await Color.scaleChannel(channel, factor, options);
+```
+
+```ts [WebAssembly]
+const result = Color.scaleChannel(options);
 ```
 
 ```csharp [C#]
@@ -1533,11 +1657,11 @@ auto result = Color::scale_channel(channel, factor, options);
 
 **Parameters** (the fields of `ColorScaleChannelOptions`)
 
-| Name                                                                 | Type                                                       | Required | Description                      |
-| -------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go) | [Channel2d](/reference/sdk/models/c#Channel2d)             | yes      | The color keyframe channel.      |
-| `factor` (TypeScript, Java, Python, Rust, C++) · `Factor` (C#, Go)   | [Vector4](/reference/sdk/models/v#Vector4)                 | yes      | The per-component factor.        |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)     | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
+| Name                                                                              | Type                                                       | Required | Description                      |
+| --------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go) | [Channel2d](/reference/sdk/models/c#Channel2d)             | yes      | The color keyframe channel.      |
+| `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go)   | [Vector4](/reference/sdk/models/v#Vector4)                 | yes      | The per-component factor.        |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)     | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
 
 **Returns** [ChannelResult](/reference/sdk/models/c#ChannelResult): The color channel with the factors applied to every keyframe
 
@@ -1550,6 +1674,10 @@ Replace one component of a color in the chosen color space.
 ```ts [TypeScript]
 const result = await Color.setComponent(color, component, value);
 const result = await Color.setComponent(color, component, value, options);
+```
+
+```ts [WebAssembly]
+const result = Color.setComponent(options);
 ```
 
 ```csharp [C#]
@@ -1584,12 +1712,12 @@ auto result = Color::set_component(color, component, value, options);
 
 **Parameters** (the fields of `ColorSetComponentOptions`)
 
-| Name                                                                     | Type                                                       | Required | Description                      |
-| ------------------------------------------------------------------------ | ---------------------------------------------------------- | -------- | -------------------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)         | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                 |
-| `component` (TypeScript, Java, Python, Rust, C++) · `Component` (C#, Go) | `integer`                                                  | yes      | The component index.             |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)         | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go)         | `number`                                                   | yes      | The new component value.         |
+| Name                                                                                  | Type                                                       | Required | Description                      |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)         | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                 |
+| `component` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Component` (C#, Go) | `integer`                                                  | yes      | The component index.             |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)         | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)         | `number`                                                   | yes      | The new component value.         |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with the selected component replaced
 
@@ -1602,6 +1730,10 @@ Mix a color toward black by the given weight.
 ```ts [TypeScript]
 const result = await Color.shade(color);
 const result = await Color.shade(color, options);
+```
+
+```ts [WebAssembly]
+const result = Color.shade(options);
 ```
 
 ```csharp [C#]
@@ -1636,11 +1768,11 @@ auto result = Color::shade(color, options);
 
 **Parameters** (the fields of `ColorShadeOptions`)
 
-| Name                                                               | Type                                                       | Required | Description                       |
-| ------------------------------------------------------------------ | ---------------------------------------------------------- | -------- | --------------------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                  |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)   | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`).  |
-| `weight` (TypeScript, Java, Python, Rust, C++) · `Weight` (C#, Go) | `number` \| `null`                                         |          | The shade weight (default `0.5`). |
+| Name                                                                            | Type                                                       | Required | Description                       |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | --------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                  |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)   | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`).  |
+| `weight` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Weight` (C#, Go) | `number` \| `null`                                         |          | The shade weight (default `0.5`). |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color mixed toward black
 
@@ -1653,6 +1785,10 @@ Mix a color toward white by the given weight.
 ```ts [TypeScript]
 const result = await Color.tint(color);
 const result = await Color.tint(color, options);
+```
+
+```ts [WebAssembly]
+const result = Color.tint(options);
 ```
 
 ```csharp [C#]
@@ -1687,11 +1823,11 @@ auto result = Color::tint(color, options);
 
 **Parameters** (the fields of `ColorTintOptions`)
 
-| Name                                                               | Type                                                       | Required | Description                      |
-| ------------------------------------------------------------------ | ---------------------------------------------------------- | -------- | -------------------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                 |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go)   | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
-| `weight` (TypeScript, Java, Python, Rust, C++) · `Weight` (C#, Go) | `number` \| `null`                                         |          | The tint weight (default `0.5`). |
+| Name                                                                            | Type                                                       | Required | Description                      |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                 |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go)   | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
+| `weight` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Weight` (C#, Go) | `number` \| `null`                                         |          | The tint weight (default `0.5`). |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color mixed toward white
 
@@ -1703,6 +1839,10 @@ Convert a color to its HSL vector `[h, s, l, a]`.
 
 ```ts [TypeScript]
 const result = await Color.toHsl(color);
+```
+
+```ts [WebAssembly]
+const result = Color.toHsl(options);
 ```
 
 ```csharp [C#]
@@ -1733,9 +1873,9 @@ auto result = Color::to_hsl(color);
 
 **Parameters** (the fields of `ColorToHslOptions`)
 
-| Name                                                             | Type                                     | Required | Description      |
-| ---------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color. |
+| Name                                                                          | Type                                     | Required | Description      |
+| ----------------------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color. |
 
 **Returns** [Vector4Result](/reference/sdk/models/v#Vector4Result): Convert a color to its HSL vector `[h, s, l, a]`.
 
@@ -1747,6 +1887,10 @@ Convert a color to 8-bit RGBA channels.
 
 ```ts [TypeScript]
 const result = await Color.toRgba8(color);
+```
+
+```ts [WebAssembly]
+const result = Color.toRgba8(options);
 ```
 
 ```csharp [C#]
@@ -1777,9 +1921,9 @@ auto result = Color::to_rgba8(color);
 
 **Parameters** (the fields of `ColorToRgba8Options`)
 
-| Name                                                             | Type                                     | Required | Description      |
-| ---------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color. |
+| Name                                                                          | Type                                     | Required | Description      |
+| ----------------------------------------------------------------------------- | ---------------------------------------- | -------- | ---------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color. |
 
 **Returns** [RgbaColorResult](/reference/sdk/models/r#RgbaColorResult): Convert a color to 8-bit RGBA channels.
 
@@ -1792,6 +1936,10 @@ Convert a color to an (x, y, z, w) tuple in the chosen color space.
 ```ts [TypeScript]
 const result = await Color.toSpace(color);
 const result = await Color.toSpace(color, options);
+```
+
+```ts [WebAssembly]
+const result = Color.toSpace(options);
 ```
 
 ```csharp [C#]
@@ -1826,10 +1974,10 @@ auto result = Color::to_space(color, options);
 
 **Parameters** (the fields of `ColorToSpaceOptions`)
 
-| Name                                                             | Type                                                       | Required | Description                      |
-| ---------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                 |
-| `space` (TypeScript, Java, Python, Rust, C++) · `Space` (C#, Go) | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
+| Name                                                                          | Type                                                       | Required | Description                      |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------- | -------- | -------------------------------- |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4)                   | yes      | The input color.                 |
+| `space` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Space` (C#, Go) | [ColorSpace](/reference/sdk/models/c#ColorSpace) \| `null` |          | The color space (default `rgb`). |
 
 **Returns** [NumberListResult](/reference/sdk/models/n#NumberListResult): The color components in the requested color space
 
@@ -1841,6 +1989,10 @@ Decrease a color's alpha channel by the given amount.
 
 ```ts [TypeScript]
 const result = await Color.transparentize(color, amount);
+```
+
+```ts [WebAssembly]
+const result = Color.transparentize(options);
 ```
 
 ```csharp [C#]
@@ -1871,10 +2023,10 @@ auto result = Color::transparentize(color, amount);
 
 **Parameters** (the fields of `ColorTransparentizeOptions`)
 
-| Name                                                               | Type                                     | Required | Description           |
-| ------------------------------------------------------------------ | ---------------------------------------- | -------- | --------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
+| Name                                                                            | Type                                     | Required | Description           |
+| ------------------------------------------------------------------------------- | ---------------------------------------- | -------- | --------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                 | yes      | The operation amount. |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)   | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.      |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with decreased alpha
 
@@ -1886,6 +2038,10 @@ Return a color with its alpha channel set to the given value.
 
 ```ts [TypeScript]
 const result = await Color.withAlpha(color, alpha);
+```
+
+```ts [WebAssembly]
+const result = Color.withAlpha(options);
 ```
 
 ```csharp [C#]
@@ -1916,9 +2072,9 @@ auto result = Color::with_alpha(color, alpha);
 
 **Parameters** (the fields of `ColorWithAlphaOptions`)
 
-| Name                                                             | Type                                     | Required | Description       |
-| ---------------------------------------------------------------- | ---------------------------------------- | -------- | ----------------- |
-| `alpha` (TypeScript, Java, Python, Rust, C++) · `Alpha` (C#, Go) | `number`                                 | yes      | The target alpha. |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.  |
+| Name                                                                          | Type                                     | Required | Description       |
+| ----------------------------------------------------------------------------- | ---------------------------------------- | -------- | ----------------- |
+| `alpha` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Alpha` (C#, Go) | `number`                                 | yes      | The target alpha. |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go) | [Color4](/reference/sdk/models/c#Color4) | yes      | The input color.  |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): The color with alpha set to the requested value

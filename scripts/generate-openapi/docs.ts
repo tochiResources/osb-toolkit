@@ -59,6 +59,17 @@ const profiles: SdkProfile[] = [
     restOptions: 'Omit<Options, positional fields>',
   },
   {
+    id: 'wasm',
+    language: 'WebAssembly',
+    package: '@tochii/osb-sdk-wasm',
+    version: () => JSON.parse(read('packages/wasm/package.json')).version,
+    manifest: 'packages/wasm/package.json',
+    methods: 'camel',
+    parameters: 'camel',
+    members: 'camel',
+    overloads: false,
+  },
+  {
     id: 'csharp',
     language: 'C#',
     package: 'tochiRes.osbTK',

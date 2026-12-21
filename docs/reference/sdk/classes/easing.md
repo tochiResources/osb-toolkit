@@ -38,6 +38,10 @@ const result = await Easing.amplifyBezier(x1, y1, x2, y2, t);
 const result = await Easing.amplifyBezier(x1, y1, x2, y2, t, options);
 ```
 
+```ts [WebAssembly]
+const result = Easing.amplifyBezier(options);
+```
+
 ```csharp [C#]
 var result = Easing.AmplifyBezier(x1, y1, x2, y2, t);
 var result = Easing.AmplifyBezier(x1, y1, x2, y2, t, options);
@@ -70,14 +74,14 @@ auto result = Easing::amplify_bezier(x1, y1, x2, y2, t, options);
 
 **Parameters** (the fields of `EasingAmplifyBezierOptions`)
 
-| Name                                                               | Type               | Required | Description                             |
-| ------------------------------------------------------------------ | ------------------ | -------- | --------------------------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` \| `null` |          | The amplification amount (default `2`). |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`           | yes      | The normalized time.                    |
-| `x1` (TypeScript, Java, Python, Rust, C++) · `X1` (C#, Go)         | `number`           | yes      | The cubic-bezier x1 control point.      |
-| `x2` (TypeScript, Java, Python, Rust, C++) · `X2` (C#, Go)         | `number`           | yes      | The cubic-bezier x2 control point.      |
-| `y1` (TypeScript, Java, Python, Rust, C++) · `Y1` (C#, Go)         | `number`           | yes      | The cubic-bezier y1 control point.      |
-| `y2` (TypeScript, Java, Python, Rust, C++) · `Y2` (C#, Go)         | `number`           | yes      | The cubic-bezier y2 control point.      |
+| Name                                                                            | Type               | Required | Description                             |
+| ------------------------------------------------------------------------------- | ------------------ | -------- | --------------------------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` \| `null` |          | The amplification amount (default `2`). |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`           | yes      | The normalized time.                    |
+| `x1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X1` (C#, Go)         | `number`           | yes      | The cubic-bezier x1 control point.      |
+| `x2` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X2` (C#, Go)         | `number`           | yes      | The cubic-bezier x2 control point.      |
+| `y1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y1` (C#, Go)         | `number`           | yes      | The cubic-bezier y1 control point.      |
+| `y2` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y2` (C#, Go)         | `number`           | yes      | The cubic-bezier y2 control point.      |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The amplified cubic-bezier easing value at `t`
 
@@ -89,6 +93,10 @@ Strengthen or relax an easing curve toward linear while keeping its endpoints fi
 
 ```ts [TypeScript]
 const result = await Easing.amplifyEasing(easing, t, amount);
+```
+
+```ts [WebAssembly]
+const result = Easing.amplifyEasing(options);
 ```
 
 ```csharp [C#]
@@ -119,11 +127,11 @@ auto result = Easing::amplify_easing(easing, t, amount);
 
 **Parameters** (the fields of `EasingAmplifyEasingOptions`)
 
-| Name                                                               | Type                                           | Required | Description               |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | ------------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                       | yes      | The amplification amount. |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function.      |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time.      |
+| Name                                                                            | Type                                           | Required | Description               |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ------------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number`                                       | yes      | The amplification amount. |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function.      |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time.      |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The amplified easing value
 
@@ -135,6 +143,10 @@ Evaluate a named easing function at a normalized time in 0..1.
 
 ```ts [TypeScript]
 const result = await Easing.applyEasing(easing, t);
+```
+
+```ts [WebAssembly]
+const result = Easing.applyEasing(options);
 ```
 
 ```csharp [C#]
@@ -165,10 +177,10 @@ auto result = Easing::apply_easing(easing, t);
 
 **Parameters** (the fields of `ApplyEasingOptions`)
 
-| Name                                                               | Type                                           | Required | Description                         |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | ----------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function.                |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time in `0.0..=1.0`. |
+| Name                                                                            | Type                                           | Required | Description                         |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ----------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function.                |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time in `0.0..=1.0`. |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The eased value at `t`
 
@@ -180,6 +192,10 @@ Evaluate a cubic-bezier easing curve at normalized time t.
 
 ```ts [TypeScript]
 const result = await Easing.bezierValue(x1, y1, x2, y2, t);
+```
+
+```ts [WebAssembly]
+const result = Easing.bezierValue(options);
 ```
 
 ```csharp [C#]
@@ -210,13 +226,13 @@ auto result = Easing::bezier_value(x1, y1, x2, y2, t);
 
 **Parameters** (the fields of `EasingBezierValueOptions`)
 
-| Name                                                       | Type     | Required | Description                        |
-| ---------------------------------------------------------- | -------- | -------- | ---------------------------------- |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)   | `number` | yes      | The normalized time.               |
-| `x1` (TypeScript, Java, Python, Rust, C++) · `X1` (C#, Go) | `number` | yes      | The cubic-bezier x1 control point. |
-| `x2` (TypeScript, Java, Python, Rust, C++) · `X2` (C#, Go) | `number` | yes      | The cubic-bezier x2 control point. |
-| `y1` (TypeScript, Java, Python, Rust, C++) · `Y1` (C#, Go) | `number` | yes      | The cubic-bezier y1 control point. |
-| `y2` (TypeScript, Java, Python, Rust, C++) · `Y2` (C#, Go) | `number` | yes      | The cubic-bezier y2 control point. |
+| Name                                                                    | Type     | Required | Description                        |
+| ----------------------------------------------------------------------- | -------- | -------- | ---------------------------------- |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)   | `number` | yes      | The normalized time.               |
+| `x1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X1` (C#, Go) | `number` | yes      | The cubic-bezier x1 control point. |
+| `x2` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X2` (C#, Go) | `number` | yes      | The cubic-bezier x2 control point. |
+| `y1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y1` (C#, Go) | `number` | yes      | The cubic-bezier y1 control point. |
+| `y2` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y2` (C#, Go) | `number` | yes      | The cubic-bezier y2 control point. |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The cubic-bezier easing value at `t`
 
@@ -229,6 +245,10 @@ Blend the outputs of two easing functions by an amount in 0..1.
 ```ts [TypeScript]
 const result = await Easing.blendEasing(a, b, t);
 const result = await Easing.blendEasing(a, b, t, options);
+```
+
+```ts [WebAssembly]
+const result = Easing.blendEasing(options);
 ```
 
 ```csharp [C#]
@@ -263,12 +283,12 @@ auto result = Easing::blend_easing(a, b, t, options);
 
 **Parameters** (the fields of `EasingBlendEasingOptions`)
 
-| Name                                                               | Type                                           | Required | Description                       |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | --------------------------------- |
-| `a` (TypeScript, Java, Python, Rust, C++) · `A` (C#, Go)           | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The first easing.                 |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` \| `null`                             |          | The blend amount (default `0.5`). |
-| `b` (TypeScript, Java, Python, Rust, C++) · `B` (C#, Go)           | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The second easing.                |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time.              |
+| Name                                                                            | Type                                           | Required | Description                       |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | --------------------------------- |
+| `a` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `A` (C#, Go)           | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The first easing.                 |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go) | `number` \| `null`                             |          | The blend amount (default `0.5`). |
+| `b` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `B` (C#, Go)           | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The second easing.                |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time.              |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The blended easing value
 
@@ -281,6 +301,10 @@ Dispatch a raw easing helper by name.
 ```ts [TypeScript]
 const result = await Easing.call(name);
 const result = await Easing.call(name, input);
+```
+
+```ts [WebAssembly]
+const result = Easing.call(options);
 ```
 
 ```csharp [C#]
@@ -315,10 +339,10 @@ auto result = Easing::call(name, input);
 
 **Parameters** (the fields of `HelperOptions`)
 
-| Name                                                             | Type     | Required | Description                                                                 |
-| ---------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
+| Name                                                                          | Type     | Required | Description                                                                 |
+| ----------------------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
 **Returns** [HelperResult](/reference/sdk/models/h#HelperResult): The scalar easing value or sample list returned by the invoked easing helper
 
@@ -330,6 +354,10 @@ Compose two easing functions as outer(inner(t)).
 
 ```ts [TypeScript]
 const result = await Easing.composeEasing(outer, inner, t);
+```
+
+```ts [WebAssembly]
+const result = Easing.composeEasing(options);
 ```
 
 ```csharp [C#]
@@ -360,11 +388,11 @@ auto result = Easing::compose_easing(outer, inner, t);
 
 **Parameters** (the fields of `EasingComposeEasingOptions`)
 
-| Name                                                             | Type                                           | Required | Description          |
-| ---------------------------------------------------------------- | ---------------------------------------------- | -------- | -------------------- |
-| `inner` (TypeScript, Java, Python, Rust, C++) · `Inner` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The inner easing.    |
-| `outer` (TypeScript, Java, Python, Rust, C++) · `Outer` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The outer easing.    |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)         | `number`                                       | yes      | The normalized time. |
+| Name                                                                          | Type                                           | Required | Description          |
+| ----------------------------------------------------------------------------- | ---------------------------------------------- | -------- | -------------------- |
+| `inner` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Inner` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The inner easing.    |
+| `outer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Outer` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The outer easing.    |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)         | `number`                                       | yes      | The normalized time. |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The composed easing value
 
@@ -377,6 +405,10 @@ Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 ```ts [TypeScript]
 const result = await Easing.easingValue(t);
 const result = await Easing.easingValue(t, easing);
+```
+
+```ts [WebAssembly]
+const result = Easing.easingValue(options);
 ```
 
 ```csharp [C#]
@@ -411,10 +443,10 @@ auto result = Easing::easing_value(t, easing);
 
 **Parameters** (the fields of `EasingValueOptions`)
 
-| Name                                                               | Type                                               | Required | Description                                       |
-| ------------------------------------------------------------------ | -------------------------------------------------- | -------- | ------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go) | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function or custom cubic-bezier curve. |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                           | yes      | The normalized time in `0.0..=1.0`.               |
+| Name                                                                            | Type                                               | Required | Description                                       |
+| ------------------------------------------------------------------------------- | -------------------------------------------------- | -------- | ------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go) | [EasingValue](/reference/sdk/models/e#EasingValue) |          | The easing function or custom cubic-bezier curve. |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                           | yes      | The normalized time in `0.0..=1.0`.               |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The eased value at `t` for the named or cubic-bezier easing
 
@@ -426,6 +458,10 @@ Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
 ```ts [TypeScript]
 const result = await Easing.mirrorEasing(easing, t);
+```
+
+```ts [WebAssembly]
+const result = Easing.mirrorEasing(options);
 ```
 
 ```csharp [C#]
@@ -456,10 +492,10 @@ auto result = Easing::mirror_easing(easing, t);
 
 **Parameters** (the fields of `EasingMirrorEasingOptions`)
 
-| Name                                                               | Type                                           | Required | Description          |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | -------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function. |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time. |
+| Name                                                                            | Type                                           | Required | Description          |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | -------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function. |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time. |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The mirrored easing value
 
@@ -471,6 +507,10 @@ Run an easing forward over the first half and backward over the second.
 
 ```ts [TypeScript]
 const result = await Easing.pingPongEasing(easing, t);
+```
+
+```ts [WebAssembly]
+const result = Easing.pingPongEasing(options);
 ```
 
 ```csharp [C#]
@@ -501,10 +541,10 @@ auto result = Easing::ping_pong_easing(easing, t);
 
 **Parameters** (the fields of `EasingPingPongEasingOptions`)
 
-| Name                                                               | Type                                           | Required | Description          |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | -------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function. |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time. |
+| Name                                                                            | Type                                           | Required | Description          |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | -------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function. |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time. |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The ping-ponged easing value
 
@@ -516,6 +556,10 @@ Evaluate a piecewise easing remap defined by segments.
 
 ```ts [TypeScript]
 const result = await Easing.remapEasing(segments, t);
+```
+
+```ts [WebAssembly]
+const result = Easing.remapEasing(options);
 ```
 
 ```csharp [C#]
@@ -546,10 +590,10 @@ auto result = Easing::remap_easing(segments, t);
 
 **Parameters** (the fields of `EasingRemapEasingOptions`)
 
-| Name                                                                   | Type                                                     | Required | Description                   |
-| ---------------------------------------------------------------------- | -------------------------------------------------------- | -------- | ----------------------------- |
-| `segments` (TypeScript, Java, Python, Rust, C++) · `Segments` (C#, Go) | [EasingSegment](/reference/sdk/models/e#EasingSegment)[] | yes      | The piecewise remap segments. |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)               | `number`                                                 | yes      | The normalized time.          |
+| Name                                                                                | Type                                                     | Required | Description                   |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------- | -------- | ----------------------------- |
+| `segments` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Segments` (C#, Go) | [EasingSegment](/reference/sdk/models/e#EasingSegment)[] | yes      | The piecewise remap segments. |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)               | `number`                                                 | yes      | The normalized time.          |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The remapped easing value
 
@@ -562,6 +606,10 @@ Tile an easing function a number of times across normalized time.
 ```ts [TypeScript]
 const result = await Easing.repeatEasing(easing, t);
 const result = await Easing.repeatEasing(easing, t, options);
+```
+
+```ts [WebAssembly]
+const result = Easing.repeatEasing(options);
 ```
 
 ```csharp [C#]
@@ -596,11 +644,11 @@ auto result = Easing::repeat_easing(easing, t, options);
 
 **Parameters** (the fields of `EasingRepeatEasingOptions`)
 
-| Name                                                               | Type                                           | Required | Description                     |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | ------------------------------- |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)   | `integer` \| `null`                            |          | The repeat count (default `2`). |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function.            |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time.            |
+| Name                                                                            | Type                                           | Required | Description                     |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ------------------------------- |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)   | `integer` \| `null`                            |          | The repeat count (default `2`). |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function.            |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time.            |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The repeated easing value
 
@@ -612,6 +660,10 @@ Time-reverse an easing function while keeping the endpoints fixed.
 
 ```ts [TypeScript]
 const result = await Easing.reverseEasing(easing, t);
+```
+
+```ts [WebAssembly]
+const result = Easing.reverseEasing(options);
 ```
 
 ```csharp [C#]
@@ -642,10 +694,10 @@ auto result = Easing::reverse_easing(easing, t);
 
 **Parameters** (the fields of `EasingReverseEasingOptions`)
 
-| Name                                                               | Type                                           | Required | Description          |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | -------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function. |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time. |
+| Name                                                                            | Type                                           | Required | Description          |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | -------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function. |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time. |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The time-reversed easing value
 
@@ -658,6 +710,10 @@ Sample a cubic-bezier easing curve into a list of values.
 ```ts [TypeScript]
 const result = await Easing.sampleBezier(x1, y1, x2, y2);
 const result = await Easing.sampleBezier(x1, y1, x2, y2, options);
+```
+
+```ts [WebAssembly]
+const result = Easing.sampleBezier(options);
 ```
 
 ```csharp [C#]
@@ -692,13 +748,13 @@ auto result = Easing::sample_bezier(x1, y1, x2, y2, options);
 
 **Parameters** (the fields of `EasingSampleBezierOptions`)
 
-| Name                                                             | Type                | Required | Description                        |
-| ---------------------------------------------------------------- | ------------------- | -------- | ---------------------------------- |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go) | `integer` \| `null` |          | The sample count (default `8`).    |
-| `x1` (TypeScript, Java, Python, Rust, C++) · `X1` (C#, Go)       | `number`            | yes      | The cubic-bezier x1 control point. |
-| `x2` (TypeScript, Java, Python, Rust, C++) · `X2` (C#, Go)       | `number`            | yes      | The cubic-bezier x2 control point. |
-| `y1` (TypeScript, Java, Python, Rust, C++) · `Y1` (C#, Go)       | `number`            | yes      | The cubic-bezier y1 control point. |
-| `y2` (TypeScript, Java, Python, Rust, C++) · `Y2` (C#, Go)       | `number`            | yes      | The cubic-bezier y2 control point. |
+| Name                                                                          | Type                | Required | Description                        |
+| ----------------------------------------------------------------------------- | ------------------- | -------- | ---------------------------------- |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go) | `integer` \| `null` |          | The sample count (default `8`).    |
+| `x1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X1` (C#, Go)       | `number`            | yes      | The cubic-bezier x1 control point. |
+| `x2` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `X2` (C#, Go)       | `number`            | yes      | The cubic-bezier x2 control point. |
+| `y1` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y1` (C#, Go)       | `number`            | yes      | The cubic-bezier y1 control point. |
+| `y2` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Y2` (C#, Go)       | `number`            | yes      | The cubic-bezier y2 control point. |
 
 **Returns** [NumberListResult](/reference/sdk/models/n#NumberListResult): The evenly spaced cubic-bezier samples
 
@@ -711,6 +767,10 @@ Sample a named easing function into a list of evenly spaced values.
 ```ts [TypeScript]
 const result = await Easing.sampleEasing(easing);
 const result = await Easing.sampleEasing(easing, options);
+```
+
+```ts [WebAssembly]
+const result = Easing.sampleEasing(options);
 ```
 
 ```csharp [C#]
@@ -745,10 +805,10 @@ auto result = Easing::sample_easing(easing, options);
 
 **Parameters** (the fields of `EasingSampleEasingOptions`)
 
-| Name                                                               | Type                                           | Required | Description                     |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | ------------------------------- |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)   | `integer` \| `null`                            |          | The sample count (default `8`). |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function.            |
+| Name                                                                            | Type                                           | Required | Description                     |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ------------------------------- |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)   | `integer` \| `null`                            |          | The sample count (default `8`). |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function.            |
 
 **Returns** [NumberListResult](/reference/sdk/models/n#NumberListResult): The evenly spaced easing samples
 
@@ -760,6 +820,10 @@ Return the stagger offset for an element index and step.
 
 ```ts [TypeScript]
 const result = await Easing.staggerEasing(index, step);
+```
+
+```ts [WebAssembly]
+const result = Easing.staggerEasing(options);
 ```
 
 ```csharp [C#]
@@ -790,10 +854,10 @@ auto result = Easing::stagger_easing(index, step);
 
 **Parameters** (the fields of `EasingStaggerEasingOptions`)
 
-| Name                                                             | Type      | Required | Description        |
-| ---------------------------------------------------------------- | --------- | -------- | ------------------ |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The stagger index. |
-| `step` (TypeScript, Java, Python, Rust, C++) · `Step` (C#, Go)   | `number`  | yes      | The stagger step.  |
+| Name                                                                          | Type      | Required | Description        |
+| ----------------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The stagger index. |
+| `step` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Step` (C#, Go)   | `number`  | yes      | The stagger step.  |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The stagger offset in milliseconds
 
@@ -805,6 +869,10 @@ Evaluate an easing over a subrange by remapping normalized time before applying 
 
 ```ts [TypeScript]
 const result = await Easing.stretchEasing(easing, t, from, to);
+```
+
+```ts [WebAssembly]
+const result = Easing.stretchEasing(options);
 ```
 
 ```csharp [C#]
@@ -835,11 +903,11 @@ auto result = Easing::stretch_easing(easing, t, from, to);
 
 **Parameters** (the fields of `EasingStretchEasingOptions`)
 
-| Name                                                               | Type                                           | Required | Description            |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | ---------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function.   |
-| `from` (TypeScript, Java, Python, Rust, C++) · `From` (C#, Go)     | `number`                                       | yes      | The remap range start. |
-| `t` (TypeScript, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time.   |
-| `to` (TypeScript, Java, Python, Rust, C++) · `To` (C#, Go)         | `number`                                       | yes      | The remap range end.   |
+| Name                                                                            | Type                                           | Required | Description            |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ---------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go) | [OsbEasing](/reference/sdk/models/o#OsbEasing) | yes      | The easing function.   |
+| `from` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `From` (C#, Go)     | `number`                                       | yes      | The remap range start. |
+| `t` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `T` (C#, Go)           | `number`                                       | yes      | The normalized time.   |
+| `to` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `To` (C#, Go)         | `number`                                       | yes      | The remap range end.   |
 
 **Returns** [EasingResult](/reference/sdk/models/e#EasingResult): The eased value over the remapped subrange

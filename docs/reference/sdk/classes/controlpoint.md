@@ -23,6 +23,10 @@ Return the control point's effective beats per minute.
 const result = await controlPoint.bpm();
 ```
 
+```ts [WebAssembly]
+const result = controlPoint.bpm();
+```
+
 ```csharp [C#]
 var result = controlPoint.Bpm();
 ```
@@ -51,9 +55,9 @@ auto result = control_point.bpm();
 
 **Parameters**
 
-| Name                                                                                              | Type                                                 | Required | Description                                     |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------- |
-| `controlPoint` (TypeScript, Java, Python) · `ControlPoint` (C#, Go) · `control_point` (Rust, C++) | [ControlPoint](/reference/sdk/models/c#ControlPoint) | yes      | The control point whose properties are queried. |
+| Name                                                                                                           | Type                                                 | Required | Description                                     |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------- |
+| `controlPoint` (TypeScript, WebAssembly, Java, Python) · `ControlPoint` (C#, Go) · `control_point` (Rust, C++) | [ControlPoint](/reference/sdk/models/c#ControlPoint) | yes      | The control point whose properties are queried. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The BPM for the control point
 
@@ -65,6 +69,10 @@ Update the control point runtime value's fields and return it.
 
 ```ts [TypeScript]
 const result = await controlPoint.configure();
+```
+
+```ts [WebAssembly]
+const result = controlPoint.configure();
 ```
 
 ```csharp [C#]
@@ -95,12 +103,12 @@ auto result = control_point.configure();
 
 **Parameters**
 
-| Name                                                                                              | Type                                                           | Required | Description                             |
-| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | --------------------------------------- |
-| `controlPoint` (TypeScript, Java, Python) · `ControlPoint` (C#, Go) · `control_point` (Rust, C++) | [ControlPoint](/reference/sdk/models/c#ControlPoint) \| `null` |          | The control point to update.            |
-| `isKiai` (TypeScript, Java, Python) · `IsKiai` (C#, Go) · `is_kiai` (Rust, C++)                   | `boolean` \| `null`                                            |          | Whether kiai time is active.            |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number` \| `null`                                             |          | The point's start time in milliseconds. |
-| `volume` (TypeScript, Java, Python, Rust, C++) · `Volume` (C#, Go)                                | `number` \| `null`                                             |          | The default sample volume.              |
+| Name                                                                                                           | Type                                                           | Required | Description                             |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | --------------------------------------- |
+| `controlPoint` (TypeScript, WebAssembly, Java, Python) · `ControlPoint` (C#, Go) · `control_point` (Rust, C++) | [ControlPoint](/reference/sdk/models/c#ControlPoint) \| `null` |          | The control point to update.            |
+| `isKiai` (TypeScript, WebAssembly, Java, Python) · `IsKiai` (C#, Go) · `is_kiai` (Rust, C++)                   | `boolean` \| `null`                                            |          | Whether kiai time is active.            |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number` \| `null`                                             |          | The point's start time in milliseconds. |
+| `volume` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Volume` (C#, Go)                                | `number` \| `null`                                             |          | The default sample volume.              |
 
 **Returns** [ControlPoint](/reference/sdk/models/c#ControlPoint): Update the control point runtime value's fields and return it.
 
@@ -112,6 +120,10 @@ Return whether the control point is inherited rather than a red timing point.
 
 ```ts [TypeScript]
 const result = await controlPoint.isInherited();
+```
+
+```ts [WebAssembly]
+const result = controlPoint.isInherited();
 ```
 
 ```csharp [C#]
@@ -142,8 +154,8 @@ auto result = control_point.is_inherited();
 
 **Parameters**
 
-| Name                                                                                              | Type                                                 | Required | Description                                     |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------- |
-| `controlPoint` (TypeScript, Java, Python) · `ControlPoint` (C#, Go) · `control_point` (Rust, C++) | [ControlPoint](/reference/sdk/models/c#ControlPoint) | yes      | The control point whose properties are queried. |
+| Name                                                                                                           | Type                                                 | Required | Description                                     |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------- |
+| `controlPoint` (TypeScript, WebAssembly, Java, Python) · `ControlPoint` (C#, Go) · `control_point` (Rust, C++) | [ControlPoint](/reference/sdk/models/c#ControlPoint) | yes      | The control point whose properties are queried. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the control point is inherited

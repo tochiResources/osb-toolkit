@@ -26,6 +26,10 @@ const result = await Origin.call(name);
 const result = await Origin.call(name, input);
 ```
 
+```ts [WebAssembly]
+const result = Origin.call(options);
+```
+
 ```csharp [C#]
 var result = Origin.Call(name);
 var result = Origin.Call(name, input);
@@ -58,10 +62,10 @@ auto result = Origin::call(name, input);
 
 **Parameters** (the fields of `HelperOptions`)
 
-| Name                                                             | Type     | Required | Description                                                                 |
-| ---------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
+| Name                                                                          | Type     | Required | Description                                                                 |
+| ----------------------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
 **Returns** [HelperResult](/reference/sdk/models/h#HelperResult): The vector or boolean returned by the invoked origin helper
 
@@ -73,6 +77,10 @@ Return an anchor origin's offset vector for an image size.
 
 ```ts [TypeScript]
 const result = await Origin.getOriginVector(origin, width, height);
+```
+
+```ts [WebAssembly]
+const result = Origin.getOriginVector(options);
 ```
 
 ```csharp [C#]
@@ -103,11 +111,11 @@ auto result = Origin::get_origin_vector(origin, width, height);
 
 **Parameters** (the fields of `OriginGetOriginVectorOptions`)
 
-| Name                                                               | Type                                           | Required | Description        |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | ------------------ |
-| `height` (TypeScript, Java, Python, Rust, C++) · `Height` (C#, Go) | `number`                                       | yes      | The image height.  |
-| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go) | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) | yes      | The anchor origin. |
-| `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                       | yes      | The image width.   |
+| Name                                                                            | Type                                           | Required | Description        |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ------------------ |
+| `height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Height` (C#, Go) | `number`                                       | yes      | The image height.  |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go) | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) | yes      | The anchor origin. |
+| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                       | yes      | The image width.   |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): The anchor offset vector for the origin
 
@@ -119,6 +127,10 @@ Check whether a rotated sprite's bounds intersect the screen.
 
 ```ts [TypeScript]
 const result = await Origin.inScreenBounds(position, size, rotation, origin);
+```
+
+```ts [WebAssembly]
+const result = Origin.inScreenBounds(options);
 ```
 
 ```csharp [C#]
@@ -149,12 +161,12 @@ auto result = Origin::in_screen_bounds(position, size, rotation, origin);
 
 **Parameters** (the fields of `OriginInScreenBoundsOptions`)
 
-| Name                                                                   | Type                                       | Required | Description                 |
-| ---------------------------------------------------------------------- | ------------------------------------------ | -------- | --------------------------- |
-| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go)     | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The resolved origin offset. |
-| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The sprite centre.          |
-| `rotation` (TypeScript, Java, Python, Rust, C++) · `Rotation` (C#, Go) | `number`                                   | yes      | The rotation in radians.    |
-| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)         | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The sprite size.            |
+| Name                                                                                | Type                                       | Required | Description                 |
+| ----------------------------------------------------------------------------------- | ------------------------------------------ | -------- | --------------------------- |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)     | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The resolved origin offset. |
+| `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The sprite centre.          |
+| `rotation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rotation` (C#, Go) | `number`                                   | yes      | The rotation in radians.    |
+| `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)         | [Vector2](/reference/sdk/models/v#Vector2) | yes      | The sprite size.            |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the sampled sprite bounds intersect the screen
 
@@ -166,6 +178,10 @@ Resolve a 2D anchor point relative to an image size and origin.
 
 ```ts [TypeScript]
 const result = await Origin.resolveAnchor(origin, anchor, width, height);
+```
+
+```ts [WebAssembly]
+const result = Origin.resolveAnchor(options);
 ```
 
 ```csharp [C#]
@@ -196,12 +212,12 @@ auto result = Origin::resolve_anchor(origin, anchor, width, height);
 
 **Parameters** (the fields of `OriginResolveAnchorOptions`)
 
-| Name                                                               | Type                                           | Required | Description                          |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | ------------------------------------ |
-| `anchor` (TypeScript, Java, Python, Rust, C++) · `Anchor` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2)     | yes      | The anchor offset in texture pixels. |
-| `height` (TypeScript, Java, Python, Rust, C++) · `Height` (C#, Go) | `number`                                       | yes      | The image height.                    |
-| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go) | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) | yes      | The anchor origin.                   |
-| `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                       | yes      | The image width.                     |
+| Name                                                                            | Type                                           | Required | Description                          |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ------------------------------------ |
+| `anchor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Anchor` (C#, Go) | [Vector2](/reference/sdk/models/v#Vector2)     | yes      | The anchor offset in texture pixels. |
+| `height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Height` (C#, Go) | `number`                                       | yes      | The image height.                    |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go) | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) | yes      | The anchor origin.                   |
+| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                       | yes      | The image width.                     |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): The resolved 2D anchor point
 
@@ -213,6 +229,10 @@ Resolve a 3D anchor point relative to an image size and origin.
 
 ```ts [TypeScript]
 const result = await Origin.resolveAnchor3d(origin, anchor, width, height);
+```
+
+```ts [WebAssembly]
+const result = Origin.resolveAnchor3d(options);
 ```
 
 ```csharp [C#]
@@ -243,11 +263,11 @@ auto result = Origin::resolve_anchor3d(origin, anchor, width, height);
 
 **Parameters** (the fields of `OriginResolveAnchor3dOptions`)
 
-| Name                                                               | Type                                           | Required | Description                          |
-| ------------------------------------------------------------------ | ---------------------------------------------- | -------- | ------------------------------------ |
-| `anchor` (TypeScript, Java, Python, Rust, C++) · `Anchor` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3)     | yes      | The anchor offset in texture pixels. |
-| `height` (TypeScript, Java, Python, Rust, C++) · `Height` (C#, Go) | `number`                                       | yes      | The image height.                    |
-| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go) | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) | yes      | The anchor origin.                   |
-| `width` (TypeScript, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                       | yes      | The image width.                     |
+| Name                                                                            | Type                                           | Required | Description                          |
+| ------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ------------------------------------ |
+| `anchor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Anchor` (C#, Go) | [Vector3](/reference/sdk/models/v#Vector3)     | yes      | The anchor offset in texture pixels. |
+| `height` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Height` (C#, Go) | `number`                                       | yes      | The image height.                    |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go) | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) | yes      | The anchor origin.                   |
+| `width` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Width` (C#, Go)   | `number`                                       | yes      | The image width.                     |
 
 **Returns** [Vector3Result](/reference/sdk/models/v#Vector3Result): The resolved 3D anchor point

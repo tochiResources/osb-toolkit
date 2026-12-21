@@ -38,6 +38,10 @@ const result = await layer3d.createAnimation(texturePath, origin, name);
 const result = await layer3d.createAnimation(texturePath, origin, name, options);
 ```
 
+```ts [WebAssembly]
+const result = layer3d.createAnimation(options);
+```
+
 ```csharp [C#]
 var result = layer3d.CreateAnimation(texturePath);
 var result = layer3d.CreateAnimation(texturePath, origin);
@@ -124,6 +128,10 @@ const result = await layer3d.createGameplayCursor3d(
   directory,
   name
 );
+```
+
+```ts [WebAssembly]
+const result = layer3d.createGameplayCursor3d(options);
 ```
 
 ```csharp [C#]
@@ -215,6 +223,10 @@ const result = await layer3d.createGameplayHitobjects3d(
 );
 ```
 
+```ts [WebAssembly]
+const result = layer3d.createGameplayHitobjects3d(options);
+```
+
 ```csharp [C#]
 var result = layer3d.CreateGameplayHitobjects3d();
 var result = layer3d.CreateGameplayHitobjects3d(beatmap);
@@ -290,6 +302,10 @@ const result = await layer3d.createGameplaySpinners3d(
 );
 ```
 
+```ts [WebAssembly]
+const result = layer3d.createGameplaySpinners3d(options);
+```
+
 ```csharp [C#]
 var result = layer3d.CreateGameplaySpinners3d();
 var result = layer3d.CreateGameplaySpinners3d(beatmap);
@@ -355,6 +371,10 @@ const result = await layer3d.createLine(texturePath, bitmapSize, origin);
 const result = await layer3d.createLine(texturePath, bitmapSize, origin, name);
 ```
 
+```ts [WebAssembly]
+const result = layer3d.createLine(options);
+```
+
 ```csharp [C#]
 var result = layer3d.CreateLine(texturePath);
 var result = layer3d.CreateLine(texturePath, bitmapSize);
@@ -407,6 +427,10 @@ const result = await layer3d.createLineEx(texturePath, edgeSprite);
 const result = await layer3d.createLineEx(texturePath, edgeSprite, capSprite);
 const result = await layer3d.createLineEx(texturePath, edgeSprite, capSprite, origin);
 const result = await layer3d.createLineEx(texturePath, edgeSprite, capSprite, origin, options);
+```
+
+```ts [WebAssembly]
+const result = layer3d.createLineEx(options);
 ```
 
 ```csharp [C#]
@@ -464,6 +488,10 @@ const result = await layer3d.createMesh();
 const result = await layer3d.createMesh(name);
 ```
 
+```ts [WebAssembly]
+const result = layer3d.createMesh(options);
+```
+
 ```csharp [C#]
 var result = layer3d.CreateMesh();
 var result = layer3d.CreateMesh(name);
@@ -507,6 +535,10 @@ const result = await layer3d.createSprite(texturePath);
 const result = await layer3d.createSprite(texturePath, origin);
 const result = await layer3d.createSprite(texturePath, origin, name);
 const result = await layer3d.createSprite(texturePath, origin, name, options);
+```
+
+```ts [WebAssembly]
+const result = layer3d.createSprite(options);
 ```
 
 ```csharp [C#]
@@ -563,6 +595,10 @@ const result = await layer3d.createText(text, position, unit, style);
 const result = await layer3d.createText(text, position, unit, style, options);
 ```
 
+```ts [WebAssembly]
+const result = layer3d.createText(options);
+```
+
 ```csharp [C#]
 var result = layer3d.CreateText(text);
 var result = layer3d.CreateText(text, position);
@@ -607,16 +643,16 @@ auto result = layer3d.create_text(text, position, unit, style, options);
 
 **Parameters** (the fields of `Layer3dTextCreateOptions`)
 
-| Name                                                                     | Type                                           | Required | Description                                                   |
-| ------------------------------------------------------------------------ | ---------------------------------------------- | -------- | ------------------------------------------------------------- |
-| `anchor` (TypeScript, Java, Python, Rust, C++) · `Anchor` (C#, Go)       | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) |          | The point of the text placed at `position`.                   |
-| `directory` (TypeScript, Java, Python, Rust, C++) · `Directory` (C#, Go) | `string`                                       |          | The mapset-relative directory the unit images are written to. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)         | [Layer3d](/reference/sdk/models/l#Layer3d)     | yes      | The layer to create the text on.                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)           | `string` \| `null`                             |          | An optional node name.                                        |
-| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)   | [Vector3](/reference/sdk/models/v#Vector3)     |          | Where the text's anchor is placed.                            |
-| `style` (TypeScript, Java, Python, Rust, C++) · `Style` (C#, Go)         | [TextStyle](/reference/sdk/models/t#TextStyle) |          | The text style.                                               |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)           | `string`                                       | yes      | The text to render.                                           |
-| `unit` (TypeScript, Java, Python, Rust, C++) · `Unit` (C#, Go)           | [TextUnit](/reference/sdk/models/t#TextUnit)   |          | Which units become separate sprites.                          |
+| Name                                                                                  | Type                                           | Required | Description                                                   |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ------------------------------------------------------------- |
+| `anchor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Anchor` (C#, Go)       | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) |          | The point of the text placed at `position`.                   |
+| `directory` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Directory` (C#, Go) | `string`                                       |          | The mapset-relative directory the unit images are written to. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)         | [Layer3d](/reference/sdk/models/l#Layer3d)     | yes      | The layer to create the text on.                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)           | `string` \| `null`                             |          | An optional node name.                                        |
+| `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)   | [Vector3](/reference/sdk/models/v#Vector3)     |          | Where the text's anchor is placed.                            |
+| `style` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Style` (C#, Go)         | [TextStyle](/reference/sdk/models/t#TextStyle) |          | The text style.                                               |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)           | `string`                                       | yes      | The text to render.                                           |
+| `unit` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Unit` (C#, Go)           | [TextUnit](/reference/sdk/models/t#TextUnit)   |          | Which units become separate sprites.                          |
 
 **Returns** [Node3d](/reference/sdk/models/n#Node3d): Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
 
@@ -631,6 +667,10 @@ const result = await layer3d.createTriangle(texturePath);
 const result = await layer3d.createTriangle(texturePath, bitmapSize);
 const result = await layer3d.createTriangle(texturePath, bitmapSize, origin);
 const result = await layer3d.createTriangle(texturePath, bitmapSize, origin, name);
+```
+
+```ts [WebAssembly]
+const result = layer3d.createTriangle(options);
 ```
 
 ```csharp [C#]
@@ -685,6 +725,10 @@ const result = await layer3d.getAnimation(index);
 const result = await layer3d.getAnimation(index, options);
 ```
 
+```ts [WebAssembly]
+const result = layer3d.getAnimation(options);
+```
+
 ```csharp [C#]
 var result = layer3d.GetAnimation();
 var result = layer3d.GetAnimation(index);
@@ -721,11 +765,11 @@ auto result = layer3d.get_animation(index, options);
 
 **Parameters** (the fields of `Layer3dObjectOptions`)
 
-| Name                                                             | Type                                       | Required | Description                                                       |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
+| Name                                                                          | Type                                       | Required | Description                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
 **Returns** [Object3d](/reference/sdk/models/o#Object3d): Look up a 3D animation created on the layer by index or name.
 
@@ -739,6 +783,10 @@ Look up a 3D line created on the layer by index or name.
 const result = await layer3d.getLine();
 const result = await layer3d.getLine(index);
 const result = await layer3d.getLine(index, options);
+```
+
+```ts [WebAssembly]
+const result = layer3d.getLine(options);
 ```
 
 ```csharp [C#]
@@ -777,11 +825,11 @@ auto result = layer3d.get_line(index, options);
 
 **Parameters** (the fields of `Layer3dObjectOptions`)
 
-| Name                                                             | Type                                       | Required | Description                                                       |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
+| Name                                                                          | Type                                       | Required | Description                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
 **Returns** [Object3d](/reference/sdk/models/o#Object3d): Look up a 3D line created on the layer by index or name.
 
@@ -795,6 +843,10 @@ Look up a 3D mesh created on the layer by index or name.
 const result = await layer3d.getMesh();
 const result = await layer3d.getMesh(index);
 const result = await layer3d.getMesh(index, options);
+```
+
+```ts [WebAssembly]
+const result = layer3d.getMesh(options);
 ```
 
 ```csharp [C#]
@@ -833,11 +885,11 @@ auto result = layer3d.get_mesh(index, options);
 
 **Parameters** (the fields of `Layer3dObjectOptions`)
 
-| Name                                                             | Type                                       | Required | Description                                                       |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
+| Name                                                                          | Type                                       | Required | Description                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
 **Returns** [Object3d](/reference/sdk/models/o#Object3d): Look up a 3D mesh created on the layer by index or name.
 
@@ -851,6 +903,10 @@ Look up a 3D sprite created on the layer by index or name.
 const result = await layer3d.getSprite();
 const result = await layer3d.getSprite(index);
 const result = await layer3d.getSprite(index, options);
+```
+
+```ts [WebAssembly]
+const result = layer3d.getSprite(options);
 ```
 
 ```csharp [C#]
@@ -889,11 +945,11 @@ auto result = layer3d.get_sprite(index, options);
 
 **Parameters** (the fields of `Layer3dObjectOptions`)
 
-| Name                                                             | Type                                       | Required | Description                                                       |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
+| Name                                                                          | Type                                       | Required | Description                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
 **Returns** [Object3d](/reference/sdk/models/o#Object3d): Look up a 3D sprite created on the layer by index or name.
 
@@ -907,6 +963,10 @@ Look up a 3D triangle created on the layer by index or name.
 const result = await layer3d.getTriangle();
 const result = await layer3d.getTriangle(index);
 const result = await layer3d.getTriangle(index, options);
+```
+
+```ts [WebAssembly]
+const result = layer3d.getTriangle(options);
 ```
 
 ```csharp [C#]
@@ -945,10 +1005,10 @@ auto result = layer3d.get_triangle(index, options);
 
 **Parameters** (the fields of `Layer3dObjectOptions`)
 
-| Name                                                             | Type                                       | Required | Description                                                       |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
+| Name                                                                          | Type                                       | Required | Description                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer3d](/reference/sdk/models/l#Layer3d) | yes      | The layer to search.                                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
 **Returns** [Object3d](/reference/sdk/models/o#Object3d): Look up a 3D triangle created on the layer by index or name.

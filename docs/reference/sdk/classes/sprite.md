@@ -53,6 +53,10 @@ Sample the eased normalized progress (0..1) of the active additive command on th
 const result = await sprite.additiveEasingAt(time);
 ```
 
+```ts [WebAssembly]
+const result = sprite.additiveEasingAt(options);
+```
+
 ```csharp [C#]
 var result = sprite.AdditiveEasingAt(time);
 ```
@@ -81,11 +85,11 @@ auto result = sprite.additive_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -97,6 +101,10 @@ Sample the eased normalized progress (0..1) of the active anchor command on the 
 
 ```ts [TypeScript]
 const result = await sprite.anchorEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.anchorEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -127,11 +135,11 @@ auto result = sprite.anchor_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -145,6 +153,10 @@ Remove all commands from the sprite and report whether any were cleared.
 const result = await sprite.clearAllCommands();
 const result = await sprite.clearAllCommands(cleanCut);
 const result = await sprite.clearAllCommands(cleanCut, options);
+```
+
+```ts [WebAssembly]
+const result = sprite.clearAllCommands(options);
 ```
 
 ```csharp [C#]
@@ -183,13 +195,13 @@ auto result = sprite.clear_all_commands(clean_cut, options);
 
 **Parameters** (the fields of `SpriteClearOptions`)
 
-| Name                                                                                  | Type                | Required | Description                                                             |
-| ------------------------------------------------------------------------------------- | ------------------- | -------- | ----------------------------------------------------------------------- |
-| `cleanCut` (TypeScript, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null` |          | Split/trim overlapping commands at the cut boundaries (default `true`). |
-| `fromTime` (TypeScript, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`  |          | The range start in milliseconds (unbounded when omitted).               |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`           | yes      | The layer handle.                                                       |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                    | `integer`           | yes      | The sprite handle.                                                      |
-| `toTime` (TypeScript, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`  |          | The range end in milliseconds (unbounded when omitted).                 |
+| Name                                                                                               | Type                | Required | Description                                                             |
+| -------------------------------------------------------------------------------------------------- | ------------------- | -------- | ----------------------------------------------------------------------- |
+| `cleanCut` (TypeScript, WebAssembly, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null` |          | Split/trim overlapping commands at the cut boundaries (default `true`). |
+| `fromTime` (TypeScript, WebAssembly, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`  |          | The range start in milliseconds (unbounded when omitted).               |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`           | yes      | The layer handle.                                                       |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                    | `integer`           | yes      | The sprite handle.                                                      |
+| `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`  |          | The range end in milliseconds (unbounded when omitted).                 |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether any commands were cleared
 
@@ -202,6 +214,10 @@ Clear sprite commands matching a kind, time range or selector.
 ```ts [TypeScript]
 const result = await sprite.clearCommands(kind);
 const result = await sprite.clearCommands(kind, options);
+```
+
+```ts [WebAssembly]
+const result = sprite.clearCommands(options);
 ```
 
 ```csharp [C#]
@@ -236,14 +252,14 @@ auto result = sprite.clear_commands(kind, options);
 
 **Parameters** (the fields of `SpriteClearCommandsOptions`)
 
-| Name                                                                                  | Type                                                                   | Required | Description                                                             |
-| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
-| `cleanCut` (TypeScript, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                    |          | Split/trim overlapping commands at the cut boundaries (default `true`). |
-| `fromTime` (TypeScript, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                     |          | The range start in milliseconds (unbounded when omitted).               |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind to clear.                                              |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                                              | yes      | The layer handle.                                                       |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                    | `integer`                                                              | yes      | The sprite handle.                                                      |
-| `toTime` (TypeScript, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                     |          | The range end in milliseconds (unbounded when omitted).                 |
+| Name                                                                                               | Type                                                                   | Required | Description                                                             |
+| -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
+| `cleanCut` (TypeScript, WebAssembly, Java, Python) · `CleanCut` (C#, Go) · `clean_cut` (Rust, C++) | `boolean` \| `null`                                                    |          | Split/trim overlapping commands at the cut boundaries (default `true`). |
+| `fromTime` (TypeScript, WebAssembly, Java, Python) · `FromTime` (C#, Go) · `from_time` (Rust, C++) | `number` \| `null`                                                     |          | The range start in milliseconds (unbounded when omitted).               |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) | yes      | The command kind to clear.                                              |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                      | `integer`                                                              | yes      | The layer handle.                                                       |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                    | `integer`                                                              | yes      | The sprite handle.                                                      |
+| `toTime` (TypeScript, WebAssembly, Java, Python) · `ToTime` (C#, Go) · `to_time` (Rust, C++)       | `number` \| `null`                                                     |          | The range end in milliseconds (unbounded when omitted).                 |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether any commands were cleared
 
@@ -255,6 +271,10 @@ Sample the eased normalized progress (0..1) of the active color command on the s
 
 ```ts [TypeScript]
 const result = await sprite.colorEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.colorEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -285,11 +305,11 @@ auto result = sprite.color_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -301,6 +321,10 @@ Sample the eased normalized progress (0..1) of the active colorHsb command on th
 
 ```ts [TypeScript]
 const result = await sprite.colorHsbEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.colorHsbEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -331,11 +355,11 @@ auto result = sprite.color_hsb_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -358,6 +382,10 @@ const result = await sprite.command(
   endValue,
   options
 );
+```
+
+```ts [WebAssembly]
+const result = sprite.command(options);
 ```
 
 ```csharp [C#]
@@ -400,17 +428,17 @@ auto result = sprite.command(kind, easing, start_time, end_time, start_value, en
 
 **Parameters** (the fields of `CommandOptions`)
 
-| Name                                                                                     | Type                                                             | Required | Description                                                |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ---------------------------------------------------------- |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)               |          | The easing function or custom cubic-bezier curve.          |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                             | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`   |          | The typed end value (scalar, point, color or parameter).   |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                         | yes      | The command end time in milliseconds.                      |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                           | [CommandRequestKind](/reference/sdk/models/c#CommandRequestKind) | yes      | The command kind.                                          |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                         | `integer`                                                        | yes      | The layer handle.                                          |
-| `parameter` (TypeScript, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) \| `null` |          | The parameter kind for a `parameter` command.              |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                       | `integer`                                                        | yes      | The sprite handle.                                         |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`   |          | The typed start value (scalar, point, color or parameter). |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The command start time in milliseconds.                    |
+| Name                                                                                                  | Type                                                             | Required | Description                                                |
+| ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | -------- | ---------------------------------------------------------- |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)                       | [EasingValue](/reference/sdk/models/e#EasingValue)               |          | The easing function or custom cubic-bezier curve.          |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                             | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`   |          | The typed end value (scalar, point, color or parameter).   |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`                                                         | yes      | The command end time in milliseconds.                      |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                           | [CommandRequestKind](/reference/sdk/models/c#CommandRequestKind) | yes      | The command kind.                                          |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                         | `integer`                                                        | yes      | The layer handle.                                          |
+| `parameter` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Parameter` (C#, Go)                 | [ParameterType](/reference/sdk/models/p#ParameterType) \| `null` |          | The parameter kind for a `parameter` command.              |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                       | `integer`                                                        | yes      | The sprite handle.                                         |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                         | [CommandValue](/reference/sdk/models/c#CommandValue) \| `null`   |          | The typed start value (scalar, point, color or parameter). |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`                                                         | yes      | The command start time in milliseconds.                    |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The command was appended to the sprite
 
@@ -422,6 +450,10 @@ Return the sprite's top-level commands, loop groups and trigger groups.
 
 ```ts [TypeScript]
 const result = await sprite.commands();
+```
+
+```ts [WebAssembly]
+const result = sprite.commands();
 ```
 
 ```csharp [C#]
@@ -452,10 +484,10 @@ auto result = sprite.commands();
 
 **Parameters**
 
-| Name                                                               | Type      | Required | Description        |
-| ------------------------------------------------------------------ | --------- | -------- | ------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
+| Name                                                                            | Type      | Required | Description        |
+| ------------------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
 **Returns** [SpriteCommandsResult](/reference/sdk/models/s#SpriteCommandsResult): The sprite's commands, loops and triggers
 
@@ -467,6 +499,10 @@ Return command counts, costs, bounds and diagnostics for the sprite.
 
 ```ts [TypeScript]
 const result = await sprite.commandStats();
+```
+
+```ts [WebAssembly]
+const result = sprite.commandStats();
 ```
 
 ```csharp [C#]
@@ -497,10 +533,10 @@ auto result = sprite.command_stats();
 
 **Parameters**
 
-| Name                                                               | Type      | Required | Description        |
-| ------------------------------------------------------------------ | --------- | -------- | ------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
+| Name                                                                            | Type      | Required | Description        |
+| ------------------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
 **Returns** [SpriteCommandStats](/reference/sdk/models/s#SpriteCommandStats): The sprite's command counts, costs, bounds and diagnostics
 
@@ -512,6 +548,10 @@ Set the sprite's static configuration (name, export flags and After Effects-styl
 
 ```ts [TypeScript]
 const result = await sprite.configure();
+```
+
+```ts [WebAssembly]
+const result = sprite.configure();
 ```
 
 ```csharp [C#]
@@ -542,14 +582,14 @@ auto result = sprite.configure();
 
 **Parameters**
 
-| Name                                                                                                                          | Type                                                         | Required | Description                                                                                                                                                                                                                                    |
-| ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `activeSpans` (TypeScript, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++)                                | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[] \| `null` |          | The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans. |
-| `commandSplitThreshold` (TypeScript, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number` \| `null`                                           |          | The command split threshold for `.osb` export.                                                                                                                                                                                                 |
-| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean` \| `null`                                          |          | Whether the sprite is excluded from output.                                                                                                                                                                                                    |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | `integer`                                                    | yes      | The layer handle.                                                                                                                                                                                                                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string` \| `null`                                           |          | The sprite's name.                                                                                                                                                                                                                             |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                                            | `integer`                                                    | yes      | The sprite handle.                                                                                                                                                                                                                             |
+| Name                                                                                                                                       | Type                                                         | Required | Description                                                                                                                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `activeSpans` (TypeScript, WebAssembly, Java, Python) · `ActiveSpans` (C#, Go) · `active_spans` (Rust, C++)                                | [ActiveSpan](/reference/sdk/models/a#ActiveSpan)[] \| `null` |          | The in/out point pairs the object is active in, replacing the current ones (an empty list clears them). Either point of a pair may be left open: it then runs to the first or last command. Pairs are resolved into ordered, merged timespans. |
+| `commandSplitThreshold` (TypeScript, WebAssembly, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number` \| `null`                                           |          | The command split threshold for `.osb` export.                                                                                                                                                                                                 |
+| `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean` \| `null`                                          |          | Whether the sprite is excluded from output.                                                                                                                                                                                                    |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | `integer`                                                    | yes      | The layer handle.                                                                                                                                                                                                                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string` \| `null`                                           |          | The sprite's name.                                                                                                                                                                                                                             |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                                            | `integer`                                                    | yes      | The sprite handle.                                                                                                                                                                                                                             |
 
 **Returns** [SpriteInfo](/reference/sdk/models/s#SpriteInfo): The configured sprite information
 
@@ -561,6 +601,10 @@ Close the most recent loop or trigger command group on the sprite.
 
 ```ts [TypeScript]
 const result = await sprite.endGroup();
+```
+
+```ts [WebAssembly]
+const result = sprite.endGroup();
 ```
 
 ```csharp [C#]
@@ -591,10 +635,10 @@ auto result = sprite.end_group();
 
 **Parameters**
 
-| Name                                                               | Type      | Required | Description        |
-| ------------------------------------------------------------------ | --------- | -------- | ------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
+| Name                                                                            | Type      | Required | Description        |
+| ------------------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The active loop or trigger group was closed
 
@@ -606,6 +650,10 @@ Sample the eased normalized progress (0..1) of the active fade command on the sp
 
 ```ts [TypeScript]
 const result = await sprite.fadeEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.fadeEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -636,11 +684,11 @@ auto result = sprite.fade_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -652,6 +700,10 @@ Sample the eased normalized progress (0..1) of the active flipH command on the s
 
 ```ts [TypeScript]
 const result = await sprite.flipHEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.flipHEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -682,11 +734,11 @@ auto result = sprite.flip_h_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -698,6 +750,10 @@ Sample the eased normalized progress (0..1) of the active flipV command on the s
 
 ```ts [TypeScript]
 const result = await sprite.flipVEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.flipVEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -728,11 +784,11 @@ auto result = sprite.flip_v_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -744,6 +800,10 @@ Return the sprite's identifier, texture, origin and initial state.
 
 ```ts [TypeScript]
 const result = await sprite.info();
+```
+
+```ts [WebAssembly]
+const result = sprite.info();
 ```
 
 ```csharp [C#]
@@ -774,10 +834,10 @@ auto result = sprite.info();
 
 **Parameters**
 
-| Name                                                               | Type      | Required | Description        |
-| ------------------------------------------------------------------ | --------- | -------- | ------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
+| Name                                                                            | Type      | Required | Description        |
+| ------------------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
 **Returns** [SpriteInfo](/reference/sdk/models/s#SpriteInfo): The sprite's initial state
 
@@ -790,6 +850,10 @@ Check whether the sprite's sampled bounds intersect the screen at a time.
 ```ts [TypeScript]
 const result = await sprite.inScreenBounds(time, size);
 const result = await sprite.inScreenBounds(time, size, options);
+```
+
+```ts [WebAssembly]
+const result = sprite.inScreenBounds(options);
 ```
 
 ```csharp [C#]
@@ -824,14 +888,14 @@ auto result = sprite.in_screen_bounds(time, size, options);
 
 **Parameters** (the fields of `SpriteBoundsOptions`)
 
-| Name                                                                                              | Type                                                 | Required | Description                                                             |
-| ------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
-| `bounds` (TypeScript, Java, Python, Rust, C++) · `Bounds` (C#, Go)                                | [Box2](/reference/sdk/models/b#Box2) \| `null`       |          | A custom storyboard bounds rectangle (defaults to the widescreen area). |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                  | `integer`                                            | yes      | The layer handle.                                                       |
-| `originOffset` (TypeScript, Java, Python) · `OriginOffset` (C#, Go) · `origin_offset` (Rust, C++) | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | An additional origin offset in texture pixels.                          |
-| `size` (TypeScript, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector2](/reference/sdk/models/v#Vector2)           | yes      | The sprite's bitmap size in pixels.                                     |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                | `integer`                                            | yes      | The sprite handle.                                                      |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number`                                             | yes      | The sample time in milliseconds.                                        |
+| Name                                                                                                           | Type                                                 | Required | Description                                                             |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ----------------------------------------------------------------------- |
+| `bounds` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Bounds` (C#, Go)                                | [Box2](/reference/sdk/models/b#Box2) \| `null`       |          | A custom storyboard bounds rectangle (defaults to the widescreen area). |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                  | `integer`                                            | yes      | The layer handle.                                                       |
+| `originOffset` (TypeScript, WebAssembly, Java, Python) · `OriginOffset` (C#, Go) · `origin_offset` (Rust, C++) | [Vector2](/reference/sdk/models/v#Vector2) \| `null` |          | An additional origin offset in texture pixels.                          |
+| `size` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Size` (C#, Go)                                    | [Vector2](/reference/sdk/models/v#Vector2)           | yes      | The sprite's bitmap size in pixels.                                     |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                | `integer`                                            | yes      | The sprite handle.                                                      |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                    | `number`                                             | yes      | The sample time in milliseconds.                                        |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether the sprite's sampled bounds intersect the screen
 
@@ -843,6 +907,10 @@ Return whether any sprite command is active at the requested time.
 
 ```ts [TypeScript]
 const result = await sprite.isActive(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.isActive(options);
 ```
 
 ```csharp [C#]
@@ -873,11 +941,11 @@ auto result = sprite.is_active(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether any command is active at the time
 
@@ -889,6 +957,10 @@ Sample the eased normalized progress (0..1) of the active move command on the sp
 
 ```ts [TypeScript]
 const result = await sprite.moveEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.moveEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -919,11 +991,11 @@ auto result = sprite.move_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -935,6 +1007,10 @@ Sample the eased normalized progress (0..1) of the active moveX command on the s
 
 ```ts [TypeScript]
 const result = await sprite.moveXEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.moveXEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -965,11 +1041,11 @@ auto result = sprite.move_x_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -981,6 +1057,10 @@ Sample the eased normalized progress (0..1) of the active moveY command on the s
 
 ```ts [TypeScript]
 const result = await sprite.moveYEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.moveYEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1011,11 +1091,11 @@ auto result = sprite.move_y_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -1027,6 +1107,10 @@ Sample the eased normalized progress (0..1) of the active parameter command on t
 
 ```ts [TypeScript]
 const result = await sprite.parameterEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.parameterEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1057,11 +1141,11 @@ auto result = sprite.parameter_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -1073,6 +1157,10 @@ Sample the eased normalized progress (0..1) of the active rotate command on the 
 
 ```ts [TypeScript]
 const result = await sprite.rotateEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.rotateEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1103,11 +1191,11 @@ auto result = sprite.rotate_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -1119,6 +1207,10 @@ Sample the eased normalized progress (0..1) of the active scale command on the s
 
 ```ts [TypeScript]
 const result = await sprite.scaleEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.scaleEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1149,11 +1241,11 @@ auto result = sprite.scale_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -1165,6 +1257,10 @@ Sample the eased normalized progress (0..1) of the active scaleVec command on th
 
 ```ts [TypeScript]
 const result = await sprite.scaleVecEasingAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.scaleVecEasingAt(options);
 ```
 
 ```csharp [C#]
@@ -1195,11 +1291,11 @@ auto result = sprite.scale_vec_easing_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The eased normalized progress at the requested time
 
@@ -1211,6 +1307,10 @@ Set whether the sprite is excluded from storyboard output.
 
 ```ts [TypeScript]
 const result = await sprite.setExclude(exclude);
+```
+
+```ts [WebAssembly]
+const result = sprite.setExclude(options);
 ```
 
 ```csharp [C#]
@@ -1241,11 +1341,11 @@ auto result = sprite.set_exclude(exclude);
 
 **Parameters** (the fields of `SpriteExcludeOptions`)
 
-| Name                                                                 | Type      | Required | Description                                 |
-| -------------------------------------------------------------------- | --------- | -------- | ------------------------------------------- |
-| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go) | `boolean` | yes      | Whether the sprite is excluded from output. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)     | `integer` | yes      | The layer handle.                           |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)   | `integer` | yes      | The sprite handle.                          |
+| Name                                                                              | Type      | Required | Description                                 |
+| --------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------------- |
+| `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go) | `boolean` | yes      | Whether the sprite is excluded from output. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)     | `integer` | yes      | The layer handle.                           |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)   | `integer` | yes      | The sprite handle.                          |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The sprite excluded flag was updated
 
@@ -1259,6 +1359,10 @@ Update the sprite's initial texture, origin, position, transform or flags.
 const result = await sprite.setInitialState();
 const result = await sprite.setInitialState(additive);
 const result = await sprite.setInitialState(additive, options);
+```
+
+```ts [WebAssembly]
+const result = sprite.setInitialState(options);
 ```
 
 ```csharp [C#]
@@ -1297,23 +1401,23 @@ auto result = sprite.set_initial_state(additive, options);
 
 **Parameters** (the fields of `SpriteInitialStateOptions`)
 
-| Name                                                                                                                          | Type                                                     | Required | Description                           |
-| ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | -------- | ------------------------------------- |
-| `additive` (TypeScript, Java, Python, Rust, C++) · `Additive` (C#, Go)                                                        | `boolean` \| `null`                                      |          | The new initial additive flag.        |
-| `color` (TypeScript, Java, Python, Rust, C++) · `Color` (C#, Go)                                                              | [Color4](/reference/sdk/models/c#Color4) \| `null`       |          | The new initial color.                |
-| `commandSplitThreshold` (TypeScript, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number` \| `null`                                       |          | The new command split threshold.      |
-| `exclude` (TypeScript, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean` \| `null`                                      |          | The new excluded flag.                |
-| `flipH` (TypeScript, Java, Python) · `FlipH` (C#, Go) · `flip_h` (Rust, C++)                                                  | `boolean` \| `null`                                      |          | The new initial horizontal-flip flag. |
-| `flipV` (TypeScript, Java, Python) · `FlipV` (C#, Go) · `flip_v` (Rust, C++)                                                  | `boolean` \| `null`                                      |          | The new initial vertical-flip flag.   |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | `integer`                                                | yes      | The layer handle.                     |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string` \| `null`                                       |          | The new sprite name.                  |
-| `opacity` (TypeScript, Java, Python, Rust, C++) · `Opacity` (C#, Go)                                                          | `number` \| `null`                                       |          | The new initial opacity in `0..=1`.   |
-| `origin` (TypeScript, Java, Python, Rust, C++) · `Origin` (C#, Go)                                                            | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) \| `null` |          | The new anchor origin.                |
-| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)                                                        | [Vector2](/reference/sdk/models/v#Vector2) \| `null`     |          | The new initial position.             |
-| `rotation` (TypeScript, Java, Python, Rust, C++) · `Rotation` (C#, Go)                                                        | `number` \| `null`                                       |          | The new initial rotation in radians.  |
-| `scale` (TypeScript, Java, Python, Rust, C++) · `Scale` (C#, Go)                                                              | [Vector2](/reference/sdk/models/v#Vector2) \| `null`     |          | The new initial scale.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                                            | `integer`                                                | yes      | The sprite handle.                    |
-| `texturePath` (TypeScript, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++)                                | `string` \| `null`                                       |          | The new texture path.                 |
+| Name                                                                                                                                       | Type                                                     | Required | Description                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------- | -------- | ------------------------------------- |
+| `additive` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Additive` (C#, Go)                                                        | `boolean` \| `null`                                      |          | The new initial additive flag.        |
+| `color` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Color` (C#, Go)                                                              | [Color4](/reference/sdk/models/c#Color4) \| `null`       |          | The new initial color.                |
+| `commandSplitThreshold` (TypeScript, WebAssembly, Java, Python) · `CommandSplitThreshold` (C#, Go) · `command_split_threshold` (Rust, C++) | `number` \| `null`                                       |          | The new command split threshold.      |
+| `exclude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Exclude` (C#, Go)                                                          | `boolean` \| `null`                                      |          | The new excluded flag.                |
+| `flipH` (TypeScript, WebAssembly, Java, Python) · `FlipH` (C#, Go) · `flip_h` (Rust, C++)                                                  | `boolean` \| `null`                                      |          | The new initial horizontal-flip flag. |
+| `flipV` (TypeScript, WebAssembly, Java, Python) · `FlipV` (C#, Go) · `flip_v` (Rust, C++)                                                  | `boolean` \| `null`                                      |          | The new initial vertical-flip flag.   |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                                              | `integer`                                                | yes      | The layer handle.                     |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                                                                | `string` \| `null`                                       |          | The new sprite name.                  |
+| `opacity` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Opacity` (C#, Go)                                                          | `number` \| `null`                                       |          | The new initial opacity in `0..=1`.   |
+| `origin` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Origin` (C#, Go)                                                            | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) \| `null` |          | The new anchor origin.                |
+| `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)                                                        | [Vector2](/reference/sdk/models/v#Vector2) \| `null`     |          | The new initial position.             |
+| `rotation` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Rotation` (C#, Go)                                                        | `number` \| `null`                                       |          | The new initial rotation in radians.  |
+| `scale` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Scale` (C#, Go)                                                              | [Vector2](/reference/sdk/models/v#Vector2) \| `null`     |          | The new initial scale.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                                            | `integer`                                                | yes      | The sprite handle.                    |
+| `texturePath` (TypeScript, WebAssembly, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++)                                | `string` \| `null`                                       |          | The new texture path.                 |
 
 **Returns** [SpriteInfo](/reference/sdk/models/s#SpriteInfo): The updated sprite state
 
@@ -1325,6 +1429,10 @@ Set the sprite's display name.
 
 ```ts [TypeScript]
 const result = await sprite.setName(name);
+```
+
+```ts [WebAssembly]
+const result = sprite.setName(options);
 ```
 
 ```csharp [C#]
@@ -1355,11 +1463,11 @@ auto result = sprite.set_name(name);
 
 **Parameters** (the fields of `SpriteNameOptions`)
 
-| Name                                                               | Type      | Required | Description          |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.    |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)     | `string`  | yes      | The new sprite name. |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.   |
+| Name                                                                            | Type      | Required | Description          |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.    |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)     | `string`  | yes      | The new sprite name. |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.   |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The sprite display name was updated
 
@@ -1371,6 +1479,10 @@ Start a loop command group on the sprite with a count and start time.
 
 ```ts [TypeScript]
 const result = await sprite.startLoopGroup(startTime, count);
+```
+
+```ts [WebAssembly]
+const result = sprite.startLoopGroup(options);
 ```
 
 ```csharp [C#]
@@ -1401,12 +1513,12 @@ auto result = sprite.start_loop_group(start_time, count);
 
 **Parameters** (the fields of `StartLoopGroupOptions`)
 
-| Name                                                                                     | Type      | Required | Description                          |
-| ---------------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------ |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                         | `number`  | yes      | The number of iterations.            |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                         | `integer` | yes      | The layer handle.                    |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                       | `integer` | yes      | The sprite handle.                   |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`  | yes      | The loop start time in milliseconds. |
+| Name                                                                                                  | Type      | Required | Description                          |
+| ----------------------------------------------------------------------------------------------------- | --------- | -------- | ------------------------------------ |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)                         | `number`  | yes      | The number of iterations.            |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                         | `integer` | yes      | The layer handle.                    |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                       | `integer` | yes      | The sprite handle.                   |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`  | yes      | The loop start time in milliseconds. |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The loop group was started on the sprite
 
@@ -1418,6 +1530,10 @@ Start a trigger command group on the sprite with a name, time span and group id.
 
 ```ts [TypeScript]
 const result = await sprite.startTriggerGroup(name, startTime, endTime, group);
+```
+
+```ts [WebAssembly]
+const result = sprite.startTriggerGroup(options);
 ```
 
 ```csharp [C#]
@@ -1448,14 +1564,14 @@ auto result = sprite.start_trigger_group(name, start_time, end_time, group);
 
 **Parameters** (the fields of `StartTriggerGroupOptions`)
 
-| Name                                                                                     | Type      | Required | Description                              |
-| ---------------------------------------------------------------------------------------- | --------- | -------- | ---------------------------------------- |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`  | yes      | The trigger end time in milliseconds.    |
-| `group` (TypeScript, Java, Python, Rust, C++) · `Group` (C#, Go)                         | `integer` | yes      | The trigger group index.                 |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                         | `integer` | yes      | The layer handle.                        |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string`  | yes      | The trigger name (matches a hit object). |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                       | `integer` | yes      | The sprite handle.                       |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`  | yes      | The trigger start time in milliseconds.  |
+| Name                                                                                                  | Type      | Required | Description                              |
+| ----------------------------------------------------------------------------------------------------- | --------- | -------- | ---------------------------------------- |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)       | `number`  | yes      | The trigger end time in milliseconds.    |
+| `group` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Group` (C#, Go)                         | `integer` | yes      | The trigger group index.                 |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                         | `integer` | yes      | The layer handle.                        |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)                           | `string`  | yes      | The trigger name (matches a hit object). |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                       | `integer` | yes      | The sprite handle.                       |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++) | `number`  | yes      | The trigger start time in milliseconds.  |
 
 **Returns** [OkResult](/reference/sdk/models/o#OkResult): The trigger group was started on the sprite
 
@@ -1467,6 +1583,10 @@ Sample the sprite's position, scale, rotation, opacity, color and flags at a tim
 
 ```ts [TypeScript]
 const result = await sprite.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = sprite.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -1497,11 +1617,11 @@ auto result = sprite.state_at(time);
 
 **Parameters** (the fields of `SpriteTimeOptions`)
 
-| Name                                                               | Type      | Required | Description                      |
-| ------------------------------------------------------------------ | --------- | -------- | -------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type      | Required | Description                      |
+| ------------------------------------------------------------------------------- | --------- | -------- | -------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle.               |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`  | yes      | The sample time in milliseconds. |
 
 **Returns** [SpriteState](/reference/sdk/models/s#SpriteState): The sampled sprite state
 
@@ -1514,6 +1634,10 @@ Switch the sprite to another texture at a time with a hard cut: a new sprite con
 ```ts [TypeScript]
 const result = await sprite.switchTexture(time, texturePath);
 const result = await sprite.switchTexture(time, texturePath, overlap);
+```
+
+```ts [WebAssembly]
+const result = sprite.switchTexture(options);
 ```
 
 ```csharp [C#]
@@ -1548,13 +1672,13 @@ auto result = sprite.switch_texture(time, texture_path, overlap);
 
 **Parameters** (the fields of `SpriteSwitchTextureOptions`)
 
-| Name                                                                                           | Type      | Required | Description                                                          |
-| ---------------------------------------------------------------------------------------------- | --------- | -------- | -------------------------------------------------------------------- |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `integer` | yes      | The layer index the sprite lives on.                                 |
-| `overlap` (TypeScript, Java, Python, Rust, C++) · `Overlap` (C#, Go)                           | `number`  |          | How long the old sprite keeps drawing after `time`, in milliseconds. |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                             | `integer` | yes      | The sprite index within its layer.                                   |
-| `texturePath` (TypeScript, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++) | `string`  | yes      | The new texture path (relative to the mapset).                       |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)                                 | `number`  | yes      | The switch time in milliseconds.                                     |
+| Name                                                                                                        | Type      | Required | Description                                                          |
+| ----------------------------------------------------------------------------------------------------------- | --------- | -------- | -------------------------------------------------------------------- |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                               | `integer` | yes      | The layer index the sprite lives on.                                 |
+| `overlap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Overlap` (C#, Go)                           | `number`  |          | How long the old sprite keeps drawing after `time`, in milliseconds. |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                             | `integer` | yes      | The sprite index within its layer.                                   |
+| `texturePath` (TypeScript, WebAssembly, Java, Python) · `TexturePath` (C#, Go) · `texture_path` (Rust, C++) | `string`  | yes      | The new texture path (relative to the mapset).                       |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)                                 | `number`  | yes      | The switch time in milliseconds.                                     |
 
 **Returns** [Handle](/reference/sdk/models/h#Handle): The handle of the sprite showing the new texture
 
@@ -1566,6 +1690,10 @@ Return the sprite's effective command time span.
 
 ```ts [TypeScript]
 const result = await sprite.timeRange();
+```
+
+```ts [WebAssembly]
+const result = sprite.timeRange();
 ```
 
 ```csharp [C#]
@@ -1596,10 +1724,10 @@ auto result = sprite.time_range();
 
 **Parameters**
 
-| Name                                                               | Type      | Required | Description        |
-| ------------------------------------------------------------------ | --------- | -------- | ------------------ |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
+| Name                                                                            | Type      | Required | Description        |
+| ------------------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)   | `integer` | yes      | The layer handle.  |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go) | `integer` | yes      | The sprite handle. |
 
 **Returns** [TimeRangeResult](/reference/sdk/models/t#TimeRangeResult): The sprite's command time span
 
@@ -1612,6 +1740,10 @@ Write the sprite as .osb text using optional writer settings.
 ```ts [TypeScript]
 const result = await sprite.writeOsb();
 const result = await sprite.writeOsb(exportSettings);
+```
+
+```ts [WebAssembly]
+const result = sprite.writeOsb(options);
 ```
 
 ```csharp [C#]
@@ -1646,10 +1778,10 @@ auto result = sprite.write_osb(export_settings);
 
 **Parameters** (the fields of `SpriteWriteOsbOptions`)
 
-| Name                                                                                                    | Type                                                               | Required | Description                      |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------- |
-| `exportSettings` (TypeScript, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)                                        | `integer`                                                          | yes      | The layer handle.                |
-| `sprite` (TypeScript, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                      | `integer`                                                          | yes      | The sprite handle.               |
+| Name                                                                                                                 | Type                                                               | Required | Description                      |
+| -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------- | -------------------------------- |
+| `exportSettings` (TypeScript, WebAssembly, Java, Python) · `ExportSettings` (C#, Go) · `export_settings` (Rust, C++) | [ExportSettings](/reference/sdk/models/e#ExportSettings) \| `null` |          | Optional writer/export settings. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)                                        | `integer`                                                          | yes      | The layer handle.                |
+| `sprite` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Sprite` (C#, Go)                                      | `integer`                                                          | yes      | The sprite handle.               |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): The sprite's `.osb` text

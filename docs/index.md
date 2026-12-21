@@ -14,8 +14,8 @@ hero:
       link: /how-it-works
 
 features:
-  - title: 7 SDKs
-    details: C# / Java / Python / JS/TS / Go / C++ / Rust / produced from the same OpenAPI contract and native bridge.
+  - title: 8 SDKs
+    details: C# / Java / Python / JS/TS / WASM / Go / C++ / Rust / produced from the same OpenAPI contract and native bridge.
   - title: Storyboarding API
     details: Layers / sprites / commands / animations / scenes / nodes / cameras / keyframes / loops / triggers / beatmaps / and much more.
   - title: Browser support

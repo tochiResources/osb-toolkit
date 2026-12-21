@@ -38,6 +38,10 @@ Return whether the 2d mesh is additive at a time.
 const result = await mesh2d.additiveAt(time);
 ```
 
+```ts [WebAssembly]
+const result = mesh2d.additiveAt(options);
+```
+
 ```csharp [C#]
 var result = mesh2d.AdditiveAt(time);
 ```
@@ -66,10 +70,10 @@ auto result = mesh2d.additive_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Return whether the 2d mesh is additive at a time.
 
@@ -81,6 +85,10 @@ Sample the 2d mesh's local anchor at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.anchorAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.anchorAt(options);
 ```
 
 ```csharp [C#]
@@ -111,10 +119,10 @@ auto result = mesh2d.anchor_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d mesh's local anchor at a time.
 
@@ -126,6 +134,10 @@ Sample the 2d mesh's color at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.colorAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.colorAt(options);
 ```
 
 ```csharp [C#]
@@ -156,10 +168,10 @@ auto result = mesh2d.color_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ColorResult](/reference/sdk/models/c#ColorResult): Sample the 2d mesh's color at a time.
 
@@ -171,6 +183,10 @@ Set the 2d mesh's static configuration (name, layer, export flags, texture and g
 
 ```ts [TypeScript]
 const result = await mesh2d.configure();
+```
+
+```ts [WebAssembly]
+const result = mesh2d.configure();
 ```
 
 ```csharp [C#]
@@ -211,6 +227,10 @@ Return the 2d mesh's depth-of-field fallback information at a time.
 const result = await mesh2d.dofAt(time);
 ```
 
+```ts [WebAssembly]
+const result = mesh2d.dofAt(options);
+```
+
 ```csharp [C#]
 var result = mesh2d.DofAt(time);
 ```
@@ -239,10 +259,10 @@ auto result = mesh2d.dof_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [DOFSpriteInfo](/reference/sdk/models/d#DOFSpriteInfo): Return the 2d mesh's depth-of-field fallback information at a time.
 
@@ -254,6 +274,10 @@ Return the 2d mesh's faces at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.facesAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.facesAt(options);
 ```
 
 ```csharp [C#]
@@ -284,10 +308,10 @@ auto result = mesh2d.faces_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [MeshFacesResult](/reference/sdk/models/m#MeshFacesResult): Return the 2d mesh's faces at a time.
 
@@ -299,6 +323,10 @@ Return the 2d mesh's identity, transform and geometry information.
 
 ```ts [TypeScript]
 const result = await mesh2d.info();
+```
+
+```ts [WebAssembly]
+const result = mesh2d.info();
 ```
 
 ```csharp [C#]
@@ -329,9 +357,9 @@ auto result = mesh2d.info();
 
 **Parameters**
 
-| Name                                                               | Type                                         | Required | Description          |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object value. |
+| Name                                                                            | Type                                         | Required | Description          |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object value. |
 
 **Returns** [Mesh2dInfo](/reference/sdk/models/m#Mesh2dInfo): Return the 2d mesh's identity, transform and geometry information.
 
@@ -343,6 +371,10 @@ Return the 2d mesh's level-of-detail fallback information at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.lodAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.lodAt(options);
 ```
 
 ```csharp [C#]
@@ -373,10 +405,10 @@ auto result = mesh2d.lod_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [LODSpriteInfo](/reference/sdk/models/l#LODSpriteInfo): Return the 2d mesh's level-of-detail fallback information at a time.
 
@@ -388,6 +420,10 @@ Return the 2d mesh's material map at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.materialsAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.materialsAt(options);
 ```
 
 ```csharp [C#]
@@ -418,10 +454,10 @@ auto result = mesh2d.materials_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [MeshMaterialsResult](/reference/sdk/models/m#MeshMaterialsResult): Return the 2d mesh's material map at a time.
 
@@ -433,6 +469,10 @@ Sample the 2d mesh's opacity at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.opacityAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.opacityAt(options);
 ```
 
 ```csharp [C#]
@@ -463,10 +503,10 @@ auto result = mesh2d.opacity_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d mesh's opacity at a time.
 
@@ -478,6 +518,10 @@ Sample the 2d mesh's points at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.pointsAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.pointsAt(options);
 ```
 
 ```csharp [C#]
@@ -508,10 +552,10 @@ auto result = mesh2d.points_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [PointListResult](/reference/sdk/models/p#PointListResult): Sample the 2d mesh's points at a time.
 
@@ -523,6 +567,10 @@ Sample the 2d mesh's local position at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.positionAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.positionAt(options);
 ```
 
 ```csharp [C#]
@@ -553,10 +601,10 @@ auto result = mesh2d.position_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d mesh's local position at a time.
 
@@ -568,6 +616,10 @@ Sample the 2d mesh's local rotation at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.rotationAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.rotationAt(options);
 ```
 
 ```csharp [C#]
@@ -598,10 +650,10 @@ auto result = mesh2d.rotation_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): Sample the 2d mesh's local rotation at a time.
 
@@ -614,6 +666,10 @@ Flip the rotation of a 2d mesh state.
 ```ts [TypeScript]
 const result = await mesh2d.rotationFlip(state);
 const result = await mesh2d.rotationFlip(state, options);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.rotationFlip(options);
 ```
 
 ```csharp [C#]
@@ -648,10 +704,10 @@ auto result = mesh2d.rotation_flip(state, options);
 
 **Parameters** (the fields of `Mesh2dRotationFlipOptions`)
 
-| Name                                                             | Type                                                   | Required | Description                     |
-| ---------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------- |
-| `flip` (TypeScript, Java, Python, Rust, C++) · `Flip` (C#, Go)   | `boolean` \| `null`                                    |          | Whether to negate the rotation. |
-| `state` (TypeScript, Java, Python, Rust, C++) · `State` (C#, Go) | [Object2dState](/reference/sdk/models/o#Object2dState) | yes      | The state to update.            |
+| Name                                                                          | Type                                                   | Required | Description                     |
+| ----------------------------------------------------------------------------- | ------------------------------------------------------ | -------- | ------------------------------- |
+| `flip` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Flip` (C#, Go)   | `boolean` \| `null`                                    |          | Whether to negate the rotation. |
+| `state` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `State` (C#, Go) | [Object2dState](/reference/sdk/models/o#Object2dState) | yes      | The state to update.            |
 
 **Returns** [Object2dState](/reference/sdk/models/o#Object2dState): Flip the rotation of a 2d mesh state.
 
@@ -663,6 +719,10 @@ Sample the 2d mesh's local scale at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.scaleAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.scaleAt(options);
 ```
 
 ```csharp [C#]
@@ -693,10 +753,10 @@ auto result = mesh2d.scale_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [Vector2Result](/reference/sdk/models/v#Vector2Result): Sample the 2d mesh's local scale at a time.
 
@@ -708,6 +768,10 @@ Sample the 2d mesh's full sprite and mesh state at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.stateAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.stateAt(options);
 ```
 
 ```csharp [C#]
@@ -738,10 +802,10 @@ auto result = mesh2d.state_at(time);
 
 **Parameters** (the fields of `Object2dStateOptions`)
 
-| Name                                                           | Type                                     | Required | Description                      |
-| -------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
-| `node` (TypeScript, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node2d](/reference/sdk/models/n#Node2d) | yes      | The node to sample.              |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
+| Name                                                                        | Type                                     | Required | Description                      |
+| --------------------------------------------------------------------------- | ---------------------------------------- | -------- | -------------------------------- |
+| `node` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Node` (C#, Go) | [Node2d](/reference/sdk/models/n#Node2d) | yes      | The node to sample.              |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go) | `number`                                 | yes      | The sample time in milliseconds. |
 
 **Returns** [Mesh2dState](/reference/sdk/models/m#Mesh2dState): Sample the 2d mesh's full sprite and mesh state at a time.
 
@@ -753,6 +817,10 @@ Return the 2d mesh's active texture path at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.texturePathAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.texturePathAt(options);
 ```
 
 ```csharp [C#]
@@ -783,10 +851,10 @@ auto result = mesh2d.texture_path_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [StringResult](/reference/sdk/models/s#StringResult): Return the 2d mesh's active texture path at a time.
 
@@ -798,6 +866,10 @@ Sample the 2d mesh's vertices at a time.
 
 ```ts [TypeScript]
 const result = await mesh2d.verticesAt(time);
+```
+
+```ts [WebAssembly]
+const result = mesh2d.verticesAt(options);
 ```
 
 ```csharp [C#]
@@ -828,9 +900,9 @@ auto result = mesh2d.vertices_at(time);
 
 **Parameters** (the fields of `Object2dTimeOptions`)
 
-| Name                                                               | Type                                         | Required | Description                      |
-| ------------------------------------------------------------------ | -------------------------------------------- | -------- | -------------------------------- |
-| `object` (TypeScript, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
+| Name                                                                            | Type                                         | Required | Description                      |
+| ------------------------------------------------------------------------------- | -------------------------------------------- | -------- | -------------------------------- |
+| `object` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Object` (C#, Go) | [Object2d](/reference/sdk/models/o#Object2d) | yes      | The 2D object to inspect.        |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)     | `number`                                     | yes      | The sample time in milliseconds. |
 
 **Returns** [PointListResult](/reference/sdk/models/p#PointListResult): Sample the 2d mesh's vertices at a time.

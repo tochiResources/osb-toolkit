@@ -37,6 +37,10 @@ const result = await layer2d.createAnimation(texturePath, origin, name);
 const result = await layer2d.createAnimation(texturePath, origin, name, options);
 ```
 
+```ts [WebAssembly]
+const result = layer2d.createAnimation(options);
+```
+
 ```csharp [C#]
 var result = layer2d.CreateAnimation(texturePath);
 var result = layer2d.CreateAnimation(texturePath, origin);
@@ -123,6 +127,10 @@ const result = await layer2d.createGameplayCursor2d(
   directory,
   name
 );
+```
+
+```ts [WebAssembly]
+const result = layer2d.createGameplayCursor2d(options);
 ```
 
 ```csharp [C#]
@@ -214,6 +222,10 @@ const result = await layer2d.createGameplayHitobjects2d(
 );
 ```
 
+```ts [WebAssembly]
+const result = layer2d.createGameplayHitobjects2d(options);
+```
+
 ```csharp [C#]
 var result = layer2d.CreateGameplayHitobjects2d();
 var result = layer2d.CreateGameplayHitobjects2d(beatmap);
@@ -289,6 +301,10 @@ const result = await layer2d.createGameplaySpinners2d(
 );
 ```
 
+```ts [WebAssembly]
+const result = layer2d.createGameplaySpinners2d(options);
+```
+
 ```csharp [C#]
 var result = layer2d.CreateGameplaySpinners2d();
 var result = layer2d.CreateGameplaySpinners2d(beatmap);
@@ -354,6 +370,10 @@ const result = await layer2d.createLine(texturePath, bitmapSize, origin);
 const result = await layer2d.createLine(texturePath, bitmapSize, origin, name);
 ```
 
+```ts [WebAssembly]
+const result = layer2d.createLine(options);
+```
+
 ```csharp [C#]
 var result = layer2d.CreateLine(texturePath);
 var result = layer2d.CreateLine(texturePath, bitmapSize);
@@ -406,6 +426,10 @@ const result = await layer2d.createMesh(texturePath);
 const result = await layer2d.createMesh(texturePath, origin);
 const result = await layer2d.createMesh(texturePath, origin, name);
 const result = await layer2d.createMesh(texturePath, origin, name, options);
+```
+
+```ts [WebAssembly]
+const result = layer2d.createMesh(options);
 ```
 
 ```csharp [C#]
@@ -465,6 +489,10 @@ const result = await layer2d.createSprite(texturePath, origin, name);
 const result = await layer2d.createSprite(texturePath, origin, name, options);
 ```
 
+```ts [WebAssembly]
+const result = layer2d.createSprite(options);
+```
+
 ```csharp [C#]
 var result = layer2d.CreateSprite(texturePath);
 var result = layer2d.CreateSprite(texturePath, origin);
@@ -519,6 +547,10 @@ const result = await layer2d.createText(text, position, unit, style);
 const result = await layer2d.createText(text, position, unit, style, options);
 ```
 
+```ts [WebAssembly]
+const result = layer2d.createText(options);
+```
+
 ```csharp [C#]
 var result = layer2d.CreateText(text);
 var result = layer2d.CreateText(text, position);
@@ -563,16 +595,16 @@ auto result = layer2d.create_text(text, position, unit, style, options);
 
 **Parameters** (the fields of `Layer2dTextCreateOptions`)
 
-| Name                                                                     | Type                                           | Required | Description                                                   |
-| ------------------------------------------------------------------------ | ---------------------------------------------- | -------- | ------------------------------------------------------------- |
-| `anchor` (TypeScript, Java, Python, Rust, C++) · `Anchor` (C#, Go)       | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) |          | The point of the text placed at `position`.                   |
-| `directory` (TypeScript, Java, Python, Rust, C++) · `Directory` (C#, Go) | `string`                                       |          | The mapset-relative directory the unit images are written to. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go)         | [Layer2d](/reference/sdk/models/l#Layer2d)     | yes      | The layer to create the text on.                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)           | `string` \| `null`                             |          | An optional node name.                                        |
-| `position` (TypeScript, Java, Python, Rust, C++) · `Position` (C#, Go)   | [Vector2](/reference/sdk/models/v#Vector2)     |          | Where the text's anchor is placed.                            |
-| `style` (TypeScript, Java, Python, Rust, C++) · `Style` (C#, Go)         | [TextStyle](/reference/sdk/models/t#TextStyle) |          | The text style.                                               |
-| `text` (TypeScript, Java, Python, Rust, C++) · `Text` (C#, Go)           | `string`                                       | yes      | The text to render.                                           |
-| `unit` (TypeScript, Java, Python, Rust, C++) · `Unit` (C#, Go)           | [TextUnit](/reference/sdk/models/t#TextUnit)   |          | Which units become separate sprites.                          |
+| Name                                                                                  | Type                                           | Required | Description                                                   |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------- | -------- | ------------------------------------------------------------- |
+| `anchor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Anchor` (C#, Go)       | [OsbOrigin](/reference/sdk/models/o#OsbOrigin) |          | The point of the text placed at `position`.                   |
+| `directory` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Directory` (C#, Go) | `string`                                       |          | The mapset-relative directory the unit images are written to. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go)         | [Layer2d](/reference/sdk/models/l#Layer2d)     | yes      | The layer to create the text on.                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)           | `string` \| `null`                             |          | An optional node name.                                        |
+| `position` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Position` (C#, Go)   | [Vector2](/reference/sdk/models/v#Vector2)     |          | Where the text's anchor is placed.                            |
+| `style` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Style` (C#, Go)         | [TextStyle](/reference/sdk/models/t#TextStyle) |          | The text style.                                               |
+| `text` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Text` (C#, Go)           | `string`                                       | yes      | The text to render.                                           |
+| `unit` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Unit` (C#, Go)           | [TextUnit](/reference/sdk/models/t#TextUnit)   |          | Which units become separate sprites.                          |
 
 **Returns** [Node2d](/reference/sdk/models/n#Node2d): Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
 
@@ -587,6 +619,10 @@ const result = await layer2d.createTriangle(texturePath);
 const result = await layer2d.createTriangle(texturePath, bitmapSize);
 const result = await layer2d.createTriangle(texturePath, bitmapSize, origin);
 const result = await layer2d.createTriangle(texturePath, bitmapSize, origin, name);
+```
+
+```ts [WebAssembly]
+const result = layer2d.createTriangle(options);
 ```
 
 ```csharp [C#]
@@ -641,6 +677,10 @@ const result = await layer2d.getAnimation(index);
 const result = await layer2d.getAnimation(index, options);
 ```
 
+```ts [WebAssembly]
+const result = layer2d.getAnimation(options);
+```
+
 ```csharp [C#]
 var result = layer2d.GetAnimation();
 var result = layer2d.GetAnimation(index);
@@ -677,11 +717,11 @@ auto result = layer2d.get_animation(index, options);
 
 **Parameters** (the fields of `Layer2dObjectOptions`)
 
-| Name                                                             | Type                                       | Required | Description                                                       |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer2d](/reference/sdk/models/l#Layer2d) | yes      | The layer to search.                                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
+| Name                                                                          | Type                                       | Required | Description                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer2d](/reference/sdk/models/l#Layer2d) | yes      | The layer to search.                                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
 **Returns** [Object2d](/reference/sdk/models/o#Object2d): Look up a 2D animation created on the layer by index or name.
 
@@ -695,6 +735,10 @@ Look up a 2D line created on the layer by index or name.
 const result = await layer2d.getLine();
 const result = await layer2d.getLine(index);
 const result = await layer2d.getLine(index, options);
+```
+
+```ts [WebAssembly]
+const result = layer2d.getLine(options);
 ```
 
 ```csharp [C#]
@@ -733,11 +777,11 @@ auto result = layer2d.get_line(index, options);
 
 **Parameters** (the fields of `Layer2dObjectOptions`)
 
-| Name                                                             | Type                                       | Required | Description                                                       |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer2d](/reference/sdk/models/l#Layer2d) | yes      | The layer to search.                                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
+| Name                                                                          | Type                                       | Required | Description                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer2d](/reference/sdk/models/l#Layer2d) | yes      | The layer to search.                                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
 **Returns** [Object2d](/reference/sdk/models/o#Object2d): Look up a 2D line created on the layer by index or name.
 
@@ -751,6 +795,10 @@ Look up a 2D mesh created on the layer by index or name.
 const result = await layer2d.getMesh();
 const result = await layer2d.getMesh(index);
 const result = await layer2d.getMesh(index, options);
+```
+
+```ts [WebAssembly]
+const result = layer2d.getMesh(options);
 ```
 
 ```csharp [C#]
@@ -789,11 +837,11 @@ auto result = layer2d.get_mesh(index, options);
 
 **Parameters** (the fields of `Layer2dObjectOptions`)
 
-| Name                                                             | Type                                       | Required | Description                                                       |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer2d](/reference/sdk/models/l#Layer2d) | yes      | The layer to search.                                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
+| Name                                                                          | Type                                       | Required | Description                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer2d](/reference/sdk/models/l#Layer2d) | yes      | The layer to search.                                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
 **Returns** [Object2d](/reference/sdk/models/o#Object2d): Look up a 2D mesh created on the layer by index or name.
 
@@ -807,6 +855,10 @@ Look up a 2D sprite created on the layer by index or name.
 const result = await layer2d.getSprite();
 const result = await layer2d.getSprite(index);
 const result = await layer2d.getSprite(index, options);
+```
+
+```ts [WebAssembly]
+const result = layer2d.getSprite(options);
 ```
 
 ```csharp [C#]
@@ -845,11 +897,11 @@ auto result = layer2d.get_sprite(index, options);
 
 **Parameters** (the fields of `Layer2dObjectOptions`)
 
-| Name                                                             | Type                                       | Required | Description                                                       |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer2d](/reference/sdk/models/l#Layer2d) | yes      | The layer to search.                                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
+| Name                                                                          | Type                                       | Required | Description                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer2d](/reference/sdk/models/l#Layer2d) | yes      | The layer to search.                                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
 **Returns** [Object2d](/reference/sdk/models/o#Object2d): Look up a 2D sprite created on the layer by index or name.
 
@@ -863,6 +915,10 @@ Look up a 2D triangle created on the layer by index or name.
 const result = await layer2d.getTriangle();
 const result = await layer2d.getTriangle(index);
 const result = await layer2d.getTriangle(index, options);
+```
+
+```ts [WebAssembly]
+const result = layer2d.getTriangle(options);
 ```
 
 ```csharp [C#]
@@ -901,10 +957,10 @@ auto result = layer2d.get_triangle(index, options);
 
 **Parameters** (the fields of `Layer2dObjectOptions`)
 
-| Name                                                             | Type                                       | Required | Description                                                       |
-| ---------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
-| `layer` (TypeScript, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer2d](/reference/sdk/models/l#Layer2d) | yes      | The layer to search.                                              |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
+| Name                                                                          | Type                                       | Required | Description                                                       |
+| ----------------------------------------------------------------------------- | ------------------------------------------ | -------- | ----------------------------------------------------------------- |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` \| `null`                        |          | The object index among the layer's objects of the requested kind. |
+| `layer` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Layer` (C#, Go) | [Layer2d](/reference/sdk/models/l#Layer2d) | yes      | The layer to search.                                              |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` \| `null`                         |          | The object name. Objects without a name never match.              |
 
 **Returns** [Object2d](/reference/sdk/models/o#Object2d): Look up a 2D triangle created on the layer by index or name.

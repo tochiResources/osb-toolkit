@@ -40,6 +40,10 @@ const result = await Keyframe.alignKeyframes(beat);
 const result = await Keyframe.alignKeyframes(beat, options);
 ```
 
+```ts [WebAssembly]
+const result = Keyframe.alignKeyframes(options);
+```
+
 ```csharp [C#]
 var result = Keyframe.AlignKeyframes();
 var result = Keyframe.AlignKeyframes(beat);
@@ -76,14 +80,14 @@ auto result = Keyframe::align_keyframes(beat, options);
 
 **Parameters** (the fields of `KeyframeAlignKeyframesOptions`)
 
-| Name                                                                         | Type                                                                             | Required | Description                                               |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `beat` (TypeScript, Java, Python, Rust, C++) · `Beat` (C#, Go)               | `number` \| `null`                                                               |          | The alignment beat duration.                              |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)         | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go)       | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)               | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
-| `offset` (TypeScript, Java, Python, Rust, C++) · `Offset` (C#, Go)           | `number` \| `null`                                                               |          | The alignment offset.                                     |
-| `subdivision` (TypeScript, Java, Python, Rust, C++) · `Subdivision` (C#, Go) | `integer` \| `null`                                                              |          | The alignment subdivision.                                |
+| Name                                                                                      | Type                                                                             | Required | Description                                               |
+| ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `beat` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beat` (C#, Go)               | `number` \| `null`                                                               |          | The alignment beat duration.                              |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)         | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go)       | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)               | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| `offset` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Offset` (C#, Go)           | `number` \| `null`                                                               |          | The alignment offset.                                     |
+| `subdivision` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Subdivision` (C#, Go) | `integer` \| `null`                                                              |          | The alignment subdivision.                                |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The aligned keyframe channel or command list
 
@@ -96,6 +100,10 @@ Dispatch a raw keyframe helper by name.
 ```ts [TypeScript]
 const result = await Keyframe.call(name);
 const result = await Keyframe.call(name, input);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.call(options);
 ```
 
 ```csharp [C#]
@@ -130,10 +138,10 @@ auto result = Keyframe::call(name, input);
 
 **Parameters** (the fields of `HelperOptions`)
 
-| Name                                                             | Type     | Required | Description                                                                 |
-| ---------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
-| `input` (TypeScript, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
-| `name` (TypeScript, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
+| Name                                                                          | Type     | Required | Description                                                                 |
+| ----------------------------------------------------------------------------- | -------- | -------- | --------------------------------------------------------------------------- |
+| `input` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Input` (C#, Go) | `object` |          | The helper's input (a keyframe channel, a command list, or its parameters). |
+| `name` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Name` (C#, Go)   | `string` | yes      | The helper name, e.g. `flatten`, `orbit`, `selectCommands`.                 |
 
 **Returns** [HelperResult](/reference/sdk/models/h#HelperResult): The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
 
@@ -146,6 +154,10 @@ Re-ease keyframe spans by inserting intermediate samples for the requested easin
 ```ts [TypeScript]
 const result = await Keyframe.easeKeyframes(easing);
 const result = await Keyframe.easeKeyframes(easing, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.easeKeyframes(options);
 ```
 
 ```csharp [C#]
@@ -180,13 +192,13 @@ auto result = Keyframe::ease_keyframes(easing, options);
 
 **Parameters** (the fields of `KeyframeEaseKeyframesOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description                                               |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `easing` (TypeScript, Java, Python, Rust, C++) · `Easing` (C#, Go)     | [EasingValue](/reference/sdk/models/e#EasingValue)                               | yes      | The easing function.                                      |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
-| `samples` (TypeScript, Java, Python, Rust, C++) · `Samples` (C#, Go)   | `integer` \| `null`                                                              |          | The sample count.                                         |
+| Name                                                                                | Type                                                                             | Required | Description                                               |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `easing` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Easing` (C#, Go)     | [EasingValue](/reference/sdk/models/e#EasingValue)                               | yes      | The easing function.                                      |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| `samples` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Samples` (C#, Go)   | `integer` \| `null`                                                              |          | The sample count.                                         |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The re-eased keyframe channel or command list
 
@@ -200,6 +212,10 @@ Collapse a keyframe channel to a constant value using the chosen mode.
 const result = await Keyframe.flatten();
 const result = await Keyframe.flatten(axis);
 const result = await Keyframe.flatten(axis, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.flatten(options);
 ```
 
 ```csharp [C#]
@@ -238,14 +254,14 @@ auto result = Keyframe::flatten(axis, options);
 
 **Parameters** (the fields of `KeyframeFlattenOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description                                               |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `axis` (TypeScript, Java, Python, Rust, C++) · `Axis` (C#, Go)         | [ChannelAxis](/reference/sdk/models/c#ChannelAxis) \| `null`                     |          | The channel axis.                                         |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
-| `mode` (TypeScript, Java, Python, Rust, C++) · `Mode` (C#, Go)         | [FlattenMode](/reference/sdk/models/f#FlattenMode) \| `null`                     |          | The flatten mode.                                         |
-| `value` (TypeScript, Java, Python, Rust, C++) · `Value` (C#, Go)       | `number` \| `null`                                                               |          | The constant value when `mode` is `value`.                |
+| Name                                                                                | Type                                                                             | Required | Description                                               |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `axis` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Axis` (C#, Go)         | [ChannelAxis](/reference/sdk/models/c#ChannelAxis) \| `null`                     |          | The channel axis.                                         |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| `mode` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mode` (C#, Go)         | [FlattenMode](/reference/sdk/models/f#FlattenMode) \| `null`                     |          | The flatten mode.                                         |
+| `value` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Value` (C#, Go)       | `number` \| `null`                                                               |          | The constant value when `mode` is `value`.                |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The flattened keyframe channel or command list
 
@@ -259,6 +275,10 @@ Repeat a keyframe channel several times, optionally ping-ponging copies.
 const result = await Keyframe.loopKeyframes();
 const result = await Keyframe.loopKeyframes(channel);
 const result = await Keyframe.loopKeyframes(channel, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.loopKeyframes(options);
 ```
 
 ```csharp [C#]
@@ -297,15 +317,15 @@ auto result = Keyframe::loop_keyframes(channel, options);
 
 **Parameters** (the fields of `KeyframeLoopKeyframesOptions`)
 
-| Name                                                                                  | Type                                                                             | Required | Description                                               |
-| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)                  | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go)                | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                      | `integer` \| `null`                                                              |          | The repeat count.                                         |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                          | `number` \| `null`                                                               |          | The range end time.                                       |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
-| `pingPong` (TypeScript, Java, Python) · `PingPong` (C#, Go) · `ping_pong` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether repeats ping-pong.                                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                      | `number` \| `null`                                                               |          | The range start time.                                     |
+| Name                                                                                               | Type                                                                             | Required | Description                                               |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)                  | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go)                | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)                      | `integer` \| `null`                                                              |          | The repeat count.                                         |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                          | `number` \| `null`                                                               |          | The range end time.                                       |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| `pingPong` (TypeScript, WebAssembly, Java, Python) · `PingPong` (C#, Go) · `ping_pong` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether repeats ping-pong.                                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                      | `number` \| `null`                                                               |          | The range start time.                                     |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The looped keyframe channel or command list
 
@@ -318,6 +338,10 @@ Blend a second keyframe channel into the first by the requested amount.
 ```ts [TypeScript]
 const result = await Keyframe.mergeKeyframes(other);
 const result = await Keyframe.mergeKeyframes(other, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.mergeKeyframes(options);
 ```
 
 ```csharp [C#]
@@ -352,13 +376,13 @@ auto result = Keyframe::merge_keyframes(other, options);
 
 **Parameters** (the fields of `KeyframeMergeKeyframesOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description                                               |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `amount` (TypeScript, Java, Python, Rust, C++) · `Amount` (C#, Go)     | `number` \| `null`                                                               |          | The merge amount.                                         |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
-| `other` (TypeScript, Java, Python, Rust, C++) · `Other` (C#, Go)       | [Channel2d](/reference/sdk/models/c#Channel2d)                                   | yes      | The second keyframe channel.                              |
+| Name                                                                                | Type                                                                             | Required | Description                                               |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `amount` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amount` (C#, Go)     | `number` \| `null`                                                               |          | The merge amount.                                         |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| `other` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Other` (C#, Go)       | [Channel2d](/reference/sdk/models/c#Channel2d)                                   | yes      | The second keyframe channel.                              |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The merged keyframe channel or command list
 
@@ -372,6 +396,10 @@ Reflect keyframe values about a pivot value.
 const result = await Keyframe.mirror();
 const result = await Keyframe.mirror(axis);
 const result = await Keyframe.mirror(axis, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.mirror(options);
 ```
 
 ```csharp [C#]
@@ -410,13 +438,13 @@ auto result = Keyframe::mirror(axis, options);
 
 **Parameters** (the fields of `KeyframeMirrorOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description                                               |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `axis` (TypeScript, Java, Python, Rust, C++) · `Axis` (C#, Go)         | [ChannelAxis](/reference/sdk/models/c#ChannelAxis) \| `null`                     |          | The channel axis.                                         |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
-| `pivot` (TypeScript, Java, Python, Rust, C++) · `Pivot` (C#, Go)       | `number` \| `null`                                                               |          | The mirror pivot value.                                   |
+| Name                                                                                | Type                                                                             | Required | Description                                               |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `axis` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Axis` (C#, Go)         | [ChannelAxis](/reference/sdk/models/c#ChannelAxis) \| `null`                     |          | The channel axis.                                         |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| `pivot` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Pivot` (C#, Go)       | `number` \| `null`                                                               |          | The mirror pivot value.                                   |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The mirrored keyframe channel or command list
 
@@ -430,6 +458,10 @@ Offset keyframe values by a scalar delta or a delta channel.
 const result = await Keyframe.offsetKeyframes();
 const result = await Keyframe.offsetKeyframes(channel);
 const result = await Keyframe.offsetKeyframes(channel, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.offsetKeyframes(options);
 ```
 
 ```csharp [C#]
@@ -468,13 +500,13 @@ auto result = Keyframe::offset_keyframes(channel, options);
 
 **Parameters** (the fields of `KeyframeOffsetKeyframesOptions`)
 
-| Name                                                                                              | Type                                                                             | Required | Description                                               |
-| ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)                              | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go)                            | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `delta` (TypeScript, Java, Python, Rust, C++) · `Delta` (C#, Go)                                  | `number` \| `null`                                                               |          | The offset delta.                                         |
-| `deltaChannel` (TypeScript, Java, Python) · `DeltaChannel` (C#, Go) · `delta_channel` (Rust, C++) | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | A delta channel for offsetting.                           |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                                    | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| Name                                                                                                           | Type                                                                             | Required | Description                                               |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)                              | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go)                            | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `delta` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Delta` (C#, Go)                                  | `number` \| `null`                                                               |          | The offset delta.                                         |
+| `deltaChannel` (TypeScript, WebAssembly, Java, Python) · `DeltaChannel` (C#, Go) · `delta_channel` (Rust, C++) | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | A delta channel for offsetting.                           |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                                    | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The offset keyframe channel or command list
 
@@ -488,6 +520,10 @@ Build a sinusoidal pulse channel around a base value with amplitude, frequency a
 const result = await Keyframe.pulse();
 const result = await Keyframe.pulse(amplitude);
 const result = await Keyframe.pulse(amplitude, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.pulse(options);
 ```
 
 ```csharp [C#]
@@ -526,14 +562,14 @@ auto result = Keyframe::pulse(amplitude, options);
 
 **Parameters** (the fields of `KeyframePulseOptions`)
 
-| Name                                                                     | Type               | Required | Description           |
-| ------------------------------------------------------------------------ | ------------------ | -------- | --------------------- |
-| `amplitude` (TypeScript, Java, Python, Rust, C++) · `Amplitude` (C#, Go) | `number` \| `null` |          | The pulse amplitude.  |
-| `base` (TypeScript, Java, Python, Rust, C++) · `Base` (C#, Go)           | `number` \| `null` |          | The pulse base value. |
-| `duration` (TypeScript, Java, Python, Rust, C++) · `Duration` (C#, Go)   | `number` \| `null` |          | The pulse duration.   |
-| `frequency` (TypeScript, Java, Python, Rust, C++) · `Frequency` (C#, Go) | `number` \| `null` |          | The pulse frequency.  |
-| `phase` (TypeScript, Java, Python, Rust, C++) · `Phase` (C#, Go)         | `number` \| `null` |          | The pulse phase.      |
-| `step` (TypeScript, Java, Python, Rust, C++) · `Step` (C#, Go)           | `number` \| `null` |          | The sample step.      |
+| Name                                                                                  | Type               | Required | Description           |
+| ------------------------------------------------------------------------------------- | ------------------ | -------- | --------------------- |
+| `amplitude` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Amplitude` (C#, Go) | `number` \| `null` |          | The pulse amplitude.  |
+| `base` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Base` (C#, Go)           | `number` \| `null` |          | The pulse base value. |
+| `duration` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Duration` (C#, Go)   | `number` \| `null` |          | The pulse duration.   |
+| `frequency` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Frequency` (C#, Go) | `number` \| `null` |          | The pulse frequency.  |
+| `phase` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Phase` (C#, Go)         | `number` \| `null` |          | The pulse phase.      |
+| `step` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Step` (C#, Go)           | `number` \| `null` |          | The sample step.      |
 
 **Returns** [ChannelResult](/reference/sdk/models/c#ChannelResult): The generated pulse channel
 
@@ -547,6 +583,10 @@ Add seeded jitter to keyframe values within the requested range and step.
 const result = await Keyframe.randomize();
 const result = await Keyframe.randomize(axis);
 const result = await Keyframe.randomize(axis, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.randomize(options);
 ```
 
 ```csharp [C#]
@@ -585,16 +625,16 @@ auto result = Keyframe::randomize(axis, options);
 
 **Parameters** (the fields of `KeyframeRandomizeOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description                                               |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `axis` (TypeScript, Java, Python, Rust, C++) · `Axis` (C#, Go)         | [ChannelAxis](/reference/sdk/models/c#ChannelAxis) \| `null`                     |          | The channel axis.                                         |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
-| `max` (TypeScript, Java, Python, Rust, C++) · `Max` (C#, Go)           | `number` \| `null`                                                               |          | The randomization maximum.                                |
-| `min` (TypeScript, Java, Python, Rust, C++) · `Min` (C#, Go)           | `number` \| `null`                                                               |          | The randomization minimum.                                |
-| `seed` (TypeScript, Java, Python, Rust, C++) · `Seed` (C#, Go)         | `integer` \| `null`                                                              |          | The deterministic randomization seed.                     |
-| `step` (TypeScript, Java, Python, Rust, C++) · `Step` (C#, Go)         | `number` \| `null`                                                               |          | The sample step.                                          |
+| Name                                                                                | Type                                                                             | Required | Description                                               |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `axis` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Axis` (C#, Go)         | [ChannelAxis](/reference/sdk/models/c#ChannelAxis) \| `null`                     |          | The channel axis.                                         |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| `max` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Max` (C#, Go)           | `number` \| `null`                                                               |          | The randomization maximum.                                |
+| `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go)           | `number` \| `null`                                                               |          | The randomization minimum.                                |
+| `seed` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Seed` (C#, Go)         | `integer` \| `null`                                                              |          | The deterministic randomization seed.                     |
+| `step` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Step` (C#, Go)         | `number` \| `null`                                                               |          | The sample step.                                          |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The randomized keyframe channel or command list
 
@@ -608,6 +648,10 @@ Repeat a keyframe channel several times across a time span.
 const result = await Keyframe.repeatKeyframes();
 const result = await Keyframe.repeatKeyframes(channel);
 const result = await Keyframe.repeatKeyframes(channel, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.repeatKeyframes(options);
 ```
 
 ```csharp [C#]
@@ -646,15 +690,15 @@ auto result = Keyframe::repeat_keyframes(channel, options);
 
 **Parameters** (the fields of `KeyframeRepeatKeyframesOptions`)
 
-| Name                                                                                  | Type                                                                             | Required | Description                                               |
-| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)                  | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go)                | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)                      | `integer` \| `null`                                                              |          | The repeat count.                                         |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)                          | `number` \| `null`                                                               |          | The range end time.                                       |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
-| `pingPong` (TypeScript, Java, Python) · `PingPong` (C#, Go) · `ping_pong` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether repeats ping-pong.                                |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)                      | `number` \| `null`                                                               |          | The range start time.                                     |
+| Name                                                                                               | Type                                                                             | Required | Description                                               |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)                  | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go)                | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)                      | `integer` \| `null`                                                              |          | The repeat count.                                         |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)                          | `number` \| `null`                                                               |          | The range end time.                                       |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)                        | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| `pingPong` (TypeScript, WebAssembly, Java, Python) · `PingPong` (C#, Go) · `ping_pong` (Rust, C++) | `boolean` \| `null`                                                              |          | Whether repeats ping-pong.                                |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)                      | `number` \| `null`                                                               |          | The range start time.                                     |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The repeated keyframe channel or command list
 
@@ -668,6 +712,10 @@ Resample a keyframe channel to a fixed time step or sample count.
 const result = await Keyframe.resampleKeyframes();
 const result = await Keyframe.resampleKeyframes(channel);
 const result = await Keyframe.resampleKeyframes(channel, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.resampleKeyframes(options);
 ```
 
 ```csharp [C#]
@@ -706,13 +754,13 @@ auto result = Keyframe::resample_keyframes(channel, options);
 
 **Parameters** (the fields of `KeyframeResampleKeyframesOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description                                               |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)       | `integer` \| `null`                                                              |          | The sample count.                                         |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
-| `step` (TypeScript, Java, Python, Rust, C++) · `Step` (C#, Go)         | `number` \| `null`                                                               |          | The sample step.                                          |
+| Name                                                                                | Type                                                                             | Required | Description                                               |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)       | `integer` \| `null`                                                              |          | The sample count.                                         |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| `step` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Step` (C#, Go)         | `number` \| `null`                                                               |          | The sample step.                                          |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The resampled keyframe channel or command list
 
@@ -726,6 +774,10 @@ Reverse keyframe timing within a time range while preserving values.
 const result = await Keyframe.reverseKeyframes();
 const result = await Keyframe.reverseKeyframes(channel);
 const result = await Keyframe.reverseKeyframes(channel, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.reverseKeyframes(options);
 ```
 
 ```csharp [C#]
@@ -764,13 +816,13 @@ auto result = Keyframe::reverse_keyframes(channel, options);
 
 **Parameters** (the fields of `KeyframeReverseKeyframesOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description                                               |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `end` (TypeScript, Java, Python, Rust, C++) · `End` (C#, Go)           | `number` \| `null`                                                               |          | The range end time.                                       |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
-| `start` (TypeScript, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                                               |          | The range start time.                                     |
+| Name                                                                                | Type                                                                             | Required | Description                                               |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `end` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `End` (C#, Go)           | `number` \| `null`                                                               |          | The range end time.                                       |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| `start` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Start` (C#, Go)       | `number` \| `null`                                                               |          | The range start time.                                     |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The reversed keyframe channel or command list
 
@@ -783,6 +835,10 @@ Multiply keyframe values by a scaling factor.
 ```ts [TypeScript]
 const result = await Keyframe.scaleKeyframes(factor);
 const result = await Keyframe.scaleKeyframes(factor, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.scaleKeyframes(options);
 ```
 
 ```csharp [C#]
@@ -817,12 +873,12 @@ auto result = Keyframe::scale_keyframes(factor, options);
 
 **Parameters** (the fields of `KeyframeScaleKeyframesOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description                                               |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `factor` (TypeScript, Java, Python, Rust, C++) · `Factor` (C#, Go)     | `number`                                                                         | yes      | The scaling factor.                                       |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| Name                                                                                | Type                                                                             | Required | Description                                               |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `factor` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Factor` (C#, Go)     | `number`                                                                         | yes      | The scaling factor.                                       |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The scaled keyframe channel or command list
 
@@ -836,6 +892,10 @@ Generate seeded scattered 3D points around a center with a spread.
 const result = await Keyframe.scatter();
 const result = await Keyframe.scatter(count);
 const result = await Keyframe.scatter(count, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.scatter(options);
 ```
 
 ```csharp [C#]
@@ -874,13 +934,13 @@ auto result = Keyframe::scatter(count, options);
 
 **Parameters** (the fields of `KeyframeScatterOptions`)
 
-| Name                                                               | Type                                                 | Required | Description                           |
-| ------------------------------------------------------------------ | ---------------------------------------------------- | -------- | ------------------------------------- |
-| `count` (TypeScript, Java, Python, Rust, C++) · `Count` (C#, Go)   | `integer` \| `null`                                  |          | The point count.                      |
-| `max` (TypeScript, Java, Python, Rust, C++) · `Max` (C#, Go)       | [Vector4](/reference/sdk/models/v#Vector4) \| `null` |          | The maximum corner.                   |
-| `min` (TypeScript, Java, Python, Rust, C++) · `Min` (C#, Go)       | [Vector4](/reference/sdk/models/v#Vector4) \| `null` |          | The minimum corner.                   |
-| `seed` (TypeScript, Java, Python, Rust, C++) · `Seed` (C#, Go)     | `integer` \| `null`                                  |          | The deterministic randomization seed. |
-| `spread` (TypeScript, Java, Python, Rust, C++) · `Spread` (C#, Go) | `number` \| `null`                                   |          | The scatter spread.                   |
+| Name                                                                            | Type                                                 | Required | Description                           |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ------------------------------------- |
+| `count` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Count` (C#, Go)   | `integer` \| `null`                                  |          | The point count.                      |
+| `max` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Max` (C#, Go)       | [Vector4](/reference/sdk/models/v#Vector4) \| `null` |          | The maximum corner.                   |
+| `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go)       | [Vector4](/reference/sdk/models/v#Vector4) \| `null` |          | The minimum corner.                   |
+| `seed` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Seed` (C#, Go)     | `integer` \| `null`                                  |          | The deterministic randomization seed. |
+| `spread` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Spread` (C#, Go) | `number` \| `null`                                   |          | The scatter spread.                   |
 
 **Returns** [Vector3ListResult](/reference/sdk/models/v#Vector3ListResult): The seeded scattered 3D points
 
@@ -894,6 +954,10 @@ Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision
 const result = await Keyframe.simplifyKeyframes();
 const result = await Keyframe.simplifyKeyframes(channel);
 const result = await Keyframe.simplifyKeyframes(channel, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.simplifyKeyframes(options);
 ```
 
 ```csharp [C#]
@@ -932,13 +996,13 @@ auto result = Keyframe::simplify_keyframes(channel, options);
 
 **Parameters** (the fields of `KeyframeSimplifyKeyframesOptions`)
 
-| Name                                                                     | Type                                                                             | Required | Description                                               |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)     | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go)   | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `decimals` (TypeScript, Java, Python, Rust, C++) · `Decimals` (C#, Go)   | `integer` \| `null`                                                              |          | The decimal precision.                                    |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)           | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
-| `tolerance` (TypeScript, Java, Python, Rust, C++) · `Tolerance` (C#, Go) | `number` \| `null`                                                               |          | The simplification tolerance.                             |
+| Name                                                                                  | Type                                                                             | Required | Description                                               |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)     | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go)   | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `decimals` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Decimals` (C#, Go)   | `integer` \| `null`                                                              |          | The decimal precision.                                    |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)           | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| `tolerance` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Tolerance` (C#, Go) | `number` \| `null`                                                               |          | The simplification tolerance.                             |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The simplified keyframe channel or command list
 
@@ -952,6 +1016,10 @@ Smooth keyframe values with a moving-average window.
 const result = await Keyframe.smoothKeyframes();
 const result = await Keyframe.smoothKeyframes(channel);
 const result = await Keyframe.smoothKeyframes(channel, options);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.smoothKeyframes(options);
 ```
 
 ```csharp [C#]
@@ -990,12 +1058,12 @@ auto result = Keyframe::smooth_keyframes(channel, options);
 
 **Parameters** (the fields of `KeyframeSmoothKeyframesOptions`)
 
-| Name                                                                   | Type                                                                             | Required | Description                                               |
-| ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
-| `channel` (TypeScript, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
-| `commands` (TypeScript, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
-| `kind` (TypeScript, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
-| `window` (TypeScript, Java, Python, Rust, C++) · `Window` (C#, Go)     | `integer` \| `null`                                                              |          | The smoothing window size.                                |
+| Name                                                                                | Type                                                                             | Required | Description                                               |
+| ----------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------- | --------------------------------------------------------- |
+| `channel` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Channel` (C#, Go)   | [Channel2d](/reference/sdk/models/c#Channel2d) \| `null`                         |          | The keyframe channel to transform.                        |
+| `commands` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Commands` (C#, Go) | [StoryboardCommand](/reference/sdk/models/s#StoryboardCommand)[] \| `null`       |          | A command list to transform through its keyframe channel. |
+| `kind` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Kind` (C#, Go)         | [StoryboardCommandKind](/reference/sdk/models/s#StoryboardCommandKind) \| `null` |          | The command kind for command-based transforms.            |
+| `window` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Window` (C#, Go)     | `integer` \| `null`                                                              |          | The smoothing window size.                                |
 
 **Returns** [KeyframeTransformResult](/reference/sdk/models/k#KeyframeTransformResult): The smoothed keyframe channel or command list
 
@@ -1007,6 +1075,10 @@ Return the stagger offset for an element index and step.
 
 ```ts [TypeScript]
 const result = await Keyframe.stagger(index, step);
+```
+
+```ts [WebAssembly]
+const result = Keyframe.stagger(options);
 ```
 
 ```csharp [C#]
@@ -1037,9 +1109,9 @@ auto result = Keyframe::stagger(index, step);
 
 **Parameters** (the fields of `KeyframeStaggerOptions`)
 
-| Name                                                             | Type      | Required | Description        |
-| ---------------------------------------------------------------- | --------- | -------- | ------------------ |
-| `index` (TypeScript, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The stagger index. |
-| `step` (TypeScript, Java, Python, Rust, C++) · `Step` (C#, Go)   | `number`  | yes      | The stagger step.  |
+| Name                                                                          | Type      | Required | Description        |
+| ----------------------------------------------------------------------------- | --------- | -------- | ------------------ |
+| `index` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Index` (C#, Go) | `integer` | yes      | The stagger index. |
+| `step` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Step` (C#, Go)   | `number`  | yes      | The stagger step.  |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The stagger offset in milliseconds

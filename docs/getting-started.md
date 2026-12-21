@@ -34,7 +34,7 @@ const beatmap = await Core.parsing.parseOsu({ text });
 const report = await client.diagnostics.diagnoseOsu({ text });
 ```
 
-The same surface is generated for C#, Python, Go, Java, C++ and Rust.
+The same surface is generated for C#, Python, Go, Java, C++, Rust, WebAssembly and TypeScript.
 
 ## Next
 

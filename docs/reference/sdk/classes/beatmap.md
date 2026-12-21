@@ -32,6 +32,10 @@ Return the beat duration in milliseconds from the timing point active at a time.
 const result = await beatmap.beatDurationAt(time);
 ```
 
+```ts [WebAssembly]
+const result = beatmap.beatDurationAt(options);
+```
+
 ```csharp [C#]
 var result = beatmap.BeatDurationAt(time);
 ```
@@ -60,10 +64,10 @@ auto result = beatmap.beat_duration_at(time);
 
 **Parameters** (the fields of `BeatmapTimeOptions`)
 
-| Name                                                                 | Type                                       | Required | Description                                |
-| -------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------ |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model whose timing is queried. |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.            |
+| Name                                                                              | Type                                       | Required | Description                                |
+| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------ |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model whose timing is queried. |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.            |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The beat duration at the time
 
@@ -75,6 +79,10 @@ Return the beats per minute from the timing point active at a time.
 
 ```ts [TypeScript]
 const result = await beatmap.bpmAt(time);
+```
+
+```ts [WebAssembly]
+const result = beatmap.bpmAt(options);
 ```
 
 ```csharp [C#]
@@ -105,10 +113,10 @@ auto result = beatmap.bpm_at(time);
 
 **Parameters** (the fields of `BeatmapTimeOptions`)
 
-| Name                                                                 | Type                                       | Required | Description                                |
-| -------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------ |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model whose timing is queried. |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.            |
+| Name                                                                              | Type                                       | Required | Description                                |
+| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------ |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model whose timing is queried. |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.            |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The BPM at the time
 
@@ -120,6 +128,10 @@ Update the beatmap runtime value's metadata fields and return it.
 
 ```ts [TypeScript]
 const result = await beatmap.configure();
+```
+
+```ts [WebAssembly]
+const result = beatmap.configure();
 ```
 
 ```csharp [C#]
@@ -150,14 +162,14 @@ auto result = beatmap.configure();
 
 **Parameters**
 
-| Name                                                                                                 | Type                                                 | Required | Description            |
-| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ---------------------- |
-| `artist` (TypeScript, Java, Python, Rust, C++) · `Artist` (C#, Go)                                   | `string` \| `null`                                   |          | The map artist.        |
-| `audioFilename` (TypeScript, Java, Python) · `AudioFilename` (C#, Go) · `audio_filename` (Rust, C++) | `string` \| `null`                                   |          | The audio filename.    |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                                 | [Beatmap](/reference/sdk/models/b#Beatmap) \| `null` |          | The beatmap to update. |
-| `creator` (TypeScript, Java, Python, Rust, C++) · `Creator` (C#, Go)                                 | `string` \| `null`                                   |          | The map creator.       |
-| `title` (TypeScript, Java, Python, Rust, C++) · `Title` (C#, Go)                                     | `string` \| `null`                                   |          | The map title.         |
-| `version` (TypeScript, Java, Python, Rust, C++) · `Version` (C#, Go)                                 | `string` \| `null`                                   |          | The difficulty name.   |
+| Name                                                                                                              | Type                                                 | Required | Description            |
+| ----------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------- | ---------------------- |
+| `artist` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Artist` (C#, Go)                                   | `string` \| `null`                                   |          | The map artist.        |
+| `audioFilename` (TypeScript, WebAssembly, Java, Python) · `AudioFilename` (C#, Go) · `audio_filename` (Rust, C++) | `string` \| `null`                                   |          | The audio filename.    |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                                 | [Beatmap](/reference/sdk/models/b#Beatmap) \| `null` |          | The beatmap to update. |
+| `creator` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Creator` (C#, Go)                                 | `string` \| `null`                                   |          | The map creator.       |
+| `title` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Title` (C#, Go)                                     | `string` \| `null`                                   |          | The map title.         |
+| `version` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Version` (C#, Go)                                 | `string` \| `null`                                   |          | The difficulty name.   |
 
 **Returns** [Beatmap](/reference/sdk/models/b#Beatmap): Update the beatmap runtime value's metadata fields and return it.
 
@@ -169,6 +181,10 @@ Return the control point active at a time, or no result when none applies.
 
 ```ts [TypeScript]
 const result = await beatmap.controlPointAt(time);
+```
+
+```ts [WebAssembly]
+const result = beatmap.controlPointAt(options);
 ```
 
 ```csharp [C#]
@@ -199,10 +215,10 @@ auto result = beatmap.control_point_at(time);
 
 **Parameters** (the fields of `BeatmapTimeOptions`)
 
-| Name                                                                 | Type                                       | Required | Description                                |
-| -------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------ |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model whose timing is queried. |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.            |
+| Name                                                                              | Type                                       | Required | Description                                |
+| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------ |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model whose timing is queried. |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.            |
 
 **Returns** [OptionalControlPointResult](/reference/sdk/models/o#OptionalControlPointResult): The active control point, if any
 
@@ -214,6 +230,10 @@ Return every timing and inherited control point in playback order.
 
 ```ts [TypeScript]
 const result = await beatmap.controlPoints();
+```
+
+```ts [WebAssembly]
+const result = beatmap.controlPoints();
 ```
 
 ```csharp [C#]
@@ -244,9 +264,9 @@ auto result = beatmap.control_points();
 
 **Parameters**
 
-| Name                                                                 | Type                                       | Required | Description        |
-| -------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
+| Name                                                                              | Type                                       | Required | Description        |
+| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
 
 **Returns** [ControlPointsResult](/reference/sdk/models/c#ControlPointsResult): The beatmap's control points
 
@@ -258,6 +278,10 @@ Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
 ```ts [TypeScript]
 const result = await beatmap.difficultyRange(difficulty, min, mid, max);
+```
+
+```ts [WebAssembly]
+const result = beatmap.difficultyRange(options);
 ```
 
 ```csharp [C#]
@@ -288,12 +312,12 @@ auto result = beatmap.difficulty_range(difficulty, min, mid, max);
 
 **Parameters** (the fields of `DifficultyRangeOptions`)
 
-| Name                                                                       | Type     | Required | Description                               |
-| -------------------------------------------------------------------------- | -------- | -------- | ----------------------------------------- |
-| `difficulty` (TypeScript, Java, Python, Rust, C++) · `Difficulty` (C#, Go) | `number` | yes      | The difficulty setting value in `0..=10`. |
-| `max` (TypeScript, Java, Python, Rust, C++) · `Max` (C#, Go)               | `number` | yes      | The output value at difficulty `10`.      |
-| `mid` (TypeScript, Java, Python, Rust, C++) · `Mid` (C#, Go)               | `number` | yes      | The output value at difficulty `5`.       |
-| `min` (TypeScript, Java, Python, Rust, C++) · `Min` (C#, Go)               | `number` | yes      | The output value at difficulty `0`.       |
+| Name                                                                                    | Type     | Required | Description                               |
+| --------------------------------------------------------------------------------------- | -------- | -------- | ----------------------------------------- |
+| `difficulty` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Difficulty` (C#, Go) | `number` | yes      | The difficulty setting value in `0..=10`. |
+| `max` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Max` (C#, Go)               | `number` | yes      | The output value at difficulty `10`.      |
+| `mid` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Mid` (C#, Go)               | `number` | yes      | The output value at difficulty `5`.       |
+| `min` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Min` (C#, Go)               | `number` | yes      | The output value at difficulty `0`.       |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The scaled difficulty value
 
@@ -305,6 +329,10 @@ Return the number of hit objects in the beatmap.
 
 ```ts [TypeScript]
 const result = await beatmap.hitObjectCount();
+```
+
+```ts [WebAssembly]
+const result = beatmap.hitObjectCount();
 ```
 
 ```csharp [C#]
@@ -335,9 +363,9 @@ auto result = beatmap.hit_object_count();
 
 **Parameters**
 
-| Name                                                                 | Type                                       | Required | Description        |
-| -------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
+| Name                                                                              | Type                                       | Required | Description        |
+| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
 
 **Returns** [ScalarResult](/reference/sdk/models/s#ScalarResult): The number of hit objects
 
@@ -349,6 +377,10 @@ Return the beatmap's hit objects with their geometry, timing and sample data.
 
 ```ts [TypeScript]
 const result = await beatmap.hitObjects();
+```
+
+```ts [WebAssembly]
+const result = beatmap.hitObjects();
 ```
 
 ```csharp [C#]
@@ -379,9 +411,9 @@ auto result = beatmap.hit_objects();
 
 **Parameters**
 
-| Name                                                                 | Type                                       | Required | Description        |
-| -------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
+| Name                                                                              | Type                                       | Required | Description        |
+| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
 
 **Returns** [HitObjectsResult](/reference/sdk/models/h#HitObjectsResult): The beatmap's hit objects
 
@@ -393,6 +425,10 @@ Return the beatmap's metadata, timing points and hit objects.
 
 ```ts [TypeScript]
 const result = await beatmap.info();
+```
+
+```ts [WebAssembly]
+const result = beatmap.info();
 ```
 
 ```csharp [C#]
@@ -423,9 +459,9 @@ auto result = beatmap.info();
 
 **Parameters**
 
-| Name                                                                 | Type                                       | Required | Description        |
-| -------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
+| Name                                                                              | Type                                       | Required | Description        |
+| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
 
 **Returns** [Beatmap](/reference/sdk/models/b#Beatmap): The beatmap model
 
@@ -437,6 +473,10 @@ Return the red (uninherited) timing point active at a time.
 
 ```ts [TypeScript]
 const result = await beatmap.timingPointAt(time);
+```
+
+```ts [WebAssembly]
+const result = beatmap.timingPointAt(options);
 ```
 
 ```csharp [C#]
@@ -467,10 +507,10 @@ auto result = beatmap.timing_point_at(time);
 
 **Parameters** (the fields of `BeatmapTimeOptions`)
 
-| Name                                                                 | Type                                       | Required | Description                                |
-| -------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------ |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model whose timing is queried. |
-| `time` (TypeScript, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.            |
+| Name                                                                              | Type                                       | Required | Description                                |
+| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------ |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model whose timing is queried. |
+| `time` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Time` (C#, Go)       | `number`                                   | yes      | The query time in milliseconds.            |
 
 **Returns** [ControlPoint](/reference/sdk/models/c#ControlPoint): The active red timing point
 
@@ -482,6 +522,10 @@ Return all red timing points in the beatmap.
 
 ```ts [TypeScript]
 const result = await beatmap.timingPoints();
+```
+
+```ts [WebAssembly]
+const result = beatmap.timingPoints();
 ```
 
 ```csharp [C#]
@@ -512,9 +556,9 @@ auto result = beatmap.timing_points();
 
 **Parameters**
 
-| Name                                                                 | Type                                       | Required | Description        |
-| -------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
+| Name                                                                              | Type                                       | Required | Description        |
+| --------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------ |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go) | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model. |
 
 **Returns** [TimingPointsResult](/reference/sdk/models/t#TimingPointsResult): The beatmap's red timing points
 
@@ -526,6 +570,10 @@ Generate snap ticks across a time range using the beatmap's timing points.
 
 ```ts [TypeScript]
 const result = await beatmap.timingTicks(startTime, endTime, snapDivisor);
+```
+
+```ts [WebAssembly]
+const result = beatmap.timingTicks(options);
 ```
 
 ```csharp [C#]
@@ -556,11 +604,11 @@ auto result = beatmap.timing_ticks(start_time, end_time, snap_divisor);
 
 **Parameters** (the fields of `TimingTickOptions`)
 
-| Name                                                                                           | Type                                       | Required | Description                                                         |
-| ---------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------------------------------- |
-| `beatmap` (TypeScript, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                           | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model.                                                  |
-| `endTime` (TypeScript, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)             | `number`                                   | yes      | The range end time in milliseconds.                                 |
-| `snapDivisor` (TypeScript, Java, Python) · `SnapDivisor` (C#, Go) · `snap_divisor` (Rust, C++) | `integer`                                  | yes      | The subdivision count per beat (for example `4` for quarter beats). |
-| `startTime` (TypeScript, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++)       | `number`                                   | yes      | The range start time in milliseconds.                               |
+| Name                                                                                                        | Type                                       | Required | Description                                                         |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------------------------ | -------- | ------------------------------------------------------------------- |
+| `beatmap` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Beatmap` (C#, Go)                           | [Beatmap](/reference/sdk/models/b#Beatmap) | yes      | The beatmap model.                                                  |
+| `endTime` (TypeScript, WebAssembly, Java, Python) · `EndTime` (C#, Go) · `end_time` (Rust, C++)             | `number`                                   | yes      | The range end time in milliseconds.                                 |
+| `snapDivisor` (TypeScript, WebAssembly, Java, Python) · `SnapDivisor` (C#, Go) · `snap_divisor` (Rust, C++) | `integer`                                  | yes      | The subdivision count per beat (for example `4` for quarter beats). |
+| `startTime` (TypeScript, WebAssembly, Java, Python) · `StartTime` (C#, Go) · `start_time` (Rust, C++)       | `number`                                   | yes      | The range start time in milliseconds.                               |
 
 **Returns** [TimingTicksResult](/reference/sdk/models/t#TimingTicksResult): The timing ticks in the requested range

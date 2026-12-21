@@ -12,18 +12,20 @@ list each field under its name in each SDK.
 
 ## SDKs
 
-| SDK        | Package                                             | Version | Methods | Parameters | Members | Positional overloads |
-| ---------- | --------------------------------------------------- | ------- | ------- | ---------- | ------- | -------------------- |
-| TypeScript | `@tochii/osb-sdk-js`                                | 0.15.0  | camel   | camel      | camel   | yes                  |
-| C#         | `tochiRes.osbTK`                                    | 0.17.0  | pascal  | camel      | pascal  | yes                  |
-| Java       | `moe.tochi:osbtk-sdk`                               | 0.17.0  | camel   | camel      | camel   | yes                  |
-| Python     | `osbtk-sdk`                                         | 0.17.0  | snake   | camel      | camel   | yes                  |
-| Go         | `github.com/tochiResources/osb-toolkit/packages/go` | 0.17.0  | pascal  | camel      | pascal  | no (options structs) |
-| Rust       | `osb-sdk`                                           | 0.17.0  | snake   | snake      | snake   | no (options structs) |
-| C++        | `osbtk`                                             | 0.17.0  | snake   | snake      | snake   | yes                  |
+| SDK         | Package                                             | Version | Methods | Parameters | Members | Positional overloads |
+| ----------- | --------------------------------------------------- | ------- | ------- | ---------- | ------- | -------------------- |
+| TypeScript  | `@tochii/osb-sdk-js`                                | 0.15.0  | camel   | camel      | camel   | yes                  |
+| WebAssembly | `@tochii/osb-sdk-wasm`                              | 0.15.0  | camel   | camel      | camel   | no (options structs) |
+| C#          | `tochiRes.osbTK`                                    | 0.17.0  | pascal  | camel      | pascal  | yes                  |
+| Java        | `moe.tochi:osbtk-sdk`                               | 0.17.0  | camel   | camel      | camel   | yes                  |
+| Python      | `osbtk-sdk`                                         | 0.17.0  | snake   | camel      | camel   | yes                  |
+| Go          | `github.com/tochiResources/osb-toolkit/packages/go` | 0.17.0  | pascal  | camel      | pascal  | no (options structs) |
+| Rust        | `osb-sdk`                                           | 0.17.0  | snake   | snake      | snake   | no (options structs) |
+| C++         | `osbtk`                                             | 0.17.0  | snake   | snake      | snake   | yes                  |
 
 Go calls take a `context.Context` and an options struct; Rust calls take an
-options struct (`::new` takes its required fields) and return a `Result`.
+options struct (`::new` takes its required fields) and return a `Result`;
+WebAssembly calls take a `StatelessRequest` options object and run synchronously.
 
 ## Libraries
 

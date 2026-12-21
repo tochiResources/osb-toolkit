@@ -24,6 +24,10 @@ Get an adapter by id.
 const result = await Adapter.get(id);
 ```
 
+```ts [WebAssembly]
+const result = Adapter.get(options);
+```
+
 ```csharp [C#]
 var result = Adapter.Get(id);
 ```
@@ -52,9 +56,9 @@ auto result = Adapter::get(id);
 
 **Parameters** (the fields of `AdapterIdOptions`)
 
-| Name                                                       | Type     | Required | Description     |
-| ---------------------------------------------------------- | -------- | -------- | --------------- |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The adapter id. |
+| Name                                                                    | Type     | Required | Description     |
+| ----------------------------------------------------------------------- | -------- | -------- | --------------- |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The adapter id. |
 
 **Returns** [AdapterDescriptor](/reference/sdk/models/a#AdapterDescriptor): The adapter
 
@@ -66,6 +70,10 @@ List the registered adapters: the official `osb`, `ae`, `storybrew` and `aebrew`
 
 ```ts [TypeScript]
 const result = await Adapter.list();
+```
+
+```ts [WebAssembly]
+const result = Adapter.list();
 ```
 
 ```csharp [C#]
@@ -106,6 +114,10 @@ Register a host adapter descriptor for this process, replacing one with the same
 const result = await Adapter.register(adapter);
 ```
 
+```ts [WebAssembly]
+const result = Adapter.register(options);
+```
+
 ```csharp [C#]
 var result = Adapter.Register(adapter);
 ```
@@ -134,9 +146,9 @@ auto result = Adapter::register(adapter);
 
 **Parameters** (the fields of `AdapterRegisterOptions`)
 
-| Name                                                                 | Type                                                           | Required | Description              |
-| -------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ------------------------ |
-| `adapter` (TypeScript, Java, Python, Rust, C++) · `Adapter` (C#, Go) | [AdapterDescriptor](/reference/sdk/models/a#AdapterDescriptor) | yes      | The adapter to register. |
+| Name                                                                              | Type                                                           | Required | Description              |
+| --------------------------------------------------------------------------------- | -------------------------------------------------------------- | -------- | ------------------------ |
+| `adapter` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Adapter` (C#, Go) | [AdapterDescriptor](/reference/sdk/models/a#AdapterDescriptor) | yes      | The adapter to register. |
 
 **Returns** [AdapterDescriptor](/reference/sdk/models/a#AdapterDescriptor): The registered adapter
 
@@ -148,6 +160,10 @@ Remove a host adapter. Returns whether one was removed; official adapters cannot
 
 ```ts [TypeScript]
 const result = await Adapter.unregister(id);
+```
+
+```ts [WebAssembly]
+const result = Adapter.unregister(options);
 ```
 
 ```csharp [C#]
@@ -178,8 +194,8 @@ auto result = Adapter::unregister(id);
 
 **Parameters** (the fields of `AdapterIdOptions`)
 
-| Name                                                       | Type     | Required | Description     |
-| ---------------------------------------------------------- | -------- | -------- | --------------- |
-| `id` (TypeScript, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The adapter id. |
+| Name                                                                    | Type     | Required | Description     |
+| ----------------------------------------------------------------------- | -------- | -------- | --------------- |
+| `id` (TypeScript, WebAssembly, Java, Python, Rust, C++) · `Id` (C#, Go) | `string` | yes      | The adapter id. |
 
 **Returns** [BoolResult](/reference/sdk/models/b#BoolResult): Whether an adapter was removed
