@@ -35,10 +35,6 @@ async function main(): Promise<void> {
   try {
     const world = await generator.createWorld({ name: 'main' });
     const space = await world.space();
-    const near = await world.lodAt(0);
-    const far = await world.lodAt(space.size.x);
-    const sharp = await world.dofAt(space.dofFocus);
-    const blurred = await world.dofAt(space.dofFocus + space.dofRange * 2);
 
     const sceneClient = new Scene2d();
     const root = await sceneClient.createNode();
@@ -101,9 +97,8 @@ async function main(): Promise<void> {
     console.log({
       world: worldWithTimeline.value.name,
       scale: space.scale,
-      lodLevels: space.lodLevels,
-      lod: [near.level, far.level],
-      dof: [sharp.opacity, blurred.opacity],
+      size: space.size,
+      matrix: space.matrix,
       activeCamera: active.name,
       activeDifficulty: context.activeDifficulty,
       bpm: context.bpm,

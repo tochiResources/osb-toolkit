@@ -48,33 +48,87 @@ fn world_normalizes_hosted_node_and_camera_child_indexes() {
 }
 
 #[test]
-fn world_default_space_is_a_multiple_of_scene_space_and_drives_lod_and_dof() {
+fn world_space_only_exposes_scale_size_identity_and_matrix() {
     let created = run(world_create, json!({ "name": "main" }));
     assert!(created["space"].is_object());
     let space = run(world_space, json!({ "world": created }));
+    let keys: Vec<&str> = space
+        .as_object()
+        .unwrap()
+        .keys()
+        .map(String::as_str)
+        .collect();
+    assert_eq!(keys, vec!["identity", "matrix", "scale", "size"]);
     let scale = space["scale"].as_f64().unwrap();
     assert!((10.0..=50.0).contains(&scale), "scale = {scale}");
-    assert!(
-        space["size"]["x"].as_f64().unwrap() >= space["sceneSize"]["x"].as_f64().unwrap() * 10.0
+    assert!(space["size"]["x"].as_f64().unwrap() >= 854.0 * 10.0);
+    assert_eq!(
+        space["identity"],
+        json!({ "m": [
+            1.0, 0.0, 0.0, 0.0,
+            0.0, 1.0, 0.0, 0.0,
+            0.0, 0.0, 1.0, 0.0,
+            0.0, 0.0, 0.0, 1.0
+        ]})
     );
-    assert!(space["lodLevels"].as_u64().unwrap() >= 2);
-    let near = run(world_lod_at, json!({ "world": created, "distance": 0.0 }));
-    assert_eq!(near["level"], 0);
-    let far = run(
-        world_lod_at,
-        json!({ "world": created, "distance": 1_000_000.0 }),
+    assert_eq!(
+        space["matrix"],
+        json!({ "m": [
+            scale, 0.0, 0.0, 0.0,
+            0.0, scale, 0.0, 0.0,
+            0.0, 0.0, scale, 0.0,
+            0.0, 0.0, 0.0, 1.0
+        ]})
     );
-    assert!(far["level"].as_u64().unwrap() > 0);
-    assert!(far["detailScale"].as_f64().unwrap() < near["detailScale"].as_f64().unwrap());
-    let focus = space["dofFocus"].as_f64().unwrap();
-    let sharp = run(world_dof_at, json!({ "world": created, "distance": focus }));
+}
+
+#[test]
+fn camera_sampling_uses_camera_parameters_not_world_space() {
+    let camera = json!({
+        "position": [{ "time": 0, "value": [0, 0, 5] }],
+        "dofFocus": [{ "time": 0, "value": 5.0 }],
+        "dofRange": [{ "time": 0, "value": 2.0 }],
+        "dofMaxBlur": [{ "time": 0, "value": 8.0 }]
+    });
+    let sharp = run(
+        camera3d_dof_at,
+        json!({ "camera": camera, "distance": 5.0 }),
+    );
     assert_eq!(sharp["opacity"], 1.0);
+    assert_eq!(sharp["blurPx"], 0.0);
     let blurred = run(
-        world_dof_at,
-        json!({ "world": created, "distance": focus + 1_000_000.0 }),
+        camera3d_dof_at,
+        json!({ "camera": camera, "distance": 9.0 }),
     );
-    assert!(blurred["opacity"].as_f64().unwrap() < 1.0);
-    assert!(blurred["blurPx"].as_f64().unwrap() > 0.0);
+    assert_eq!(blurred["opacity"], 0.0);
+    assert_eq!(blurred["blurPx"], 8.0);
+
+    let near = run(
+        camera3d_lod_at,
+        json!({ "camera": camera, "distance": 0.0 }),
+    );
+    let far = run(
+        camera3d_lod_at,
+        json!({ "camera": camera, "distance": 10_000.0 }),
+    );
+    assert!(far["level"].as_u64().unwrap() > near["level"].as_u64().unwrap());
+    assert!(far["detailScale"].as_f64().unwrap() < near["detailScale"].as_f64().unwrap());
+}
+
+#[test]
+fn camera2d_sampling_stays_available_without_world_space() {
+    let camera = json!({ "position": { "keys": [{ "time": 0, "value": [0, 0] }] } });
+    let dof = run(
+        camera2d_dof_at,
+        json!({ "camera": camera, "distance": 50.0 }),
+    );
+    assert_eq!(dof["opacity"], 1.0);
+    assert_eq!(dof["blurPx"], 0.0);
+    let lod = run(
+        camera2d_lod_at,
+        json!({ "camera": camera, "distance": 50.0 }),
+    );
+    assert_eq!(lod["level"].as_u64().unwrap(), 4);
 }
 
 #[test]
@@ -239,12 +293,33 @@ fn world_space_explicit_size_is_unbounded_and_scale_is_clamped() {
     let clamped = run(world_create, json!({ "space": { "scale": 500.0 } }));
     let clamped_space = run(world_space, json!({ "world": clamped }));
     assert_eq!(clamped_space["scale"].as_f64(), Some(50.0));
+
+    let custom_matrix = json!({
+        "m": [
+            2.0, 0.0, 0.0, 0.0,
+            0.0, 2.0, 0.0, 0.0,
+            0.0, 0.0, 2.0, 0.0,
+            0.0, 0.0, 0.0, 1.0
+        ]
+    });
+    let custom = run(
+        world_create,
+        json!({
+            "space": {
+                "identity": custom_matrix,
+                "matrix": custom_matrix
+            }
+        }),
+    );
+    let custom_space = run(world_space, json!({ "world": custom }));
+    assert_eq!(custom_space["identity"], custom_matrix);
+    assert_eq!(custom_space["matrix"], custom_matrix);
 }
 
 #[test]
-fn world_space_clip_range_never_clips_inside_hosted_camera_clips() {
+fn world_space_ignores_camera_clip_fields() {
     let world = json!({
-        "space": { "nearClip": 50.0, "farClip": 100.0 },
+        "space": { "scale": 20.0 },
         "cameras": [{
             "camera3d": {
                 "position": [{ "time": 0, "value": [0, 0, 5] }],
@@ -254,11 +329,9 @@ fn world_space_clip_range_never_clips_inside_hosted_camera_clips() {
         }]
     });
     let space = run(world_space, json!({ "world": world }));
-    let near = space["nearClip"].as_f64().unwrap();
-    let far = space["farClip"].as_f64().unwrap();
-    assert!(near <= 0.1, "near = {near}");
-    assert!(far >= 1_000_000.0, "far = {far}");
-    assert!(far > near);
+    assert!(space.get("nearClip").is_none());
+    assert!(space.get("farClip").is_none());
+    assert_eq!(space["scale"], 20.0);
 }
 
 #[test]

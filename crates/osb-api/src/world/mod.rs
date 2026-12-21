@@ -1,19 +1,19 @@
 //! World, scene container, timeline-context and camera-selection wire models.
 //!
 //! A storyboard has **one** world and any number of scenes. The world owns the
-//! initial world space (default 20x, configurable 10x-50x a scene), which drives
-//! depth-of-field, LOD thresholds and default camera ranges; scenes are authored
-//! in scene space and hosted by the world or by a timeline. Worlds host cameras:
-//! cameras extend nodes and belong only to worlds. Scenes may only be added to
-//! worlds and timelines; timelines may only be added to worlds and scenes. The
-//! world root also inherits node transform fields so it can transform the
-//! elements it hosts without transforming world space itself.
+//! initial world space (default 20x, configurable 10x-50x a scene); scenes are
+//! authored in scene space and hosted by the world or by a timeline. Worlds host
+//! cameras: cameras extend nodes and belong only to worlds, and they control
+//! clipping, depth-of-field and LOD. Scenes may only be added to worlds and
+//! timelines; timelines may only be added to worlds and scenes. The world root
+//! also inherits node transform fields so it can transform the elements it hosts
+//! without transforming world space itself.
 
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::mapset::Beatmap;
-use crate::math::Vector3;
+use crate::math::{Matrix4, Vector3};
 use crate::scene_ops::{DimensionKind, Scene, SceneCameraValue};
 use crate::storyboarding3d::{
     BakeOptions, Keyframe1, Keyframe3, Keyframe4, Node3d, TransformTimeline3d,
@@ -30,57 +30,29 @@ pub struct WorldSpace {
     /// upper bound (the derived default scale is the only clamped value).
     #[serde(default)]
     pub size: Option<Vector3>,
-    /// Default camera near clip plane in world units. A resolved world space always
-    /// covers every hosted camera's near clip range, so it is never narrower than a
-    /// camera's near clip.
+    /// The world space identity matrix.
     #[serde(default)]
-    pub near_clip: Option<f64>,
-    /// Default camera far clip plane in world units. A resolved world space always
-    /// covers every hosted camera's far clip range, so it is never narrower than a
-    /// camera's far clip.
+    pub identity: Option<Matrix4>,
+    /// The world space scene-to-world transform matrix.
     #[serde(default)]
-    pub far_clip: Option<f64>,
-    /// Default depth-of-field focus distance in world units.
-    #[serde(default)]
-    pub dof_focus: Option<f64>,
-    /// Default depth-of-field sharp-band half-width in world units.
-    #[serde(default)]
-    pub dof_range: Option<f64>,
-    /// Default depth-of-field maximum blur radius in pixels.
-    #[serde(default)]
-    pub dof_max_blur: Option<f64>,
-    /// Explicit LOD distance thresholds in world units (ascending).
-    #[serde(default)]
-    pub lod_distances: Option<Vec<f64>>,
+    pub matrix: Option<Matrix4>,
 }
 
-/// The resolved world space shared by DOF, LOD and cameras.
+/// The resolved world space.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldSpaceResult {
-    /// The world extent `[x, y, z]` in world units.
-    pub size: Vector3,
-    /// The reference scene extent `[x, y, z]` in scene units.
-    pub scene_size: Vector3,
     /// The uniform world/scene scale factor.
     pub scale: f64,
-    /// Resolved near clip plane; always covers every hosted camera's near clip range.
-    pub near_clip: f64,
-    /// Resolved far clip plane; always covers every hosted camera's far clip range.
-    pub far_clip: f64,
-    /// Default depth-of-field focus distance.
-    pub dof_focus: f64,
-    /// Default depth-of-field range.
-    pub dof_range: f64,
-    /// Default depth-of-field maximum blur.
-    pub dof_max_blur: f64,
-    /// LOD distance thresholds in world units.
-    pub lod_distances: Vec<f64>,
-    /// Number of LOD levels (`lodDistances` length plus the closest level).
-    pub lod_levels: usize,
+    /// The world extent `[x, y, z]` in world units.
+    pub size: Vector3,
+    /// The world space identity matrix.
+    pub identity: Matrix4,
+    /// The world space scene-to-world transform matrix.
+    pub matrix: Matrix4,
 }
 
-/// The LOD selected for a world-space distance.
+/// The LOD selected for a camera distance.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct LodSampleResult {
@@ -88,7 +60,7 @@ pub struct LodSampleResult {
     pub level: usize,
     /// The queried distance in world units.
     pub distance: f64,
-    /// The normalized distance relative to the world size.
+    /// The normalized distance relative to the camera extent.
     pub ratio: f64,
     /// The detail scale for the selected level.
     pub detail_scale: f64,

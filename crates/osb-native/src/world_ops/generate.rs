@@ -1,49 +1,6 @@
 #[allow(unused_imports)]
 use super::*;
 
-pub(super) fn apply_space_to_camera(
-    camera: &Camera3d,
-    space: &WorldSpace,
-    explicit_space: bool,
-) -> Camera3d {
-    let mut camera = camera.clone();
-    if camera.near_clip.is_empty() {
-        camera.near_clip.push(osb_api::storyboarding3d::Keyframe1 {
-            time: 0.0,
-            value: space.near_clip,
-        });
-    }
-    if camera.far_clip.is_empty() {
-        camera.far_clip.push(osb_api::storyboarding3d::Keyframe1 {
-            time: 0.0,
-            value: space.far_clip,
-        });
-    }
-    if explicit_space {
-        if camera.dof_focus.is_empty() {
-            camera.dof_focus.push(osb_api::storyboarding3d::Keyframe1 {
-                time: 0.0,
-                value: space.dof_focus,
-            });
-        }
-        if camera.dof_range.is_empty() {
-            camera.dof_range.push(osb_api::storyboarding3d::Keyframe1 {
-                time: 0.0,
-                value: space.dof_range,
-            });
-        }
-        if camera.dof_max_blur.is_empty() {
-            camera
-                .dof_max_blur
-                .push(osb_api::storyboarding3d::Keyframe1 {
-                    time: 0.0,
-                    value: space.dof_max_blur,
-                });
-        }
-    }
-    camera
-}
-
 pub(super) fn active_world_camera_value(
     world: &World,
     time: Option<f64>,
@@ -207,8 +164,6 @@ pub(super) fn options2d(options: &BakeOptions) -> Scene2dOptions {
 pub(crate) fn bake_scene_input(
     scene: &Scene,
     options: &BakeOptions,
-    space: &WorldSpace,
-    explicit_space: bool,
     world: &World,
     camera2d: Option<&Camera2d>,
     camera3d: Option<&Camera3d>,
@@ -231,8 +186,7 @@ pub(crate) fn bake_scene_input(
     let Some(scene3d) = &scene.scene3d else {
         return Err("scene input needs scene2d or scene3d".to_string());
     };
-    let selected_camera = camera3d.cloned().unwrap_or_else(fallback_camera3d);
-    let camera = apply_space_to_camera(&selected_camera, space, explicit_space);
+    let camera = camera3d.cloned().unwrap_or_else(fallback_camera3d);
     let mut input_value = serde_json::to_value(scene3d).map_err(|error| error.to_string())?;
     if let Some(object) = input_value.as_object_mut() {
         object.insert(
@@ -261,8 +215,6 @@ pub fn world_generate(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let world = &request.world;
-    let space = runtime_world_space_for_world(world);
-    let explicit_space = world.space.is_some();
     let mut storyboard = RuntimeStoryboard::new();
     let time = request.options.start_time;
     let active_scene = active_world_scene(world, time);
@@ -291,8 +243,6 @@ pub fn world_generate(value: &Value) -> String {
         if let Err(error) = bake_scene_input(
             scene,
             &request.options,
-            &space,
-            explicit_space,
             world,
             camera2d.as_ref(),
             camera3d.as_ref(),
@@ -313,8 +263,6 @@ pub fn world_generate(value: &Value) -> String {
         if let Err(error) = bake_scene_input(
             &elements,
             &request.options,
-            &space,
-            explicit_space,
             world,
             camera2d.as_ref(),
             camera3d.as_ref(),

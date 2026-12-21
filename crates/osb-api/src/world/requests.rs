@@ -97,15 +97,6 @@ pub struct WorldTimeRequest {
     pub time: Option<f64>,
 }
 
-/// A world distance query (LOD/DOF).
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
-pub struct WorldDistanceRequest {
-    /// The world to inspect.
-    pub world: World,
-    /// The distance in world units.
-    pub distance: f64,
-}
-
 /// Wire request for `World.generate` with its payload fields.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

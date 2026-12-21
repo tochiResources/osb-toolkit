@@ -587,5 +587,8 @@ impl CameraState {
     }
 }
 
+mod sampling;
+pub use sampling::{dof_at_distance, lod_at_distance, LodSample, DEFAULT_LOD_RATIOS};
+
 #[cfg(test)]
 mod tests;

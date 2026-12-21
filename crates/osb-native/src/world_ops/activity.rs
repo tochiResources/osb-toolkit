@@ -195,49 +195,12 @@ pub(crate) fn runtime_world_space(space: Option<&ApiWorldSpace>) -> WorldSpace {
     WorldSpace::from_config(&WorldSpaceConfig {
         scale: space.scale,
         size: space.size.map(|size| Vec3::new(size.x, size.y, size.z)),
-        near_clip: space.near_clip,
-        far_clip: space.far_clip,
-        dof_focus: space.dof_focus,
-        dof_range: space.dof_range,
-        dof_max_blur: space.dof_max_blur,
-        lod_distances: space.lod_distances.clone(),
+        identity: space.identity,
+        matrix: space.matrix,
     })
 }
 
-/// The explicit near/far clip bounds of a 3D camera's keyframes.
-pub(super) fn camera_clip_bounds(camera: &Camera3d) -> (Option<f64>, Option<f64>) {
-    let near = camera
-        .near_clip
-        .iter()
-        .map(|key| key.value)
-        .filter(|value| value.is_finite())
-        .reduce(f64::min);
-    let far = camera
-        .far_clip
-        .iter()
-        .map(|key| key.value)
-        .filter(|value| value.is_finite())
-        .reduce(f64::max);
-    (near, far)
-}
-
-/// Resolves a world's space and widens its clip range to cover every camera
-/// hosted by the world. World space never clips inside a hosted camera's near
-/// or far clip range.
+/// Resolves a world's space.
 pub(crate) fn runtime_world_space_for_world(world: &World) -> WorldSpace {
-    let mut near: Option<f64> = None;
-    let mut far: Option<f64> = None;
-    for camera in &world.cameras {
-        let Some(camera3d) = &camera.camera3d else {
-            continue;
-        };
-        let (camera_near, camera_far) = camera_clip_bounds(camera3d);
-        if let Some(value) = camera_near {
-            near = Some(near.map_or(value, |current| current.min(value)));
-        }
-        if let Some(value) = camera_far {
-            far = Some(far.map_or(value, |current| current.max(value)));
-        }
-    }
-    runtime_world_space(world.space.as_ref()).cover_camera_clips(near, far)
+    runtime_world_space(world.space.as_ref())
 }

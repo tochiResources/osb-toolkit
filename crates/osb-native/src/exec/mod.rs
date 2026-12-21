@@ -166,8 +166,6 @@ pub fn exec(request: &str) -> String {
         "World.activeScene" => crate::world_ops::world_active_scene(&value),
         "World.activeTimeline" => crate::world_ops::world_active_timeline(&value),
         "World.space" => crate::world_ops::world_space(&value),
-        "World.lodAt" => crate::world_ops::world_lod_at(&value),
-        "World.dofAt" => crate::world_ops::world_dof_at(&value),
         "World.timeRange" => crate::world_ops::world_time_range_op(&value),
         "World.generate" => crate::world_ops::world_generate(&value),
         "TimelineContext.create" => crate::world_ops::timeline_create(&value),

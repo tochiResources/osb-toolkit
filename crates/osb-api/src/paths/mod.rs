@@ -160,15 +160,14 @@ use crate::text::*;
 use crate::world::{
     ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
     GeneratorSelectDifficultyRequest, GeneratorSelectMapsetRequest, GeneratorTimelineCreateRequest,
-    GeneratorTimelineInfoRequest, GeneratorTimelineSelectRequest, LodSampleResult,
-    OptionalBeatmapResult, OptionalWorldResult, Scene2dAddTimelineRequest,
-    Scene3dAddTimelineRequest, SceneListResult, TimelineContext, TimelineContextAddSceneRequest,
-    TimelineContextAssignDifficultyRequest, TimelineContextAssignMapsetRequest,
-    TimelineContextCreateRequest, TimelineContextInfo, TimelineContextRequest,
-    TimelineContextSelectDifficultyRequest, TimelineContextSelectMapsetRequest,
-    TimelineContextTimeRequest, World, WorldAddCameraRequest, WorldAddSceneRequest,
-    WorldAddTimelineRequest, WorldCreateRequest, WorldDistanceRequest, WorldDofResult,
-    WorldGenerateRequest, WorldRequest, WorldSpaceResult, WorldTimeRequest,
+    GeneratorTimelineInfoRequest, GeneratorTimelineSelectRequest, OptionalBeatmapResult,
+    OptionalWorldResult, Scene2dAddTimelineRequest, Scene3dAddTimelineRequest, SceneListResult,
+    TimelineContext, TimelineContextAddSceneRequest, TimelineContextAssignDifficultyRequest,
+    TimelineContextAssignMapsetRequest, TimelineContextCreateRequest, TimelineContextInfo,
+    TimelineContextRequest, TimelineContextSelectDifficultyRequest,
+    TimelineContextSelectMapsetRequest, TimelineContextTimeRequest, World, WorldAddCameraRequest,
+    WorldAddSceneRequest, WorldAddTimelineRequest, WorldCreateRequest, WorldGenerateRequest,
+    WorldRequest, WorldSpaceResult, WorldTimeRequest,
 };
 use crate::OszManifest;
 

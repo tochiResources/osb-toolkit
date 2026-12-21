@@ -14,9 +14,8 @@ use osb_api::world::{
     TimelineContextAssignMapsetRequest, TimelineContextCreateRequest, TimelineContextInfo,
     TimelineContextRequest, TimelineContextSelectDifficultyRequest,
     TimelineContextSelectMapsetRequest, TimelineContextTimeRequest, World, WorldAddCameraRequest,
-    WorldAddSceneRequest, WorldAddTimelineRequest, WorldCreateRequest, WorldDistanceRequest,
-    WorldDofResult, WorldGenerateRequest, WorldSpace as ApiWorldSpace, WorldSpaceResult,
-    WorldTimeRequest,
+    WorldAddSceneRequest, WorldAddTimelineRequest, WorldCreateRequest, WorldDofResult,
+    WorldGenerateRequest, WorldSpace as ApiWorldSpace, WorldSpaceResult, WorldTimeRequest,
 };
 use osb_runtime::context::{MapsetContext, TimelineContext as RuntimeTimelineContext};
 use osb_runtime::math::Vec3;

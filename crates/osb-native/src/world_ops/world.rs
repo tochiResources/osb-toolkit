@@ -11,16 +11,10 @@ pub(super) fn vector3_json(value: Vec3) -> Vector3 {
 
 pub fn world_space_result(space: &WorldSpace) -> WorldSpaceResult {
     WorldSpaceResult {
-        size: vector3_json(space.size),
-        scene_size: vector3_json(space.scene_size),
         scale: space.scale,
-        near_clip: space.near_clip,
-        far_clip: space.far_clip,
-        dof_focus: space.dof_focus,
-        dof_range: space.dof_range,
-        dof_max_blur: space.dof_max_blur,
-        lod_distances: space.lod_distances.clone(),
-        lod_levels: space.lod_levels(),
+        size: vector3_json(space.size),
+        identity: space.identity,
+        matrix: space.matrix,
     }
 }
 
@@ -285,13 +279,24 @@ pub fn world_space(value: &Value) -> String {
     to_json(&world_space_result(&space))
 }
 
-pub fn world_lod_at(value: &Value) -> String {
-    let request: WorldDistanceRequest = match parse(value) {
+pub fn camera2d_dof_at(value: &Value) -> String {
+    let request: osb_api::runtime_objects::Camera2dDistanceRequest = match parse(value) {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let space = runtime_world_space_for_world(&request.world);
-    let sample = space.lod_at(request.distance);
+    let _ = request.distance;
+    to_json(&WorldDofResult {
+        opacity: 1.0,
+        blur_px: 0.0,
+    })
+}
+
+pub fn camera2d_lod_at(value: &Value) -> String {
+    let request: osb_api::runtime_objects::Camera2dDistanceRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let sample = osb_runtime::storyboarding3d::lod_at_distance(request.distance, 1.0);
     to_json(&LodSampleResult {
         level: sample.level,
         distance: sample.distance,
@@ -301,16 +306,53 @@ pub fn world_lod_at(value: &Value) -> String {
     })
 }
 
-pub fn world_dof_at(value: &Value) -> String {
-    let request: WorldDistanceRequest = match parse(value) {
+pub fn camera3d_dof_at(value: &Value) -> String {
+    let request: osb_api::runtime_objects::Camera3dDistanceRequest = match parse(value) {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let space = runtime_world_space_for_world(&request.world);
-    let sample = space.dof_at(request.distance);
+    let json = match serde_json::to_value(&request.camera) {
+        Ok(json) => json,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let input: osb_runtime::storyboarding3d::input::CameraInput = match parse(&json) {
+        Ok(input) => input,
+        Err(error) => return error_json(&error),
+    };
+    let camera = osb_runtime::storyboarding3d::build_camera(&input);
+    use osb_runtime::storyboarding3d::Camera as _;
+    let state = camera.state_at(0.0);
+    let sample = state.dof_at(request.distance);
     to_json(&WorldDofResult {
         opacity: sample.opacity,
         blur_px: sample.blur_px,
+    })
+}
+
+pub fn camera3d_lod_at(value: &Value) -> String {
+    let request: osb_api::runtime_objects::Camera3dDistanceRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let json = match serde_json::to_value(&request.camera) {
+        Ok(json) => json,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let input: osb_runtime::storyboarding3d::input::CameraInput = match parse(&json) {
+        Ok(input) => input,
+        Err(error) => return error_json(&error),
+    };
+    let camera = osb_runtime::storyboarding3d::build_camera(&input);
+    use osb_runtime::storyboarding3d::Camera as _;
+    let state = camera.state_at(0.0);
+    let extent = (state.far_clip - state.near_clip).max(0.0);
+    let sample = osb_runtime::storyboarding3d::lod_at_distance(request.distance, extent);
+    to_json(&LodSampleResult {
+        level: sample.level,
+        distance: sample.distance,
+        ratio: sample.ratio,
+        detail_scale: sample.detail_scale,
+        distance_to_next: sample.distance_to_next,
     })
 }
 

@@ -592,11 +592,9 @@ A generator runtime has **one world** and can create **multiple scenes**.
 `Generator.createWorld` fails if the runtime already has a world; `Generator.createScene2d` / `createScene3d`
 adds another scene. A world's initial space is 20x a scene by default
 (configurable and clamped between 10x and 50x), while an explicit world `size`
-has no upper bound. That world space drives camera clip defaults, depth-of-field
-and LOD thresholds (`World.space`, `World.lodAt`, `World.dofAt`). A resolved
-world space always covers every hosted camera's clip range: its near clip is
-never larger than a camera's near clip and its far clip is never smaller than a
-camera's far clip, so camera clipping cannot create a world-space black hole.
+has no upper bound. `World.space` resolves only the world's `scale`, `size`,
+`identity` matrix and scene-to-world `matrix`. Clipping, depth-of-field and LOD
+are controlled by `Camera2d`/`Camera3d`, never by world space.
 
 Cameras extend nodes: they carry a name, selection index, transform timeline,
 opacity/tint, child nodes and their own near/far clip planes. They may only be
@@ -626,9 +624,8 @@ themselves.
 `World.addScene`, `World.addCamera`, `World.addTimeline`, `Scene2d.addTimeline`,
 `Scene3d.addTimeline`, and `TimelineContext.addScene` enforce the ownership
 rules. `World.generate` bakes the active scene and any world children through
-the active world camera (or the default camera when none is hosted) using the
-world space. `World.space` resolves the same clip range including every hosted
-camera's explicit clips.
+the active world camera (or the default camera when none is hosted) without
+applying world-space camera defaults.
 
 A timeline context can host scenes and owns switchable mapsets and
 `.osu` difficulties. Generator context queries (`Generator.beatmap`, `bpmAt`,

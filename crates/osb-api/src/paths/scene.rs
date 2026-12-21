@@ -103,7 +103,7 @@ pub(crate) fn world_add_scene() {}
     path = "/bridge/World.addCamera",
     tag = "World",
     operation_id = "World.addCamera",
-    description = "Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.",
+    description = "Add a 2D or 3D camera node to a world; cameras belong only to worlds and control their own clipping, depth-of-field and LOD.",
     request_body = WorldAddCameraRequest,
     responses((status = 200, description = "The world with the camera added", body = World))
 )]
@@ -163,36 +163,12 @@ pub(crate) fn world_active_timeline() {}
     path = "/bridge/World.space",
     tag = "World",
     operation_id = "World.space",
-    description = "Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.",
+    description = "Resolve the world's initial space scale, size and transform matrices.",
     request_body = WorldRequest,
     responses((status = 200, description = "The resolved world space", body = WorldSpaceResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn world_space() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/World.lodAt",
-    tag = "World",
-    operation_id = "World.lodAt",
-    description = "Select the world-space LOD level for a distance in world units.",
-    request_body = WorldDistanceRequest,
-    responses((status = 200, description = "The selected LOD level and detail scale", body = LodSampleResult))
-)]
-#[allow(dead_code)]
-pub(crate) fn world_lod_at() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/World.dofAt",
-    tag = "World",
-    operation_id = "World.dofAt",
-    description = "Sample world-space depth-of-field opacity and blur for a camera distance.",
-    request_body = WorldDistanceRequest,
-    responses((status = 200, description = "The world-space DOF sample", body = WorldDofResult))
-)]
-#[allow(dead_code)]
-pub(crate) fn world_dof_at() {}
 
 #[utoipa::path(
     post,

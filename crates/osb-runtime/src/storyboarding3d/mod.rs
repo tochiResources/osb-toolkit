@@ -48,7 +48,10 @@ pub mod subdivide;
 pub mod text;
 pub mod world;
 
-pub use camera::{Camera, Camera3d, CameraState, DofSample, OrthographicCamera, PerspectiveCamera};
+pub use camera::{
+    dof_at_distance, lod_at_distance, Camera, Camera3d, CameraState, DofSample, LodSample,
+    OrthographicCamera, PerspectiveCamera, DEFAULT_LOD_RATIOS,
+};
 pub use clip::{clip_near, in_front, to_clip};
 pub use gltf::parse_gltf;
 pub use helpers::{

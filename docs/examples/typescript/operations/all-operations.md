@@ -7764,24 +7764,10 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.method(options)',
   },
   {
-    operation: 'World.dofAt',
-    tag: 'World',
-    client: 'client',
-    method: 'dofAt',
-    call: 'await client.method(options)',
-  },
-  {
     operation: 'World.generate',
     tag: 'World',
     client: 'client',
     method: 'generate',
-    call: 'await client.method(options)',
-  },
-  {
-    operation: 'World.lodAt',
-    tag: 'World',
-    client: 'client',
-    method: 'lodAt',
     call: 'await client.method(options)',
   },
   {

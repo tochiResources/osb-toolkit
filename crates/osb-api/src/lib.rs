@@ -195,6 +195,6 @@ pub use world::{
     TimelineContextCreateRequest, TimelineContextInfo, TimelineContextRequest,
     TimelineContextSelectDifficultyRequest, TimelineContextSelectMapsetRequest,
     TimelineContextTimeRequest, World, WorldAddCameraRequest, WorldAddSceneRequest,
-    WorldAddTimelineRequest, WorldCreateRequest, WorldDistanceRequest, WorldDofResult,
-    WorldGenerateRequest, WorldRequest, WorldSpace, WorldSpaceResult, WorldTimeRequest,
+    WorldAddTimelineRequest, WorldCreateRequest, WorldDofResult, WorldGenerateRequest,
+    WorldRequest, WorldSpace, WorldSpaceResult, WorldTimeRequest,
 };

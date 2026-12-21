@@ -379,15 +379,10 @@ pub fn dispatch(op: &str, value: &Value) -> Option<String> {
             "moveZ" | "scaleX" | "scaleY" | "scaleZ" | "rotateX" | "rotateY" | "rotateZ"
             | "anchorX" | "anchorY" | "anchorZ",
         ) => Some(to_json(&osb_api::OkResult { ok: true })),
-        ("Camera2d" | "Camera3d", "dofAt" | "lodAt") => {
-            let distance = value.get("distance").and_then(Value::as_f64).unwrap_or(0.0);
-            let request = json!({ "world": osb_api::World::default(), "distance": distance });
-            Some(if name == "dofAt" {
-                crate::world_ops::world_dof_at(&request)
-            } else {
-                crate::world_ops::world_lod_at(&request)
-            })
-        }
+        ("Camera2d", "dofAt") => Some(crate::world_ops::camera2d_dof_at(value)),
+        ("Camera2d", "lodAt") => Some(crate::world_ops::camera2d_lod_at(value)),
+        ("Camera3d", "dofAt") => Some(crate::world_ops::camera3d_dof_at(value)),
+        ("Camera3d", "lodAt") => Some(crate::world_ops::camera3d_lod_at(value)),
         ("Scene2d", "stateAt") => {
             Some(state_operation(tag, value).unwrap_or_else(|| error_json("missing value")))
         }

@@ -213,13 +213,23 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
     const space = await created.space();
     expect(space.scale).toBeGreaterThanOrEqual(10);
     expect(space.scale).toBeLessThanOrEqual(50);
-    expect(space.lodLevels).toBeGreaterThan(1);
-    const sharp = await created.dofAt({ distance: space.dofFocus });
-    expect(sharp.opacity).toBe(1);
-    const blurred = await created.dofAt({
-      distance: space.dofFocus + space.dofRange * 2,
+    expect(Object.keys(space).sort()).toEqual(['identity', 'matrix', 'scale', 'size']);
+    expect(space.identity.m).toHaveLength(16);
+    expect(space.identity.m[0]).toBe(1);
+    expect(space.matrix.m[0]).toBe(space.scale);
+    expect(space.matrix.m[5]).toBe(space.scale);
+    expect(space.matrix.m[10]).toBe(space.scale);
+    const camera3d = new Camera3d({
+      position: [{ time: 0, value: [0, 0, 5] }],
+      dofFocus: [{ time: 0, value: 5 }],
+      dofRange: [{ time: 0, value: 2 }],
+      dofMaxBlur: [{ time: 0, value: 8 }],
     });
+    const sharp = await camera3d.dofAt({ distance: 5 });
+    expect(sharp.opacity).toBe(1);
+    const blurred = await camera3d.dofAt({ distance: 9 });
     expect(blurred.opacity).toBeLessThan(1);
+    expect(blurred.blurPx).toBeGreaterThan(0);
 
     const animated = (index: number, name: string, start: number, end: number) => ({
       camera2d: {
@@ -282,7 +292,7 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
       sb.dispose();
     }
   });
-  it('keeps world space covering camera clips and unbounded explicit world sizes', async () => {
+  it('keeps explicit world sizes unbounded and camera clips on the camera', async () => {
     const huge = await new World3d().create({
       space: { size: { x: 1_000_000, y: 2_000_000, z: 3_000_000 } },
     });
@@ -293,17 +303,16 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
     const clamped = await new World3d().create({ space: { scale: 500 } });
     expect((await clamped.space()).scale).toBe(50);
 
-    const withCamera = await huge.addCamera({
-      camera: {
-        camera3d: {
-          position: [{ time: 0, value: [0, 0, 5] }],
-          nearClip: [{ time: 0, value: 0.1 }],
-          farClip: [{ time: 0, value: 1_000_000 }],
-        },
+    const camera = {
+      camera3d: {
+        position: [{ time: 0, value: [0, 0, 5] }],
+        nearClip: [{ time: 0, value: 0.1 }],
+        farClip: [{ time: 0, value: 1_000_000 }],
       },
-    });
-    const covered = await withCamera.space();
-    expect(covered.nearClip).toBeLessThanOrEqual(0.1);
-    expect(covered.farClip).toBeGreaterThanOrEqual(1_000_000);
+    };
+    const withCamera = await huge.addCamera({ camera });
+    const space = await withCamera.space();
+    expect(space).not.toHaveProperty('nearClip');
+    expect(space).not.toHaveProperty('farClip');
   });
 });
