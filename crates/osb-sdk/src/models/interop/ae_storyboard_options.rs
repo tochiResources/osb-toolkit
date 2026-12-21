@@ -14,6 +14,23 @@ use serde::{Deserialize, Serialize};
 /// AeStoryboardOptions : Options for [`from_ae_project`].
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeStoryboardOptions {
+    /// Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
+    #[serde(rename = "adobeDiskCache", skip_serializing_if = "Option::is_none")]
+    pub adobe_disk_cache: Option<bool>,
+    /// Additional Adobe After Effects disk-cache folders to search for full-resolution `.aecache` composition frames (created when missing).
+    #[serde(
+        rename = "adobeDiskCacheDirectories",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adobe_disk_cache_directories: Option<Vec<String>>,
+    /// Adobe After Effects disk-cache folder (created when missing). When unset, the project's stored cache directory and/or the directory list below are used.
+    #[serde(
+        rename = "adobeDiskCacheDirectory",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adobe_disk_cache_directory: Option<Option<String>>,
     /// Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
     #[serde(
         rename = "animationFrameRate",
@@ -236,6 +253,9 @@ impl AeStoryboardOptions {
     /// Options for [`from_ae_project`].
     pub fn new() -> AeStoryboardOptions {
         AeStoryboardOptions {
+            adobe_disk_cache: None,
+            adobe_disk_cache_directories: None,
+            adobe_disk_cache_directory: None,
             animation_frame_rate: None,
             animation_scale: None,
             asset_prefix: None,

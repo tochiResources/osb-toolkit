@@ -33,6 +33,9 @@ class AeStoryboardOptions(BaseModel):
     """
     Options for [`from_ae_project`].
     """ # noqa: E501
+    adobe_disk_cache: Optional[StrictBool] = Field(default=True, description="Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).", alias="adobeDiskCache")
+    adobe_disk_cache_directories: Optional[List[StrictStr]] = Field(default=None, description="Additional Adobe After Effects disk-cache folders to search for full-resolution `.aecache` composition frames (created when missing).", alias="adobeDiskCacheDirectories")
+    adobe_disk_cache_directory: Optional[StrictStr] = Field(default=None, description="Adobe After Effects disk-cache folder (created when missing). When unset, the project's stored cache directory and/or the directory list below are used.", alias="adobeDiskCacheDirectory")
     animation_frame_rate: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).", alias="animationFrameRate")
     animation_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render resolution multiplier for animation frame sequences (default: `spriteScale`, then 1.0). Scale commands are compensated as well.", alias="animationScale")
     asset_prefix: Optional[StrictStr] = Field(default='', description="Prepended to each asset path (e.g. `sb/`).", alias="assetPrefix")
@@ -72,7 +75,7 @@ class AeStoryboardOptions(BaseModel):
     texture_directory: Optional[StrictStr] = Field(default=None, description="Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files.", alias="textureDirectory")
     texture_prefix: Optional[StrictStr] = Field(default=None, description="Storyboard path prefix for generated textures (default `assetPrefix` + `ae/`).", alias="texturePrefix")
     texture_supersample: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=1, description="Supersampling factor used for generated shape/solid textures.", alias="textureSupersample")
-    __properties: ClassVar[List[str]] = ["animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
+    __properties: ClassVar[List[str]] = ["adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -116,6 +119,11 @@ class AeStoryboardOptions(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of bake_filter
         if self.bake_filter:
             _dict['bakeFilter'] = self.bake_filter.to_dict()
+        # set to None if adobe_disk_cache_directory (nullable) is None
+        # and model_fields_set contains the field
+        if self.adobe_disk_cache_directory is None and "adobe_disk_cache_directory" in self.model_fields_set:
+            _dict['adobeDiskCacheDirectory'] = None
+
         # set to None if animation_frame_rate (nullable) is None
         # and model_fields_set contains the field
         if self.animation_frame_rate is None and "animation_frame_rate" in self.model_fields_set:
@@ -218,6 +226,9 @@ class AeStoryboardOptions(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "adobeDiskCache": obj.get("adobeDiskCache") if obj.get("adobeDiskCache") is not None else True,
+            "adobeDiskCacheDirectories": obj.get("adobeDiskCacheDirectories"),
+            "adobeDiskCacheDirectory": obj.get("adobeDiskCacheDirectory"),
             "animationFrameRate": obj.get("animationFrameRate"),
             "animationScale": obj.get("animationScale"),
             "assetPrefix": obj.get("assetPrefix") if obj.get("assetPrefix") is not None else '',

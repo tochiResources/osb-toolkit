@@ -220,6 +220,9 @@ inline std::string request_json(const GenerateOptionsCreateOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.adobe_disk_cache) add("adobeDiskCache", (*value.adobe_disk_cache ? "true" : "false"));
+    if (value.adobe_disk_cache_directories) add("adobeDiskCacheDirectories", json(*value.adobe_disk_cache_directories));
+    if (value.adobe_disk_cache_directory) add("adobeDiskCacheDirectory", sdk::detail::quote(*value.adobe_disk_cache_directory));
     if (value.animation_scale) add("animationScale", sdk::detail::number(*value.animation_scale));
     if (value.backend) add("backend", sdk::detail::quote(*value.backend));
     if (value.cache) add("cache", (*value.cache ? "true" : "false"));

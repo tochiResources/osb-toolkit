@@ -224,6 +224,12 @@ inline std::string json(const std::vector<ImportPlanLayer>& value) {
     });
 }
 
+inline std::string json(const std::vector<AeAdobeCacheFrame>& value) {
+    return detail::array_json(value, [](const AeAdobeCacheFrame& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<AeKeyframe>& value) {
     return detail::array_json(value, [](const AeKeyframe& item) {
         return json(item);

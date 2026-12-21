@@ -5113,6 +5113,15 @@ pub struct GenerateOptionsCreateOptions {
     /// The sample step in milliseconds for baked objects.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub time_step: Option<f64>,
+    /// Use Adobe After Effects disk-cache composition frames (default true).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub adobe_disk_cache: Option<bool>,
+    /// Additional Adobe After Effects disk-cache folders to search.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub adobe_disk_cache_directories: Option<Vec<String>>,
+    /// Adobe After Effects disk-cache folder (created when missing).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub adobe_disk_cache_directory: Option<String>,
     /// Render resolution multiplier for generated animation frames.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub animation_scale: Option<f64>,

@@ -21,6 +21,8 @@ var _ MappedNullable = &AeProject{}
 
 // AeProject An After Effects project in storyboard units.
 type AeProject struct {
+	// Adobe disk-cache settings/data stored in the `.aep`/`.aepx` document, when present.
+	AdobeCache NullableAeAdobeCache `json:"adobeCache,omitempty"`
 	// Bits per channel (8, 16 or 32).
 	BitDepth *int32 `json:"bitDepth,omitempty"`
 	// Diagnostics from optional static enrichment or row normalization.
@@ -49,6 +51,49 @@ func NewAeProject(items []AeItem) *AeProject {
 func NewAeProjectWithDefaults() *AeProject {
 	this := AeProject{}
 	return &this
+}
+
+// GetAdobeCache returns the AdobeCache field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeProject) GetAdobeCache() AeAdobeCache {
+	if o == nil || IsNil(o.AdobeCache.Get()) {
+		var ret AeAdobeCache
+		return ret
+	}
+	return *o.AdobeCache.Get()
+}
+
+// GetAdobeCacheOk returns a tuple with the AdobeCache field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeProject) GetAdobeCacheOk() (*AeAdobeCache, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AdobeCache.Get(), o.AdobeCache.IsSet()
+}
+
+// HasAdobeCache returns a boolean if a field has been set.
+func (o *AeProject) HasAdobeCache() bool {
+	if o != nil && o.AdobeCache.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAdobeCache gets a reference to the given NullableAeAdobeCache and assigns it to the AdobeCache field.
+func (o *AeProject) SetAdobeCache(v AeAdobeCache) {
+	o.AdobeCache.Set(&v)
+}
+
+// SetAdobeCacheNil sets the value for AdobeCache to be an explicit nil
+func (o *AeProject) SetAdobeCacheNil() {
+	o.AdobeCache.Set(nil)
+}
+
+// UnsetAdobeCache ensures that no value is present for AdobeCache, not even an explicit nil
+func (o *AeProject) UnsetAdobeCache() {
+	o.AdobeCache.Unset()
 }
 
 // GetBitDepth returns the BitDepth field value if set, zero value otherwise.
@@ -181,6 +226,9 @@ func (o AeProject) MarshalJSON() ([]byte, error) {
 
 func (o AeProject) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.AdobeCache.IsSet() {
+		toSerialize["adobeCache"] = o.AdobeCache.Get()
+	}
 	if !IsNil(o.BitDepth) {
 		toSerialize["bitDepth"] = o.BitDepth
 	}

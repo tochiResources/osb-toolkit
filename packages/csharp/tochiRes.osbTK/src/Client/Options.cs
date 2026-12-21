@@ -8417,6 +8417,21 @@ public sealed class GenerateFilterCreateOptions
 public sealed class GenerateOptionsCreateOptions
 {
     /// <summary>
+    /// Use Adobe After Effects disk-cache composition frames (default true).
+    /// </summary>
+    public bool AdobeDiskCache { get; set; }
+
+    /// <summary>
+    /// Additional Adobe After Effects disk-cache folders to search.
+    /// </summary>
+    public List<string> AdobeDiskCacheDirectories { get; set; }
+
+    /// <summary>
+    /// Adobe After Effects disk-cache folder (created when missing).
+    /// </summary>
+    public string AdobeDiskCacheDirectory { get; set; }
+
+    /// <summary>
     /// Render resolution multiplier for generated animation frames.
     /// </summary>
     public double? AnimationScale { get; set; }
@@ -8575,20 +8590,59 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
     }
 
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
     }
@@ -8596,10 +8650,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8608,10 +8665,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8621,10 +8681,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8635,10 +8698,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8650,10 +8716,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8666,10 +8735,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8683,10 +8755,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8701,10 +8776,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8720,10 +8798,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8740,10 +8821,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8761,10 +8845,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8783,10 +8870,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8806,10 +8896,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8830,10 +8923,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8855,10 +8951,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8881,10 +8980,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8908,10 +9010,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8936,10 +9041,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded, List<CommandOffset> Offsets)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded, List<CommandOffset> Offsets)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8965,10 +9073,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded, List<CommandOffset> Offsets, AeProjectionMode? Projection)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded, List<CommandOffset> Offsets, AeProjectionMode? Projection)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -8995,10 +9106,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded, List<CommandOffset> Offsets, AeProjectionMode? Projection, bool ProjectionDepthFade)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded, List<CommandOffset> Offsets, AeProjectionMode? Projection, bool ProjectionDepthFade)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -9026,10 +9140,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded, List<CommandOffset> Offsets, AeProjectionMode? Projection, bool ProjectionDepthFade, bool ProjectionWarp)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded, List<CommandOffset> Offsets, AeProjectionMode? Projection, bool ProjectionDepthFade, bool ProjectionWarp)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;
@@ -9058,10 +9175,13 @@ public sealed class GenerateOptionsCreateOptions
     /// <summary>
     /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
     /// </summary>
-    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded, List<CommandOffset> Offsets, AeProjectionMode? Projection, bool ProjectionDepthFade, bool ProjectionWarp, double? SpriteScale)
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, bool AdobeDiskCache, List<string> AdobeDiskCacheDirectories, string AdobeDiskCacheDirectory, double? AnimationScale, ProcessingBackend? Backend, bool Cache, List<string> CacheDirectories, List<int> CpuCores, bool DiskCache, EasingBake EasingBake, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, string GpuAdapter, int? GpuIndex, bool HardwareAcceleration, GenerateFilter Include, List<CommandLoop> Loops, int? MaxCpuCores, int? MaxGpuFrames, int? MaxGpuVramMb, int? MaxMemoryMb, bool Multithreaded, List<CommandOffset> Offsets, AeProjectionMode? Projection, bool ProjectionDepthFade, bool ProjectionWarp, double? SpriteScale)
     {
         this.Sampling = Sampling;
         this.TimeStep = TimeStep;
+        this.AdobeDiskCache = AdobeDiskCache;
+        this.AdobeDiskCacheDirectories = AdobeDiskCacheDirectories;
+        this.AdobeDiskCacheDirectory = AdobeDiskCacheDirectory;
         this.AnimationScale = AnimationScale;
         this.Backend = Backend;
         this.Cache = Cache;

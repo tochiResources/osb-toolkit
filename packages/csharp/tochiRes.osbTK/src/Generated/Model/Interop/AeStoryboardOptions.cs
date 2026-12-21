@@ -65,6 +65,9 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeStoryboardOptions" /> class.
         /// </summary>
+        /// <param name="adobeDiskCache">Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used). (default to true).</param>
+        /// <param name="adobeDiskCacheDirectories">Additional Adobe After Effects disk-cache folders to search for full-resolution &#x60;.aecache&#x60; composition frames (created when missing)..</param>
+        /// <param name="adobeDiskCacheDirectory">Adobe After Effects disk-cache folder (created when missing). When unset, the project&#39;s stored cache directory and/or the directory list below are used..</param>
         /// <param name="animationFrameRate">Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps)..</param>
         /// <param name="animationScale">Render resolution multiplier for animation frame sequences (default: &#x60;spriteScale&#x60;, then 1.0). Scale commands are compensated as well..</param>
         /// <param name="assetPrefix">Prepended to each asset path (e.g. &#x60;sb/&#x60;). (default to &quot;&quot;).</param>
@@ -104,8 +107,11 @@ namespace tochiRes.osbTK.Model
         /// <param name="textureDirectory">Output folder for generated texture PNGs. When unset the storyboard paths are produced without writing files..</param>
         /// <param name="texturePrefix">Storyboard path prefix for generated textures (default &#x60;assetPrefix&#x60; + &#x60;ae/&#x60;)..</param>
         /// <param name="textureSupersample">Supersampling factor used for generated shape/solid textures. (default to 1).</param>
-        public AeStoryboardOptions(double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
+        public AeStoryboardOptions(bool adobeDiskCache = true, List<string> adobeDiskCacheDirectories = default, string adobeDiskCacheDirectory = default, double? animationFrameRate = default, double? animationScale = default, string assetPrefix = @"", string assetStripPrefix = @"", bool autoBakeFrames = true, ProcessingBackend? backend = default, AeBakeFilter bakeFilter = default, bool bakeTextures = true, bool cache = true, List<string> cacheDirectories = default, bool clipToLayer = false, string composition = default, List<int> cpuCores = default, OsbLayer? defaultLayer = default, bool diskCache = false, bool expandPrecompositions = true, bool expressionEnabled = true, AeExpressionErrorMode? expressionErrors = default, int? expressionMaxSteps = default, double? expressionSampleStepMs = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, bool includeInvisible = false, int? maxBakedFrames = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool perGlyphText = false, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, double segmentBleedMs = 0D, double segmentOverlapMs = 0D, double? spriteScale = default, string textureDirectory = default, string texturePrefix = default, int textureSupersample = 1)
         {
+            this.AdobeDiskCache = adobeDiskCache;
+            this.AdobeDiskCacheDirectories = adobeDiskCacheDirectories;
+            this.AdobeDiskCacheDirectory = adobeDiskCacheDirectory;
             this.AnimationFrameRate = animationFrameRate;
             this.AnimationScale = animationScale;
             // use default value if no "assetPrefix" provided
@@ -148,6 +154,27 @@ namespace tochiRes.osbTK.Model
             this.TexturePrefix = texturePrefix;
             this.TextureSupersample = textureSupersample;
         }
+
+        /// <summary>
+        /// Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
+        /// </summary>
+        /// <value>Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).</value>
+        [DataMember(Name = "adobeDiskCache", EmitDefaultValue = true)]
+        public bool AdobeDiskCache { get; set; }
+
+        /// <summary>
+        /// Additional Adobe After Effects disk-cache folders to search for full-resolution &#x60;.aecache&#x60; composition frames (created when missing).
+        /// </summary>
+        /// <value>Additional Adobe After Effects disk-cache folders to search for full-resolution &#x60;.aecache&#x60; composition frames (created when missing).</value>
+        [DataMember(Name = "adobeDiskCacheDirectories", EmitDefaultValue = false)]
+        public List<string> AdobeDiskCacheDirectories { get; set; }
+
+        /// <summary>
+        /// Adobe After Effects disk-cache folder (created when missing). When unset, the project&#39;s stored cache directory and/or the directory list below are used.
+        /// </summary>
+        /// <value>Adobe After Effects disk-cache folder (created when missing). When unset, the project&#39;s stored cache directory and/or the directory list below are used.</value>
+        [DataMember(Name = "adobeDiskCacheDirectory", EmitDefaultValue = true)]
+        public string AdobeDiskCacheDirectory { get; set; }
 
         /// <summary>
         /// Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
@@ -402,6 +429,9 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeStoryboardOptions {\n");
+            sb.Append("  AdobeDiskCache: ").Append(AdobeDiskCache).Append("\n");
+            sb.Append("  AdobeDiskCacheDirectories: ").Append(AdobeDiskCacheDirectories).Append("\n");
+            sb.Append("  AdobeDiskCacheDirectory: ").Append(AdobeDiskCacheDirectory).Append("\n");
             sb.Append("  AnimationFrameRate: ").Append(AnimationFrameRate).Append("\n");
             sb.Append("  AnimationScale: ").Append(AnimationScale).Append("\n");
             sb.Append("  AssetPrefix: ").Append(AssetPrefix).Append("\n");

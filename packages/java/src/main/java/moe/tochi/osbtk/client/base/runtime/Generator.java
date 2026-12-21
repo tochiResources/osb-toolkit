@@ -1823,6 +1823,9 @@ public abstract class Generator implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.GenerateOptions createGenerateOptions(GenerateOptionsCreateOptions options) throws ApiException {
         return api.createGenerateOptions(new GenerateOptionsCreateRequest()
+            .adobeDiskCache(options.adobeDiskCache)
+            .adobeDiskCacheDirectories(options.adobeDiskCacheDirectories)
+            .adobeDiskCacheDirectory(options.adobeDiskCacheDirectory)
             .animationScale(options.animationScale)
             .backend(options.backend)
             .cache(options.cache)

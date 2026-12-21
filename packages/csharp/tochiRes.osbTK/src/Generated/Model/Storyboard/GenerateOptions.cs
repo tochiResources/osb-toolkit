@@ -51,6 +51,9 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GenerateOptions" /> class.
         /// </summary>
+        /// <param name="adobeDiskCache">Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used). (default to true).</param>
+        /// <param name="adobeDiskCacheDirectories">Additional Adobe After Effects disk-cache folders to search..</param>
+        /// <param name="adobeDiskCacheDirectory">Adobe After Effects disk-cache folder (created when missing)..</param>
         /// <param name="animationScale">Render resolution multiplier for generated animation frames..</param>
         /// <param name="backend">Processing backend preference (&#x60;auto&#x60;/&#x60;cpu&#x60;/&#x60;gpu&#x60;; &#x60;auto&#x60; by default)..</param>
         /// <param name="cache">Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes). (default to true).</param>
@@ -77,8 +80,11 @@ namespace tochiRes.osbTK.Model
         /// <param name="sampling">The command sampling, layered over the generator&#39;s configured sampling..</param>
         /// <param name="spriteScale">Render resolution multiplier for generated sprite textures..</param>
         /// <param name="timeStep">The sample step in milliseconds for baked objects (default &#x60;16&#x60;)..</param>
-        public GenerateOptions(double? animationScale = default, ProcessingBackend? backend = default, bool cache = true, List<string> cacheDirectories = default, List<int> cpuCores = default, bool diskCache = default, EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, GenerateFilter include = default, List<CommandLoop> loops = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool multithreaded = true, List<CommandOffset> offsets = default, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, CommandSampling sampling = default, double? spriteScale = default, double? timeStep = default)
+        public GenerateOptions(bool adobeDiskCache = true, List<string> adobeDiskCacheDirectories = default, string adobeDiskCacheDirectory = default, double? animationScale = default, ProcessingBackend? backend = default, bool cache = true, List<string> cacheDirectories = default, List<int> cpuCores = default, bool diskCache = default, EasingBake easingBake = default, List<EasingIntensity> easingIntensities = default, GenerateFilter exclude = default, string gpuAdapter = default, int? gpuIndex = default, bool hardwareAcceleration = true, GenerateFilter include = default, List<CommandLoop> loops = default, int? maxCpuCores = default, int? maxGpuFrames = default, int? maxGpuVramMb = default, int? maxMemoryMb = default, bool multithreaded = true, List<CommandOffset> offsets = default, AeProjectionMode? projection = default, bool projectionDepthFade = true, bool projectionWarp = true, CommandSampling sampling = default, double? spriteScale = default, double? timeStep = default)
         {
+            this.AdobeDiskCache = adobeDiskCache;
+            this.AdobeDiskCacheDirectories = adobeDiskCacheDirectories;
+            this.AdobeDiskCacheDirectory = adobeDiskCacheDirectory;
             this.AnimationScale = animationScale;
             this.Backend = backend;
             this.Cache = cache;
@@ -106,6 +112,27 @@ namespace tochiRes.osbTK.Model
             this.SpriteScale = spriteScale;
             this.TimeStep = timeStep;
         }
+
+        /// <summary>
+        /// Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
+        /// </summary>
+        /// <value>Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).</value>
+        [DataMember(Name = "adobeDiskCache", EmitDefaultValue = true)]
+        public bool AdobeDiskCache { get; set; }
+
+        /// <summary>
+        /// Additional Adobe After Effects disk-cache folders to search.
+        /// </summary>
+        /// <value>Additional Adobe After Effects disk-cache folders to search.</value>
+        [DataMember(Name = "adobeDiskCacheDirectories", EmitDefaultValue = false)]
+        public List<string> AdobeDiskCacheDirectories { get; set; }
+
+        /// <summary>
+        /// Adobe After Effects disk-cache folder (created when missing).
+        /// </summary>
+        /// <value>Adobe After Effects disk-cache folder (created when missing).</value>
+        [DataMember(Name = "adobeDiskCacheDirectory", EmitDefaultValue = true)]
+        public string AdobeDiskCacheDirectory { get; set; }
 
         /// <summary>
         /// Render resolution multiplier for generated animation frames.
@@ -283,6 +310,9 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class GenerateOptions {\n");
+            sb.Append("  AdobeDiskCache: ").Append(AdobeDiskCache).Append("\n");
+            sb.Append("  AdobeDiskCacheDirectories: ").Append(AdobeDiskCacheDirectories).Append("\n");
+            sb.Append("  AdobeDiskCacheDirectory: ").Append(AdobeDiskCacheDirectory).Append("\n");
             sb.Append("  AnimationScale: ").Append(AnimationScale).Append("\n");
             sb.Append("  Backend: ").Append(Backend).Append("\n");
             sb.Append("  Cache: ").Append(Cache).Append("\n");

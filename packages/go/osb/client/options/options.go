@@ -2198,6 +2198,12 @@ type GenerateFilterCreateOptions struct {
 
 // `Generator.createGenerateOptions`: build generate options.
 type GenerateOptionsCreateOptions struct {
+	// Use Adobe After Effects disk-cache composition frames (default true).
+	AdobeDiskCache *bool
+	// Additional Adobe After Effects disk-cache folders to search.
+	AdobeDiskCacheDirectories []string
+	// Adobe After Effects disk-cache folder (created when missing).
+	AdobeDiskCacheDirectory *string
 	// Render resolution multiplier for generated animation frames.
 	AnimationScale *float64
 	// Processing backend preference (`auto`/`cpu`/`gpu`).

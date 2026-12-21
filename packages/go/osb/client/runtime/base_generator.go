@@ -993,6 +993,15 @@ func (c *generatorBase) CreateGenerateFilter(ctx context.Context, options osbCli
 // returns: The generate options
 func (c *generatorBase) CreateGenerateOptions(ctx context.Context, options osbClient.GenerateOptionsCreateOptions) (*osb.GenerateOptions, *http.Response, error) {
 	body := osb.NewGenerateOptionsCreateRequest()
+	if options.AdobeDiskCache != nil {
+		body.SetAdobeDiskCache(*options.AdobeDiskCache)
+	}
+	if options.AdobeDiskCacheDirectories != nil {
+		body.SetAdobeDiskCacheDirectories(options.AdobeDiskCacheDirectories)
+	}
+	if options.AdobeDiskCacheDirectory != nil {
+		body.SetAdobeDiskCacheDirectory(*options.AdobeDiskCacheDirectory)
+	}
 	if options.AnimationScale != nil {
 		body.SetAnimationScale(*options.AnimationScale)
 	}

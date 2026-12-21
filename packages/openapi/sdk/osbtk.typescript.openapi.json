@@ -212,6 +212,76 @@
         ],
         "type": "object"
       },
+      "AeAdobeCache": {
+        "description": "Adobe After Effects disk-cache settings/data stored with a project.",
+        "properties": {
+          "directory": {
+            "default": null,
+            "description": "The cache directory, when the project records one.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "frames": {
+            "default": [],
+            "description": "Explicit composition-frame cache entries (full-resolution complete frames).",
+            "items": {
+              "$ref": "#/components/schemas/AeAdobeCacheFrame"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "AeAdobeCacheFrame": {
+        "description": "One cached composition frame reference stored with a project.",
+        "properties": {
+          "composition": {
+            "default": null,
+            "description": "The composition name (or id as text).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "file": {
+            "default": "",
+            "description": "Cache file name or path (relative to the cache directory when not absolute).",
+            "type": "string"
+          },
+          "height": {
+            "default": null,
+            "description": "Full-resolution height, when pinned.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "time": {
+            "default": null,
+            "description": "Frame time in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "width": {
+            "default": null,
+            "description": "Full-resolution width, when pinned.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "AeBakeFilter": {
         "description": "Fine-grained import/export selection for After Effects baking.",
         "properties": {
@@ -884,6 +954,22 @@
         },
         "type": "object"
       },
+      "AeCryptomatte": {
+        "description": "A Cryptomatte effect's arbitrary data.",
+        "properties": {
+          "layer": {
+            "default": "",
+            "description": "The Cryptomatte layer name.",
+            "type": "string"
+          },
+          "selection": {
+            "default": "",
+            "description": "The selection expression (names, wildcards or quoted comma lists).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "AeCurvePoint": {
         "description": "One point of a curves LUT.",
         "properties": {
@@ -1093,6 +1179,19 @@
               "null"
             ]
           },
+          "cryptomatte": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeCryptomatte",
+                "description": "Decoded Cryptomatte layer and selection, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Decoded Cryptomatte layer and selection, when present."
+          },
           "curves": {
             "default": null,
             "oneOf": [
@@ -1154,6 +1253,19 @@
             },
             "type": "array"
           },
+          "extractor": {
+            "default": null,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeExtractor",
+                "description": "Decoded EXtractoR channel names, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Decoded EXtractoR channel names, when present."
+          },
           "hueSaturation": {
             "default": null,
             "oneOf": [
@@ -1174,6 +1286,14 @@
             "minimum": 0,
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "identifierChannel": {
+            "default": null,
+            "description": "Decoded IDentifier channel type, when present.",
+            "type": [
+              "string",
               "null"
             ]
           },
@@ -1451,6 +1571,32 @@
           "source": {
             "default": "",
             "description": "The expression source (`property.expression`).",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "AeExtractor": {
+        "description": "An EXtractoR effect's channel names (arbitrary data).",
+        "properties": {
+          "alpha": {
+            "default": "",
+            "description": "The alpha output channel name.",
+            "type": "string"
+          },
+          "blue": {
+            "default": "",
+            "description": "The blue output channel name.",
+            "type": "string"
+          },
+          "green": {
+            "default": "",
+            "description": "The green output channel name.",
+            "type": "string"
+          },
+          "red": {
+            "default": "",
+            "description": "The red output channel name (`R` or `(copy)`).",
             "type": "string"
           }
         },
@@ -3649,6 +3795,18 @@
       "AeProject": {
         "description": "An After Effects project in storyboard units.",
         "properties": {
+          "adobeCache": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AeAdobeCache",
+                "description": "Adobe disk-cache settings/data stored in the `.aep`/`.aepx` document, when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Adobe disk-cache settings/data stored in the `.aep`/`.aepx` document, when present."
+          },
           "bitDepth": {
             "description": "Bits per channel (8, 16 or 32).",
             "format": "int32",
@@ -4912,6 +5070,27 @@
       "AeStoryboardOptions": {
         "description": "Options for [`from_ae_project`].",
         "properties": {
+          "adobeDiskCache": {
+            "default": true,
+            "description": "Use Adobe After Effects disk-cache composition frames when the project\nstores disk-cache settings/data or Adobe cache directories are supplied\n(true by default; only full-resolution complete composition frames are used).",
+            "type": "boolean"
+          },
+          "adobeDiskCacheDirectories": {
+            "default": [],
+            "description": "Additional Adobe After Effects disk-cache folders to search for\nfull-resolution `.aecache` composition frames (created when missing).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "adobeDiskCacheDirectory": {
+            "default": null,
+            "description": "Adobe After Effects disk-cache folder (created when missing). When\nunset, the project's stored cache directory and/or the directory list\nbelow are used.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "animationFrameRate": {
             "default": null,
             "description": "Frame rate for automatically baked texture animations (default: the\ncomposition frame rate, then 30 fps).",
@@ -14244,6 +14423,25 @@
       "GenerateOptions": {
         "description": "Options for `Generator.generate` and `Generator.generateScene`.",
         "properties": {
+          "adobeDiskCache": {
+            "default": true,
+            "description": "Use Adobe After Effects disk-cache composition frames when the project\nstores disk-cache settings/data or Adobe cache directories are supplied\n(true by default; only full-resolution complete composition frames are used).",
+            "type": "boolean"
+          },
+          "adobeDiskCacheDirectories": {
+            "description": "Additional Adobe After Effects disk-cache folders to search.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "adobeDiskCacheDirectory": {
+            "description": "Adobe After Effects disk-cache folder (created when missing).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "animationScale": {
             "description": "Render resolution multiplier for generated animation frames.",
             "format": "double",
@@ -14448,6 +14646,25 @@
       "GenerateOptionsCreateRequest": {
         "description": "`Generator.createGenerateOptions`: build generate options.",
         "properties": {
+          "adobeDiskCache": {
+            "default": true,
+            "description": "Use Adobe After Effects disk-cache composition frames (default true).",
+            "type": "boolean"
+          },
+          "adobeDiskCacheDirectories": {
+            "description": "Additional Adobe After Effects disk-cache folders to search.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "adobeDiskCacheDirectory": {
+            "description": "Adobe After Effects disk-cache folder (created when missing).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "animationScale": {
             "description": "Render resolution multiplier for generated animation frames.",
             "format": "double",
@@ -74341,6 +74558,9 @@
                 "name": "options",
                 "type": "Omit<Options, positional fields>",
                 "fields": [
+                  "adobeDiskCache",
+                  "adobeDiskCacheDirectories",
+                  "adobeDiskCacheDirectory",
                   "animationScale",
                   "backend",
                   "cache",

@@ -16,6 +16,18 @@ import java.util.Map;
  */
 public final class GenerateOptionsCreateOptions {
     /**
+     * Use Adobe After Effects disk-cache composition frames (default true).
+     */
+    public final Boolean adobeDiskCache;
+    /**
+     * Additional Adobe After Effects disk-cache folders to search.
+     */
+    public final List<String> adobeDiskCacheDirectories;
+    /**
+     * Adobe After Effects disk-cache folder (created when missing).
+     */
+    public final String adobeDiskCacheDirectory;
+    /**
      * Render resolution multiplier for generated animation frames.
      */
     public final Double animationScale;
@@ -125,6 +137,9 @@ public final class GenerateOptionsCreateOptions {
     public final Double timeStep;
 
     private GenerateOptionsCreateOptions(Builder builder) {
+        this.adobeDiskCache = builder.adobeDiskCache;
+        this.adobeDiskCacheDirectories = builder.adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = builder.adobeDiskCacheDirectory;
         this.animationScale = builder.animationScale;
         this.backend = builder.backend;
         this.cache = builder.cache;
@@ -157,6 +172,9 @@ public final class GenerateOptionsCreateOptions {
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
     public GenerateOptionsCreateOptions() {
+        this.adobeDiskCache = null;
+        this.adobeDiskCacheDirectories = null;
+        this.adobeDiskCacheDirectory = null;
         this.animationScale = null;
         this.backend = null;
         this.cache = null;
@@ -189,6 +207,9 @@ public final class GenerateOptionsCreateOptions {
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
     public GenerateOptionsCreateOptions(CommandSampling sampling) {
+        this.adobeDiskCache = null;
+        this.adobeDiskCacheDirectories = null;
+        this.adobeDiskCacheDirectory = null;
         this.animationScale = null;
         this.backend = null;
         this.cache = null;
@@ -221,6 +242,9 @@ public final class GenerateOptionsCreateOptions {
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
     public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep) {
+        this.adobeDiskCache = null;
+        this.adobeDiskCacheDirectories = null;
+        this.adobeDiskCacheDirectory = null;
         this.animationScale = null;
         this.backend = null;
         this.cache = null;
@@ -252,7 +276,115 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = null;
+        this.adobeDiskCacheDirectory = null;
+        this.animationScale = null;
+        this.backend = null;
+        this.cache = null;
+        this.cacheDirectories = null;
+        this.cpuCores = null;
+        this.diskCache = null;
+        this.easingBake = null;
+        this.easingIntensities = null;
+        this.exclude = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
+        this.include = null;
+        this.loops = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
+        this.multithreaded = null;
+        this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
+        this.sampling = sampling;
+        this.spriteScale = null;
+        this.timeStep = timeStep;
+    }
+
+    /**
+     * Creates options for `GenerateOptionsCreateOptions` with positional values.
+     */
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = null;
+        this.animationScale = null;
+        this.backend = null;
+        this.cache = null;
+        this.cacheDirectories = null;
+        this.cpuCores = null;
+        this.diskCache = null;
+        this.easingBake = null;
+        this.easingIntensities = null;
+        this.exclude = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
+        this.include = null;
+        this.loops = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
+        this.multithreaded = null;
+        this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
+        this.sampling = sampling;
+        this.spriteScale = null;
+        this.timeStep = timeStep;
+    }
+
+    /**
+     * Creates options for `GenerateOptionsCreateOptions` with positional values.
+     */
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
+        this.animationScale = null;
+        this.backend = null;
+        this.cache = null;
+        this.cacheDirectories = null;
+        this.cpuCores = null;
+        this.diskCache = null;
+        this.easingBake = null;
+        this.easingIntensities = null;
+        this.exclude = null;
+        this.gpuAdapter = null;
+        this.gpuIndex = null;
+        this.hardwareAcceleration = null;
+        this.include = null;
+        this.loops = null;
+        this.maxCpuCores = null;
+        this.maxGpuFrames = null;
+        this.maxGpuVramMb = null;
+        this.maxMemoryMb = null;
+        this.multithreaded = null;
+        this.offsets = null;
+        this.projection = null;
+        this.projectionDepthFade = null;
+        this.projectionWarp = null;
+        this.sampling = sampling;
+        this.spriteScale = null;
+        this.timeStep = timeStep;
+    }
+
+    /**
+     * Creates options for `GenerateOptionsCreateOptions` with positional values.
+     */
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = null;
         this.cache = null;
@@ -284,7 +416,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = null;
@@ -316,7 +451,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -348,7 +486,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -380,7 +521,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -412,7 +556,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -444,7 +591,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -476,7 +626,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -508,7 +661,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -540,7 +696,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -572,7 +731,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -604,7 +766,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -636,7 +801,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -668,7 +836,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -700,7 +871,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -732,7 +906,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -764,7 +941,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -796,7 +976,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -828,7 +1011,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -860,7 +1046,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -892,7 +1081,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -924,7 +1116,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -956,7 +1151,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade, Boolean projectionWarp) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade, Boolean projectionWarp) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -988,7 +1186,10 @@ public final class GenerateOptionsCreateOptions {
     /**
      * Creates options for `GenerateOptionsCreateOptions` with positional values.
      */
-    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade, Boolean projectionWarp, Double spriteScale) {
+    public GenerateOptionsCreateOptions(CommandSampling sampling, Double timeStep, Boolean adobeDiskCache, List<String> adobeDiskCacheDirectories, String adobeDiskCacheDirectory, Double animationScale, ProcessingBackend backend, Boolean cache, List<String> cacheDirectories, List<Integer> cpuCores, Boolean diskCache, EasingBake easingBake, List<EasingIntensity> easingIntensities, GenerateFilter exclude, String gpuAdapter, Integer gpuIndex, Boolean hardwareAcceleration, GenerateFilter include, List<CommandLoop> loops, Integer maxCpuCores, Integer maxGpuFrames, Integer maxGpuVramMb, Integer maxMemoryMb, Boolean multithreaded, List<CommandOffset> offsets, AeProjectionMode projection, Boolean projectionDepthFade, Boolean projectionWarp, Double spriteScale) {
+        this.adobeDiskCache = adobeDiskCache;
+        this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+        this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
         this.animationScale = animationScale;
         this.backend = backend;
         this.cache = cache;
@@ -1030,6 +1231,9 @@ public final class GenerateOptionsCreateOptions {
      * Builder for {@link GenerateOptionsCreateOptions}.
      */
     public static final class Builder {
+        private Boolean adobeDiskCache;
+        private List<String> adobeDiskCacheDirectories;
+        private String adobeDiskCacheDirectory;
         private Double animationScale;
         private ProcessingBackend backend;
         private Boolean cache;
@@ -1056,6 +1260,30 @@ public final class GenerateOptionsCreateOptions {
         private CommandSampling sampling;
         private Double spriteScale;
         private Double timeStep;
+
+        /**
+         * Use Adobe After Effects disk-cache composition frames (default true).
+         */
+        public Builder adobeDiskCache(Boolean value) {
+            this.adobeDiskCache = value;
+            return this;
+        }
+
+        /**
+         * Additional Adobe After Effects disk-cache folders to search.
+         */
+        public Builder adobeDiskCacheDirectories(List<String> value) {
+            this.adobeDiskCacheDirectories = value;
+            return this;
+        }
+
+        /**
+         * Adobe After Effects disk-cache folder (created when missing).
+         */
+        public Builder adobeDiskCacheDirectory(String value) {
+            this.adobeDiskCacheDirectory = value;
+            return this;
+        }
 
         /**
          * Render resolution multiplier for generated animation frames.

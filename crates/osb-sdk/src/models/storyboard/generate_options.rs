@@ -14,6 +14,23 @@ use serde::{Deserialize, Serialize};
 /// GenerateOptions : Options for `Generator.generate` and `Generator.generateScene`.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct GenerateOptions {
+    /// Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
+    #[serde(rename = "adobeDiskCache", skip_serializing_if = "Option::is_none")]
+    pub adobe_disk_cache: Option<bool>,
+    /// Additional Adobe After Effects disk-cache folders to search.
+    #[serde(
+        rename = "adobeDiskCacheDirectories",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adobe_disk_cache_directories: Option<Vec<String>>,
+    /// Adobe After Effects disk-cache folder (created when missing).
+    #[serde(
+        rename = "adobeDiskCacheDirectory",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adobe_disk_cache_directory: Option<Option<String>>,
     /// Render resolution multiplier for generated animation frames.
     #[serde(
         rename = "animationScale",
@@ -169,6 +186,9 @@ impl GenerateOptions {
     /// Options for `Generator.generate` and `Generator.generateScene`.
     pub fn new() -> GenerateOptions {
         GenerateOptions {
+            adobe_disk_cache: None,
+            adobe_disk_cache_directories: None,
+            adobe_disk_cache_directory: None,
             animation_scale: None,
             backend: None,
             cache: None,

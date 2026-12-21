@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { AeAdobeCache } from './AeAdobeCache';
+import {
+    AeAdobeCacheFromJSON,
+    AeAdobeCacheFromJSONTyped,
+    AeAdobeCacheToJSON,
+    AeAdobeCacheToJSONTyped,
+} from './AeAdobeCache';
 import type { AeItem } from './AeItem';
 import {
     AeItemFromJSON,
@@ -34,6 +41,10 @@ import {
  * @interface AeProject
  */
 export interface AeProject {
+    /**
+     * Adobe disk-cache settings/data stored in the `.aep`/`.aepx` document, when present.
+     */
+    adobeCache?: AeAdobeCache | null;
     /**
      * Bits per channel (8, 16 or 32).
      */
@@ -76,6 +87,7 @@ export function AeProjectFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     }
     return {
         
+        'adobeCache': json['adobeCache'] === undefined ? undefined : json['adobeCache'] === null ? null : AeAdobeCacheFromJSON(json['adobeCache']),
         'bitDepth': json['bitDepth'] == null ? undefined : json['bitDepth'],
         'diagnostics': json['diagnostics'] == null ? undefined : ((json['diagnostics'] as Array<any>).map(AeDiagnosticFromJSON)),
         'expressionEngine': json['expressionEngine'] == null ? undefined : json['expressionEngine'],
@@ -100,6 +112,7 @@ export function AeProjectToJSONTyped(value?: AeProject | null, ignoreDiscriminat
 
     return {
         
+        'adobeCache': AeAdobeCacheToJSON(value['adobeCache']),
         'bitDepth': value['bitDepth'],
         'diagnostics': value['diagnostics'] == null ? undefined : ((value['diagnostics'] as Array<any>).map(AeDiagnosticToJSON)),
         'expressionEngine': value['expressionEngine'],

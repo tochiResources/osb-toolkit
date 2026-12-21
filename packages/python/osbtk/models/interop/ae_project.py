@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from osbtk.models.interop.ae_adobe_cache import AeAdobeCache
 from osbtk.models.interop.ae_diagnostic import AeDiagnostic
 from osbtk.models.interop.ae_item import AeItem
 from typing import Optional, Set
@@ -33,11 +34,12 @@ class AeProject(BaseModel):
     """
     An After Effects project in storyboard units.
     """ # noqa: E501
+    adobe_cache: Optional[AeAdobeCache] = Field(default=None, description="Adobe disk-cache settings/data stored in the `.aep`/`.aepx` document, when present.", alias="adobeCache")
     bit_depth: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Bits per channel (8, 16 or 32).", alias="bitDepth")
     diagnostics: Optional[List[AeDiagnostic]] = Field(default=None, description="Diagnostics from optional static enrichment or row normalization.")
     expression_engine: Optional[StrictStr] = Field(default=None, description="The expression engine (`javascript-1.0`/`extendscript`), when known.", alias="expressionEngine")
     items: List[AeItem] = Field(description="Every item, depth-first; folders, compositions and footage.")
-    __properties: ClassVar[List[str]] = ["bitDepth", "diagnostics", "expressionEngine", "items"]
+    __properties: ClassVar[List[str]] = ["adobeCache", "bitDepth", "diagnostics", "expressionEngine", "items"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -88,6 +90,9 @@ class AeProject(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of adobe_cache
+        if self.adobe_cache:
+            _dict['adobeCache'] = self.adobe_cache.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in diagnostics (list)
         _items = []
         if self.diagnostics:
@@ -100,6 +105,11 @@ class AeProject(BaseModel):
             for _item_items in self.items:
                 _items.append(_item_items.to_dict() if _item_items is not None else None)
             _dict['items'] = _items
+        # set to None if adobe_cache (nullable) is None
+        # and model_fields_set contains the field
+        if self.adobe_cache is None and "adobe_cache" in self.model_fields_set:
+            _dict['adobeCache'] = None
+
         return _dict
 
     @classmethod
@@ -112,6 +122,7 @@ class AeProject(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "adobeCache": AeAdobeCache.from_dict(obj["adobeCache"]) if obj.get("adobeCache") is not None else None,
             "bitDepth": obj.get("bitDepth"),
             "diagnostics": [AeDiagnostic.from_dict(_item) for _item in obj["diagnostics"]] if obj.get("diagnostics") is not None else None,
             "expressionEngine": obj.get("expressionEngine"),

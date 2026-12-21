@@ -59,6 +59,21 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeStoryboardOptions {
+  public static final String SERIALIZED_NAME_ADOBE_DISK_CACHE = "adobeDiskCache";
+  @SerializedName(SERIALIZED_NAME_ADOBE_DISK_CACHE)
+  @javax.annotation.Nullable
+  private Boolean adobeDiskCache = true;
+
+  public static final String SERIALIZED_NAME_ADOBE_DISK_CACHE_DIRECTORIES = "adobeDiskCacheDirectories";
+  @SerializedName(SERIALIZED_NAME_ADOBE_DISK_CACHE_DIRECTORIES)
+  @javax.annotation.Nullable
+  private List<String> adobeDiskCacheDirectories = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_ADOBE_DISK_CACHE_DIRECTORY = "adobeDiskCacheDirectory";
+  @SerializedName(SERIALIZED_NAME_ADOBE_DISK_CACHE_DIRECTORY)
+  @javax.annotation.Nullable
+  private String adobeDiskCacheDirectory;
+
   public static final String SERIALIZED_NAME_ANIMATION_FRAME_RATE = "animationFrameRate";
   @SerializedName(SERIALIZED_NAME_ANIMATION_FRAME_RATE)
   @javax.annotation.Nullable
@@ -256,6 +271,71 @@ public class AeStoryboardOptions {
 
   public AeStoryboardOptions() {
   }
+
+  public AeStoryboardOptions adobeDiskCache(@javax.annotation.Nullable Boolean adobeDiskCache) {
+    this.adobeDiskCache = adobeDiskCache;
+    return this;
+  }
+
+  /**
+   * Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
+   * @return adobeDiskCache
+   */
+  @javax.annotation.Nullable
+  public Boolean getAdobeDiskCache() {
+    return adobeDiskCache;
+  }
+
+  public void setAdobeDiskCache(@javax.annotation.Nullable Boolean adobeDiskCache) {
+    this.adobeDiskCache = adobeDiskCache;
+  }
+
+
+  public AeStoryboardOptions adobeDiskCacheDirectories(@javax.annotation.Nullable List<String> adobeDiskCacheDirectories) {
+    this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+    return this;
+  }
+
+  public AeStoryboardOptions addAdobeDiskCacheDirectoriesItem(String adobeDiskCacheDirectoriesItem) {
+    if (this.adobeDiskCacheDirectories == null) {
+      this.adobeDiskCacheDirectories = new ArrayList<>();
+    }
+    this.adobeDiskCacheDirectories.add(adobeDiskCacheDirectoriesItem);
+    return this;
+  }
+
+  /**
+   * Additional Adobe After Effects disk-cache folders to search for full-resolution &#x60;.aecache&#x60; composition frames (created when missing).
+   * @return adobeDiskCacheDirectories
+   */
+  @javax.annotation.Nullable
+  public List<String> getAdobeDiskCacheDirectories() {
+    return adobeDiskCacheDirectories;
+  }
+
+  public void setAdobeDiskCacheDirectories(@javax.annotation.Nullable List<String> adobeDiskCacheDirectories) {
+    this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+  }
+
+
+  public AeStoryboardOptions adobeDiskCacheDirectory(@javax.annotation.Nullable String adobeDiskCacheDirectory) {
+    this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
+    return this;
+  }
+
+  /**
+   * Adobe After Effects disk-cache folder (created when missing). When unset, the project&#39;s stored cache directory and/or the directory list below are used.
+   * @return adobeDiskCacheDirectory
+   */
+  @javax.annotation.Nullable
+  public String getAdobeDiskCacheDirectory() {
+    return adobeDiskCacheDirectory;
+  }
+
+  public void setAdobeDiskCacheDirectory(@javax.annotation.Nullable String adobeDiskCacheDirectory) {
+    this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
+  }
+
 
   public AeStoryboardOptions animationFrameRate(@javax.annotation.Nullable Double animationFrameRate) {
     this.animationFrameRate = animationFrameRate;
@@ -1032,7 +1112,10 @@ public class AeStoryboardOptions {
       return false;
     }
     AeStoryboardOptions aeStoryboardOptions = (AeStoryboardOptions) o;
-    return Objects.equals(this.animationFrameRate, aeStoryboardOptions.animationFrameRate) &&
+    return Objects.equals(this.adobeDiskCache, aeStoryboardOptions.adobeDiskCache) &&
+        Objects.equals(this.adobeDiskCacheDirectories, aeStoryboardOptions.adobeDiskCacheDirectories) &&
+        Objects.equals(this.adobeDiskCacheDirectory, aeStoryboardOptions.adobeDiskCacheDirectory) &&
+        Objects.equals(this.animationFrameRate, aeStoryboardOptions.animationFrameRate) &&
         Objects.equals(this.animationScale, aeStoryboardOptions.animationScale) &&
         Objects.equals(this.assetPrefix, aeStoryboardOptions.assetPrefix) &&
         Objects.equals(this.assetStripPrefix, aeStoryboardOptions.assetStripPrefix) &&
@@ -1079,7 +1162,7 @@ public class AeStoryboardOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, gpuAdapter, gpuIndex, hardwareAcceleration, includeInvisible, maxBakedFrames, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
+    return Objects.hash(adobeDiskCache, adobeDiskCacheDirectories, adobeDiskCacheDirectory, animationFrameRate, animationScale, assetPrefix, assetStripPrefix, autoBakeFrames, backend, bakeFilter, bakeTextures, cache, cacheDirectories, clipToLayer, composition, cpuCores, defaultLayer, diskCache, expandPrecompositions, expressionEnabled, expressionErrors, expressionMaxSteps, expressionSampleStepMs, gpuAdapter, gpuIndex, hardwareAcceleration, includeInvisible, maxBakedFrames, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, perGlyphText, projection, projectionDepthFade, projectionWarp, segmentBleedMs, segmentOverlapMs, spriteScale, textureDirectory, texturePrefix, textureSupersample);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1093,6 +1176,9 @@ public class AeStoryboardOptions {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeStoryboardOptions {\n");
+    sb.append("    adobeDiskCache: ").append(toIndentedString(adobeDiskCache)).append("\n");
+    sb.append("    adobeDiskCacheDirectories: ").append(toIndentedString(adobeDiskCacheDirectories)).append("\n");
+    sb.append("    adobeDiskCacheDirectory: ").append(toIndentedString(adobeDiskCacheDirectory)).append("\n");
     sb.append("    animationFrameRate: ").append(toIndentedString(animationFrameRate)).append("\n");
     sb.append("    animationScale: ").append(toIndentedString(animationScale)).append("\n");
     sb.append("    assetPrefix: ").append(toIndentedString(assetPrefix)).append("\n");
@@ -1150,7 +1236,7 @@ public class AeStoryboardOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
+    openapiFields = new HashSet<String>(Arrays.asList("adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationFrameRate", "animationScale", "assetPrefix", "assetStripPrefix", "autoBakeFrames", "backend", "bakeFilter", "bakeTextures", "cache", "cacheDirectories", "clipToLayer", "composition", "cpuCores", "defaultLayer", "diskCache", "expandPrecompositions", "expressionEnabled", "expressionErrors", "expressionMaxSteps", "expressionSampleStepMs", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "includeInvisible", "maxBakedFrames", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "perGlyphText", "projection", "projectionDepthFade", "projectionWarp", "segmentBleedMs", "segmentOverlapMs", "spriteScale", "textureDirectory", "texturePrefix", "textureSupersample"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1177,6 +1263,13 @@ public class AeStoryboardOptions {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("adobeDiskCacheDirectories") != null && !jsonObj.get("adobeDiskCacheDirectories").isJsonNull() && !jsonObj.get("adobeDiskCacheDirectories").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `adobeDiskCacheDirectories` to be an array in the JSON string but got `%s`", jsonObj.get("adobeDiskCacheDirectories").toString()));
+      }
+      if ((jsonObj.get("adobeDiskCacheDirectory") != null && !jsonObj.get("adobeDiskCacheDirectory").isJsonNull()) && !jsonObj.get("adobeDiskCacheDirectory").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `adobeDiskCacheDirectory` to be a primitive type in the JSON string but got `%s`", jsonObj.get("adobeDiskCacheDirectory").toString()));
+      }
       if ((jsonObj.get("assetPrefix") != null && !jsonObj.get("assetPrefix").isJsonNull()) && !jsonObj.get("assetPrefix").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `assetPrefix` to be a primitive type in the JSON string but got `%s`", jsonObj.get("assetPrefix").toString()));
       }

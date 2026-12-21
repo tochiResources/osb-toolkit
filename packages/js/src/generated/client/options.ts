@@ -3673,6 +3673,18 @@ export function isGenerateFilterCreateOptions(value: unknown): value is Generate
  */
 export interface GenerateOptionsCreateOptions {
     /**
+     * Use Adobe After Effects disk-cache composition frames (default true).
+     */
+    adobeDiskCache?: boolean;
+    /**
+     * Additional Adobe After Effects disk-cache folders to search.
+     */
+    adobeDiskCacheDirectories?: string[];
+    /**
+     * Adobe After Effects disk-cache folder (created when missing).
+     */
+    adobeDiskCacheDirectory?: string | null;
+    /**
      * Render resolution multiplier for generated animation frames.
      */
     animationScale?: number | null;
@@ -3784,7 +3796,7 @@ export interface GenerateOptionsCreateOptions {
 
 /** Type guard for {@link GenerateOptionsCreateOptions}. */
 export function isGenerateOptionsCreateOptions(value: unknown): value is GenerateOptionsCreateOptions {
-    return typeof value === 'object' && value !== null && ('animationScale' in value || 'backend' in value || 'cache' in value || 'cacheDirectories' in value || 'cpuCores' in value || 'diskCache' in value || 'easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'gpuAdapter' in value || 'gpuIndex' in value || 'hardwareAcceleration' in value || 'include' in value || 'loops' in value || 'maxCpuCores' in value || 'maxGpuFrames' in value || 'maxGpuVramMb' in value || 'maxMemoryMb' in value || 'multithreaded' in value || 'offsets' in value || 'projection' in value || 'projectionDepthFade' in value || 'projectionWarp' in value || 'sampling' in value || 'spriteScale' in value || 'timeStep' in value);
+    return typeof value === 'object' && value !== null && ('adobeDiskCache' in value || 'adobeDiskCacheDirectories' in value || 'adobeDiskCacheDirectory' in value || 'animationScale' in value || 'backend' in value || 'cache' in value || 'cacheDirectories' in value || 'cpuCores' in value || 'diskCache' in value || 'easingBake' in value || 'easingIntensities' in value || 'exclude' in value || 'gpuAdapter' in value || 'gpuIndex' in value || 'hardwareAcceleration' in value || 'include' in value || 'loops' in value || 'maxCpuCores' in value || 'maxGpuFrames' in value || 'maxGpuVramMb' in value || 'maxMemoryMb' in value || 'multithreaded' in value || 'offsets' in value || 'projection' in value || 'projectionDepthFade' in value || 'projectionWarp' in value || 'sampling' in value || 'spriteScale' in value || 'timeStep' in value);
 }
 
 /**

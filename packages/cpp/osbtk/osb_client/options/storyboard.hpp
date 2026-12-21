@@ -264,6 +264,12 @@ struct GenerateFilterCreateOptions {
 
 /// `Generator.createGenerateOptions`: build generate options.
 struct GenerateOptionsCreateOptions {
+    /// Use Adobe After Effects disk-cache composition frames (default true).
+    std::optional<bool> adobe_disk_cache;
+    /// Additional Adobe After Effects disk-cache folders to search.
+    std::optional<std::vector<std::string>> adobe_disk_cache_directories;
+    /// Adobe After Effects disk-cache folder (created when missing).
+    std::optional<std::string> adobe_disk_cache_directory;
     /// Render resolution multiplier for generated animation frames.
     std::optional<double> animation_scale;
     /// Processing backend preference (`auto`/`cpu`/`gpu`).

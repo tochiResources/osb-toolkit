@@ -23,8 +23,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.AeAdobeCache;
 import moe.tochi.osbtk.model.AeDiagnostic;
 import moe.tochi.osbtk.model.AeItem;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,6 +57,11 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AeProject {
+  public static final String SERIALIZED_NAME_ADOBE_CACHE = "adobeCache";
+  @SerializedName(SERIALIZED_NAME_ADOBE_CACHE)
+  @javax.annotation.Nullable
+  private AeAdobeCache adobeCache;
+
   public static final String SERIALIZED_NAME_BIT_DEPTH = "bitDepth";
   @SerializedName(SERIALIZED_NAME_BIT_DEPTH)
   @javax.annotation.Nullable
@@ -86,6 +93,25 @@ public class AeProject {
   public AeProject(List<AeItem> items) {
     this.items = java.util.Objects.requireNonNull(items, "items");
   }
+
+  public AeProject adobeCache(@javax.annotation.Nullable AeAdobeCache adobeCache) {
+    this.adobeCache = adobeCache;
+    return this;
+  }
+
+  /**
+   * Adobe disk-cache settings/data stored in the &#x60;.aep&#x60;/&#x60;.aepx&#x60; document, when present.
+   * @return adobeCache
+   */
+  @javax.annotation.Nullable
+  public AeAdobeCache getAdobeCache() {
+    return adobeCache;
+  }
+
+  public void setAdobeCache(@javax.annotation.Nullable AeAdobeCache adobeCache) {
+    this.adobeCache = adobeCache;
+  }
+
 
   public AeProject bitDepth(@javax.annotation.Nullable Integer bitDepth) {
     this.bitDepth = bitDepth;
@@ -190,21 +216,34 @@ public class AeProject {
       return false;
     }
     AeProject aeProject = (AeProject) o;
-    return Objects.equals(this.bitDepth, aeProject.bitDepth) &&
+    return Objects.equals(this.adobeCache, aeProject.adobeCache) &&
+        Objects.equals(this.bitDepth, aeProject.bitDepth) &&
         Objects.equals(this.diagnostics, aeProject.diagnostics) &&
         Objects.equals(this.expressionEngine, aeProject.expressionEngine) &&
         Objects.equals(this.items, aeProject.items);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(bitDepth, diagnostics, expressionEngine, items);
+    return Objects.hash(adobeCache, bitDepth, diagnostics, expressionEngine, items);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class AeProject {\n");
+    sb.append("    adobeCache: ").append(toIndentedString(adobeCache)).append("\n");
     sb.append("    bitDepth: ").append(toIndentedString(bitDepth)).append("\n");
     sb.append("    diagnostics: ").append(toIndentedString(diagnostics)).append("\n");
     sb.append("    expressionEngine: ").append(toIndentedString(expressionEngine)).append("\n");
@@ -227,7 +266,7 @@ public class AeProject {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("bitDepth", "diagnostics", "expressionEngine", "items"));
+    openapiFields = new HashSet<String>(Arrays.asList("adobeCache", "bitDepth", "diagnostics", "expressionEngine", "items"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("items"));
@@ -261,6 +300,10 @@ public class AeProject {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `adobeCache`
+      if (jsonObj.get("adobeCache") != null && !jsonObj.get("adobeCache").isJsonNull()) {
+        AeAdobeCache.validateJsonElement(jsonObj.get("adobeCache"));
+      }
       if (jsonObj.get("diagnostics") != null && !jsonObj.get("diagnostics").isJsonNull()) {
         JsonArray jsonArraydiagnostics = jsonObj.getAsJsonArray("diagnostics");
         if (jsonArraydiagnostics != null) {

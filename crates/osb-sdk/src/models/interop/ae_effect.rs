@@ -30,6 +30,14 @@ pub struct AeEffect {
         skip_serializing_if = "Option::is_none"
     )]
     pub category: Option<Option<String>>,
+    /// Decoded Cryptomatte layer and selection, when present.
+    #[serde(
+        rename = "cryptomatte",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cryptomatte: Option<Option<Box<models::AeCryptomatte>>>,
     /// Decoded Curves arbitrary data, when present.
     #[serde(
         rename = "curves",
@@ -74,6 +82,14 @@ pub struct AeEffect {
     /// Expressions on this effect's parameters.
     #[serde(rename = "expressions", skip_serializing_if = "Option::is_none")]
     pub expressions: Option<Vec<models::AeExpression>>,
+    /// Decoded EXtractoR channel names, when present.
+    #[serde(
+        rename = "extractor",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub extractor: Option<Option<Box<models::AeExtractor>>>,
     /// Decoded Hue/Saturation arbitrary data, when present.
     #[serde(
         rename = "hueSaturation",
@@ -90,6 +106,14 @@ pub struct AeEffect {
         skip_serializing_if = "Option::is_none"
     )]
     pub id: Option<Option<i32>>,
+    /// Decoded IDentifier channel type, when present.
+    #[serde(
+        rename = "identifierChannel",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub identifier_channel: Option<Option<String>>,
     /// Decoded Levels arbitrary data, when present.
     #[serde(
         rename = "levels",
@@ -133,6 +157,7 @@ impl AeEffect {
         AeEffect {
             arbitrary: None,
             category: None,
+            cryptomatte: None,
             curves: None,
             defaults: None,
             definition_source: None,
@@ -141,8 +166,10 @@ impl AeEffect {
             effect_type: None,
             enabled: None,
             expressions: None,
+            extractor: None,
             hue_saturation: None,
             id: None,
+            identifier_channel: None,
             levels: None,
             match_name: None,
             mesh_warp: None,

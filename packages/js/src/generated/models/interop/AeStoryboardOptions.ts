@@ -56,6 +56,23 @@ import {
  */
 export interface AeStoryboardOptions {
     /**
+     * Use Adobe After Effects disk-cache composition frames when the project
+     * stores disk-cache settings/data or Adobe cache directories are supplied
+     * (true by default; only full-resolution complete composition frames are used).
+     */
+    adobeDiskCache?: boolean;
+    /**
+     * Additional Adobe After Effects disk-cache folders to search for
+     * full-resolution `.aecache` composition frames (created when missing).
+     */
+    adobeDiskCacheDirectories?: Array<string>;
+    /**
+     * Adobe After Effects disk-cache folder (created when missing). When
+     * unset, the project's stored cache directory and/or the directory list
+     * below are used.
+     */
+    adobeDiskCacheDirectory?: string | null;
+    /**
      * Frame rate for automatically baked texture animations (default: the
      * composition frame rate, then 30 fps).
      */
@@ -252,6 +269,9 @@ export function AeStoryboardOptionsFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
+        'adobeDiskCache': json['adobeDiskCache'] == null ? undefined : json['adobeDiskCache'],
+        'adobeDiskCacheDirectories': json['adobeDiskCacheDirectories'] == null ? undefined : json['adobeDiskCacheDirectories'],
+        'adobeDiskCacheDirectory': json['adobeDiskCacheDirectory'] === undefined ? undefined : json['adobeDiskCacheDirectory'] === null ? null : json['adobeDiskCacheDirectory'],
         'animationFrameRate': json['animationFrameRate'] === undefined ? undefined : json['animationFrameRate'] === null ? null : json['animationFrameRate'],
         'animationScale': json['animationScale'] === undefined ? undefined : json['animationScale'] === null ? null : json['animationScale'],
         'assetPrefix': json['assetPrefix'] == null ? undefined : json['assetPrefix'],
@@ -311,6 +331,9 @@ export function AeStoryboardOptionsToJSONTyped(value?: AeStoryboardOptions | nul
 
     return {
         
+        'adobeDiskCache': value['adobeDiskCache'],
+        'adobeDiskCacheDirectories': value['adobeDiskCacheDirectories'],
+        'adobeDiskCacheDirectory': value['adobeDiskCacheDirectory'],
         'animationFrameRate': value['animationFrameRate'],
         'animationScale': value['animationScale'],
         'assetPrefix': value['assetPrefix'],

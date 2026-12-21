@@ -19,6 +19,12 @@ var _ MappedNullable = &AeStoryboardOptions{}
 
 // AeStoryboardOptions Options for [`from_ae_project`].
 type AeStoryboardOptions struct {
+	// Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
+	AdobeDiskCache *bool `json:"adobeDiskCache,omitempty"`
+	// Additional Adobe After Effects disk-cache folders to search for full-resolution `.aecache` composition frames (created when missing).
+	AdobeDiskCacheDirectories []string `json:"adobeDiskCacheDirectories,omitempty"`
+	// Adobe After Effects disk-cache folder (created when missing). When unset, the project's stored cache directory and/or the directory list below are used.
+	AdobeDiskCacheDirectory NullableString `json:"adobeDiskCacheDirectory,omitempty"`
 	// Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
 	AnimationFrameRate NullableFloat64 `json:"animationFrameRate,omitempty"`
 	// Render resolution multiplier for animation frame sequences (default: `spriteScale`, then 1.0). Scale commands are compensated as well.
@@ -105,6 +111,8 @@ type AeStoryboardOptions struct {
 // will change when the set of required properties is changed
 func NewAeStoryboardOptions() *AeStoryboardOptions {
 	this := AeStoryboardOptions{}
+	var adobeDiskCache bool = true
+	this.AdobeDiskCache = &adobeDiskCache
 	var assetPrefix string = ""
 	this.AssetPrefix = &assetPrefix
 	var assetStripPrefix string = ""
@@ -151,6 +159,8 @@ func NewAeStoryboardOptions() *AeStoryboardOptions {
 // but it doesn't guarantee that properties required by API are set
 func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	this := AeStoryboardOptions{}
+	var adobeDiskCache bool = true
+	this.AdobeDiskCache = &adobeDiskCache
 	var assetPrefix string = ""
 	this.AssetPrefix = &assetPrefix
 	var assetStripPrefix string = ""
@@ -190,6 +200,113 @@ func NewAeStoryboardOptionsWithDefaults() *AeStoryboardOptions {
 	var textureSupersample int32 = 1
 	this.TextureSupersample = &textureSupersample
 	return &this
+}
+
+// GetAdobeDiskCache returns the AdobeDiskCache field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetAdobeDiskCache() bool {
+	if o == nil || IsNil(o.AdobeDiskCache) {
+		var ret bool
+		return ret
+	}
+	return *o.AdobeDiskCache
+}
+
+// GetAdobeDiskCacheOk returns a tuple with the AdobeDiskCache field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetAdobeDiskCacheOk() (*bool, bool) {
+	if o == nil || IsNil(o.AdobeDiskCache) {
+		return nil, false
+	}
+	return o.AdobeDiskCache, true
+}
+
+// HasAdobeDiskCache returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasAdobeDiskCache() bool {
+	if o != nil && !IsNil(o.AdobeDiskCache) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdobeDiskCache gets a reference to the given bool and assigns it to the AdobeDiskCache field.
+func (o *AeStoryboardOptions) SetAdobeDiskCache(v bool) {
+	o.AdobeDiskCache = &v
+}
+
+// GetAdobeDiskCacheDirectories returns the AdobeDiskCacheDirectories field value if set, zero value otherwise.
+func (o *AeStoryboardOptions) GetAdobeDiskCacheDirectories() []string {
+	if o == nil || IsNil(o.AdobeDiskCacheDirectories) {
+		var ret []string
+		return ret
+	}
+	return o.AdobeDiskCacheDirectories
+}
+
+// GetAdobeDiskCacheDirectoriesOk returns a tuple with the AdobeDiskCacheDirectories field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AeStoryboardOptions) GetAdobeDiskCacheDirectoriesOk() ([]string, bool) {
+	if o == nil || IsNil(o.AdobeDiskCacheDirectories) {
+		return nil, false
+	}
+	return o.AdobeDiskCacheDirectories, true
+}
+
+// HasAdobeDiskCacheDirectories returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasAdobeDiskCacheDirectories() bool {
+	if o != nil && !IsNil(o.AdobeDiskCacheDirectories) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdobeDiskCacheDirectories gets a reference to the given []string and assigns it to the AdobeDiskCacheDirectories field.
+func (o *AeStoryboardOptions) SetAdobeDiskCacheDirectories(v []string) {
+	o.AdobeDiskCacheDirectories = v
+}
+
+// GetAdobeDiskCacheDirectory returns the AdobeDiskCacheDirectory field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeStoryboardOptions) GetAdobeDiskCacheDirectory() string {
+	if o == nil || IsNil(o.AdobeDiskCacheDirectory.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AdobeDiskCacheDirectory.Get()
+}
+
+// GetAdobeDiskCacheDirectoryOk returns a tuple with the AdobeDiskCacheDirectory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeStoryboardOptions) GetAdobeDiskCacheDirectoryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AdobeDiskCacheDirectory.Get(), o.AdobeDiskCacheDirectory.IsSet()
+}
+
+// HasAdobeDiskCacheDirectory returns a boolean if a field has been set.
+func (o *AeStoryboardOptions) HasAdobeDiskCacheDirectory() bool {
+	if o != nil && o.AdobeDiskCacheDirectory.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAdobeDiskCacheDirectory gets a reference to the given NullableString and assigns it to the AdobeDiskCacheDirectory field.
+func (o *AeStoryboardOptions) SetAdobeDiskCacheDirectory(v string) {
+	o.AdobeDiskCacheDirectory.Set(&v)
+}
+
+// SetAdobeDiskCacheDirectoryNil sets the value for AdobeDiskCacheDirectory to be an explicit nil
+func (o *AeStoryboardOptions) SetAdobeDiskCacheDirectoryNil() {
+	o.AdobeDiskCacheDirectory.Set(nil)
+}
+
+// UnsetAdobeDiskCacheDirectory ensures that no value is present for AdobeDiskCacheDirectory, not even an explicit nil
+func (o *AeStoryboardOptions) UnsetAdobeDiskCacheDirectory() {
+	o.AdobeDiskCacheDirectory.Unset()
 }
 
 // GetAnimationFrameRate returns the AnimationFrameRate field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1648,6 +1765,15 @@ func (o AeStoryboardOptions) MarshalJSON() ([]byte, error) {
 
 func (o AeStoryboardOptions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AdobeDiskCache) {
+		toSerialize["adobeDiskCache"] = o.AdobeDiskCache
+	}
+	if !IsNil(o.AdobeDiskCacheDirectories) {
+		toSerialize["adobeDiskCacheDirectories"] = o.AdobeDiskCacheDirectories
+	}
+	if o.AdobeDiskCacheDirectory.IsSet() {
+		toSerialize["adobeDiskCacheDirectory"] = o.AdobeDiskCacheDirectory.Get()
+	}
 	if o.AnimationFrameRate.IsSet() {
 		toSerialize["animationFrameRate"] = o.AnimationFrameRate.Get()
 	}

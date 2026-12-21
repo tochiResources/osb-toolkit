@@ -36,6 +36,9 @@ class GenerateOptions(BaseModel):
     """
     Options for `Generator.generate` and `Generator.generateScene`.
     """ # noqa: E501
+    adobe_disk_cache: Optional[StrictBool] = Field(default=True, description="Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).", alias="adobeDiskCache")
+    adobe_disk_cache_directories: Optional[List[StrictStr]] = Field(default=None, description="Additional Adobe After Effects disk-cache folders to search.", alias="adobeDiskCacheDirectories")
+    adobe_disk_cache_directory: Optional[StrictStr] = Field(default=None, description="Adobe After Effects disk-cache folder (created when missing).", alias="adobeDiskCacheDirectory")
     animation_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render resolution multiplier for generated animation frames.", alias="animationScale")
     backend: Optional[ProcessingBackend] = Field(default=None, description="Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).")
     cache: Optional[StrictBool] = Field(default=True, description="Cache generated results in the shared memory/disk cache (true by default; false disables cache reads and writes).")
@@ -62,7 +65,7 @@ class GenerateOptions(BaseModel):
     sampling: Optional[CommandSampling] = Field(default=None, description="The command sampling, layered over the generator's configured sampling.")
     sprite_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Render resolution multiplier for generated sprite textures.", alias="spriteScale")
     time_step: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sample step in milliseconds for baked objects (default `16`).", alias="timeStep")
-    __properties: ClassVar[List[str]] = ["animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"]
+    __properties: ClassVar[List[str]] = ["adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -133,6 +136,11 @@ class GenerateOptions(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of sampling
         if self.sampling:
             _dict['sampling'] = self.sampling.to_dict()
+        # set to None if adobe_disk_cache_directory (nullable) is None
+        # and model_fields_set contains the field
+        if self.adobe_disk_cache_directory is None and "adobe_disk_cache_directory" in self.model_fields_set:
+            _dict['adobeDiskCacheDirectory'] = None
+
         # set to None if animation_scale (nullable) is None
         # and model_fields_set contains the field
         if self.animation_scale is None and "animation_scale" in self.model_fields_set:
@@ -210,6 +218,9 @@ class GenerateOptions(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "adobeDiskCache": obj.get("adobeDiskCache") if obj.get("adobeDiskCache") is not None else True,
+            "adobeDiskCacheDirectories": obj.get("adobeDiskCacheDirectories"),
+            "adobeDiskCacheDirectory": obj.get("adobeDiskCacheDirectory"),
             "animationScale": obj.get("animationScale"),
             "backend": obj.get("backend"),
             "cache": obj.get("cache") if obj.get("cache") is not None else True,

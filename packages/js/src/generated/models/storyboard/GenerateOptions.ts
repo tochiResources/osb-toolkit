@@ -77,6 +77,20 @@ import {
  */
 export interface GenerateOptions {
     /**
+     * Use Adobe After Effects disk-cache composition frames when the project
+     * stores disk-cache settings/data or Adobe cache directories are supplied
+     * (true by default; only full-resolution complete composition frames are used).
+     */
+    adobeDiskCache?: boolean;
+    /**
+     * Additional Adobe After Effects disk-cache folders to search.
+     */
+    adobeDiskCacheDirectories?: Array<string>;
+    /**
+     * Adobe After Effects disk-cache folder (created when missing).
+     */
+    adobeDiskCacheDirectory?: string | null;
+    /**
      * Render resolution multiplier for generated animation frames.
      */
     animationScale?: number | null;
@@ -211,6 +225,9 @@ export function GenerateOptionsFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
+        'adobeDiskCache': json['adobeDiskCache'] == null ? undefined : json['adobeDiskCache'],
+        'adobeDiskCacheDirectories': json['adobeDiskCacheDirectories'] == null ? undefined : json['adobeDiskCacheDirectories'],
+        'adobeDiskCacheDirectory': json['adobeDiskCacheDirectory'] === undefined ? undefined : json['adobeDiskCacheDirectory'] === null ? null : json['adobeDiskCacheDirectory'],
         'animationScale': json['animationScale'] === undefined ? undefined : json['animationScale'] === null ? null : json['animationScale'],
         'backend': json['backend'] == null ? undefined : ProcessingBackendFromJSON(json['backend']),
         'cache': json['cache'] == null ? undefined : json['cache'],
@@ -257,6 +274,9 @@ export function GenerateOptionsToJSONTyped(value?: GenerateOptions | null, ignor
 
     return {
         
+        'adobeDiskCache': value['adobeDiskCache'],
+        'adobeDiskCacheDirectories': value['adobeDiskCacheDirectories'],
+        'adobeDiskCacheDirectory': value['adobeDiskCacheDirectory'],
         'animationScale': value['animationScale'],
         'backend': ProcessingBackendToJSON(value['backend']),
         'cache': value['cache'],

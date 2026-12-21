@@ -1684,6 +1684,12 @@ struct Mapset {
 
 /// Options for `Generator.generate` and `Generator.generateScene`.
 struct GenerateOptions {
+    /// Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
+    std::optional<bool> adobe_disk_cache;
+    /// Additional Adobe After Effects disk-cache folders to search.
+    std::optional<std::vector<std::string>> adobe_disk_cache_directories;
+    /// Adobe After Effects disk-cache folder (created when missing).
+    std::optional<std::string> adobe_disk_cache_directory;
     /// Render resolution multiplier for generated animation frames.
     std::optional<double> animation_scale;
     /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
@@ -2008,6 +2014,12 @@ struct AeBakeFilter {
 
 /// Options for [`from_ae_project`].
 struct AeStoryboardOptions {
+    /// Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
+    std::optional<bool> adobe_disk_cache;
+    /// Additional Adobe After Effects disk-cache folders to search for full-resolution `.aecache` composition frames (created when missing).
+    std::optional<std::vector<std::string>> adobe_disk_cache_directories;
+    /// Adobe After Effects disk-cache folder (created when missing). When unset, the project's stored cache directory and/or the directory list below are used.
+    std::optional<std::string> adobe_disk_cache_directory;
     /// Frame rate for automatically baked texture animations (default: the composition frame rate, then 30 fps).
     std::optional<double> animation_frame_rate;
     /// Render resolution multiplier for animation frame sequences (default: `spriteScale`, then 1.0). Scale commands are compensated as well.
@@ -2088,6 +2100,28 @@ struct AeStoryboardOptions {
     std::optional<int> texture_supersample;
 };
 
+/// One cached composition frame reference stored with a project.
+struct AeAdobeCacheFrame {
+    /// The composition name (or id as text).
+    std::optional<std::string> composition;
+    /// Cache file name or path (relative to the cache directory when not absolute).
+    std::optional<std::string> file;
+    /// Full-resolution height, when pinned.
+    std::optional<int> height;
+    /// Frame time in milliseconds.
+    std::optional<double> time;
+    /// Full-resolution width, when pinned.
+    std::optional<int> width;
+};
+
+/// Adobe After Effects disk-cache settings/data stored with a project.
+struct AeAdobeCache {
+    /// The cache directory, when the project records one.
+    std::optional<std::string> directory;
+    /// Explicit composition-frame cache entries (full-resolution complete frames).
+    std::optional<std::vector<AeAdobeCacheFrame>> frames;
+};
+
 /// One diagnostic from optional static enrichment or row normalization.
 struct AeDiagnostic {
     /// The After Effects layer id, when applicable.
@@ -2150,6 +2184,14 @@ struct AeChannel {
     std::string property = "";
 };
 
+/// A Cryptomatte effect's arbitrary data.
+struct AeCryptomatte {
+    /// The Cryptomatte layer name.
+    std::optional<std::string> layer;
+    /// The selection expression (names, wildcards or quoted comma lists).
+    std::optional<std::string> selection;
+};
+
 /// One point of a curves LUT.
 struct AeCurvePoint {
     /// The input value (0-255).
@@ -2182,6 +2224,18 @@ struct AeExpression {
     std::optional<std::string> property;
     /// The expression source.
     std::optional<std::string> source;
+};
+
+/// An EXtractoR effect's channel names (arbitrary data).
+struct AeExtractor {
+    /// The alpha output channel name.
+    std::optional<std::string> alpha;
+    /// The blue output channel name.
+    std::optional<std::string> blue;
+    /// The green output channel name.
+    std::optional<std::string> green;
+    /// The red output channel name (`R` or `(copy)`).
+    std::optional<std::string> red;
 };
 
 /// One Hue/Saturation color range.
@@ -2240,6 +2294,8 @@ struct AeEffect {
     std::optional<std::string> arbitrary;
     /// The effect category.
     std::optional<std::string> category;
+    /// Decoded Cryptomatte layer and selection, when present.
+    std::optional<AeCryptomatte> cryptomatte;
     /// Decoded Curves arbitrary data, when present.
     std::optional<AeCurves> curves;
     /// The parameter default values.
@@ -2256,10 +2312,14 @@ struct AeEffect {
     std::optional<bool> enabled;
     /// Expressions on this effect's parameters.
     std::optional<std::vector<AeExpression>> expressions;
+    /// Decoded EXtractoR channel names, when present.
+    std::optional<AeExtractor> extractor;
     /// Decoded Hue/Saturation arbitrary data, when present.
     std::optional<AeHueSaturation> hue_saturation;
     /// The effect row id from a live extraction.
     std::optional<int> id;
+    /// Decoded IDentifier channel type, when present.
+    std::optional<std::string> identifier_channel;
     /// Decoded Levels arbitrary data, when present.
     std::optional<AeLevels> levels;
     /// The After Effects match name (e.g. `ADBE Fill`).
@@ -2948,6 +3008,8 @@ struct AeItem {
 
 /// An After Effects project in storyboard units.
 struct AeProject {
+    /// Adobe disk-cache settings/data stored in the `.aep`/`.aepx` document, when present.
+    std::optional<AeAdobeCache> adobe_cache;
     /// Bits per channel (8, 16 or 32).
     std::optional<int> bit_depth;
     /// Diagnostics from optional static enrichment or row normalization.

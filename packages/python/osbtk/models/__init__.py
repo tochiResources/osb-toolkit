@@ -741,6 +741,8 @@ from osbtk.models.interop.adapter_capability import AdapterCapability
 from osbtk.models.interop.adapter_descriptor import AdapterDescriptor
 from osbtk.models.interop.adapter_direction import AdapterDirection
 from osbtk.models.interop.adapter_list import AdapterList
+from osbtk.models.interop.ae_adobe_cache import AeAdobeCache
+from osbtk.models.interop.ae_adobe_cache_frame import AeAdobeCacheFrame
 from osbtk.models.interop.ae_bake_filter import AeBakeFilter
 from osbtk.models.interop.ae_bake_report import AeBakeReport
 from osbtk.models.interop.ae_brew_composition import AeBrewComposition
@@ -749,6 +751,7 @@ from osbtk.models.interop.ae_camera import AeCamera
 from osbtk.models.interop.ae_camera_row import AeCameraRow
 from osbtk.models.interop.ae_channel import AeChannel
 from osbtk.models.interop.ae_composition_row import AeCompositionRow
+from osbtk.models.interop.ae_cryptomatte import AeCryptomatte
 from osbtk.models.interop.ae_curve_point import AeCurvePoint
 from osbtk.models.interop.ae_curves import AeCurves
 from osbtk.models.interop.ae_diagnostic import AeDiagnostic
@@ -760,6 +763,7 @@ from osbtk.models.interop.ae_effect_row import AeEffectRow
 from osbtk.models.interop.ae_expression import AeExpression
 from osbtk.models.interop.ae_expression_error_mode import AeExpressionErrorMode
 from osbtk.models.interop.ae_expression_row import AeExpressionRow
+from osbtk.models.interop.ae_extractor import AeExtractor
 from osbtk.models.interop.ae_hue_saturation import AeHueSaturation
 from osbtk.models.interop.ae_hue_saturation_range import AeHueSaturationRange
 from osbtk.models.interop.ae_item import AeItem

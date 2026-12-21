@@ -23,6 +23,8 @@ type AeEffect struct {
 	Arbitrary map[string]interface{} `json:"arbitrary,omitempty"`
 	// The effect category.
 	Category NullableString `json:"category,omitempty"`
+	// Decoded Cryptomatte layer and selection, when present.
+	Cryptomatte NullableAeCryptomatte `json:"cryptomatte,omitempty"`
 	// Decoded Curves arbitrary data, when present.
 	Curves NullableAeCurves `json:"curves,omitempty"`
 	// The parameter default values.
@@ -39,10 +41,14 @@ type AeEffect struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	// Expressions on this effect's parameters.
 	Expressions []AeExpression `json:"expressions,omitempty"`
+	// Decoded EXtractoR channel names, when present.
+	Extractor NullableAeExtractor `json:"extractor,omitempty"`
 	// Decoded Hue/Saturation arbitrary data, when present.
 	HueSaturation NullableAeHueSaturation `json:"hueSaturation,omitempty"`
 	// The effect row id from a live extraction.
 	Id NullableInt32 `json:"id,omitempty"`
+	// Decoded IDentifier channel type, when present.
+	IdentifierChannel NullableString `json:"identifierChannel,omitempty"`
 	// Decoded Levels arbitrary data, when present.
 	Levels NullableAeLevels `json:"levels,omitempty"`
 	// The After Effects match name (e.g. `ADBE Fill`).
@@ -162,6 +168,49 @@ func (o *AeEffect) SetCategoryNil() {
 // UnsetCategory ensures that no value is present for Category, not even an explicit nil
 func (o *AeEffect) UnsetCategory() {
 	o.Category.Unset()
+}
+
+// GetCryptomatte returns the Cryptomatte field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeEffect) GetCryptomatte() AeCryptomatte {
+	if o == nil || IsNil(o.Cryptomatte.Get()) {
+		var ret AeCryptomatte
+		return ret
+	}
+	return *o.Cryptomatte.Get()
+}
+
+// GetCryptomatteOk returns a tuple with the Cryptomatte field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeEffect) GetCryptomatteOk() (*AeCryptomatte, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Cryptomatte.Get(), o.Cryptomatte.IsSet()
+}
+
+// HasCryptomatte returns a boolean if a field has been set.
+func (o *AeEffect) HasCryptomatte() bool {
+	if o != nil && o.Cryptomatte.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCryptomatte gets a reference to the given NullableAeCryptomatte and assigns it to the Cryptomatte field.
+func (o *AeEffect) SetCryptomatte(v AeCryptomatte) {
+	o.Cryptomatte.Set(&v)
+}
+
+// SetCryptomatteNil sets the value for Cryptomatte to be an explicit nil
+func (o *AeEffect) SetCryptomatteNil() {
+	o.Cryptomatte.Set(nil)
+}
+
+// UnsetCryptomatte ensures that no value is present for Cryptomatte, not even an explicit nil
+func (o *AeEffect) UnsetCryptomatte() {
+	o.Cryptomatte.Unset()
 }
 
 // GetCurves returns the Curves field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -454,6 +503,49 @@ func (o *AeEffect) SetExpressions(v []AeExpression) {
 	o.Expressions = v
 }
 
+// GetExtractor returns the Extractor field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeEffect) GetExtractor() AeExtractor {
+	if o == nil || IsNil(o.Extractor.Get()) {
+		var ret AeExtractor
+		return ret
+	}
+	return *o.Extractor.Get()
+}
+
+// GetExtractorOk returns a tuple with the Extractor field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeEffect) GetExtractorOk() (*AeExtractor, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Extractor.Get(), o.Extractor.IsSet()
+}
+
+// HasExtractor returns a boolean if a field has been set.
+func (o *AeEffect) HasExtractor() bool {
+	if o != nil && o.Extractor.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetExtractor gets a reference to the given NullableAeExtractor and assigns it to the Extractor field.
+func (o *AeEffect) SetExtractor(v AeExtractor) {
+	o.Extractor.Set(&v)
+}
+
+// SetExtractorNil sets the value for Extractor to be an explicit nil
+func (o *AeEffect) SetExtractorNil() {
+	o.Extractor.Set(nil)
+}
+
+// UnsetExtractor ensures that no value is present for Extractor, not even an explicit nil
+func (o *AeEffect) UnsetExtractor() {
+	o.Extractor.Unset()
+}
+
 // GetHueSaturation returns the HueSaturation field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AeEffect) GetHueSaturation() AeHueSaturation {
 	if o == nil || IsNil(o.HueSaturation.Get()) {
@@ -538,6 +630,49 @@ func (o *AeEffect) SetIdNil() {
 // UnsetId ensures that no value is present for Id, not even an explicit nil
 func (o *AeEffect) UnsetId() {
 	o.Id.Unset()
+}
+
+// GetIdentifierChannel returns the IdentifierChannel field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AeEffect) GetIdentifierChannel() string {
+	if o == nil || IsNil(o.IdentifierChannel.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.IdentifierChannel.Get()
+}
+
+// GetIdentifierChannelOk returns a tuple with the IdentifierChannel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *AeEffect) GetIdentifierChannelOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IdentifierChannel.Get(), o.IdentifierChannel.IsSet()
+}
+
+// HasIdentifierChannel returns a boolean if a field has been set.
+func (o *AeEffect) HasIdentifierChannel() bool {
+	if o != nil && o.IdentifierChannel.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIdentifierChannel gets a reference to the given NullableString and assigns it to the IdentifierChannel field.
+func (o *AeEffect) SetIdentifierChannel(v string) {
+	o.IdentifierChannel.Set(&v)
+}
+
+// SetIdentifierChannelNil sets the value for IdentifierChannel to be an explicit nil
+func (o *AeEffect) SetIdentifierChannelNil() {
+	o.IdentifierChannel.Set(nil)
+}
+
+// UnsetIdentifierChannel ensures that no value is present for IdentifierChannel, not even an explicit nil
+func (o *AeEffect) UnsetIdentifierChannel() {
+	o.IdentifierChannel.Unset()
 }
 
 // GetLevels returns the Levels field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -740,6 +875,9 @@ func (o AeEffect) ToMap() (map[string]interface{}, error) {
 	if o.Category.IsSet() {
 		toSerialize["category"] = o.Category.Get()
 	}
+	if o.Cryptomatte.IsSet() {
+		toSerialize["cryptomatte"] = o.Cryptomatte.Get()
+	}
 	if o.Curves.IsSet() {
 		toSerialize["curves"] = o.Curves.Get()
 	}
@@ -764,11 +902,17 @@ func (o AeEffect) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Expressions) {
 		toSerialize["expressions"] = o.Expressions
 	}
+	if o.Extractor.IsSet() {
+		toSerialize["extractor"] = o.Extractor.Get()
+	}
 	if o.HueSaturation.IsSet() {
 		toSerialize["hueSaturation"] = o.HueSaturation.Get()
 	}
 	if o.Id.IsSet() {
 		toSerialize["id"] = o.Id.Get()
+	}
+	if o.IdentifierChannel.IsSet() {
+		toSerialize["identifierChannel"] = o.IdentifierChannel.Get()
 	}
 	if o.Levels.IsSet() {
 		toSerialize["levels"] = o.Levels.Get()

@@ -1718,6 +1718,12 @@ class GenerateOptionsCreateOptions:
     sampling: Optional[CommandSampling] = None
     # The sample step in milliseconds for baked objects.
     timeStep: Optional[float] = None
+    # Use Adobe After Effects disk-cache composition frames (default true).
+    adobeDiskCache: Optional[bool] = None
+    # Additional Adobe After Effects disk-cache folders to search.
+    adobeDiskCacheDirectories: Optional[List[str]] = None
+    # Adobe After Effects disk-cache folder (created when missing).
+    adobeDiskCacheDirectory: Optional[str] = None
     # Render resolution multiplier for generated animation frames.
     animationScale: Optional[float] = None
     # Processing backend preference (`auto`/`cpu`/`gpu`).

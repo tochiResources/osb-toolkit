@@ -62,6 +62,21 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class GenerateOptions {
+  public static final String SERIALIZED_NAME_ADOBE_DISK_CACHE = "adobeDiskCache";
+  @SerializedName(SERIALIZED_NAME_ADOBE_DISK_CACHE)
+  @javax.annotation.Nullable
+  private Boolean adobeDiskCache = true;
+
+  public static final String SERIALIZED_NAME_ADOBE_DISK_CACHE_DIRECTORIES = "adobeDiskCacheDirectories";
+  @SerializedName(SERIALIZED_NAME_ADOBE_DISK_CACHE_DIRECTORIES)
+  @javax.annotation.Nullable
+  private List<String> adobeDiskCacheDirectories = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_ADOBE_DISK_CACHE_DIRECTORY = "adobeDiskCacheDirectory";
+  @SerializedName(SERIALIZED_NAME_ADOBE_DISK_CACHE_DIRECTORY)
+  @javax.annotation.Nullable
+  private String adobeDiskCacheDirectory;
+
   public static final String SERIALIZED_NAME_ANIMATION_SCALE = "animationScale";
   @SerializedName(SERIALIZED_NAME_ANIMATION_SCALE)
   @javax.annotation.Nullable
@@ -194,6 +209,71 @@ public class GenerateOptions {
 
   public GenerateOptions() {
   }
+
+  public GenerateOptions adobeDiskCache(@javax.annotation.Nullable Boolean adobeDiskCache) {
+    this.adobeDiskCache = adobeDiskCache;
+    return this;
+  }
+
+  /**
+   * Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
+   * @return adobeDiskCache
+   */
+  @javax.annotation.Nullable
+  public Boolean getAdobeDiskCache() {
+    return adobeDiskCache;
+  }
+
+  public void setAdobeDiskCache(@javax.annotation.Nullable Boolean adobeDiskCache) {
+    this.adobeDiskCache = adobeDiskCache;
+  }
+
+
+  public GenerateOptions adobeDiskCacheDirectories(@javax.annotation.Nullable List<String> adobeDiskCacheDirectories) {
+    this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+    return this;
+  }
+
+  public GenerateOptions addAdobeDiskCacheDirectoriesItem(String adobeDiskCacheDirectoriesItem) {
+    if (this.adobeDiskCacheDirectories == null) {
+      this.adobeDiskCacheDirectories = new ArrayList<>();
+    }
+    this.adobeDiskCacheDirectories.add(adobeDiskCacheDirectoriesItem);
+    return this;
+  }
+
+  /**
+   * Additional Adobe After Effects disk-cache folders to search.
+   * @return adobeDiskCacheDirectories
+   */
+  @javax.annotation.Nullable
+  public List<String> getAdobeDiskCacheDirectories() {
+    return adobeDiskCacheDirectories;
+  }
+
+  public void setAdobeDiskCacheDirectories(@javax.annotation.Nullable List<String> adobeDiskCacheDirectories) {
+    this.adobeDiskCacheDirectories = adobeDiskCacheDirectories;
+  }
+
+
+  public GenerateOptions adobeDiskCacheDirectory(@javax.annotation.Nullable String adobeDiskCacheDirectory) {
+    this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
+    return this;
+  }
+
+  /**
+   * Adobe After Effects disk-cache folder (created when missing).
+   * @return adobeDiskCacheDirectory
+   */
+  @javax.annotation.Nullable
+  public String getAdobeDiskCacheDirectory() {
+    return adobeDiskCacheDirectory;
+  }
+
+  public void setAdobeDiskCacheDirectory(@javax.annotation.Nullable String adobeDiskCacheDirectory) {
+    this.adobeDiskCacheDirectory = adobeDiskCacheDirectory;
+  }
+
 
   public GenerateOptions animationScale(@javax.annotation.Nullable Double animationScale) {
     this.animationScale = animationScale;
@@ -744,7 +824,10 @@ public class GenerateOptions {
       return false;
     }
     GenerateOptions generateOptions = (GenerateOptions) o;
-    return Objects.equals(this.animationScale, generateOptions.animationScale) &&
+    return Objects.equals(this.adobeDiskCache, generateOptions.adobeDiskCache) &&
+        Objects.equals(this.adobeDiskCacheDirectories, generateOptions.adobeDiskCacheDirectories) &&
+        Objects.equals(this.adobeDiskCacheDirectory, generateOptions.adobeDiskCacheDirectory) &&
+        Objects.equals(this.animationScale, generateOptions.animationScale) &&
         Objects.equals(this.backend, generateOptions.backend) &&
         Objects.equals(this.cache, generateOptions.cache) &&
         Objects.equals(this.cacheDirectories, generateOptions.cacheDirectories) &&
@@ -778,7 +861,7 @@ public class GenerateOptions {
 
   @Override
   public int hashCode() {
-    return Objects.hash(animationScale, backend, cache, cacheDirectories, cpuCores, diskCache, easingBake, easingIntensities, exclude, gpuAdapter, gpuIndex, hardwareAcceleration, include, loops, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, multithreaded, offsets, projection, projectionDepthFade, projectionWarp, sampling, spriteScale, timeStep);
+    return Objects.hash(adobeDiskCache, adobeDiskCacheDirectories, adobeDiskCacheDirectory, animationScale, backend, cache, cacheDirectories, cpuCores, diskCache, easingBake, easingIntensities, exclude, gpuAdapter, gpuIndex, hardwareAcceleration, include, loops, maxCpuCores, maxGpuFrames, maxGpuVramMb, maxMemoryMb, multithreaded, offsets, projection, projectionDepthFade, projectionWarp, sampling, spriteScale, timeStep);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -792,6 +875,9 @@ public class GenerateOptions {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class GenerateOptions {\n");
+    sb.append("    adobeDiskCache: ").append(toIndentedString(adobeDiskCache)).append("\n");
+    sb.append("    adobeDiskCacheDirectories: ").append(toIndentedString(adobeDiskCacheDirectories)).append("\n");
+    sb.append("    adobeDiskCacheDirectory: ").append(toIndentedString(adobeDiskCacheDirectory)).append("\n");
     sb.append("    animationScale: ").append(toIndentedString(animationScale)).append("\n");
     sb.append("    backend: ").append(toIndentedString(backend)).append("\n");
     sb.append("    cache: ").append(toIndentedString(cache)).append("\n");
@@ -836,7 +922,7 @@ public class GenerateOptions {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"));
+    openapiFields = new HashSet<String>(Arrays.asList("adobeDiskCache", "adobeDiskCacheDirectories", "adobeDiskCacheDirectory", "animationScale", "backend", "cache", "cacheDirectories", "cpuCores", "diskCache", "easingBake", "easingIntensities", "exclude", "gpuAdapter", "gpuIndex", "hardwareAcceleration", "include", "loops", "maxCpuCores", "maxGpuFrames", "maxGpuVramMb", "maxMemoryMb", "multithreaded", "offsets", "projection", "projectionDepthFade", "projectionWarp", "sampling", "spriteScale", "timeStep"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -863,6 +949,13 @@ public class GenerateOptions {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // ensure the optional json data is an array if present
+      if (jsonObj.get("adobeDiskCacheDirectories") != null && !jsonObj.get("adobeDiskCacheDirectories").isJsonNull() && !jsonObj.get("adobeDiskCacheDirectories").isJsonArray()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `adobeDiskCacheDirectories` to be an array in the JSON string but got `%s`", jsonObj.get("adobeDiskCacheDirectories").toString()));
+      }
+      if ((jsonObj.get("adobeDiskCacheDirectory") != null && !jsonObj.get("adobeDiskCacheDirectory").isJsonNull()) && !jsonObj.get("adobeDiskCacheDirectory").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `adobeDiskCacheDirectory` to be a primitive type in the JSON string but got `%s`", jsonObj.get("adobeDiskCacheDirectory").toString()));
+      }
       // validate the optional field `backend`
       if (jsonObj.get("backend") != null && !jsonObj.get("backend").isJsonNull()) {
         ProcessingBackend.validateJsonElement(jsonObj.get("backend"));

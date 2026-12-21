@@ -697,6 +697,9 @@ inline std::string json(const AeStoryboardOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.adobe_disk_cache) add("adobeDiskCache", (*value.adobe_disk_cache ? "true" : "false"));
+    if (value.adobe_disk_cache_directories) add("adobeDiskCacheDirectories", json(*value.adobe_disk_cache_directories));
+    if (value.adobe_disk_cache_directory) add("adobeDiskCacheDirectory", sdk::detail::quote(*value.adobe_disk_cache_directory));
     if (value.animation_frame_rate) add("animationFrameRate", sdk::detail::number(*value.animation_frame_rate));
     if (value.animation_scale) add("animationScale", sdk::detail::number(*value.animation_scale));
     if (value.asset_prefix) add("assetPrefix", sdk::detail::quote(*value.asset_prefix));
@@ -736,6 +739,37 @@ inline std::string json(const AeStoryboardOptions& value) {
     if (value.texture_directory) add("textureDirectory", sdk::detail::quote(*value.texture_directory));
     if (value.texture_prefix) add("texturePrefix", sdk::detail::quote(*value.texture_prefix));
     if (value.texture_supersample) add("textureSupersample", std::to_string(*value.texture_supersample));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AeAdobeCacheFrame& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.composition) add("composition", sdk::detail::quote(*value.composition));
+    if (value.file) add("file", sdk::detail::quote(*value.file));
+    if (value.height) add("height", std::to_string(*value.height));
+    if (value.time) add("time", sdk::detail::number(*value.time));
+    if (value.width) add("width", std::to_string(*value.width));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AeAdobeCache& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.directory) add("directory", sdk::detail::quote(*value.directory));
+    if (value.frames) add("frames", json(*value.frames));
     body += "}";
     return body;
 }
@@ -811,6 +845,20 @@ inline std::string json(const AeChannel& value) {
     return body;
 }
 
+inline std::string json(const AeCryptomatte& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.layer) add("layer", sdk::detail::quote(*value.layer));
+    if (value.selection) add("selection", sdk::detail::quote(*value.selection));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const AeCurvePoint& value) {
     std::string body = "{";
     bool first = true;
@@ -854,6 +902,22 @@ inline std::string json(const AeExpression& value) {
     if (value.match_name) add("matchName", sdk::detail::quote(*value.match_name));
     if (value.property) add("property", sdk::detail::quote(*value.property));
     if (value.source) add("source", sdk::detail::quote(*value.source));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AeExtractor& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.alpha) add("alpha", sdk::detail::quote(*value.alpha));
+    if (value.blue) add("blue", sdk::detail::quote(*value.blue));
+    if (value.green) add("green", sdk::detail::quote(*value.green));
+    if (value.red) add("red", sdk::detail::quote(*value.red));
     body += "}";
     return body;
 }
@@ -943,6 +1007,7 @@ inline std::string json(const AeEffect& value) {
     };
     if (value.arbitrary) add("arbitrary", *value.arbitrary);
     if (value.category) add("category", sdk::detail::quote(*value.category));
+    if (value.cryptomatte) add("cryptomatte", json(*value.cryptomatte));
     if (value.curves) add("curves", json(*value.curves));
     if (value.defaults) add("defaults", *value.defaults);
     if (value.definition_source) add("definitionSource", sdk::detail::quote(*value.definition_source));
@@ -951,8 +1016,10 @@ inline std::string json(const AeEffect& value) {
     if (value.effect_type) add("effectType", sdk::detail::quote(*value.effect_type));
     if (value.enabled) add("enabled", (*value.enabled ? "true" : "false"));
     if (value.expressions) add("expressions", json(*value.expressions));
+    if (value.extractor) add("extractor", json(*value.extractor));
     if (value.hue_saturation) add("hueSaturation", json(*value.hue_saturation));
     if (value.id) add("id", std::to_string(*value.id));
+    if (value.identifier_channel) add("identifierChannel", sdk::detail::quote(*value.identifier_channel));
     if (value.levels) add("levels", json(*value.levels));
     if (value.match_name) add("matchName", sdk::detail::quote(*value.match_name));
     if (value.mesh_warp) add("meshWarp", json(*value.mesh_warp));
@@ -1507,6 +1574,7 @@ inline std::string json(const AeProject& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.adobe_cache) add("adobeCache", json(*value.adobe_cache));
     if (value.bit_depth) add("bitDepth", std::to_string(*value.bit_depth));
     if (value.diagnostics) add("diagnostics", json(*value.diagnostics));
     if (value.expression_engine) add("expressionEngine", sdk::detail::quote(*value.expression_engine));

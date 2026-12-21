@@ -19,6 +19,12 @@ var _ MappedNullable = &GenerateOptions{}
 
 // GenerateOptions Options for `Generator.generate` and `Generator.generateScene`.
 type GenerateOptions struct {
+	// Use Adobe After Effects disk-cache composition frames when the project stores disk-cache settings/data or Adobe cache directories are supplied (true by default; only full-resolution complete composition frames are used).
+	AdobeDiskCache *bool `json:"adobeDiskCache,omitempty"`
+	// Additional Adobe After Effects disk-cache folders to search.
+	AdobeDiskCacheDirectories []string `json:"adobeDiskCacheDirectories,omitempty"`
+	// Adobe After Effects disk-cache folder (created when missing).
+	AdobeDiskCacheDirectory NullableString `json:"adobeDiskCacheDirectory,omitempty"`
 	// Render resolution multiplier for generated animation frames.
 	AnimationScale NullableFloat64 `json:"animationScale,omitempty"`
 	// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
@@ -79,6 +85,8 @@ type GenerateOptions struct {
 // will change when the set of required properties is changed
 func NewGenerateOptions() *GenerateOptions {
 	this := GenerateOptions{}
+	var adobeDiskCache bool = true
+	this.AdobeDiskCache = &adobeDiskCache
 	var cache bool = true
 	this.Cache = &cache
 	var hardwareAcceleration bool = true
@@ -97,6 +105,8 @@ func NewGenerateOptions() *GenerateOptions {
 // but it doesn't guarantee that properties required by API are set
 func NewGenerateOptionsWithDefaults() *GenerateOptions {
 	this := GenerateOptions{}
+	var adobeDiskCache bool = true
+	this.AdobeDiskCache = &adobeDiskCache
 	var cache bool = true
 	this.Cache = &cache
 	var hardwareAcceleration bool = true
@@ -108,6 +118,113 @@ func NewGenerateOptionsWithDefaults() *GenerateOptions {
 	var projectionWarp bool = true
 	this.ProjectionWarp = &projectionWarp
 	return &this
+}
+
+// GetAdobeDiskCache returns the AdobeDiskCache field value if set, zero value otherwise.
+func (o *GenerateOptions) GetAdobeDiskCache() bool {
+	if o == nil || IsNil(o.AdobeDiskCache) {
+		var ret bool
+		return ret
+	}
+	return *o.AdobeDiskCache
+}
+
+// GetAdobeDiskCacheOk returns a tuple with the AdobeDiskCache field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateOptions) GetAdobeDiskCacheOk() (*bool, bool) {
+	if o == nil || IsNil(o.AdobeDiskCache) {
+		return nil, false
+	}
+	return o.AdobeDiskCache, true
+}
+
+// HasAdobeDiskCache returns a boolean if a field has been set.
+func (o *GenerateOptions) HasAdobeDiskCache() bool {
+	if o != nil && !IsNil(o.AdobeDiskCache) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdobeDiskCache gets a reference to the given bool and assigns it to the AdobeDiskCache field.
+func (o *GenerateOptions) SetAdobeDiskCache(v bool) {
+	o.AdobeDiskCache = &v
+}
+
+// GetAdobeDiskCacheDirectories returns the AdobeDiskCacheDirectories field value if set, zero value otherwise.
+func (o *GenerateOptions) GetAdobeDiskCacheDirectories() []string {
+	if o == nil || IsNil(o.AdobeDiskCacheDirectories) {
+		var ret []string
+		return ret
+	}
+	return o.AdobeDiskCacheDirectories
+}
+
+// GetAdobeDiskCacheDirectoriesOk returns a tuple with the AdobeDiskCacheDirectories field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GenerateOptions) GetAdobeDiskCacheDirectoriesOk() ([]string, bool) {
+	if o == nil || IsNil(o.AdobeDiskCacheDirectories) {
+		return nil, false
+	}
+	return o.AdobeDiskCacheDirectories, true
+}
+
+// HasAdobeDiskCacheDirectories returns a boolean if a field has been set.
+func (o *GenerateOptions) HasAdobeDiskCacheDirectories() bool {
+	if o != nil && !IsNil(o.AdobeDiskCacheDirectories) {
+		return true
+	}
+
+	return false
+}
+
+// SetAdobeDiskCacheDirectories gets a reference to the given []string and assigns it to the AdobeDiskCacheDirectories field.
+func (o *GenerateOptions) SetAdobeDiskCacheDirectories(v []string) {
+	o.AdobeDiskCacheDirectories = v
+}
+
+// GetAdobeDiskCacheDirectory returns the AdobeDiskCacheDirectory field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GenerateOptions) GetAdobeDiskCacheDirectory() string {
+	if o == nil || IsNil(o.AdobeDiskCacheDirectory.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.AdobeDiskCacheDirectory.Get()
+}
+
+// GetAdobeDiskCacheDirectoryOk returns a tuple with the AdobeDiskCacheDirectory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GenerateOptions) GetAdobeDiskCacheDirectoryOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.AdobeDiskCacheDirectory.Get(), o.AdobeDiskCacheDirectory.IsSet()
+}
+
+// HasAdobeDiskCacheDirectory returns a boolean if a field has been set.
+func (o *GenerateOptions) HasAdobeDiskCacheDirectory() bool {
+	if o != nil && o.AdobeDiskCacheDirectory.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetAdobeDiskCacheDirectory gets a reference to the given NullableString and assigns it to the AdobeDiskCacheDirectory field.
+func (o *GenerateOptions) SetAdobeDiskCacheDirectory(v string) {
+	o.AdobeDiskCacheDirectory.Set(&v)
+}
+
+// SetAdobeDiskCacheDirectoryNil sets the value for AdobeDiskCacheDirectory to be an explicit nil
+func (o *GenerateOptions) SetAdobeDiskCacheDirectoryNil() {
+	o.AdobeDiskCacheDirectory.Set(nil)
+}
+
+// UnsetAdobeDiskCacheDirectory ensures that no value is present for AdobeDiskCacheDirectory, not even an explicit nil
+func (o *GenerateOptions) UnsetAdobeDiskCacheDirectory() {
+	o.AdobeDiskCacheDirectory.Unset()
 }
 
 // GetAnimationScale returns the AnimationScale field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1095,6 +1212,15 @@ func (o GenerateOptions) MarshalJSON() ([]byte, error) {
 
 func (o GenerateOptions) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.AdobeDiskCache) {
+		toSerialize["adobeDiskCache"] = o.AdobeDiskCache
+	}
+	if !IsNil(o.AdobeDiskCacheDirectories) {
+		toSerialize["adobeDiskCacheDirectories"] = o.AdobeDiskCacheDirectories
+	}
+	if o.AdobeDiskCacheDirectory.IsSet() {
+		toSerialize["adobeDiskCacheDirectory"] = o.AdobeDiskCacheDirectory.Get()
+	}
 	if o.AnimationScale.IsSet() {
 		toSerialize["animationScale"] = o.AnimationScale.Get()
 	}

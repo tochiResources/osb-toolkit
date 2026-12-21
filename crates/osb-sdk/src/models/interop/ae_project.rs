@@ -14,6 +14,14 @@ use serde::{Deserialize, Serialize};
 /// AeProject : An After Effects project in storyboard units.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct AeProject {
+    /// Adobe disk-cache settings/data stored in the `.aep`/`.aepx` document, when present.
+    #[serde(
+        rename = "adobeCache",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub adobe_cache: Option<Option<Box<models::AeAdobeCache>>>,
     /// Bits per channel (8, 16 or 32).
     #[serde(rename = "bitDepth", skip_serializing_if = "Option::is_none")]
     pub bit_depth: Option<i32>,
@@ -32,6 +40,7 @@ impl AeProject {
     /// An After Effects project in storyboard units.
     pub fn new(items: Vec<models::AeItem>) -> AeProject {
         AeProject {
+            adobe_cache: None,
             bit_depth: None,
             diagnostics: None,
             expression_engine: None,

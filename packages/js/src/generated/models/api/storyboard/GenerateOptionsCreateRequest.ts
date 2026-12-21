@@ -77,6 +77,18 @@ import {
  */
 export interface GenerateOptionsCreateRequest {
     /**
+     * Use Adobe After Effects disk-cache composition frames (default true).
+     */
+    adobeDiskCache?: boolean;
+    /**
+     * Additional Adobe After Effects disk-cache folders to search.
+     */
+    adobeDiskCacheDirectories?: Array<string>;
+    /**
+     * Adobe After Effects disk-cache folder (created when missing).
+     */
+    adobeDiskCacheDirectory?: string | null;
+    /**
      * Render resolution multiplier for generated animation frames.
      */
     animationScale?: number | null;
@@ -211,6 +223,9 @@ export function GenerateOptionsCreateRequestFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
+        'adobeDiskCache': json['adobeDiskCache'] == null ? undefined : json['adobeDiskCache'],
+        'adobeDiskCacheDirectories': json['adobeDiskCacheDirectories'] == null ? undefined : json['adobeDiskCacheDirectories'],
+        'adobeDiskCacheDirectory': json['adobeDiskCacheDirectory'] === undefined ? undefined : json['adobeDiskCacheDirectory'] === null ? null : json['adobeDiskCacheDirectory'],
         'animationScale': json['animationScale'] === undefined ? undefined : json['animationScale'] === null ? null : json['animationScale'],
         'backend': json['backend'] == null ? undefined : ProcessingBackendFromJSON(json['backend']),
         'cache': json['cache'] == null ? undefined : json['cache'],
@@ -257,6 +272,9 @@ export function GenerateOptionsCreateRequestToJSONTyped(value?: GenerateOptionsC
 
     return {
         
+        'adobeDiskCache': value['adobeDiskCache'],
+        'adobeDiskCacheDirectories': value['adobeDiskCacheDirectories'],
+        'adobeDiskCacheDirectory': value['adobeDiskCacheDirectory'],
         'animationScale': value['animationScale'],
         'backend': ProcessingBackendToJSON(value['backend']),
         'cache': value['cache'],

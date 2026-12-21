@@ -42,11 +42,12 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="AeProject" /> class.
         /// </summary>
+        /// <param name="adobeCache">Adobe disk-cache settings/data stored in the &#x60;.aep&#x60;/&#x60;.aepx&#x60; document, when present..</param>
         /// <param name="bitDepth">Bits per channel (8, 16 or 32)..</param>
         /// <param name="diagnostics">Diagnostics from optional static enrichment or row normalization..</param>
         /// <param name="expressionEngine">The expression engine (&#x60;javascript-1.0&#x60;/&#x60;extendscript&#x60;), when known..</param>
         /// <param name="items">Every item, depth-first; folders, compositions and footage. (required).</param>
-        public AeProject(int bitDepth = default, List<AeDiagnostic> diagnostics = default, string expressionEngine = default, List<AeItem> items = default)
+        public AeProject(AeAdobeCache adobeCache = default, int bitDepth = default, List<AeDiagnostic> diagnostics = default, string expressionEngine = default, List<AeItem> items = default)
         {
             // to ensure "items" is required (not null)
             if (items == null)
@@ -54,6 +55,7 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("items is a required property for AeProject and cannot be null");
             }
             this.Items = items;
+            this.AdobeCache = adobeCache;
             this.BitDepth = bitDepth;
             this.Diagnostics = diagnostics;
             this.ExpressionEngine = expressionEngine;
@@ -67,6 +69,13 @@ namespace tochiRes.osbTK.Model
         {
             this.Items = Items;
         }
+
+        /// <summary>
+        /// Adobe disk-cache settings/data stored in the &#x60;.aep&#x60;/&#x60;.aepx&#x60; document, when present.
+        /// </summary>
+        /// <value>Adobe disk-cache settings/data stored in the &#x60;.aep&#x60;/&#x60;.aepx&#x60; document, when present.</value>
+        [DataMember(Name = "adobeCache", EmitDefaultValue = true)]
+        public AeAdobeCache AdobeCache { get; set; }
 
         /// <summary>
         /// Bits per channel (8, 16 or 32).
@@ -104,6 +113,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class AeProject {\n");
+            sb.Append("  AdobeCache: ").Append(AdobeCache).Append("\n");
             sb.Append("  BitDepth: ").Append(BitDepth).Append("\n");
             sb.Append("  Diagnostics: ").Append(Diagnostics).Append("\n");
             sb.Append("  ExpressionEngine: ").Append(ExpressionEngine).Append("\n");

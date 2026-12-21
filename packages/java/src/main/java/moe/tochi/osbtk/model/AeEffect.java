@@ -23,8 +23,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.AeCryptomatte;
 import moe.tochi.osbtk.model.AeCurves;
 import moe.tochi.osbtk.model.AeExpression;
+import moe.tochi.osbtk.model.AeExtractor;
 import moe.tochi.osbtk.model.AeHueSaturation;
 import moe.tochi.osbtk.model.AeLevels;
 import moe.tochi.osbtk.model.AeMeshWarp;
@@ -69,6 +71,11 @@ public class AeEffect {
   @javax.annotation.Nullable
   private String category;
 
+  public static final String SERIALIZED_NAME_CRYPTOMATTE = "cryptomatte";
+  @SerializedName(SERIALIZED_NAME_CRYPTOMATTE)
+  @javax.annotation.Nullable
+  private AeCryptomatte cryptomatte;
+
   public static final String SERIALIZED_NAME_CURVES = "curves";
   @SerializedName(SERIALIZED_NAME_CURVES)
   @javax.annotation.Nullable
@@ -109,6 +116,11 @@ public class AeEffect {
   @javax.annotation.Nullable
   private List<AeExpression> expressions = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_EXTRACTOR = "extractor";
+  @SerializedName(SERIALIZED_NAME_EXTRACTOR)
+  @javax.annotation.Nullable
+  private AeExtractor extractor;
+
   public static final String SERIALIZED_NAME_HUE_SATURATION = "hueSaturation";
   @SerializedName(SERIALIZED_NAME_HUE_SATURATION)
   @javax.annotation.Nullable
@@ -118,6 +130,11 @@ public class AeEffect {
   @SerializedName(SERIALIZED_NAME_ID)
   @javax.annotation.Nullable
   private Integer id;
+
+  public static final String SERIALIZED_NAME_IDENTIFIER_CHANNEL = "identifierChannel";
+  @SerializedName(SERIALIZED_NAME_IDENTIFIER_CHANNEL)
+  @javax.annotation.Nullable
+  private String identifierChannel;
 
   public static final String SERIALIZED_NAME_LEVELS = "levels";
   @SerializedName(SERIALIZED_NAME_LEVELS)
@@ -182,6 +199,25 @@ public class AeEffect {
 
   public void setCategory(@javax.annotation.Nullable String category) {
     this.category = category;
+  }
+
+
+  public AeEffect cryptomatte(@javax.annotation.Nullable AeCryptomatte cryptomatte) {
+    this.cryptomatte = cryptomatte;
+    return this;
+  }
+
+  /**
+   * Decoded Cryptomatte layer and selection, when present.
+   * @return cryptomatte
+   */
+  @javax.annotation.Nullable
+  public AeCryptomatte getCryptomatte() {
+    return cryptomatte;
+  }
+
+  public void setCryptomatte(@javax.annotation.Nullable AeCryptomatte cryptomatte) {
+    this.cryptomatte = cryptomatte;
   }
 
 
@@ -346,6 +382,25 @@ public class AeEffect {
   }
 
 
+  public AeEffect extractor(@javax.annotation.Nullable AeExtractor extractor) {
+    this.extractor = extractor;
+    return this;
+  }
+
+  /**
+   * Decoded EXtractoR channel names, when present.
+   * @return extractor
+   */
+  @javax.annotation.Nullable
+  public AeExtractor getExtractor() {
+    return extractor;
+  }
+
+  public void setExtractor(@javax.annotation.Nullable AeExtractor extractor) {
+    this.extractor = extractor;
+  }
+
+
   public AeEffect hueSaturation(@javax.annotation.Nullable AeHueSaturation hueSaturation) {
     this.hueSaturation = hueSaturation;
     return this;
@@ -382,6 +437,25 @@ public class AeEffect {
 
   public void setId(@javax.annotation.Nullable Integer id) {
     this.id = id;
+  }
+
+
+  public AeEffect identifierChannel(@javax.annotation.Nullable String identifierChannel) {
+    this.identifierChannel = identifierChannel;
+    return this;
+  }
+
+  /**
+   * Decoded IDentifier channel type, when present.
+   * @return identifierChannel
+   */
+  @javax.annotation.Nullable
+  public String getIdentifierChannel() {
+    return identifierChannel;
+  }
+
+  public void setIdentifierChannel(@javax.annotation.Nullable String identifierChannel) {
+    this.identifierChannel = identifierChannel;
   }
 
 
@@ -492,6 +566,7 @@ public class AeEffect {
     AeEffect aeEffect = (AeEffect) o;
     return Objects.equals(this.arbitrary, aeEffect.arbitrary) &&
         Objects.equals(this.category, aeEffect.category) &&
+        Objects.equals(this.cryptomatte, aeEffect.cryptomatte) &&
         Objects.equals(this.curves, aeEffect.curves) &&
         Objects.equals(this.defaults, aeEffect.defaults) &&
         Objects.equals(this.definitionSource, aeEffect.definitionSource) &&
@@ -500,8 +575,10 @@ public class AeEffect {
         Objects.equals(this.effectType, aeEffect.effectType) &&
         Objects.equals(this.enabled, aeEffect.enabled) &&
         Objects.equals(this.expressions, aeEffect.expressions) &&
+        Objects.equals(this.extractor, aeEffect.extractor) &&
         Objects.equals(this.hueSaturation, aeEffect.hueSaturation) &&
         Objects.equals(this.id, aeEffect.id) &&
+        Objects.equals(this.identifierChannel, aeEffect.identifierChannel) &&
         Objects.equals(this.levels, aeEffect.levels) &&
         Objects.equals(this.matchName, aeEffect.matchName) &&
         Objects.equals(this.meshWarp, aeEffect.meshWarp) &&
@@ -515,7 +592,7 @@ public class AeEffect {
 
   @Override
   public int hashCode() {
-    return Objects.hash(arbitrary, category, curves, defaults, definitionSource, displayName, effectIndex, effectType, enabled, expressions, hueSaturation, id, levels, matchName, meshWarp, paramDefinitions, params);
+    return Objects.hash(arbitrary, category, cryptomatte, curves, defaults, definitionSource, displayName, effectIndex, effectType, enabled, expressions, extractor, hueSaturation, id, identifierChannel, levels, matchName, meshWarp, paramDefinitions, params);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -531,6 +608,7 @@ public class AeEffect {
     sb.append("class AeEffect {\n");
     sb.append("    arbitrary: ").append(toIndentedString(arbitrary)).append("\n");
     sb.append("    category: ").append(toIndentedString(category)).append("\n");
+    sb.append("    cryptomatte: ").append(toIndentedString(cryptomatte)).append("\n");
     sb.append("    curves: ").append(toIndentedString(curves)).append("\n");
     sb.append("    defaults: ").append(toIndentedString(defaults)).append("\n");
     sb.append("    definitionSource: ").append(toIndentedString(definitionSource)).append("\n");
@@ -539,8 +617,10 @@ public class AeEffect {
     sb.append("    effectType: ").append(toIndentedString(effectType)).append("\n");
     sb.append("    enabled: ").append(toIndentedString(enabled)).append("\n");
     sb.append("    expressions: ").append(toIndentedString(expressions)).append("\n");
+    sb.append("    extractor: ").append(toIndentedString(extractor)).append("\n");
     sb.append("    hueSaturation: ").append(toIndentedString(hueSaturation)).append("\n");
     sb.append("    id: ").append(toIndentedString(id)).append("\n");
+    sb.append("    identifierChannel: ").append(toIndentedString(identifierChannel)).append("\n");
     sb.append("    levels: ").append(toIndentedString(levels)).append("\n");
     sb.append("    matchName: ").append(toIndentedString(matchName)).append("\n");
     sb.append("    meshWarp: ").append(toIndentedString(meshWarp)).append("\n");
@@ -564,7 +644,7 @@ public class AeEffect {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("arbitrary", "category", "curves", "defaults", "definitionSource", "displayName", "effectIndex", "effectType", "enabled", "expressions", "hueSaturation", "id", "levels", "matchName", "meshWarp", "paramDefinitions", "params"));
+    openapiFields = new HashSet<String>(Arrays.asList("arbitrary", "category", "cryptomatte", "curves", "defaults", "definitionSource", "displayName", "effectIndex", "effectType", "enabled", "expressions", "extractor", "hueSaturation", "id", "identifierChannel", "levels", "matchName", "meshWarp", "paramDefinitions", "params"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -594,6 +674,10 @@ public class AeEffect {
       if ((jsonObj.get("category") != null && !jsonObj.get("category").isJsonNull()) && !jsonObj.get("category").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `category` to be a primitive type in the JSON string but got `%s`", jsonObj.get("category").toString()));
       }
+      // validate the optional field `cryptomatte`
+      if (jsonObj.get("cryptomatte") != null && !jsonObj.get("cryptomatte").isJsonNull()) {
+        AeCryptomatte.validateJsonElement(jsonObj.get("cryptomatte"));
+      }
       // validate the optional field `curves`
       if (jsonObj.get("curves") != null && !jsonObj.get("curves").isJsonNull()) {
         AeCurves.validateJsonElement(jsonObj.get("curves"));
@@ -621,9 +705,16 @@ public class AeEffect {
           };
         }
       }
+      // validate the optional field `extractor`
+      if (jsonObj.get("extractor") != null && !jsonObj.get("extractor").isJsonNull()) {
+        AeExtractor.validateJsonElement(jsonObj.get("extractor"));
+      }
       // validate the optional field `hueSaturation`
       if (jsonObj.get("hueSaturation") != null && !jsonObj.get("hueSaturation").isJsonNull()) {
         AeHueSaturation.validateJsonElement(jsonObj.get("hueSaturation"));
+      }
+      if ((jsonObj.get("identifierChannel") != null && !jsonObj.get("identifierChannel").isJsonNull()) && !jsonObj.get("identifierChannel").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `identifierChannel` to be a primitive type in the JSON string but got `%s`", jsonObj.get("identifierChannel").toString()));
       }
       // validate the optional field `levels`
       if (jsonObj.get("levels") != null && !jsonObj.get("levels").isJsonNull()) {
