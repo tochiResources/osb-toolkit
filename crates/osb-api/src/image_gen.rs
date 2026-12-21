@@ -9,7 +9,7 @@ use crate::curve::{BooleanOperation, CurveKind};
 use crate::math::Vector2;
 
 /// An 8-bit RGBA colour.
-#[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 pub struct RgbaColor {
     /// Red channel.
     pub r: u8,

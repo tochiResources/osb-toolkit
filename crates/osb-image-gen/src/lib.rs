@@ -6,6 +6,7 @@
 //! anti-aliasing. Also packs sprite frames into an atlas. Colours blend src-over
 //! with 8-bit alpha.
 
+pub mod compose;
 pub mod selector;
 pub mod text;
 pub mod vector;
