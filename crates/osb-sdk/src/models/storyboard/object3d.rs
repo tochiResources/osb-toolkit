@@ -63,6 +63,15 @@ pub struct Object3d {
     /// Tint colour keyframes.
     #[serde(rename = "color", skip_serializing_if = "Option::is_none")]
     pub color: Option<Vec<models::Keyframe4>>,
+    /// Whether depth-of-field fallbacks are disabled for this node.
+    #[serde(rename = "dofDisabled", skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level used to select fallbacks.
+    #[serde(rename = "dofLevel", skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(rename = "dofSprites", skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether this object draws below its parent sprite.
     #[serde(
         rename = "drawBelowParent",
@@ -206,6 +215,15 @@ pub struct Object3d {
         skip_serializing_if = "Option::is_none"
     )]
     pub layer: Option<Option<models::OsbLayer>>,
+    /// Whether level-of-detail fallbacks are disabled for this node.
+    #[serde(rename = "lodDisabled", skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level used to select fallbacks.
+    #[serde(rename = "lodLevel", skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(rename = "lodSprites", skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// Material name -> sprite path.
     #[serde(rename = "materials", skip_serializing_if = "Option::is_none")]
     pub materials: Option<std::collections::HashMap<String, String>>,
@@ -365,6 +383,9 @@ impl Object3d {
             children: None,
             children_inherit_layer: None,
             color: None,
+            dof_disabled: None,
+            dof_level: None,
+            dof_sprites: None,
             draw_below_parent: None,
             edge_overlap: None,
             edge_sprite: None,
@@ -386,6 +407,9 @@ impl Object3d {
             is_scene: None,
             kind: None,
             layer: None,
+            lod_disabled: None,
+            lod_level: None,
+            lod_sprites: None,
             materials: None,
             name: None,
             opacity: None,

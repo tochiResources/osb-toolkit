@@ -231,6 +231,9 @@ pub struct Animation2dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -243,6 +246,9 @@ pub struct Animation2dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -277,6 +283,9 @@ pub struct Animation3dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -289,6 +298,9 @@ pub struct Animation3dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -897,6 +909,9 @@ pub struct Camera2dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -909,6 +924,9 @@ pub struct Camera2dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -1021,6 +1039,9 @@ pub struct Camera3dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -1033,6 +1054,9 @@ pub struct Camera3dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -7932,12 +7956,30 @@ pub struct Layer2dSpriteCreateOptions {
     /// Whether the sprite composites additively.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub additive: Option<bool>,
+    /// Whether depth-of-field fallbacks are disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Optional animation frame delay in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub frame_delay: Option<f64>,
     /// Optional animation frame count.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub frames: Option<i32>,
+    /// Whether level-of-detail fallbacks are disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// Optional animation loop mode.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub loop_type: Option<models::OsbLoopType>,
@@ -8333,12 +8375,30 @@ pub struct Layer3dSpriteCreateOptions {
     /// Whether the sprite composites additively.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub additive: Option<bool>,
+    /// Whether depth-of-field fallbacks are disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Optional animation frame delay in milliseconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub frame_delay: Option<f64>,
     /// Optional animation frame count.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub frames: Option<i32>,
+    /// Whether level-of-detail fallbacks are disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// Optional animation loop mode.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub loop_type: Option<models::OsbLoopType>,
@@ -8771,6 +8831,9 @@ pub struct Line2dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// The line end channel.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end: Option<models::Channel2d>,
@@ -8786,6 +8849,9 @@ pub struct Line2dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -8835,6 +8901,9 @@ pub struct Line3dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// The extended-line edge overlap.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub edge_overlap: Option<f64>,
@@ -8865,6 +8934,9 @@ pub struct Line3dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -10472,6 +10544,9 @@ pub struct Mesh2dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -10487,6 +10562,9 @@ pub struct Mesh2dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// Material name to sprite path.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub materials: Option<serde_json::Value>,
@@ -10572,6 +10650,9 @@ pub struct Mesh3dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -10587,6 +10668,9 @@ pub struct Mesh3dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// Material name to sprite path.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub materials: Option<serde_json::Value>,
@@ -10779,6 +10863,9 @@ pub struct Node2dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -10791,6 +10878,9 @@ pub struct Node2dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -11185,6 +11275,9 @@ pub struct Node3dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -11197,6 +11290,9 @@ pub struct Node3dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -11630,6 +11726,9 @@ pub struct Object2dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -11642,6 +11741,9 @@ pub struct Object2dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -12019,6 +12121,9 @@ pub struct Object3dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -12031,6 +12136,9 @@ pub struct Object3dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -14142,6 +14250,9 @@ pub struct Scene2dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -14154,6 +14265,9 @@ pub struct Scene2dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -14236,6 +14350,9 @@ pub struct Scene3dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -14248,6 +14365,9 @@ pub struct Scene3dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -14547,6 +14667,9 @@ pub struct Sprite2dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -14559,6 +14682,9 @@ pub struct Sprite2dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -14593,6 +14719,9 @@ pub struct Sprite3dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -14605,6 +14734,9 @@ pub struct Sprite3dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -16689,6 +16821,9 @@ pub struct Triangle2dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -16701,6 +16836,9 @@ pub struct Triangle2dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -16741,6 +16879,9 @@ pub struct Triangle3dConfigureOptions {
     /// The active depth-of-field level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
@@ -16753,6 +16894,9 @@ pub struct Triangle3dConfigureOptions {
     /// The active level-of-detail level.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,

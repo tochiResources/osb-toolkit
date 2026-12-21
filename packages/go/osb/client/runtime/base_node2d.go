@@ -332,6 +332,9 @@ func (c *node2dBase) Configure(ctx context.Context, options osbClient.Node2dConf
 	if options.DofLevel != nil {
 		body.SetDofLevel(*options.DofLevel)
 	}
+	if options.DofSprites != nil {
+		body.SetDofSprites(options.DofSprites)
+	}
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
@@ -343,6 +346,9 @@ func (c *node2dBase) Configure(ctx context.Context, options osbClient.Node2dConf
 	}
 	if options.LodLevel != nil {
 		body.SetLodLevel(*options.LodLevel)
+	}
+	if options.LodSprites != nil {
+		body.SetLodSprites(options.LodSprites)
 	}
 	if options.Name != nil {
 		body.SetName(*options.Name)

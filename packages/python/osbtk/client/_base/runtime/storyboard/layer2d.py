@@ -4,7 +4,9 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.layer2d_api import Layer2dAPI
 from osbtk.models.beatmap.beatmap import Beatmap
+from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.media.gameplay_options import GameplayOptions
+from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.layer2d import Layer2d as Layer2dModel
 from osbtk.models.api.text.layer2d_autopilot_cursor_create_request import Layer2dAutopilotCursorCreateRequest
 from osbtk.models.api.text.layer2d_hitobjects_create_request import Layer2dHitobjectsCreateRequest
@@ -121,7 +123,7 @@ class Layer2d(Disposable, ABC):
         ...
 
     @overload
-    def create_animation(self, texturePath: str, origin: Optional[OsbOrigin], name: Optional[str], *, additive: Optional[bool] = None, frameDelay: Optional[float] = None, frames: Optional[int] = None, loopType: Optional[OsbLoopType] = None) -> Animation2d:
+    def create_animation(self, texturePath: str, origin: Optional[OsbOrigin], name: Optional[str], *, additive: Optional[bool] = None, dofDisabled: Optional[bool] = None, dofLevel: Optional[int] = None, dofSprites: Optional[List[DOFSpriteInfo]] = None, frameDelay: Optional[float] = None, frames: Optional[int] = None, lodDisabled: Optional[bool] = None, lodLevel: Optional[int] = None, lodSprites: Optional[List[LODSpriteInfo]] = None, loopType: Optional[OsbLoopType] = None) -> Animation2d:
         """Create a 2D animation on the layer; the layer is assigned from this layer.
 
         Args:
@@ -741,7 +743,7 @@ class Layer2d(Disposable, ABC):
         ...
 
     @overload
-    def create_sprite(self, texturePath: str, origin: Optional[OsbOrigin], name: Optional[str], *, additive: Optional[bool] = None, frameDelay: Optional[float] = None, frames: Optional[int] = None, loopType: Optional[OsbLoopType] = None) -> Sprite2d:
+    def create_sprite(self, texturePath: str, origin: Optional[OsbOrigin], name: Optional[str], *, additive: Optional[bool] = None, dofDisabled: Optional[bool] = None, dofLevel: Optional[int] = None, dofSprites: Optional[List[DOFSpriteInfo]] = None, frameDelay: Optional[float] = None, frames: Optional[int] = None, lodDisabled: Optional[bool] = None, lodLevel: Optional[int] = None, lodSprites: Optional[List[LODSpriteInfo]] = None, loopType: Optional[OsbLoopType] = None) -> Sprite2d:
         """Create a 2D sprite on the layer; the layer is assigned from this layer.
 
         Args:

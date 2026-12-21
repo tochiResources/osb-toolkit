@@ -21,7 +21,9 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from osbtk.models.storyboard.active_span import ActiveSpan
+from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.storyboard.line2d import Line2d
+from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.mesh2d import Mesh2d
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.storyboard.sprite2d import Sprite2d
@@ -38,6 +40,9 @@ class Node2d(BaseModel):
     """ # noqa: E501
     active_spans: Optional[List[ActiveSpan]] = Field(default=None, description="The in/out point pairs the object is active in: its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer (commands are clipped and the state there is held). Children inherit them.", alias="activeSpans")
     children: Optional[List[Node2d]] = Field(default=None, description="Child nodes.")
+    dof_disabled: Optional[StrictBool] = Field(default=None, description="Whether depth-of-field fallbacks are disabled for this node.", alias="dofDisabled")
+    dof_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active depth-of-field level used to select fallbacks.", alias="dofLevel")
+    dof_sprites: Optional[List[DOFSpriteInfo]] = Field(default=None, description="Depth-of-field fallback textures.", alias="dofSprites")
     id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.")
     index: Annotated[int, Field(strict=True, ge=0)] = Field(default=0, description="The node's zero-based index among its parent's children (`0` for a root node).")
     inherits_color: Optional[StrictBool] = Field(default=None, description="Whether children inherit this node's tint.", alias="inheritsColor")
@@ -45,13 +50,16 @@ class Node2d(BaseModel):
     inherits_transform: Optional[StrictBool] = Field(default=None, description="Whether children inherit this node's transform.", alias="inheritsTransform")
     layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer this node's sprites are written to.")
     line: Optional[Line2d] = Field(default=None, description="A line leaf; absent for other node kinds.")
+    lod_disabled: Optional[StrictBool] = Field(default=None, description="Whether level-of-detail fallbacks are disabled for this node.", alias="lodDisabled")
+    lod_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active level-of-detail level used to select fallbacks.", alias="lodLevel")
+    lod_sprites: Optional[List[LODSpriteInfo]] = Field(default=None, description="Level-of-detail fallback textures.", alias="lodSprites")
     mesh: Optional[Mesh2d] = Field(default=None, description="A mesh leaf; absent for other node kinds.")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     sprite: Optional[Sprite2d] = Field(default=None, description="A sprite leaf; absent for a group node.")
     timeline: Optional[TransformTimeline2d] = Field(default=None, description="The node's per-field transform timeline.")
     transform: Optional[Transform2d] = Field(default=None, description="The node's static transform channels.")
     triangle: Optional[Triangle2d] = Field(default=None, description="A triangle leaf; absent for other node kinds.")
-    __properties: ClassVar[List[str]] = ["activeSpans", "children", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "sprite", "timeline", "transform", "triangle"]
+    __properties: ClassVar[List[str]] = ["activeSpans", "children", "dofDisabled", "dofLevel", "dofSprites", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "lodDisabled", "lodLevel", "lodSprites", "mesh", "name", "sprite", "timeline", "transform", "triangle"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -108,9 +116,21 @@ class Node2d(BaseModel):
             for _item_children in self.children:
                 _items.append(_item_children.to_dict() if _item_children is not None else None)
             _dict['children'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in dof_sprites (list)
+        _items = []
+        if self.dof_sprites:
+            for _item_dof_sprites in self.dof_sprites:
+                _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
+            _dict['dofSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of line
         if self.line:
             _dict['line'] = self.line.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in lod_sprites (list)
+        _items = []
+        if self.lod_sprites:
+            for _item_lod_sprites in self.lod_sprites:
+                _items.append(_item_lod_sprites.to_dict() if _item_lod_sprites is not None else None)
+            _dict['lodSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of mesh
         if self.mesh:
             _dict['mesh'] = self.mesh.to_dict()
@@ -200,6 +220,9 @@ class Node2d(BaseModel):
         _obj = cls.model_validate({
             "activeSpans": [ActiveSpan.from_dict(_item) for _item in obj["activeSpans"]] if obj.get("activeSpans") is not None else None,
             "children": [Node2d.from_dict(_item) for _item in obj["children"]] if obj.get("children") is not None else None,
+            "dofDisabled": obj.get("dofDisabled"),
+            "dofLevel": obj.get("dofLevel"),
+            "dofSprites": [DOFSpriteInfo.from_dict(_item) for _item in obj["dofSprites"]] if obj.get("dofSprites") is not None else None,
             "id": obj.get("id"),
             "index": obj.get("index") if obj.get("index") is not None else 0,
             "inheritsColor": obj.get("inheritsColor"),
@@ -207,6 +230,9 @@ class Node2d(BaseModel):
             "inheritsTransform": obj.get("inheritsTransform"),
             "layer": obj.get("layer"),
             "line": Line2d.from_dict(obj["line"]) if obj.get("line") is not None else None,
+            "lodDisabled": obj.get("lodDisabled"),
+            "lodLevel": obj.get("lodLevel"),
+            "lodSprites": [LODSpriteInfo.from_dict(_item) for _item in obj["lodSprites"]] if obj.get("lodSprites") is not None else None,
             "mesh": Mesh2d.from_dict(obj["mesh"]) if obj.get("mesh") is not None else None,
             "name": obj.get("name"),
             "sprite": Sprite2d.from_dict(obj["sprite"]) if obj.get("sprite") is not None else None,

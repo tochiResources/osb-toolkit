@@ -42,6 +42,7 @@ import type { CommandValue } from '../models/command/CommandValue';
 import type { ControlPoint } from '../models/beatmap/ControlPoint';
 import type { CubicBezierEasing } from '../models/easing/CubicBezierEasing';
 import type { CurveSpec } from '../models/curve/CurveSpec';
+import type { DOFSpriteInfo } from '../models/storyboard/DOFSpriteInfo';
 import type { Easing } from '../models/easing/Easing';
 import type { EasingBake } from '../models/easing/EasingBake';
 import type { EasingIntensity } from '../models/storyboard/EasingIntensity';
@@ -68,6 +69,7 @@ import type { Keyframe1 } from '../models/keyframe/Keyframe1';
 import type { Keyframe3 } from '../models/keyframe/Keyframe3';
 import type { Keyframe4 } from '../models/keyframe/Keyframe4';
 import type { KeyframeSampling } from '../models/optimize/KeyframeSampling';
+import type { LODSpriteInfo } from '../models/storyboard/LODSpriteInfo';
 import type { LoopSample } from '../models/loops/LoopSample';
 import type { Mapset } from '../models/timeline/Mapset';
 import type { Mask } from '../models/storyboard/Mask';
@@ -308,6 +310,10 @@ export interface Animation2dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -324,6 +330,10 @@ export interface Animation2dConfigureOptions {
      */
     lodLevel?: number | null;
     /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
+    /**
      * A label for debugging.
      */
     name?: string | null;
@@ -339,7 +349,7 @@ export interface Animation2dConfigureOptions {
 
 /** Type guard for {@link Animation2dConfigureOptions}. */
 export function isAnimation2dConfigureOptions(value: unknown): value is Animation2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
 }
 
 /**
@@ -366,6 +376,10 @@ export interface Animation3dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -381,6 +395,10 @@ export interface Animation3dConfigureOptions {
      * The active level-of-detail level.
      */
     lodLevel?: number | null;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
     /**
      * A label for debugging.
      */
@@ -413,7 +431,7 @@ export interface Animation3dConfigureOptions {
 
 /** Type guard for {@link Animation3dConfigureOptions}. */
 export function isAnimation3dConfigureOptions(value: unknown): value is Animation3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -849,6 +867,10 @@ export interface Camera2dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -865,6 +887,10 @@ export interface Camera2dConfigureOptions {
      */
     lodLevel?: number | null;
     /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
+    /**
      * A label for debugging.
      */
     name?: string | null;
@@ -876,7 +902,7 @@ export interface Camera2dConfigureOptions {
 
 /** Type guard for {@link Camera2dConfigureOptions}. */
 export function isCamera2dConfigureOptions(value: unknown): value is Camera2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value);
 }
 
 /**
@@ -948,6 +974,10 @@ export interface Camera3dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -963,6 +993,10 @@ export interface Camera3dConfigureOptions {
      * The active level-of-detail level.
      */
     lodLevel?: number | null;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
     /**
      * A label for debugging.
      */
@@ -991,7 +1025,7 @@ export interface Camera3dConfigureOptions {
 
 /** Type guard for {@link Camera3dConfigureOptions}. */
 export function isCamera3dConfigureOptions(value: unknown): value is Camera3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
 }
 
 /**
@@ -5912,6 +5946,18 @@ export interface Layer2dSpriteCreateOptions {
      */
     additive?: boolean | null;
     /**
+     * Whether depth-of-field fallbacks are disabled.
+     */
+    dofDisabled?: boolean;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number;
+    /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[];
+    /**
      * Optional animation frame delay in milliseconds.
      */
     frameDelay?: number | null;
@@ -5919,6 +5965,18 @@ export interface Layer2dSpriteCreateOptions {
      * Optional animation frame count.
      */
     frames?: number | null;
+    /**
+     * Whether level-of-detail fallbacks are disabled.
+     */
+    lodDisabled?: boolean;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[];
     /**
      * Optional animation loop mode.
      */
@@ -6255,6 +6313,18 @@ export interface Layer3dSpriteCreateOptions {
      */
     additive?: boolean | null;
     /**
+     * Whether depth-of-field fallbacks are disabled.
+     */
+    dofDisabled?: boolean;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number;
+    /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[];
+    /**
      * Optional animation frame delay in milliseconds.
      */
     frameDelay?: number | null;
@@ -6262,6 +6332,18 @@ export interface Layer3dSpriteCreateOptions {
      * Optional animation frame count.
      */
     frames?: number | null;
+    /**
+     * Whether level-of-detail fallbacks are disabled.
+     */
+    lodDisabled?: boolean;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[];
     /**
      * Optional animation loop mode.
      */
@@ -6600,6 +6682,10 @@ export interface Line2dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * The line end channel.
      */
     end?: Channel2d | null;
@@ -6619,6 +6705,10 @@ export interface Line2dConfigureOptions {
      * The active level-of-detail level.
      */
     lodLevel?: number | null;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
     /**
      * A label for debugging.
      */
@@ -6643,7 +6733,7 @@ export interface Line2dConfigureOptions {
 
 /** Type guard for {@link Line2dConfigureOptions}. */
 export function isLine2dConfigureOptions(value: unknown): value is Line2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'end' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'start' in value || 'texturePath' in value || 'thickness' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'end' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'start' in value || 'texturePath' in value || 'thickness' in value);
 }
 
 /**
@@ -6709,6 +6799,10 @@ export interface Line3dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * The extended-line edge overlap.
      */
     edgeOverlap?: number | null;
@@ -6748,6 +6842,10 @@ export interface Line3dConfigureOptions {
      * The active level-of-detail level.
      */
     lodLevel?: number | null;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
     /**
      * A label for debugging.
      */
@@ -6796,7 +6894,7 @@ export interface Line3dConfigureOptions {
 
 /** Type guard for {@link Line3dConfigureOptions}. */
 export function isLine3dConfigureOptions(value: unknown): value is Line3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'capOverlap' in value || 'capSprite' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'edgeOverlap' in value || 'edgeSprite' in value || 'enableEndCap' in value || 'enableStartCap' in value || 'end' in value || 'endThickness' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'orientedCaps' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'start' in value || 'startThickness' in value || 'texturePath' in value || 'thickness' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'capOverlap' in value || 'capSprite' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'edgeOverlap' in value || 'edgeSprite' in value || 'enableEndCap' in value || 'enableStartCap' in value || 'end' in value || 'endThickness' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'orientedCaps' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'start' in value || 'startThickness' in value || 'texturePath' in value || 'thickness' in value || 'zDepth' in value);
 }
 
 /**
@@ -7856,6 +7954,10 @@ export interface Mesh2dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -7875,6 +7977,10 @@ export interface Mesh2dConfigureOptions {
      * The active level-of-detail level.
      */
     lodLevel?: number | null;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
     /**
      * Material name to sprite path.
      */
@@ -7903,7 +8009,7 @@ export interface Mesh2dConfigureOptions {
 
 /** Type guard for {@link Mesh2dConfigureOptions}. */
 export function isMesh2dConfigureOptions(value: unknown): value is Mesh2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'origin' in value || 'points' in value || 'texturePath' in value || 'vertices' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'materials' in value || 'name' in value || 'origin' in value || 'points' in value || 'texturePath' in value || 'vertices' in value);
 }
 
 /**
@@ -7980,6 +8086,10 @@ export interface Mesh3dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -7999,6 +8109,10 @@ export interface Mesh3dConfigureOptions {
      * The active level-of-detail level.
      */
     lodLevel?: number | null;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
     /**
      * Material name to sprite path.
      */
@@ -8043,7 +8157,7 @@ export interface Mesh3dConfigureOptions {
 
 /** Type guard for {@link Mesh3dConfigureOptions}. */
 export function isMesh3dConfigureOptions(value: unknown): value is Mesh3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'vertices' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'materials' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'vertices' in value || 'zDepth' in value);
 }
 
 /**
@@ -8237,6 +8351,10 @@ export interface Node2dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -8253,6 +8371,10 @@ export interface Node2dConfigureOptions {
      */
     lodLevel?: number | null;
     /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
+    /**
      * A label for debugging.
      */
     name?: string | null;
@@ -8264,7 +8386,7 @@ export interface Node2dConfigureOptions {
 
 /** Type guard for {@link Node2dConfigureOptions}. */
 export function isNode2dConfigureOptions(value: unknown): value is Node2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value);
 }
 
 /**
@@ -8670,6 +8792,10 @@ export interface Node3dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -8685,6 +8811,10 @@ export interface Node3dConfigureOptions {
      * The active level-of-detail level.
      */
     lodLevel?: number | null;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
     /**
      * A label for debugging.
      */
@@ -8713,7 +8843,7 @@ export interface Node3dConfigureOptions {
 
 /** Type guard for {@link Node3dConfigureOptions}. */
 export function isNode3dConfigureOptions(value: unknown): value is Node3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
 }
 
 /**
@@ -9080,6 +9210,10 @@ export interface Object2dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -9096,6 +9230,10 @@ export interface Object2dConfigureOptions {
      */
     lodLevel?: number | null;
     /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
+    /**
      * A label for debugging.
      */
     name?: string | null;
@@ -9103,7 +9241,7 @@ export interface Object2dConfigureOptions {
 
 /** Type guard for {@link Object2dConfigureOptions}. */
 export function isObject2dConfigureOptions(value: unknown): value is Object2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value);
 }
 
 /**
@@ -9364,6 +9502,10 @@ export interface Object3dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -9380,6 +9522,10 @@ export interface Object3dConfigureOptions {
      */
     lodLevel?: number | null;
     /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
+    /**
      * A label for debugging.
      */
     name?: string | null;
@@ -9387,7 +9533,7 @@ export interface Object3dConfigureOptions {
 
 /** Type guard for {@link Object3dConfigureOptions}. */
 export function isObject3dConfigureOptions(value: unknown): value is Object3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value);
 }
 
 /**
@@ -11010,6 +11156,10 @@ export interface Scene2dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -11026,6 +11176,10 @@ export interface Scene2dConfigureOptions {
      */
     lodLevel?: number | null;
     /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
+    /**
      * A label for debugging.
      */
     name?: string | null;
@@ -11033,7 +11187,7 @@ export interface Scene2dConfigureOptions {
 
 /** Type guard for {@link Scene2dConfigureOptions}. */
 export function isScene2dConfigureOptions(value: unknown): value is Scene2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value);
 }
 
 /**
@@ -11178,6 +11332,10 @@ export interface Scene3dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -11194,6 +11352,10 @@ export interface Scene3dConfigureOptions {
      */
     lodLevel?: number | null;
     /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
+    /**
      * A label for debugging.
      */
     name?: string | null;
@@ -11201,7 +11363,7 @@ export interface Scene3dConfigureOptions {
 
 /** Type guard for {@link Scene3dConfigureOptions}. */
 export function isScene3dConfigureOptions(value: unknown): value is Scene3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value);
 }
 
 /**
@@ -11505,6 +11667,10 @@ export interface Sprite2dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -11521,6 +11687,10 @@ export interface Sprite2dConfigureOptions {
      */
     lodLevel?: number | null;
     /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
+    /**
      * A label for debugging.
      */
     name?: string | null;
@@ -11536,7 +11706,7 @@ export interface Sprite2dConfigureOptions {
 
 /** Type guard for {@link Sprite2dConfigureOptions}. */
 export function isSprite2dConfigureOptions(value: unknown): value is Sprite2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
 }
 
 /**
@@ -11548,6 +11718,18 @@ export interface Sprite2dCreateOptions {
      */
     additive?: boolean | null;
     /**
+     * Whether depth-of-field fallbacks are disabled.
+     */
+    dofDisabled?: boolean;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number;
+    /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[];
+    /**
      * Optional animation frame delay in milliseconds.
      */
     frameDelay?: number | null;
@@ -11555,6 +11737,18 @@ export interface Sprite2dCreateOptions {
      * Optional animation frame count.
      */
     frames?: number | null;
+    /**
+     * Whether level-of-detail fallbacks are disabled.
+     */
+    lodDisabled?: boolean;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[];
     /**
      * Optional animation loop mode.
      */
@@ -11602,6 +11796,10 @@ export interface Sprite3dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -11617,6 +11815,10 @@ export interface Sprite3dConfigureOptions {
      * The active level-of-detail level.
      */
     lodLevel?: number | null;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
     /**
      * A label for debugging.
      */
@@ -11649,7 +11851,7 @@ export interface Sprite3dConfigureOptions {
 
 /** Type guard for {@link Sprite3dConfigureOptions}. */
 export function isSprite3dConfigureOptions(value: unknown): value is Sprite3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -11661,6 +11863,18 @@ export interface Sprite3dCreateOptions {
      */
     additive?: boolean | null;
     /**
+     * Whether depth-of-field fallbacks are disabled.
+     */
+    dofDisabled?: boolean;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number;
+    /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[];
+    /**
      * Optional animation frame delay in milliseconds.
      */
     frameDelay?: number | null;
@@ -11668,6 +11882,18 @@ export interface Sprite3dCreateOptions {
      * Optional animation frame count.
      */
     frames?: number | null;
+    /**
+     * Whether level-of-detail fallbacks are disabled.
+     */
+    lodDisabled?: boolean;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[];
     /**
      * Optional animation loop mode.
      */
@@ -13181,6 +13407,10 @@ export interface Triangle2dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -13196,6 +13426,10 @@ export interface Triangle2dConfigureOptions {
      * The active level-of-detail level.
      */
     lodLevel?: number | null;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
     /**
      * A label for debugging.
      */
@@ -13216,7 +13450,7 @@ export interface Triangle2dConfigureOptions {
 
 /** Type guard for {@link Triangle2dConfigureOptions}. */
 export function isTriangle2dConfigureOptions(value: unknown): value is Triangle2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'points' in value || 'texturePath' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'points' in value || 'texturePath' in value);
 }
 
 /**
@@ -13274,6 +13508,10 @@ export interface Triangle3dConfigureOptions {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: DOFSpriteInfo[] | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -13289,6 +13527,10 @@ export interface Triangle3dConfigureOptions {
      * The active level-of-detail level.
      */
     lodLevel?: number | null;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: LODSpriteInfo[] | null;
     /**
      * A label for debugging.
      */
@@ -13325,7 +13567,7 @@ export interface Triangle3dConfigureOptions {
 
 /** Type guard for {@link Triangle3dConfigureOptions}. */
 export function isTriangle3dConfigureOptions(value: unknown): value is Triangle3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('activeSpans' in value || 'bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'dofSprites' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'lodSprites' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**

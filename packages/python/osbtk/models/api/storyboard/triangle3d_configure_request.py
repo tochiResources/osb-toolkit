@@ -21,7 +21,9 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.storyboard.active_span import ActiveSpan
+from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.keyframe.keyframe3 import Keyframe3
+from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.object3d import Object3d
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.storyboard.sorter_type import SorterType
@@ -38,10 +40,12 @@ class Triangle3dConfigureRequest(BaseModel):
     command_split_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The command split threshold for `.osb` export.", alias="commandSplitThreshold")
     dof_disabled: Optional[StrictBool] = Field(default=None, description="Whether depth-of-field processing is disabled.", alias="dofDisabled")
     dof_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active depth-of-field level.", alias="dofLevel")
+    dof_sprites: Optional[List[DOFSpriteInfo]] = Field(default=None, description="Depth-of-field fallback textures.", alias="dofSprites")
     exclude: Optional[StrictBool] = Field(default=None, description="Whether the object is excluded from output.")
     layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer assignment.")
     lod_disabled: Optional[StrictBool] = Field(default=None, description="Whether level-of-detail processing is disabled.", alias="lodDisabled")
     lod_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active level-of-detail level.", alias="lodLevel")
+    lod_sprites: Optional[List[LODSpriteInfo]] = Field(default=None, description="Level-of-detail fallback textures.", alias="lodSprites")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     object: Optional[Object3d] = Field(default=None, description="The 3D object to update.")
     origin: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The sprite anchor origin id (`0..8`).")
@@ -52,7 +56,7 @@ class Triangle3dConfigureRequest(BaseModel):
     texture_path: Optional[StrictStr] = Field(default=None, description="The texture path.", alias="texturePath")
     bitmap_size: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The texture size used for scale conversion.", alias="bitmapSize")
     points: Optional[List[List[Keyframe3]]] = Field(default=None, description="The triangle point channels.")
-    __properties: ClassVar[List[str]] = ["activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "exclude", "layer", "lodDisabled", "lodLevel", "name", "object", "origin", "pivot", "sortIndex", "sorter", "zDepth", "texturePath", "bitmapSize", "points"]
+    __properties: ClassVar[List[str]] = ["activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "dofSprites", "exclude", "layer", "lodDisabled", "lodLevel", "lodSprites", "name", "object", "origin", "pivot", "sortIndex", "sorter", "zDepth", "texturePath", "bitmapSize", "points"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -99,6 +103,18 @@ class Triangle3dConfigureRequest(BaseModel):
             for _item_active_spans in self.active_spans:
                 _items.append(_item_active_spans.to_dict() if _item_active_spans is not None else None)
             _dict['activeSpans'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in dof_sprites (list)
+        _items = []
+        if self.dof_sprites:
+            for _item_dof_sprites in self.dof_sprites:
+                _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
+            _dict['dofSprites'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in lod_sprites (list)
+        _items = []
+        if self.lod_sprites:
+            for _item_lod_sprites in self.lod_sprites:
+                _items.append(_item_lod_sprites.to_dict() if _item_lod_sprites is not None else None)
+            _dict['lodSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of object
         if self.object:
             _dict['object'] = self.object.to_dict()
@@ -133,6 +149,11 @@ class Triangle3dConfigureRequest(BaseModel):
         if self.dof_level is None and "dof_level" in self.model_fields_set:
             _dict['dofLevel'] = None
 
+        # set to None if dof_sprites (nullable) is None
+        # and model_fields_set contains the field
+        if self.dof_sprites is None and "dof_sprites" in self.model_fields_set:
+            _dict['dofSprites'] = None
+
         # set to None if exclude (nullable) is None
         # and model_fields_set contains the field
         if self.exclude is None and "exclude" in self.model_fields_set:
@@ -152,6 +173,11 @@ class Triangle3dConfigureRequest(BaseModel):
         # and model_fields_set contains the field
         if self.lod_level is None and "lod_level" in self.model_fields_set:
             _dict['lodLevel'] = None
+
+        # set to None if lod_sprites (nullable) is None
+        # and model_fields_set contains the field
+        if self.lod_sprites is None and "lod_sprites" in self.model_fields_set:
+            _dict['lodSprites'] = None
 
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
@@ -214,10 +240,12 @@ class Triangle3dConfigureRequest(BaseModel):
             "commandSplitThreshold": obj.get("commandSplitThreshold"),
             "dofDisabled": obj.get("dofDisabled"),
             "dofLevel": obj.get("dofLevel"),
+            "dofSprites": [DOFSpriteInfo.from_dict(_item) for _item in obj["dofSprites"]] if obj.get("dofSprites") is not None else None,
             "exclude": obj.get("exclude"),
             "layer": obj.get("layer"),
             "lodDisabled": obj.get("lodDisabled"),
             "lodLevel": obj.get("lodLevel"),
+            "lodSprites": [LODSpriteInfo.from_dict(_item) for _item in obj["lodSprites"]] if obj.get("lodSprites") is not None else None,
             "name": obj.get("name"),
             "object": Object3d.from_dict(obj["object"]) if obj.get("object") is not None else None,
             "origin": obj.get("origin"),

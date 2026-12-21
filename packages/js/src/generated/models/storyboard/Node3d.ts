@@ -20,6 +20,13 @@ import {
     MeshFaceToJSON,
     MeshFaceToJSONTyped,
 } from './MeshFace';
+import type { LODSpriteInfo } from './LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from './LODSpriteInfo';
 import type { Node3dKind } from './Node3dKind';
 import {
     Node3dKindFromJSON,
@@ -41,6 +48,13 @@ import {
     Vector3ToJSON,
     Vector3ToJSONTyped,
 } from '../core/Vector3';
+import type { DOFSpriteInfo } from './DOFSpriteInfo';
+import {
+    DOFSpriteInfoFromJSON,
+    DOFSpriteInfoFromJSONTyped,
+    DOFSpriteInfoToJSON,
+    DOFSpriteInfoToJSONTyped,
+} from './DOFSpriteInfo';
 import type { Keyframe4 } from '../keyframe/Keyframe4';
 import {
     Keyframe4FromJSON,
@@ -151,6 +165,18 @@ export interface Node3d {
      */
     color?: Array<Keyframe4>;
     /**
+     * Whether depth-of-field fallbacks are disabled for this node.
+     */
+    dofDisabled?: boolean;
+    /**
+     * The active depth-of-field level used to select fallbacks.
+     */
+    dofLevel?: number;
+    /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: Array<DOFSpriteInfo>;
+    /**
      * Whether this object draws below its parent sprite.
      */
     drawBelowParent?: boolean | null;
@@ -236,6 +262,18 @@ export interface Node3d {
      * The osu! layer this object's sprites are written to.
      */
     layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail fallbacks are disabled for this node.
+     */
+    lodDisabled?: boolean;
+    /**
+     * The active level-of-detail level used to select fallbacks.
+     */
+    lodLevel?: number;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: Array<LODSpriteInfo>;
     /**
      * Material name -> sprite path.
      */
@@ -392,6 +430,9 @@ export function Node3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): No
         'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node3dFromJSON)),
         'childrenInheritLayer': json['childrenInheritLayer'] === undefined ? undefined : json['childrenInheritLayer'] === null ? null : json['childrenInheritLayer'],
         'color': json['color'] == null ? undefined : ((json['color'] as Array<any>).map(Keyframe4FromJSON)),
+        'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
+        'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
+        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
         'drawBelowParent': json['drawBelowParent'] === undefined ? undefined : json['drawBelowParent'] === null ? null : json['drawBelowParent'],
         'edgeOverlap': json['edgeOverlap'] === undefined ? undefined : json['edgeOverlap'] === null ? null : json['edgeOverlap'],
         'edgeSprite': json['edgeSprite'] === undefined ? undefined : json['edgeSprite'] === null ? null : json['edgeSprite'],
@@ -413,6 +454,9 @@ export function Node3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): No
         'isScene': json['isScene'] === undefined ? undefined : json['isScene'] === null ? null : json['isScene'],
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Node3dKindFromJSON(json['kind']),
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
+        'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
+        'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
+        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
         'materials': json['materials'] == null ? undefined : json['materials'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'opacity': json['opacity'] == null ? undefined : ((json['opacity'] as Array<any>).map(Keyframe1FromJSON)),
@@ -473,6 +517,9 @@ export function Node3dToJSONTyped(value?: Node3d | null, ignoreDiscriminator: bo
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node3dToJSON)),
         'childrenInheritLayer': value['childrenInheritLayer'],
         'color': value['color'] == null ? undefined : ((value['color'] as Array<any>).map(Keyframe4ToJSON)),
+        'dofDisabled': value['dofDisabled'],
+        'dofLevel': value['dofLevel'],
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
         'drawBelowParent': value['drawBelowParent'],
         'edgeOverlap': value['edgeOverlap'],
         'edgeSprite': value['edgeSprite'],
@@ -492,6 +539,9 @@ export function Node3dToJSONTyped(value?: Node3d | null, ignoreDiscriminator: bo
         'isScene': value['isScene'],
         'kind': Node3dKindToJSON(value['kind']),
         'layer': OsbLayerToJSON(value['layer']),
+        'lodDisabled': value['lodDisabled'],
+        'lodLevel': value['lodLevel'],
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
         'materials': value['materials'],
         'name': value['name'],
         'opacity': value['opacity'] == null ? undefined : ((value['opacity'] as Array<any>).map(Keyframe1ToJSON)),

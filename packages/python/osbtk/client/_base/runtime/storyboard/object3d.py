@@ -5,7 +5,9 @@ from abc import ABC, abstractmethod
 from osbtk.api.storyboard.object3d_api import Object3dAPI
 from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.color.color4 import Color4
+from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.easing.easing_value import EasingValue
+from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.node3d import Node3d
 from osbtk.models.storyboard.node3d_child import Node3dChild
 from osbtk.models.storyboard.object3d import Object3d as Object3dModel

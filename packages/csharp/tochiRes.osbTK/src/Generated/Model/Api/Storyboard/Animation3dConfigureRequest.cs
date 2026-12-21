@@ -55,10 +55,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="commandSplitThreshold">The command split threshold for &#x60;.osb&#x60; export..</param>
         /// <param name="dofDisabled">Whether depth-of-field processing is disabled..</param>
         /// <param name="dofLevel">The active depth-of-field level..</param>
+        /// <param name="dofSprites">Depth-of-field fallback textures..</param>
         /// <param name="exclude">Whether the object is excluded from output..</param>
         /// <param name="layer">The osu! layer assignment..</param>
         /// <param name="lodDisabled">Whether level-of-detail processing is disabled..</param>
         /// <param name="lodLevel">The active level-of-detail level..</param>
+        /// <param name="lodSprites">Level-of-detail fallback textures..</param>
         /// <param name="name">A label for debugging..</param>
         /// <param name="varObject">The 3D object to update..</param>
         /// <param name="origin">The sprite anchor origin id (&#x60;0..8&#x60;)..</param>
@@ -67,16 +69,18 @@ namespace tochiRes.osbTK.Model
         /// <param name="sorter">The child ordering strategy..</param>
         /// <param name="zDepth">The painter&#39;s-algorithm depth..</param>
         /// <param name="texturePath">The texture path..</param>
-        public Animation3dConfigureRequest(List<ActiveSpan> activeSpans = default, double? commandSplitThreshold = default, bool? dofDisabled = default, int? dofLevel = default, bool? exclude = default, OsbLayer? layer = default, bool? lodDisabled = default, int? lodLevel = default, string name = default, Object3d varObject = default, int? origin = default, Vector3 pivot = default, double? sortIndex = default, SorterType? sorter = default, double? zDepth = default, string texturePath = default)
+        public Animation3dConfigureRequest(List<ActiveSpan> activeSpans = default, double? commandSplitThreshold = default, bool? dofDisabled = default, int? dofLevel = default, List<DOFSpriteInfo> dofSprites = default, bool? exclude = default, OsbLayer? layer = default, bool? lodDisabled = default, int? lodLevel = default, List<LODSpriteInfo> lodSprites = default, string name = default, Object3d varObject = default, int? origin = default, Vector3 pivot = default, double? sortIndex = default, SorterType? sorter = default, double? zDepth = default, string texturePath = default)
         {
             this.ActiveSpans = activeSpans;
             this.CommandSplitThreshold = commandSplitThreshold;
             this.DofDisabled = dofDisabled;
             this.DofLevel = dofLevel;
+            this.DofSprites = dofSprites;
             this.Exclude = exclude;
             this.Layer = layer;
             this.LodDisabled = lodDisabled;
             this.LodLevel = lodLevel;
+            this.LodSprites = lodSprites;
             this.Name = name;
             this.Object = varObject;
             this.Origin = origin;
@@ -116,6 +120,13 @@ namespace tochiRes.osbTK.Model
         public int? DofLevel { get; set; }
 
         /// <summary>
+        /// Depth-of-field fallback textures.
+        /// </summary>
+        /// <value>Depth-of-field fallback textures.</value>
+        [DataMember(Name = "dofSprites", EmitDefaultValue = true)]
+        public List<DOFSpriteInfo> DofSprites { get; set; }
+
+        /// <summary>
         /// Whether the object is excluded from output.
         /// </summary>
         /// <value>Whether the object is excluded from output.</value>
@@ -135,6 +146,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The active level-of-detail level.</value>
         [DataMember(Name = "lodLevel", EmitDefaultValue = true)]
         public int? LodLevel { get; set; }
+
+        /// <summary>
+        /// Level-of-detail fallback textures.
+        /// </summary>
+        /// <value>Level-of-detail fallback textures.</value>
+        [DataMember(Name = "lodSprites", EmitDefaultValue = true)]
+        public List<LODSpriteInfo> LodSprites { get; set; }
 
         /// <summary>
         /// A label for debugging.
@@ -197,10 +215,12 @@ namespace tochiRes.osbTK.Model
             sb.Append("  CommandSplitThreshold: ").Append(CommandSplitThreshold).Append("\n");
             sb.Append("  DofDisabled: ").Append(DofDisabled).Append("\n");
             sb.Append("  DofLevel: ").Append(DofLevel).Append("\n");
+            sb.Append("  DofSprites: ").Append(DofSprites).Append("\n");
             sb.Append("  Exclude: ").Append(Exclude).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  LodDisabled: ").Append(LodDisabled).Append("\n");
             sb.Append("  LodLevel: ").Append(LodLevel).Append("\n");
+            sb.Append("  LodSprites: ").Append(LodSprites).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Object: ").Append(Object).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");

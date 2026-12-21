@@ -2,6 +2,8 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
 import java.util.List;
@@ -35,6 +37,10 @@ public final class Line2dConfigureOptions {
      */
     public final Integer dofLevel;
     /**
+     * Depth-of-field fallback textures.
+     */
+    public final List<DOFSpriteInfo> dofSprites;
+    /**
      * The line end channel.
      */
     public final Channel2d end;
@@ -54,6 +60,10 @@ public final class Line2dConfigureOptions {
      * The active level-of-detail level.
      */
     public final Integer lodLevel;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    public final List<LODSpriteInfo> lodSprites;
     /**
      * A label for debugging.
      */
@@ -81,11 +91,13 @@ public final class Line2dConfigureOptions {
         this.commandSplitThreshold = builder.commandSplitThreshold;
         this.dofDisabled = builder.dofDisabled;
         this.dofLevel = builder.dofLevel;
+        this.dofSprites = builder.dofSprites;
         this.end = builder.end;
         this.exclude = builder.exclude;
         this.layer = builder.layer;
         this.lodDisabled = builder.lodDisabled;
         this.lodLevel = builder.lodLevel;
+        this.lodSprites = builder.lodSprites;
         this.name = builder.name;
         this.origin = builder.origin;
         this.start = builder.start;
@@ -102,11 +114,13 @@ public final class Line2dConfigureOptions {
         this.commandSplitThreshold = null;
         this.dofDisabled = null;
         this.dofLevel = null;
+        this.dofSprites = null;
         this.end = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.start = null;
@@ -123,11 +137,13 @@ public final class Line2dConfigureOptions {
         this.commandSplitThreshold = null;
         this.dofDisabled = null;
         this.dofLevel = null;
+        this.dofSprites = null;
         this.end = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.start = null;
@@ -144,11 +160,13 @@ public final class Line2dConfigureOptions {
         this.commandSplitThreshold = null;
         this.dofDisabled = null;
         this.dofLevel = null;
+        this.dofSprites = null;
         this.end = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.start = null;
@@ -165,11 +183,13 @@ public final class Line2dConfigureOptions {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = null;
         this.dofLevel = null;
+        this.dofSprites = null;
         this.end = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.start = null;
@@ -186,11 +206,13 @@ public final class Line2dConfigureOptions {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = null;
+        this.dofSprites = null;
         this.end = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.start = null;
@@ -207,11 +229,13 @@ public final class Line2dConfigureOptions {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = null;
         this.end = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.start = null;
@@ -222,17 +246,42 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end) {
+    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
+        this.end = null;
+        this.exclude = null;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
+        this.name = null;
+        this.origin = null;
+        this.start = null;
+        this.texturePath = null;
+        this.thickness = null;
+    }
+
+    /**
+     * Creates options for `Line2dConfigureOptions` with positional values.
+     */
+    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Channel2d end) {
+        this.activeSpans = activeSpans;
+        this.bitmapSize = bitmapSize;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.end = end;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.start = null;
@@ -243,17 +292,19 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude) {
+    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Channel2d end, Boolean exclude) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.end = end;
         this.exclude = exclude;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.start = null;
@@ -264,17 +315,19 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer) {
+    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Channel2d end, Boolean exclude, OsbLayer layer) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.end = end;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.start = null;
@@ -285,17 +338,19 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
+    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.end = end;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.start = null;
@@ -306,17 +361,19 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.end = end;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.start = null;
@@ -327,17 +384,42 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
+    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.end = end;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
+        this.name = null;
+        this.origin = null;
+        this.start = null;
+        this.texturePath = null;
+        this.thickness = null;
+    }
+
+    /**
+     * Creates options for `Line2dConfigureOptions` with positional values.
+     */
+    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name) {
+        this.activeSpans = activeSpans;
+        this.bitmapSize = bitmapSize;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
+        this.end = end;
+        this.exclude = exclude;
+        this.layer = layer;
+        this.lodDisabled = lodDisabled;
+        this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.name = name;
         this.origin = null;
         this.start = null;
@@ -348,17 +430,19 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin) {
+    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, OsbOrigin origin) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.end = end;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.name = name;
         this.origin = origin;
         this.start = null;
@@ -369,17 +453,19 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Channel2d start) {
+    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, OsbOrigin origin, Channel2d start) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.end = end;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.name = name;
         this.origin = origin;
         this.start = start;
@@ -390,17 +476,19 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Channel2d start, String texturePath) {
+    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, OsbOrigin origin, Channel2d start, String texturePath) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.end = end;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.name = name;
         this.origin = origin;
         this.start = start;
@@ -411,17 +499,19 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Channel2d start, String texturePath, Channel2d thickness) {
+    public Line2dConfigureOptions(List<ActiveSpan> activeSpans, List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, OsbOrigin origin, Channel2d start, String texturePath, Channel2d thickness) {
         this.activeSpans = activeSpans;
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.end = end;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.name = name;
         this.origin = origin;
         this.start = start;
@@ -447,11 +537,13 @@ public final class Line2dConfigureOptions {
         private Double commandSplitThreshold;
         private Boolean dofDisabled;
         private Integer dofLevel;
+        private List<DOFSpriteInfo> dofSprites;
         private Channel2d end;
         private Boolean exclude;
         private OsbLayer layer;
         private Boolean lodDisabled;
         private Integer lodLevel;
+        private List<LODSpriteInfo> lodSprites;
         private String name;
         private OsbOrigin origin;
         private Channel2d start;
@@ -502,6 +594,14 @@ public final class Line2dConfigureOptions {
         }
 
         /**
+         * Depth-of-field fallback textures.
+         */
+        public Builder dofSprites(List<DOFSpriteInfo> value) {
+            this.dofSprites = value;
+            return this;
+        }
+
+        /**
          * The line end channel.
          */
         public Builder end(Channel2d value) {
@@ -538,6 +638,14 @@ public final class Line2dConfigureOptions {
          */
         public Builder lodLevel(Integer value) {
             this.lodLevel = value;
+            return this;
+        }
+
+        /**
+         * Level-of-detail fallback textures.
+         */
+        public Builder lodSprites(List<LODSpriteInfo> value) {
+            this.lodSprites = value;
             return this;
         }
 

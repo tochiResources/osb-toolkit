@@ -78,6 +78,9 @@ namespace tochiRes.osbTK.Model
         /// <param name="children">Child nodes..</param>
         /// <param name="childrenInheritLayer">Whether this object&#39;s children inherit its osu! layer..</param>
         /// <param name="color">Tint colour keyframes..</param>
+        /// <param name="dofDisabled">Whether depth-of-field fallbacks are disabled for this node..</param>
+        /// <param name="dofLevel">The active depth-of-field level used to select fallbacks..</param>
+        /// <param name="dofSprites">Depth-of-field fallback textures..</param>
         /// <param name="drawBelowParent">Whether this object draws below its parent sprite..</param>
         /// <param name="edgeOverlap">Minimum visible edge height for Line3dEx..</param>
         /// <param name="edgeSprite">Optional Line3dEx edge sprite path..</param>
@@ -97,6 +100,9 @@ namespace tochiRes.osbTK.Model
         /// <param name="isScene">Whether this node is a scene root (not itself drawn)..</param>
         /// <param name="kind">The object kind; omitted inputs are inferred from their fields..</param>
         /// <param name="layer">The osu! layer this object&#39;s sprites are written to..</param>
+        /// <param name="lodDisabled">Whether level-of-detail fallbacks are disabled for this node..</param>
+        /// <param name="lodLevel">The active level-of-detail level used to select fallbacks..</param>
+        /// <param name="lodSprites">Level-of-detail fallback textures..</param>
         /// <param name="materials">Material name -&gt; sprite path..</param>
         /// <param name="name">A label for debugging..</param>
         /// <param name="opacity">Opacity keyframes..</param>
@@ -127,7 +133,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="was3d">Whether this node was authored as 3D (used by sorter strategies)..</param>
         /// <param name="withinComposition">Whether this object belongs to a composition group..</param>
         /// <param name="zDepth">Painter&#39;s-algorithm depth keyframes..</param>
-        public Object3d(List<ActiveSpan> activeSpans = default, bool? additive = default, List<double> bitmapSize = default, double? capOverlap = default, string capSprite = default, List<Node3d> children = default, bool? childrenInheritLayer = default, List<Keyframe4> color = default, bool? drawBelowParent = default, double? edgeOverlap = default, string edgeSprite = default, bool? enableEndCap = default, bool? enableStartCap = default, List<Keyframe3> end = default, List<Keyframe1> endThickness = default, List<MeshFace> faces = default, double? frameDelay = default, List<string> frames = default, bool? has3d = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, bool? isCamera = default, bool? isScene = default, Node3dKind? kind = default, OsbLayer? layer = default, Dictionary<string, string> materials = default, string name = default, List<Keyframe1> opacity = default, List<Keyframe4> orientation = default, bool? orientedCaps = default, int? origin = default, List<Keyframe3> pivot = default, List<List<Keyframe3>> points = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, LegacyAxis? rotationMode = default, List<Keyframe1> rotationX = default, List<Keyframe1> rotationY = default, List<Keyframe1> rotationZ = default, List<Keyframe3> scale = default, Scene2d scene2d = default, double? sortIndex = default, SorterType? sorter = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe3> start = default, List<Keyframe1> startThickness = default, List<Keyframe1> thickness = default, TransformTimeline3d timeline = default, bool? useDistanceFade = default, List<Vector3> vertices = default, bool? was3d = default, bool? withinComposition = default, List<Keyframe1> zDepth = default)
+        public Object3d(List<ActiveSpan> activeSpans = default, bool? additive = default, List<double> bitmapSize = default, double? capOverlap = default, string capSprite = default, List<Node3d> children = default, bool? childrenInheritLayer = default, List<Keyframe4> color = default, bool dofDisabled = default, int dofLevel = default, List<DOFSpriteInfo> dofSprites = default, bool? drawBelowParent = default, double? edgeOverlap = default, string edgeSprite = default, bool? enableEndCap = default, bool? enableStartCap = default, List<Keyframe3> end = default, List<Keyframe1> endThickness = default, List<MeshFace> faces = default, double? frameDelay = default, List<string> frames = default, bool? has3d = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, bool? isCamera = default, bool? isScene = default, Node3dKind? kind = default, OsbLayer? layer = default, bool lodDisabled = default, int lodLevel = default, List<LODSpriteInfo> lodSprites = default, Dictionary<string, string> materials = default, string name = default, List<Keyframe1> opacity = default, List<Keyframe4> orientation = default, bool? orientedCaps = default, int? origin = default, List<Keyframe3> pivot = default, List<List<Keyframe3>> points = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, LegacyAxis? rotationMode = default, List<Keyframe1> rotationX = default, List<Keyframe1> rotationY = default, List<Keyframe1> rotationZ = default, List<Keyframe3> scale = default, Scene2d scene2d = default, double? sortIndex = default, SorterType? sorter = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe3> start = default, List<Keyframe1> startThickness = default, List<Keyframe1> thickness = default, TransformTimeline3d timeline = default, bool? useDistanceFade = default, List<Vector3> vertices = default, bool? was3d = default, bool? withinComposition = default, List<Keyframe1> zDepth = default)
         {
             this.ActiveSpans = activeSpans;
             this.Additive = additive;
@@ -137,6 +143,9 @@ namespace tochiRes.osbTK.Model
             this.Children = children;
             this.ChildrenInheritLayer = childrenInheritLayer;
             this.Color = color;
+            this.DofDisabled = dofDisabled;
+            this.DofLevel = dofLevel;
+            this.DofSprites = dofSprites;
             this.DrawBelowParent = drawBelowParent;
             this.EdgeOverlap = edgeOverlap;
             this.EdgeSprite = edgeSprite;
@@ -156,6 +165,9 @@ namespace tochiRes.osbTK.Model
             this.IsScene = isScene;
             this.Kind = kind;
             this.Layer = layer;
+            this.LodDisabled = lodDisabled;
+            this.LodLevel = lodLevel;
+            this.LodSprites = lodSprites;
             this.Materials = materials;
             this.Name = name;
             this.Opacity = opacity;
@@ -243,6 +255,27 @@ namespace tochiRes.osbTK.Model
         /// <value>Tint colour keyframes.</value>
         [DataMember(Name = "color", EmitDefaultValue = false)]
         public List<Keyframe4> Color { get; set; }
+
+        /// <summary>
+        /// Whether depth-of-field fallbacks are disabled for this node.
+        /// </summary>
+        /// <value>Whether depth-of-field fallbacks are disabled for this node.</value>
+        [DataMember(Name = "dofDisabled", EmitDefaultValue = true)]
+        public bool DofDisabled { get; set; }
+
+        /// <summary>
+        /// The active depth-of-field level used to select fallbacks.
+        /// </summary>
+        /// <value>The active depth-of-field level used to select fallbacks.</value>
+        [DataMember(Name = "dofLevel", EmitDefaultValue = false)]
+        public int DofLevel { get; set; }
+
+        /// <summary>
+        /// Depth-of-field fallback textures.
+        /// </summary>
+        /// <value>Depth-of-field fallback textures.</value>
+        [DataMember(Name = "dofSprites", EmitDefaultValue = false)]
+        public List<DOFSpriteInfo> DofSprites { get; set; }
 
         /// <summary>
         /// Whether this object draws below its parent sprite.
@@ -392,6 +425,27 @@ namespace tochiRes.osbTK.Model
         /// <value>Whether this node is a scene root (not itself drawn).</value>
         [DataMember(Name = "isScene", EmitDefaultValue = true)]
         public bool? IsScene { get; set; }
+
+        /// <summary>
+        /// Whether level-of-detail fallbacks are disabled for this node.
+        /// </summary>
+        /// <value>Whether level-of-detail fallbacks are disabled for this node.</value>
+        [DataMember(Name = "lodDisabled", EmitDefaultValue = true)]
+        public bool LodDisabled { get; set; }
+
+        /// <summary>
+        /// The active level-of-detail level used to select fallbacks.
+        /// </summary>
+        /// <value>The active level-of-detail level used to select fallbacks.</value>
+        [DataMember(Name = "lodLevel", EmitDefaultValue = false)]
+        public int LodLevel { get; set; }
+
+        /// <summary>
+        /// Level-of-detail fallback textures.
+        /// </summary>
+        /// <value>Level-of-detail fallback textures.</value>
+        [DataMember(Name = "lodSprites", EmitDefaultValue = false)]
+        public List<LODSpriteInfo> LodSprites { get; set; }
 
         /// <summary>
         /// Material name -&gt; sprite path.
@@ -605,6 +659,9 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Children: ").Append(Children).Append("\n");
             sb.Append("  ChildrenInheritLayer: ").Append(ChildrenInheritLayer).Append("\n");
             sb.Append("  Color: ").Append(Color).Append("\n");
+            sb.Append("  DofDisabled: ").Append(DofDisabled).Append("\n");
+            sb.Append("  DofLevel: ").Append(DofLevel).Append("\n");
+            sb.Append("  DofSprites: ").Append(DofSprites).Append("\n");
             sb.Append("  DrawBelowParent: ").Append(DrawBelowParent).Append("\n");
             sb.Append("  EdgeOverlap: ").Append(EdgeOverlap).Append("\n");
             sb.Append("  EdgeSprite: ").Append(EdgeSprite).Append("\n");
@@ -626,6 +683,9 @@ namespace tochiRes.osbTK.Model
             sb.Append("  IsScene: ").Append(IsScene).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
+            sb.Append("  LodDisabled: ").Append(LodDisabled).Append("\n");
+            sb.Append("  LodLevel: ").Append(LodLevel).Append("\n");
+            sb.Append("  LodSprites: ").Append(LodSprites).Append("\n");
             sb.Append("  Materials: ").Append(Materials).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Opacity: ").Append(Opacity).Append("\n");
@@ -676,6 +736,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // DofLevel (int) minimum
+            if (this.DofLevel < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for DofLevel, must be a value greater than or equal to 0.", new [] { "DofLevel" });
+            }
+
             // Id (long?) minimum
             if (this.Id < (long?)0)
             {
@@ -686,6 +752,12 @@ namespace tochiRes.osbTK.Model
             if (this.Index < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Index, must be a value greater than or equal to 0.", new [] { "Index" });
+            }
+
+            // LodLevel (int) minimum
+            if (this.LodLevel < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for LodLevel, must be a value greater than or equal to 0.", new [] { "LodLevel" });
             }
 
             // Origin (int?) minimum

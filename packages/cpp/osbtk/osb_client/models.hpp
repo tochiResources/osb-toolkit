@@ -698,6 +698,26 @@ struct ActiveSpan {
     std::optional<double> out_point;
 };
 
+/// Depth-of-field fallback sprite metadata.
+struct DOFSpriteInfo {
+    /// The minimum LOD/detail level at which the fallback applies.
+    std::optional<int> level;
+    /// The fallback opacity multiplier.
+    std::optional<double> opacity;
+    /// The fallback texture path.
+    std::optional<std::string> texture_path;
+};
+
+/// Level-of-detail fallback sprite metadata.
+struct LODSpriteInfo {
+    /// The LOD level at which the fallback applies.
+    std::optional<int> level;
+    /// The fallback opacity multiplier.
+    std::optional<double> opacity;
+    /// The fallback texture path.
+    std::optional<std::string> texture_path;
+};
+
 /// One file copy.
 struct AssetCopyEntry {
     /// The absolute source path.
@@ -3560,6 +3580,12 @@ struct Node2dModel {
     std::optional<std::vector<ActiveSpan>> active_spans;
     /// Child nodes.
     std::optional<std::vector<Node2dModel>> children;
+    /// Whether depth-of-field fallbacks are disabled for this node.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level used to select fallbacks.
+    std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
     std::optional<int> id;
     /// The node's zero-based index among its parent's children (`0` for a root node).
@@ -3574,6 +3600,12 @@ struct Node2dModel {
     std::optional<sdk::OsbLayer> layer;
     /// A line leaf; absent for other node kinds.
     std::optional<Line2dModel> line;
+    /// Whether level-of-detail fallbacks are disabled for this node.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level used to select fallbacks.
+    std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A mesh leaf; absent for other node kinds.
     std::optional<Mesh2dModel> mesh;
     /// A label for debugging.
@@ -3664,6 +3696,12 @@ struct Node3dModel {
     std::optional<bool> children_inherit_layer;
     /// Tint colour keyframes.
     std::optional<std::vector<Keyframe4>> color;
+    /// Whether depth-of-field fallbacks are disabled for this node.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level used to select fallbacks.
+    std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether this object draws below its parent sprite.
     std::optional<bool> draw_below_parent;
     /// Minimum visible edge height for Line3dEx.
@@ -3706,6 +3744,12 @@ struct Node3dModel {
     std::optional<std::string> kind;
     /// The osu! layer this object's sprites are written to.
     std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail fallbacks are disabled for this node.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level used to select fallbacks.
+    std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// Material name -> sprite path.
     std::optional<std::string> materials;
     /// A label for debugging.

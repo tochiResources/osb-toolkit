@@ -20,7 +20,11 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.OsbLoopType;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -58,6 +62,21 @@ public class Sprite3dCreateRequest {
   @javax.annotation.Nullable
   private Boolean additive;
 
+  public static final String SERIALIZED_NAME_DOF_DISABLED = "dofDisabled";
+  @SerializedName(SERIALIZED_NAME_DOF_DISABLED)
+  @javax.annotation.Nullable
+  private Boolean dofDisabled;
+
+  public static final String SERIALIZED_NAME_DOF_LEVEL = "dofLevel";
+  @SerializedName(SERIALIZED_NAME_DOF_LEVEL)
+  @javax.annotation.Nullable
+  private Integer dofLevel;
+
+  public static final String SERIALIZED_NAME_DOF_SPRITES = "dofSprites";
+  @SerializedName(SERIALIZED_NAME_DOF_SPRITES)
+  @javax.annotation.Nullable
+  private List<DOFSpriteInfo> dofSprites = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_FRAME_DELAY = "frameDelay";
   @SerializedName(SERIALIZED_NAME_FRAME_DELAY)
   @javax.annotation.Nullable
@@ -67,6 +86,21 @@ public class Sprite3dCreateRequest {
   @SerializedName(SERIALIZED_NAME_FRAMES)
   @javax.annotation.Nullable
   private Integer frames;
+
+  public static final String SERIALIZED_NAME_LOD_DISABLED = "lodDisabled";
+  @SerializedName(SERIALIZED_NAME_LOD_DISABLED)
+  @javax.annotation.Nullable
+  private Boolean lodDisabled;
+
+  public static final String SERIALIZED_NAME_LOD_LEVEL = "lodLevel";
+  @SerializedName(SERIALIZED_NAME_LOD_LEVEL)
+  @javax.annotation.Nullable
+  private Integer lodLevel;
+
+  public static final String SERIALIZED_NAME_LOD_SPRITES = "lodSprites";
+  @SerializedName(SERIALIZED_NAME_LOD_SPRITES)
+  @javax.annotation.Nullable
+  private List<LODSpriteInfo> lodSprites = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_LOOP_TYPE = "loopType";
   @SerializedName(SERIALIZED_NAME_LOOP_TYPE)
@@ -119,6 +153,72 @@ public class Sprite3dCreateRequest {
   }
 
 
+  public Sprite3dCreateRequest dofDisabled(@javax.annotation.Nullable Boolean dofDisabled) {
+    this.dofDisabled = dofDisabled;
+    return this;
+  }
+
+  /**
+   * Whether depth-of-field fallbacks are disabled.
+   * @return dofDisabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getDofDisabled() {
+    return dofDisabled;
+  }
+
+  public void setDofDisabled(@javax.annotation.Nullable Boolean dofDisabled) {
+    this.dofDisabled = dofDisabled;
+  }
+
+
+  public Sprite3dCreateRequest dofLevel(@javax.annotation.Nullable Integer dofLevel) {
+    this.dofLevel = dofLevel;
+    return this;
+  }
+
+  /**
+   * The active depth-of-field level.
+   * minimum: 0
+   * @return dofLevel
+   */
+  @javax.annotation.Nullable
+  public Integer getDofLevel() {
+    return dofLevel;
+  }
+
+  public void setDofLevel(@javax.annotation.Nullable Integer dofLevel) {
+    this.dofLevel = dofLevel;
+  }
+
+
+  public Sprite3dCreateRequest dofSprites(@javax.annotation.Nullable List<DOFSpriteInfo> dofSprites) {
+    this.dofSprites = dofSprites;
+    return this;
+  }
+
+  public Sprite3dCreateRequest addDofSpritesItem(DOFSpriteInfo dofSpritesItem) {
+    if (this.dofSprites == null) {
+      this.dofSprites = new ArrayList<>();
+    }
+    this.dofSprites.add(dofSpritesItem);
+    return this;
+  }
+
+  /**
+   * Depth-of-field fallback textures.
+   * @return dofSprites
+   */
+  @javax.annotation.Nullable
+  public List<DOFSpriteInfo> getDofSprites() {
+    return dofSprites;
+  }
+
+  public void setDofSprites(@javax.annotation.Nullable List<DOFSpriteInfo> dofSprites) {
+    this.dofSprites = dofSprites;
+  }
+
+
   public Sprite3dCreateRequest frameDelay(@javax.annotation.Nullable Double frameDelay) {
     this.frameDelay = frameDelay;
     return this;
@@ -154,6 +254,72 @@ public class Sprite3dCreateRequest {
 
   public void setFrames(@javax.annotation.Nullable Integer frames) {
     this.frames = frames;
+  }
+
+
+  public Sprite3dCreateRequest lodDisabled(@javax.annotation.Nullable Boolean lodDisabled) {
+    this.lodDisabled = lodDisabled;
+    return this;
+  }
+
+  /**
+   * Whether level-of-detail fallbacks are disabled.
+   * @return lodDisabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getLodDisabled() {
+    return lodDisabled;
+  }
+
+  public void setLodDisabled(@javax.annotation.Nullable Boolean lodDisabled) {
+    this.lodDisabled = lodDisabled;
+  }
+
+
+  public Sprite3dCreateRequest lodLevel(@javax.annotation.Nullable Integer lodLevel) {
+    this.lodLevel = lodLevel;
+    return this;
+  }
+
+  /**
+   * The active level-of-detail level.
+   * minimum: 0
+   * @return lodLevel
+   */
+  @javax.annotation.Nullable
+  public Integer getLodLevel() {
+    return lodLevel;
+  }
+
+  public void setLodLevel(@javax.annotation.Nullable Integer lodLevel) {
+    this.lodLevel = lodLevel;
+  }
+
+
+  public Sprite3dCreateRequest lodSprites(@javax.annotation.Nullable List<LODSpriteInfo> lodSprites) {
+    this.lodSprites = lodSprites;
+    return this;
+  }
+
+  public Sprite3dCreateRequest addLodSpritesItem(LODSpriteInfo lodSpritesItem) {
+    if (this.lodSprites == null) {
+      this.lodSprites = new ArrayList<>();
+    }
+    this.lodSprites.add(lodSpritesItem);
+    return this;
+  }
+
+  /**
+   * Level-of-detail fallback textures.
+   * @return lodSprites
+   */
+  @javax.annotation.Nullable
+  public List<LODSpriteInfo> getLodSprites() {
+    return lodSprites;
+  }
+
+  public void setLodSprites(@javax.annotation.Nullable List<LODSpriteInfo> lodSprites) {
+    this.lodSprites = lodSprites;
   }
 
 
@@ -245,8 +411,14 @@ public class Sprite3dCreateRequest {
     }
     Sprite3dCreateRequest sprite3dCreateRequest = (Sprite3dCreateRequest) o;
     return Objects.equals(this.additive, sprite3dCreateRequest.additive) &&
+        Objects.equals(this.dofDisabled, sprite3dCreateRequest.dofDisabled) &&
+        Objects.equals(this.dofLevel, sprite3dCreateRequest.dofLevel) &&
+        Objects.equals(this.dofSprites, sprite3dCreateRequest.dofSprites) &&
         Objects.equals(this.frameDelay, sprite3dCreateRequest.frameDelay) &&
         Objects.equals(this.frames, sprite3dCreateRequest.frames) &&
+        Objects.equals(this.lodDisabled, sprite3dCreateRequest.lodDisabled) &&
+        Objects.equals(this.lodLevel, sprite3dCreateRequest.lodLevel) &&
+        Objects.equals(this.lodSprites, sprite3dCreateRequest.lodSprites) &&
         Objects.equals(this.loopType, sprite3dCreateRequest.loopType) &&
         Objects.equals(this.name, sprite3dCreateRequest.name) &&
         Objects.equals(this.origin, sprite3dCreateRequest.origin) &&
@@ -259,7 +431,7 @@ public class Sprite3dCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, frameDelay, frames, loopType, name, origin, texturePath);
+    return Objects.hash(additive, dofDisabled, dofLevel, dofSprites, frameDelay, frames, lodDisabled, lodLevel, lodSprites, loopType, name, origin, texturePath);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -274,8 +446,14 @@ public class Sprite3dCreateRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class Sprite3dCreateRequest {\n");
     sb.append("    additive: ").append(toIndentedString(additive)).append("\n");
+    sb.append("    dofDisabled: ").append(toIndentedString(dofDisabled)).append("\n");
+    sb.append("    dofLevel: ").append(toIndentedString(dofLevel)).append("\n");
+    sb.append("    dofSprites: ").append(toIndentedString(dofSprites)).append("\n");
     sb.append("    frameDelay: ").append(toIndentedString(frameDelay)).append("\n");
     sb.append("    frames: ").append(toIndentedString(frames)).append("\n");
+    sb.append("    lodDisabled: ").append(toIndentedString(lodDisabled)).append("\n");
+    sb.append("    lodLevel: ").append(toIndentedString(lodLevel)).append("\n");
+    sb.append("    lodSprites: ").append(toIndentedString(lodSprites)).append("\n");
     sb.append("    loopType: ").append(toIndentedString(loopType)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
@@ -298,7 +476,7 @@ public class Sprite3dCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "frameDelay", "frames", "loopType", "name", "origin", "texturePath"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "dofDisabled", "dofLevel", "dofSprites", "frameDelay", "frames", "lodDisabled", "lodLevel", "lodSprites", "loopType", "name", "origin", "texturePath"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("texturePath"));
@@ -332,6 +510,34 @@ public class Sprite3dCreateRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("dofSprites") != null && !jsonObj.get("dofSprites").isJsonNull()) {
+        JsonArray jsonArraydofSprites = jsonObj.getAsJsonArray("dofSprites");
+        if (jsonArraydofSprites != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("dofSprites").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `dofSprites` to be an array in the JSON string but got `%s`", jsonObj.get("dofSprites").toString()));
+          }
+
+          // validate the optional field `dofSprites` (array)
+          for (int i = 0; i < jsonArraydofSprites.size(); i++) {
+            DOFSpriteInfo.validateJsonElement(jsonArraydofSprites.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("lodSprites") != null && !jsonObj.get("lodSprites").isJsonNull()) {
+        JsonArray jsonArraylodSprites = jsonObj.getAsJsonArray("lodSprites");
+        if (jsonArraylodSprites != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("lodSprites").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `lodSprites` to be an array in the JSON string but got `%s`", jsonObj.get("lodSprites").toString()));
+          }
+
+          // validate the optional field `lodSprites` (array)
+          for (int i = 0; i < jsonArraylodSprites.size(); i++) {
+            LODSpriteInfo.validateJsonElement(jsonArraylodSprites.get(i));
+          };
+        }
+      }
       // validate the optional field `loopType`
       if (jsonObj.get("loopType") != null && !jsonObj.get("loopType").isJsonNull()) {
         OsbLoopType.validateJsonElement(jsonObj.get("loopType"));

@@ -20,6 +20,15 @@ pub struct Object2d {
     /// Child nodes.
     #[serde(rename = "children", skip_serializing_if = "Option::is_none")]
     pub children: Option<Vec<models::Node2d>>,
+    /// Whether depth-of-field fallbacks are disabled for this node.
+    #[serde(rename = "dofDisabled", skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level used to select fallbacks.
+    #[serde(rename = "dofLevel", skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(rename = "dofSprites", skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
     #[serde(
         rename = "id",
@@ -71,6 +80,15 @@ pub struct Object2d {
         skip_serializing_if = "Option::is_none"
     )]
     pub line: Option<Option<Box<models::Line2d>>>,
+    /// Whether level-of-detail fallbacks are disabled for this node.
+    #[serde(rename = "lodDisabled", skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level used to select fallbacks.
+    #[serde(rename = "lodLevel", skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(rename = "lodSprites", skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// A mesh leaf; absent for other node kinds.
     #[serde(
         rename = "mesh",
@@ -127,6 +145,9 @@ impl Object2d {
         Object2d {
             active_spans: None,
             children: None,
+            dof_disabled: None,
+            dof_level: None,
+            dof_sprites: None,
             id: None,
             index,
             inherits_color: None,
@@ -134,6 +155,9 @@ impl Object2d {
             inherits_transform: None,
             layer: None,
             line: None,
+            lod_disabled: None,
+            lod_level: None,
+            lod_sprites: None,
             mesh: None,
             name: None,
             sprite: None,

@@ -21,11 +21,13 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.storyboard.active_span import ActiveSpan
+from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe2 import Keyframe2
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
 from osbtk.models.orientation.legacy_axis import LegacyAxis
+from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.mesh_face import MeshFace
 from osbtk.models.storyboard.node3d_kind import Node3dKind
 from osbtk.models.core.osb_layer import OsbLayer
@@ -48,6 +50,9 @@ class Node3d(BaseModel):
     children: Optional[List[Node3d]] = Field(default=None, description="Child nodes.")
     children_inherit_layer: Optional[StrictBool] = Field(default=None, description="Whether this object's children inherit its osu! layer.", alias="childrenInheritLayer")
     color: Optional[List[Keyframe4]] = Field(default=None, description="Tint colour keyframes.")
+    dof_disabled: Optional[StrictBool] = Field(default=None, description="Whether depth-of-field fallbacks are disabled for this node.", alias="dofDisabled")
+    dof_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active depth-of-field level used to select fallbacks.", alias="dofLevel")
+    dof_sprites: Optional[List[DOFSpriteInfo]] = Field(default=None, description="Depth-of-field fallback textures.", alias="dofSprites")
     draw_below_parent: Optional[StrictBool] = Field(default=None, description="Whether this object draws below its parent sprite.", alias="drawBelowParent")
     edge_overlap: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Minimum visible edge height for Line3dEx.", alias="edgeOverlap")
     edge_sprite: Optional[StrictStr] = Field(default=None, description="Optional Line3dEx edge sprite path.", alias="edgeSprite")
@@ -69,6 +74,9 @@ class Node3d(BaseModel):
     is_scene: Optional[StrictBool] = Field(default=None, description="Whether this node is a scene root (not itself drawn).", alias="isScene")
     kind: Optional[Node3dKind] = Field(default=None, description="The object kind; omitted inputs are inferred from their fields.")
     layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer this object's sprites are written to.")
+    lod_disabled: Optional[StrictBool] = Field(default=None, description="Whether level-of-detail fallbacks are disabled for this node.", alias="lodDisabled")
+    lod_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active level-of-detail level used to select fallbacks.", alias="lodLevel")
+    lod_sprites: Optional[List[LODSpriteInfo]] = Field(default=None, description="Level-of-detail fallback textures.", alias="lodSprites")
     materials: Optional[Dict[str, StrictStr]] = Field(default=None, description="Material name -> sprite path.")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     opacity: Optional[List[Keyframe1]] = Field(default=None, description="Opacity keyframes.")
@@ -99,7 +107,7 @@ class Node3d(BaseModel):
     was3d: Optional[StrictBool] = Field(default=None, description="Whether this node was authored as 3D (used by sorter strategies).")
     within_composition: Optional[StrictBool] = Field(default=None, description="Whether this object belongs to a composition group.", alias="withinComposition")
     z_depth: Optional[List[Keyframe1]] = Field(default=None, description="Painter's-algorithm depth keyframes.", alias="zDepth")
-    __properties: ClassVar[List[str]] = ["activeSpans", "additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"]
+    __properties: ClassVar[List[str]] = ["activeSpans", "additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "dofDisabled", "dofLevel", "dofSprites", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "id", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "lodDisabled", "lodLevel", "lodSprites", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -162,6 +170,12 @@ class Node3d(BaseModel):
             for _item_color in self.color:
                 _items.append(_item_color.to_dict() if _item_color is not None else None)
             _dict['color'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in dof_sprites (list)
+        _items = []
+        if self.dof_sprites:
+            for _item_dof_sprites in self.dof_sprites:
+                _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
+            _dict['dofSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in end (list)
         _items = []
         if self.end:
@@ -180,6 +194,12 @@ class Node3d(BaseModel):
             for _item_faces in self.faces:
                 _items.append(_item_faces.to_dict() if _item_faces is not None else None)
             _dict['faces'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in lod_sprites (list)
+        _items = []
+        if self.lod_sprites:
+            for _item_lod_sprites in self.lod_sprites:
+                _items.append(_item_lod_sprites.to_dict() if _item_lod_sprites is not None else None)
+            _dict['lodSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in opacity (list)
         _items = []
         if self.opacity:
@@ -470,6 +490,9 @@ class Node3d(BaseModel):
             "children": [Node3d.from_dict(_item) for _item in obj["children"]] if obj.get("children") is not None else None,
             "childrenInheritLayer": obj.get("childrenInheritLayer"),
             "color": [Keyframe4.from_dict(_item) for _item in obj["color"]] if obj.get("color") is not None else None,
+            "dofDisabled": obj.get("dofDisabled"),
+            "dofLevel": obj.get("dofLevel"),
+            "dofSprites": [DOFSpriteInfo.from_dict(_item) for _item in obj["dofSprites"]] if obj.get("dofSprites") is not None else None,
             "drawBelowParent": obj.get("drawBelowParent"),
             "edgeOverlap": obj.get("edgeOverlap"),
             "edgeSprite": obj.get("edgeSprite"),
@@ -491,6 +514,9 @@ class Node3d(BaseModel):
             "isScene": obj.get("isScene"),
             "kind": obj.get("kind"),
             "layer": obj.get("layer"),
+            "lodDisabled": obj.get("lodDisabled"),
+            "lodLevel": obj.get("lodLevel"),
+            "lodSprites": [LODSpriteInfo.from_dict(_item) for _item in obj["lodSprites"]] if obj.get("lodSprites") is not None else None,
             "materials": obj.get("materials"),
             "name": obj.get("name"),
             "opacity": [Keyframe1.from_dict(_item) for _item in obj["opacity"]] if obj.get("opacity") is not None else None,

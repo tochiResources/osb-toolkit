@@ -24,6 +24,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.ActiveSpan;
+import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.OsbLayer;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -76,6 +78,11 @@ public class Object2dConfiguration {
   @javax.annotation.Nullable
   private Integer dofLevel;
 
+  public static final String SERIALIZED_NAME_DOF_SPRITES = "dofSprites";
+  @SerializedName(SERIALIZED_NAME_DOF_SPRITES)
+  @javax.annotation.Nullable
+  private List<DOFSpriteInfo> dofSprites;
+
   public static final String SERIALIZED_NAME_EXCLUDE = "exclude";
   @SerializedName(SERIALIZED_NAME_EXCLUDE)
   @javax.annotation.Nullable
@@ -95,6 +102,11 @@ public class Object2dConfiguration {
   @SerializedName(SERIALIZED_NAME_LOD_LEVEL)
   @javax.annotation.Nullable
   private Integer lodLevel;
+
+  public static final String SERIALIZED_NAME_LOD_SPRITES = "lodSprites";
+  @SerializedName(SERIALIZED_NAME_LOD_SPRITES)
+  @javax.annotation.Nullable
+  private List<LODSpriteInfo> lodSprites;
 
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -189,6 +201,33 @@ public class Object2dConfiguration {
   }
 
 
+  public Object2dConfiguration dofSprites(@javax.annotation.Nullable List<DOFSpriteInfo> dofSprites) {
+    this.dofSprites = dofSprites;
+    return this;
+  }
+
+  public Object2dConfiguration addDofSpritesItem(DOFSpriteInfo dofSpritesItem) {
+    if (this.dofSprites == null) {
+      this.dofSprites = new ArrayList<>();
+    }
+    this.dofSprites.add(dofSpritesItem);
+    return this;
+  }
+
+  /**
+   * Depth-of-field fallback textures.
+   * @return dofSprites
+   */
+  @javax.annotation.Nullable
+  public List<DOFSpriteInfo> getDofSprites() {
+    return dofSprites;
+  }
+
+  public void setDofSprites(@javax.annotation.Nullable List<DOFSpriteInfo> dofSprites) {
+    this.dofSprites = dofSprites;
+  }
+
+
   public Object2dConfiguration exclude(@javax.annotation.Nullable Boolean exclude) {
     this.exclude = exclude;
     return this;
@@ -266,6 +305,33 @@ public class Object2dConfiguration {
   }
 
 
+  public Object2dConfiguration lodSprites(@javax.annotation.Nullable List<LODSpriteInfo> lodSprites) {
+    this.lodSprites = lodSprites;
+    return this;
+  }
+
+  public Object2dConfiguration addLodSpritesItem(LODSpriteInfo lodSpritesItem) {
+    if (this.lodSprites == null) {
+      this.lodSprites = new ArrayList<>();
+    }
+    this.lodSprites.add(lodSpritesItem);
+    return this;
+  }
+
+  /**
+   * Level-of-detail fallback textures.
+   * @return lodSprites
+   */
+  @javax.annotation.Nullable
+  public List<LODSpriteInfo> getLodSprites() {
+    return lodSprites;
+  }
+
+  public void setLodSprites(@javax.annotation.Nullable List<LODSpriteInfo> lodSprites) {
+    this.lodSprites = lodSprites;
+  }
+
+
   public Object2dConfiguration name(@javax.annotation.Nullable String name) {
     this.name = name;
     return this;
@@ -299,10 +365,12 @@ public class Object2dConfiguration {
         Objects.equals(this.commandSplitThreshold, object2dConfiguration.commandSplitThreshold) &&
         Objects.equals(this.dofDisabled, object2dConfiguration.dofDisabled) &&
         Objects.equals(this.dofLevel, object2dConfiguration.dofLevel) &&
+        Objects.equals(this.dofSprites, object2dConfiguration.dofSprites) &&
         Objects.equals(this.exclude, object2dConfiguration.exclude) &&
         Objects.equals(this.layer, object2dConfiguration.layer) &&
         Objects.equals(this.lodDisabled, object2dConfiguration.lodDisabled) &&
         Objects.equals(this.lodLevel, object2dConfiguration.lodLevel) &&
+        Objects.equals(this.lodSprites, object2dConfiguration.lodSprites) &&
         Objects.equals(this.name, object2dConfiguration.name);
   }
 
@@ -312,7 +380,7 @@ public class Object2dConfiguration {
 
   @Override
   public int hashCode() {
-    return Objects.hash(activeSpans, commandSplitThreshold, dofDisabled, dofLevel, exclude, layer, lodDisabled, lodLevel, name);
+    return Objects.hash(activeSpans, commandSplitThreshold, dofDisabled, dofLevel, dofSprites, exclude, layer, lodDisabled, lodLevel, lodSprites, name);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -330,10 +398,12 @@ public class Object2dConfiguration {
     sb.append("    commandSplitThreshold: ").append(toIndentedString(commandSplitThreshold)).append("\n");
     sb.append("    dofDisabled: ").append(toIndentedString(dofDisabled)).append("\n");
     sb.append("    dofLevel: ").append(toIndentedString(dofLevel)).append("\n");
+    sb.append("    dofSprites: ").append(toIndentedString(dofSprites)).append("\n");
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    lodDisabled: ").append(toIndentedString(lodDisabled)).append("\n");
     sb.append("    lodLevel: ").append(toIndentedString(lodLevel)).append("\n");
+    sb.append("    lodSprites: ").append(toIndentedString(lodSprites)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -353,7 +423,7 @@ public class Object2dConfiguration {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "exclude", "layer", "lodDisabled", "lodLevel", "name"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeSpans", "commandSplitThreshold", "dofDisabled", "dofLevel", "dofSprites", "exclude", "layer", "lodDisabled", "lodLevel", "lodSprites", "name"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -394,9 +464,37 @@ public class Object2dConfiguration {
           };
         }
       }
+      if (jsonObj.get("dofSprites") != null && !jsonObj.get("dofSprites").isJsonNull()) {
+        JsonArray jsonArraydofSprites = jsonObj.getAsJsonArray("dofSprites");
+        if (jsonArraydofSprites != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("dofSprites").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `dofSprites` to be an array in the JSON string but got `%s`", jsonObj.get("dofSprites").toString()));
+          }
+
+          // validate the optional field `dofSprites` (array)
+          for (int i = 0; i < jsonArraydofSprites.size(); i++) {
+            DOFSpriteInfo.validateJsonElement(jsonArraydofSprites.get(i));
+          };
+        }
+      }
       // validate the optional field `layer`
       if (jsonObj.get("layer") != null && !jsonObj.get("layer").isJsonNull()) {
         OsbLayer.validateJsonElement(jsonObj.get("layer"));
+      }
+      if (jsonObj.get("lodSprites") != null && !jsonObj.get("lodSprites").isJsonNull()) {
+        JsonArray jsonArraylodSprites = jsonObj.getAsJsonArray("lodSprites");
+        if (jsonArraylodSprites != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("lodSprites").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `lodSprites` to be an array in the JSON string but got `%s`", jsonObj.get("lodSprites").toString()));
+          }
+
+          // validate the optional field `lodSprites` (array)
+          for (int i = 0; i < jsonArraylodSprites.size(); i++) {
+            LODSpriteInfo.validateJsonElement(jsonArraylodSprites.get(i));
+          };
+        }
       }
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));

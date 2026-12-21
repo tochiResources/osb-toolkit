@@ -422,6 +422,18 @@ inline std::string json(const std::vector<Node2dModel>& value) {
     });
 }
 
+inline std::string json(const std::vector<DOFSpriteInfo>& value) {
+    return detail::array_json(value, [](const DOFSpriteInfo& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<LODSpriteInfo>& value) {
+    return detail::array_json(value, [](const LODSpriteInfo& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<Node3dModel>& value) {
     return detail::array_json(value, [](const Node3dModel& item) {
         return json(item);

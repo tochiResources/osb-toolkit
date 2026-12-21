@@ -20,6 +20,8 @@ struct Animation2dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -28,6 +30,8 @@ struct Animation2dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
     /// The sprite anchor origin.
@@ -46,6 +50,8 @@ struct Animation3dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -54,6 +60,8 @@ struct Animation3dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
@@ -622,10 +630,22 @@ struct Layer2dSpinnerCreateOptions {
 struct Layer2dSpriteCreateOptions {
     /// Whether the sprite composites additively.
     std::optional<bool> additive;
+    /// Whether depth-of-field fallbacks are disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Optional animation frame delay in milliseconds.
     std::optional<double> frame_delay;
     /// Optional animation frame count.
     std::optional<int> frames;
+    /// Whether level-of-detail fallbacks are disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// Optional animation loop mode.
     std::optional<sdk::OsbLoopType> loop_type;
     /// An optional sprite node name for generator lookups.
@@ -776,10 +796,22 @@ struct Layer3dSpinnerCreateOptions {
 struct Layer3dSpriteCreateOptions {
     /// Whether the sprite composites additively.
     std::optional<bool> additive;
+    /// Whether depth-of-field fallbacks are disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Optional animation frame delay in milliseconds.
     std::optional<double> frame_delay;
     /// Optional animation frame count.
     std::optional<int> frames;
+    /// Whether level-of-detail fallbacks are disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// Optional animation loop mode.
     std::optional<sdk::OsbLoopType> loop_type;
     /// An optional sprite node name for generator lookups.
@@ -924,6 +956,8 @@ struct Line2dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// The line end channel.
     std::optional<Channel2d> end;
     /// Whether the object is excluded from output.
@@ -934,6 +968,8 @@ struct Line2dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
     /// The sprite anchor origin.
@@ -962,6 +998,8 @@ struct Line3dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// The extended-line edge overlap.
     std::optional<double> edge_overlap;
     /// The optional extended-line edge sprite.
@@ -982,6 +1020,8 @@ struct Line3dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
     /// Whether extended-line caps rotate with the line direction.
@@ -1040,6 +1080,8 @@ struct Mesh2dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The mesh faces.
@@ -1050,6 +1092,8 @@ struct Mesh2dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// Material name to sprite path.
     std::optional<std::string> materials;
     /// A label for debugging.
@@ -1084,6 +1128,8 @@ struct Mesh3dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The mesh faces.
@@ -1094,6 +1140,8 @@ struct Mesh3dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// Material name to sprite path.
     std::optional<std::string> materials;
     /// A label for debugging.
@@ -1176,6 +1224,8 @@ struct Node2dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -1184,6 +1234,8 @@ struct Node2dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
     /// The sprite anchor origin.
@@ -1336,6 +1388,8 @@ struct Node3dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -1344,6 +1398,8 @@ struct Node3dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
@@ -1502,6 +1558,8 @@ struct Object2dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -1510,6 +1568,8 @@ struct Object2dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
 };
@@ -1622,6 +1682,8 @@ struct Object3dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -1630,6 +1692,8 @@ struct Object3dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
 };
@@ -1998,6 +2062,8 @@ struct Sprite2dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -2006,6 +2072,8 @@ struct Sprite2dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
     /// The sprite anchor origin.
@@ -2024,6 +2092,8 @@ struct Sprite3dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -2032,6 +2102,8 @@ struct Sprite3dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
@@ -2206,6 +2278,8 @@ struct Triangle2dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -2214,6 +2288,8 @@ struct Triangle2dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
     /// The sprite anchor origin.
@@ -2236,6 +2312,8 @@ struct Triangle3dConfigureOptions {
     std::optional<bool> dof_disabled;
     /// The active depth-of-field level.
     std::optional<int> dof_level;
+    /// Depth-of-field fallback textures.
+    std::optional<std::vector<DOFSpriteInfo>> dof_sprites;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
     /// The osu! layer assignment.
@@ -2244,6 +2322,8 @@ struct Triangle3dConfigureOptions {
     std::optional<bool> lod_disabled;
     /// The active level-of-detail level.
     std::optional<int> lod_level;
+    /// Level-of-detail fallback textures.
+    std::optional<std::vector<LODSpriteInfo>> lod_sprites;
     /// A label for debugging.
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).

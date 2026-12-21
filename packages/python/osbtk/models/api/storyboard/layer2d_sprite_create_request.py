@@ -19,7 +19,10 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
+from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.storyboard.layer2d import Layer2d
+from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.core.osb_loop_type import OsbLoopType
 from osbtk.models.core.osb_origin import OsbOrigin
 from typing import Optional, Set
@@ -31,14 +34,20 @@ class Layer2dSpriteCreateRequest(BaseModel):
     Create a 2D sprite or animation on a layer.
     """ # noqa: E501
     additive: Optional[StrictBool] = Field(default=None, description="Whether the sprite composites additively.")
+    dof_disabled: Optional[StrictBool] = Field(default=None, description="Whether depth-of-field fallbacks are disabled.", alias="dofDisabled")
+    dof_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active depth-of-field level.", alias="dofLevel")
+    dof_sprites: Optional[List[DOFSpriteInfo]] = Field(default=None, description="Depth-of-field fallback textures.", alias="dofSprites")
     frame_delay: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Optional animation frame delay in milliseconds.", alias="frameDelay")
     frames: Optional[StrictInt] = Field(default=None, description="Optional animation frame count.")
+    lod_disabled: Optional[StrictBool] = Field(default=None, description="Whether level-of-detail fallbacks are disabled.", alias="lodDisabled")
+    lod_level: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The active level-of-detail level.", alias="lodLevel")
+    lod_sprites: Optional[List[LODSpriteInfo]] = Field(default=None, description="Level-of-detail fallback textures.", alias="lodSprites")
     loop_type: Optional[OsbLoopType] = Field(default=None, description="Optional animation loop mode.", alias="loopType")
     name: Optional[StrictStr] = Field(default=None, description="An optional sprite node name for generator lookups.")
     origin: Optional[OsbOrigin] = Field(default=None, description="The 2D anchor origin.")
     texture_path: StrictStr = Field(description="The sprite texture path.", alias="texturePath")
     layer: Layer2d = Field(description="The layer the object is created on.")
-    __properties: ClassVar[List[str]] = ["additive", "frameDelay", "frames", "loopType", "name", "origin", "texturePath", "layer"]
+    __properties: ClassVar[List[str]] = ["additive", "dofDisabled", "dofLevel", "dofSprites", "frameDelay", "frames", "lodDisabled", "lodLevel", "lodSprites", "loopType", "name", "origin", "texturePath", "layer"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,6 +88,18 @@ class Layer2dSpriteCreateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in dof_sprites (list)
+        _items = []
+        if self.dof_sprites:
+            for _item_dof_sprites in self.dof_sprites:
+                _items.append(_item_dof_sprites.to_dict() if _item_dof_sprites is not None else None)
+            _dict['dofSprites'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in lod_sprites (list)
+        _items = []
+        if self.lod_sprites:
+            for _item_lod_sprites in self.lod_sprites:
+                _items.append(_item_lod_sprites.to_dict() if _item_lod_sprites is not None else None)
+            _dict['lodSprites'] = _items
         # override the default output from pydantic by calling `to_dict()` of layer
         if self.layer:
             _dict['layer'] = self.layer.to_dict()
@@ -125,8 +146,14 @@ class Layer2dSpriteCreateRequest(BaseModel):
 
         _obj = cls.model_validate({
             "additive": obj.get("additive"),
+            "dofDisabled": obj.get("dofDisabled"),
+            "dofLevel": obj.get("dofLevel"),
+            "dofSprites": [DOFSpriteInfo.from_dict(_item) for _item in obj["dofSprites"]] if obj.get("dofSprites") is not None else None,
             "frameDelay": obj.get("frameDelay"),
             "frames": obj.get("frames"),
+            "lodDisabled": obj.get("lodDisabled"),
+            "lodLevel": obj.get("lodLevel"),
+            "lodSprites": [LODSpriteInfo.from_dict(_item) for _item in obj["lodSprites"]] if obj.get("lodSprites") is not None else None,
             "loopType": obj.get("loopType"),
             "name": obj.get("name"),
             "origin": obj.get("origin"),

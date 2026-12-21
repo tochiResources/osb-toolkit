@@ -6,7 +6,9 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Mesh3dAPI;
 import moe.tochi.osbtk.model.ActiveSpan;
+import moe.tochi.osbtk.model.DOFSpriteInfo;
 import moe.tochi.osbtk.model.Keyframe3;
+import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Mesh3dConfigureRequest;
 import moe.tochi.osbtk.model.Mesh3dInfo;
 import moe.tochi.osbtk.model.Mesh3dRotationFlipRequest;
@@ -103,11 +105,13 @@ public abstract class Mesh3d extends Sprite3d implements AutoCloseable {
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
+            .dofSprites(options.dofSprites)
             .exclude(options.exclude)
             .faces(options.faces)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
+            .lodSprites(options.lodSprites)
             .materials(options.materials)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))

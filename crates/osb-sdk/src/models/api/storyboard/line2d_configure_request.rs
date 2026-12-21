@@ -46,6 +46,14 @@ pub struct Line2dConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub dof_level: Option<Option<i32>>,
+    /// Depth-of-field fallback textures.
+    #[serde(
+        rename = "dofSprites",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub dof_sprites: Option<Option<Vec<models::DofSpriteInfo>>>,
     /// Whether the object is excluded from output.
     #[serde(
         rename = "exclude",
@@ -78,6 +86,14 @@ pub struct Line2dConfigureRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub lod_level: Option<Option<i32>>,
+    /// Level-of-detail fallback textures.
+    #[serde(
+        rename = "lodSprites",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub lod_sprites: Option<Option<Vec<models::LodSpriteInfo>>>,
     /// A label for debugging.
     #[serde(
         rename = "name",
@@ -152,10 +168,12 @@ impl Line2dConfigureRequest {
             command_split_threshold: None,
             dof_disabled: None,
             dof_level: None,
+            dof_sprites: None,
             exclude: None,
             layer: None,
             lod_disabled: None,
             lod_level: None,
+            lod_sprites: None,
             name: None,
             object: None,
             origin: None,

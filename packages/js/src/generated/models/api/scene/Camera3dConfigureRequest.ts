@@ -20,6 +20,13 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../../core/OsbLayer';
+import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from '../../storyboard/LODSpriteInfo';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
     ActiveSpanFromJSON,
@@ -41,6 +48,13 @@ import {
     Vector3ToJSON,
     Vector3ToJSONTyped,
 } from '../../core/Vector3';
+import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
+import {
+    DOFSpriteInfoFromJSON,
+    DOFSpriteInfoFromJSONTyped,
+    DOFSpriteInfoToJSON,
+    DOFSpriteInfoToJSONTyped,
+} from '../../storyboard/DOFSpriteInfo';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
     Object3dFromJSON,
@@ -75,6 +89,10 @@ export interface Camera3dConfigureRequest {
      */
     dofLevel?: number | null;
     /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: Array<DOFSpriteInfo> | null;
+    /**
      * Whether the object is excluded from output.
      */
     exclude?: boolean | null;
@@ -90,6 +108,10 @@ export interface Camera3dConfigureRequest {
      * The active level-of-detail level.
      */
     lodLevel?: number | null;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: Array<LODSpriteInfo> | null;
     /**
      * A label for debugging.
      */
@@ -149,10 +171,12 @@ export function Camera3dConfigureRequestFromJSONTyped(json: any, ignoreDiscrimin
         'commandSplitThreshold': json['commandSplitThreshold'] === undefined ? undefined : json['commandSplitThreshold'] === null ? null : json['commandSplitThreshold'],
         'dofDisabled': json['dofDisabled'] === undefined ? undefined : json['dofDisabled'] === null ? null : json['dofDisabled'],
         'dofLevel': json['dofLevel'] === undefined ? undefined : json['dofLevel'] === null ? null : json['dofLevel'],
+        'dofSprites': json['dofSprites'] === undefined ? undefined : json['dofSprites'] === null ? null : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
         'exclude': json['exclude'] === undefined ? undefined : json['exclude'] === null ? null : json['exclude'],
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
         'lodDisabled': json['lodDisabled'] === undefined ? undefined : json['lodDisabled'] === null ? null : json['lodDisabled'],
         'lodLevel': json['lodLevel'] === undefined ? undefined : json['lodLevel'] === null ? null : json['lodLevel'],
+        'lodSprites': json['lodSprites'] === undefined ? undefined : json['lodSprites'] === null ? null : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'object': json['object'] === undefined ? undefined : json['object'] === null ? null : Object3dFromJSON(json['object']),
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
@@ -184,10 +208,12 @@ export function Camera3dConfigureRequestToJSONTyped(value?: Camera3dConfigureReq
         'commandSplitThreshold': value['commandSplitThreshold'],
         'dofDisabled': value['dofDisabled'],
         'dofLevel': value['dofLevel'],
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
         'exclude': value['exclude'],
         'layer': OsbLayerToJSON(value['layer']),
         'lodDisabled': value['lodDisabled'],
         'lodLevel': value['lodLevel'],
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
         'name': value['name'],
         'object': Object3dToJSON(value['object']),
         'origin': value['origin'],

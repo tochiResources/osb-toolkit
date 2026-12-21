@@ -54,11 +54,29 @@ func (c *layer3dBase) CreateAnimation(ctx context.Context, options osbClient.Lay
 	if options.Additive != nil {
 		body.SetAdditive(*options.Additive)
 	}
+	if options.DofDisabled != nil {
+		body.SetDofDisabled(*options.DofDisabled)
+	}
+	if options.DofLevel != nil {
+		body.SetDofLevel(*options.DofLevel)
+	}
+	if options.DofSprites != nil {
+		body.SetDofSprites(options.DofSprites)
+	}
 	if options.FrameDelay != nil {
 		body.SetFrameDelay(*options.FrameDelay)
 	}
 	if options.Frames != nil {
 		body.SetFrames(*options.Frames)
+	}
+	if options.LodDisabled != nil {
+		body.SetLodDisabled(*options.LodDisabled)
+	}
+	if options.LodLevel != nil {
+		body.SetLodLevel(*options.LodLevel)
+	}
+	if options.LodSprites != nil {
+		body.SetLodSprites(options.LodSprites)
 	}
 	if options.LoopType != nil {
 		body.SetLoopType(*options.LoopType)
@@ -282,11 +300,29 @@ func (c *layer3dBase) CreateSprite(ctx context.Context, options osbClient.Layer3
 	if options.Additive != nil {
 		body.SetAdditive(*options.Additive)
 	}
+	if options.DofDisabled != nil {
+		body.SetDofDisabled(*options.DofDisabled)
+	}
+	if options.DofLevel != nil {
+		body.SetDofLevel(*options.DofLevel)
+	}
+	if options.DofSprites != nil {
+		body.SetDofSprites(options.DofSprites)
+	}
 	if options.FrameDelay != nil {
 		body.SetFrameDelay(*options.FrameDelay)
 	}
 	if options.Frames != nil {
 		body.SetFrames(*options.Frames)
+	}
+	if options.LodDisabled != nil {
+		body.SetLodDisabled(*options.LodDisabled)
+	}
+	if options.LodLevel != nil {
+		body.SetLodLevel(*options.LodLevel)
+	}
+	if options.LodSprites != nil {
+		body.SetLodSprites(options.LodSprites)
 	}
 	if options.LoopType != nil {
 		body.SetLoopType(*options.LoopType)

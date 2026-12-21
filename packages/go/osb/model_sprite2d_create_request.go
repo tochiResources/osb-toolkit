@@ -23,10 +23,22 @@ var _ MappedNullable = &Sprite2dCreateRequest{}
 type Sprite2dCreateRequest struct {
 	// Whether the sprite composites additively.
 	Additive NullableBool `json:"additive,omitempty"`
+	// Whether depth-of-field fallbacks are disabled.
+	DofDisabled *bool `json:"dofDisabled,omitempty"`
+	// The active depth-of-field level.
+	DofLevel *int32 `json:"dofLevel,omitempty"`
+	// Depth-of-field fallback textures.
+	DofSprites []DOFSpriteInfo `json:"dofSprites,omitempty"`
 	// Optional animation frame delay in milliseconds.
 	FrameDelay NullableFloat64 `json:"frameDelay,omitempty"`
 	// Optional animation frame count.
 	Frames NullableInt32 `json:"frames,omitempty"`
+	// Whether level-of-detail fallbacks are disabled.
+	LodDisabled *bool `json:"lodDisabled,omitempty"`
+	// The active level-of-detail level.
+	LodLevel *int32 `json:"lodLevel,omitempty"`
+	// Level-of-detail fallback textures.
+	LodSprites []LODSpriteInfo `json:"lodSprites,omitempty"`
 	// Optional animation loop mode.
 	LoopType NullableOsbLoopType `json:"loopType,omitempty"`
 	// An optional sprite node name for generator lookups.
@@ -98,6 +110,102 @@ func (o *Sprite2dCreateRequest) SetAdditiveNil() {
 // UnsetAdditive ensures that no value is present for Additive, not even an explicit nil
 func (o *Sprite2dCreateRequest) UnsetAdditive() {
 	o.Additive.Unset()
+}
+
+// GetDofDisabled returns the DofDisabled field value if set, zero value otherwise.
+func (o *Sprite2dCreateRequest) GetDofDisabled() bool {
+	if o == nil || IsNil(o.DofDisabled) {
+		var ret bool
+		return ret
+	}
+	return *o.DofDisabled
+}
+
+// GetDofDisabledOk returns a tuple with the DofDisabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Sprite2dCreateRequest) GetDofDisabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.DofDisabled) {
+		return nil, false
+	}
+	return o.DofDisabled, true
+}
+
+// HasDofDisabled returns a boolean if a field has been set.
+func (o *Sprite2dCreateRequest) HasDofDisabled() bool {
+	if o != nil && !IsNil(o.DofDisabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetDofDisabled gets a reference to the given bool and assigns it to the DofDisabled field.
+func (o *Sprite2dCreateRequest) SetDofDisabled(v bool) {
+	o.DofDisabled = &v
+}
+
+// GetDofLevel returns the DofLevel field value if set, zero value otherwise.
+func (o *Sprite2dCreateRequest) GetDofLevel() int32 {
+	if o == nil || IsNil(o.DofLevel) {
+		var ret int32
+		return ret
+	}
+	return *o.DofLevel
+}
+
+// GetDofLevelOk returns a tuple with the DofLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Sprite2dCreateRequest) GetDofLevelOk() (*int32, bool) {
+	if o == nil || IsNil(o.DofLevel) {
+		return nil, false
+	}
+	return o.DofLevel, true
+}
+
+// HasDofLevel returns a boolean if a field has been set.
+func (o *Sprite2dCreateRequest) HasDofLevel() bool {
+	if o != nil && !IsNil(o.DofLevel) {
+		return true
+	}
+
+	return false
+}
+
+// SetDofLevel gets a reference to the given int32 and assigns it to the DofLevel field.
+func (o *Sprite2dCreateRequest) SetDofLevel(v int32) {
+	o.DofLevel = &v
+}
+
+// GetDofSprites returns the DofSprites field value if set, zero value otherwise.
+func (o *Sprite2dCreateRequest) GetDofSprites() []DOFSpriteInfo {
+	if o == nil || IsNil(o.DofSprites) {
+		var ret []DOFSpriteInfo
+		return ret
+	}
+	return o.DofSprites
+}
+
+// GetDofSpritesOk returns a tuple with the DofSprites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Sprite2dCreateRequest) GetDofSpritesOk() ([]DOFSpriteInfo, bool) {
+	if o == nil || IsNil(o.DofSprites) {
+		return nil, false
+	}
+	return o.DofSprites, true
+}
+
+// HasDofSprites returns a boolean if a field has been set.
+func (o *Sprite2dCreateRequest) HasDofSprites() bool {
+	if o != nil && !IsNil(o.DofSprites) {
+		return true
+	}
+
+	return false
+}
+
+// SetDofSprites gets a reference to the given []DOFSpriteInfo and assigns it to the DofSprites field.
+func (o *Sprite2dCreateRequest) SetDofSprites(v []DOFSpriteInfo) {
+	o.DofSprites = v
 }
 
 // GetFrameDelay returns the FrameDelay field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -184,6 +292,102 @@ func (o *Sprite2dCreateRequest) SetFramesNil() {
 // UnsetFrames ensures that no value is present for Frames, not even an explicit nil
 func (o *Sprite2dCreateRequest) UnsetFrames() {
 	o.Frames.Unset()
+}
+
+// GetLodDisabled returns the LodDisabled field value if set, zero value otherwise.
+func (o *Sprite2dCreateRequest) GetLodDisabled() bool {
+	if o == nil || IsNil(o.LodDisabled) {
+		var ret bool
+		return ret
+	}
+	return *o.LodDisabled
+}
+
+// GetLodDisabledOk returns a tuple with the LodDisabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Sprite2dCreateRequest) GetLodDisabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.LodDisabled) {
+		return nil, false
+	}
+	return o.LodDisabled, true
+}
+
+// HasLodDisabled returns a boolean if a field has been set.
+func (o *Sprite2dCreateRequest) HasLodDisabled() bool {
+	if o != nil && !IsNil(o.LodDisabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetLodDisabled gets a reference to the given bool and assigns it to the LodDisabled field.
+func (o *Sprite2dCreateRequest) SetLodDisabled(v bool) {
+	o.LodDisabled = &v
+}
+
+// GetLodLevel returns the LodLevel field value if set, zero value otherwise.
+func (o *Sprite2dCreateRequest) GetLodLevel() int32 {
+	if o == nil || IsNil(o.LodLevel) {
+		var ret int32
+		return ret
+	}
+	return *o.LodLevel
+}
+
+// GetLodLevelOk returns a tuple with the LodLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Sprite2dCreateRequest) GetLodLevelOk() (*int32, bool) {
+	if o == nil || IsNil(o.LodLevel) {
+		return nil, false
+	}
+	return o.LodLevel, true
+}
+
+// HasLodLevel returns a boolean if a field has been set.
+func (o *Sprite2dCreateRequest) HasLodLevel() bool {
+	if o != nil && !IsNil(o.LodLevel) {
+		return true
+	}
+
+	return false
+}
+
+// SetLodLevel gets a reference to the given int32 and assigns it to the LodLevel field.
+func (o *Sprite2dCreateRequest) SetLodLevel(v int32) {
+	o.LodLevel = &v
+}
+
+// GetLodSprites returns the LodSprites field value if set, zero value otherwise.
+func (o *Sprite2dCreateRequest) GetLodSprites() []LODSpriteInfo {
+	if o == nil || IsNil(o.LodSprites) {
+		var ret []LODSpriteInfo
+		return ret
+	}
+	return o.LodSprites
+}
+
+// GetLodSpritesOk returns a tuple with the LodSprites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Sprite2dCreateRequest) GetLodSpritesOk() ([]LODSpriteInfo, bool) {
+	if o == nil || IsNil(o.LodSprites) {
+		return nil, false
+	}
+	return o.LodSprites, true
+}
+
+// HasLodSprites returns a boolean if a field has been set.
+func (o *Sprite2dCreateRequest) HasLodSprites() bool {
+	if o != nil && !IsNil(o.LodSprites) {
+		return true
+	}
+
+	return false
+}
+
+// SetLodSprites gets a reference to the given []LODSpriteInfo and assigns it to the LodSprites field.
+func (o *Sprite2dCreateRequest) SetLodSprites(v []LODSpriteInfo) {
+	o.LodSprites = v
 }
 
 // GetLoopType returns the LoopType field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -352,11 +556,29 @@ func (o Sprite2dCreateRequest) ToMap() (map[string]interface{}, error) {
 	if o.Additive.IsSet() {
 		toSerialize["additive"] = o.Additive.Get()
 	}
+	if !IsNil(o.DofDisabled) {
+		toSerialize["dofDisabled"] = o.DofDisabled
+	}
+	if !IsNil(o.DofLevel) {
+		toSerialize["dofLevel"] = o.DofLevel
+	}
+	if !IsNil(o.DofSprites) {
+		toSerialize["dofSprites"] = o.DofSprites
+	}
 	if o.FrameDelay.IsSet() {
 		toSerialize["frameDelay"] = o.FrameDelay.Get()
 	}
 	if o.Frames.IsSet() {
 		toSerialize["frames"] = o.Frames.Get()
+	}
+	if !IsNil(o.LodDisabled) {
+		toSerialize["lodDisabled"] = o.LodDisabled
+	}
+	if !IsNil(o.LodLevel) {
+		toSerialize["lodLevel"] = o.LodLevel
+	}
+	if !IsNil(o.LodSprites) {
+		toSerialize["lodSprites"] = o.LodSprites
 	}
 	if o.LoopType.IsSet() {
 		toSerialize["loopType"] = o.LoopType.Get()

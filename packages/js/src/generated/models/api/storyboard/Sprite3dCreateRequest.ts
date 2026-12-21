@@ -20,6 +20,20 @@ import {
     OsbLoopTypeToJSON,
     OsbLoopTypeToJSONTyped,
 } from '../../core/OsbLoopType';
+import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from '../../storyboard/LODSpriteInfo';
+import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
+import {
+    DOFSpriteInfoFromJSON,
+    DOFSpriteInfoFromJSONTyped,
+    DOFSpriteInfoToJSON,
+    DOFSpriteInfoToJSONTyped,
+} from '../../storyboard/DOFSpriteInfo';
 
 /**
  * Create a 3D sprite node value.
@@ -32,6 +46,18 @@ export interface Sprite3dCreateRequest {
      */
     additive?: boolean | null;
     /**
+     * Whether depth-of-field fallbacks are disabled.
+     */
+    dofDisabled?: boolean;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number;
+    /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: Array<DOFSpriteInfo>;
+    /**
      * Optional animation frame delay in milliseconds.
      */
     frameDelay?: number | null;
@@ -39,6 +65,18 @@ export interface Sprite3dCreateRequest {
      * Optional animation frame count.
      */
     frames?: number | null;
+    /**
+     * Whether level-of-detail fallbacks are disabled.
+     */
+    lodDisabled?: boolean;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: Array<LODSpriteInfo>;
     /**
      * Optional animation loop mode.
      */
@@ -84,8 +122,14 @@ export function Sprite3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminato
     return {
         
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
+        'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
+        'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
+        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
         'frameDelay': json['frameDelay'] === undefined ? undefined : json['frameDelay'] === null ? null : json['frameDelay'],
         'frames': json['frames'] === undefined ? undefined : json['frames'] === null ? null : json['frames'],
+        'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
+        'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
+        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
         'loopType': json['loopType'] === undefined ? undefined : json['loopType'] === null ? null : OsbLoopTypeFromJSON(json['loopType']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
@@ -111,8 +155,14 @@ export function Sprite3dCreateRequestToJSONTyped(value?: Sprite3dCreateRequest |
     return {
         
         'additive': value['additive'],
+        'dofDisabled': value['dofDisabled'],
+        'dofLevel': value['dofLevel'],
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
         'frameDelay': value['frameDelay'],
         'frames': value['frames'],
+        'lodDisabled': value['lodDisabled'],
+        'lodLevel': value['lodLevel'],
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
         'loopType': OsbLoopTypeToJSON(value['loopType']),
         'name': value['name'],
         'origin': value['origin'],

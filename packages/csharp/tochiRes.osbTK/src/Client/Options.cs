@@ -348,6 +348,11 @@ public sealed class Animation2dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -366,6 +371,11 @@ public sealed class Animation2dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -428,24 +438,38 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
+    /// </summary>
+    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -453,12 +477,13 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -467,12 +492,13 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -482,32 +508,53 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
+    /// </summary>
+    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
+    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
     }
@@ -515,16 +562,18 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, string TexturePath)
+    public Animation2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin, string TexturePath)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.TexturePath = TexturePath;
@@ -560,6 +609,11 @@ public sealed class Animation3dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -578,6 +632,11 @@ public sealed class Animation3dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -660,24 +719,38 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
+    /// </summary>
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -685,12 +758,13 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -699,12 +773,13 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -714,32 +789,53 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
+    /// </summary>
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
     }
@@ -747,16 +843,18 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -765,16 +863,18 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -784,16 +884,18 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -804,16 +906,18 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -825,16 +929,18 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
+    public Animation3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -2144,6 +2250,11 @@ public sealed class Camera2dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -2162,6 +2273,11 @@ public sealed class Camera2dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -2219,24 +2335,38 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Camera2dConfigureOptions with positional values.
+    /// </summary>
+    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -2244,12 +2374,13 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -2258,12 +2389,13 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -2273,32 +2405,53 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Camera2dConfigureOptions with positional values.
+    /// </summary>
+    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
+    public Camera2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
     }
@@ -2405,6 +2558,11 @@ public sealed class Camera3dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -2423,6 +2581,11 @@ public sealed class Camera3dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -2500,24 +2663,38 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
+    /// </summary>
+    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -2525,12 +2702,13 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -2539,12 +2717,13 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -2554,32 +2733,53 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
+    /// </summary>
+    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
+    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
     }
@@ -2587,16 +2787,18 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
+    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -2605,16 +2807,18 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
+    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -2624,16 +2828,18 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
+    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -2644,16 +2850,18 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, double? ZDepth)
+    public Camera3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, double? ZDepth)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -14090,6 +14298,21 @@ public sealed class Layer2dSpriteCreateOptions
     public bool? Additive { get; set; }
 
     /// <summary>
+    /// Whether depth-of-field fallbacks are disabled.
+    /// </summary>
+    public bool DofDisabled { get; set; }
+
+    /// <summary>
+    /// The active depth-of-field level.
+    /// </summary>
+    public int DofLevel { get; set; }
+
+    /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Optional animation frame delay in milliseconds.
     /// </summary>
     public double? FrameDelay { get; set; }
@@ -14098,6 +14321,21 @@ public sealed class Layer2dSpriteCreateOptions
     /// Optional animation frame count.
     /// </summary>
     public int? Frames { get; set; }
+
+    /// <summary>
+    /// Whether level-of-detail fallbacks are disabled.
+    /// </summary>
+    public bool LodDisabled { get; set; }
+
+    /// <summary>
+    /// The active level-of-detail level.
+    /// </summary>
+    public int LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// Optional animation loop mode.
@@ -14165,24 +14403,69 @@ public sealed class Layer2dSpriteCreateOptions
     /// <summary>
     /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
     /// </summary>
-    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, double? FrameDelay)
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled)
     {
         this.TexturePath = TexturePath;
         this.Origin = Origin;
         this.Name = Name;
         this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.FrameDelay = FrameDelay;
     }
 
     /// <summary>
     /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
     /// </summary>
-    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames)
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames)
     {
         this.TexturePath = TexturePath;
         this.Origin = Origin;
         this.Name = Name;
         this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.FrameDelay = FrameDelay;
         this.Frames = Frames;
     }
@@ -14190,14 +14473,74 @@ public sealed class Layer2dSpriteCreateOptions
     /// <summary>
     /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
     /// </summary>
-    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType)
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled)
     {
         this.TexturePath = TexturePath;
         this.Origin = Origin;
         this.Name = Name;
         this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.FrameDelay = FrameDelay;
         this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled, int LodLevel)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled, int LodLevel, List<LODSpriteInfo> LodSprites)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer2dSpriteCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled, int LodLevel, List<LODSpriteInfo> LodSprites, OsbLoopType? LoopType)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.LoopType = LoopType;
     }
 }
@@ -15125,6 +15468,21 @@ public sealed class Layer3dSpriteCreateOptions
     public bool? Additive { get; set; }
 
     /// <summary>
+    /// Whether depth-of-field fallbacks are disabled.
+    /// </summary>
+    public bool DofDisabled { get; set; }
+
+    /// <summary>
+    /// The active depth-of-field level.
+    /// </summary>
+    public int DofLevel { get; set; }
+
+    /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Optional animation frame delay in milliseconds.
     /// </summary>
     public double? FrameDelay { get; set; }
@@ -15133,6 +15491,21 @@ public sealed class Layer3dSpriteCreateOptions
     /// Optional animation frame count.
     /// </summary>
     public int? Frames { get; set; }
+
+    /// <summary>
+    /// Whether level-of-detail fallbacks are disabled.
+    /// </summary>
+    public bool LodDisabled { get; set; }
+
+    /// <summary>
+    /// The active level-of-detail level.
+    /// </summary>
+    public int LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// Optional animation loop mode.
@@ -15200,24 +15573,69 @@ public sealed class Layer3dSpriteCreateOptions
     /// <summary>
     /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
     /// </summary>
-    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, double? FrameDelay)
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled)
     {
         this.TexturePath = TexturePath;
         this.Origin = Origin;
         this.Name = Name;
         this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.FrameDelay = FrameDelay;
     }
 
     /// <summary>
     /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
     /// </summary>
-    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames)
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames)
     {
         this.TexturePath = TexturePath;
         this.Origin = Origin;
         this.Name = Name;
         this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.FrameDelay = FrameDelay;
         this.Frames = Frames;
     }
@@ -15225,14 +15643,74 @@ public sealed class Layer3dSpriteCreateOptions
     /// <summary>
     /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
     /// </summary>
-    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType)
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled)
     {
         this.TexturePath = TexturePath;
         this.Origin = Origin;
         this.Name = Name;
         this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.FrameDelay = FrameDelay;
         this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled, int LodLevel)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled, int LodLevel, List<LODSpriteInfo> LodSprites)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dSpriteCreateOptions with positional values.
+    /// </summary>
+    public Layer3dSpriteCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled, int LodLevel, List<LODSpriteInfo> LodSprites, OsbLoopType? LoopType)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.LoopType = LoopType;
     }
 }
@@ -16049,6 +16527,11 @@ public sealed class Line2dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// The line end channel.
     /// </summary>
     public Channel2d End { get; set; }
@@ -16072,6 +16555,11 @@ public sealed class Line2dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -16156,26 +16644,41 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End)
+    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line2dConfigureOptions with positional values.
+    /// </summary>
+    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, Channel2d End)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.End = End;
     }
 
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude)
+    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, Channel2d End, bool? Exclude)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.End = End;
         this.Exclude = Exclude;
     }
@@ -16183,13 +16686,14 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer)
+    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, Channel2d End, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.End = End;
         this.Exclude = Exclude;
         this.Layer = Layer;
@@ -16198,13 +16702,14 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.End = End;
         this.Exclude = Exclude;
         this.Layer = Layer;
@@ -16214,13 +16719,14 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.End = End;
         this.Exclude = Exclude;
         this.Layer = Layer;
@@ -16231,36 +16737,59 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.End = End;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line2dConfigureOptions with positional values.
+    /// </summary>
+    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.End = End;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
+    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.End = End;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
     }
@@ -16268,18 +16797,20 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, Channel2d Start)
+    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin, Channel2d Start)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.End = End;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Start = Start;
@@ -16288,18 +16819,20 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, Channel2d Start, string TexturePath)
+    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin, Channel2d Start, string TexturePath)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.End = End;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Start = Start;
@@ -16309,18 +16842,20 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, Channel2d Start, string TexturePath, Channel2d Thickness)
+    public Line2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin, Channel2d Start, string TexturePath, Channel2d Thickness)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.End = End;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Start = Start;
@@ -16442,6 +16977,11 @@ public sealed class Line3dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// The extended-line edge overlap.
     /// </summary>
     public double? EdgeOverlap { get; set; }
@@ -16490,6 +17030,11 @@ public sealed class Line3dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -16631,7 +17176,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16640,13 +17185,29 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dConfigureOptions with positional values.
+    /// </summary>
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16655,6 +17216,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
     }
@@ -16662,7 +17224,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16671,6 +17233,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16679,7 +17242,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16688,6 +17251,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16697,7 +17261,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16706,6 +17270,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16716,7 +17281,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16725,6 +17290,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16736,7 +17302,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16745,6 +17311,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16757,7 +17324,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16766,6 +17333,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16779,7 +17347,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16788,6 +17356,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16802,7 +17371,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16811,6 +17380,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16826,7 +17396,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16835,6 +17405,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16845,13 +17416,40 @@ public sealed class Line3dConfigureOptions
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dConfigureOptions with positional values.
+    /// </summary>
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EdgeSprite = EdgeSprite;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+        this.End = End;
+        this.EndThickness = EndThickness;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, bool? OrientedCaps)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16860,6 +17458,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16870,6 +17469,7 @@ public sealed class Line3dConfigureOptions
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
     }
@@ -16877,7 +17477,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, bool? OrientedCaps, int? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16886,6 +17486,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16896,6 +17497,7 @@ public sealed class Line3dConfigureOptions
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
@@ -16904,7 +17506,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16913,6 +17515,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16923,6 +17526,7 @@ public sealed class Line3dConfigureOptions
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
@@ -16932,7 +17536,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16941,6 +17545,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16951,6 +17556,7 @@ public sealed class Line3dConfigureOptions
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
@@ -16961,7 +17567,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -16970,6 +17576,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -16980,6 +17587,7 @@ public sealed class Line3dConfigureOptions
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
@@ -16991,7 +17599,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -17000,6 +17608,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -17010,6 +17619,7 @@ public sealed class Line3dConfigureOptions
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
@@ -17022,7 +17632,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -17031,6 +17641,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -17041,6 +17652,7 @@ public sealed class Line3dConfigureOptions
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
@@ -17054,7 +17666,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -17063,6 +17675,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -17073,6 +17686,7 @@ public sealed class Line3dConfigureOptions
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
@@ -17087,7 +17701,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath, List<Keyframe1> Thickness)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath, List<Keyframe1> Thickness)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -17096,6 +17710,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -17106,6 +17721,7 @@ public sealed class Line3dConfigureOptions
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
@@ -17121,7 +17737,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath, List<Keyframe1> Thickness, double? ZDepth)
+    public Line3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath, List<Keyframe1> Thickness, double? ZDepth)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
@@ -17130,6 +17746,7 @@ public sealed class Line3dConfigureOptions
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.EdgeOverlap = EdgeOverlap;
         this.EdgeSprite = EdgeSprite;
         this.EnableEndCap = EnableEndCap;
@@ -17140,6 +17757,7 @@ public sealed class Line3dConfigureOptions
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
@@ -19015,6 +19633,11 @@ public sealed class Mesh2dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -19038,6 +19661,11 @@ public sealed class Mesh2dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// Material name to sprite path.
@@ -19127,26 +19755,41 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
+    /// </summary>
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces)
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
     }
@@ -19154,13 +19797,14 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer)
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
@@ -19169,13 +19813,14 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled)
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
@@ -19185,13 +19830,14 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
@@ -19202,36 +19848,59 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials)
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
+    /// </summary>
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Faces = Faces;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name)
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
     }
@@ -19239,18 +19908,20 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin)
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
@@ -19259,18 +19930,20 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, List<Channel2d> Points)
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, List<Channel2d> Points)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
@@ -19280,18 +19953,20 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, List<Channel2d> Points, string TexturePath)
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, List<Channel2d> Points, string TexturePath)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
@@ -19302,18 +19977,20 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, List<Channel2d> Points, string TexturePath, List<Vector2> Vertices)
+    public Mesh2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, List<Channel2d> Points, string TexturePath, List<Vector2> Vertices)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
@@ -19464,6 +20141,11 @@ public sealed class Mesh3dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -19487,6 +20169,11 @@ public sealed class Mesh3dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// Material name to sprite path.
@@ -19596,26 +20283,41 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
+    /// </summary>
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
     }
@@ -19623,13 +20325,14 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
@@ -19638,13 +20341,14 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
@@ -19654,13 +20358,14 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
@@ -19671,36 +20376,59 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
+    /// </summary>
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Faces = Faces;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
     }
@@ -19708,18 +20436,20 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name, int? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
@@ -19728,18 +20458,20 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
@@ -19749,18 +20481,20 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
@@ -19771,18 +20505,20 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
@@ -19794,18 +20530,20 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
@@ -19818,18 +20556,20 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
@@ -19843,18 +20583,20 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, List<Vector3> Vertices)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, List<Vector3> Vertices)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
@@ -19869,18 +20611,20 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, List<Vector3> Vertices, double? ZDepth)
+    public Mesh3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, List<Vector3> Vertices, double? ZDepth)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Faces = Faces;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
@@ -20300,6 +21044,11 @@ public sealed class Node2dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -20318,6 +21067,11 @@ public sealed class Node2dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -20375,24 +21129,38 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dConfigureOptions with positional values.
+    /// </summary>
+    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -20400,12 +21168,13 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -20414,12 +21183,13 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -20429,32 +21199,53 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dConfigureOptions with positional values.
+    /// </summary>
+    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
+    public Node2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
     }
@@ -21399,6 +22190,11 @@ public sealed class Node3dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -21417,6 +22213,11 @@ public sealed class Node3dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -21494,24 +22295,38 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dConfigureOptions with positional values.
+    /// </summary>
+    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -21519,12 +22334,13 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -21533,12 +22349,13 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -21548,32 +22365,53 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dConfigureOptions with positional values.
+    /// </summary>
+    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
+    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
     }
@@ -21581,16 +22419,18 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
+    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -21599,16 +22439,18 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
+    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -21618,16 +22460,18 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
+    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -21638,16 +22482,18 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, double? ZDepth)
+    public Node3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, double? ZDepth)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -22504,6 +23350,11 @@ public sealed class Object2dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -22522,6 +23373,11 @@ public sealed class Object2dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -22574,24 +23430,38 @@ public sealed class Object2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object2dConfigureOptions with positional values.
     /// </summary>
-    public Object2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Object2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object2dConfigureOptions with positional values.
+    /// </summary>
+    public Object2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Object2dConfigureOptions with positional values.
     /// </summary>
-    public Object2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Object2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -22599,12 +23469,13 @@ public sealed class Object2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object2dConfigureOptions with positional values.
     /// </summary>
-    public Object2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Object2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -22613,12 +23484,13 @@ public sealed class Object2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object2dConfigureOptions with positional values.
     /// </summary>
-    public Object2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Object2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -22628,16 +23500,35 @@ public sealed class Object2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object2dConfigureOptions with positional values.
     /// </summary>
-    public Object2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Object2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object2dConfigureOptions with positional values.
+    /// </summary>
+    public Object2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 }
@@ -23166,6 +24057,11 @@ public sealed class Object3dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -23184,6 +24080,11 @@ public sealed class Object3dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -23236,24 +24137,38 @@ public sealed class Object3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object3dConfigureOptions with positional values.
     /// </summary>
-    public Object3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Object3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dConfigureOptions with positional values.
+    /// </summary>
+    public Object3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Object3dConfigureOptions with positional values.
     /// </summary>
-    public Object3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Object3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -23261,12 +24176,13 @@ public sealed class Object3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object3dConfigureOptions with positional values.
     /// </summary>
-    public Object3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Object3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -23275,12 +24191,13 @@ public sealed class Object3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object3dConfigureOptions with positional values.
     /// </summary>
-    public Object3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Object3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -23290,16 +24207,35 @@ public sealed class Object3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object3dConfigureOptions with positional values.
     /// </summary>
-    public Object3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Object3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dConfigureOptions with positional values.
+    /// </summary>
+    public Object3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 }
@@ -27212,6 +28148,11 @@ public sealed class Scene2dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -27230,6 +28171,11 @@ public sealed class Scene2dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -27282,24 +28228,38 @@ public sealed class Scene2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene2dConfigureOptions with positional values.
     /// </summary>
-    public Scene2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Scene2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dConfigureOptions with positional values.
+    /// </summary>
+    public Scene2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Scene2dConfigureOptions with positional values.
     /// </summary>
-    public Scene2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Scene2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -27307,12 +28267,13 @@ public sealed class Scene2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene2dConfigureOptions with positional values.
     /// </summary>
-    public Scene2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Scene2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -27321,12 +28282,13 @@ public sealed class Scene2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene2dConfigureOptions with positional values.
     /// </summary>
-    public Scene2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Scene2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -27336,16 +28298,35 @@ public sealed class Scene2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene2dConfigureOptions with positional values.
     /// </summary>
-    public Scene2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Scene2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dConfigureOptions with positional values.
+    /// </summary>
+    public Scene2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 }
@@ -27574,6 +28555,11 @@ public sealed class Scene3dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -27592,6 +28578,11 @@ public sealed class Scene3dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -27644,24 +28635,38 @@ public sealed class Scene3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene3dConfigureOptions with positional values.
     /// </summary>
-    public Scene3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Scene3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dConfigureOptions with positional values.
+    /// </summary>
+    public Scene3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Scene3dConfigureOptions with positional values.
     /// </summary>
-    public Scene3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Scene3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -27669,12 +28674,13 @@ public sealed class Scene3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene3dConfigureOptions with positional values.
     /// </summary>
-    public Scene3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Scene3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -27683,12 +28689,13 @@ public sealed class Scene3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene3dConfigureOptions with positional values.
     /// </summary>
-    public Scene3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Scene3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -27698,16 +28705,35 @@ public sealed class Scene3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene3dConfigureOptions with positional values.
     /// </summary>
-    public Scene3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Scene3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dConfigureOptions with positional values.
+    /// </summary>
+    public Scene3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 }
@@ -28344,6 +29370,11 @@ public sealed class Sprite2dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -28362,6 +29393,11 @@ public sealed class Sprite2dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -28424,24 +29460,38 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
+    /// </summary>
+    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -28449,12 +29499,13 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -28463,12 +29514,13 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -28478,32 +29530,53 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
+    /// </summary>
+    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
+    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
     }
@@ -28511,16 +29584,18 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, string TexturePath)
+    public Sprite2dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin, string TexturePath)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.TexturePath = TexturePath;
@@ -28538,6 +29613,21 @@ public sealed class Sprite2dCreateOptions
     public bool? Additive { get; set; }
 
     /// <summary>
+    /// Whether depth-of-field fallbacks are disabled.
+    /// </summary>
+    public bool DofDisabled { get; set; }
+
+    /// <summary>
+    /// The active depth-of-field level.
+    /// </summary>
+    public int DofLevel { get; set; }
+
+    /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Optional animation frame delay in milliseconds.
     /// </summary>
     public double? FrameDelay { get; set; }
@@ -28546,6 +29636,21 @@ public sealed class Sprite2dCreateOptions
     /// Optional animation frame count.
     /// </summary>
     public int? Frames { get; set; }
+
+    /// <summary>
+    /// Whether level-of-detail fallbacks are disabled.
+    /// </summary>
+    public bool LodDisabled { get; set; }
+
+    /// <summary>
+    /// The active level-of-detail level.
+    /// </summary>
+    public int LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// Optional animation loop mode.
@@ -28613,24 +29718,69 @@ public sealed class Sprite2dCreateOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dCreateOptions with positional values.
     /// </summary>
-    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, double? FrameDelay)
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled)
     {
         this.TexturePath = TexturePath;
         this.Origin = Origin;
         this.Name = Name;
         this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.FrameDelay = FrameDelay;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite2dCreateOptions with positional values.
     /// </summary>
-    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames)
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames)
     {
         this.TexturePath = TexturePath;
         this.Origin = Origin;
         this.Name = Name;
         this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.FrameDelay = FrameDelay;
         this.Frames = Frames;
     }
@@ -28638,14 +29788,74 @@ public sealed class Sprite2dCreateOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dCreateOptions with positional values.
     /// </summary>
-    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType)
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled)
     {
         this.TexturePath = TexturePath;
         this.Origin = Origin;
         this.Name = Name;
         this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.FrameDelay = FrameDelay;
         this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled, int LodLevel)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled, int LodLevel, List<LODSpriteInfo> LodSprites)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dCreateOptions with positional values.
+    /// </summary>
+    public Sprite2dCreateOptions(string TexturePath, OsbOrigin? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled, int LodLevel, List<LODSpriteInfo> LodSprites, OsbLoopType? LoopType)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.LoopType = LoopType;
     }
 }
@@ -28679,6 +29889,11 @@ public sealed class Sprite3dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -28697,6 +29912,11 @@ public sealed class Sprite3dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -28779,24 +29999,38 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
+    /// </summary>
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -28804,12 +30038,13 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -28818,12 +30053,13 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -28833,32 +30069,53 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
+    /// </summary>
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
     }
@@ -28866,16 +30123,18 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -28884,16 +30143,18 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -28903,16 +30164,18 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -28923,16 +30186,18 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -28944,16 +30209,18 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
+    public Sprite3dConfigureOptions(List<ActiveSpan> ActiveSpans, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
     {
         this.ActiveSpans = ActiveSpans;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -28975,6 +30242,21 @@ public sealed class Sprite3dCreateOptions
     public bool? Additive { get; set; }
 
     /// <summary>
+    /// Whether depth-of-field fallbacks are disabled.
+    /// </summary>
+    public bool DofDisabled { get; set; }
+
+    /// <summary>
+    /// The active depth-of-field level.
+    /// </summary>
+    public int DofLevel { get; set; }
+
+    /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Optional animation frame delay in milliseconds.
     /// </summary>
     public double? FrameDelay { get; set; }
@@ -28983,6 +30265,21 @@ public sealed class Sprite3dCreateOptions
     /// Optional animation frame count.
     /// </summary>
     public int? Frames { get; set; }
+
+    /// <summary>
+    /// Whether level-of-detail fallbacks are disabled.
+    /// </summary>
+    public bool LodDisabled { get; set; }
+
+    /// <summary>
+    /// The active level-of-detail level.
+    /// </summary>
+    public int LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// Optional animation loop mode.
@@ -29050,24 +30347,69 @@ public sealed class Sprite3dCreateOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dCreateOptions with positional values.
     /// </summary>
-    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, double? FrameDelay)
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled)
     {
         this.TexturePath = TexturePath;
         this.Origin = Origin;
         this.Name = Name;
         this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.FrameDelay = FrameDelay;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite3dCreateOptions with positional values.
     /// </summary>
-    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames)
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames)
     {
         this.TexturePath = TexturePath;
         this.Origin = Origin;
         this.Name = Name;
         this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.FrameDelay = FrameDelay;
         this.Frames = Frames;
     }
@@ -29075,14 +30417,74 @@ public sealed class Sprite3dCreateOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dCreateOptions with positional values.
     /// </summary>
-    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, double? FrameDelay, int? Frames, OsbLoopType? LoopType)
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled)
     {
         this.TexturePath = TexturePath;
         this.Origin = Origin;
         this.Name = Name;
         this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.FrameDelay = FrameDelay;
         this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled, int LodLevel)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled, int LodLevel, List<LODSpriteInfo> LodSprites)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dCreateOptions with positional values.
+    /// </summary>
+    public Sprite3dCreateOptions(string TexturePath, int? Origin, string Name, bool? Additive, bool DofDisabled, int DofLevel, List<DOFSpriteInfo> DofSprites, double? FrameDelay, int? Frames, bool LodDisabled, int LodLevel, List<LODSpriteInfo> LodSprites, OsbLoopType? LoopType)
+    {
+        this.TexturePath = TexturePath;
+        this.Origin = Origin;
+        this.Name = Name;
+        this.Additive = Additive;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.FrameDelay = FrameDelay;
+        this.Frames = Frames;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.LoopType = LoopType;
     }
 }
@@ -33099,6 +34501,11 @@ public sealed class Triangle2dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -33117,6 +34524,11 @@ public sealed class Triangle2dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -33196,26 +34608,41 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
+    /// </summary>
+    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -33223,13 +34650,14 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -33238,13 +34666,14 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -33254,34 +34683,56 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
+    /// </summary>
+    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
+    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
     }
@@ -33289,17 +34740,19 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, List<Channel2d> Points)
+    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin, List<Channel2d> Points)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Points = Points;
@@ -33308,17 +34761,19 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, List<Channel2d> Points, string TexturePath)
+    public Triangle2dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, OsbOrigin? Origin, List<Channel2d> Points, string TexturePath)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Points = Points;
@@ -33429,6 +34884,11 @@ public sealed class Triangle3dConfigureOptions
     public int? DofLevel { get; set; }
 
     /// <summary>
+    /// Depth-of-field fallback textures.
+    /// </summary>
+    public List<DOFSpriteInfo> DofSprites { get; set; }
+
+    /// <summary>
     /// Whether the object is excluded from output.
     /// </summary>
     public bool? Exclude { get; set; }
@@ -33447,6 +34907,11 @@ public sealed class Triangle3dConfigureOptions
     /// The active level-of-detail level.
     /// </summary>
     public int? LodLevel { get; set; }
+
+    /// <summary>
+    /// Level-of-detail fallback textures.
+    /// </summary>
+    public List<LODSpriteInfo> LodSprites { get; set; }
 
     /// <summary>
     /// A label for debugging.
@@ -33546,26 +35011,41 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude)
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
+    /// </summary>
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
     }
@@ -33573,13 +35053,14 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -33588,13 +35069,14 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
@@ -33604,34 +35086,56 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
+    /// </summary>
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name)
+    {
+        this.ActiveSpans = ActiveSpans;
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
+        this.Exclude = Exclude;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
     }
@@ -33639,17 +35143,19 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -33658,17 +35164,19 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points)
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -33678,17 +35186,19 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter)
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -33699,17 +35209,19 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex)
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -33721,17 +35233,19 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;
@@ -33744,17 +35258,19 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
+    public Triangle3dConfigureOptions(List<ActiveSpan> ActiveSpans, List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, List<DOFSpriteInfo> DofSprites, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, List<LODSpriteInfo> LodSprites, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
     {
         this.ActiveSpans = ActiveSpans;
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
+        this.DofSprites = DofSprites;
         this.Exclude = Exclude;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
+        this.LodSprites = LodSprites;
         this.Name = Name;
         this.Origin = Origin;
         this.Pivot = Pivot;

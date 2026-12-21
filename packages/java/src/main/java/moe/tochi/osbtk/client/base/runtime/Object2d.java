@@ -7,7 +7,9 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Object2dAPI;
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.DOFSpriteInfo;
 import moe.tochi.osbtk.model.EasingValue;
+import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Node2dChild;
 import moe.tochi.osbtk.model.Object2dAddChildRequest;
 import moe.tochi.osbtk.model.Object2dAddChildrenRequest;
@@ -574,10 +576,12 @@ public abstract class Object2d implements AutoCloseable {
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
+            .dofSprites(options.dofSprites)
             .exclude(options.exclude)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
+            .lodSprites(options.lodSprites)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value)));
     }

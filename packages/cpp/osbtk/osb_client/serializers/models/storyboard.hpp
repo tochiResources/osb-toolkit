@@ -35,6 +35,36 @@ inline std::string json(const ActiveSpan& value) {
     return body;
 }
 
+inline std::string json(const DOFSpriteInfo& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.level) add("level", std::to_string(*value.level));
+    if (value.opacity) add("opacity", sdk::detail::number(*value.opacity));
+    if (value.texture_path) add("texturePath", sdk::detail::quote(*value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const LODSpriteInfo& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.level) add("level", std::to_string(*value.level));
+    if (value.opacity) add("opacity", sdk::detail::number(*value.opacity));
+    if (value.texture_path) add("texturePath", sdk::detail::quote(*value.texture_path));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const Object3dState& value) {
     std::string body = "{";
     bool first = true;
@@ -759,11 +789,17 @@ inline std::string json(const Node2dModel& value) {
     };
     if (value.active_spans) add("activeSpans", json(*value.active_spans));
     if (value.children) add("children", json(*value.children));
+    if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
+    if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
+    if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_transform) add("inheritsTransform", (*value.inherits_transform ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.line) add("line", json(*value.line));
+    if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
+    if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
+    if (value.lod_sprites) add("lodSprites", json(*value.lod_sprites));
     if (value.mesh) add("mesh", json(*value.mesh));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.sprite) add("sprite", json(*value.sprite));
@@ -813,6 +849,9 @@ inline std::string json(const Node3dModel& value) {
     if (value.children) add("children", json(*value.children));
     if (value.children_inherit_layer) add("childrenInheritLayer", (*value.children_inherit_layer ? "true" : "false"));
     if (value.color) add("color", json(*value.color));
+    if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
+    if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
+    if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
     if (value.draw_below_parent) add("drawBelowParent", (*value.draw_below_parent ? "true" : "false"));
     if (value.edge_overlap) add("edgeOverlap", sdk::detail::number(*value.edge_overlap));
     if (value.edge_sprite) add("edgeSprite", sdk::detail::quote(*value.edge_sprite));
@@ -832,6 +871,9 @@ inline std::string json(const Node3dModel& value) {
     if (value.is_scene) add("isScene", (*value.is_scene ? "true" : "false"));
     if (value.kind) add("kind", sdk::detail::quote(*value.kind));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
+    if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
+    if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
+    if (value.lod_sprites) add("lodSprites", json(*value.lod_sprites));
     if (value.materials) add("materials", *value.materials);
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.opacity) add("opacity", json(*value.opacity));
@@ -906,11 +948,17 @@ inline std::string json(const Object2dModel& value) {
     };
     if (value.active_spans) add("activeSpans", json(*value.active_spans));
     if (value.children) add("children", json(*value.children));
+    if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
+    if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
+    if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_transform) add("inheritsTransform", (*value.inherits_transform ? "true" : "false"));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.line) add("line", json(*value.line));
+    if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
+    if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
+    if (value.lod_sprites) add("lodSprites", json(*value.lod_sprites));
     if (value.mesh) add("mesh", json(*value.mesh));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.sprite) add("sprite", json(*value.sprite));
@@ -937,6 +985,9 @@ inline std::string json(const Object3dModel& value) {
     if (value.children) add("children", json(*value.children));
     if (value.children_inherit_layer) add("childrenInheritLayer", (*value.children_inherit_layer ? "true" : "false"));
     if (value.color) add("color", json(*value.color));
+    if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
+    if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
+    if (value.dof_sprites) add("dofSprites", json(*value.dof_sprites));
     if (value.draw_below_parent) add("drawBelowParent", (*value.draw_below_parent ? "true" : "false"));
     if (value.edge_overlap) add("edgeOverlap", sdk::detail::number(*value.edge_overlap));
     if (value.edge_sprite) add("edgeSprite", sdk::detail::quote(*value.edge_sprite));
@@ -956,6 +1007,9 @@ inline std::string json(const Object3dModel& value) {
     if (value.is_scene) add("isScene", (*value.is_scene ? "true" : "false"));
     if (value.kind) add("kind", sdk::detail::quote(*value.kind));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
+    if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
+    if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
+    if (value.lod_sprites) add("lodSprites", json(*value.lod_sprites));
     if (value.materials) add("materials", *value.materials);
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.opacity) add("opacity", json(*value.opacity));

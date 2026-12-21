@@ -8,6 +8,8 @@ import moe.tochi.osbtk.api.Scene3dAPI;
 import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.RuntimeObjectLookupRequest;
@@ -155,10 +157,12 @@ public abstract class Scene3d extends StoryboardObjectScene3d implements AutoClo
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
+            .dofSprites(options.dofSprites)
             .exclude(options.exclude)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
+            .lodSprites(options.lodSprites)
             .name(options.name)
             .scene(bindValue(moe.tochi.osbtk.model.Scene3d.class, this.value)));
     }

@@ -1,6 +1,8 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.ActiveSpan;
+import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.SorterType;
 import moe.tochi.osbtk.model.Vector3;
@@ -31,6 +33,10 @@ public final class Sprite3dConfigureOptions {
      */
     public final Integer dofLevel;
     /**
+     * Depth-of-field fallback textures.
+     */
+    public final List<DOFSpriteInfo> dofSprites;
+    /**
      * Whether the object is excluded from output.
      */
     public final Boolean exclude;
@@ -46,6 +52,10 @@ public final class Sprite3dConfigureOptions {
      * The active level-of-detail level.
      */
     public final Integer lodLevel;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    public final List<LODSpriteInfo> lodSprites;
     /**
      * A label for debugging.
      */
@@ -80,10 +90,12 @@ public final class Sprite3dConfigureOptions {
         this.commandSplitThreshold = builder.commandSplitThreshold;
         this.dofDisabled = builder.dofDisabled;
         this.dofLevel = builder.dofLevel;
+        this.dofSprites = builder.dofSprites;
         this.exclude = builder.exclude;
         this.layer = builder.layer;
         this.lodDisabled = builder.lodDisabled;
         this.lodLevel = builder.lodLevel;
+        this.lodSprites = builder.lodSprites;
         this.name = builder.name;
         this.origin = builder.origin;
         this.pivot = builder.pivot;
@@ -101,10 +113,12 @@ public final class Sprite3dConfigureOptions {
         this.commandSplitThreshold = null;
         this.dofDisabled = null;
         this.dofLevel = null;
+        this.dofSprites = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.pivot = null;
@@ -122,10 +136,12 @@ public final class Sprite3dConfigureOptions {
         this.commandSplitThreshold = null;
         this.dofDisabled = null;
         this.dofLevel = null;
+        this.dofSprites = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.pivot = null;
@@ -143,10 +159,12 @@ public final class Sprite3dConfigureOptions {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = null;
         this.dofLevel = null;
+        this.dofSprites = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.pivot = null;
@@ -164,10 +182,12 @@ public final class Sprite3dConfigureOptions {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = null;
+        this.dofSprites = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.pivot = null;
@@ -185,10 +205,12 @@ public final class Sprite3dConfigureOptions {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = null;
         this.exclude = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.pivot = null;
@@ -201,15 +223,40 @@ public final class Sprite3dConfigureOptions {
     /**
      * Creates options for `Sprite3dConfigureOptions` with positional values.
      */
-    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude) {
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
+        this.exclude = null;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
+        this.name = null;
+        this.origin = null;
+        this.pivot = null;
+        this.sorter = null;
+        this.sortIndex = null;
+        this.texturePath = null;
+        this.zDepth = null;
+    }
+
+    /**
+     * Creates options for `Sprite3dConfigureOptions` with positional values.
+     */
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude) {
+        this.activeSpans = activeSpans;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.exclude = exclude;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.pivot = null;
@@ -222,15 +269,17 @@ public final class Sprite3dConfigureOptions {
     /**
      * Creates options for `Sprite3dConfigureOptions` with positional values.
      */
-    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer) {
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = null;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.pivot = null;
@@ -243,15 +292,17 @@ public final class Sprite3dConfigureOptions {
     /**
      * Creates options for `Sprite3dConfigureOptions` with positional values.
      */
-    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = null;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.pivot = null;
@@ -264,15 +315,17 @@ public final class Sprite3dConfigureOptions {
     /**
      * Creates options for `Sprite3dConfigureOptions` with positional values.
      */
-    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = null;
         this.name = null;
         this.origin = null;
         this.pivot = null;
@@ -285,15 +338,40 @@ public final class Sprite3dConfigureOptions {
     /**
      * Creates options for `Sprite3dConfigureOptions` with positional values.
      */
-    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
+        this.name = null;
+        this.origin = null;
+        this.pivot = null;
+        this.sorter = null;
+        this.sortIndex = null;
+        this.texturePath = null;
+        this.zDepth = null;
+    }
+
+    /**
+     * Creates options for `Sprite3dConfigureOptions` with positional values.
+     */
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name) {
+        this.activeSpans = activeSpans;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
+        this.exclude = exclude;
+        this.layer = layer;
+        this.lodDisabled = lodDisabled;
+        this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.name = name;
         this.origin = null;
         this.pivot = null;
@@ -306,15 +384,17 @@ public final class Sprite3dConfigureOptions {
     /**
      * Creates options for `Sprite3dConfigureOptions` with positional values.
      */
-    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin) {
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Integer origin) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.name = name;
         this.origin = origin;
         this.pivot = null;
@@ -327,15 +407,17 @@ public final class Sprite3dConfigureOptions {
     /**
      * Creates options for `Sprite3dConfigureOptions` with positional values.
      */
-    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot) {
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Integer origin, Vector3 pivot) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.name = name;
         this.origin = origin;
         this.pivot = pivot;
@@ -348,15 +430,17 @@ public final class Sprite3dConfigureOptions {
     /**
      * Creates options for `Sprite3dConfigureOptions` with positional values.
      */
-    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot, SorterType sorter) {
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Integer origin, Vector3 pivot, SorterType sorter) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.name = name;
         this.origin = origin;
         this.pivot = pivot;
@@ -369,15 +453,17 @@ public final class Sprite3dConfigureOptions {
     /**
      * Creates options for `Sprite3dConfigureOptions` with positional values.
      */
-    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex) {
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.name = name;
         this.origin = origin;
         this.pivot = pivot;
@@ -390,15 +476,17 @@ public final class Sprite3dConfigureOptions {
     /**
      * Creates options for `Sprite3dConfigureOptions` with positional values.
      */
-    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, String texturePath) {
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, String texturePath) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.name = name;
         this.origin = origin;
         this.pivot = pivot;
@@ -411,15 +499,17 @@ public final class Sprite3dConfigureOptions {
     /**
      * Creates options for `Sprite3dConfigureOptions` with positional values.
      */
-    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, String texturePath, Double zDepth) {
+    public Sprite3dConfigureOptions(List<ActiveSpan> activeSpans, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, String name, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, String texturePath, Double zDepth) {
         this.activeSpans = activeSpans;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.exclude = exclude;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.name = name;
         this.origin = origin;
         this.pivot = pivot;
@@ -446,10 +536,12 @@ public final class Sprite3dConfigureOptions {
         private Double commandSplitThreshold;
         private Boolean dofDisabled;
         private Integer dofLevel;
+        private List<DOFSpriteInfo> dofSprites;
         private Boolean exclude;
         private OsbLayer layer;
         private Boolean lodDisabled;
         private Integer lodLevel;
+        private List<LODSpriteInfo> lodSprites;
         private String name;
         private Integer origin;
         private Vector3 pivot;
@@ -494,6 +586,14 @@ public final class Sprite3dConfigureOptions {
         }
 
         /**
+         * Depth-of-field fallback textures.
+         */
+        public Builder dofSprites(List<DOFSpriteInfo> value) {
+            this.dofSprites = value;
+            return this;
+        }
+
+        /**
          * Whether the object is excluded from output.
          */
         public Builder exclude(Boolean value) {
@@ -522,6 +622,14 @@ public final class Sprite3dConfigureOptions {
          */
         public Builder lodLevel(Integer value) {
             this.lodLevel = value;
+            return this;
+        }
+
+        /**
+         * Level-of-detail fallback textures.
+         */
+        public Builder lodSprites(List<LODSpriteInfo> value) {
+            this.lodSprites = value;
             return this;
         }
 

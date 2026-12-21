@@ -76,7 +76,7 @@ export abstract class Layer2d implements Disposable {
      * @param texturePath The sprite texture path.
      * @param origin The 2D anchor origin.
      * @param name An optional sprite node name for generator lookups.
-     * @param options The remaining options (`additive`, `frameDelay`, `frames`, `loopType`).
+     * @param options The remaining options (`additive`, `dofDisabled`, `dofLevel`, `dofSprites`, `frameDelay`, `frames`, `lodDisabled`, `lodLevel`, `lodSprites`, `loopType`).
      *
      * @returns Create a 2D animation on the layer; the layer is assigned from this layer.
      */
@@ -660,7 +660,7 @@ export abstract class Layer2d implements Disposable {
      * @param texturePath The sprite texture path.
      * @param origin The 2D anchor origin.
      * @param name An optional sprite node name for generator lookups.
-     * @param options The remaining options (`additive`, `frameDelay`, `frames`, `loopType`).
+     * @param options The remaining options (`additive`, `dofDisabled`, `dofLevel`, `dofSprites`, `frameDelay`, `frames`, `lodDisabled`, `lodLevel`, `lodSprites`, `loopType`).
      *
      * @returns Create a 2D sprite on the layer; the layer is assigned from this layer.
      */

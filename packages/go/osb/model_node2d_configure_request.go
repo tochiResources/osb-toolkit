@@ -27,6 +27,8 @@ type Node2dConfigureRequest struct {
 	DofDisabled NullableBool `json:"dofDisabled,omitempty"`
 	// The active depth-of-field level.
 	DofLevel NullableInt32 `json:"dofLevel,omitempty"`
+	// Depth-of-field fallback textures.
+	DofSprites []DOFSpriteInfo `json:"dofSprites,omitempty"`
 	// Whether the object is excluded from output.
 	Exclude NullableBool `json:"exclude,omitempty"`
 	// The osu! layer assignment.
@@ -35,6 +37,8 @@ type Node2dConfigureRequest struct {
 	LodDisabled NullableBool `json:"lodDisabled,omitempty"`
 	// The active level-of-detail level.
 	LodLevel NullableInt32 `json:"lodLevel,omitempty"`
+	// Level-of-detail fallback textures.
+	LodSprites []LODSpriteInfo `json:"lodSprites,omitempty"`
 	// A label for debugging.
 	Name NullableString `json:"name,omitempty"`
 	// The 2D object to update.
@@ -222,6 +226,39 @@ func (o *Node2dConfigureRequest) UnsetDofLevel() {
 	o.DofLevel.Unset()
 }
 
+// GetDofSprites returns the DofSprites field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node2dConfigureRequest) GetDofSprites() []DOFSpriteInfo {
+	if o == nil {
+		var ret []DOFSpriteInfo
+		return ret
+	}
+	return o.DofSprites
+}
+
+// GetDofSpritesOk returns a tuple with the DofSprites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node2dConfigureRequest) GetDofSpritesOk() ([]DOFSpriteInfo, bool) {
+	if o == nil || IsNil(o.DofSprites) {
+		return nil, false
+	}
+	return o.DofSprites, true
+}
+
+// HasDofSprites returns a boolean if a field has been set.
+func (o *Node2dConfigureRequest) HasDofSprites() bool {
+	if o != nil && !IsNil(o.DofSprites) {
+		return true
+	}
+
+	return false
+}
+
+// SetDofSprites gets a reference to the given []DOFSpriteInfo and assigns it to the DofSprites field.
+func (o *Node2dConfigureRequest) SetDofSprites(v []DOFSpriteInfo) {
+	o.DofSprites = v
+}
+
 // GetExclude returns the Exclude field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Node2dConfigureRequest) GetExclude() bool {
 	if o == nil || IsNil(o.Exclude.Get()) {
@@ -394,6 +431,39 @@ func (o *Node2dConfigureRequest) UnsetLodLevel() {
 	o.LodLevel.Unset()
 }
 
+// GetLodSprites returns the LodSprites field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node2dConfigureRequest) GetLodSprites() []LODSpriteInfo {
+	if o == nil {
+		var ret []LODSpriteInfo
+		return ret
+	}
+	return o.LodSprites
+}
+
+// GetLodSpritesOk returns a tuple with the LodSprites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node2dConfigureRequest) GetLodSpritesOk() ([]LODSpriteInfo, bool) {
+	if o == nil || IsNil(o.LodSprites) {
+		return nil, false
+	}
+	return o.LodSprites, true
+}
+
+// HasLodSprites returns a boolean if a field has been set.
+func (o *Node2dConfigureRequest) HasLodSprites() bool {
+	if o != nil && !IsNil(o.LodSprites) {
+		return true
+	}
+
+	return false
+}
+
+// SetLodSprites gets a reference to the given []LODSpriteInfo and assigns it to the LodSprites field.
+func (o *Node2dConfigureRequest) SetLodSprites(v []LODSpriteInfo) {
+	o.LodSprites = v
+}
+
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Node2dConfigureRequest) GetName() string {
 	if o == nil || IsNil(o.Name.Get()) {
@@ -545,6 +615,9 @@ func (o Node2dConfigureRequest) ToMap() (map[string]interface{}, error) {
 	if o.DofLevel.IsSet() {
 		toSerialize["dofLevel"] = o.DofLevel.Get()
 	}
+	if o.DofSprites != nil {
+		toSerialize["dofSprites"] = o.DofSprites
+	}
 	if o.Exclude.IsSet() {
 		toSerialize["exclude"] = o.Exclude.Get()
 	}
@@ -556,6 +629,9 @@ func (o Node2dConfigureRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.LodLevel.IsSet() {
 		toSerialize["lodLevel"] = o.LodLevel.Get()
+	}
+	if o.LodSprites != nil {
+		toSerialize["lodSprites"] = o.LodSprites
 	}
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()

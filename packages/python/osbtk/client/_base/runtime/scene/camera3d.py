@@ -16,6 +16,8 @@ from osbtk.models.api.scene.camera3d_state_request import Camera3dStateRequest
 from osbtk.models.api.scene.camera3d_time_request import Camera3dTimeRequest
 from osbtk.models.api.scene.camera3d_to_screen_space_request import Camera3dToScreenSpaceRequest
 from osbtk.models.color.color4 import Color4
+from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
+from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.api.media.lod_sample_result import LodSampleResult
 from osbtk.models.core.matrix4 import Matrix4
 from osbtk.models.storyboard.object3d import Object3d

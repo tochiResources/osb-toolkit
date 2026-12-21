@@ -23917,6 +23917,25 @@
             },
             "type": "array"
           },
+          "dofDisabled": {
+            "description": "Whether depth-of-field fallbacks are disabled for this node.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "dof_disabled"
+          },
+          "dofLevel": {
+            "description": "The active depth-of-field level used to select fallbacks.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "dof_level"
+          },
+          "dofSprites": {
+            "description": "Depth-of-field fallback textures.",
+            "items": {
+              "$ref": "#/components/schemas/DOFSpriteInfo"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "dof_sprites"
+          },
           "id": {
             "description": "The id a live runtime gives an object it stores (layer objects, created\nvalues and their children). Operations on a value with an id update and\nread the stored object, so the value never needs refreshing.",
             "format": "int64",
@@ -23981,6 +24000,25 @@
               }
             ],
             "description": "A line leaf; absent for other node kinds."
+          },
+          "lodDisabled": {
+            "description": "Whether level-of-detail fallbacks are disabled for this node.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "lod_disabled"
+          },
+          "lodLevel": {
+            "description": "The active level-of-detail level used to select fallbacks.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "lod_level"
+          },
+          "lodSprites": {
+            "description": "Level-of-detail fallback textures.",
+            "items": {
+              "$ref": "#/components/schemas/LODSpriteInfo"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "lod_sprites"
           },
           "mesh": {
             "oneOf": [
@@ -24882,6 +24920,25 @@
             },
             "type": "array"
           },
+          "dofDisabled": {
+            "description": "Whether depth-of-field fallbacks are disabled for this node.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "dof_disabled"
+          },
+          "dofLevel": {
+            "description": "The active depth-of-field level used to select fallbacks.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "dof_level"
+          },
+          "dofSprites": {
+            "description": "Depth-of-field fallback textures.",
+            "items": {
+              "$ref": "#/components/schemas/DOFSpriteInfo"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "dof_sprites"
+          },
           "drawBelowParent": {
             "description": "Whether this object draws below its parent sprite.",
             "type": [
@@ -25056,6 +25113,25 @@
               }
             ],
             "description": "The osu! layer this object's sprites are written to."
+          },
+          "lodDisabled": {
+            "description": "Whether level-of-detail fallbacks are disabled for this node.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "lod_disabled"
+          },
+          "lodLevel": {
+            "description": "The active level-of-detail level used to select fallbacks.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "lod_level"
+          },
+          "lodSprites": {
+            "description": "Level-of-detail fallback textures.",
+            "items": {
+              "$ref": "#/components/schemas/LODSpriteInfo"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "lod_sprites"
           },
           "materials": {
             "additionalProperties": {
@@ -26453,6 +26529,17 @@
             ],
             "x-osbtk-sdk-name": "dof_level"
           },
+          "dofSprites": {
+            "description": "Depth-of-field fallback textures.",
+            "items": {
+              "$ref": "#/components/schemas/DOFSpriteInfo"
+            },
+            "type": [
+              "array",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "dof_sprites"
+          },
           "exclude": {
             "description": "Whether the object is excluded from output.",
             "type": [
@@ -26488,6 +26575,17 @@
               "null"
             ],
             "x-osbtk-sdk-name": "lod_level"
+          },
+          "lodSprites": {
+            "description": "Level-of-detail fallback textures.",
+            "items": {
+              "$ref": "#/components/schemas/LODSpriteInfo"
+            },
+            "type": [
+              "array",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "lod_sprites"
           },
           "name": {
             "description": "A label for debugging.",
@@ -27075,6 +27173,17 @@
             ],
             "x-osbtk-sdk-name": "dof_level"
           },
+          "dofSprites": {
+            "description": "Depth-of-field fallback textures.",
+            "items": {
+              "$ref": "#/components/schemas/DOFSpriteInfo"
+            },
+            "type": [
+              "array",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "dof_sprites"
+          },
           "exclude": {
             "description": "Whether the object is excluded from output.",
             "type": [
@@ -27110,6 +27219,17 @@
               "null"
             ],
             "x-osbtk-sdk-name": "lod_level"
+          },
+          "lodSprites": {
+            "description": "Level-of-detail fallback textures.",
+            "items": {
+              "$ref": "#/components/schemas/LODSpriteInfo"
+            },
+            "type": [
+              "array",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "lod_sprites"
           },
           "name": {
             "description": "A label for debugging.",
@@ -32803,6 +32923,25 @@
               "null"
             ]
           },
+          "dofDisabled": {
+            "description": "Whether depth-of-field fallbacks are disabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "dof_disabled"
+          },
+          "dofLevel": {
+            "description": "The active depth-of-field level.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "dof_level"
+          },
+          "dofSprites": {
+            "description": "Depth-of-field fallback textures.",
+            "items": {
+              "$ref": "#/components/schemas/DOFSpriteInfo"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "dof_sprites"
+          },
           "frameDelay": {
             "description": "Optional animation frame delay in milliseconds.",
             "format": "double",
@@ -32819,6 +32958,25 @@
               "integer",
               "null"
             ]
+          },
+          "lodDisabled": {
+            "description": "Whether level-of-detail fallbacks are disabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "lod_disabled"
+          },
+          "lodLevel": {
+            "description": "The active level-of-detail level.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "lod_level"
+          },
+          "lodSprites": {
+            "description": "Level-of-detail fallback textures.",
+            "items": {
+              "$ref": "#/components/schemas/LODSpriteInfo"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "lod_sprites"
           },
           "loopType": {
             "oneOf": [
@@ -32964,6 +33122,25 @@
               "null"
             ]
           },
+          "dofDisabled": {
+            "description": "Whether depth-of-field fallbacks are disabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "dof_disabled"
+          },
+          "dofLevel": {
+            "description": "The active depth-of-field level.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "dof_level"
+          },
+          "dofSprites": {
+            "description": "Depth-of-field fallback textures.",
+            "items": {
+              "$ref": "#/components/schemas/DOFSpriteInfo"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "dof_sprites"
+          },
           "frameDelay": {
             "description": "Optional animation frame delay in milliseconds.",
             "format": "double",
@@ -32980,6 +33157,25 @@
               "integer",
               "null"
             ]
+          },
+          "lodDisabled": {
+            "description": "Whether level-of-detail fallbacks are disabled.",
+            "type": "boolean",
+            "x-osbtk-sdk-name": "lod_disabled"
+          },
+          "lodLevel": {
+            "description": "The active level-of-detail level.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "lod_level"
+          },
+          "lodSprites": {
+            "description": "Level-of-detail fallback textures.",
+            "items": {
+              "$ref": "#/components/schemas/LODSpriteInfo"
+            },
+            "type": "array",
+            "x-osbtk-sdk-name": "lod_sprites"
           },
           "loopType": {
             "oneOf": [

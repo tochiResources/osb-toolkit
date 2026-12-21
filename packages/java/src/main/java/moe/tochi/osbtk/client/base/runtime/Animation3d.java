@@ -9,7 +9,9 @@ import moe.tochi.osbtk.model.ActiveSpan;
 import moe.tochi.osbtk.model.Animation3dConfigureRequest;
 import moe.tochi.osbtk.model.Animation3dInfo;
 import moe.tochi.osbtk.model.Animation3dState;
+import moe.tochi.osbtk.model.DOFSpriteInfo;
 import moe.tochi.osbtk.model.IntResult;
+import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Object3dRequest;
 import moe.tochi.osbtk.model.Object3dStateRequest;
 import moe.tochi.osbtk.model.Object3dTimeRequest;
@@ -144,10 +146,12 @@ public abstract class Animation3d extends Sprite3d implements AutoCloseable {
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
+            .dofSprites(options.dofSprites)
             .exclude(options.exclude)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
+            .lodSprites(options.lodSprites)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .origin(options.origin)

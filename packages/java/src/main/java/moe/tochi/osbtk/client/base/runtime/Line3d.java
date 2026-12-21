@@ -6,8 +6,10 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Line3dAPI;
 import moe.tochi.osbtk.model.ActiveSpan;
+import moe.tochi.osbtk.model.DOFSpriteInfo;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe3;
+import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Line3dConfigureRequest;
 import moe.tochi.osbtk.model.Line3dInfo;
 import moe.tochi.osbtk.model.Line3dState;
@@ -99,6 +101,7 @@ public abstract class Line3d extends Sprite3d implements AutoCloseable {
             .commandSplitThreshold(options.commandSplitThreshold)
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
+            .dofSprites(options.dofSprites)
             .edgeOverlap(options.edgeOverlap)
             .edgeSprite(options.edgeSprite)
             .enableEndCap(options.enableEndCap)
@@ -109,6 +112,7 @@ public abstract class Line3d extends Sprite3d implements AutoCloseable {
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
+            .lodSprites(options.lodSprites)
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))
             .orientedCaps(options.orientedCaps)

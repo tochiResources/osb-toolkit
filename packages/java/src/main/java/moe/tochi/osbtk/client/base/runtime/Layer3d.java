@@ -6,7 +6,9 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Layer3dAPI;
 import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.DOFSpriteInfo;
 import moe.tochi.osbtk.model.GameplayOptions;
+import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.Layer3dAutopilotCursorCreateRequest;
 import moe.tochi.osbtk.model.Layer3dHitobjectsCreateRequest;
 import moe.tochi.osbtk.model.Layer3dLineCreateRequest;
@@ -195,9 +197,15 @@ public abstract class Layer3d implements AutoCloseable {
     public moe.tochi.osbtk.client.runtime.Animation3d createAnimation(Layer3dSpriteCreateOptions options) throws ApiException {
         return (moe.tochi.osbtk.client.runtime.Animation3d) createValueClient("Animation3d", api.createAnimation(new Layer3dSpriteCreateRequest()
             .additive(options.additive)
+            .dofDisabled(options.dofDisabled)
+            .dofLevel(options.dofLevel)
+            .dofSprites(options.dofSprites)
             .frameDelay(options.frameDelay)
             .frames(options.frames)
             .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .lodDisabled(options.lodDisabled)
+            .lodLevel(options.lodLevel)
+            .lodSprites(options.lodSprites)
             .loopType(options.loopType)
             .name(options.name)
             .origin(options.origin)
@@ -813,9 +821,15 @@ public abstract class Layer3d implements AutoCloseable {
     public moe.tochi.osbtk.client.runtime.Sprite3d createSprite(Layer3dSpriteCreateOptions options) throws ApiException {
         return (moe.tochi.osbtk.client.runtime.Sprite3d) createValueClient("Sprite3d", api.createSprite(new Layer3dSpriteCreateRequest()
             .additive(options.additive)
+            .dofDisabled(options.dofDisabled)
+            .dofLevel(options.dofLevel)
+            .dofSprites(options.dofSprites)
             .frameDelay(options.frameDelay)
             .frames(options.frames)
             .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .lodDisabled(options.lodDisabled)
+            .lodLevel(options.lodLevel)
+            .lodSprites(options.lodSprites)
             .loopType(options.loopType)
             .name(options.name)
             .origin(options.origin)

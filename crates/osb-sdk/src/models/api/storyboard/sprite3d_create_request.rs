@@ -22,6 +22,15 @@ pub struct Sprite3dCreateRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub additive: Option<Option<bool>>,
+    /// Whether depth-of-field fallbacks are disabled.
+    #[serde(rename = "dofDisabled", skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(rename = "dofLevel", skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Depth-of-field fallback textures.
+    #[serde(rename = "dofSprites", skip_serializing_if = "Option::is_none")]
+    pub dof_sprites: Option<Vec<models::DofSpriteInfo>>,
     /// Optional animation frame delay in milliseconds.
     #[serde(
         rename = "frameDelay",
@@ -38,6 +47,15 @@ pub struct Sprite3dCreateRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub frames: Option<Option<i32>>,
+    /// Whether level-of-detail fallbacks are disabled.
+    #[serde(rename = "lodDisabled", skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(rename = "lodLevel", skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// Level-of-detail fallback textures.
+    #[serde(rename = "lodSprites", skip_serializing_if = "Option::is_none")]
+    pub lod_sprites: Option<Vec<models::LodSpriteInfo>>,
     /// Optional animation loop mode.
     #[serde(
         rename = "loopType",
@@ -72,8 +90,14 @@ impl Sprite3dCreateRequest {
     pub fn new(texture_path: String) -> Sprite3dCreateRequest {
         Sprite3dCreateRequest {
             additive: None,
+            dof_disabled: None,
+            dof_level: None,
+            dof_sprites: None,
             frame_delay: None,
             frames: None,
+            lod_disabled: None,
+            lod_level: None,
+            lod_sprites: None,
             loop_type: None,
             name: None,
             origin: None,

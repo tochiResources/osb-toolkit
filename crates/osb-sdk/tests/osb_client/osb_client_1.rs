@@ -417,6 +417,7 @@ fn builds_a_2d_scene_with_value_ops() {
             frames: None,
             frame_delay: None,
             loop_type: None,
+            ..Default::default()
         })
         .unwrap();
     assert!(sprite.value().sprite.is_some());

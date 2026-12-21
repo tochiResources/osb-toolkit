@@ -51,26 +51,38 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="activeSpans">The in/out point pairs the object is active in: its sprites start and end exactly at each resolved span, one sprite per span, like an After Effects layer (commands are clipped and the state there is held). Children inherit them..</param>
         /// <param name="children">Child nodes..</param>
+        /// <param name="dofDisabled">Whether depth-of-field fallbacks are disabled for this node..</param>
+        /// <param name="dofLevel">The active depth-of-field level used to select fallbacks..</param>
+        /// <param name="dofSprites">Depth-of-field fallback textures..</param>
         /// <param name="inheritsColor">Whether children inherit this node&#39;s tint..</param>
         /// <param name="inheritsOpacity">Whether children inherit this node&#39;s opacity..</param>
         /// <param name="inheritsTransform">Whether children inherit this node&#39;s transform..</param>
         /// <param name="layer">The osu! layer this node&#39;s sprites are written to..</param>
         /// <param name="line">A line leaf; absent for other node kinds..</param>
+        /// <param name="lodDisabled">Whether level-of-detail fallbacks are disabled for this node..</param>
+        /// <param name="lodLevel">The active level-of-detail level used to select fallbacks..</param>
+        /// <param name="lodSprites">Level-of-detail fallback textures..</param>
         /// <param name="mesh">A mesh leaf; absent for other node kinds..</param>
         /// <param name="name">A label for debugging..</param>
         /// <param name="sprite">A sprite leaf; absent for a group node..</param>
         /// <param name="timeline">The node&#39;s per-field transform timeline..</param>
         /// <param name="transform">The node&#39;s static transform channels..</param>
         /// <param name="triangle">A triangle leaf; absent for other node kinds..</param>
-        public Object2d(List<ActiveSpan> activeSpans = default, List<Node2d> children = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsTransform = default, OsbLayer? layer = default, Line2d line = default, Mesh2d mesh = default, string name = default, Sprite2d sprite = default, TransformTimeline2d timeline = default, Transform2d transform = default, Triangle2d triangle = default)
+        public Object2d(List<ActiveSpan> activeSpans = default, List<Node2d> children = default, bool dofDisabled = default, int dofLevel = default, List<DOFSpriteInfo> dofSprites = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsTransform = default, OsbLayer? layer = default, Line2d line = default, bool lodDisabled = default, int lodLevel = default, List<LODSpriteInfo> lodSprites = default, Mesh2d mesh = default, string name = default, Sprite2d sprite = default, TransformTimeline2d timeline = default, Transform2d transform = default, Triangle2d triangle = default)
         {
             this.ActiveSpans = activeSpans;
             this.Children = children;
+            this.DofDisabled = dofDisabled;
+            this.DofLevel = dofLevel;
+            this.DofSprites = dofSprites;
             this.InheritsColor = inheritsColor;
             this.InheritsOpacity = inheritsOpacity;
             this.InheritsTransform = inheritsTransform;
             this.Layer = layer;
             this.Line = line;
+            this.LodDisabled = lodDisabled;
+            this.LodLevel = lodLevel;
+            this.LodSprites = lodSprites;
             this.Mesh = mesh;
             this.Name = name;
             this.Sprite = sprite;
@@ -92,6 +104,27 @@ namespace tochiRes.osbTK.Model
         /// <value>Child nodes.</value>
         [DataMember(Name = "children", EmitDefaultValue = false)]
         public List<Node2d> Children { get; set; }
+
+        /// <summary>
+        /// Whether depth-of-field fallbacks are disabled for this node.
+        /// </summary>
+        /// <value>Whether depth-of-field fallbacks are disabled for this node.</value>
+        [DataMember(Name = "dofDisabled", EmitDefaultValue = true)]
+        public bool DofDisabled { get; set; }
+
+        /// <summary>
+        /// The active depth-of-field level used to select fallbacks.
+        /// </summary>
+        /// <value>The active depth-of-field level used to select fallbacks.</value>
+        [DataMember(Name = "dofLevel", EmitDefaultValue = false)]
+        public int DofLevel { get; set; }
+
+        /// <summary>
+        /// Depth-of-field fallback textures.
+        /// </summary>
+        /// <value>Depth-of-field fallback textures.</value>
+        [DataMember(Name = "dofSprites", EmitDefaultValue = false)]
+        public List<DOFSpriteInfo> DofSprites { get; set; }
 
         /// <summary>
         /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
@@ -152,6 +185,27 @@ namespace tochiRes.osbTK.Model
         public Line2d Line { get; set; }
 
         /// <summary>
+        /// Whether level-of-detail fallbacks are disabled for this node.
+        /// </summary>
+        /// <value>Whether level-of-detail fallbacks are disabled for this node.</value>
+        [DataMember(Name = "lodDisabled", EmitDefaultValue = true)]
+        public bool LodDisabled { get; set; }
+
+        /// <summary>
+        /// The active level-of-detail level used to select fallbacks.
+        /// </summary>
+        /// <value>The active level-of-detail level used to select fallbacks.</value>
+        [DataMember(Name = "lodLevel", EmitDefaultValue = false)]
+        public int LodLevel { get; set; }
+
+        /// <summary>
+        /// Level-of-detail fallback textures.
+        /// </summary>
+        /// <value>Level-of-detail fallback textures.</value>
+        [DataMember(Name = "lodSprites", EmitDefaultValue = false)]
+        public List<LODSpriteInfo> LodSprites { get; set; }
+
+        /// <summary>
         /// A mesh leaf; absent for other node kinds.
         /// </summary>
         /// <value>A mesh leaf; absent for other node kinds.</value>
@@ -203,6 +257,9 @@ namespace tochiRes.osbTK.Model
             sb.Append("class Object2d {\n");
             sb.Append("  ActiveSpans: ").Append(ActiveSpans).Append("\n");
             sb.Append("  Children: ").Append(Children).Append("\n");
+            sb.Append("  DofDisabled: ").Append(DofDisabled).Append("\n");
+            sb.Append("  DofLevel: ").Append(DofLevel).Append("\n");
+            sb.Append("  DofSprites: ").Append(DofSprites).Append("\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  InheritsColor: ").Append(InheritsColor).Append("\n");
@@ -210,6 +267,9 @@ namespace tochiRes.osbTK.Model
             sb.Append("  InheritsTransform: ").Append(InheritsTransform).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  Line: ").Append(Line).Append("\n");
+            sb.Append("  LodDisabled: ").Append(LodDisabled).Append("\n");
+            sb.Append("  LodLevel: ").Append(LodLevel).Append("\n");
+            sb.Append("  LodSprites: ").Append(LodSprites).Append("\n");
             sb.Append("  Mesh: ").Append(Mesh).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Sprite: ").Append(Sprite).Append("\n");
@@ -236,6 +296,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // DofLevel (int) minimum
+            if (this.DofLevel < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for DofLevel, must be a value greater than or equal to 0.", new [] { "DofLevel" });
+            }
+
             // Id (long?) minimum
             if (this.Id < (long?)0)
             {
@@ -246,6 +312,12 @@ namespace tochiRes.osbTK.Model
             if (this.Index < (int)0)
             {
                 yield return new ValidationResult("Invalid value for Index, must be a value greater than or equal to 0.", new [] { "Index" });
+            }
+
+            // LodLevel (int) minimum
+            if (this.LodLevel < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for LodLevel, must be a value greater than or equal to 0.", new [] { "LodLevel" });
             }
 
             yield break;

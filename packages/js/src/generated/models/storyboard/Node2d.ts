@@ -20,6 +20,13 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../core/OsbLayer';
+import type { LODSpriteInfo } from './LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from './LODSpriteInfo';
 import type { Transform2d } from './Transform2d';
 import {
     Transform2dFromJSON,
@@ -69,6 +76,13 @@ import {
     Line2dToJSON,
     Line2dToJSONTyped,
 } from './Line2d';
+import type { DOFSpriteInfo } from './DOFSpriteInfo';
+import {
+    DOFSpriteInfoFromJSON,
+    DOFSpriteInfoFromJSONTyped,
+    DOFSpriteInfoToJSON,
+    DOFSpriteInfoToJSONTyped,
+} from './DOFSpriteInfo';
 
 /**
  * A node in a plain 2D scene tree.
@@ -87,6 +101,18 @@ export interface Node2d {
      * Child nodes.
      */
     children?: Array<Node2d>;
+    /**
+     * Whether depth-of-field fallbacks are disabled for this node.
+     */
+    dofDisabled?: boolean;
+    /**
+     * The active depth-of-field level used to select fallbacks.
+     */
+    dofLevel?: number;
+    /**
+     * Depth-of-field fallback textures.
+     */
+    dofSprites?: Array<DOFSpriteInfo>;
     /**
      * The id a live runtime gives an object it stores (layer objects, created
      * values and their children). Operations on a value with an id update and
@@ -117,6 +143,18 @@ export interface Node2d {
      * A line leaf; absent for other node kinds.
      */
     line?: Line2d | null;
+    /**
+     * Whether level-of-detail fallbacks are disabled for this node.
+     */
+    lodDisabled?: boolean;
+    /**
+     * The active level-of-detail level used to select fallbacks.
+     */
+    lodLevel?: number;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    lodSprites?: Array<LODSpriteInfo>;
     /**
      * A mesh leaf; absent for other node kinds.
      */
@@ -171,6 +209,9 @@ export function Node2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): No
         
         'activeSpans': json['activeSpans'] == null ? undefined : ((json['activeSpans'] as Array<any>).map(ActiveSpanFromJSON)),
         'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node2dFromJSON)),
+        'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
+        'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
+        'dofSprites': json['dofSprites'] == null ? undefined : ((json['dofSprites'] as Array<any>).map(DOFSpriteInfoFromJSON)),
         'id': json['id'] === undefined ? undefined : json['id'] === null ? null : json['id'],
         'index': json['index'],
         'inheritsColor': json['inheritsColor'] === undefined ? undefined : json['inheritsColor'] === null ? null : json['inheritsColor'],
@@ -178,6 +219,9 @@ export function Node2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): No
         'inheritsTransform': json['inheritsTransform'] === undefined ? undefined : json['inheritsTransform'] === null ? null : json['inheritsTransform'],
         'layer': json['layer'] === undefined ? undefined : json['layer'] === null ? null : OsbLayerFromJSON(json['layer']),
         'line': json['line'] === undefined ? undefined : json['line'] === null ? null : Line2dFromJSON(json['line']),
+        'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
+        'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
+        'lodSprites': json['lodSprites'] == null ? undefined : ((json['lodSprites'] as Array<any>).map(LODSpriteInfoFromJSON)),
         'mesh': json['mesh'] === undefined ? undefined : json['mesh'] === null ? null : Mesh2dFromJSON(json['mesh']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'sprite': json['sprite'] === undefined ? undefined : json['sprite'] === null ? null : Sprite2dFromJSON(json['sprite']),
@@ -208,11 +252,17 @@ export function Node2dToJSONTyped(value?: Node2d | null, ignoreDiscriminator: bo
         
         'activeSpans': value['activeSpans'] == null ? undefined : ((value['activeSpans'] as Array<any>).map(ActiveSpanToJSON)),
         'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node2dToJSON)),
+        'dofDisabled': value['dofDisabled'],
+        'dofLevel': value['dofLevel'],
+        'dofSprites': value['dofSprites'] == null ? undefined : ((value['dofSprites'] as Array<any>).map(DOFSpriteInfoToJSON)),
         'inheritsColor': value['inheritsColor'],
         'inheritsOpacity': value['inheritsOpacity'],
         'inheritsTransform': value['inheritsTransform'],
         'layer': OsbLayerToJSON(value['layer']),
         'line': Line2dToJSON(value['line']),
+        'lodDisabled': value['lodDisabled'],
+        'lodLevel': value['lodLevel'],
+        'lodSprites': value['lodSprites'] == null ? undefined : ((value['lodSprites'] as Array<any>).map(LODSpriteInfoToJSON)),
         'mesh': Mesh2dToJSON(value['mesh']),
         'name': value['name'],
         'sprite': Sprite2dToJSON(value['sprite']),

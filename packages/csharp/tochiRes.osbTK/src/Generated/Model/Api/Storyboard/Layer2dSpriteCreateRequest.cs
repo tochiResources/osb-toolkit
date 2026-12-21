@@ -57,14 +57,20 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="Layer2dSpriteCreateRequest" /> class.
         /// </summary>
         /// <param name="additive">Whether the sprite composites additively..</param>
+        /// <param name="dofDisabled">Whether depth-of-field fallbacks are disabled..</param>
+        /// <param name="dofLevel">The active depth-of-field level..</param>
+        /// <param name="dofSprites">Depth-of-field fallback textures..</param>
         /// <param name="frameDelay">Optional animation frame delay in milliseconds..</param>
         /// <param name="frames">Optional animation frame count..</param>
+        /// <param name="lodDisabled">Whether level-of-detail fallbacks are disabled..</param>
+        /// <param name="lodLevel">The active level-of-detail level..</param>
+        /// <param name="lodSprites">Level-of-detail fallback textures..</param>
         /// <param name="loopType">Optional animation loop mode..</param>
         /// <param name="name">An optional sprite node name for generator lookups..</param>
         /// <param name="origin">The 2D anchor origin..</param>
         /// <param name="texturePath">The sprite texture path. (required).</param>
         /// <param name="layer">The layer the object is created on. (required).</param>
-        public Layer2dSpriteCreateRequest(bool? additive = default, double? frameDelay = default, int? frames = default, OsbLoopType? loopType = default, string name = default, OsbOrigin? origin = default, string texturePath = default, Layer2d layer = default)
+        public Layer2dSpriteCreateRequest(bool? additive = default, bool dofDisabled = default, int dofLevel = default, List<DOFSpriteInfo> dofSprites = default, double? frameDelay = default, int? frames = default, bool lodDisabled = default, int lodLevel = default, List<LODSpriteInfo> lodSprites = default, OsbLoopType? loopType = default, string name = default, OsbOrigin? origin = default, string texturePath = default, Layer2d layer = default)
         {
             // to ensure "texturePath" is required (not null)
             if (texturePath == null)
@@ -79,8 +85,14 @@ namespace tochiRes.osbTK.Model
             }
             this.Layer = layer;
             this.Additive = additive;
+            this.DofDisabled = dofDisabled;
+            this.DofLevel = dofLevel;
+            this.DofSprites = dofSprites;
             this.FrameDelay = frameDelay;
             this.Frames = frames;
+            this.LodDisabled = lodDisabled;
+            this.LodLevel = lodLevel;
+            this.LodSprites = lodSprites;
             this.LoopType = loopType;
             this.Name = name;
             this.Origin = origin;
@@ -92,6 +104,27 @@ namespace tochiRes.osbTK.Model
         /// <value>Whether the sprite composites additively.</value>
         [DataMember(Name = "additive", EmitDefaultValue = true)]
         public bool? Additive { get; set; }
+
+        /// <summary>
+        /// Whether depth-of-field fallbacks are disabled.
+        /// </summary>
+        /// <value>Whether depth-of-field fallbacks are disabled.</value>
+        [DataMember(Name = "dofDisabled", EmitDefaultValue = true)]
+        public bool DofDisabled { get; set; }
+
+        /// <summary>
+        /// The active depth-of-field level.
+        /// </summary>
+        /// <value>The active depth-of-field level.</value>
+        [DataMember(Name = "dofLevel", EmitDefaultValue = false)]
+        public int DofLevel { get; set; }
+
+        /// <summary>
+        /// Depth-of-field fallback textures.
+        /// </summary>
+        /// <value>Depth-of-field fallback textures.</value>
+        [DataMember(Name = "dofSprites", EmitDefaultValue = false)]
+        public List<DOFSpriteInfo> DofSprites { get; set; }
 
         /// <summary>
         /// Optional animation frame delay in milliseconds.
@@ -106,6 +139,27 @@ namespace tochiRes.osbTK.Model
         /// <value>Optional animation frame count.</value>
         [DataMember(Name = "frames", EmitDefaultValue = true)]
         public int? Frames { get; set; }
+
+        /// <summary>
+        /// Whether level-of-detail fallbacks are disabled.
+        /// </summary>
+        /// <value>Whether level-of-detail fallbacks are disabled.</value>
+        [DataMember(Name = "lodDisabled", EmitDefaultValue = true)]
+        public bool LodDisabled { get; set; }
+
+        /// <summary>
+        /// The active level-of-detail level.
+        /// </summary>
+        /// <value>The active level-of-detail level.</value>
+        [DataMember(Name = "lodLevel", EmitDefaultValue = false)]
+        public int LodLevel { get; set; }
+
+        /// <summary>
+        /// Level-of-detail fallback textures.
+        /// </summary>
+        /// <value>Level-of-detail fallback textures.</value>
+        [DataMember(Name = "lodSprites", EmitDefaultValue = false)]
+        public List<LODSpriteInfo> LodSprites { get; set; }
 
         /// <summary>
         /// An optional sprite node name for generator lookups.
@@ -137,8 +191,14 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class Layer2dSpriteCreateRequest {\n");
             sb.Append("  Additive: ").Append(Additive).Append("\n");
+            sb.Append("  DofDisabled: ").Append(DofDisabled).Append("\n");
+            sb.Append("  DofLevel: ").Append(DofLevel).Append("\n");
+            sb.Append("  DofSprites: ").Append(DofSprites).Append("\n");
             sb.Append("  FrameDelay: ").Append(FrameDelay).Append("\n");
             sb.Append("  Frames: ").Append(Frames).Append("\n");
+            sb.Append("  LodDisabled: ").Append(LodDisabled).Append("\n");
+            sb.Append("  LodLevel: ").Append(LodLevel).Append("\n");
+            sb.Append("  LodSprites: ").Append(LodSprites).Append("\n");
             sb.Append("  LoopType: ").Append(LoopType).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");
@@ -164,6 +224,18 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // DofLevel (int) minimum
+            if (this.DofLevel < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for DofLevel, must be a value greater than or equal to 0.", new [] { "DofLevel" });
+            }
+
+            // LodLevel (int) minimum
+            if (this.LodLevel < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for LodLevel, must be a value greater than or equal to 0.", new [] { "LodLevel" });
+            }
+
             yield break;
         }
     }

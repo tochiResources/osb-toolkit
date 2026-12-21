@@ -100,6 +100,8 @@ type Animation2dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -108,6 +110,8 @@ type Animation2dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 	// The sprite anchor origin.
@@ -129,6 +133,8 @@ type Animation3dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -137,6 +143,8 @@ type Animation3dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 	// The sprite anchor origin id (`0..8`).
@@ -413,6 +421,8 @@ type Camera2dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -421,6 +431,8 @@ type Camera2dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 	// The sprite anchor origin.
@@ -473,6 +485,8 @@ type Camera3dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -481,6 +495,8 @@ type Camera3dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 	// The sprite anchor origin id (`0..8`).
@@ -3461,10 +3477,22 @@ type Layer2dSpinnerCreateOptions struct {
 type Layer2dSpriteCreateOptions struct {
 	// Whether the sprite composites additively.
 	Additive *bool
+	// Whether depth-of-field fallbacks are disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Optional animation frame delay in milliseconds.
 	FrameDelay *float64
 	// Optional animation frame count.
 	Frames *int32
+	// Whether level-of-detail fallbacks are disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// Optional animation loop mode.
 	LoopType *osb.OsbLoopType
 	// An optional sprite node name for generator lookups.
@@ -3645,10 +3673,22 @@ type Layer3dSpinnerCreateOptions struct {
 type Layer3dSpriteCreateOptions struct {
 	// Whether the sprite composites additively.
 	Additive *bool
+	// Whether depth-of-field fallbacks are disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Optional animation frame delay in milliseconds.
 	FrameDelay *float64
 	// Optional animation frame count.
 	Frames *int32
+	// Whether level-of-detail fallbacks are disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// Optional animation loop mode.
 	LoopType *osb.OsbLoopType
 	// An optional sprite node name for generator lookups.
@@ -3837,6 +3877,8 @@ type Line2dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// The line end channel.
 	End *osb.Channel2d
 	// Whether the object is excluded from output.
@@ -3847,6 +3889,8 @@ type Line2dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 	// The sprite anchor origin.
@@ -3895,6 +3939,8 @@ type Line3dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// The extended-line edge overlap.
 	EdgeOverlap *float64
 	// The optional extended-line edge sprite.
@@ -3915,6 +3961,8 @@ type Line3dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 	// Whether extended-line caps rotate with the line direction.
@@ -4650,6 +4698,8 @@ type Mesh2dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The mesh faces.
@@ -4660,6 +4710,8 @@ type Mesh2dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// Material name to sprite path.
 	Materials map[string]string
 	// A label for debugging.
@@ -4714,6 +4766,8 @@ type Mesh3dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The mesh faces.
@@ -4724,6 +4778,8 @@ type Mesh3dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// Material name to sprite path.
 	Materials map[string]string
 	// A label for debugging.
@@ -4853,6 +4909,8 @@ type Node2dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -4861,6 +4919,8 @@ type Node2dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 	// The sprite anchor origin.
@@ -5088,6 +5148,8 @@ type Node3dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -5096,6 +5158,8 @@ type Node3dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 	// The sprite anchor origin id (`0..8`).
@@ -5313,6 +5377,8 @@ type Object2dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -5321,6 +5387,8 @@ type Object2dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 }
@@ -5488,6 +5556,8 @@ type Object3dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -5496,6 +5566,8 @@ type Object3dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 }
@@ -6477,6 +6549,8 @@ type Scene2dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -6485,6 +6559,8 @@ type Scene2dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 }
@@ -6581,6 +6657,8 @@ type Scene3dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -6589,6 +6667,8 @@ type Scene3dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 }
@@ -6756,6 +6836,8 @@ type Sprite2dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -6764,6 +6846,8 @@ type Sprite2dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 	// The sprite anchor origin.
@@ -6776,10 +6860,22 @@ type Sprite2dConfigureOptions struct {
 type Sprite2dCreateOptions struct {
 	// Whether the sprite composites additively.
 	Additive *bool
+	// Whether depth-of-field fallbacks are disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Optional animation frame delay in milliseconds.
 	FrameDelay *float64
 	// Optional animation frame count.
 	Frames *int32
+	// Whether level-of-detail fallbacks are disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// Optional animation loop mode.
 	LoopType *osb.OsbLoopType
 	// An optional sprite node name for generator lookups.
@@ -6808,6 +6904,8 @@ type Sprite3dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -6816,6 +6914,8 @@ type Sprite3dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 	// The sprite anchor origin id (`0..8`).
@@ -6836,10 +6936,22 @@ type Sprite3dConfigureOptions struct {
 type Sprite3dCreateOptions struct {
 	// Whether the sprite composites additively.
 	Additive *bool
+	// Whether depth-of-field fallbacks are disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Optional animation frame delay in milliseconds.
 	FrameDelay *float64
 	// Optional animation frame count.
 	Frames *int32
+	// Whether level-of-detail fallbacks are disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// Optional animation loop mode.
 	LoopType *osb.OsbLoopType
 	// An optional sprite node name for generator lookups.
@@ -7776,6 +7888,8 @@ type Triangle2dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -7784,6 +7898,8 @@ type Triangle2dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 	// The sprite anchor origin.
@@ -7826,6 +7942,8 @@ type Triangle3dConfigureOptions struct {
 	DofDisabled *bool
 	// The active depth-of-field level.
 	DofLevel *int32
+	// Depth-of-field fallback textures.
+	DofSprites []osb.DOFSpriteInfo
 	// Whether the object is excluded from output.
 	Exclude *bool
 	// The osu! layer assignment.
@@ -7834,6 +7952,8 @@ type Triangle3dConfigureOptions struct {
 	LodDisabled *bool
 	// The active level-of-detail level.
 	LodLevel *int32
+	// Level-of-detail fallback textures.
+	LodSprites []osb.LODSpriteInfo
 	// A label for debugging.
 	Name *string
 	// The sprite anchor origin id (`0..8`).

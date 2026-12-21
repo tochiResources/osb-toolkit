@@ -1,5 +1,7 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.LODSpriteInfo;
 import moe.tochi.osbtk.model.OsbLoopType;
 import java.util.List;
 import java.util.Map;
@@ -13,6 +15,18 @@ public final class Sprite3dCreateOptions {
      */
     public final Boolean additive;
     /**
+     * Whether depth-of-field fallbacks are disabled.
+     */
+    public final Boolean dofDisabled;
+    /**
+     * The active depth-of-field level.
+     */
+    public final Integer dofLevel;
+    /**
+     * Depth-of-field fallback textures.
+     */
+    public final List<DOFSpriteInfo> dofSprites;
+    /**
      * Optional animation frame delay in milliseconds.
      */
     public final Double frameDelay;
@@ -20,6 +34,18 @@ public final class Sprite3dCreateOptions {
      * Optional animation frame count.
      */
     public final Integer frames;
+    /**
+     * Whether level-of-detail fallbacks are disabled.
+     */
+    public final Boolean lodDisabled;
+    /**
+     * The active level-of-detail level.
+     */
+    public final Integer lodLevel;
+    /**
+     * Level-of-detail fallback textures.
+     */
+    public final List<LODSpriteInfo> lodSprites;
     /**
      * Optional animation loop mode.
      */
@@ -39,8 +65,14 @@ public final class Sprite3dCreateOptions {
 
     private Sprite3dCreateOptions(Builder builder) {
         this.additive = builder.additive;
+        this.dofDisabled = builder.dofDisabled;
+        this.dofLevel = builder.dofLevel;
+        this.dofSprites = builder.dofSprites;
         this.frameDelay = builder.frameDelay;
         this.frames = builder.frames;
+        this.lodDisabled = builder.lodDisabled;
+        this.lodLevel = builder.lodLevel;
+        this.lodSprites = builder.lodSprites;
         this.loopType = builder.loopType;
         this.name = builder.name;
         this.origin = builder.origin;
@@ -53,8 +85,14 @@ public final class Sprite3dCreateOptions {
     public Sprite3dCreateOptions(String texturePath) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.additive = null;
+        this.dofDisabled = null;
+        this.dofLevel = null;
+        this.dofSprites = null;
         this.frameDelay = null;
         this.frames = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
         this.loopType = null;
         this.name = null;
         this.origin = null;
@@ -67,8 +105,14 @@ public final class Sprite3dCreateOptions {
     public Sprite3dCreateOptions(String texturePath, Integer origin) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.additive = null;
+        this.dofDisabled = null;
+        this.dofLevel = null;
+        this.dofSprites = null;
         this.frameDelay = null;
         this.frames = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
         this.loopType = null;
         this.name = null;
         this.origin = origin;
@@ -81,8 +125,14 @@ public final class Sprite3dCreateOptions {
     public Sprite3dCreateOptions(String texturePath, Integer origin, String name) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.additive = null;
+        this.dofDisabled = null;
+        this.dofLevel = null;
+        this.dofSprites = null;
         this.frameDelay = null;
         this.frames = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
         this.loopType = null;
         this.name = name;
         this.origin = origin;
@@ -95,8 +145,14 @@ public final class Sprite3dCreateOptions {
     public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.additive = additive;
+        this.dofDisabled = null;
+        this.dofLevel = null;
+        this.dofSprites = null;
         this.frameDelay = null;
         this.frames = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
         this.loopType = null;
         this.name = name;
         this.origin = origin;
@@ -106,11 +162,77 @@ public final class Sprite3dCreateOptions {
     /**
      * Creates options for `Sprite3dCreateOptions` with positional values.
      */
-    public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive, Double frameDelay) {
+    public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive, Boolean dofDisabled) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.additive = additive;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = null;
+        this.dofSprites = null;
+        this.frameDelay = null;
+        this.frames = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
+        this.loopType = null;
+        this.name = name;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Sprite3dCreateOptions` with positional values.
+     */
+    public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive, Boolean dofDisabled, Integer dofLevel) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.additive = additive;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = null;
+        this.frameDelay = null;
+        this.frames = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
+        this.loopType = null;
+        this.name = name;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Sprite3dCreateOptions` with positional values.
+     */
+    public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.additive = additive;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
+        this.frameDelay = null;
+        this.frames = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
+        this.loopType = null;
+        this.name = name;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Sprite3dCreateOptions` with positional values.
+     */
+    public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double frameDelay) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.additive = additive;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.frameDelay = frameDelay;
         this.frames = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
         this.loopType = null;
         this.name = name;
         this.origin = origin;
@@ -120,11 +242,17 @@ public final class Sprite3dCreateOptions {
     /**
      * Creates options for `Sprite3dCreateOptions` with positional values.
      */
-    public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive, Double frameDelay, Integer frames) {
+    public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double frameDelay, Integer frames) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.additive = additive;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.frameDelay = frameDelay;
         this.frames = frames;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.lodSprites = null;
         this.loopType = null;
         this.name = name;
         this.origin = origin;
@@ -134,11 +262,77 @@ public final class Sprite3dCreateOptions {
     /**
      * Creates options for `Sprite3dCreateOptions` with positional values.
      */
-    public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType) {
+    public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double frameDelay, Integer frames, Boolean lodDisabled) {
         java.util.Objects.requireNonNull(texturePath, "texturePath");
         this.additive = additive;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
         this.frameDelay = frameDelay;
         this.frames = frames;
+        this.lodDisabled = lodDisabled;
+        this.lodLevel = null;
+        this.lodSprites = null;
+        this.loopType = null;
+        this.name = name;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Sprite3dCreateOptions` with positional values.
+     */
+    public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double frameDelay, Integer frames, Boolean lodDisabled, Integer lodLevel) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.additive = additive;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
+        this.frameDelay = frameDelay;
+        this.frames = frames;
+        this.lodDisabled = lodDisabled;
+        this.lodLevel = lodLevel;
+        this.lodSprites = null;
+        this.loopType = null;
+        this.name = name;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Sprite3dCreateOptions` with positional values.
+     */
+    public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double frameDelay, Integer frames, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.additive = additive;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
+        this.frameDelay = frameDelay;
+        this.frames = frames;
+        this.lodDisabled = lodDisabled;
+        this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
+        this.loopType = null;
+        this.name = name;
+        this.origin = origin;
+        this.texturePath = texturePath;
+    }
+
+    /**
+     * Creates options for `Sprite3dCreateOptions` with positional values.
+     */
+    public Sprite3dCreateOptions(String texturePath, Integer origin, String name, Boolean additive, Boolean dofDisabled, Integer dofLevel, List<DOFSpriteInfo> dofSprites, Double frameDelay, Integer frames, Boolean lodDisabled, Integer lodLevel, List<LODSpriteInfo> lodSprites, OsbLoopType loopType) {
+        java.util.Objects.requireNonNull(texturePath, "texturePath");
+        this.additive = additive;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.dofSprites = dofSprites;
+        this.frameDelay = frameDelay;
+        this.frames = frames;
+        this.lodDisabled = lodDisabled;
+        this.lodLevel = lodLevel;
+        this.lodSprites = lodSprites;
         this.loopType = loopType;
         this.name = name;
         this.origin = origin;
@@ -159,8 +353,14 @@ public final class Sprite3dCreateOptions {
      */
     public static final class Builder {
         private Boolean additive;
+        private Boolean dofDisabled;
+        private Integer dofLevel;
+        private List<DOFSpriteInfo> dofSprites;
         private Double frameDelay;
         private Integer frames;
+        private Boolean lodDisabled;
+        private Integer lodLevel;
+        private List<LODSpriteInfo> lodSprites;
         private OsbLoopType loopType;
         private String name;
         private Integer origin;
@@ -171,6 +371,30 @@ public final class Sprite3dCreateOptions {
          */
         public Builder additive(Boolean value) {
             this.additive = value;
+            return this;
+        }
+
+        /**
+         * Whether depth-of-field fallbacks are disabled.
+         */
+        public Builder dofDisabled(Boolean value) {
+            this.dofDisabled = value;
+            return this;
+        }
+
+        /**
+         * The active depth-of-field level.
+         */
+        public Builder dofLevel(Integer value) {
+            this.dofLevel = value;
+            return this;
+        }
+
+        /**
+         * Depth-of-field fallback textures.
+         */
+        public Builder dofSprites(List<DOFSpriteInfo> value) {
+            this.dofSprites = value;
             return this;
         }
 
@@ -187,6 +411,30 @@ public final class Sprite3dCreateOptions {
          */
         public Builder frames(Integer value) {
             this.frames = value;
+            return this;
+        }
+
+        /**
+         * Whether level-of-detail fallbacks are disabled.
+         */
+        public Builder lodDisabled(Boolean value) {
+            this.lodDisabled = value;
+            return this;
+        }
+
+        /**
+         * The active level-of-detail level.
+         */
+        public Builder lodLevel(Integer value) {
+            this.lodLevel = value;
+            return this;
+        }
+
+        /**
+         * Level-of-detail fallback textures.
+         */
+        public Builder lodSprites(List<LODSpriteInfo> value) {
+            this.lodSprites = value;
             return this;
         }
 

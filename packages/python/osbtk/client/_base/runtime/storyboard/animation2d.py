@@ -8,7 +8,9 @@ from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.api.storyboard.animation2d_configure_request import Animation2dConfigureRequest
 from osbtk.models.storyboard.animation2d_info import Animation2dInfo
 from osbtk.models.storyboard.animation2d_state import Animation2dState
+from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.api.core.int_result import IntResult
+from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.node2d import Node2d
 from osbtk.models.storyboard.object2d import Object2d
 from osbtk.models.api.storyboard.object2d_request import Object2dRequest

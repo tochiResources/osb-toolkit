@@ -37,6 +37,12 @@ type Node3d struct {
 	ChildrenInheritLayer NullableBool `json:"childrenInheritLayer,omitempty"`
 	// Tint colour keyframes.
 	Color []Keyframe4 `json:"color,omitempty"`
+	// Whether depth-of-field fallbacks are disabled for this node.
+	DofDisabled *bool `json:"dofDisabled,omitempty"`
+	// The active depth-of-field level used to select fallbacks.
+	DofLevel *int32 `json:"dofLevel,omitempty"`
+	// Depth-of-field fallback textures.
+	DofSprites []DOFSpriteInfo `json:"dofSprites,omitempty"`
 	// Whether this object draws below its parent sprite.
 	DrawBelowParent NullableBool `json:"drawBelowParent,omitempty"`
 	// Minimum visible edge height for Line3dEx.
@@ -79,6 +85,12 @@ type Node3d struct {
 	Kind NullableNode3dKind `json:"kind,omitempty"`
 	// The osu! layer this object's sprites are written to.
 	Layer NullableOsbLayer `json:"layer,omitempty"`
+	// Whether level-of-detail fallbacks are disabled for this node.
+	LodDisabled *bool `json:"lodDisabled,omitempty"`
+	// The active level-of-detail level used to select fallbacks.
+	LodLevel *int32 `json:"lodLevel,omitempty"`
+	// Level-of-detail fallback textures.
+	LodSprites []LODSpriteInfo `json:"lodSprites,omitempty"`
 	// Material name -> sprite path.
 	Materials map[string]string `json:"materials,omitempty"`
 	// A label for debugging.
@@ -460,6 +472,102 @@ func (o *Node3d) HasColor() bool {
 // SetColor gets a reference to the given []Keyframe4 and assigns it to the Color field.
 func (o *Node3d) SetColor(v []Keyframe4) {
 	o.Color = v
+}
+
+// GetDofDisabled returns the DofDisabled field value if set, zero value otherwise.
+func (o *Node3d) GetDofDisabled() bool {
+	if o == nil || IsNil(o.DofDisabled) {
+		var ret bool
+		return ret
+	}
+	return *o.DofDisabled
+}
+
+// GetDofDisabledOk returns a tuple with the DofDisabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3d) GetDofDisabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.DofDisabled) {
+		return nil, false
+	}
+	return o.DofDisabled, true
+}
+
+// HasDofDisabled returns a boolean if a field has been set.
+func (o *Node3d) HasDofDisabled() bool {
+	if o != nil && !IsNil(o.DofDisabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetDofDisabled gets a reference to the given bool and assigns it to the DofDisabled field.
+func (o *Node3d) SetDofDisabled(v bool) {
+	o.DofDisabled = &v
+}
+
+// GetDofLevel returns the DofLevel field value if set, zero value otherwise.
+func (o *Node3d) GetDofLevel() int32 {
+	if o == nil || IsNil(o.DofLevel) {
+		var ret int32
+		return ret
+	}
+	return *o.DofLevel
+}
+
+// GetDofLevelOk returns a tuple with the DofLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3d) GetDofLevelOk() (*int32, bool) {
+	if o == nil || IsNil(o.DofLevel) {
+		return nil, false
+	}
+	return o.DofLevel, true
+}
+
+// HasDofLevel returns a boolean if a field has been set.
+func (o *Node3d) HasDofLevel() bool {
+	if o != nil && !IsNil(o.DofLevel) {
+		return true
+	}
+
+	return false
+}
+
+// SetDofLevel gets a reference to the given int32 and assigns it to the DofLevel field.
+func (o *Node3d) SetDofLevel(v int32) {
+	o.DofLevel = &v
+}
+
+// GetDofSprites returns the DofSprites field value if set, zero value otherwise.
+func (o *Node3d) GetDofSprites() []DOFSpriteInfo {
+	if o == nil || IsNil(o.DofSprites) {
+		var ret []DOFSpriteInfo
+		return ret
+	}
+	return o.DofSprites
+}
+
+// GetDofSpritesOk returns a tuple with the DofSprites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3d) GetDofSpritesOk() ([]DOFSpriteInfo, bool) {
+	if o == nil || IsNil(o.DofSprites) {
+		return nil, false
+	}
+	return o.DofSprites, true
+}
+
+// HasDofSprites returns a boolean if a field has been set.
+func (o *Node3d) HasDofSprites() bool {
+	if o != nil && !IsNil(o.DofSprites) {
+		return true
+	}
+
+	return false
+}
+
+// SetDofSprites gets a reference to the given []DOFSpriteInfo and assigns it to the DofSprites field.
+func (o *Node3d) SetDofSprites(v []DOFSpriteInfo) {
+	o.DofSprites = v
 }
 
 // GetDrawBelowParent returns the DrawBelowParent field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1290,6 +1398,102 @@ func (o *Node3d) SetLayerNil() {
 // UnsetLayer ensures that no value is present for Layer, not even an explicit nil
 func (o *Node3d) UnsetLayer() {
 	o.Layer.Unset()
+}
+
+// GetLodDisabled returns the LodDisabled field value if set, zero value otherwise.
+func (o *Node3d) GetLodDisabled() bool {
+	if o == nil || IsNil(o.LodDisabled) {
+		var ret bool
+		return ret
+	}
+	return *o.LodDisabled
+}
+
+// GetLodDisabledOk returns a tuple with the LodDisabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3d) GetLodDisabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.LodDisabled) {
+		return nil, false
+	}
+	return o.LodDisabled, true
+}
+
+// HasLodDisabled returns a boolean if a field has been set.
+func (o *Node3d) HasLodDisabled() bool {
+	if o != nil && !IsNil(o.LodDisabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetLodDisabled gets a reference to the given bool and assigns it to the LodDisabled field.
+func (o *Node3d) SetLodDisabled(v bool) {
+	o.LodDisabled = &v
+}
+
+// GetLodLevel returns the LodLevel field value if set, zero value otherwise.
+func (o *Node3d) GetLodLevel() int32 {
+	if o == nil || IsNil(o.LodLevel) {
+		var ret int32
+		return ret
+	}
+	return *o.LodLevel
+}
+
+// GetLodLevelOk returns a tuple with the LodLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3d) GetLodLevelOk() (*int32, bool) {
+	if o == nil || IsNil(o.LodLevel) {
+		return nil, false
+	}
+	return o.LodLevel, true
+}
+
+// HasLodLevel returns a boolean if a field has been set.
+func (o *Node3d) HasLodLevel() bool {
+	if o != nil && !IsNil(o.LodLevel) {
+		return true
+	}
+
+	return false
+}
+
+// SetLodLevel gets a reference to the given int32 and assigns it to the LodLevel field.
+func (o *Node3d) SetLodLevel(v int32) {
+	o.LodLevel = &v
+}
+
+// GetLodSprites returns the LodSprites field value if set, zero value otherwise.
+func (o *Node3d) GetLodSprites() []LODSpriteInfo {
+	if o == nil || IsNil(o.LodSprites) {
+		var ret []LODSpriteInfo
+		return ret
+	}
+	return o.LodSprites
+}
+
+// GetLodSpritesOk returns a tuple with the LodSprites field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3d) GetLodSpritesOk() ([]LODSpriteInfo, bool) {
+	if o == nil || IsNil(o.LodSprites) {
+		return nil, false
+	}
+	return o.LodSprites, true
+}
+
+// HasLodSprites returns a boolean if a field has been set.
+func (o *Node3d) HasLodSprites() bool {
+	if o != nil && !IsNil(o.LodSprites) {
+		return true
+	}
+
+	return false
+}
+
+// SetLodSprites gets a reference to the given []LODSpriteInfo and assigns it to the LodSprites field.
+func (o *Node3d) SetLodSprites(v []LODSpriteInfo) {
+	o.LodSprites = v
 }
 
 // GetMaterials returns the Materials field value if set, zero value otherwise.
@@ -2407,6 +2611,15 @@ func (o Node3d) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Color) {
 		toSerialize["color"] = o.Color
 	}
+	if !IsNil(o.DofDisabled) {
+		toSerialize["dofDisabled"] = o.DofDisabled
+	}
+	if !IsNil(o.DofLevel) {
+		toSerialize["dofLevel"] = o.DofLevel
+	}
+	if !IsNil(o.DofSprites) {
+		toSerialize["dofSprites"] = o.DofSprites
+	}
 	if o.DrawBelowParent.IsSet() {
 		toSerialize["drawBelowParent"] = o.DrawBelowParent.Get()
 	}
@@ -2465,6 +2678,15 @@ func (o Node3d) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Layer.IsSet() {
 		toSerialize["layer"] = o.Layer.Get()
+	}
+	if !IsNil(o.LodDisabled) {
+		toSerialize["lodDisabled"] = o.LodDisabled
+	}
+	if !IsNil(o.LodLevel) {
+		toSerialize["lodLevel"] = o.LodLevel
+	}
+	if !IsNil(o.LodSprites) {
+		toSerialize["lodSprites"] = o.LodSprites
 	}
 	if !IsNil(o.Materials) {
 		toSerialize["materials"] = o.Materials

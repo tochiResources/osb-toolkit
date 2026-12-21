@@ -50,6 +50,7 @@ from osbtk.models.command.command_value_vector2 import CommandValueVector2
 from osbtk.models.beatmap.control_point import ControlPoint
 from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.curve.curve_spec import CurveSpec
+from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.easing.easing import Easing
 from osbtk.models.easing.easing_bake import EasingBake
 from osbtk.models.storyboard.easing_intensity import EasingIntensity
@@ -77,6 +78,7 @@ from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
 from osbtk.models.optimize.keyframe_sampling import KeyframeSampling
+from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.loops.loop_sample import LoopSample
 from osbtk.models.timeline.mapset import Mapset
 from osbtk.models.storyboard.mask import Mask
@@ -226,6 +228,8 @@ class Animation2dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -234,6 +238,8 @@ class Animation2dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
     # The sprite anchor origin.
@@ -255,6 +261,8 @@ class Animation3dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -263,6 +271,8 @@ class Animation3dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
     # The sprite anchor origin id (`0..8`).
@@ -474,6 +484,8 @@ class Camera2dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -482,6 +494,8 @@ class Camera2dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
     # The sprite anchor origin.
@@ -519,6 +533,8 @@ class Camera3dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -527,6 +543,8 @@ class Camera3dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
     # The sprite anchor origin id (`0..8`).
@@ -2723,10 +2741,22 @@ class Layer2dSpriteCreateOptions:
     name: Optional[str] = None
     # Whether the sprite composites additively.
     additive: Optional[bool] = None
+    # Whether depth-of-field fallbacks are disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Optional animation frame delay in milliseconds.
     frameDelay: Optional[float] = None
     # Optional animation frame count.
     frames: Optional[int] = None
+    # Whether level-of-detail fallbacks are disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # Optional animation loop mode.
     loopType: Optional[OsbLoopType] = None
 
@@ -2882,10 +2912,22 @@ class Layer3dSpriteCreateOptions:
     name: Optional[str] = None
     # Whether the sprite composites additively.
     additive: Optional[bool] = None
+    # Whether depth-of-field fallbacks are disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Optional animation frame delay in milliseconds.
     frameDelay: Optional[float] = None
     # Optional animation frame count.
     frames: Optional[int] = None
+    # Whether level-of-detail fallbacks are disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # Optional animation loop mode.
     loopType: Optional[OsbLoopType] = None
 
@@ -3043,6 +3085,8 @@ class Line2dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # The line end channel.
     end: Optional[Channel2d] = None
     # Whether the object is excluded from output.
@@ -3053,6 +3097,8 @@ class Line2dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
     # The sprite anchor origin.
@@ -3096,6 +3142,8 @@ class Line3dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # The extended-line edge overlap.
     edgeOverlap: Optional[float] = None
     # The optional extended-line edge sprite.
@@ -3116,6 +3164,8 @@ class Line3dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
     # Whether extended-line caps rotate with the line direction.
@@ -3591,6 +3641,8 @@ class Mesh2dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The mesh faces.
@@ -3601,6 +3653,8 @@ class Mesh2dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # Material name to sprite path.
     materials: Optional[Any] = None
     # A label for debugging.
@@ -3650,6 +3704,8 @@ class Mesh3dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The mesh faces.
@@ -3660,6 +3716,8 @@ class Mesh3dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # Material name to sprite path.
     materials: Optional[Any] = None
     # A label for debugging.
@@ -3769,6 +3827,8 @@ class Node2dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -3777,6 +3837,8 @@ class Node2dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
     # The sprite anchor origin.
@@ -3964,6 +4026,8 @@ class Node3dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -3972,6 +4036,8 @@ class Node3dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
     # The sprite anchor origin id (`0..8`).
@@ -4149,6 +4215,8 @@ Static properties only: animated state (position, scale, rotation, opacity, colo
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -4157,6 +4225,8 @@ Static properties only: animated state (position, scale, rotation, opacity, colo
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
 
@@ -4274,6 +4344,8 @@ Static properties only: animated state (position, scale, rotation, opacity, colo
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -4282,6 +4354,8 @@ Static properties only: animated state (position, scale, rotation, opacity, colo
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
 
@@ -5013,6 +5087,8 @@ class Scene2dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -5021,6 +5097,8 @@ class Scene2dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
 
@@ -5087,6 +5165,8 @@ class Scene3dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -5095,6 +5175,8 @@ class Scene3dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
 
@@ -5232,6 +5314,8 @@ class Sprite2dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -5240,6 +5324,8 @@ class Sprite2dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
     # The sprite anchor origin.
@@ -5258,10 +5344,22 @@ class Sprite2dCreateOptions:
     name: Optional[str] = None
     # Whether the sprite composites additively.
     additive: Optional[bool] = None
+    # Whether depth-of-field fallbacks are disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Optional animation frame delay in milliseconds.
     frameDelay: Optional[float] = None
     # Optional animation frame count.
     frames: Optional[int] = None
+    # Whether level-of-detail fallbacks are disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # Optional animation loop mode.
     loopType: Optional[OsbLoopType] = None
 
@@ -5279,6 +5377,8 @@ class Sprite3dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -5287,6 +5387,8 @@ class Sprite3dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
     # The sprite anchor origin id (`0..8`).
@@ -5313,10 +5415,22 @@ class Sprite3dCreateOptions:
     name: Optional[str] = None
     # Whether the sprite composites additively.
     additive: Optional[bool] = None
+    # Whether depth-of-field fallbacks are disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Optional animation frame delay in milliseconds.
     frameDelay: Optional[float] = None
     # Optional animation frame count.
     frames: Optional[int] = None
+    # Whether level-of-detail fallbacks are disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # Optional animation loop mode.
     loopType: Optional[OsbLoopType] = None
 
@@ -6002,6 +6116,8 @@ class Triangle2dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -6010,6 +6126,8 @@ class Triangle2dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
     # The sprite anchor origin.
@@ -6047,6 +6165,8 @@ class Triangle3dConfigureOptions:
     dofDisabled: Optional[bool] = None
     # The active depth-of-field level.
     dofLevel: Optional[int] = None
+    # Depth-of-field fallback textures.
+    dofSprites: Optional[List[DOFSpriteInfo]] = None
     # Whether the object is excluded from output.
     exclude: Optional[bool] = None
     # The osu! layer assignment.
@@ -6055,6 +6175,8 @@ class Triangle3dConfigureOptions:
     lodDisabled: Optional[bool] = None
     # The active level-of-detail level.
     lodLevel: Optional[int] = None
+    # Level-of-detail fallback textures.
+    lodSprites: Optional[List[LODSpriteInfo]] = None
     # A label for debugging.
     name: Optional[str] = None
     # The sprite anchor origin id (`0..8`).
