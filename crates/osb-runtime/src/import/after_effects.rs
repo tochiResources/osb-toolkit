@@ -142,6 +142,10 @@ pub struct AeStoryboardOptions {
     /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
     #[serde(default)]
     pub backend: crate::processing::ProcessingBackend,
+    /// Enable GPU hardware acceleration where available (default true; false
+    /// forces CPU processing and reports GPU-only effects as skipped).
+    #[serde(default = "default_true")]
+    pub hardware_acceleration: bool,
     /// Maximum CPU worker threads.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub max_cpu_cores: Option<u32>,
@@ -214,6 +218,7 @@ impl Default for AeStoryboardOptions {
             segment_bleed_ms: 0.0,
             segment_overlap_ms: 0.0,
             backend: crate::processing::ProcessingBackend::Auto,
+            hardware_acceleration: true,
             max_cpu_cores: None,
             cpu_cores: Vec::new(),
             max_gpu_vram_mb: None,
@@ -236,6 +241,7 @@ impl AeStoryboardOptions {
     pub fn processing_settings(&self) -> crate::processing::ProcessingSettings {
         crate::processing::ProcessingSettings {
             backend: self.backend,
+            hardware_acceleration: self.hardware_acceleration,
             max_cpu_cores: self.max_cpu_cores,
             cpu_cores: self.cpu_cores.clone(),
             max_gpu_vram_mb: self.max_gpu_vram_mb,

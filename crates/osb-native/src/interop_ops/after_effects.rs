@@ -106,6 +106,7 @@ pub(super) fn bake_ae(
         if options.backend == osb_api::import_plan::ProcessingBackend::Auto {
             options.backend = generate.backend;
         }
+        options.hardware_acceleration &= generate.hardware_acceleration;
         if options.max_cpu_cores.is_none() {
             options.max_cpu_cores = generate.max_cpu_cores;
         }

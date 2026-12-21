@@ -17,12 +17,21 @@ pub enum ProcessingBackend {
     Gpu,
 }
 
+fn default_true() -> bool {
+    true
+}
+
 /// The resource fields common to AE baking and generator options.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]
 pub struct ProcessingSettings {
     /// Backend preference (`auto`, `cpu` or `gpu`).
     pub backend: ProcessingBackend,
+    /// Enable GPU hardware acceleration where available (default true). When
+    /// false, processing uses the CPU and GPU-only effects are reported as
+    /// skipped.
+    #[serde(default = "default_true")]
+    pub hardware_acceleration: bool,
     /// Maximum CPU worker threads (clamped to the detected core count).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub max_cpu_cores: Option<u32>,
@@ -56,6 +65,7 @@ impl Default for ProcessingSettings {
     fn default() -> Self {
         ProcessingSettings {
             backend: ProcessingBackend::Auto,
+            hardware_acceleration: true,
             max_cpu_cores: None,
             cpu_cores: Vec::new(),
             max_gpu_vram_mb: None,
@@ -84,6 +94,7 @@ impl ProcessingSettings {
 #[derive(Debug, Clone, PartialEq)]
 pub struct ResolvedProcessing {
     pub requested: ProcessingBackend,
+    pub hardware_acceleration: bool,
     pub use_gpu: bool,
     pub use_cpu: bool,
     pub cpu_workers: u32,
@@ -122,24 +133,40 @@ impl ResolvedProcessing {
             notes.push("no CPU cores were detected".to_string());
         }
         let gpu_options = settings.gpu_options();
-        let probe = if settings.backend == ProcessingBackend::Cpu {
+        let hardware_acceleration = settings.hardware_acceleration;
+        if !hardware_acceleration {
+            notes.push("hardware acceleration is disabled".to_string());
+        }
+        let probe = if settings.backend == ProcessingBackend::Cpu || !hardware_acceleration {
             None
         } else {
             osb_gpu::probe(&gpu_options)
         };
         let gpu_available = probe.is_some();
         let gpu_info = probe.as_ref().map(osb_gpu::GpuAdapterInfo::display);
-        let gpu_error = if settings.backend != ProcessingBackend::Cpu && probe.is_none() {
+        let gpu_error = if !hardware_acceleration {
+            (settings.backend == ProcessingBackend::Gpu)
+                .then(|| "hardware acceleration is disabled".to_string())
+        } else if settings.backend != ProcessingBackend::Cpu && probe.is_none() {
             Some("no hardware GPU adapter was detected".to_string())
         } else {
             None
         };
-        let (use_gpu, use_cpu) = match settings.backend {
-            ProcessingBackend::Auto => (gpu_available, cpu_available),
-            ProcessingBackend::Cpu => (false, cpu_available),
-            ProcessingBackend::Gpu => (gpu_available, false),
+        let (use_gpu, use_cpu) = if !hardware_acceleration {
+            (false, cpu_available)
+        } else {
+            match settings.backend {
+                ProcessingBackend::Auto => (gpu_available, cpu_available),
+                ProcessingBackend::Cpu => (false, cpu_available),
+                ProcessingBackend::Gpu => (gpu_available, false),
+            }
         };
-        if settings.backend == ProcessingBackend::Gpu && !gpu_available {
+        if !hardware_acceleration && settings.backend == ProcessingBackend::Gpu {
+            notes.push(
+                "GPU processing was requested but hardware acceleration is disabled; using the CPU"
+                    .to_string(),
+            );
+        } else if settings.backend == ProcessingBackend::Gpu && !gpu_available {
             notes.push("GPU processing was requested but no hardware GPU is available".to_string());
         }
         if settings.backend == ProcessingBackend::Cpu && !cpu_available {
@@ -155,6 +182,7 @@ impl ResolvedProcessing {
             .min(64);
         ResolvedProcessing {
             requested: settings.backend,
+            hardware_acceleration,
             use_gpu,
             use_cpu,
             cpu_workers: workers,
@@ -168,6 +196,9 @@ impl ResolvedProcessing {
     }
 
     pub fn gpu_only_skip_reason(&self) -> String {
+        if !self.hardware_acceleration {
+            return "GPU-only effect skipped because hardware acceleration is disabled".to_string();
+        }
         match self.requested {
             ProcessingBackend::Cpu => "GPU-only effect skipped in CPU mode".to_string(),
             ProcessingBackend::Gpu => {
@@ -210,6 +241,22 @@ mod tests {
             ..Default::default()
         });
         assert!(cpu_fallback.gpu_only_skip_reason().contains("CPU mode"));
+
+        let no_hardware = ResolvedProcessing::resolve(&ProcessingSettings {
+            backend: ProcessingBackend::Auto,
+            hardware_acceleration: false,
+            ..Default::default()
+        });
+        assert!(!no_hardware.use_gpu);
+        assert_eq!(no_hardware.use_cpu, no_hardware.cpu_available);
+        assert!(!no_hardware.hardware_acceleration);
+        assert!(no_hardware
+            .notes
+            .iter()
+            .any(|note| note.contains("hardware acceleration is disabled")));
+        assert!(no_hardware
+            .gpu_only_skip_reason()
+            .contains("hardware acceleration"));
     }
 
     #[test]

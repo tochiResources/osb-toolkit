@@ -110,6 +110,11 @@ pub struct GenerateOptions {
     /// Processing backend preference (`auto`/`cpu`/`gpu`; `auto` by default).
     #[serde(default)]
     pub backend: osb_runtime::processing::ProcessingBackend,
+    /// Enable GPU hardware acceleration where available (default true; false
+    /// forces CPU processing and reports GPU-only effects as skipped).
+    #[serde(default = "default_true")]
+    #[schema(default = true)]
+    pub hardware_acceleration: bool,
     /// Maximum CPU worker threads.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub max_cpu_cores: Option<u32>,
@@ -168,6 +173,7 @@ impl GenerateOptions {
     pub fn processing_settings(&self) -> osb_runtime::processing::ProcessingSettings {
         osb_runtime::processing::ProcessingSettings {
             backend: self.backend,
+            hardware_acceleration: self.hardware_acceleration,
             max_cpu_cores: self.max_cpu_cores,
             cpu_cores: self.cpu_cores.clone(),
             max_gpu_vram_mb: self.max_gpu_vram_mb,
@@ -194,6 +200,7 @@ impl Default for GenerateOptions {
             exclude: None,
             easing_intensities: Vec::new(),
             backend: osb_runtime::processing::ProcessingBackend::Auto,
+            hardware_acceleration: true,
             max_cpu_cores: None,
             cpu_cores: Vec::new(),
             max_gpu_vram_mb: None,
@@ -271,6 +278,11 @@ pub struct GenerateOptionsCreateRequest {
     /// Processing backend preference (`auto`/`cpu`/`gpu`).
     #[serde(default)]
     pub backend: osb_runtime::processing::ProcessingBackend,
+    /// Enable GPU hardware acceleration where available (default true; false
+    /// forces CPU processing and reports GPU-only effects as skipped).
+    #[serde(default = "default_true")]
+    #[schema(default = true)]
+    pub hardware_acceleration: bool,
     /// Maximum CPU worker threads.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub max_cpu_cores: Option<u32>,
@@ -337,6 +349,7 @@ impl Default for GenerateOptionsCreateRequest {
             exclude: None,
             easing_intensities: Vec::new(),
             backend: osb_runtime::processing::ProcessingBackend::Auto,
+            hardware_acceleration: true,
             max_cpu_cores: None,
             cpu_cores: Vec::new(),
             max_gpu_vram_mb: None,
@@ -369,6 +382,7 @@ impl From<GenerateOptionsCreateRequest> for GenerateOptions {
             exclude: request.exclude,
             easing_intensities: request.easing_intensities,
             backend: request.backend,
+            hardware_acceleration: request.hardware_acceleration,
             max_cpu_cores: request.max_cpu_cores,
             cpu_cores: request.cpu_cores,
             max_gpu_vram_mb: request.max_gpu_vram_mb,

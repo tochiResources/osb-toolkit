@@ -666,7 +666,8 @@ fn generate_options_propagate_cache_resources_scales_and_skip_reports() {
         "project": project,
         "options": { "animationFrameRate": 10 },
         "generate": {
-            "backend": "cpu",
+            "backend": "auto",
+            "hardwareAcceleration": false,
             "diskCache": true,
             "cacheDirectories": [cache.to_string_lossy()],
             "spriteScale": 2.0,
@@ -682,6 +683,12 @@ fn generate_options_propagate_cache_resources_scales_and_skip_reports() {
         report["notes"].as_array().unwrap().iter().any(|note| note
             .as_str()
             .is_some_and(|text| text.contains("cpu=true, gpu=false"))),
+        "{report}"
+    );
+    assert!(
+        report["notes"].as_array().unwrap().iter().any(|note| note
+            .as_str()
+            .is_some_and(|text| text.contains("hardware acceleration is disabled"))),
         "{report}"
     );
     assert!(
