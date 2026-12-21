@@ -252,3 +252,44 @@ fn static_document_normalizes_rich_models_like_live_enrichment() {
     assert_eq!(light_info.shadow_darkness, Some(40.0));
     assert_eq!(light_info.shadow_diffusion, Some(8.0));
 }
+
+#[test]
+fn selector_expression_evaluates_against_text_position_globals() {
+    use crate::after_effects::expressions::{evaluate_selector_expression, ExprLimits};
+    let limits = ExprLimits::default();
+    let value = evaluate_selector_expression(
+        "textIndex % 2 == 0 ? 100 : 0",
+        0.0,
+        "Layer",
+        "Main",
+        2,
+        4,
+        0.0,
+        &limits,
+    )
+    .unwrap();
+    assert_eq!(value, 100.0);
+    let ramped = evaluate_selector_expression(
+        "selectorValue + (textIndex - 1) / (textTotal - 1) * 50",
+        0.0,
+        "Layer",
+        "Main",
+        3,
+        3,
+        10.0,
+        &limits,
+    )
+    .unwrap();
+    assert!((ramped - 60.0).abs() < 1e-9);
+    assert!(evaluate_selector_expression(
+        "this is not valid +",
+        0.0,
+        "Layer",
+        "Main",
+        1,
+        1,
+        0.0,
+        &limits
+    )
+    .is_err());
+}

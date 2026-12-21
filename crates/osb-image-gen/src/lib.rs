@@ -6,6 +6,7 @@
 //! anti-aliasing. Also packs sprite frames into an atlas. Colours blend src-over
 //! with 8-bit alpha.
 
+pub mod animator;
 pub mod compose;
 pub mod selector;
 pub mod text;
@@ -128,6 +129,8 @@ fn draw_shape(canvas: &mut RgbaImage, shape: &Shape, scale: f64) {
     }
 }
 
+#[cfg(test)]
+mod animator_tests;
 #[cfg(test)]
 mod tests;
 #[cfg(test)]

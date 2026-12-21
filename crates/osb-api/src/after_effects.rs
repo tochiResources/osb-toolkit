@@ -12,7 +12,8 @@ pub use osb_runtime::after_effects::{
     AeLayerType, AeLevels, AeLight, AeLightRow, AeLiveEnrichment, AeLiveSnapshot, AeMarker,
     AeMarkerRow, AeMask, AeMaskPathKey, AeMaskRow, AeMatteRow, AeMeshVertex, AeMeshWarp,
     AeParseOptions, AeProject, AeShape, AeShapeRow, AeSolid, AeSolidRow, AeStaticFormat, AeText,
-    AeTextBox, AeTextParagraphRun, AeTextRow, AeTextStyleRun, AeTrackMatte, AE_EASING_INTENSITY,
+    AeTextAnimator, AeTextBox, AeTextParagraphRun, AeTextRow, AeTextSelector, AeTextStyleRun,
+    AeTrackMatte, AE_EASING_INTENSITY,
 };
 
 /// `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.

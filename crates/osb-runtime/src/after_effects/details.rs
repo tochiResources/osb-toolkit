@@ -242,6 +242,83 @@ pub struct AeLayerStyle {
     pub properties: Option<serde_json::Value>,
 }
 
+/// A text animator selector (range, wiggly, expression).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeTextSelector {
+    /// The selector units (`percent`, `index`).
+    pub units: String,
+    /// The combine mode (`add`, `subtract`, `intersect`, `min`, `max`, `difference`).
+    pub mode: String,
+    /// The range shape (`square`, `rampUp`, `rampDown`, `triangle`, `round`, `smooth`).
+    pub shape: String,
+    /// The selector smoothness in percent.
+    pub smoothness: f64,
+    /// Ease high in percent.
+    pub ease_high: f64,
+    /// Ease low in percent.
+    pub ease_low: f64,
+    /// Whether the selector order is randomized.
+    pub randomize: bool,
+    /// The randomize seed.
+    pub seed: u64,
+    /// The selector amount in percent.
+    pub amount: f64,
+    /// The selector offset.
+    pub offset: f64,
+    /// The selector start.
+    pub start: f64,
+    /// The selector end.
+    pub end: f64,
+    /// What the selector is based on (`characters`, `charactersExcludingSpaces`, `words`, `lines`, `glyphs`).
+    pub based_on: String,
+    /// The expression selector source, when present.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub expression: Option<String>,
+    /// Additional raw selector properties.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
+    pub properties: Option<serde_json::Value>,
+}
+
+impl Default for AeTextSelector {
+    fn default() -> Self {
+        AeTextSelector {
+            units: "percent".to_string(),
+            mode: "add".to_string(),
+            shape: "square".to_string(),
+            smoothness: 0.0,
+            ease_high: 0.0,
+            ease_low: 0.0,
+            randomize: false,
+            seed: 0,
+            amount: 100.0,
+            offset: 0.0,
+            start: 0.0,
+            end: 100.0,
+            based_on: "characters".to_string(),
+            expression: None,
+            properties: None,
+        }
+    }
+}
+
+/// A text animator group: per-character properties and selectors.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeTextAnimator {
+    /// The animator name.
+    pub name: String,
+    /// Animator properties keyed by After Effects match name (positions are
+    /// pixels, scale/opacities percent, rotation/skew degrees, tracking pixels).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    #[schema(value_type = Option<Object>)]
+    pub properties: Option<serde_json::Value>,
+    /// The animator's selectors.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub selectors: Vec<AeTextSelector>,
+}
+
 /// A text layer's document details.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]
@@ -308,6 +385,9 @@ pub struct AeText {
     /// The text composer name.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub text_composer: Option<String>,
+    /// Text animators (per-character properties and selectors).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub animators: Vec<AeTextAnimator>,
 }
 
 /// A solid layer's source details.

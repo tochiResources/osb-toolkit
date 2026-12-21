@@ -189,3 +189,113 @@ pub fn apply_selector(current: &mut [f64], selector: &RangeSelector) {
         .clamp(-10.0, 10.0);
     }
 }
+
+/// Per-character units used to map a selector's `based_on` mode.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct SelectorTargets {
+    pub whitespace: Vec<bool>,
+    pub word: Vec<Option<usize>>,
+    pub line: Vec<usize>,
+}
+
+impl SelectorTargets {
+    pub fn chars(count: usize) -> Self {
+        SelectorTargets {
+            whitespace: vec![false; count],
+            word: (0..count).map(Some).collect(),
+            line: vec![0; count],
+        }
+    }
+}
+
+fn grouped_weights(groups: &[usize], group_count: usize, selector: &RangeSelector) -> Vec<f64> {
+    let group_weights = selector_weights(group_count, selector);
+    groups
+        .iter()
+        .map(|group| group_weights.get(*group).copied().unwrap_or(0.0))
+        .collect()
+}
+
+/// Compute selector weights per character honoring `based_on` (characters,
+/// characters excluding spaces, words, lines or glyphs).
+pub fn selector_weights_for_units(targets: &SelectorTargets, selector: &RangeSelector) -> Vec<f64> {
+    let count = targets.whitespace.len();
+    if count == 0 {
+        return Vec::new();
+    }
+    match selector.based_on {
+        SelectorBasedOn::Characters => selector_weights(count, selector),
+        SelectorBasedOn::CharactersExcludingSpaces | SelectorBasedOn::Glyphs => {
+            let positions: Vec<usize> = (0..count)
+                .filter(|index| !targets.whitespace.get(*index).copied().unwrap_or(false))
+                .collect();
+            let weights = selector_weights(positions.len(), selector);
+            let mut out = vec![0.0; count];
+            for (slot, index) in positions.into_iter().enumerate() {
+                out[index] = weights.get(slot).copied().unwrap_or(0.0);
+            }
+            out
+        }
+        SelectorBasedOn::Words => {
+            let words: Vec<(usize, usize)> = targets
+                .word
+                .iter()
+                .enumerate()
+                .filter_map(|(index, word)| word.map(|id| (index, id)))
+                .collect();
+            let ids: Vec<usize> = {
+                let mut seen = Vec::new();
+                for (_, id) in &words {
+                    if !seen.contains(id) {
+                        seen.push(*id);
+                    }
+                }
+                seen
+            };
+            let weights = selector_weights(ids.len(), selector);
+            let mut out = vec![0.0; count];
+            for (index, word) in words {
+                let group = ids.iter().position(|id| id == &word).unwrap_or(0);
+                out[index] = weights.get(group).copied().unwrap_or(0.0);
+            }
+            out
+        }
+        SelectorBasedOn::Lines => {
+            let lines: Vec<usize> = targets.line.clone();
+            let unique: Vec<usize> = {
+                let mut seen = Vec::new();
+                for line in &lines {
+                    if !seen.contains(line) {
+                        seen.push(*line);
+                    }
+                }
+                seen
+            };
+            let groups: Vec<usize> = lines
+                .iter()
+                .map(|line| unique.iter().position(|id| id == line).unwrap_or(0))
+                .collect();
+            grouped_weights(&groups, unique.len(), selector)
+        }
+    }
+}
+
+/// Apply a range selector with `based_on` unit weights to current weights.
+pub fn apply_selector_for_units(
+    current: &mut [f64],
+    targets: &SelectorTargets,
+    selector: &RangeSelector,
+) {
+    let new = selector_weights_for_units(targets, selector);
+    for (slot, value) in current.iter_mut().zip(new) {
+        *slot = match selector.mode {
+            SelectorMode::Add => *slot + value,
+            SelectorMode::Subtract => *slot - value,
+            SelectorMode::Intersect => *slot * value,
+            SelectorMode::Min => slot.min(value),
+            SelectorMode::Max => slot.max(value),
+            SelectorMode::Difference => (*slot - value).abs(),
+        }
+        .clamp(-10.0, 10.0);
+    }
+}

@@ -295,6 +295,7 @@ fn map_text(row: &AeTextRow) -> AeText {
         stroke_over_fill: row.stroke_over_fill,
         line_orientation: row.line_orientation.clone(),
         text_composer: row.text_composer.clone(),
+        animators: Vec::new(),
     }
 }
 

@@ -1,6 +1,7 @@
 //! Layer/effect/text/shape metadata extraction from the typed static view.
 
 use osb_ae::typed;
+use osb_ae::typed::{PropGroup, PropNode};
 
 use super::live_enrich_map::{
     argb_hex, collect_expressions, find_prop_value, masks_of, matte_mode_name, rgba_hex, shapes_of,
@@ -59,6 +60,155 @@ fn autokern_name(value: typed::AutoKern) -> String {
         typed::AutoKern::Other(_) => "other",
     }
     .to_string()
+}
+
+fn text_selector_of(group: &PropGroup<'_, '_>) -> AeTextSelector {
+    let mut selector = AeTextSelector::default();
+    let mut properties = serde_json::Map::new();
+    for entry in group.entries() {
+        let PropNode::Property(property) = entry.node else {
+            continue;
+        };
+        let values = property
+            .static_value()
+            .or_else(|| property.first_key_value());
+        if let Some(values) = &values {
+            if values.len() == 1 {
+                properties.insert(entry.match_name.clone(), serde_json::json!(values[0]));
+            } else {
+                properties.insert(entry.match_name.clone(), serde_json::json!(values));
+            }
+        }
+        let first = values.as_ref().and_then(|values| values.first().copied());
+        match entry.match_name.as_str() {
+            "ADBE Text Selector Start" => selector.start = first.unwrap_or(selector.start),
+            "ADBE Text Selector End" => selector.end = first.unwrap_or(selector.end),
+            "ADBE Text Selector Offset" => selector.offset = first.unwrap_or(selector.offset),
+            "ADBE Text Selector Smoothness" => {
+                selector.smoothness = first.unwrap_or(selector.smoothness)
+            }
+            "ADBE Text Selector Ease High" => {
+                selector.ease_high = first.unwrap_or(selector.ease_high)
+            }
+            "ADBE Text Selector Ease Low" => selector.ease_low = first.unwrap_or(selector.ease_low),
+            "ADBE Text Selector Randomize" => {
+                selector.randomize = first.unwrap_or(0.0) != 0.0;
+            }
+            "ADBE Text Selector Random Seed" => {
+                selector.seed = first.unwrap_or(0.0).round().max(0.0) as u64;
+            }
+            "ADBE Text Selector Amount" => selector.amount = first.unwrap_or(selector.amount),
+            "ADBE Text Selector Mode" => {
+                selector.mode = match first.unwrap_or(1.0).round() as i64 {
+                    2 => "subtract",
+                    3 => "intersect",
+                    4 => "min",
+                    5 => "max",
+                    6 => "difference",
+                    _ => "add",
+                }
+                .to_string();
+            }
+            "ADBE Text Selector Shape" => {
+                selector.shape = match first.unwrap_or(1.0).round() as i64 {
+                    2 => "rampUp",
+                    3 => "rampDown",
+                    4 => "triangle",
+                    5 => "round",
+                    6 => "smooth",
+                    _ => "square",
+                }
+                .to_string();
+            }
+            "ADBE Text Selector Units" => {
+                selector.units = if first.unwrap_or(1.0).round() as i64 == 2 {
+                    "index"
+                } else {
+                    "percent"
+                }
+                .to_string();
+            }
+            "ADBE Text Selector Based On" => {
+                selector.based_on = match first.unwrap_or(1.0).round() as i64 {
+                    2 => "charactersExcludingSpaces",
+                    3 => "words",
+                    4 => "lines",
+                    5 => "glyphs",
+                    _ => "characters",
+                }
+                .to_string();
+            }
+            _ => {}
+        }
+        if selector.expression.is_none() {
+            if let Some(source) = property.expression() {
+                if !source.trim().is_empty()
+                    && entry.match_name.to_ascii_lowercase().contains("express")
+                {
+                    selector.expression = Some(source);
+                }
+            }
+        }
+    }
+    if !properties.is_empty() {
+        selector.properties = Some(serde_json::Value::Object(properties));
+    }
+    selector
+}
+
+fn text_animators_of(layer: &typed::Layer<'_, '_>) -> Vec<AeTextAnimator> {
+    let Some(root) = layer.properties() else {
+        return Vec::new();
+    };
+    let Some(PropNode::Group(animators)) = root.get("ADBE Text Animators") else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for entry in animators.entries() {
+        let PropNode::Group(group) = entry.node else {
+            continue;
+        };
+        let mut animator = AeTextAnimator {
+            name: group.user_name().unwrap_or_else(|| "Animator".to_string()),
+            properties: None,
+            selectors: Vec::new(),
+        };
+        let mut properties = serde_json::Map::new();
+        for child in group.entries() {
+            match child.node {
+                PropNode::Property(property) => {
+                    if let Some(values) = property
+                        .static_value()
+                        .or_else(|| property.first_key_value())
+                    {
+                        properties.insert(
+                            child.match_name.clone(),
+                            if values.len() == 1 {
+                                serde_json::json!(values[0])
+                            } else {
+                                serde_json::json!(values)
+                            },
+                        );
+                    }
+                }
+                PropNode::Group(selector_group) => {
+                    let name = child.match_name.to_ascii_lowercase();
+                    if name.contains("selector") {
+                        animator.selectors.push(text_selector_of(&selector_group));
+                    }
+                }
+                PropNode::Other(_) => {}
+            }
+        }
+        // Range selector properties may live directly in the animator group
+        // under a `ADBE Text Selector` sub-group only; if no selectors exist
+        // the animator applies to all characters.
+        if !properties.is_empty() {
+            animator.properties = Some(serde_json::Value::Object(properties));
+        }
+        out.push(animator);
+    }
+    out
 }
 
 fn text_of(layer: &typed::Layer<'_, '_>) -> Option<AeText> {
@@ -148,6 +298,7 @@ fn text_of(layer: &typed::Layer<'_, '_>) -> Option<AeText> {
         kerning,
         justification,
         line_orientation,
+        animators: text_animators_of(layer),
         ..AeText::default()
     })
 }

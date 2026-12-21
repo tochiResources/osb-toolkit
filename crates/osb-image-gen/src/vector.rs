@@ -250,6 +250,48 @@ pub fn boolean_paths(
         .collect()
 }
 
+/// Merge several closed paths with an After Effects Merge Paths mode code
+/// (1 merge/union, 3 subtract, 4 intersect; 2/5 fall back to union).
+pub fn merge_paths(paths: &[BezierPath], mode: i64) -> Vec<Vec<Vector2>> {
+    let mut result: Vec<Vec<Vector2>> = paths
+        .first()
+        .map(|path| vec![path.flatten(24)])
+        .unwrap_or_default();
+    for path in paths.iter().skip(1) {
+        let clip = path.flatten(24);
+        let operation = match mode {
+            3 => BooleanOperation::Difference,
+            4 => BooleanOperation::Intersection,
+            _ => BooleanOperation::Union,
+        };
+        if result.is_empty() {
+            result = vec![clip];
+            continue;
+        }
+        let subject = result.remove(0);
+        let to_core = |points: Vec<Vector2>| -> Vec<Vec2> {
+            points
+                .into_iter()
+                .map(|point| Vec2::new(point.x, point.y))
+                .collect()
+        };
+        let contours = osb_core::curve::boolean(&to_core(subject), &to_core(clip), operation);
+        result = contours
+            .into_iter()
+            .map(|contour| {
+                contour
+                    .into_iter()
+                    .map(|point| Vector2 {
+                        x: point.x,
+                        y: point.y,
+                    })
+                    .collect()
+            })
+            .collect();
+    }
+    result
+}
+
 /// A deterministic 2D affine transform stored as a 2x3 matrix.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Transform2d {

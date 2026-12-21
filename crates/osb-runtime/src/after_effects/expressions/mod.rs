@@ -219,3 +219,59 @@ pub fn parse_cached<'a>(
     }
     Ok(cache.get(source).expect("inserted above"))
 }
+
+struct TextSelectorHost {
+    text_index: f64,
+    text_total: f64,
+    selector_value: f64,
+}
+
+impl ExprHost for TextSelectorHost {
+    fn global(&mut self, name: &str, _ctx: &ExprContext) -> ExprResult<Option<Value>> {
+        Ok(match name {
+            "textIndex" => Some(Value::Number(self.text_index)),
+            "textTotal" => Some(Value::Number(self.text_total)),
+            "selectorValue" => Some(Value::Number(self.selector_value)),
+            _ => None,
+        })
+    }
+}
+
+/// Evaluate an After Effects expression-selector source for one character.
+/// `textIndex` is 1-based (as in After Effects), `textTotal` is the character
+/// count and `selectorValue` is the pre-expression selector weight.
+#[allow(clippy::too_many_arguments)]
+pub fn evaluate_selector_expression(
+    source: &str,
+    time_seconds: f64,
+    layer: &str,
+    comp: &str,
+    text_index: usize,
+    text_total: usize,
+    selector_value: f64,
+    limits: &ExprLimits,
+) -> ExprResult<f64> {
+    let mut host = TextSelectorHost {
+        text_index: text_index as f64,
+        text_total: text_total as f64,
+        selector_value,
+    };
+    let context = ExprContext {
+        time_seconds,
+        layer: layer.to_string(),
+        comp: comp.to_string(),
+        property: "selector".to_string(),
+        axis: String::new(),
+        value: Value::Number(selector_value),
+        seed: text_index as u64,
+    };
+    let value = evaluate(source, &context, &mut host, limits)?;
+    let number = value.to_number();
+    if number.is_finite() {
+        Ok(number)
+    } else {
+        Err(ExprError::Type(
+            "text selector expression did not evaluate to a finite number".to_string(),
+        ))
+    }
+}
