@@ -166,9 +166,9 @@ impl Generator<'_> {
     fn add_hit_object(&mut self, object: &HitObject) {
         let mut start_position = Self::stacked_position(object);
         let mut easing = if self.delayed {
-            Easing::InOutCubic
+            OsbEasing::InOutCubic
         } else {
-            Easing::Out
+            OsbEasing::Out
         };
         let mut spinner_direction = -1.0;
         if matches!(object.kind, HitObjectKind::Spinner) {
@@ -183,7 +183,7 @@ impl Generator<'_> {
             start_position = position;
             spinner_direction = direction;
             if (SPINNER_CENTRE - previous).length() > SPIN_RADIUS {
-                easing = Easing::In;
+                easing = OsbEasing::In;
             }
         }
         if !self.frames.is_empty() {
@@ -192,7 +192,7 @@ impl Generator<'_> {
         self.add_click_frames(object, start_position, spinner_direction);
     }
 
-    fn move_to(&mut self, object: &HitObject, target: Vec2, easing: Easing) {
+    fn move_to(&mut self, object: &HitObject, target: Vec2, easing: OsbEasing) {
         let Some(last) = self.last_frame() else {
             return;
         };
@@ -406,18 +406,18 @@ fn spinner_start(previous: Vec2) -> (Vec2, f64) {
 }
 
 #[derive(Clone, Copy)]
-enum Easing {
+enum OsbEasing {
     Out,
     In,
     InOutCubic,
 }
 
-fn ease(easing: Easing, t: f64) -> f64 {
+fn ease(easing: OsbEasing, t: f64) -> f64 {
     let t = t.clamp(0.0, 1.0);
     match easing {
-        Easing::Out => 1.0 - (1.0 - t) * (1.0 - t),
-        Easing::In => t * t,
-        Easing::InOutCubic => {
+        OsbEasing::Out => 1.0 - (1.0 - t) * (1.0 - t),
+        OsbEasing::In => t * t,
+        OsbEasing::InOutCubic => {
             if t < 0.5 {
                 4.0 * t * t * t
             } else {
