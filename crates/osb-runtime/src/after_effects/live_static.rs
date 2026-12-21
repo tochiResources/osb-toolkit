@@ -52,6 +52,7 @@ impl AeProject {
                         message: error.to_string(),
                         ..AeDiagnostic::default()
                     }],
+                    adobe_cache: None,
                 }
             }
         };
@@ -66,6 +67,7 @@ impl AeProject {
                 ..AeDiagnostic::default()
             });
         }
+        project.adobe_cache = parse_adobe_cache_metadata(document);
         project.with_options(options)
     }
 
@@ -89,6 +91,78 @@ impl AeProject {
             },
             items,
             diagnostics: Vec::new(),
+            adobe_cache: None,
         }
     }
+}
+
+/// Extract optional Adobe disk-cache settings/data from `.aep`/`.aepx` chunks.
+/// Only UTF-8 JSON chunks with an explicit disk-cache key are recognized, so a
+/// project without cache metadata leaves `None` (the importer then relies on
+/// explicitly configured cache directories only).
+fn parse_adobe_cache_metadata(document: &osb_ae::AeDocument) -> Option<AeAdobeCache> {
+    fn from_json(value: &serde_json::Value) -> Option<AeAdobeCache> {
+        let map = value.as_object()?;
+        let mut selected = None;
+        for key in [
+            "adobeDiskCache",
+            "adobeCache",
+            "diskCache",
+            "aeDiskCache",
+            "aecache",
+        ] {
+            if let Some(inner) = map.get(key) {
+                selected = Some(inner);
+                break;
+            }
+        }
+        let cache = match selected {
+            Some(inner) if inner.is_object() => {
+                serde_json::from_value::<AeAdobeCache>(inner.clone()).ok()?
+            }
+            Some(inner) => {
+                let directory = inner.as_str().map(str::to_string)?;
+                AeAdobeCache {
+                    directory: Some(directory),
+                    frames: Vec::new(),
+                }
+            }
+            None => {
+                if map.contains_key("directory") && map.contains_key("frames")
+                    || map.contains_key("frames")
+                {
+                    serde_json::from_value::<AeAdobeCache>(value.clone()).ok()?
+                } else {
+                    return None;
+                }
+            }
+        };
+        (!cache.frames.is_empty() || cache.directory.is_some()).then_some(cache)
+    }
+
+    fn walk(chunks: &[osb_ae::Chunk]) -> Option<AeAdobeCache> {
+        for chunk in chunks {
+            let lower_id = chunk.id_str().to_ascii_lowercase();
+            let data = chunk.bytes().unwrap_or(&[]);
+            if !data.is_empty() {
+                let cache_hint = lower_id.contains("cache")
+                    || lower_id.contains("dkca")
+                    || lower_id.contains("adbc");
+                if cache_hint || data.first() == Some(&b'{') {
+                    if let Ok(text) = std::str::from_utf8(data) {
+                        if let Ok(value) = serde_json::from_str::<serde_json::Value>(text.trim()) {
+                            if let Some(cache) = from_json(&value) {
+                                return Some(cache);
+                            }
+                        }
+                    }
+                }
+            }
+            if let Some(cache) = walk(chunk.children()) {
+                return Some(cache);
+            }
+        }
+        None
+    }
+    walk(document.chunks())
 }

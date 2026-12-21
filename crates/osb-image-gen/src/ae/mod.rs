@@ -1,11 +1,19 @@
 //! After Effects layer rasterization: shapes, text, solids, masks and
 //! layer-style approximations rendered into centered RGBA textures.
 
+pub(crate) mod aux_channels;
+pub(crate) mod channel3d;
+mod channel3d_crypto;
+mod channel3d_extract;
+mod channel3d_ids;
 pub mod effect_bridge;
 pub mod effects;
 pub mod extended_effects;
 pub mod extras;
 pub mod lumetri;
+pub(crate) mod lumetri_apply;
+pub(crate) mod lumetri_parse;
+pub(crate) mod lumetri_secondary;
 pub mod masks;
 pub mod more_effects;
 pub mod plate_effects;
@@ -191,16 +199,27 @@ pub fn render_layer(
     }
     masks::apply_masks_at(&mut rendered.image, layer, scale, settings.time_ms)?;
     extras::apply_layer_styles(&mut rendered.image, layer, scale);
+    let aux = load_layer_aux(layer);
     effect_bridge::apply_adjustments_and_effects_with_settings(
         &mut rendered.image,
         layer,
         comp,
         settings,
         scale,
+        aux.as_ref(),
         &mut rendered.warnings,
         &mut rendered.skipped,
     );
     Ok(rendered)
+}
+
+fn load_layer_aux(layer: &AeLayer) -> Option<aux_channels::AuxChannels> {
+    let path = layer.path.as_deref().filter(|path| !path.is_empty())?;
+    let bytes = osb_core::io::read(path).ok()?;
+    if !bytes.starts_with(&[0x76, 0x2f, 0x31, 0x01]) {
+        return None;
+    }
+    aux_channels::read_exr_channels(&bytes)
 }
 
 fn load_layer_image(layer: &AeLayer, scale: f64) -> Result<Option<RgbaImage>, String> {

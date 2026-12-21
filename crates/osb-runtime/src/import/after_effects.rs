@@ -173,6 +173,20 @@ pub struct AeStoryboardOptions {
     /// Cache folder paths (all created when missing; writes go to the first).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub cache_directories: Vec<String>,
+    /// Use Adobe After Effects disk-cache composition frames when the project
+    /// stores disk-cache settings/data or Adobe cache directories are supplied
+    /// (true by default; only full-resolution complete composition frames are used).
+    #[serde(default = "default_true")]
+    pub adobe_disk_cache: bool,
+    /// Adobe After Effects disk-cache folder (created when missing). When
+    /// unset, the project's stored cache directory and/or the directory list
+    /// below are used.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adobe_disk_cache_directory: Option<String>,
+    /// Additional Adobe After Effects disk-cache folders to search for
+    /// full-resolution `.aecache` composition frames (created when missing).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub adobe_disk_cache_directories: Vec<String>,
     /// Cache generated results and textures in the shared memory/disk cache
     /// (true by default; false disables cache reads and writes).
     #[serde(default = "default_true")]
@@ -228,6 +242,9 @@ impl Default for AeStoryboardOptions {
             max_memory_mb: None,
             disk_cache: false,
             cache_directories: Vec::new(),
+            adobe_disk_cache: true,
+            adobe_disk_cache_directory: None,
+            adobe_disk_cache_directories: Vec::new(),
             cache: true,
             projection: super::AeProjectionMode::Auto,
             projection_warp: true,

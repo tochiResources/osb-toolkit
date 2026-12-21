@@ -418,6 +418,8 @@ struct Inner {
 struct Uniforms {
     ints: [u32; 16],
     floats: [f32; 64],
+    /// `[opcode, 0, 0, 0]`; kept separate from `ints` so parameters never shadow it.
+    info: [u32; 4],
 }
 
 impl Inner {
@@ -478,6 +480,7 @@ impl Inner {
             let uniforms = Uniforms {
                 ints: pass.ints,
                 floats: pass.floats,
+                info: [pass.op, 0, 0, 0],
             };
             let uniform_buffer = self.device.create_buffer(&wgpu::BufferDescriptor {
                 label: Some("osb-gpu params"),
@@ -619,6 +622,7 @@ mod tests {
                 saturation: 1.0,
                 creative_saturation: 1.0,
                 hdr_white: 1.0,
+                secondary_saturation: 1.0,
                 ..Default::default()
             }
             .into_pass()],
@@ -626,5 +630,30 @@ mod tests {
         let graded = gpu.apply(&lumetri, &image).unwrap().unwrap();
         assert_eq!(graded.pixels[0], 255);
         assert_eq!(graded.pixels[1], 0);
+        let secondary = passes::effect(
+            "lumetri-secondary",
+            vec![passes::LumetriPass {
+                exposure: 1.0,
+                saturation: 1.0,
+                creative_saturation: 1.0,
+                hdr_white: 1.0,
+                hue_enabled: true,
+                hue_center: 0.0,
+                hue_range: 20.0,
+                hue_softness: 10.0,
+                saturation_enabled: true,
+                saturation_high: 1.0,
+                lightness_enabled: true,
+                lightness_high: 1.0,
+                show_mask: true,
+                mask_style: 2,
+                secondary_saturation: 1.0,
+                ..Default::default()
+            }
+            .into_pass()],
+        );
+        let masked = gpu.apply(&secondary, &image).unwrap().unwrap();
+        assert_eq!(masked.pixels[0], 255);
+        assert_eq!(masked.pixels[2], 255);
     }
 }

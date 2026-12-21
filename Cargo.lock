@@ -407,6 +407,7 @@ dependencies = [
  "lebe",
  "miniz_oxide 0.8.9",
  "multiversion",
+ "rayon-core",
  "smallvec",
  "zune-inflate",
 ]
@@ -1291,6 +1292,7 @@ name = "osb-image-gen"
 version = "0.17.0"
 dependencies = [
  "ab_glyph",
+ "exr",
  "font8x8",
  "image",
  "osb-api",

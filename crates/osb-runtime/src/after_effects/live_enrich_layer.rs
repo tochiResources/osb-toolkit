@@ -341,6 +341,9 @@ type DecodedArbitrary = (
     Option<AeLevels>,
     Option<AeHueSaturation>,
     Option<AeMeshWarp>,
+    Option<AeExtractor>,
+    Option<AeCryptomatte>,
+    Option<String>,
 );
 
 fn decode_effect_arbitrary(data: &[u8]) -> DecodedArbitrary {
@@ -355,7 +358,7 @@ fn decode_effect_arbitrary(data: &[u8]) -> DecodedArbitrary {
         let arbitrary = serde_json::to_value(&curves)
             .ok()
             .map(|data| serde_json::json!({ "kind": "curves", "data": data }));
-        return (arbitrary, Some(curves), None, None, None);
+        return (arbitrary, Some(curves), None, None, None, None, None, None);
     }
     if let Some(data) = typed::LevelsData::parse(data) {
         let levels = AeLevels {
@@ -369,7 +372,7 @@ fn decode_effect_arbitrary(data: &[u8]) -> DecodedArbitrary {
         let arbitrary = serde_json::to_value(&levels)
             .ok()
             .map(|data| serde_json::json!({ "kind": "levels", "data": data }));
-        return (arbitrary, None, Some(levels), None, None);
+        return (arbitrary, None, Some(levels), None, None, None, None, None);
     }
     if let Some(data) = typed::HueSaturationData::parse(data) {
         let hue_saturation = AeHueSaturation {
@@ -386,7 +389,16 @@ fn decode_effect_arbitrary(data: &[u8]) -> DecodedArbitrary {
         let arbitrary = serde_json::to_value(&hue_saturation)
             .ok()
             .map(|data| serde_json::json!({ "kind": "hueSaturation", "data": data }));
-        return (arbitrary, None, None, Some(hue_saturation), None);
+        return (
+            arbitrary,
+            None,
+            None,
+            Some(hue_saturation),
+            None,
+            None,
+            None,
+            None,
+        );
     }
     if let Some(data) = typed::MeshData::parse(data) {
         let mesh_warp = AeMeshWarp {
@@ -408,9 +420,77 @@ fn decode_effect_arbitrary(data: &[u8]) -> DecodedArbitrary {
         let arbitrary = serde_json::to_value(&mesh_warp)
             .ok()
             .map(|data| serde_json::json!({ "kind": "meshWarp", "data": data }));
-        return (arbitrary, None, None, None, Some(mesh_warp));
+        return (
+            arbitrary,
+            None,
+            None,
+            None,
+            Some(mesh_warp),
+            None,
+            None,
+            None,
+        );
     }
-    (None, None, None, None, None)
+    if let Some(data) = typed::ExtractorChannels::parse(data) {
+        let name = |index: usize| {
+            data.channels
+                .get(index)
+                .map(|(_, name)| name.clone())
+                .unwrap_or_default()
+        };
+        let extractor = AeExtractor {
+            red: name(0),
+            green: name(1),
+            blue: name(2),
+            alpha: name(3),
+        };
+        let arbitrary = serde_json::to_value(&extractor)
+            .ok()
+            .map(|data| serde_json::json!({ "kind": "extractor", "data": data }));
+        return (
+            arbitrary,
+            None,
+            None,
+            None,
+            None,
+            Some(extractor),
+            None,
+            None,
+        );
+    }
+    if let Some(data) = typed::CryptomatteData::parse(data) {
+        let cryptomatte = AeCryptomatte {
+            layer: data.layer,
+            selection: data.selection,
+        };
+        let arbitrary = serde_json::to_value(&cryptomatte)
+            .ok()
+            .map(|data| serde_json::json!({ "kind": "cryptomatte", "data": data }));
+        return (
+            arbitrary,
+            None,
+            None,
+            None,
+            None,
+            None,
+            Some(cryptomatte),
+            None,
+        );
+    }
+    if let Some(channel) = typed::identifier_channel_type(data) {
+        let arbitrary = serde_json::json!({ "kind": "identifier", "data": channel });
+        return (
+            Some(arbitrary),
+            None,
+            None,
+            None,
+            None,
+            None,
+            None,
+            Some(channel.to_string()),
+        );
+    }
+    (None, None, None, None, None, None, None, None)
 }
 
 fn effect_type_of(match_name: &str) -> String {
@@ -481,6 +561,9 @@ fn effects_of(view: &typed::Project<'_, '_>, layer: &typed::Layer<'_, '_>) -> Ve
             let mut levels = None;
             let mut hue_saturation = None;
             let mut mesh_warp = None;
+            let mut extractor = None;
+            let mut cryptomatte = None;
+            let mut identifier_channel = None;
             let mut expressions = Vec::new();
             for param in &params {
                 let default = param.pard_default();
@@ -530,6 +613,9 @@ fn effects_of(view: &typed::Project<'_, '_>, layer: &typed::Layer<'_, '_>) -> Ve
                         levels = decoded.2;
                         hue_saturation = decoded.3;
                         mesh_warp = decoded.4;
+                        extractor = decoded.5;
+                        cryptomatte = decoded.6;
+                        identifier_channel = decoded.7;
                     }
                 }
             }
@@ -558,6 +644,9 @@ fn effects_of(view: &typed::Project<'_, '_>, layer: &typed::Layer<'_, '_>) -> Ve
                 levels,
                 hue_saturation,
                 mesh_warp,
+                extractor,
+                cryptomatte,
+                identifier_channel,
                 expressions,
                 params: (!param_values.is_empty())
                     .then_some(serde_json::Value::Object(param_values)),

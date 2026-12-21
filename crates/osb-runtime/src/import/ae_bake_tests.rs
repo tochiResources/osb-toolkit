@@ -1192,6 +1192,81 @@ fn perspective_warp_bakes_rotated_3d_layers_into_screen_space() {
 }
 
 #[test]
+fn bakes_complete_composition_frames_from_adobe_disk_cache() {
+    let directory = temp_dir("adobe-cache-bake");
+    let cache_dir = directory.join("ae-cache");
+    let output_dir = directory.join("out");
+    std::fs::create_dir_all(&cache_dir).unwrap();
+    let mut bytes = vec![0u8; 56 + 2 * 4 * 2];
+    bytes[0..4].copy_from_slice(&0x0004_31cbu32.to_le_bytes());
+    bytes[4..8].copy_from_slice(&1u32.to_le_bytes());
+    bytes[0x28..0x2c].copy_from_slice(&2u32.to_le_bytes());
+    bytes[0x2c..0x30].copy_from_slice(&2u32.to_le_bytes());
+    bytes[0x30..0x34].copy_from_slice(&8u32.to_le_bytes());
+    bytes[0x34..0x38].copy_from_slice(&8u32.to_le_bytes());
+    for offset in [56, 56 + 8] {
+        bytes[offset..offset + 4].copy_from_slice(&[255, 10, 20, 30]); // A R G B
+    }
+    let filename = "frame.ADBE ICV.F128659.AAAAAOABVgMA.aecache";
+    std::fs::write(cache_dir.join(filename), &bytes).unwrap();
+    let comp = AeItem {
+        id: 1,
+        name: "Main".to_string(),
+        kind: AeItemKind::Composition,
+        width: 2,
+        height: 2,
+        duration: 1000.0,
+        ..Default::default()
+    };
+    let project = AeProject {
+        items: vec![comp],
+        adobe_cache: Some(crate::after_effects::AeAdobeCache {
+            directory: Some(cache_dir.to_string_lossy().to_string()),
+            frames: vec![crate::after_effects::AeAdobeCacheFrame {
+                composition: Some("Main".to_string()),
+                time: Some(0.0),
+                file: filename.to_string(),
+                width: Some(2),
+                height: Some(2),
+            }],
+        }),
+        ..Default::default()
+    };
+    let options = AeStoryboardOptions {
+        composition: Some("Main".to_string()),
+        texture_directory: Some(output_dir.to_string_lossy().to_string()),
+        ..Default::default()
+    };
+    let (baked, report) = bake_ae_layers_with(&project, &options, None).unwrap();
+    let baked = sprites(baked);
+    assert_eq!(baked.len(), 1);
+    assert!(report
+        .notes
+        .iter()
+        .any(|note| note.contains("adobe-cache: used")));
+    let sprite = sprite_of(&baked[0]);
+    let file = output_dir.join(sprite.texture_path.strip_prefix("ae/").unwrap());
+    let frame = image::open(&file).unwrap().to_rgba8();
+    assert_eq!(frame.dimensions(), (2, 2));
+    assert_eq!(frame.get_pixel(0, 0).0, [10, 20, 30, 255]);
+
+    // Disabling the Adobe cache ignores project cache data.
+    let options = AeStoryboardOptions {
+        composition: Some("Main".to_string()),
+        texture_directory: Some(output_dir.to_string_lossy().to_string()),
+        adobe_disk_cache: false,
+        ..Default::default()
+    };
+    let (baked, report) = bake_ae_layers_with(&project, &options, None).unwrap();
+    assert!(sprites(baked).is_empty());
+    assert!(report
+        .notes
+        .iter()
+        .any(|note| note == "adobe-cache: disabled"));
+    let _ = std::fs::remove_dir_all(directory);
+}
+
+#[test]
 fn ae_cache_option_disables_cache_hits_and_writes_but_keeps_outputs() {
     let directory = temp_dir("cache-disabled");
     let shape = shape_layer(10, "cached");

@@ -184,6 +184,7 @@ mod ae_bake_transform;
 pub use ae_bake::*;
 mod ae_raster;
 pub use ae_raster::*;
+mod adobe_cache;
 mod ae_camera;
 mod ae_filter;
 mod ae_frames;

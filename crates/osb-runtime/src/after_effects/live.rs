@@ -23,12 +23,15 @@ type DecodedArbitrary = (
     Option<AeLevels>,
     Option<AeHueSaturation>,
     Option<AeMeshWarp>,
+    Option<AeExtractor>,
+    Option<AeCryptomatte>,
+    Option<String>,
 );
 
 fn decode_arbitrary(text: &Option<String>) -> DecodedArbitrary {
     let value = json_value(text);
     let Some(value) = value else {
-        return (None, None, None, None, None);
+        return (None, None, None, None, None, None, None, None);
     };
     let kind = value
         .get("kind")
@@ -69,7 +72,43 @@ fn decode_arbitrary(text: &Option<String>) -> DecodedArbitrary {
                 .and_then(|_| serde_json::from_value::<AeMeshWarp>(inner.clone()).ok())
                 .filter(|mesh: &AeMeshWarp| mesh.columns > 0 || mesh.rows > 0)
         });
-    (Some(value), curves, levels, hue_saturation, mesh_warp)
+    let extractor = matches!(kind.as_str(), "extractor" | "extracto r" | "extracto")
+        .then(|| serde_json::from_value::<AeExtractor>(inner.clone()).ok())
+        .flatten()
+        .or_else(|| {
+            value
+                .get("red")
+                .and_then(|_| serde_json::from_value::<AeExtractor>(inner.clone()).ok())
+        });
+    let cryptomatte = matches!(kind.as_str(), "cryptomatte" | "crypto")
+        .then(|| serde_json::from_value::<AeCryptomatte>(inner.clone()).ok())
+        .flatten()
+        .or_else(|| {
+            (value.get("selection").is_some() && value.get("layer").is_some())
+                .then(|| serde_json::from_value::<AeCryptomatte>(inner.clone()).ok())
+                .flatten()
+        });
+    let identifier_channel = matches!(kind.as_str(), "identifier" | "idchannel")
+        .then(|| match inner {
+            serde_json::Value::String(text) => Some(text.clone()),
+            serde_json::Value::Object(map) => map
+                .get("channel")
+                .or_else(|| map.get("channelType"))
+                .and_then(serde_json::Value::as_str)
+                .map(str::to_string),
+            _ => None,
+        })
+        .flatten();
+    (
+        Some(value),
+        curves,
+        levels,
+        hue_saturation,
+        mesh_warp,
+        extractor,
+        cryptomatte,
+        identifier_channel,
+    )
 }
 
 fn map_expression_row(row: &AeExpressionRow, effect_index: Option<u32>) -> AeExpression {
@@ -437,8 +476,16 @@ impl AeProject {
             let mut details_effects: Vec<AeEffect> = effect_rows
                 .iter()
                 .map(|effect| {
-                    let (arbitrary, curves, levels, hue_saturation, mesh_warp) =
-                        decode_arbitrary(&effect.arbitrary_json);
+                    let (
+                        arbitrary,
+                        curves,
+                        levels,
+                        hue_saturation,
+                        mesh_warp,
+                        extractor,
+                        cryptomatte,
+                        identifier_channel,
+                    ) = decode_arbitrary(&effect.arbitrary_json);
                     AeEffect {
                         effect_index: effect.effect_index,
                         match_name: effect.match_name.clone(),
@@ -456,6 +503,9 @@ impl AeProject {
                         levels,
                         hue_saturation,
                         mesh_warp,
+                        extractor,
+                        cryptomatte,
+                        identifier_channel,
                         expressions: expression_rows
                             .iter()
                             .filter(|expr| expr.effect_id == Some(effect.id))
@@ -616,6 +666,7 @@ impl AeProject {
             bit_depth: 8,
             items,
             diagnostics: Vec::new(),
+            adobe_cache: None,
         }
     }
 }

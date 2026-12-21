@@ -510,6 +510,236 @@ fn renders_extended_transition_plate_and_color_effects() {
     assert!(pixel[0] > 50, "{pixel:?}");
 }
 
+fn synthetic_aux_exr() -> std::path::PathBuf {
+    use super::aux_channels::{crypto_float, crypto_hash};
+    use exr::prelude::*;
+    let directory = std::env::temp_dir().join(format!("osbtk-aux-exr-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&directory);
+    std::fs::create_dir_all(&directory).unwrap();
+    let path = directory.join("channels.exr");
+    let (w, h) = (4usize, 4usize);
+    let n = w * h;
+    let color = vec![0.25f32; n];
+    let alpha = vec![1.0f32; n];
+    let depth: Vec<f32> = (0..n)
+        .map(|i| if i % w < 2 { 100.0 } else { 500.0 })
+        .collect();
+    let ids: Vec<f32> = (0..n).map(|i| if i % w < 2 { 1.0 } else { 2.0 }).collect();
+    let (left, right) = (crypto_hash("left"), crypto_hash("right"));
+    let crypto_id: Vec<f32> = (0..n)
+        .map(|i| crypto_float(if i % w < 2 { left } else { right }))
+        .collect();
+    let channels = AnyChannels::sort(
+        vec![
+            AnyChannel::new("R", FlatSamples::F32(color.clone())),
+            AnyChannel::new("G", FlatSamples::F32(color.clone())),
+            AnyChannel::new("B", FlatSamples::F32(color)),
+            AnyChannel::new("A", FlatSamples::F32(alpha)),
+            AnyChannel::new("Z", FlatSamples::F32(depth)),
+            AnyChannel::new("ObjectID", FlatSamples::F32(ids)),
+            AnyChannel::new("CryptoObject00.R", FlatSamples::F32(crypto_id)),
+            AnyChannel::new("CryptoObject00.G", FlatSamples::F32(vec![1.0; n])),
+        ]
+        .into(),
+    );
+    let mut layer = Layer::new(
+        (w, h),
+        LayerAttributes::default(),
+        Encoding::FAST_LOSSLESS,
+        channels,
+    );
+    layer.attributes.other.insert(
+        Text::from("cryptomatte/abc1234/name"),
+        AttributeValue::Text(Text::from("CryptoObject")),
+    );
+    layer.attributes.other.insert(
+        Text::from("cryptomatte/abc1234/manifest"),
+        AttributeValue::Text(Text::new_or_panic(format!(
+            r#"{{"left":"{left:08x}","right":"{right:08x}"}}"#
+        ))),
+    );
+    let image = Image::from_layer(layer);
+    let mut bytes = std::io::Cursor::new(Vec::new());
+    image.write().to_buffered(&mut bytes).unwrap();
+    std::fs::write(&path, bytes.into_inner()).unwrap();
+    path
+}
+
+#[test]
+fn renders_3d_channel_effects_from_exr_auxiliary_channels() {
+    let path = synthetic_aux_exr();
+    let comp = AeItem {
+        width: 640,
+        height: 480,
+        ..AeItem::default()
+    };
+    let render_effect = |match_name: &str, effect_type: &str, params: serde_json::Value| {
+        let mut layer = AeLayer {
+            layer_type: AeLayerType::Image,
+            path: Some(path.to_string_lossy().to_string()),
+            effects_enabled: true,
+            ..AeLayer::default()
+        };
+        layer.effects.push(AeEffect {
+            effect_index: 1,
+            match_name: match_name.to_string(),
+            effect_type: effect_type.to_string(),
+            params: Some(params),
+            enabled: true,
+            ..Default::default()
+        });
+        render_layer(&layer, &comp, &AeRenderSettings::default())
+            .unwrap()
+            .image
+    };
+    let extract = render_effect(
+        "ADBE 3D Channel Extract",
+        "3d channel extract",
+        serde_json::json!({
+            "3D Channel": "Z-Depth",
+            "Black Point": 0.0,
+            "White Point": 1000.0,
+            "Clamp Output": true
+        }),
+    );
+    assert!(extract.dimensions() == (4, 4));
+    let left = extract.get_pixel(0, 0);
+    let right = extract.get_pixel(3, 0);
+    assert!(
+        (i32::from(left[0]) - 26).abs() <= 1 && left[3] == 255,
+        "{left:?}"
+    );
+    assert!((i32::from(right[0]) - 128).abs() <= 1, "{right:?}");
+
+    let matte = render_effect(
+        "ADBE Depth Matte",
+        "depth matte",
+        serde_json::json!({ "Depth": 300.0 }),
+    );
+    assert_eq!(matte.get_pixel(0, 0)[3], 0);
+    assert_eq!(matte.get_pixel(3, 0)[3], 255);
+
+    let identifier = render_effect(
+        "ADBE IDentifier",
+        "identifier",
+        serde_json::json!({ "Display": "Luma Matte", "ID": 1.0 }),
+    );
+    assert!(identifier.get_pixel(0, 0)[0] > 240);
+    assert!(identifier.get_pixel(3, 0)[0] < 10);
+
+    let extractor = render_effect(
+        "ADBE EXtractoR",
+        "extractor",
+        serde_json::json!({
+            "Red": "Z",
+            "Green": "R",
+            "Blue": "B",
+            "Alpha": "A",
+            "White Point": 1000.0
+        }),
+    );
+    assert!((i32::from(extractor.get_pixel(0, 0)[0]) - 26).abs() <= 1);
+    assert!((i32::from(extractor.get_pixel(3, 0)[0]) - 128).abs() <= 1);
+
+    let crypto = render_effect(
+        "ADBE Cryptomatte",
+        "cryptomatte",
+        serde_json::json!({
+            "Selection": "left",
+            "Display": "Matte",
+            "Matte Only": true
+        }),
+    );
+    assert_eq!(crypto.get_pixel(0, 0)[0], 255);
+    assert_eq!(crypto.get_pixel(0, 0)[3], 255);
+    assert_eq!(crypto.get_pixel(3, 0)[0], 0);
+    assert_eq!(crypto.get_pixel(3, 0)[3], 255);
+    let _ = std::fs::remove_dir_all(path.parent().unwrap());
+}
+
+#[test]
+fn lumetri_hsl_secondary_keys_shows_masks_and_corrects() {
+    use super::lumetri::LumetriSettings;
+    let image = RgbaImage::from_fn(2, 1, |x, _| {
+        if x == 0 {
+            image::Rgba([230, 20, 20, 255])
+        } else {
+            image::Rgba([20, 20, 230, 255])
+        }
+    });
+    let base = |extra: serde_json::Value| -> serde_json::Map<String, serde_json::Value> {
+        let mut map = serde_json::json!({
+            "hslSecondary/key/hueEnabled": true,
+            "hslSecondary/key/hueCenter": 0.0,
+            "hslSecondary/key/hueRange": 20.0,
+            "hslSecondary/key/hueSoftness": 10.0,
+            "hslSecondary/key/saturationEnabled": true,
+            "hslSecondary/key/lightnessEnabled": true,
+            "hslSecondary/correction/saturation": 100.0
+        })
+        .as_object()
+        .unwrap()
+        .clone();
+        if let Some(extra) = extra.as_object() {
+            for (key, value) in extra {
+                map.insert(key.clone(), value.clone());
+            }
+        }
+        map
+    };
+    let effect = |params: serde_json::Value| AeEffect {
+        match_name: "ADBE Lumetri".to_string(),
+        effect_type: "lumetri".to_string(),
+        params: Some(params),
+        enabled: true,
+        ..Default::default()
+    };
+    // Desaturate only the red hue region.
+    let mut corrected = image.clone();
+    let desaturate = effect(serde_json::Value::Object(base(serde_json::json!({
+        "hslSecondary/correction/saturation": 0.0
+    }))));
+    super::lumetri::apply_cpu(&mut corrected, &LumetriSettings::parse(&desaturate, 0.0));
+    let red = *corrected.get_pixel(0, 0);
+    let blue = *corrected.get_pixel(1, 0);
+    assert!(
+        (i32::from(red[0]) - i32::from(red[1])).abs() <= 2,
+        "{red:?}"
+    );
+    assert!(blue[2] > 200 && blue[0] < 40, "{blue:?}");
+
+    // Show Mask White/Black exposes the key matte.
+    let mut mask = image.clone();
+    let show = effect(serde_json::Value::Object(base(serde_json::json!({
+        "hslSecondary/key/showMask": true,
+        "hslSecondary/key/maskStyle": "White/Black"
+    }))));
+    super::lumetri::apply_cpu(&mut mask, &LumetriSettings::parse(&show, 0.0));
+    assert!(mask.get_pixel(0, 0)[0] > 240);
+    assert!(mask.get_pixel(1, 0)[0] < 10);
+
+    // Invert Mask flips the matte.
+    let mut inverted = image.clone();
+    let invert = effect(serde_json::Value::Object(base(serde_json::json!({
+        "hslSecondary/key/showMask": true,
+        "hslSecondary/key/maskStyle": "White/Black",
+        "hslSecondary/key/invertMask": true
+    }))));
+    super::lumetri::apply_cpu(&mut inverted, &LumetriSettings::parse(&invert, 0.0));
+    assert!(inverted.get_pixel(0, 0)[0] < 10);
+    assert!(inverted.get_pixel(1, 0)[0] > 240);
+
+    // Refinement blur/denoise forces the CPU path for the GPU pass.
+    let refine = effect(serde_json::Value::Object(base(serde_json::json!({
+        "hslSecondary/refine/blur": 50.0
+    }))));
+    let settings = LumetriSettings::parse(&refine, 0.0);
+    assert!(settings.requires_cpu_fallback());
+    let plain = LumetriSettings::parse(&desaturate, 0.0);
+    assert!(!plain.requires_cpu_fallback());
+    assert_eq!(corrected.get_pixel(1, 0)[2], blue[2]);
+}
+
 #[test]
 fn primitive_perspective_projection_changes_the_rendered_mesh() {
     let comp = AeItem {

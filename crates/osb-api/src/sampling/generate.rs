@@ -142,6 +142,18 @@ pub struct GenerateOptions {
     /// Cache folder paths (created when missing; writes go to the first).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub cache_directories: Vec<String>,
+    /// Use Adobe After Effects disk-cache composition frames when the project
+    /// stores disk-cache settings/data or Adobe cache directories are supplied
+    /// (true by default; only full-resolution complete composition frames are used).
+    #[serde(default = "default_true")]
+    #[schema(default = true)]
+    pub adobe_disk_cache: bool,
+    /// Adobe After Effects disk-cache folder (created when missing).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adobe_disk_cache_directory: Option<String>,
+    /// Additional Adobe After Effects disk-cache folders to search.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub adobe_disk_cache_directories: Vec<String>,
     /// Render resolution multiplier for generated sprite textures.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sprite_scale: Option<f64>,
@@ -210,6 +222,9 @@ impl Default for GenerateOptions {
             max_memory_mb: None,
             disk_cache: false,
             cache_directories: Vec::new(),
+            adobe_disk_cache: true,
+            adobe_disk_cache_directory: None,
+            adobe_disk_cache_directories: Vec::new(),
             sprite_scale: None,
             animation_scale: None,
             cache: true,
@@ -310,6 +325,16 @@ pub struct GenerateOptionsCreateRequest {
     /// Cache folder paths.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub cache_directories: Vec<String>,
+    /// Use Adobe After Effects disk-cache composition frames (default true).
+    #[serde(default = "default_true")]
+    #[schema(default = true)]
+    pub adobe_disk_cache: bool,
+    /// Adobe After Effects disk-cache folder (created when missing).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adobe_disk_cache_directory: Option<String>,
+    /// Additional Adobe After Effects disk-cache folders to search.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub adobe_disk_cache_directories: Vec<String>,
     /// Render resolution multiplier for generated sprites.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sprite_scale: Option<f64>,
@@ -359,6 +384,9 @@ impl Default for GenerateOptionsCreateRequest {
             max_memory_mb: None,
             disk_cache: false,
             cache_directories: Vec::new(),
+            adobe_disk_cache: true,
+            adobe_disk_cache_directory: None,
+            adobe_disk_cache_directories: Vec::new(),
             sprite_scale: None,
             animation_scale: None,
             cache: true,
@@ -392,6 +420,9 @@ impl From<GenerateOptionsCreateRequest> for GenerateOptions {
             max_memory_mb: request.max_memory_mb,
             disk_cache: request.disk_cache,
             cache_directories: request.cache_directories,
+            adobe_disk_cache: request.adobe_disk_cache,
+            adobe_disk_cache_directory: request.adobe_disk_cache_directory,
+            adobe_disk_cache_directories: request.adobe_disk_cache_directories,
             sprite_scale: request.sprite_scale,
             animation_scale: request.animation_scale,
             cache: request.cache,

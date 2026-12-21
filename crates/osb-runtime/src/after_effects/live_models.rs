@@ -424,6 +424,68 @@ pub struct AeMeshVertex {
     pub left: Vec<f64>,
 }
 
+/// An EXtractoR effect's channel names (arbitrary data).
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeExtractor {
+    /// The red output channel name (`R` or `(copy)`).
+    pub red: String,
+    /// The green output channel name.
+    pub green: String,
+    /// The blue output channel name.
+    pub blue: String,
+    /// The alpha output channel name.
+    pub alpha: String,
+}
+
+/// A Cryptomatte effect's arbitrary data.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeCryptomatte {
+    /// The Cryptomatte layer name.
+    pub layer: String,
+    /// The selection expression (names, wildcards or quoted comma lists).
+    pub selection: String,
+}
+
+/// Adobe After Effects disk-cache settings/data stored with a project.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeAdobeCache {
+    /// The cache directory, when the project records one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub directory: Option<String>,
+    /// Explicit composition-frame cache entries (full-resolution complete frames).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub frames: Vec<AeAdobeCacheFrame>,
+}
+
+/// One cached composition frame reference stored with a project.
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase", default)]
+pub struct AeAdobeCacheFrame {
+    /// The composition name (or id as text).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub composition: Option<String>,
+    /// Frame time in milliseconds.
+    #[serde(
+        default,
+        alias = "timeMs",
+        alias = "time_ms",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub time: Option<f64>,
+    /// Cache file name or path (relative to the cache directory when not absolute).
+    #[serde(alias = "path", alias = "filename")]
+    pub file: String,
+    /// Full-resolution width, when pinned.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<u32>,
+    /// Full-resolution height, when pinned.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub height: Option<u32>,
+}
+
 /// One diagnostic from optional static enrichment or row normalization.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase", default)]

@@ -42,7 +42,7 @@ fn build_gpu_effect(
         || label.contains("color grading")
     {
         let settings = lumetri::LumetriSettings::parse(effect, time_ms);
-        if settings.secondary_key.is_some() {
+        if settings.requires_cpu_fallback() {
             return None;
         }
         vec![lumetri::gpu_pass(&settings)]
@@ -252,12 +252,14 @@ fn apply_gpu(
 }
 /// Apply a stack of effects using the GPU when enabled and supported, otherwise
 /// the CPU pipeline. GPU-only effects are skipped and reported in CPU mode.
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn apply_stack(
     image: &mut RgbaImage,
     effects: &[AeEffect],
     time_ms: f64,
     scale: f64,
     settings: &super::AeRenderSettings<'_>,
+    aux: Option<&super::aux_channels::AuxChannels>,
     warnings: &mut Vec<String>,
     skipped: &mut Vec<String>,
 ) -> bool {
@@ -295,7 +297,8 @@ pub(crate) fn apply_stack(
         let applied = if gpu_done {
             true
         } else {
-            apply_known_cpu_effect(image, effect, time_ms, scale)
+            super::channel3d::apply_cpu(image, effect, &label, time_ms, scale, aux)
+                || apply_known_cpu_effect(image, effect, time_ms, scale)
                 || super::more_effects::apply_more_cpu(image, effect, &label, time_ms)
                 || super::extended_effects::apply_extended_cpu(image, effect, &label, time_ms)
                 || super::plate_effects::apply_plate_cpu(image, effect, &label, time_ms)
@@ -317,12 +320,14 @@ pub(crate) fn apply_stack(
 
 /// Apply adjustment layers above `layer`, the layer's own effects, and Puppet
 /// with the active CPU/GPU backend and resource settings.
-pub fn apply_adjustments_and_effects_with_settings(
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn apply_adjustments_and_effects_with_settings(
     image: &mut RgbaImage,
     layer: &AeLayer,
     comp: &AeItem,
     settings: &super::AeRenderSettings<'_>,
     scale: f64,
+    aux: Option<&super::aux_channels::AuxChannels>,
     warnings: &mut Vec<String>,
     skipped: &mut Vec<String>,
 ) {
@@ -348,6 +353,7 @@ pub fn apply_adjustments_and_effects_with_settings(
                 settings.time_ms,
                 scale,
                 settings,
+                aux,
                 warnings,
                 skipped,
             );
@@ -360,6 +366,7 @@ pub fn apply_adjustments_and_effects_with_settings(
             settings.time_ms,
             scale,
             settings,
+            aux,
             warnings,
             skipped,
         );

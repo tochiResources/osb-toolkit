@@ -1,6 +1,7 @@
 struct Params {
     ints: array<vec4<u32>, 4>,
     floats: array<vec4<f32>, 16>,
+    info: vec4<u32>,
 }
 
 @group(0) @binding(0) var<uniform> P: Params;
@@ -243,7 +244,89 @@ fn lumetri_grade(c_in: vec3<f32>, alpha: f32, px: vec2<f32>) -> vec3<f32> {
         let m = 1.0 - a - z;
         c += 0.5 * (ws * a + wm * m + wh * z);
     }
-    if (abs(vignette) > 1e-6) {
+    // HSL Secondary key, show-mask styles and correction.
+    let hue_on = u(2) != 0u;
+    let sat_on = u(3) != 0u;
+    let light_on = u(4) != 0u;
+    let show_mask = u(5) != 0u;
+    let mask_style = u(6);
+    let invert_mask = u(7) != 0u;
+    let hue_center = f(39);
+    let hue_range = f(40);
+    let hue_soft = f(41);
+    let sec_temp = f(48);
+    let sec_tint = f(49);
+    let sec_contrast = f(50);
+    let sec_sat = f(51);
+    let sec_wheel = vec3<f32>(f(52), f(53), f(54));
+    let secondary_active = show_mask
+        || abs(sec_temp) > 1e-6 || abs(sec_tint) > 1e-6
+        || abs(sec_contrast) > 1e-6 || abs(sec_sat - 1.0) > 1e-6
+        || dot(sec_wheel, sec_wheel) > 1e-8;
+    if (secondary_active) {
+        let hsl = rgb_to_hsl(clamp(c, vec3<f32>(0.0), vec3<f32>(1.0)));
+        var k = 1.0;
+        if (hue_on && hue_range < 180.0) {
+            let hue = hsl.x * 360.0;
+            let raw = abs(hue - hue_center);
+            let wrapped = raw - floor(raw / 360.0) * 360.0;
+            let d = min(wrapped, 360.0 - wrapped);
+            var hw = 0.0;
+            if (d <= hue_range) { hw = 1.0; }
+            else if (hue_soft > 0.0) { hw = max(1.0 - (d - hue_range) / hue_soft, 0.0); }
+            k *= hw * min(hsl.y * 20.0, 1.0);
+        }
+        if (sat_on) {
+            let lo = min(f(42), f(43));
+            let hi = max(f(42), f(43));
+            let soft = f(44);
+            var d = 0.0;
+            if (hsl.y < lo) { d = lo - hsl.y; }
+            else if (hsl.y > hi) { d = hsl.y - hi; }
+            var bw = 1.0;
+            if (d > 0.0) { bw = select(0.0, max(1.0 - d / soft, 0.0), soft > 0.0); }
+            k *= bw;
+        }
+        if (light_on) {
+            let lo = min(f(45), f(46));
+            let hi = max(f(45), f(46));
+            let soft = f(47);
+            var d = 0.0;
+            if (hsl.z < lo) { d = lo - hsl.z; }
+            else if (hsl.z > hi) { d = hsl.z - hi; }
+            var bw = 1.0;
+            if (d > 0.0) { bw = select(0.0, max(1.0 - d / soft, 0.0), soft > 0.0); }
+            k *= bw;
+        }
+        if (invert_mask) { k = 1.0 - k; }
+        if (show_mask) {
+            if (mask_style == 0u) {
+                let grey = clamp(luma(c), 0.0, 1.0) * 0.2 + 0.4;
+                c = mix(vec3<f32>(grey), c, k);
+            } else if (mask_style == 1u) {
+                c *= k;
+            } else {
+                c = vec3<f32>(k);
+            }
+        } else if (k > 0.0) {
+            var d = c;
+            if (abs(sec_temp) > 1e-6 || abs(sec_tint) > 1e-6) {
+                d = vec3<f32>(
+                    d.r * (1.0 + 0.25 * sec_temp),
+                    d.g * (1.0 - 0.25 * sec_tint),
+                    d.b * (1.0 - 0.25 * sec_temp),
+                );
+            }
+            if (abs(sec_contrast) > 1e-6) {
+                d = (d - vec3<f32>(0.5)) * (1.0 + sec_contrast) + vec3<f32>(0.5);
+            }
+            let l = luma(d);
+            if (abs(sec_sat - 1.0) > 1e-6) { d = mix(vec3<f32>(l), d, sec_sat); }
+            d += 0.5 * sec_wheel;
+            c = mix(c, d, k);
+        }
+    }
+    if (!show_mask && abs(vignette) > 1e-6) {
         let dims = vec2<f32>(source_size());
         let n = (px - dims * 0.5) / max(dims * 0.5, vec2<f32>(1.0));
         let q = abs(n);
@@ -265,7 +348,7 @@ fn main(@builtin(global_invocation_id) gid: vec3<u32>) {
     let dims = source_size();
     let p = vec2<i32>(gid.xy);
     if (p.x >= dims.x || p.y >= dims.y) { return; }
-    let op = u(0);
+    let op = P.info.x;
     let src_px = textureLoad(src, p, 0);
     var c = src_px.rgb;
     var a = src_px.a;

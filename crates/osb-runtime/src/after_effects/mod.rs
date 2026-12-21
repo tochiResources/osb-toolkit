@@ -429,6 +429,9 @@ pub struct AeProject {
     /// Diagnostics from optional static enrichment or row normalization.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub diagnostics: Vec<AeDiagnostic>,
+    /// Adobe disk-cache settings/data stored in the `.aep`/`.aepx` document, when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub adobe_cache: Option<AeAdobeCache>,
 }
 
 fn default_bit_depth() -> u8 {

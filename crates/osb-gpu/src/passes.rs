@@ -209,6 +209,27 @@ pub struct LumetriPass {
     pub vignette_feather: f32,
     /// Optional 4 x 256 RGB master/red/green/blue LUT.
     pub curves: Option<Vec<f32>>,
+    /// HSL Secondary key controls and mask display.
+    pub hue_enabled: bool,
+    pub hue_center: f32,
+    pub hue_range: f32,
+    pub hue_softness: f32,
+    pub saturation_enabled: bool,
+    pub saturation_low: f32,
+    pub saturation_high: f32,
+    pub saturation_softness: f32,
+    pub lightness_enabled: bool,
+    pub lightness_low: f32,
+    pub lightness_high: f32,
+    pub lightness_softness: f32,
+    pub show_mask: bool,
+    pub mask_style: u32,
+    pub invert_mask: bool,
+    pub secondary_temperature: f32,
+    pub secondary_tint: f32,
+    pub secondary_contrast: f32,
+    pub secondary_saturation: f32,
+    pub secondary_wheel: [f32; 3],
 }
 
 impl LumetriPass {
@@ -242,6 +263,28 @@ impl LumetriPass {
             pass.floats[30 + i] = self.shadows_wheel[i];
             pass.floats[33 + i] = self.midtones_wheel[i];
             pass.floats[36 + i] = self.highlights_wheel[i];
+        }
+        pass.ints[2] = u32::from(self.hue_enabled);
+        pass.ints[3] = u32::from(self.saturation_enabled);
+        pass.ints[4] = u32::from(self.lightness_enabled);
+        pass.ints[5] = u32::from(self.show_mask);
+        pass.ints[6] = self.mask_style;
+        pass.ints[7] = u32::from(self.invert_mask);
+        pass.floats[39] = self.hue_center;
+        pass.floats[40] = self.hue_range;
+        pass.floats[41] = self.hue_softness;
+        pass.floats[42] = self.saturation_low;
+        pass.floats[43] = self.saturation_high;
+        pass.floats[44] = self.saturation_softness;
+        pass.floats[45] = self.lightness_low;
+        pass.floats[46] = self.lightness_high;
+        pass.floats[47] = self.lightness_softness;
+        pass.floats[48] = self.secondary_temperature;
+        pass.floats[49] = self.secondary_tint;
+        pass.floats[50] = self.secondary_contrast;
+        pass.floats[51] = self.secondary_saturation;
+        for i in 0..3 {
+            pass.floats[52 + i] = self.secondary_wheel[i];
         }
         pass.table = self.curves.unwrap_or_default();
         pass

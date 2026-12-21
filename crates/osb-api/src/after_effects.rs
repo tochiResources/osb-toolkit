@@ -6,14 +6,15 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 pub use osb_runtime::after_effects::{
-    AeCamera, AeCameraRow, AeChannel, AeCompositionRow, AeCurvePoint, AeCurves, AeDiagnostic,
-    AeEffect, AeEffectRow, AeExpression, AeExpressionRow, AeHueSaturation, AeHueSaturationRange,
-    AeItem, AeItemKind, AeKernRun, AeKeyframe, AeKeyframeRow, AeLayer, AeLayerRow, AeLayerStyle,
-    AeLayerType, AeLevels, AeLight, AeLightRow, AeLiveEnrichment, AeLiveSnapshot, AeMarker,
-    AeMarkerRow, AeMask, AeMaskPathKey, AeMaskRow, AeMatteRow, AeMeshVertex, AeMeshWarp,
-    AeParseOptions, AePrimitive3d, AeProject, AePuppet, AePuppetPin, AeShape, AeShapeRow, AeSolid,
-    AeSolidRow, AeStaticFormat, AeText, AeTextAnimator, AeTextBox, AeTextParagraphRun, AeTextRow,
-    AeTextSelector, AeTextStyleRun, AeTrackMatte, AE_EASING_INTENSITY,
+    AeAdobeCache, AeAdobeCacheFrame, AeCamera, AeCameraRow, AeChannel, AeCompositionRow,
+    AeCryptomatte, AeCurvePoint, AeCurves, AeDiagnostic, AeEffect, AeEffectRow, AeExpression,
+    AeExpressionRow, AeExtractor, AeHueSaturation, AeHueSaturationRange, AeItem, AeItemKind,
+    AeKernRun, AeKeyframe, AeKeyframeRow, AeLayer, AeLayerRow, AeLayerStyle, AeLayerType, AeLevels,
+    AeLight, AeLightRow, AeLiveEnrichment, AeLiveSnapshot, AeMarker, AeMarkerRow, AeMask,
+    AeMaskPathKey, AeMaskRow, AeMatteRow, AeMeshVertex, AeMeshWarp, AeParseOptions, AePrimitive3d,
+    AeProject, AePuppet, AePuppetPin, AeShape, AeShapeRow, AeSolid, AeSolidRow, AeStaticFormat,
+    AeText, AeTextAnimator, AeTextBox, AeTextParagraphRun, AeTextRow, AeTextSelector,
+    AeTextStyleRun, AeTrackMatte, AE_EASING_INTENSITY,
 };
 
 /// `AfterEffects.parseAep`: a binary `.aep` project, from a file or its bytes.

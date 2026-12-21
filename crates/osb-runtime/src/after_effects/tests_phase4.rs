@@ -254,6 +254,29 @@ fn static_document_normalizes_rich_models_like_live_enrichment() {
 }
 
 #[test]
+fn static_documents_detect_adobe_disk_cache_metadata() {
+    let json = br#"{"adobeDiskCache":{"directory":"D:/ae-cache","frames":[{"composition":"Main","timeMs":250,"file":"frame.aecache","width":640,"height":480}]}}"#;
+    let document = osb_ae::AeDocument::from_chunks(
+        vec![osb_ae::Chunk::data(*b"Utf8", json.to_vec())],
+        Vec::new(),
+    );
+    let project = AeProject::from_document(&document, &AeParseOptions::default());
+    let cache = project.adobe_cache.as_ref().expect("cache metadata");
+    assert_eq!(cache.directory.as_deref(), Some("D:/ae-cache"));
+    assert_eq!(cache.frames.len(), 1);
+    assert_eq!(cache.frames[0].composition.as_deref(), Some("Main"));
+    assert_eq!(cache.frames[0].time, Some(250.0));
+    assert_eq!(cache.frames[0].file, "frame.aecache");
+
+    let plain = osb_ae::AeDocument::from_chunks(
+        vec![osb_ae::Chunk::data(*b"Utf8", br#"{"live":true}"#.to_vec())],
+        Vec::new(),
+    );
+    let project = AeProject::from_document(&plain, &AeParseOptions::default());
+    assert!(project.adobe_cache.is_none());
+}
+
+#[test]
 fn selector_expression_evaluates_against_text_position_globals() {
     use crate::after_effects::expressions::{evaluate_selector_expression, ExprLimits};
     let limits = ExprLimits::default();

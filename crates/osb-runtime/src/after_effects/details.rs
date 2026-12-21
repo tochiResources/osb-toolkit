@@ -6,8 +6,8 @@ use utoipa::ToSchema;
 use crate::storyboarding::{OsbLayer, OsbOrigin};
 
 use super::live_models::{
-    AeCurves, AeExpression, AeHueSaturation, AeKernRun, AeLevels, AeMeshWarp, AeTextBox,
-    AeTextParagraphRun, AeTextStyleRun,
+    AeCryptomatte, AeCurves, AeExpression, AeExtractor, AeHueSaturation, AeKernRun, AeLevels,
+    AeMeshWarp, AeTextBox, AeTextParagraphRun, AeTextStyleRun,
 };
 
 fn default_enabled() -> bool {
@@ -83,6 +83,15 @@ pub struct AeEffect {
     /// Decoded Mesh Warp arbitrary data, when present.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub mesh_warp: Option<AeMeshWarp>,
+    /// Decoded EXtractoR channel names, when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub extractor: Option<AeExtractor>,
+    /// Decoded Cryptomatte layer and selection, when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cryptomatte: Option<AeCryptomatte>,
+    /// Decoded IDentifier channel type, when present.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub identifier_channel: Option<String>,
     /// Expressions on this effect's parameters.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub expressions: Vec<AeExpression>,

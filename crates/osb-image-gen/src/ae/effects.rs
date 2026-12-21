@@ -27,7 +27,7 @@ pub(crate) fn number_vec(value: &serde_json::Value) -> Vec<f64> {
     }
 }
 
-fn hex_rgba(text: &str) -> Option<[f64; 4]> {
+pub(crate) fn hex_rgba(text: &str) -> Option<[f64; 4]> {
     let raw = text.trim().trim_start_matches('#');
     if raw.len() < 6 || !raw.is_ascii() {
         return None;
@@ -212,6 +212,64 @@ pub(crate) fn param_bool(effect: &AeEffect, hints: &[&str], time_ms: f64, defaul
         serde_json::Value::Bool(flag) => flag,
         other => number_of(&other).is_some_and(|number| number != 0.0),
     })
+}
+
+/// Sample a string parameter (popup names, channel names, selection text).
+pub(crate) fn param_string(
+    effect: &AeEffect,
+    hints: &[&str],
+    time_ms: f64,
+    default: &str,
+) -> String {
+    let Some(value) = find_param(effect, hints, None, time_ms) else {
+        return default.to_string();
+    };
+    match value {
+        serde_json::Value::String(text) => text,
+        serde_json::Value::Number(number) => number.to_string(),
+        serde_json::Value::Bool(flag) => flag.to_string(),
+        _ => default.to_string(),
+    }
+}
+
+/// Sample an enum/popup parameter, accepting a zero-based index or one of the option names
+/// (case-insensitive, ignoring spaces/hyphens/underscores).
+pub(crate) fn param_enum(
+    effect: &AeEffect,
+    hints: &[&str],
+    time_ms: f64,
+    options: &[&str],
+    default: u32,
+) -> u32 {
+    let normalize = |text: &str| -> String {
+        text.chars()
+            .filter(|ch| ch.is_ascii_alphanumeric())
+            .flat_map(char::to_lowercase)
+            .collect()
+    };
+    let Some(value) = find_param(effect, hints, None, time_ms) else {
+        return default;
+    };
+    match value {
+        serde_json::Value::Number(number) => number
+            .as_f64()
+            .unwrap_or(f64::from(default))
+            .round()
+            .max(0.0) as u32,
+        serde_json::Value::String(text) => {
+            let trimmed = text.trim();
+            if let Ok(index) = trimmed.parse::<u32>() {
+                return index;
+            }
+            let normalized = normalize(trimmed);
+            options
+                .iter()
+                .position(|option| normalize(option) == normalized)
+                .map(|index| index as u32)
+                .unwrap_or(default)
+        }
+        _ => default,
+    }
 }
 
 pub(crate) fn param_color(

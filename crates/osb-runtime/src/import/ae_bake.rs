@@ -7,10 +7,10 @@ use image::RgbaImage;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-use crate::after_effects::{AeItem, AeLayer, AeLayerType, AeProject};
-use crate::storyboarding::{OsbLayer, Storyboard};
+use crate::after_effects::{AeChannel, AeItem, AeKeyframe, AeLayer, AeLayerType, AeProject};
+use crate::storyboarding::{OsbLayer, OsbOrigin, Storyboard};
 
-use super::ae_bake_support::{apply_markers, encode_png, texture_story_prefix};
+use super::ae_bake_support::{apply_markers, encode_png, fnv, fnv_number, texture_story_prefix};
 use super::ae_bake_transform as transform;
 use super::ae_raster::{AeLayerRenderRequest, AeRasterizer};
 use super::after_effects::{
@@ -77,6 +77,7 @@ pub(super) struct BakeContext<'a> {
     pub(super) cache: crate::cache::CacheStore,
     pub(super) processing: crate::processing::ResolvedProcessing,
     pub(super) gpu_options: osb_gpu::GpuOptions,
+    pub(super) adobe_cache: super::adobe_cache::AdobeCacheResolver,
 }
 
 pub fn bake_ae_layers_with<'a>(
@@ -121,6 +122,10 @@ pub fn bake_ae_layers_with<'a>(
     } else {
         report.notes.push("cache: memory".to_string());
     }
+    let mut cache_notes = Vec::new();
+    let adobe_cache =
+        super::adobe_cache::AdobeCacheResolver::new(project, options, &mut cache_notes);
+    report.notes.extend(cache_notes);
     let mut context = BakeContext {
         options,
         rasterizer,
@@ -132,12 +137,16 @@ pub fn bake_ae_layers_with<'a>(
         cache,
         processing,
         gpu_options,
+        adobe_cache,
     };
     let mut out = Vec::new();
     let compositions: Vec<&AeItem> = project.compositions().collect();
     if let Some(name) = &options.composition {
         if let Some(composition) = compositions.iter().find(|item| item.name == *name) {
-            if is_structured_comp_name(&composition.name) {
+            let forced = composition_osb_layer(&composition.name);
+            if context.try_bake_adobe_cache_comp(composition, &composition.name, forced, &mut out) {
+                // Complete composition frames served from the Adobe disk cache.
+            } else if is_structured_comp_name(&composition.name) {
                 let skip_audio = composition_osb_layer(&composition.name).is_some();
                 let mut stack = HashSet::new();
                 context.bake_structured_comp(
@@ -174,6 +183,10 @@ pub fn bake_ae_layers_with<'a>(
             .collect();
         if !mains.is_empty() {
             for main in mains {
+                let forced = composition_osb_layer(&main.name);
+                if context.try_bake_adobe_cache_comp(main, &main.name, forced, &mut out) {
+                    continue;
+                }
                 let mut stack = HashSet::new();
                 context.bake_structured_comp(
                     project, main, &main.name, None, false, &mut out, &mut stack,
@@ -181,6 +194,10 @@ pub fn bake_ae_layers_with<'a>(
             }
         } else {
             for composition in compositions {
+                if context.try_bake_adobe_cache_comp(composition, &composition.name, None, &mut out)
+                {
+                    continue;
+                }
                 context.comp_stack.insert(composition.id);
                 let layers: Vec<AeLayer> = composition.layers.clone();
                 for layer in &layers {
@@ -316,6 +333,107 @@ impl BakeContext<'_> {
             self.report.textures.push(story_path.clone());
         }
         Ok(story_path)
+    }
+
+    /// Use full-resolution complete composition frames from an Adobe disk
+    /// cache when the project stored cache data or cache directories were
+    /// configured. Returns true when cached frames replaced layer rendering.
+    pub(super) fn try_bake_adobe_cache_comp(
+        &mut self,
+        comp: &AeItem,
+        composition_name: &str,
+        forced_layer: Option<OsbLayer>,
+        out: &mut Vec<BakedLayer>,
+    ) -> bool {
+        if self.options.bake_filter.is_some() {
+            return false;
+        }
+        let mut notes = Vec::new();
+        let frames = self.adobe_cache.frames_for(comp, &mut notes);
+        self.report.notes.extend(notes);
+        if frames.is_empty() {
+            return false;
+        }
+        let field_scale = if comp.height == 0 {
+            1.0
+        } else {
+            480.0 / f64::from(comp.height)
+        };
+        let mut frames = frames;
+        frames.sort_by(|a, b| a.0.total_cmp(&b.0));
+        let times: Vec<f64> = frames.iter().map(|frame| frame.0).collect();
+        let count = frames.len();
+        let before = out.len();
+        for (index, (time, image)) in frames.into_iter().enumerate() {
+            let mut hash = 0xcbf2_9ce4_8422_2325u64;
+            hash = fnv(hash, comp.name.as_bytes());
+            hash = fnv(hash, &comp.width.to_le_bytes());
+            hash = fnv(hash, &comp.height.to_le_bytes());
+            hash = fnv(hash, image.as_raw());
+            hash = fnv_number(hash, time);
+            let Ok(story_path) = self.write_texture(hash, &image) else {
+                continue;
+            };
+            let start = if count == 1 { 0.0 } else { time };
+            let end = if count == 1 {
+                comp.duration.max(start)
+            } else if index + 1 < count {
+                times[index + 1]
+            } else {
+                comp.duration.max(start + 1.0)
+            };
+            let mut synthetic = AeLayer {
+                id: comp.id,
+                name: comp.name.clone(),
+                layer_type: AeLayerType::Image,
+                path: Some(story_path),
+                origin: OsbOrigin::Centre,
+                start_time: start,
+                end_time: end,
+                visible: true,
+                ..AeLayer::default()
+            };
+            let key = |property: &str, axis: &str, value: f64| -> AeChannel {
+                AeChannel {
+                    property: property.to_string(),
+                    axis: axis.to_string(),
+                    keyframes: vec![AeKeyframe {
+                        time: 0.0,
+                        value,
+                        ..AeKeyframe::default()
+                    }],
+                }
+            };
+            synthetic.channels.push(key("position", "x", 320.0));
+            synthetic.channels.push(key("position", "y", 240.0));
+            synthetic.channels.push(key("scale", "x", field_scale));
+            synthetic.channels.push(key("scale", "y", field_scale));
+            let (osb_layer, mut object) =
+                bake_layer_with_layer(&synthetic, self.options, forced_layer);
+            if let BakedObject::Sprite(sprite) = &mut object {
+                if count > 1 {
+                    sprite.clip_to(Some(start), Some(end.max(start + 1.0)));
+                } else if self.options.clip_to_layer {
+                    sprite.clip_to(Some(start), Some(end));
+                }
+            }
+            out.push(BakedLayer {
+                composition: composition_name.to_string(),
+                osb_layer,
+                name: comp.name.clone(),
+                object,
+            });
+        }
+        if out.len() > before {
+            self.report.notes.push(format!(
+                "adobe-cache: used {} complete frame(s) for `{}`",
+                out.len() - before,
+                comp.name
+            ));
+            true
+        } else {
+            false
+        }
     }
 
     pub(super) fn bake_base(

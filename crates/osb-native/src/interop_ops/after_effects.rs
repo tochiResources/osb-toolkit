@@ -132,6 +132,13 @@ pub(super) fn bake_ae(
             options.cache_directories = generate.cache_directories.clone();
         }
         options.disk_cache |= generate.disk_cache;
+        if options.adobe_disk_cache_directory.is_none() {
+            options.adobe_disk_cache_directory = generate.adobe_disk_cache_directory.clone();
+        }
+        if options.adobe_disk_cache_directories.is_empty() {
+            options.adobe_disk_cache_directories = generate.adobe_disk_cache_directories.clone();
+        }
+        options.adobe_disk_cache &= generate.adobe_disk_cache;
         if options.sprite_scale.is_none() {
             options.sprite_scale = generate.sprite_scale;
         }
