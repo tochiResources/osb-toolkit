@@ -168,6 +168,38 @@ fn dispatch(name: &str, input: &Value) -> Result<Value, String> {
 
 // -- argument helpers -------------------------------------------------------
 
+/// Converts integral floating-point JSON numbers to integers so generic JSON
+/// round-trips through SDKs that represent every number as a double (for
+/// example Java's Gson) still deserialize into Rust integer fields.
+fn canonical_numbers(value: Value) -> Value {
+    match value {
+        Value::Number(number) => {
+            if number.as_i64().is_some() || number.as_u64().is_some() {
+                Value::Number(number)
+            } else if let Some(float) = number.as_f64() {
+                if float.is_finite()
+                    && float.fract() == 0.0
+                    && float >= i64::MIN as f64
+                    && float <= i64::MAX as f64
+                {
+                    json!(float as i64)
+                } else {
+                    Value::Number(number)
+                }
+            } else {
+                Value::Number(number)
+            }
+        }
+        Value::Array(items) => Value::Array(items.into_iter().map(canonical_numbers).collect()),
+        Value::Object(map) => Value::Object(
+            map.into_iter()
+                .map(|(key, item)| (key, canonical_numbers(item)))
+                .collect(),
+        ),
+        other => other,
+    }
+}
+
 fn number(input: &Value, key: &str, default: f64) -> f64 {
     input.get(key).and_then(Value::as_f64).unwrap_or(default)
 }

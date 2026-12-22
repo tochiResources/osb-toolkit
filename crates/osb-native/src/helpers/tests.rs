@@ -529,9 +529,12 @@ fn scene3d_easing_and_retime_walk_the_whole_scene() {
         "{eased}"
     );
 
+    let mut roundtripped = eased["value"].clone();
+    roundtripped["nodes"][0]["dofLevel"] = json!(0.0);
+    roundtripped["nodes"][0]["lodLevel"] = json!(0.0);
     let retimed = run(
         "scene3d.retime",
-        json!({ "scene": eased["value"].clone(), "factor": 2.0 }),
+        json!({ "scene": roundtripped, "factor": 2.0 }),
     );
     let last_time = |path: &Value| path.as_array().unwrap().last().unwrap()["time"].as_f64();
     assert_eq!(

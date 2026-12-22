@@ -8,7 +8,7 @@ pub(super) fn bake3d_from_input(
     input: &Value,
 ) -> Result<osb_runtime::storyboarding3d::input::Bake3dInput, String> {
     let value = input.get("scene").unwrap_or(input);
-    serde_json::from_value(value.clone()).map_err(|error| error.to_string())
+    serde_json::from_value(canonical_numbers(value.clone())).map_err(|error| error.to_string())
 }
 
 pub(super) fn dispatch_scene3d(name: &str, input: &Value) -> Result<Value, String> {
@@ -140,7 +140,8 @@ pub(super) fn dispatch_scene3d(name: &str, input: &Value) -> Result<Value, Strin
         "bakeWorld" => {
             let world_value = input.get("world").unwrap_or(input);
             let bake_input: osb_runtime::storyboarding3d::input::Bake3dInput =
-                serde_json::from_value(world_value.clone()).map_err(|error| error.to_string())?;
+                serde_json::from_value(canonical_numbers(world_value.clone()))
+                    .map_err(|error| error.to_string())?;
             let (mut root, camera, options) =
                 osb_runtime::storyboarding3d::input::build_scene_with_camera(&bake_input);
             crate::scene3d::attach_scene2d(&mut root, &bake_input.nodes)?;
@@ -178,7 +179,8 @@ pub(crate) fn build_storyboard_scene(
         .get("options")
         .map(|options| {
             let bake_input: osb_runtime::storyboarding3d::input::Bake3dInput =
-                serde_json::from_value(json!({ "options": options })).unwrap_or_default();
+                serde_json::from_value(canonical_numbers(json!({ "options": options })))
+                    .unwrap_or_default();
             osb_runtime::storyboarding3d::input::build_scene(&bake_input).2
         })
         .unwrap_or_default();
@@ -191,7 +193,8 @@ pub(crate) fn build_storyboard_scene(
     if let Some(worlds) = input.get("worlds3d").and_then(Value::as_array) {
         for world in worlds {
             let bake_input: osb_runtime::storyboarding3d::input::Bake3dInput =
-                serde_json::from_value(world.clone()).map_err(|error| error.to_string())?;
+                serde_json::from_value(canonical_numbers(world.clone()))
+                    .map_err(|error| error.to_string())?;
             let (mut root, camera, _) =
                 osb_runtime::storyboarding3d::input::build_scene_with_camera(&bake_input);
             crate::scene3d::attach_scene2d(&mut root, &bake_input.nodes)?;
