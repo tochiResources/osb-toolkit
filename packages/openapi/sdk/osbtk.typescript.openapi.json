@@ -38205,13 +38205,13 @@
     "contact": {
       "name": "T0chi"
     },
-    "description": "The osbTK contract as exposed by the TypeScript SDK (`@tochii/osb-sdk-js` 0.15.0). Operations and schemas carry `x-osbtk-sdk*` extensions with the SDK's own class, method, overload and member names.",
+    "description": "The osbTK contract as exposed by the TypeScript SDK (`@tochii/osb-sdk-js` 0.17.0). Operations and schemas carry `x-osbtk-sdk*` extensions with the SDK's own class, method, overload and member names.",
     "license": {
       "identifier": "MIT",
       "name": "MIT"
     },
     "title": "osbTK TypeScript SDK",
-    "version": "0.15.0"
+    "version": "0.17.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -113413,7 +113413,7 @@
     "id": "typescript",
     "language": "TypeScript",
     "package": "@tochii/osb-sdk-js",
-    "version": "0.15.0",
+    "version": "0.17.0",
     "manifest": "packages/js/package.json",
     "contractVersion": "0.17.0",
     "source": "packages/openapi/osbtk.openapi.json",

@@ -5,14 +5,14 @@
       "id": "typescript",
       "language": "TypeScript",
       "package": "@tochii/osb-sdk-js",
-      "version": "0.15.0",
+      "version": "0.17.0",
       "file": "osbtk.typescript.openapi.json"
     },
     {
       "id": "wasm",
       "language": "WebAssembly",
       "package": "@tochii/osb-sdk-wasm",
-      "version": "0.15.0",
+      "version": "0.17.0",
       "file": "osbtk.wasm.openapi.json"
     },
     {

@@ -14,8 +14,8 @@ list each field under its name in each SDK.
 
 | SDK         | Package                                             | Version | Methods | Parameters | Members | Positional overloads |
 | ----------- | --------------------------------------------------- | ------- | ------- | ---------- | ------- | -------------------- |
-| TypeScript  | `@tochii/osb-sdk-js`                                | 0.15.0  | camel   | camel      | camel   | yes                  |
-| WebAssembly | `@tochii/osb-sdk-wasm`                              | 0.15.0  | camel   | camel      | camel   | no (options structs) |
+| TypeScript  | `@tochii/osb-sdk-js`                                | 0.17.0  | camel   | camel      | camel   | yes                  |
+| WebAssembly | `@tochii/osb-sdk-wasm`                              | 0.17.0  | camel   | camel      | camel   | no (options structs) |
 | C#          | `tochiRes.osbTK`                                    | 0.17.0  | pascal  | camel      | pascal  | yes                  |
 | Java        | `moe.tochi:osbtk-sdk`                               | 0.17.0  | camel   | camel      | camel   | yes                  |
 | Python      | `osbtk-sdk`                                         | 0.17.0  | snake   | camel      | camel   | yes                  |
