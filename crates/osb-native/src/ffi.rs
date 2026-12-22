@@ -6,7 +6,7 @@ use std::ffi::{c_char, CStr, CString};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
 use crate::error_json;
-use crate::exec::exec;
+use crate::exec::{exec, exec_blob};
 use crate::runtime::{runtime_exec, OsbTKRuntime};
 
 fn into_c_string(value: String) -> *mut c_char {
@@ -53,6 +53,75 @@ pub unsafe extern "C" fn osbtk_exec(request_json: *const c_char) -> *mut c_char 
         Ok(request) => exec(&request),
         Err(error) => error_json(&error),
     })
+}
+
+/// Runs a byte-carrying IO request, keeping metadata as JSON and the payload as
+/// raw bytes. Returns 1 when the out slots were populated.
+///
+/// # Safety
+///
+/// `request_json` must be a NUL-terminated UTF-8 C string. `input` must point
+/// to `input_len` readable bytes (or be null when `input_len` is zero). The out
+/// parameters must be valid writable pointers; release `out_json` with
+/// [`osbtk_string_free`] and `out_data` with [`osbtk_bytes_free`].
+#[no_mangle]
+pub unsafe extern "C" fn osbtk_exec_blob(
+    request_json: *const c_char,
+    input: *const u8,
+    input_len: usize,
+    out_json: *mut *mut c_char,
+    out_data: *mut *mut u8,
+    out_len: *mut usize,
+) -> i32 {
+    if !out_json.is_null() {
+        *out_json = std::ptr::null_mut();
+    }
+    if !out_data.is_null() {
+        *out_data = std::ptr::null_mut();
+    }
+    if !out_len.is_null() {
+        *out_len = 0;
+    }
+    let filled = catch_unwind(AssertUnwindSafe(|| {
+        let request = match read(request_json) {
+            Ok(request) => request,
+            Err(error) => return (error_json(&error), Vec::new()),
+        };
+        let bytes = if input_len == 0 || input.is_null() {
+            &[][..]
+        } else {
+            std::slice::from_raw_parts(input, input_len)
+        };
+        exec_blob(&request, bytes)
+    }))
+    .unwrap_or_else(|_| (error_json("panic at the FFI boundary"), Vec::new()));
+    let (meta, bytes) = filled;
+    if !out_json.is_null() {
+        *out_json = into_c_string(meta);
+    }
+    if !out_data.is_null() && !out_len.is_null() {
+        let len = bytes.len();
+        if len > 0 {
+            let boxed = bytes.into_boxed_slice();
+            *out_data = Box::into_raw(boxed).cast::<u8>();
+        }
+        *out_len = len;
+    }
+    1
+}
+
+/// Releases raw bytes returned by [`osbtk_exec_blob`].
+///
+/// # Safety
+///
+/// `ptr` must be a pointer returned by [`osbtk_exec_blob`] with the same
+/// `len`, or null; it must not be freed twice.
+#[no_mangle]
+pub unsafe extern "C" fn osbtk_bytes_free(ptr: *mut u8, len: usize) {
+    if !ptr.is_null() && len > 0 {
+        let slice = std::ptr::slice_from_raw_parts_mut(ptr, len);
+        drop(Box::from_raw(slice));
+    }
 }
 
 /// Releases a string returned by any `osbtk_*` function.

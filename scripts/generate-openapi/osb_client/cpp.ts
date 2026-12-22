@@ -680,7 +680,14 @@ function cppIdentifier(name: string): string {
  * The core math value models, which the C++ SDK shares between the models and
  * the math clients, so they keep their names.
  */
-const cppSharedValueModels = new Set(['Box2', 'Matrix4', 'Quaternion', 'Vector2', 'Vector3', 'Vector4']);
+const cppSharedValueModels = new Set([
+  'Box2',
+  'Matrix4',
+  'Quaternion',
+  'Vector2',
+  'Vector3',
+  'Vector4',
+]);
 
 /**
  * The C++ name of a generated model: a model named like a generated client class
@@ -2856,6 +2863,26 @@ inline std::string array_json(const std::vector<T>& values, Encode encode) {
     return out + "]";
 }
 
+inline bool raw_io_op(const std::string& op) {
+    static const std::vector<std::string> ops = {
+        "IO.read", "IO.readSync", "IO.readBuffer", "IO.readBufferSync",
+        "IO.readBlob", "IO.readBlobSync", "IO.write", "IO.writeSync",
+        "IO.writeBuffer", "IO.writeBufferSync", "IO.writeBlob", "IO.writeBlobSync",
+        "IO.append", "IO.appendSync", "IO.appendBuffer", "IO.appendBufferSync",
+        "IO.appendBlob", "IO.appendBlobSync", "IO.readStreamChunk",
+        "IO.readStreamChunkSync", "IO.writeStreamChunk", "IO.writeStreamChunkSync",
+        "IO.closeWriteStream", "IO.closeWriteStreamSync",
+    };
+    return std::find(ops.begin(), ops.end(), op) != ops.end();
+}
+
+inline void append_raw_bytes(std::vector<std::uint8_t>& out, const Json& value) {
+    if (!value.is_array()) return;
+    for (const Json& item : value.array()) {
+        out.push_back(static_cast<std::uint8_t>(static_cast<int>(item.number())));
+    }
+}
+
 inline Json call(const Library& library, const std::string& op, const std::string& body) {
     std::string fields = body;
     if (fields.size() >= 2 && fields.front() == '{' && fields.back() == '}') {
@@ -2864,6 +2891,57 @@ inline Json call(const Library& library, const std::string& op, const std::strin
     std::string request = "{\\"op\\":" + sdk::detail::quote(op);
     if (!fields.empty()) request += "," + fields;
     request += "}";
+    if (raw_io_op(op)) {
+        Json parsed = sdk::detail::parse_json(request);
+        std::vector<std::uint8_t> input;
+        Json::Object meta;
+        for (const auto& entry : parsed.object()) {
+            if (entry.first == "content") {
+                append_raw_bytes(input, entry.second);
+                continue;
+            }
+            if (entry.first == "buffer" && entry.second.is_object()) {
+                if (const Json* content = entry.second.find("content"); content != nullptr) {
+                    append_raw_bytes(input, *content);
+                }
+                continue;
+            }
+            if (entry.first == "blob" && entry.second.is_object()) {
+                if (const Json* content = entry.second.find("content"); content != nullptr) {
+                    append_raw_bytes(input, *content);
+                }
+                if (parsed.find("mimeType") == nullptr) {
+                    if (const Json* mime = entry.second.find("mimeType"); mime != nullptr) {
+                        meta.emplace_back("mimeType", *mime);
+                    }
+                }
+                continue;
+            }
+            meta.push_back(entry);
+        }
+        osbtk::BlobResult result =
+            library.exec_blob(encode_json(Json{meta}), input);
+        Json response = sdk::detail::parse_json(result.meta);
+        if (const Json* error = response.find("error"); error != nullptr) {
+            throw std::runtime_error("osbtk: " + error->string());
+        }
+        if (op.find("read") != std::string::npos
+            || op.find("write") != std::string::npos
+            || op.rfind("IO.closeWriteStream", 0) == 0) {
+            Json::Object augmented;
+            for (const auto& entry : response.object()) {
+                if (entry.first != "content") augmented.push_back(entry);
+            }
+            Json::Array content;
+            content.reserve(result.bytes.size());
+            for (std::uint8_t byte : result.bytes) {
+                content.push_back(Json{static_cast<double>(byte)});
+            }
+            augmented.emplace_back("content", Json{std::move(content)});
+            return Json{std::move(augmented)};
+        }
+        return response;
+    }
     Json json = sdk::detail::parse_json(library.exec(request));
     if (const Json* error = json.find("error"); error != nullptr) {
         throw std::runtime_error("osbtk: " + error->string());
@@ -3093,14 +3171,17 @@ export function emitCppOsbClient(): void {
   );
 
   const vectorItems = new Map<string, TypedType>();
+  const collectVectorItem = (value: TypedType): void => {
+    if (value.kind !== 'vector' || !value.item) return;
+    collectVectorItem(value.item);
+    vectorItems.set(value.item.base, value.item);
+  };
   for (const fields of [
     ...modelFields.values(),
     ...typedOptions.map(option => typedFields(option, contract)),
   ]) {
     for (const field of fields) {
-      if (field.value.kind === 'vector' && field.value.item) {
-        vectorItems.set(field.value.item.base, field.value.item);
-      }
+      if (field.value.kind === 'vector') collectVectorItem(field.value);
     }
   }
 
@@ -3127,7 +3208,9 @@ export function emitCppOsbClient(): void {
   cppWriteClient(
     'detail/helpers.hpp',
     [
+      '<algorithm>',
       '<cmath>',
+      '<cstdint>',
       '<memory>',
       '<optional>',
       '<stdexcept>',

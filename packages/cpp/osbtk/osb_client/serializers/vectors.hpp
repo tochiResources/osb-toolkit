@@ -236,6 +236,12 @@ inline std::string json(const std::vector<AeKeyframe>& value) {
     });
 }
 
+inline std::string json(const std::vector<AeCurvePoint>& value) {
+    return detail::array_json(value, [](const AeCurvePoint& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<std::vector<AeCurvePoint>>& value) {
     return detail::array_json(value, [](const std::vector<AeCurvePoint>& item) {
         return json(item);

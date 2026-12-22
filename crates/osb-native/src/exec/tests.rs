@@ -943,6 +943,63 @@ fn io_write_operations_return_content_and_filepath() {
 }
 
 #[test]
+fn raw_io_operations_keep_payload_out_of_metadata() {
+    let root = osb_core::io::temp_dir_guard("osbtk-raw-io-exec").unwrap();
+    let file = root.join("a.bin");
+    let filepath = file.to_string_lossy().to_string();
+
+    let (meta, bytes) = exec_blob(
+        &serde_json::json!({ "op": "IO.writeSync", "path": filepath }).to_string(),
+        &[1, 2, 3],
+    );
+    let written: Value = serde_json::from_str(&meta).unwrap();
+    assert_eq!(written["written"], true);
+    assert_eq!(written["filepath"], filepath);
+    assert_eq!(bytes, vec![1, 2, 3]);
+
+    let (meta, bytes) = exec_blob(
+        &serde_json::json!({ "op": "IO.appendSync", "path": filepath }).to_string(),
+        &[9],
+    );
+    let appended: Value = serde_json::from_str(&meta).unwrap();
+    assert_eq!(appended["ok"], true);
+    assert!(bytes.is_empty());
+
+    let (meta, bytes) = exec_blob(
+        &serde_json::json!({ "op": "IO.readBlobSync", "path": filepath }).to_string(),
+        &[],
+    );
+    let blob: Value = serde_json::from_str(&meta).unwrap();
+    assert_eq!(blob["mimeType"], "application/octet-stream");
+    assert_eq!(bytes, vec![1, 2, 3, 9]);
+
+    let memory_path = format!("{filepath}-memory");
+    let (meta, bytes) = exec_blob(
+        &serde_json::json!({
+            "op": "IO.writeSync",
+            "path": memory_path,
+            "filesystem": "memory"
+        })
+        .to_string(),
+        &[7],
+    );
+    let memory_written: Value = serde_json::from_str(&meta).unwrap();
+    assert_eq!(memory_written["written"], false);
+    assert_eq!(bytes, vec![7]);
+    let (_, bytes) = exec_blob(
+        &serde_json::json!({
+            "op": "IO.readSync",
+            "path": memory_path,
+            "filesystem": "memory"
+        })
+        .to_string(),
+        &[],
+    );
+    assert_eq!(bytes, vec![7]);
+    assert!(!std::path::Path::new(&memory_path).exists());
+}
+
+#[test]
 fn optimize_reduces_keyframes_and_commands_standalone() {
     let keys: Vec<Value> = (0..=10)
         .map(|i| serde_json::json!({ "time": i * 10, "value": [i, i * 2] }))

@@ -1413,6 +1413,7 @@ dependencies = [
 name = "osb-wasm"
 version = "0.17.0"
 dependencies = [
+ "js-sys",
  "osb-api",
  "osb-core",
  "osb-media",

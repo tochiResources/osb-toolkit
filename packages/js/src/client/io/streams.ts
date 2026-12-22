@@ -1,21 +1,31 @@
-import { syncIOExec } from '../../generated/bridge';
 import type {
   BytesWriteResult,
   IOStreamChunk,
   IOStreamSource,
   IOSyncDataSource,
 } from '@tochii/osb-sdk-wasm/types';
+
+import { syncIOExec, syncIORaw } from '../../generated/bridge';
 import type { IORawBytes } from '../../types/io';
-import {
-  ioAsyncChunks,
-  ioConcat,
-  ioSyncChunks,
-  ioToBytes,
-  ioWriteResult,
-} from './internal';
+import { ioAsyncChunks, ioConcat, ioSyncChunks, ioToBytes } from './internal';
 
 function ioOp(base: string, sync: boolean): string {
   return sync ? `${base}Sync` : base;
+}
+
+function rawMeta(value: unknown): Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+function rawWriteResult(meta: unknown, content: Uint8Array): BytesWriteResult {
+  const fields = rawMeta(meta);
+  return {
+    content,
+    filepath: typeof fields.filepath === 'string' ? fields.filepath : '',
+    written: fields.written === true,
+  };
 }
 
 function ioOpenReadStreamWith(sync: boolean, path: string): string {
@@ -33,12 +43,15 @@ export function ioOpenReadStream(path: string): string {
 }
 
 function ioReadStreamChunkWith(sync: boolean, id: string, maxBytes?: number): IOStreamChunk {
-  const result = syncIOExec(
+  const result = syncIORaw(
     maxBytes === undefined
       ? { op: ioOp('IO.readStreamChunk', sync), id }
       : { op: ioOp('IO.readStreamChunk', sync), id, maxBytes }
-  ) as { content: number[]; done: boolean };
-  return { content: Uint8Array.from(result.content), done: result.done };
+  );
+  return {
+    content: result.bytes,
+    done: rawMeta(result.meta).done === true,
+  };
 }
 
 /** Reads a chunk from an open read stream session synchronously. */
@@ -80,11 +93,7 @@ export function ioOpenWriteStream(path: string): string {
 }
 
 function ioWriteStreamChunkWith(sync: boolean, id: string, chunk: Uint8Array): void {
-  syncIOExec({
-    op: ioOp('IO.writeStreamChunk', sync),
-    id,
-    content: Array.from(chunk),
-  });
+  syncIORaw({ op: ioOp('IO.writeStreamChunk', sync), id }, chunk);
 }
 
 /** Appends a chunk to an open write stream session synchronously. */
@@ -98,7 +107,8 @@ export function ioWriteStreamChunk(id: string, chunk: IORawBytes): void {
 }
 
 function ioCloseWriteStreamWith(sync: boolean, id: string): BytesWriteResult {
-  return ioWriteResult(syncIOExec({ op: ioOp('IO.closeWriteStream', sync), id }));
+  const result = syncIORaw({ op: ioOp('IO.closeWriteStream', sync), id });
+  return rawWriteResult(result.meta, result.bytes);
 }
 
 /** Closes an open write stream session synchronously. */
@@ -136,11 +146,8 @@ function ioReadStreamWith(sync: boolean, path: string): ReadableStream<Uint8Arra
   return new ReadableStream<Uint8Array>({
     pull: controller => {
       try {
-        const chunk = syncIOExec({
-          op: ioOp('IO.readStreamChunk', sync),
-          id: handle.id,
-        }) as { content: number[]; done: boolean };
-        if (chunk.content.length > 0) controller.enqueue(Uint8Array.from(chunk.content));
+        const chunk = ioReadStreamChunkWith(sync, handle.id);
+        if (chunk.content.length > 0) controller.enqueue(chunk.content);
         if (chunk.done) {
           finish();
           controller.close();
@@ -212,11 +219,7 @@ export async function ioWriteStream(
 export async function ioAppendStream(path: string, source: IOStreamSource): Promise<void> {
   const chunks: Uint8Array[] = [];
   for await (const chunk of ioAsyncChunks(source)) chunks.push(chunk);
-  syncIOExec({
-    op: 'IO.append',
-    path,
-    content: Array.from(ioConcat(chunks)),
-  });
+  syncIORaw({ op: 'IO.append', path }, ioConcat(chunks));
 }
 
 /** Appends a synchronous stream's bytes to a file. */
@@ -224,9 +227,5 @@ export function ioAppendStreamSync(
   path: string,
   source: IOSyncDataSource | readonly number[]
 ): void {
-  syncIOExec({
-    op: 'IO.appendSync',
-    path,
-    content: Array.from(ioConcat(ioSyncChunks(source))),
-  });
+  syncIORaw({ op: 'IO.appendSync', path }, ioConcat(ioSyncChunks(source)));
 }

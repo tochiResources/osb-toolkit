@@ -557,6 +557,50 @@ impl Client {
     }
 }
 
+/// Whether an IO operation carries raw bytes outside the JSON metadata.
+fn is_raw_io_op(op: &str) -> bool {
+    matches!(
+        op,
+        "IO.read"
+            | "IO.readSync"
+            | "IO.readBuffer"
+            | "IO.readBufferSync"
+            | "IO.readBlob"
+            | "IO.readBlobSync"
+            | "IO.write"
+            | "IO.writeSync"
+            | "IO.writeBuffer"
+            | "IO.writeBufferSync"
+            | "IO.writeBlob"
+            | "IO.writeBlobSync"
+            | "IO.append"
+            | "IO.appendSync"
+            | "IO.appendBuffer"
+            | "IO.appendBufferSync"
+            | "IO.appendBlob"
+            | "IO.appendBlobSync"
+            | "IO.readStreamChunk"
+            | "IO.readStreamChunkSync"
+            | "IO.writeStreamChunk"
+            | "IO.writeStreamChunkSync"
+            | "IO.closeWriteStream"
+            | "IO.closeWriteStreamSync"
+    )
+}
+
+fn take_bytes(value: &Value) -> Vec<u8> {
+    value
+        .as_array()
+        .map(|items| {
+            items
+                .iter()
+                .filter_map(Value::as_i64)
+                .map(|item| item as u8)
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
 /// Runs a stateless JSON request against the native bridge.
 pub(crate) fn call<T: DeserializeOwned>(mut request: Value) -> Result<T, Error> {
     if let Some(object) = request.as_object_mut() {
@@ -564,6 +608,46 @@ pub(crate) fn call<T: DeserializeOwned>(mut request: Value) -> Result<T, Error> 
             "filesystem".to_string(),
             json!(osb_core::io::filesystem().as_str()),
         );
+    }
+    let op = request
+        .get("op")
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .to_string();
+    if is_raw_io_op(&op) {
+        let mut input = Vec::new();
+        if let Some(object) = request.as_object_mut() {
+            if let Some(content) = object.remove("content") {
+                input = take_bytes(&content);
+            }
+            if let Some(buffer) = object.remove("buffer") {
+                if let Some(content) = buffer.get("content") {
+                    input = take_bytes(content);
+                }
+            }
+            if let Some(blob) = object.remove("blob") {
+                if let Some(content) = blob.get("content") {
+                    input = take_bytes(content);
+                }
+                if !object.contains_key("mimeType") {
+                    if let Some(mime) = blob.get("mimeType") {
+                        object.insert("mimeType".to_string(), mime.clone());
+                    }
+                }
+            }
+        }
+        let (meta, bytes) = osb_native::exec_blob(&request.to_string(), &input);
+        let mut response: Value = serde_json::from_str(&meta)?;
+        if let Some(error) = response.get("error").and_then(Value::as_str) {
+            return Err(Error::Bridge(error.to_string()));
+        }
+        if op.contains("read") || op.contains("write") || op.starts_with("IO.closeWriteStream") {
+            let content: Vec<i32> = bytes.iter().map(|byte| *byte as i32).collect();
+            if let Some(object) = response.as_object_mut() {
+                object.insert("content".to_string(), json!(content));
+            }
+        }
+        return Ok(serde_json::from_value(response)?);
     }
     parse(&osb_native::exec(&request.to_string()))
 }

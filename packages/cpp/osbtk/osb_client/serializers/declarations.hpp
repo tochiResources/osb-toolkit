@@ -244,6 +244,7 @@ inline std::string json(const std::vector<ImportLayerGroup>& value);
 inline std::string json(const std::vector<ImportPlanLayer>& value);
 inline std::string json(const std::vector<AeAdobeCacheFrame>& value);
 inline std::string json(const std::vector<AeKeyframe>& value);
+inline std::string json(const std::vector<AeCurvePoint>& value);
 inline std::string json(const std::vector<std::vector<AeCurvePoint>>& value);
 inline std::string json(const std::vector<AeHueSaturationRange>& value);
 inline std::string json(const std::vector<std::vector<double>>& value);

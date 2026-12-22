@@ -41,6 +41,31 @@ extern "C" {
         result: *mut napi_value,
     ) -> i32;
     fn napi_get_value_double(env: napi_env, value: napi_value, result: *mut f64) -> i32;
+    fn napi_is_buffer(env: napi_env, value: napi_value, result: *mut bool) -> i32;
+    fn napi_get_buffer_info(
+        env: napi_env,
+        value: napi_value,
+        data: *mut *mut c_void,
+        length: *mut usize,
+    ) -> i32;
+    fn napi_is_typedarray(env: napi_env, value: napi_value, result: *mut bool) -> i32;
+    fn napi_get_typedarray_info(
+        env: napi_env,
+        value: napi_value,
+        type_: *mut i32,
+        length: *mut usize,
+        data: *mut *mut c_void,
+        arraybuffer: *mut napi_value,
+        byte_offset: *mut usize,
+    ) -> i32;
+    fn napi_create_buffer_copy(
+        env: napi_env,
+        length: usize,
+        data: *const c_void,
+        result_data: *mut *mut c_void,
+        result: *mut napi_value,
+    ) -> i32;
+    fn napi_create_object(env: napi_env, result: *mut napi_value) -> i32;
     fn napi_create_function(
         env: napi_env,
         name: *const c_char,
@@ -145,6 +170,73 @@ fn get_number(env: napi_env, value: napi_value) -> Result<f64, String> {
     Ok(number)
 }
 
+fn get_bytes(env: napi_env, value: napi_value) -> Result<Vec<u8>, String> {
+    let mut is_buffer = false;
+    unsafe {
+        check(napi_is_buffer(env, value, &mut is_buffer))?;
+    }
+    if is_buffer {
+        let mut data: *mut c_void = ptr::null_mut();
+        let mut length = 0usize;
+        unsafe {
+            check(napi_get_buffer_info(env, value, &mut data, &mut length))?;
+        }
+        if length == 0 || data.is_null() {
+            return Ok(Vec::new());
+        }
+        return Ok(unsafe { std::slice::from_raw_parts(data.cast::<u8>(), length) }.to_vec());
+    }
+    let mut is_typedarray = false;
+    unsafe {
+        check(napi_is_typedarray(env, value, &mut is_typedarray))?;
+    }
+    if is_typedarray {
+        let mut kind = 0i32;
+        let mut length = 0usize;
+        let mut data: *mut c_void = ptr::null_mut();
+        let mut arraybuffer = ptr::null_mut();
+        let mut byte_offset = 0usize;
+        unsafe {
+            check(napi_get_typedarray_info(
+                env,
+                value,
+                &mut kind,
+                &mut length,
+                &mut data,
+                &mut arraybuffer,
+                &mut byte_offset,
+            ))?;
+        }
+        if kind != 1 && kind != 2 {
+            return Err("expected a Uint8Array".to_string());
+        }
+        if length == 0 || data.is_null() {
+            return Ok(Vec::new());
+        }
+        return Ok(unsafe { std::slice::from_raw_parts(data.cast::<u8>(), length) }.to_vec());
+    }
+    Err("expected a Buffer or Uint8Array".to_string())
+}
+
+fn make_bytes(env: napi_env, bytes: &[u8]) -> Result<napi_value, String> {
+    let mut result = ptr::null_mut();
+    let data = if bytes.is_empty() {
+        [0u8].as_ptr().cast()
+    } else {
+        bytes.as_ptr().cast()
+    };
+    unsafe {
+        check(napi_create_buffer_copy(
+            env,
+            bytes.len(),
+            data,
+            ptr::null_mut(),
+            &mut result,
+        ))?;
+    }
+    Ok(result)
+}
+
 fn make_string(env: napi_env, value: &str) -> napi_value {
     let mut result = ptr::null_mut();
     let status =
@@ -191,6 +283,32 @@ unsafe extern "C" fn js_exec(env: napi_env, info: napi_callback_info) -> napi_va
         let argv = callback_args::<1>(env, info)?;
         let request = get_string(env, argv[0])?;
         Ok(make_string(env, &osb_sdk::bridge::exec(&request)))
+    })
+}
+
+unsafe extern "C" fn js_exec_blob(env: napi_env, info: napi_callback_info) -> napi_value {
+    guarded(env, || {
+        let argv = callback_args::<2>(env, info)?;
+        let request = get_string(env, argv[0])?;
+        let input = get_bytes(env, argv[1])?;
+        let result = osb_sdk::bridge::exec_blob(&request, &input);
+        let mut object = ptr::null_mut();
+        check(napi_create_object(env, &mut object))?;
+        let meta = make_string(env, &result.meta);
+        let bytes = make_bytes(env, &result.bytes)?;
+        check(napi_set_named_property(
+            env,
+            object,
+            b"meta\0".as_ptr().cast(),
+            meta,
+        ))?;
+        check(napi_set_named_property(
+            env,
+            object,
+            b"bytes\0".as_ptr().cast(),
+            bytes,
+        ))?;
+        Ok(object)
     })
 }
 
@@ -254,9 +372,10 @@ unsafe extern "C" fn finalize_runtime(_env: napi_env, data: *mut c_void, _hint: 
 }
 
 fn register(env: napi_env, exports: napi_value) -> Result<(), String> {
-    let functions: [(&[u8], napi_callback); 5] = [
+    let functions: [(&[u8], napi_callback); 6] = [
         (b"version\0", Some(js_version)),
         (b"exec\0", Some(js_exec)),
+        (b"execBlob\0", Some(js_exec_blob)),
         (b"createRuntime\0", Some(js_create_runtime)),
         (b"runtimeExec\0", Some(js_runtime_exec)),
         (b"runtimeFree\0", Some(js_runtime_free)),

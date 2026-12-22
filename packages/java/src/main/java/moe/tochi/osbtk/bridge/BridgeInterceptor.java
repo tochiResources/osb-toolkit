@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.bridge;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -28,6 +29,15 @@ public final class BridgeInterceptor implements Interceptor {
     }
 
     private static final MediaType JSON = MediaType.get("application/json");
+    private static final java.util.Set<String> RAW_IO_OPS =
+            java.util.Set.of(
+                    "IO.read", "IO.readSync", "IO.readBuffer", "IO.readBufferSync",
+                    "IO.readBlob", "IO.readBlobSync", "IO.write", "IO.writeSync",
+                    "IO.writeBuffer", "IO.writeBufferSync", "IO.writeBlob", "IO.writeBlobSync",
+                    "IO.append", "IO.appendSync", "IO.appendBuffer", "IO.appendBufferSync",
+                    "IO.appendBlob", "IO.appendBlobSync", "IO.readStreamChunk",
+                    "IO.readStreamChunkSync", "IO.writeStreamChunk", "IO.writeStreamChunkSync",
+                    "IO.closeWriteStream", "IO.closeWriteStreamSync");
     private static volatile String filesystemContext = "native";
     private final Bridge bridge;
 
@@ -68,7 +78,47 @@ public final class BridgeInterceptor implements Interceptor {
             body.addProperty("filesystem", filesystemContext);
         }
 
-        String responseJson = bridge.exec(body.toString());
+        String responseJson;
+        if (RAW_IO_OPS.contains(op)) {
+            java.io.ByteArrayOutputStream input = new java.io.ByteArrayOutputStream();
+            JsonElement content = body.remove("content");
+            if (content != null && content.isJsonArray()) {
+                appendBytes(input, content.getAsJsonArray());
+            }
+            JsonElement buffer = body.remove("buffer");
+            if (buffer != null && buffer.isJsonObject()) {
+                JsonObject bufferObject = buffer.getAsJsonObject();
+                JsonElement bufferContent = bufferObject.remove("content");
+                if (bufferContent != null && bufferContent.isJsonArray()) {
+                    appendBytes(input, bufferContent.getAsJsonArray());
+                }
+            }
+            JsonElement blob = body.remove("blob");
+            if (blob != null && blob.isJsonObject()) {
+                JsonObject blobObject = blob.getAsJsonObject();
+                JsonElement blobContent = blobObject.remove("content");
+                if (blobContent != null && blobContent.isJsonArray()) {
+                    appendBytes(input, blobContent.getAsJsonArray());
+                }
+                if (!body.has("mimeType") && blobObject.has("mimeType")) {
+                    body.add("mimeType", blobObject.get("mimeType"));
+                }
+            }
+            NativeBridge.BlobResult result = NativeBridge.execBlob(body.toString(), input.toByteArray());
+            JsonObject meta = JsonParser.parseString(result.meta()).getAsJsonObject();
+            if (op.contains("read")
+                    || op.contains("write")
+                    || op.startsWith("IO.closeWriteStream")) {
+                JsonArray bytes = new JsonArray();
+                for (byte value : result.bytes()) {
+                    bytes.add(value & 0xff);
+                }
+                meta.add("content", bytes);
+            }
+            responseJson = meta.toString();
+        } else {
+            responseJson = bridge.exec(body.toString());
+        }
         boolean error = isError(responseJson);
 
         return new Response.Builder()
@@ -78,6 +128,14 @@ public final class BridgeInterceptor implements Interceptor {
                 .message(error ? "Bad Request" : "OK")
                 .body(ResponseBody.create(responseJson, JSON))
                 .build();
+    }
+
+    private static void appendBytes(java.io.ByteArrayOutputStream output, JsonArray values) {
+        for (JsonElement value : values) {
+            if (value != null && value.isJsonPrimitive()) {
+                output.write(value.getAsInt() & 0xff);
+            }
+        }
     }
 
     private boolean isError(String responseJson) {

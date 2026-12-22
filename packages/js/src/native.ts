@@ -3,9 +3,15 @@
 // `@tochii/osb-sdk-js/native` entry point and falls back to the WASM runtime
 // when the addon is unavailable for the current host.
 
+interface NativeBlobResult {
+  meta: string;
+  bytes: Uint8Array;
+}
+
 interface NativeAddon {
   version(): string;
   exec(request: string): string;
+  execBlob(request: string, input: Uint8Array): NativeBlobResult;
   createRuntime(width: number, height: number): unknown;
   runtimeExec(handle: unknown, request: string): string;
   runtimeFree(handle: unknown): void;
@@ -71,6 +77,7 @@ function isNativeAddon(value: unknown): value is NativeAddon {
   return (
     typeof addon.version === 'function' &&
     typeof addon.exec === 'function' &&
+    typeof addon.execBlob === 'function' &&
     typeof addon.createRuntime === 'function' &&
     typeof addon.runtimeExec === 'function' &&
     typeof addon.runtimeFree === 'function'
@@ -146,6 +153,17 @@ export function nativeBridgeExec(request: unknown): unknown {
   const addon = nativeAddon();
   if (!addon) throw new Error('the native osbTK SDK addon is unavailable');
   return JSON.parse(addon.exec(JSON.stringify(request))) as unknown;
+}
+
+/** Runs a byte-carrying IO bridge request directly against the native Rust SDK. */
+export function nativeBridgeExecBlob(
+  request: unknown,
+  input: Uint8Array
+): { meta: unknown; bytes: Uint8Array } {
+  const addon = nativeAddon();
+  if (!addon) throw new Error('the native osbTK SDK addon is unavailable');
+  const result = addon.execBlob(JSON.stringify(request), input);
+  return { meta: JSON.parse(result.meta) as unknown, bytes: result.bytes };
 }
 
 /** Creates a native runtime handle when the addon is available. */

@@ -5,9 +5,23 @@
 //! bridge (Node/Bun/Deno) can forward their JSON payloads directly without
 //! re-encoding files or results.
 
+/// The result of a raw IO bridge request: non-byte metadata JSON plus raw bytes.
+pub struct BlobResult {
+    /// The JSON metadata response (or an error envelope).
+    pub meta: String,
+    /// The raw output bytes.
+    pub bytes: Vec<u8>,
+}
+
 /// Runs a stateless JSON request against the native Rust engine.
 pub fn exec(request_json: &str) -> String {
     osb_native::exec(request_json)
+}
+
+/// Runs a byte-carrying IO request with its payload kept out of JSON.
+pub fn exec_blob(request_json: &str, input: &[u8]) -> BlobResult {
+    let (meta, bytes) = osb_native::exec_blob(request_json, input);
+    BlobResult { meta, bytes }
 }
 
 /// A live storyboard runtime served by the native Rust SDK.

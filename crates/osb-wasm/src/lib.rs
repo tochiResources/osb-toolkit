@@ -6,6 +6,7 @@
 //! dispatched through [`exec_bridge_js`] and exposed to TypeScript by the
 //! generated stateless WASM API in `@tochii/osb-sdk-wasm/runtime`.
 
+use js_sys::{Object, Reflect, Uint8Array};
 use osb_native::{exec as exec_bridge, runtime_exec, OsbTKRuntime};
 use wasm_bindgen::prelude::*;
 
@@ -19,6 +20,26 @@ pub fn version() -> String {
 #[wasm_bindgen(js_name = exec)]
 pub fn exec_bridge_js(request_json: &str) -> String {
     exec_bridge(request_json)
+}
+
+/// Runs a byte-carrying IO request and returns `{ meta, bytes }`.
+#[wasm_bindgen(js_name = execBlob)]
+pub fn exec_blob_js(request_json: &str, input: Vec<u8>) -> Result<JsValue, JsError> {
+    let (meta, bytes) = osb_native::exec_blob(request_json, &input);
+    let object = Object::new();
+    Reflect::set(
+        &object,
+        &JsValue::from_str("meta"),
+        &JsValue::from_str(&meta),
+    )
+    .map_err(|error| JsError::new(&format!("{error:?}")))?;
+    Reflect::set(
+        &object,
+        &JsValue::from_str("bytes"),
+        &Uint8Array::from(bytes.as_slice()).into(),
+    )
+    .map_err(|error| JsError::new(&format!("{error:?}")))?;
+    Ok(object.into())
 }
 
 /// A live runtime (storyboard + context) - the storyboard API.

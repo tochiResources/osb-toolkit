@@ -1,4 +1,3 @@
-import { syncIOExec } from '../../generated/bridge';
 import type {
   BytesWriteResult,
   IOBufferSource,
@@ -6,22 +5,36 @@ import type {
   IOStreamSource,
   IOSyncDataSource,
 } from '@tochii/osb-sdk-wasm/types';
+
+import { syncIORaw } from '../../generated/bridge';
 import type { IORawBytes } from '../../types/io';
-import {
-  ioToArrayBuffer,
-  ioToBytes,
-  ioWriteResult,
-  isArrayBuffer,
-} from './internal';
+import { ioToArrayBuffer, ioToBytes, isArrayBuffer } from './internal';
 import { ioAppendStream, ioAppendStreamSync, ioWriteStream, ioWriteStreamSync } from './streams';
 
 function ioOp(base: string, sync: boolean): string {
   return sync ? `${base}Sync` : base;
 }
 
+function rawWriteResult(meta: unknown, bytes: Uint8Array): BytesWriteResult {
+  const fields =
+    typeof meta === 'object' && meta !== null && !Array.isArray(meta)
+      ? (meta as { filepath?: string; written?: boolean })
+      : {};
+  return {
+    content: bytes,
+    filepath: fields.filepath ?? '',
+    written: fields.written ?? false,
+  };
+}
+
+function rawMeta(meta: unknown): Record<string, unknown> {
+  return typeof meta === 'object' && meta !== null && !Array.isArray(meta)
+    ? (meta as Record<string, unknown>)
+    : {};
+}
+
 function ioReadWith(sync: boolean, path: string): Uint8Array {
-  const result = syncIOExec({ op: ioOp('IO.read', sync), path }) as { content: number[] };
-  return Uint8Array.from(result.content);
+  return syncIORaw({ op: ioOp('IO.read', sync), path }).bytes;
 }
 
 /** Reads a file into raw bytes synchronously through the bridge. */
@@ -35,8 +48,7 @@ export function ioRead(path: string): Uint8Array {
 }
 
 function ioReadBufferWith(sync: boolean, path: string): ArrayBuffer {
-  const result = syncIOExec({ op: ioOp('IO.readBuffer', sync), path }) as { content: number[] };
-  return ioToArrayBuffer(Uint8Array.from(result.content));
+  return ioToArrayBuffer(syncIORaw({ op: ioOp('IO.readBuffer', sync), path }).bytes);
 }
 
 /** Reads a file into an owned `ArrayBuffer` synchronously through the bridge. */
@@ -50,12 +62,10 @@ export function ioReadBuffer(path: string): ArrayBuffer {
 }
 
 function ioReadBlobWith(sync: boolean, path: string, type?: string): Blob {
-  const result = syncIOExec({ op: ioOp('IO.readBlob', sync), path }) as {
-    content: number[];
-    mimeType?: string;
-  };
-  return new Blob([new Uint8Array(result.content)], {
-    type: type ?? result.mimeType ?? 'application/octet-stream',
+  const result = syncIORaw({ op: ioOp('IO.readBlob', sync), path });
+  const mimeType = rawMeta(result.meta).mimeType;
+  return new Blob([result.bytes as BlobPart], {
+    type: type ?? (typeof mimeType === 'string' ? mimeType : 'application/octet-stream'),
   });
 }
 
@@ -70,19 +80,13 @@ export function ioReadBlob(path: string, type?: string): Blob {
 }
 
 function ioWriteBytesWith(sync: boolean, path: string, bytes: Uint8Array): BytesWriteResult {
-  return ioWriteResult(
-    syncIOExec({ op: ioOp('IO.write', sync), path, content: Array.from(bytes) })
-  );
+  const result = syncIORaw({ op: ioOp('IO.write', sync), path }, bytes);
+  return rawWriteResult(result.meta, result.bytes);
 }
 
 function ioWriteBufferWith(sync: boolean, path: string, buffer: IORawBytes): BytesWriteResult {
-  return ioWriteResult(
-    syncIOExec({
-      op: ioOp('IO.writeBuffer', sync),
-      path,
-      buffer: { content: Array.from(ioToBytes(buffer)) },
-    })
-  );
+  const result = syncIORaw({ op: ioOp('IO.writeBuffer', sync), path }, ioToBytes(buffer));
+  return rawWriteResult(result.meta, result.bytes);
 }
 
 /** Writes an `ArrayBuffer` or bytes to a file synchronously. */
@@ -107,13 +111,6 @@ function ioWriteDataWith(
     return ioWriteBytesWith(sync, path, ioToBytes(data as IORawBytes));
   }
   if (sync) return ioWriteStreamSync(path, data);
-  return ioWriteBufferWrite(path, data);
-}
-
-function ioWriteBufferWrite(
-  path: string,
-  data: IOSyncDataSource | readonly number[]
-): BytesWriteResult {
   return ioWriteStreamSync(path, data);
 }
 
@@ -144,28 +141,23 @@ export async function ioWrite(
 /** Writes a `Blob` to a file asynchronously. */
 export async function ioWriteBlob(path: string, blob: Blob): Promise<BytesWriteResult> {
   const bytes = new Uint8Array(await blob.arrayBuffer());
-  return ioWriteResult(
-    syncIOExec({
+  const result = syncIORaw(
+    {
       op: 'IO.writeBlob',
       path,
-      blob: {
-        content: Array.from(bytes),
-        mimeType: blob.type || 'application/octet-stream',
-      },
-    })
+      mimeType: blob.type || 'application/octet-stream',
+    },
+    bytes
   );
+  return rawWriteResult(result.meta, result.bytes);
 }
 
 function ioAppendBytesWith(sync: boolean, path: string, bytes: Uint8Array): void {
-  syncIOExec({ op: ioOp('IO.append', sync), path, content: Array.from(bytes) });
+  syncIORaw({ op: ioOp('IO.append', sync), path }, bytes);
 }
 
 function ioAppendBufferWith(sync: boolean, path: string, buffer: IORawBytes): void {
-  syncIOExec({
-    op: ioOp('IO.appendBuffer', sync),
-    path,
-    buffer: { content: Array.from(ioToBytes(buffer)) },
-  });
+  syncIORaw({ op: ioOp('IO.appendBuffer', sync), path }, ioToBytes(buffer));
 }
 
 /** Appends an `ArrayBuffer` or bytes to a file synchronously. */
@@ -192,7 +184,10 @@ export function ioAppendSync(path: string, data: IOSyncDataSource | readonly num
 }
 
 /** Appends data or a stream to a file asynchronously. */
-export async function ioAppend(path: string, data: IODataSource | readonly number[]): Promise<void> {
+export async function ioAppend(
+  path: string,
+  data: IODataSource | readonly number[]
+): Promise<void> {
   if (typeof data === 'string') {
     ioAppendBytesWith(false, path, new TextEncoder().encode(data));
     return;
@@ -207,14 +202,14 @@ export async function ioAppend(path: string, data: IODataSource | readonly numbe
 /** Appends a `Blob` to a file asynchronously. */
 export async function ioAppendBlob(path: string, blob: Blob): Promise<void> {
   const bytes = new Uint8Array(await blob.arrayBuffer());
-  syncIOExec({
-    op: 'IO.appendBlob',
-    path,
-    blob: {
-      content: Array.from(bytes),
+  syncIORaw(
+    {
+      op: 'IO.appendBlob',
+      path,
       mimeType: blob.type || 'application/octet-stream',
     },
-  });
+    bytes
+  );
 }
 
 /** Throws because Blob contents cannot be read synchronously. */

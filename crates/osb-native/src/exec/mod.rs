@@ -63,6 +63,28 @@ fn is_math_op(op: &str) -> bool {
         )
 }
 
+/// Runs a byte-carrying IO request with the blob kept out of JSON.
+pub fn exec_blob(request: &str, input: &[u8]) -> (String, Vec<u8>) {
+    let value: Value = match serde_json::from_str(request) {
+        Ok(value) => value,
+        Err(error) => return (error_json(&error.to_string()), Vec::new()),
+    };
+    let _filesystem = match request_filesystem(&value) {
+        Ok(context) => osb_core::io::with_filesystem(context),
+        Err(error) => return (error_json(&error), Vec::new()),
+    };
+    let operation = value.get("op").and_then(Value::as_str).unwrap_or("");
+    let operation = if operation.starts_with("IO.") && operation.ends_with("Sync") {
+        &operation[..operation.len() - "Sync".len()]
+    } else {
+        operation
+    };
+    match io::binary_op(operation, &value, input) {
+        Ok(result) => result,
+        Err(error) => (error_json(&error), Vec::new()),
+    }
+}
+
 pub fn exec(request: &str) -> String {
     let value: Value = match serde_json::from_str(request) {
         Ok(value) => value,

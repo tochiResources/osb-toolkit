@@ -1,4 +1,5 @@
 import { Stateless } from '../runtime/stateless/index.js';
+import { invokeBlob } from '../runtime/wasm.js';
 import type {
   BytesWriteResult,
   IO,
@@ -18,6 +19,8 @@ import {
   toUint8Array,
   toArrayBuffer,
   toBytesResult,
+  toRawWriteResult,
+  rawMeta,
   toTextResult,
   mimeTypeForPath,
   isAsyncOnlySource,
@@ -63,8 +66,7 @@ export abstract class StatelessIO implements IO {
   }
 
   readSync(path: string): Uint8Array {
-    const result = Stateless.IO.readSync({ path }) as { content: number[] };
-    return Uint8Array.from(result.content);
+    return invokeBlob({ op: 'IO.readSync', path }, new Uint8Array()).bytes;
   }
 
   async readBuffer(path: string): Promise<ArrayBuffer> {
@@ -72,8 +74,7 @@ export abstract class StatelessIO implements IO {
   }
 
   readBufferSync(path: string): ArrayBuffer {
-    const result = Stateless.IO.readBufferSync({ path }) as { content: number[] };
-    return toArrayBuffer(Uint8Array.from(result.content));
+    return toArrayBuffer(invokeBlob({ op: 'IO.readBufferSync', path }, new Uint8Array()).bytes);
   }
 
   async readBlob(path: string, type?: string): Promise<Blob> {
@@ -81,12 +82,10 @@ export abstract class StatelessIO implements IO {
   }
 
   readBlobSync(path: string, type?: string): Blob {
-    const result = Stateless.IO.readBlobSync({ path }) as {
-      content: number[];
-      mimeType?: string;
-    };
-    return new Blob([Uint8Array.from(result.content)], {
-      type: type ?? result.mimeType ?? mimeTypeForPath(path),
+    const result = invokeBlob({ op: 'IO.readBlobSync', path }, new Uint8Array());
+    const mimeType = rawMeta(result.meta).mimeType;
+    return new Blob([result.bytes as BlobPart], {
+      type: type ?? (typeof mimeType === 'string' ? mimeType : mimeTypeForPath(path)),
     });
   }
 
@@ -131,11 +130,7 @@ export abstract class StatelessIO implements IO {
   }
 
   async write(path: string, data: IODataSource): Promise<BytesWriteResult> {
-    if (
-      typeof data === 'string' ||
-      isArrayBuffer(data) ||
-      ArrayBuffer.isView(data)
-    ) {
+    if (typeof data === 'string' || isArrayBuffer(data) || ArrayBuffer.isView(data)) {
       return this.writeSync(path, data as IOSyncDataSource);
     }
     return this.writeStream(path, data as IOStreamSource);
@@ -156,20 +151,17 @@ export abstract class StatelessIO implements IO {
   }
 
   writeBufferSync(path: string, buffer: IOBufferSource): BytesWriteResult {
-    const result = Stateless.IO.writeBufferSync({
-      path,
-      buffer: { content: Array.from(toUint8Array(buffer)) },
-    });
-    return toBytesResult(result);
+    const result = invokeBlob({ op: 'IO.writeBufferSync', path }, toUint8Array(buffer));
+    return toRawWriteResult(result.meta, result.bytes);
   }
 
   async writeBlob(path: string, blob: Blob): Promise<BytesWriteResult> {
     const bytes = new Uint8Array(await blob.arrayBuffer());
-    const result = Stateless.IO.writeBlob({
-      path,
-      blob: { content: Array.from(bytes), mimeType: blob.type || mimeTypeForPath(path) },
-    });
-    return toBytesResult(result);
+    const result = invokeBlob(
+      { op: 'IO.writeBlob', path, mimeType: blob.type || mimeTypeForPath(path) },
+      bytes
+    );
+    return toRawWriteResult(result.meta, result.bytes);
   }
 
   writeBlobSync(_path: string, _blob: Blob): BytesWriteResult {
@@ -344,11 +336,7 @@ export abstract class StatelessIO implements IO {
 
   async append(path: string, data: IODataSource): Promise<void> {
     const chunks: Uint8Array[] = [];
-    if (
-      typeof data === 'string' ||
-      isArrayBuffer(data) ||
-      ArrayBuffer.isView(data)
-    ) {
+    if (typeof data === 'string' || isArrayBuffer(data) || ArrayBuffer.isView(data)) {
       this.appendSync(path, data as IOSyncDataSource);
       return;
     }
@@ -373,18 +361,12 @@ export abstract class StatelessIO implements IO {
   }
 
   appendBufferSync(path: string, buffer: IOBufferSource): void {
-    Stateless.IO.appendBufferSync({
-      path,
-      buffer: { content: Array.from(toUint8Array(buffer)) },
-    });
+    invokeBlob({ op: 'IO.appendBufferSync', path }, toUint8Array(buffer));
   }
 
   async appendBlob(path: string, blob: Blob): Promise<void> {
     const bytes = new Uint8Array(await blob.arrayBuffer());
-    Stateless.IO.appendBlob({
-      path,
-      blob: { content: Array.from(bytes), mimeType: blob.type || mimeTypeForPath(path) },
-    });
+    invokeBlob({ op: 'IO.appendBlob', path, mimeType: blob.type || mimeTypeForPath(path) }, bytes);
   }
 
   appendBlobSync(_path: string, _blob: Blob): void {
@@ -442,10 +424,13 @@ export abstract class StatelessIO implements IO {
   }
 
   readStreamChunkSync(id: string, maxBytes?: number): IOStreamChunk {
-    const result = Stateless.IO.readStreamChunkSync(
-      maxBytes === undefined ? { id } : { id, maxBytes }
-    ) as { content: number[]; done: boolean };
-    return { content: Uint8Array.from(result.content), done: result.done };
+    const result = invokeBlob(
+      maxBytes === undefined
+        ? { op: 'IO.readStreamChunkSync', id }
+        : { op: 'IO.readStreamChunkSync', id, maxBytes },
+      new Uint8Array()
+    );
+    return { content: result.bytes, done: rawMeta(result.meta).done === true };
   }
 
   async closeReadStream(id: string): Promise<void> {
@@ -470,10 +455,7 @@ export abstract class StatelessIO implements IO {
   }
 
   writeStreamChunkSync(id: string, chunk: IOBufferSource): void {
-    Stateless.IO.writeStreamChunkSync({
-      id,
-      content: Array.from(toUint8Array(chunk)),
-    });
+    invokeBlob({ op: 'IO.writeStreamChunkSync', id }, toUint8Array(chunk));
   }
 
   async closeWriteStream(id: string): Promise<BytesWriteResult> {
@@ -481,7 +463,8 @@ export abstract class StatelessIO implements IO {
   }
 
   closeWriteStreamSync(id: string): BytesWriteResult {
-    return toBytesResult(Stateless.IO.closeWriteStreamSync({ id }));
+    const result = invokeBlob({ op: 'IO.closeWriteStreamSync', id }, new Uint8Array());
+    return toRawWriteResult(result.meta, result.bytes);
   }
 
   async cancelStream(id: string): Promise<void> {

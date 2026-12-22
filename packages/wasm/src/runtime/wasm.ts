@@ -31,6 +31,10 @@ interface NativeRuntimeHandle {
   free(): void;
 }
 
+interface WasmBlobModule {
+  execBlob?(request: string, input: Uint8Array): { meta: string; bytes: Uint8Array };
+}
+
 let loaded: typeof Wasm | undefined;
 let loadingAsync: Promise<void> | undefined;
 
@@ -68,11 +72,7 @@ function candidateList(suffix: 'osb_wasm.js' | 'osb_wasm_async.js'): string[] {
   ];
 }
 
-function loadFailureMessage(
-  candidates: string[],
-  errors: unknown[],
-  asyncLoader: boolean
-): string {
+function loadFailureMessage(candidates: string[], errors: unknown[], asyncLoader: boolean): string {
   const details = candidates
     .map((candidate, index) => `  - ${candidate}: ${describeError(errors[index])}`)
     .join('\n');
@@ -226,11 +226,103 @@ export function transformBridgeResponse(response: Json): Json {
   return { ...object, written: persisted };
 }
 
+const RAW_IO_OPS = new Set([
+  'IO.read',
+  'IO.readSync',
+  'IO.readBuffer',
+  'IO.readBufferSync',
+  'IO.readBlob',
+  'IO.readBlobSync',
+  'IO.write',
+  'IO.writeSync',
+  'IO.writeBuffer',
+  'IO.writeBufferSync',
+  'IO.writeBlob',
+  'IO.writeBlobSync',
+  'IO.append',
+  'IO.appendSync',
+  'IO.appendBuffer',
+  'IO.appendBufferSync',
+  'IO.appendBlob',
+  'IO.appendBlobSync',
+  'IO.readStreamChunk',
+  'IO.readStreamChunkSync',
+  'IO.writeStreamChunk',
+  'IO.writeStreamChunkSync',
+  'IO.closeWriteStream',
+  'IO.closeWriteStreamSync',
+]);
+
+function asBytes(value: unknown): Uint8Array<ArrayBuffer> | undefined {
+  if (Array.isArray(value)) return Uint8Array.from(value as number[]);
+  if (value instanceof Uint8Array) return Uint8Array.from(value);
+  if (value instanceof ArrayBuffer) return new Uint8Array(value);
+  if (ArrayBuffer.isView(value)) {
+    return Uint8Array.from(
+      new Uint8Array(value.buffer as ArrayBuffer, value.byteOffset, value.byteLength)
+    );
+  }
+  return undefined;
+}
+
 /** Runs a raw JSON bridge request against the stateless WASM runtime. */
 export function invoke(request: Json): Json {
+  const fields =
+    typeof request === 'object' && request !== null && !Array.isArray(request)
+      ? { ...(request as Record<string, unknown>) }
+      : undefined;
+  const op = typeof fields?.op === 'string' ? fields.op : '';
+  if (fields && RAW_IO_OPS.has(op)) {
+    let input = new Uint8Array();
+    const content = fields.content;
+    const bytes = asBytes(content);
+    if (bytes !== undefined) input = bytes;
+    delete fields.content;
+    if (typeof fields.buffer === 'object' && fields.buffer !== null) {
+      const buffer = fields.buffer as Record<string, unknown>;
+      const bufferBytes = asBytes(buffer.content);
+      if (bufferBytes !== undefined) input = bufferBytes;
+      delete fields.buffer;
+    }
+    if (typeof fields.blob === 'object' && fields.blob !== null) {
+      const blob = fields.blob as Record<string, unknown>;
+      const blobBytes = asBytes(blob.content);
+      if (blobBytes !== undefined) input = blobBytes;
+      if (fields.mimeType === undefined && typeof blob.mimeType === 'string') {
+        fields.mimeType = blob.mimeType;
+      }
+      delete fields.blob;
+    }
+    const result = invokeBlob(fields, input);
+    const meta =
+      typeof result.meta === 'object' && result.meta !== null && !Array.isArray(result.meta)
+        ? (result.meta as Record<string, unknown>)
+        : {};
+    if (op.includes('read') || op.includes('write') || op.includes('closeWriteStream')) {
+      return { ...meta, content: Array.from(result.bytes) };
+    }
+    return meta;
+  }
   const prepared = prepareBridgeRequest(request);
   const response = JSON.parse(wasm().exec(JSON.stringify(prepared))) as Json;
   return transformBridgeResponse(response);
+}
+
+/**
+ * Runs a byte-carrying IO request over the raw WASM transport, returning the
+ * JSON metadata and the payload bytes separately.
+ */
+export function invokeBlob(request: Json, input: Uint8Array): { meta: Json; bytes: Uint8Array } {
+  const prepared = prepareBridgeRequest(request);
+  const module = wasm() as typeof Wasm & WasmBlobModule;
+  if (typeof module.execBlob !== 'function') {
+    throw new Error('The loaded WASM runtime does not expose the raw blob transport.');
+  }
+  const result = module.execBlob(JSON.stringify(prepared), input);
+  return {
+    meta: transformBridgeResponse(JSON.parse(result.meta) as Json),
+    bytes: result.bytes,
+  };
 }
 
 /** Creates a new live WASM runtime handle. */

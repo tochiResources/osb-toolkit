@@ -11,7 +11,7 @@ import type {
   TextWriteResult,
 } from '@tochii/osb-sdk-wasm/types';
 
-import { syncIOExec } from '../generated/bridge';
+import { syncIOExec, syncIORaw } from '../generated/bridge';
 
 function exec<T>(op: string, request: Record<string, unknown> = {}): T {
   return syncIOExec({ ...request, op }) as T;
@@ -31,12 +31,18 @@ function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
   return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
 }
 
-function toBytesResult(value: unknown): BytesWriteResult {
-  const result = value as { content: number[]; filepath: string; written?: boolean };
+function rawMeta(value: unknown): Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {};
+}
+
+function toBytesResult(meta: unknown, bytes: Uint8Array): BytesWriteResult {
+  const result = rawMeta(meta);
   return {
-    content: Uint8Array.from(result.content),
-    filepath: result.filepath,
-    written: result.written ?? false,
+    content: bytes,
+    filepath: typeof result.filepath === 'string' ? result.filepath : '',
+    written: result.written === true,
   };
 }
 
@@ -165,7 +171,7 @@ export class NativeIO implements IO {
   }
 
   readSync(path: string): Uint8Array {
-    return Uint8Array.from(exec<{ content: number[] }>('IO.readSync', { path }).content);
+    return syncIORaw({ op: 'IO.readSync', path }).bytes;
   }
 
   async readBuffer(path: string): Promise<ArrayBuffer> {
@@ -173,9 +179,7 @@ export class NativeIO implements IO {
   }
 
   readBufferSync(path: string): ArrayBuffer {
-    return toArrayBuffer(
-      Uint8Array.from(exec<{ content: number[] }>('IO.readBufferSync', { path }).content)
-    );
+    return toArrayBuffer(syncIORaw({ op: 'IO.readBufferSync', path }).bytes);
   }
 
   async readBlob(path: string, type?: string): Promise<Blob> {
@@ -183,9 +187,10 @@ export class NativeIO implements IO {
   }
 
   readBlobSync(path: string, type?: string): Blob {
-    const result = exec<{ content: number[]; mimeType?: string }>('IO.readBlobSync', { path });
-    return new Blob([Uint8Array.from(result.content)], {
-      type: type ?? result.mimeType ?? mimeTypeForPath(path),
+    const result = syncIORaw({ op: 'IO.readBlobSync', path });
+    const mimeType = rawMeta(result.meta).mimeType;
+    return new Blob([result.bytes as BlobPart], {
+      type: type ?? (typeof mimeType === 'string' ? mimeType : mimeTypeForPath(path)),
     });
   }
 
@@ -247,22 +252,17 @@ export class NativeIO implements IO {
   }
 
   writeBufferSync(path: string, buffer: IOBufferSource): BytesWriteResult {
-    return toBytesResult(
-      exec('IO.writeBufferSync', {
-        path,
-        buffer: { content: Array.from(toUint8Array(buffer)) },
-      })
-    );
+    const result = syncIORaw({ op: 'IO.writeBufferSync', path }, toUint8Array(buffer));
+    return toBytesResult(result.meta, result.bytes);
   }
 
   async writeBlob(path: string, blob: Blob): Promise<BytesWriteResult> {
     const bytes = new Uint8Array(await blob.arrayBuffer());
-    return toBytesResult(
-      exec('IO.writeBlob', {
-        path,
-        blob: { content: Array.from(bytes), mimeType: blob.type || mimeTypeForPath(path) },
-      })
+    const result = syncIORaw(
+      { op: 'IO.writeBlob', path, mimeType: blob.type || mimeTypeForPath(path) },
+      bytes
     );
+    return toBytesResult(result.meta, result.bytes);
   }
 
   writeBlobSync(_path: string, _blob: Blob): BytesWriteResult {
@@ -443,16 +443,10 @@ export class NativeIO implements IO {
       return;
     }
     if (isArrayBuffer(data) || ArrayBuffer.isView(data)) {
-      exec('IO.appendBufferSync', {
-        path,
-        buffer: { content: Array.from(toUint8Array(data as IOBufferSource)) },
-      });
+      syncIORaw({ op: 'IO.appendBufferSync', path }, toUint8Array(data as IOBufferSource));
       return;
     }
-    exec('IO.appendBufferSync', {
-      path,
-      buffer: { content: Array.from(concat(syncChunks(data))) },
-    });
+    syncIORaw({ op: 'IO.appendBufferSync', path }, concat(syncChunks(data)));
   }
 
   async appendBuffer(path: string, buffer: IOBufferSource): Promise<void> {
@@ -460,18 +454,12 @@ export class NativeIO implements IO {
   }
 
   appendBufferSync(path: string, buffer: IOBufferSource): void {
-    exec('IO.appendBufferSync', {
-      path,
-      buffer: { content: Array.from(toUint8Array(buffer)) },
-    });
+    syncIORaw({ op: 'IO.appendBufferSync', path }, toUint8Array(buffer));
   }
 
   async appendBlob(path: string, blob: Blob): Promise<void> {
     const bytes = new Uint8Array(await blob.arrayBuffer());
-    exec('IO.appendBlob', {
-      path,
-      blob: { content: Array.from(bytes), mimeType: blob.type || mimeTypeForPath(path) },
-    });
+    syncIORaw({ op: 'IO.appendBlob', path, mimeType: blob.type || mimeTypeForPath(path) }, bytes);
   }
 
   appendBlobSync(_path: string, _blob: Blob): void {
@@ -490,14 +478,11 @@ export class NativeIO implements IO {
 
   async appendStream(path: string, source: IOStreamSource): Promise<void> {
     const bytes = concat(await asyncChunks(source));
-    exec('IO.appendBufferSync', { path, buffer: { content: Array.from(bytes) } });
+    syncIORaw({ op: 'IO.appendBufferSync', path }, bytes);
   }
 
   appendStreamSync(path: string, source: IOSyncDataSource): void {
-    exec('IO.appendBufferSync', {
-      path,
-      buffer: { content: Array.from(concat(syncChunks(source))) },
-    });
+    syncIORaw({ op: 'IO.appendBufferSync', path }, concat(syncChunks(source)));
   }
 
   async removeDir(path: string): Promise<void> {
@@ -529,11 +514,12 @@ export class NativeIO implements IO {
   }
 
   readStreamChunkSync(id: string, maxBytes?: number): IOStreamChunk {
-    const result = exec<{ content: number[]; done: boolean }>(
-      'IO.readStreamChunkSync',
-      maxBytes === undefined ? { id } : { id, maxBytes }
+    const result = syncIORaw(
+      maxBytes === undefined
+        ? { op: 'IO.readStreamChunkSync', id }
+        : { op: 'IO.readStreamChunkSync', id, maxBytes }
     );
-    return { content: Uint8Array.from(result.content), done: result.done };
+    return { content: result.bytes, done: rawMeta(result.meta).done === true };
   }
 
   async closeReadStream(id: string): Promise<void> {
@@ -557,10 +543,7 @@ export class NativeIO implements IO {
   }
 
   writeStreamChunkSync(id: string, chunk: IOBufferSource): void {
-    exec('IO.writeStreamChunkSync', {
-      id,
-      content: Array.from(toUint8Array(chunk)),
-    });
+    syncIORaw({ op: 'IO.writeStreamChunkSync', id }, toUint8Array(chunk));
   }
 
   async closeWriteStream(id: string): Promise<BytesWriteResult> {
@@ -568,7 +551,8 @@ export class NativeIO implements IO {
   }
 
   closeWriteStreamSync(id: string): BytesWriteResult {
-    return toBytesResult(exec('IO.closeWriteStreamSync', { id }));
+    const result = syncIORaw({ op: 'IO.closeWriteStreamSync', id });
+    return toBytesResult(result.meta, result.bytes);
   }
 
   async cancelStream(id: string): Promise<void> {
@@ -592,10 +576,7 @@ export class NativeIO implements IO {
   }
 
   tempPathSync(prefix?: string): string {
-    return exec<{ value: string }>(
-      'IO.tempPathSync',
-      prefix === undefined ? {} : { prefix }
-    ).value;
+    return exec<{ value: string }>('IO.tempPathSync', prefix === undefined ? {} : { prefix }).value;
   }
 
   async createTempDir(prefix?: string): Promise<string> {
@@ -603,10 +584,8 @@ export class NativeIO implements IO {
   }
 
   createTempDirSync(prefix?: string): string {
-    return exec<{ value: string }>(
-      'IO.createTempDirSync',
-      prefix === undefined ? {} : { prefix }
-    ).value;
+    return exec<{ value: string }>('IO.createTempDirSync', prefix === undefined ? {} : { prefix })
+      .value;
   }
 }
 

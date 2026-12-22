@@ -4,6 +4,7 @@ import type {
   IOStreamSource,
   IOSyncDataSource,
 } from '@tochii/osb-sdk-wasm/types';
+
 import type { IORawBytes } from '../../types/io';
 
 export function isArrayBuffer(value: unknown): value is ArrayBuffer {
@@ -22,11 +23,13 @@ export function ioToArrayBuffer(bytes: Uint8Array): ArrayBuffer {
 }
 
 export function ioWriteResult(value: unknown): BytesWriteResult {
-  const result = value as { content: number[]; filepath: string; written?: boolean };
+  const result = value as
+    | { content?: number[]; bytes?: Uint8Array; filepath: string; written?: boolean }
+    | undefined;
   return {
-    content: Uint8Array.from(result.content),
-    filepath: result.filepath,
-    written: result.written ?? false,
+    content: result?.bytes ?? Uint8Array.from(result?.content ?? []),
+    filepath: result?.filepath ?? '',
+    written: result?.written ?? false,
   };
 }
 

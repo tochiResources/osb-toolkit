@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
@@ -8,6 +10,7 @@ using Newtonsoft.Json.Serialization;
 
 using tochiRes.osbTK.Client;
 
+using BlobResult = global::tochiRes.osbTK.Native.BlobResult;
 using NativeFacade = global::tochiRes.osbTK.Native.osb;
 using NativeRuntime = global::tochiRes.osbTK.Native.Runtime;
 
@@ -22,6 +25,17 @@ namespace tochiRes.osbTK;
 /// </summary>
 internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
 {
+    private static readonly HashSet<string> RawIoOps = new HashSet<string>
+    {
+        "IO.read", "IO.readSync", "IO.readBuffer", "IO.readBufferSync",
+        "IO.readBlob", "IO.readBlobSync", "IO.write", "IO.writeSync",
+        "IO.writeBuffer", "IO.writeBufferSync", "IO.writeBlob", "IO.writeBlobSync",
+        "IO.append", "IO.appendSync", "IO.appendBuffer", "IO.appendBufferSync",
+        "IO.appendBlob", "IO.appendBlobSync", "IO.readStreamChunk",
+        "IO.readStreamChunkSync", "IO.writeStreamChunk", "IO.writeStreamChunkSync",
+        "IO.closeWriteStream", "IO.closeWriteStreamSync",
+    };
+
     internal static string FilesystemContext { get; set; } = "native";
 
     private readonly NativeRuntime? _sb;
@@ -151,10 +165,72 @@ internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
         {
             request["filesystem"] = FilesystemContext;
         }
-        string requestJson = request.ToString(Formatting.None);
-
-        string responseJson =
-            _sb is null ? NativeFacade.Exec(requestJson) : _sb.Exec(requestJson);
+        string responseJson;
+        if (RawIoOps.Contains(op))
+        {
+            var input = new List<byte>();
+            void AppendBytes(JToken content)
+            {
+                if (content is JArray array)
+                {
+                    foreach (JToken item in array)
+                    {
+                        input.Add((byte)item.Value<int>());
+                    }
+                }
+            }
+            if (request.TryGetValue("content", out JToken? content))
+            {
+                AppendBytes(content);
+                request.Remove("content");
+            }
+            if (request.TryGetValue("buffer", out JToken? buffer) && buffer is JObject bufferObject)
+            {
+                if (bufferObject.TryGetValue("content", out JToken? bufferContent))
+                {
+                    AppendBytes(bufferContent);
+                }
+                request.Remove("buffer");
+            }
+            if (request.TryGetValue("blob", out JToken? blob) && blob is JObject blobObject)
+            {
+                if (blobObject.TryGetValue("content", out JToken? blobContent))
+                {
+                    AppendBytes(blobContent);
+                }
+                if (!request.ContainsKey("mimeType") && blobObject.TryGetValue("mimeType", out JToken? mime))
+                {
+                    request["mimeType"] = mime.DeepClone();
+                }
+                request.Remove("blob");
+            }
+            string metaJson = request.ToString(Formatting.None);
+            BlobResult result = _sb is null
+                ? NativeFacade.ExecBlob(metaJson, input.ToArray())
+                : _sb.ExecBlob(metaJson, input.ToArray());
+            JObject meta = string.IsNullOrWhiteSpace(result.Meta)
+                ? new JObject()
+                : JObject.Parse(result.Meta);
+            if (
+                op.IndexOf("read", StringComparison.Ordinal) >= 0
+                || op.IndexOf("write", StringComparison.Ordinal) >= 0
+                || op.StartsWith("IO.closeWriteStream", StringComparison.Ordinal)
+            )
+            {
+                JArray bytes = new JArray();
+                foreach (byte value in result.Bytes)
+                {
+                    bytes.Add((int)value);
+                }
+                meta["content"] = bytes;
+            }
+            responseJson = meta.ToString(Formatting.None);
+        }
+        else
+        {
+            string requestJson = request.ToString(Formatting.None);
+            responseJson = _sb is null ? NativeFacade.Exec(requestJson) : _sb.Exec(requestJson);
+        }
 
         JToken token = JToken.Parse(responseJson);
         if (token is JObject error && error.TryGetValue("error", out JToken? message))

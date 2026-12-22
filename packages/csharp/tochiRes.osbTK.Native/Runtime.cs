@@ -17,6 +17,10 @@ public sealed class Runtime : IDisposable
     /// <summary>Runs a JSON request against this runtime.</summary>
     public string Exec(string requestJson) => NativeMethods.RuntimeExec(_handle, requestJson);
 
+    /// <summary>Runs a byte-carrying IO request over the raw stateless transport.</summary>
+    public BlobResult ExecBlob(string requestJson, byte[] input) =>
+        NativeMethods.ExecBlob(requestJson, input);
+
     public void Dispose()
     {
         if (_handle != IntPtr.Zero)

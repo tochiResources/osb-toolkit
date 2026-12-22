@@ -16,4 +16,8 @@ public static class osb
     /// <c>Helpers.call</c> (<c>scene3d.bakeWorld</c> bakes a 3D world) - and returns JSON.
     /// </summary>
     public static string Exec(string requestJson) => NativeMethods.Exec(requestJson);
+
+    /// <summary>Runs a byte-carrying IO request over the raw transport.</summary>
+    public static BlobResult ExecBlob(string requestJson, byte[] input) =>
+        NativeMethods.ExecBlob(requestJson, input);
 }

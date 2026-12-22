@@ -8,16 +8,18 @@ namespace tochiRes.osbTK.Native;
 /// path, from <c>OSBTK_NATIVE_LIB</c>, next to the app or this assembly (also
 /// under <c>runtimes/&lt;rid&gt;/native/</c> and the per-architecture folder the
 /// .NET Framework build targets copy it into), from the platform loader's search
-/// path, or by walking up to the cargo <c>target/{release,debug}</c> directory.
+/// path, or by walking up to the cargo <c>target/{debug,release}</c> directory.
 /// Its exports are called through <c>unmanaged[Cdecl]</c> function pointers, so
 /// the same code runs on .NET Framework 4.6.1+, .NET Core and .NET 5+.
 /// </summary>
 internal static unsafe class NativeMethods
 {
-    private static readonly string[] Profiles = ["release", "debug"];
+    private static readonly string[] Profiles = ["debug", "release"];
 
     private static readonly delegate* unmanaged[Cdecl]<IntPtr> VersionFn;
     private static readonly delegate* unmanaged[Cdecl]<IntPtr, IntPtr> ExecFn;
+    private static readonly delegate* unmanaged[Cdecl]<IntPtr, byte*, nuint, IntPtr*, IntPtr*, nuint*, int> ExecBlobFn;
+    private static readonly delegate* unmanaged[Cdecl]<IntPtr, nuint, void> BytesFreeFn;
     private static readonly delegate* unmanaged[Cdecl]<IntPtr, void> StringFreeFn;
     private static readonly delegate* unmanaged[Cdecl]<double, double, IntPtr> RuntimeNewFn;
     private static readonly delegate* unmanaged[Cdecl]<IntPtr, void> RuntimeFreeFn;
@@ -28,6 +30,8 @@ internal static unsafe class NativeMethods
         IntPtr library = Load();
         VersionFn = (delegate* unmanaged[Cdecl]<IntPtr>)Export(library, "osbtk_version");
         ExecFn = (delegate* unmanaged[Cdecl]<IntPtr, IntPtr>)Export(library, "osbtk_exec");
+        ExecBlobFn = (delegate* unmanaged[Cdecl]<IntPtr, byte*, nuint, IntPtr*, IntPtr*, nuint*, int>)Export(library, "osbtk_exec_blob");
+        BytesFreeFn = (delegate* unmanaged[Cdecl]<IntPtr, nuint, void>)Export(library, "osbtk_bytes_free");
         StringFreeFn = (delegate* unmanaged[Cdecl]<IntPtr, void>)Export(library, "osbtk_string_free");
         RuntimeNewFn = (delegate* unmanaged[Cdecl]<double, double, IntPtr>)Export(library, "osbtk_runtime_new");
         RuntimeFreeFn = (delegate* unmanaged[Cdecl]<IntPtr, void>)Export(library, "osbtk_runtime_free");
@@ -46,6 +50,40 @@ internal static unsafe class NativeMethods
         finally
         {
             Marshal.FreeHGlobal(input);
+        }
+    }
+
+    public static BlobResult ExecBlob(string requestJson, byte[] input)
+    {
+        IntPtr requestPtr = ToUtf8(requestJson);
+        byte[] payload = input ?? Array.Empty<byte>();
+        try
+        {
+            IntPtr metaPtr = IntPtr.Zero;
+            IntPtr dataPtr = IntPtr.Zero;
+            nuint dataLen = 0;
+            fixed (byte* inputPtr = payload)
+            {
+                ExecBlobFn(requestPtr, inputPtr, (nuint)payload.Length, &metaPtr, &dataPtr, &dataLen);
+            }
+            string meta = Take(metaPtr);
+            byte[] bytes = new byte[(int)dataLen];
+            if (dataPtr != IntPtr.Zero && dataLen > 0)
+            {
+                try
+                {
+                    Marshal.Copy(dataPtr, bytes, 0, (int)dataLen);
+                }
+                finally
+                {
+                    BytesFreeFn(dataPtr, dataLen);
+                }
+            }
+            return new BlobResult(meta, bytes);
+        }
+        finally
+        {
+            Marshal.FreeHGlobal(requestPtr);
         }
     }
 

@@ -25,6 +25,8 @@ public final class NativeBridge {
     private static final SymbolLookup LOOKUP;
     private static final MethodHandle VERSION;
     private static final MethodHandle EXEC;
+    private static final MethodHandle EXEC_BLOB;
+    private static final MethodHandle BYTES_FREE;
     private static final MethodHandle STRING_FREE;
     private static final MethodHandle RUNTIME_NEW;
     private static final MethodHandle RUNTIME_FREE;
@@ -47,6 +49,21 @@ public final class NativeBridge {
         LOOKUP = SymbolLookup.loaderLookup();
         VERSION = downcall("osbtk_version", FunctionDescriptor.of(ValueLayout.ADDRESS));
         EXEC = downcall("osbtk_exec", FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS));
+        EXEC_BLOB =
+                downcall(
+                        "osbtk_exec_blob",
+                        FunctionDescriptor.of(
+                                ValueLayout.JAVA_INT,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.JAVA_LONG,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.ADDRESS,
+                                ValueLayout.ADDRESS));
+        BYTES_FREE =
+                downcall(
+                        "osbtk_bytes_free",
+                        FunctionDescriptor.ofVoid(ValueLayout.ADDRESS, ValueLayout.JAVA_LONG));
         STRING_FREE = downcall("osbtk_string_free", FunctionDescriptor.ofVoid(ValueLayout.ADDRESS));
         RUNTIME_NEW =
                 downcall(
@@ -76,6 +93,46 @@ public final class NativeBridge {
         try (Arena arena = Arena.ofConfined()) {
             MemorySegment argument = arena.allocateFrom(request);
             return take((MemorySegment) EXEC.invoke(argument));
+        } catch (Throwable error) {
+            throw new IllegalStateException(error);
+        }
+    }
+
+    /** The metadata JSON and raw payload bytes of a byte-carrying request. */
+    public record BlobResult(String meta, byte[] bytes) {}
+
+    /** Runs a byte-carrying IO request over the raw in-process transport. */
+    public static BlobResult execBlob(String request, byte[] input) {
+        try (Arena arena = Arena.ofConfined()) {
+            MemorySegment argument = arena.allocateFrom(request);
+            byte[] payload = input == null ? new byte[0] : input;
+            MemorySegment inputSegment = arena.allocate(Math.max(payload.length, 1));
+            if (payload.length > 0) {
+                MemorySegment.copy(payload, 0, inputSegment, ValueLayout.JAVA_BYTE, 0, payload.length);
+            }
+            MemorySegment outJson = arena.allocate(ValueLayout.ADDRESS);
+            MemorySegment outData = arena.allocate(ValueLayout.ADDRESS);
+            MemorySegment outLen = arena.allocate(ValueLayout.JAVA_LONG);
+            EXEC_BLOB.invoke(
+                    argument,
+                    inputSegment,
+                    (long) payload.length,
+                    outJson,
+                    outData,
+                    outLen);
+            MemorySegment jsonPointer = outJson.get(ValueLayout.ADDRESS, 0);
+            String meta = take(jsonPointer);
+            MemorySegment dataPointer = outData.get(ValueLayout.ADDRESS, 0);
+            long length = outLen.get(ValueLayout.JAVA_LONG, 0);
+            byte[] bytes = new byte[(int) Math.max(length, 0)];
+            if (dataPointer != null && !dataPointer.equals(MemorySegment.NULL) && length > 0) {
+                try {
+                    MemorySegment.copy(dataPointer.reinterpret(length), ValueLayout.JAVA_BYTE, 0, bytes, 0, (int) length);
+                } finally {
+                    BYTES_FREE.invoke(dataPointer, length);
+                }
+            }
+            return new BlobResult(meta, bytes);
         } catch (Throwable error) {
             throw new IllegalStateException(error);
         }
@@ -139,7 +196,7 @@ public final class NativeBridge {
         Path directory = Path.of("").toAbsolutePath();
         for (int depth = 0; depth < 8 && directory != null; depth++) {
             for (String name : names) {
-                for (String profile : new String[] {"release", "debug"}) {
+                for (String profile : new String[] {"debug", "release"}) {
                     Path candidate = directory.resolve("target").resolve(profile).resolve(name);
                     if (Files.isRegularFile(candidate)) {
                         return candidate.toString();

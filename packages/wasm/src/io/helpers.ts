@@ -34,6 +34,24 @@ export function toBytesResult(value: unknown): BytesWriteResult {
   };
 }
 
+export function toRawWriteResult(meta: unknown, content: Uint8Array): BytesWriteResult {
+  const result =
+    typeof meta === 'object' && meta !== null && !Array.isArray(meta)
+      ? (meta as { filepath?: unknown; written?: unknown })
+      : {};
+  return {
+    content,
+    filepath: typeof result.filepath === 'string' ? result.filepath : '',
+    written: result.written === true,
+  };
+}
+
+export function rawMeta(meta: unknown): Record<string, unknown> {
+  return typeof meta === 'object' && meta !== null && !Array.isArray(meta)
+    ? (meta as Record<string, unknown>)
+    : {};
+}
+
 export function toTextResult(value: unknown): TextWriteResult {
   const result = value as { content: string; filepath: string; written?: boolean };
   return {
@@ -153,7 +171,9 @@ export function syncChunks(source: IOSyncDataSource): Uint8Array[] {
   throw new TypeError('Expected a string, ArrayBuffer, view or synchronous iterable of bytes');
 }
 
-export async function* asyncChunks(source: IODataSource | IOStreamSource): AsyncGenerator<Uint8Array> {
+export async function* asyncChunks(
+  source: IODataSource | IOStreamSource
+): AsyncGenerator<Uint8Array> {
   if (typeof source === 'string') {
     yield new TextEncoder().encode(source);
     return;

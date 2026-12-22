@@ -6,8 +6,10 @@
 // `OSBTK_NATIVE_LIB` / the platform loader search path).
 
 #include <cstdlib>
+#include <cstdint>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 #if defined(_WIN32)
 #ifndef NOMINMAX
@@ -52,6 +54,11 @@ inline std::string with_filesystem_context(const std::string& request) {
     return request;
 }
 
+struct BlobResult {
+    std::string meta;
+    std::vector<std::uint8_t> bytes;
+};
+
 class Library {
 public:
     /// Loads the platform library from `OSBTK_NATIVE_LIB`, or lets the platform
@@ -69,6 +76,8 @@ public:
         }
         version_ = reinterpret_cast<VersionFn>(symbol("osbtk_version"));
         exec_ = reinterpret_cast<CharFn>(symbol("osbtk_exec"));
+        exec_blob_ = reinterpret_cast<ExecBlobFn>(symbol("osbtk_exec_blob"));
+        bytes_free_ = reinterpret_cast<BytesFreeFn>(symbol("osbtk_bytes_free"));
         string_free_ = reinterpret_cast<FreeFn>(symbol("osbtk_string_free"));
         runtime_new_ = reinterpret_cast<RuntimeNewFn>(symbol("osbtk_runtime_new"));
         runtime_free_ = reinterpret_cast<RuntimeFreeFn>(symbol("osbtk_runtime_free"));
@@ -88,6 +97,31 @@ public:
         return take(exec_(prepared.c_str()));
     }
 
+    /// Runs a byte-carrying IO request over the raw in-process transport.
+    BlobResult exec_blob(const std::string& request, const std::vector<std::uint8_t>& input) const {
+        const std::string prepared = with_filesystem_context(request);
+        char* out_json = nullptr;
+        std::uint8_t* out_data = nullptr;
+        std::size_t out_len = 0;
+        exec_blob_(
+            prepared.c_str(),
+            input.empty() ? nullptr : input.data(),
+            input.size(),
+            &out_json,
+            &out_data,
+            &out_len);
+        BlobResult result;
+        if (out_json != nullptr) {
+            result.meta = out_json;
+            string_free_(out_json);
+        }
+        if (out_data != nullptr && out_len > 0) {
+            result.bytes.assign(out_data, out_data + out_len);
+            bytes_free_(out_data, out_len);
+        }
+        return result;
+    }
+
     void* runtime_new(double width, double height) const { return runtime_new_(width, height); }
     void runtime_free(void* handle) const { runtime_free_(handle); }
     std::string runtime_exec(void* handle, const std::string& request) const {
@@ -97,6 +131,14 @@ public:
 private:
     using VersionFn = char* (*)();
     using CharFn = char* (*)(const char*);
+    using ExecBlobFn = int (*)(
+        const char*,
+        const std::uint8_t*,
+        std::size_t,
+        char**,
+        std::uint8_t**,
+        std::size_t*);
+    using BytesFreeFn = void (*)(std::uint8_t*, std::size_t);
     using FreeFn = void (*)(char*);
     using RuntimeNewFn = void* (*)(double, double);
     using RuntimeFreeFn = void (*)(void*);
@@ -105,6 +147,8 @@ private:
     void* handle_ = nullptr;
     VersionFn version_ = nullptr;
     CharFn exec_ = nullptr;
+    ExecBlobFn exec_blob_ = nullptr;
+    BytesFreeFn bytes_free_ = nullptr;
     FreeFn string_free_ = nullptr;
     RuntimeNewFn runtime_new_ = nullptr;
     RuntimeFreeFn runtime_free_ = nullptr;

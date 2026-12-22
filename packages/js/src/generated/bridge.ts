@@ -7,6 +7,7 @@ import {
   createNativeBridgeRuntime,
   nativeAddon,
   nativeBridgeExec,
+  nativeBridgeExecBlob,
   nativeTransportEnabled,
   type NativeRuntimeBridge,
 } from '../native';
@@ -23,7 +24,7 @@ export type FilesystemOption = IOContext | 'native' | 'memory';
 
 type RequestFilesystem = 'native' | 'memory';
 
-type ResolvedIOContext = Exclude<IOContext, 'auto'>;
+type ResolvedIOContext = Exclude<IOContext, 'auto'> | 'native';
 
 const requestContextState: { filesystem: RequestFilesystem } = { filesystem: 'native' };
 
@@ -33,7 +34,7 @@ export function currentRequestFilesystem(): RequestFilesystem {
 }
 
 function filesystemForContext(context: ResolvedIOContext): RequestFilesystem {
-  return context === 'node' ? 'native' : 'memory';
+  return context === 'node' || context === 'native' ? 'native' : 'memory';
 }
 
 /**
@@ -140,6 +141,149 @@ function nativeRequest(request: unknown): unknown {
   return nativeResult(request, nativeBridgeExec(request));
 }
 
+/** A raw binary result from the in-process bridge. */
+export interface RawBridgeResult {
+  meta: unknown;
+  bytes: Uint8Array;
+}
+
+const RAW_IO_OPS = new Set([
+  'IO.read',
+  'IO.readSync',
+  'IO.readBuffer',
+  'IO.readBufferSync',
+  'IO.readBlob',
+  'IO.readBlobSync',
+  'IO.write',
+  'IO.writeSync',
+  'IO.writeBuffer',
+  'IO.writeBufferSync',
+  'IO.writeBlob',
+  'IO.writeBlobSync',
+  'IO.append',
+  'IO.appendSync',
+  'IO.appendBuffer',
+  'IO.appendBufferSync',
+  'IO.appendBlob',
+  'IO.appendBlobSync',
+  'IO.readStreamChunk',
+  'IO.readStreamChunkSync',
+  'IO.writeStreamChunk',
+  'IO.writeStreamChunkSync',
+  'IO.closeWriteStream',
+  'IO.closeWriteStreamSync',
+]);
+
+function opOf(request: unknown): string {
+  return typeof request === 'object' && request !== null && !Array.isArray(request)
+    ? String((request as Record<string, unknown>).op ?? '')
+    : '';
+}
+
+function isRawIoOp(op: string): boolean {
+  return RAW_IO_OPS.has(op);
+}
+
+function bytesFrom(value: unknown): Uint8Array | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (Array.isArray(value)) return Uint8Array.from(value as number[]);
+  if (value instanceof Uint8Array) return value;
+  if (value instanceof ArrayBuffer) return new Uint8Array(value);
+  if (ArrayBuffer.isView(value)) {
+    return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+  }
+  return undefined;
+}
+
+function splitRawIoRequest(
+  request: unknown,
+  explicitInput?: Uint8Array
+): { meta: Record<string, unknown>; input: Uint8Array } {
+  const fields =
+    typeof request === 'object' && request !== null && !Array.isArray(request)
+      ? { ...(request as Record<string, unknown>) }
+      : {};
+  let input = explicitInput ?? new Uint8Array();
+  const content = fields.content;
+  if (explicitInput === undefined) {
+    const bytes = bytesFrom(content);
+    if (bytes !== undefined) input = bytes;
+  }
+  delete fields.content;
+  const buffer = fields.buffer;
+  if (typeof buffer === 'object' && buffer !== null && !Array.isArray(buffer)) {
+    if (explicitInput === undefined) {
+      const bytes = bytesFrom((buffer as Record<string, unknown>).content);
+      if (bytes !== undefined) input = bytes;
+    }
+    delete fields.buffer;
+  }
+  const blob = fields.blob;
+  if (typeof blob === 'object' && blob !== null && !Array.isArray(blob)) {
+    const blobFields = blob as Record<string, unknown>;
+    if (explicitInput === undefined) {
+      const bytes = bytesFrom(blobFields.content);
+      if (bytes !== undefined) input = bytes;
+    }
+    if (fields.mimeType === undefined && typeof blobFields.mimeType === 'string') {
+      fields.mimeType = blobFields.mimeType;
+    }
+    delete fields.blob;
+  }
+  return { meta: fields, input };
+}
+
+function rawIoResponse(op: string, result: RawBridgeResult): unknown {
+  const meta =
+    typeof result.meta === 'object' && result.meta !== null && !Array.isArray(result.meta)
+      ? (result.meta as Record<string, unknown>)
+      : {};
+  if (
+    op.includes('read') ||
+    op.includes('write') ||
+    op.includes('closeWriteStream')
+  ) {
+    if (
+      op.includes('readStreamChunk') ||
+      op.includes('read') ||
+      op.includes('write') ||
+      op.includes('closeWriteStream')
+    ) {
+      return { ...meta, content: Array.from(result.bytes) };
+    }
+  }
+  return meta;
+}
+
+function nativeBlobResult(request: unknown, input: Uint8Array): RawBridgeResult {
+  const result = nativeBridgeExecBlob(request, input);
+  return { meta: nativeResult(request, result.meta), bytes: result.bytes };
+}
+
+function runRawIo(request: unknown, explicitInput?: Uint8Array): RawBridgeResult {
+  const routed = withRequestFilesystem(request);
+  const { meta, input } = splitRawIoRequest(routed, explicitInput);
+  const metaOp = opOf(meta);
+  const routedMeta = { ...meta, op: metaOp };
+  if (shouldUseNativeTransport(routedMeta)) {
+    return nativeBlobResult(routedMeta, input);
+  }
+  const result = native.invokeBlob(routedMeta, input);
+  return {
+    meta: nativeResult(routedMeta, result.meta),
+    bytes: result.bytes,
+  };
+}
+
+/**
+ * Runs a byte-carrying IO operation over the raw in-process transport. The
+ * payload bytes stay out of JSON and are returned separately from metadata.
+ */
+export function syncIORaw(request: unknown, input?: Uint8Array): RawBridgeResult {
+  resolveIO();
+  return runRawIo(request, input);
+}
+
 /**
  * The SDK's bridge transport helpers: route the generated OpenAPI clients to the
  * native JSON bridge instead of the network. Generated client supersets use
@@ -209,6 +353,10 @@ export function nativeFetch(): FetchAPI {
         : undefined;
     const op = fields?.op;
     const routed = withRequestFilesystem(request);
+    if (typeof op === 'string' && isRawIoOp(op)) {
+      const raw = runRawIo(routed);
+      return rawIoResponse(op, raw);
+    }
     if (shouldUseNativeTransport(routed)) {
       return nativeRequest(routed);
     }
@@ -286,6 +434,9 @@ export function registerIOHost(context: RegisteredIOContext, create: IOHostFacto
 }
 
 function detectIOContext(): ResolvedIOContext {
+  if (isNativeMode() && nativeBackendAvailable() && ioHosts.native) {
+    return 'native';
+  }
   const detected: ResolvedIOContext = isNodeRuntime() ? 'node' : 'browser';
   if (ioHosts[detected]) return detected;
   return ioHosts.browser ? 'browser' : detected;
@@ -302,6 +453,14 @@ function createIO(context: RegisteredIOContext): IO {
 }
 
 function createResolvedIO(context: ResolvedIOContext): IO {
+  if (context === 'native') {
+    if (isNativeMode() && nativeBackendAvailable() && ioHosts.native) {
+      return createIO('native');
+    }
+    const fallback: ResolvedIOContext =
+      isNodeRuntime() && ioHosts.node ? 'node' : 'browser';
+    return createIO(fallback);
+  }
   if (isNativeMode() && context === 'node' && nativeBackendAvailable() && ioHosts.native) {
     return createIO('native');
   }
@@ -328,6 +487,8 @@ export function resolveIO(context?: IOContext | 'native' | 'memory'): IO {
     requestContextState.filesystem = filesystemForContext(resolved);
     if (resolved === 'node') {
       (globalThis as { __osbtk_io_environment?: string }).__osbtk_io_environment = 'node';
+    } else if (resolved === 'native') {
+      (globalThis as { __osbtk_io_environment?: string }).__osbtk_io_environment = 'native';
     }
     return sharedIO;
   };
@@ -337,7 +498,11 @@ export function resolveIO(context?: IOContext | 'native' | 'memory'): IO {
         ? detectIOContext()
         : context === 'browser' || context === 'memory'
           ? 'browser'
-          : 'node';
+          : context === 'native'
+            ? isNativeMode()
+              ? 'native'
+              : detectIOContext()
+            : 'node';
     const io = select(resolved);
     resetSharedConfigurations();
     return io;
@@ -518,6 +683,10 @@ function isError(value: unknown): value is { error: unknown } {
  */
 export function syncIOExec(request: unknown): unknown {
   resolveIO();
+  const op = opOf(request);
+  if (isRawIoOp(op)) {
+    return rawIoResponse(op, runRawIo(request));
+  }
   const routed = withRequestFilesystem(request);
   if (shouldUseNativeTransport(routed)) {
     return nativeRequest(routed);

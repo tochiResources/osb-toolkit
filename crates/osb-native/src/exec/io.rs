@@ -492,3 +492,135 @@ pub(super) fn io_create_temp_dir_op(value: &Value) -> String {
         Err(error) => error_json(&error.to_string()),
     }
 }
+
+fn raw_path(value: &Value) -> Result<&str, String> {
+    value
+        .get("path")
+        .and_then(Value::as_str)
+        .ok_or_else(|| "missing `path`".to_string())
+}
+
+fn raw_id(value: &Value) -> Result<&str, String> {
+    value
+        .get("id")
+        .and_then(Value::as_str)
+        .ok_or_else(|| "missing `id`".to_string())
+}
+
+fn raw_write_meta(result: &osb_core::io::WriteResult, path: &str) -> String {
+    let filepath = if path.is_empty() {
+        osb_core::io_wasm::output_path(&result.filepath)
+    } else {
+        osb_core::io_wasm::output_path(path)
+    };
+    serde_json::json!({
+        "filepath": filepath,
+        "written": result.written,
+    })
+    .to_string()
+}
+
+fn raw_write_result(
+    result: osb_core::io::WriteResult,
+    path: &str,
+) -> Result<(String, Vec<u8>), String> {
+    let meta = raw_write_meta(&result, path);
+    Ok((meta, result.content))
+}
+
+/// Runs a byte-carrying IO operation with the payload kept out of the JSON
+/// metadata. Returns the response metadata JSON and raw output bytes.
+pub(super) fn binary_op(
+    op: &str,
+    value: &Value,
+    input: &[u8],
+) -> Result<(String, Vec<u8>), String> {
+    match op {
+        "IO.read" | "IO.readSync" | "IO.readBuffer" | "IO.readBufferSync" => {
+            let path = raw_path(value)?;
+            let bytes = osb_core::io_wasm::read(path).map_err(|error| error.to_string())?;
+            Ok(("{}".to_string(), bytes))
+        }
+        "IO.readBlob" | "IO.readBlobSync" => {
+            let path = raw_path(value)?;
+            let blob = osb_core::io_wasm::read_blob(path).map_err(|error| error.to_string())?;
+            let meta = serde_json::json!({ "mimeType": blob.mime_type }).to_string();
+            Ok((meta, blob.content))
+        }
+        "IO.write" | "IO.writeSync" | "IO.writeBuffer" | "IO.writeBufferSync" => {
+            let path = raw_path(value)?;
+            let result = osb_core::io_wasm::write_buffer(path, input.to_vec())
+                .map_err(|error| error.to_string())?;
+            raw_write_result(result, path)
+        }
+        "IO.writeBlob" | "IO.writeBlobSync" => {
+            let path = raw_path(value)?;
+            let mime_type = value
+                .get("mimeType")
+                .and_then(Value::as_str)
+                .or_else(|| {
+                    value
+                        .get("blob")
+                        .and_then(|blob| blob.get("mimeType"))
+                        .and_then(Value::as_str)
+                })
+                .map(str::to_string);
+            let blob = osb_core::io::Blob {
+                content: input.to_vec(),
+                mime_type,
+            };
+            let result =
+                osb_core::io_wasm::write_blob(path, blob).map_err(|error| error.to_string())?;
+            raw_write_result(result, path)
+        }
+        "IO.append" | "IO.appendSync" | "IO.appendBuffer" | "IO.appendBufferSync" => {
+            let path = raw_path(value)?;
+            osb_core::io_wasm::append_buffer(path, input.to_vec())
+                .map_err(|error| error.to_string())?;
+            Ok((serde_json::json!({ "ok": true }).to_string(), Vec::new()))
+        }
+        "IO.appendBlob" | "IO.appendBlobSync" => {
+            let path = raw_path(value)?;
+            let mime_type = value
+                .get("mimeType")
+                .and_then(Value::as_str)
+                .or_else(|| {
+                    value
+                        .get("blob")
+                        .and_then(|blob| blob.get("mimeType"))
+                        .and_then(Value::as_str)
+                })
+                .map(str::to_string);
+            let blob = osb_core::io::Blob {
+                content: input.to_vec(),
+                mime_type,
+            };
+            osb_core::io_wasm::append_blob(path, blob).map_err(|error| error.to_string())?;
+            Ok((serde_json::json!({ "ok": true }).to_string(), Vec::new()))
+        }
+        "IO.readStreamChunk" | "IO.readStreamChunkSync" => {
+            let id = raw_id(value)?;
+            let max_bytes = value
+                .get("maxBytes")
+                .and_then(Value::as_f64)
+                .filter(|value| value.is_finite() && *value > 0.0)
+                .map(|value| value.floor() as usize);
+            let chunk = osb_core::io_wasm::read_stream_chunk(id, max_bytes)
+                .map_err(|error| error.to_string())?;
+            let meta = serde_json::json!({ "done": chunk.done }).to_string();
+            Ok((meta, chunk.content))
+        }
+        "IO.writeStreamChunk" | "IO.writeStreamChunkSync" => {
+            let id = raw_id(value)?;
+            osb_core::io_wasm::write_stream_chunk(id, input).map_err(|error| error.to_string())?;
+            Ok((serde_json::json!({ "ok": true }).to_string(), Vec::new()))
+        }
+        "IO.closeWriteStream" | "IO.closeWriteStreamSync" => {
+            let id = raw_id(value)?;
+            let result =
+                osb_core::io_wasm::close_write_stream(id).map_err(|error| error.to_string())?;
+            raw_write_result(result, "")
+        }
+        _ => Err(format!("unsupported raw IO op: {op}")),
+    }
+}

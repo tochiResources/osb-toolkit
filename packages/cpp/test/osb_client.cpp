@@ -1,5 +1,6 @@
 // The osb_client C++ clients over the native bridge (osbtk_osb_client.hpp).
 #include <cmath>
+#include <cstdlib>
 #include <filesystem>
 #include <iostream>
 #include <string>
@@ -9,10 +10,15 @@
 namespace fs = std::filesystem;
 
 static std::string find_library() {
+    if (const char* configured = std::getenv("OSBTK_NATIVE_LIB")) {
+        if (configured[0] != '\0' && fs::exists(configured)) {
+            return configured;
+        }
+    }
     fs::path directory = fs::current_path();
     for (int depth = 0; depth < 8; ++depth) {
         for (const char* name : {"osb_native.dll", "libosb_native.so", "libosb_native.dylib"}) {
-            for (const char* profile : {"release", "debug"}) {
+            for (const char* profile : {"debug", "release"}) {
                 fs::path candidate = directory / "target" / profile / name;
                 if (fs::exists(candidate)) {
                     return candidate.string();
@@ -532,6 +538,20 @@ int main() {
     osbtk::sdk::Json processed = osbtk::osb_client::Image::info({process.output});
     if (processed.at("format").string() != "PNG") {
         return fail("client image process");
+    }
+
+    TempFile io_file("osbtk_osb_client_io.bin");
+    osbtk::sdk::Json io_written =
+        osbtk::osb_client::IO::write_sync(io_file.path.string(), {1, 2, 3});
+    if (io_written.find("content") == nullptr || io_written.at("content").array().size() != 3 ||
+        !io_written.at("written").boolean()) {
+        return fail("client raw io write");
+    }
+    osbtk::osb_client::IO::append_sync(io_file.path.string(), {9});
+    osbtk::sdk::Json io_read = osbtk::osb_client::IO::read_sync(io_file.path.string());
+    if (io_read.find("content") == nullptr || io_read.at("content").array().size() != 4 ||
+        io_read.at("content").array()[3].number() != 9) {
+        return fail("client raw io read/append");
     }
 
     osbtk::sdk::Json report = osbtk::osb_client::Diagnostics::diagnose_osu(
