@@ -1,6 +1,10 @@
+import { fileURLToPath } from 'node:url';
+
 import { dbx } from '@deltabox/toolchain/vite';
 import { defineConfig } from 'vite-plus';
 import type { PackUserConfig } from 'vite-plus/pack';
+
+const sourceFile = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 const pack = {
   entry: {
@@ -43,10 +47,26 @@ export default defineConfig({
   ],
   resolve: { tsconfigPaths: true },
   // ESM (`import`) and CommonJS (`require`) builds of every entry point; the ESM
-  // build runs first and cleans `dist/`.
+  // build runs first and cleans `dist/`. The ESM require host loads
+  // `node:module` lazily so browser graphs never contain a static `node:` import;
+  // the CJS build uses its real module `require`.
   pack: [
-    { ...pack, format: ['esm'], clean: true },
-    { ...pack, format: ['cjs'], clean: false },
+    {
+      ...pack,
+      format: ['esm'],
+      clean: true,
+      alias: {
+        './require-host.js': sourceFile('./src/runtime/require-host-esm.ts'),
+      },
+    },
+    {
+      ...pack,
+      format: ['cjs'],
+      clean: false,
+      alias: {
+        './require-host.js': sourceFile('./src/runtime/require-host-cjs.ts'),
+      },
+    },
   ],
   test: { environment: 'node', include: ['tests/**/*.test.ts'] },
   run: {

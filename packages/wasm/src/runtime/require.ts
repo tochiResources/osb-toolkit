@@ -3,32 +3,28 @@
 // - Node 22.3+: `process.getBuiltinModule('node:module').createRequire(...)`,
 //   which needs no static `node:` import (so browser-oriented builds can still
 //   inspect the module graph).
-// - Older Node (12.2+), including Adobe CEP panels with Node enabled and their
-//   Node workers: the host's CommonJS `require` (a CommonJS bundle's module
-//   `require`, the global `require`, or CEP's `cep_node.require`), used directly
+// - Older Node ESM (14.8+): the ESM build resolves `module.createRequire` at
+//   startup without a static `node:` import, so the loader never mistakes a
+//   bundler `require` shim for a host require.
+// - CommonJS builds and Adobe CEP panels: the host's CommonJS `require` (the
+//   module's own `require`, a global `require`, or `cep_node.require`) directly
 //   or through its `module.createRequire`.
+import { createRequireFactory, hostRequire } from './require-host.js';
 
 /** A CommonJS `require`. */
 export type NodeRequire = (id: string) => unknown;
 
-interface NodeModuleApi {
+export interface NodeModuleApi {
   createRequire?: (url: string) => NodeRequire;
 }
 
-interface NodeScope {
-  process?: { getBuiltinModule?: (id: string) => unknown };
+export interface NodeScope {
+  process?: {
+    getBuiltinModule?: (id: string) => unknown;
+    versions?: { node?: string };
+  };
   require?: NodeRequire;
   cep_node?: { require?: NodeRequire };
-}
-
-/** The host's own CommonJS `require`, when it has one. */
-function hostRequire(): NodeRequire | undefined {
-  // In a CommonJS bundle `require` is the module's own; elsewhere it is absent.
-  if (typeof require === 'function') return require as NodeRequire;
-  const scope = globalThis as NodeScope;
-  if (typeof scope.require === 'function') return scope.require;
-  if (typeof scope.cep_node?.require === 'function') return scope.cep_node.require;
-  return undefined;
 }
 
 /** A Node built-in module (`node:fs`, ...), or `undefined` outside Node. */
@@ -36,7 +32,7 @@ export function nodeBuiltin<T>(id: string): T | undefined {
   const scope = globalThis as NodeScope;
   const builtin = scope.process?.getBuiltinModule?.(id);
   if (builtin) return builtin as T;
-  const required = hostRequire();
+  const required = nodeRequire((import.meta as { url?: string }).url);
   if (!required) return undefined;
   try {
     return required(id) as T;
@@ -53,6 +49,13 @@ export function nodeBuiltin<T>(id: string): T | undefined {
  */
 export function nodeRequire(url: string | undefined): NodeRequire | undefined {
   if (!url) return hostRequire();
-  const moduleApi = nodeBuiltin<NodeModuleApi>('node:module');
-  return moduleApi?.createRequire?.(url) ?? hostRequire();
+  const createRequire = createRequireFactory();
+  if (createRequire) {
+    try {
+      return createRequire(url);
+    } catch {
+      // Fall through to a host require when the URL is not file-like.
+    }
+  }
+  return hostRequire();
 }

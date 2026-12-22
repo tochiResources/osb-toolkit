@@ -2,8 +2,8 @@
 // The generated `wasm/osb_wasm.js` is a CommonJS module (wasm-bindgen
 // `--target nodejs`), loaded on the first runtime call
 // through a `require` resolved for the host (`./require.ts`): Node 22.3+ needs no
-// static `node:` import, and older Node hosts such as Adobe CEP panels use their
-// CommonJS `require`.
+// static `node:` import, older Node ESM loads `node:module` at startup, and
+// CommonJS/CEP hosts use their own `require`.
 import type * as Wasm from '../../wasm/osb_wasm.js';
 import type { MediaInfo, StoryboardVideoFrames } from '../media/types.js';
 import type { IOContext } from '../types/index.js';

@@ -2,6 +2,7 @@
 // `osb-sdk` compiled as a `.node` addon). It is opt-in through the
 // `@tochii/osb-sdk-js/native` entry point and falls back to the WASM runtime
 // when the addon is unavailable for the current host.
+import { nodeRequire } from '@tochii/osb-sdk-wasm/runtime';
 
 interface NativeBlobResult {
   meta: string;
@@ -22,53 +23,17 @@ export interface NativeRuntimeBridge {
   dispose(): void;
 }
 
-type NodeRequire = (id: string) => unknown;
-
-interface NodeModuleApi {
-  createRequire?: (url: string) => NodeRequire;
-}
-
 interface NativeScope {
   __osbtk_native?: unknown;
   __osbtk_native_path?: string;
   __osbtk_io_environment?: string;
   process?: {
     env?: Record<string, string | undefined>;
-    getBuiltinModule?: (id: string) => unknown;
   };
-  require?: NodeRequire;
-  cep_node?: { require?: NodeRequire };
 }
 
-function hostRequire(): NodeRequire | undefined {
-  if (typeof require === 'function') return require as NodeRequire;
-  const scope = globalThis as NativeScope;
-  if (typeof scope.require === 'function') return scope.require;
-  if (typeof scope.cep_node?.require === 'function') return scope.cep_node.require;
-  return undefined;
-}
-
-function moduleRequire(): NodeRequire | undefined {
-  const url = (import.meta as { url?: string }).url;
-  if (!url) return hostRequire();
-  const scope = globalThis as NativeScope;
-  const builtin = scope.process?.getBuiltinModule?.('node:module') as NodeModuleApi | undefined;
-  if (builtin?.createRequire) return builtin.createRequire(url);
-  const host = hostRequire();
-  if (!host) return undefined;
-  try {
-    const moduleApi = (builtin ?? host('node:module')) as NodeModuleApi | undefined;
-    if (moduleApi?.createRequire) return moduleApi.createRequire(url);
-  } catch {
-    // Older Node hosts do not know the `node:` prefix.
-    try {
-      const moduleApi = host('module') as NodeModuleApi | undefined;
-      if (moduleApi?.createRequire) return moduleApi.createRequire(url);
-    } catch {
-      // No createRequire; fall back to the host's own require.
-    }
-  }
-  return host;
+function moduleRequire(): ReturnType<typeof nodeRequire> {
+  return nodeRequire((import.meta as { url?: string }).url);
 }
 
 function isNativeAddon(value: unknown): value is NativeAddon {

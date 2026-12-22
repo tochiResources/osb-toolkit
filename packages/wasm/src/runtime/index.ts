@@ -8,6 +8,7 @@
 import type { Disposable, Json } from '../types/runtime.js';
 import { createNativeRuntime } from './wasm.js';
 
+export { nodeRequire } from './require.js';
 export { initializeWasm, invoke, invokeBlob } from './wasm.js';
 export * from './stateless/index.js';
 

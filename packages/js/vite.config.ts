@@ -13,7 +13,7 @@ const pack = {
     browser: 'src/browser/index.ts',
     native: 'src/native/index.ts',
   },
-  platform: 'node',
+  platform: 'neutral',
   fixedExtension: false,
   dts: { tsconfig: 'tsconfig.dts.json', sourcemap: false },
   sourcemap: false,

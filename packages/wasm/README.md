@@ -114,12 +114,11 @@ is the only published build.
 - **Node 22.5 or newer** (`engines`) runs the published ESM and CommonJS builds as is. The loader
   reaches `node:module`/`node:fs` through `process.getBuiltinModule` (Node 22.3+),
   so there is no static `node:` import.
-- **Older Node hosts** (Node 12+) load the runtime when the package is bundled
-  and transpiled for the host, such as Adobe CEP panels with Node enabled and
-  their Node workers. Without
-  `process.getBuiltinModule` the loader uses the host's CommonJS `require`: a
-  CommonJS bundle's module `require`, the global `require`, or CEP's
-  `cep_node.require`.
+- **Older Node ESM** (including Adobe CEP 12's Node 17.7.1) loads
+  `module.createRequire` once at ESM startup without a static `node:` import.
+  CommonJS builds and bundled/transpiled hosts (Node 12+) use the host's
+  CommonJS `require`: a CommonJS bundle's module `require`, the global
+  `require`, or CEP's `cep_node.require`.
 - A bundle that ships `osb_wasm.js` (and its `osb_wasm_bg.wasm`) away from the
   package layout sets the path before the first runtime call:
 
