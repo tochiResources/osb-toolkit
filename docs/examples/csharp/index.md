@@ -24,9 +24,9 @@ point. A small build target stamps the selected entry point so incremental
 
 ## Storyboard
 
-| File                                                      | What it shows                                                                                                                                                                                   |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`SimpleStoryboard.cs`](./storyboard/SimpleStoryboard) | A runnable minimal storyboard: `CreateStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and host IO. |
+| File                                                      | What it shows                                                                                                                                                                                                                                                                                   |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`SimpleStoryboard.cs`](./storyboard/SimpleStoryboard) | A runnable minimal storyboard: `CreateStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and host IO.                                                                                                 |
 | [`FullPipeline.cs`](./storyboard/FullPipeline)         | Recreates the "Angelic layer (Kurubukko Remix)" storyboard by [tochiii](https://osu.ppy.sh/users/3664366) for [beatmapset 2301567](https://osu.ppy.sh/beatmapsets/2301567) using SDK 2D effects, synthetic beatmap parsing and 3D bakes, then diagnoses, exports, parses and writes the `.osb`. |
 
 ## Runtime

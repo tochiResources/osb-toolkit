@@ -22,7 +22,11 @@ yarn tsx examples/typescript/runtime/beatmaps.ts
 ```ts
 import { join } from 'node:path';
 
-import { ControlPoint as ControlPointClient, createStoryboard, createClient } from '@tochii/osb-sdk-js';
+import {
+  ControlPoint as ControlPointClient,
+  createStoryboard,
+  createClient,
+} from '@tochii/osb-sdk-js';
 
 import { OSU, attempt, createTempRoot } from '../shared/helpers';
 
