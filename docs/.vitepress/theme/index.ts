@@ -1,5 +1,6 @@
 import type { Theme } from 'vitepress';
 import DefaultTheme from 'vitepress/theme';
+
 import BenchmarkChart from './components/BenchmarkChart.vue';
 import BenchmarkResults from './components/BenchmarkResults.vue';
 import OptimizationChart from './components/OptimizationChart.vue';

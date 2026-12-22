@@ -59,9 +59,7 @@ export abstract class Scene3dHelpers {
    * Independent spins about X, Y and Z.
    */
 
-  static tumble(
-    options: { turns?: number[]; duration?: number; count?: number } = {}
-  ): Channel {
+  static tumble(options: { turns?: number[]; duration?: number; count?: number } = {}): Channel {
     return callHelper('scene3d.tumble', options);
   }
 
@@ -102,10 +100,7 @@ export abstract class Scene3dHelpers {
    * updated scene value.
    */
 
-  static applyEasing(
-    scene: unknown,
-    options: { easing?: string; samples?: number } = {}
-  ): unknown {
+  static applyEasing(scene: unknown, options: { easing?: string; samples?: number } = {}): unknown {
     return callHelper('scene3d.applyEasing', { scene, ...options });
   }
 
@@ -124,10 +119,7 @@ export abstract class Scene3dHelpers {
    * Scales a whole 3D scene in time about `anchor`.
    */
 
-  static retime(
-    scene: unknown,
-    options: { factor?: number; anchor?: number } = {}
-  ): unknown {
+  static retime(scene: unknown, options: { factor?: number; anchor?: number } = {}): unknown {
     return callHelper('scene3d.retime', { scene, ...options });
   }
 
@@ -135,11 +127,7 @@ export abstract class Scene3dHelpers {
    * The Euler rotation that points an object's local `+Z` at `target`.
    */
 
-  static lookAt(
-    eye: number[],
-    target: number[],
-    options: { up?: number[] } = {}
-  ): number[] {
+  static lookAt(eye: number[], target: number[], options: { up?: number[] } = {}): number[] {
     return callHelper('scene3d.lookAt', { eye, target, ...options });
   }
 
@@ -183,10 +171,7 @@ export abstract class Scene3dHelpers {
    * `count` copies of `channel`, each lagging by `spacing` ms.
    */
 
-  static trail(
-    channel: Channel,
-    options: { count?: number; spacing?: number } = {}
-  ): Channel[] {
+  static trail(channel: Channel, options: { count?: number; spacing?: number } = {}): Channel[] {
     return callHelper('scene3d.trail', { channel, ...options });
   }
 

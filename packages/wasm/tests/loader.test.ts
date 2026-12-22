@@ -2,10 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('../src/runtime/require.js', () => ({
   nodeBuiltin: () => undefined,
-  nodeRequire: () =>
-    (id: string) => {
-      throw new Error(`loader failed for ${id}`);
-    },
+  nodeRequire: () => (id: string) => {
+    throw new Error(`loader failed for ${id}`);
+  },
 }));
 
 describe('WASM loader diagnostics', () => {

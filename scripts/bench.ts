@@ -244,7 +244,13 @@ function generated(id: string, sprites: number, commands: number): Scenario {
   };
 }
 
-function fileScenario(id: string, title: string, path: string, name: string, link?: string): Scenario {
+function fileScenario(
+  id: string,
+  title: string,
+  path: string,
+  name: string,
+  link?: string
+): Scenario {
   return {
     id,
     title,
@@ -267,7 +273,9 @@ interface Fixture {
 }
 
 const FIXTURES = join(root, 'fixtures', 'storyboards');
-const fixtures: Fixture[] = JSON.parse(readFileSync(join(FIXTURES, 'index.json'), 'utf8')).storyboards;
+const fixtures: Fixture[] = JSON.parse(
+  readFileSync(join(FIXTURES, 'index.json'), 'utf8')
+).storyboards;
 
 /** Optimization passes benchmarked for the showcase storyboard. */
 const OPTIMIZATION_PROFILES: Record<string, string> = {
@@ -383,11 +391,7 @@ for (const [index, scenario] of scenarios.entries()) {
       continue;
     }
     const result = JSON.parse(line.slice('BENCH '.length)) as Result;
-    if (
-      result.videoExportMs !== undefined &&
-      result.videoFrames &&
-      result.videoSeconds
-    ) {
+    if (result.videoExportMs !== undefined && result.videoFrames && result.videoSeconds) {
       result.videoMsPerFrame = +(result.videoExportMs / result.videoFrames).toFixed(2);
       result.videoMsPerSecond = +(result.videoExportMs / result.videoSeconds).toFixed(2);
     }
@@ -498,9 +502,7 @@ if (showcaseScenario && referenceOptimization.length) {
       const rust = optimizationBySdk.get('rust')?.find(item => item.id === profile.id);
       const times = sdkHeaders
         .map(bench => {
-          const value = optimizationBySdk
-            .get(bench.sdk)
-            ?.find(item => item.id === profile.id)?.ms;
+          const value = optimizationBySdk.get(bench.sdk)?.find(item => item.id === profile.id)?.ms;
           return ms(value, bench.sdk === 'rust' ? undefined : rust?.ms);
         })
         .join(' | ');

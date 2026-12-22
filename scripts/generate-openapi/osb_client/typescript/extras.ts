@@ -1,4 +1,12 @@
 import {
+  clientSegments,
+  modelSegments,
+  relativeSpecifier,
+  tagCategory,
+  tagSection,
+} from '../../layout';
+import { targets } from '../../shared';
+import {
   ancestorsOf,
   clear,
   clientName,
@@ -24,8 +32,6 @@ import {
   valueRequestBinding,
 } from '../shared';
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from '../shared';
-import { clientSegments, modelSegments, relativeSpecifier, tagCategory, tagSection } from '../../layout';
-import { targets } from '../../shared';
 export function tsSpriteExtras(): string {
   const point = '{ x: number; y: number }';
   const color = '{ r: number; g: number; b: number; a: number }';
@@ -253,4 +259,3 @@ function tsRenameCommandParams(text: string, name: string): string {
     )
     .join('\n');
 }
-

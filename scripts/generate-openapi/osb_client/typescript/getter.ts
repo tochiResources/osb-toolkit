@@ -1,4 +1,10 @@
-import { clientSegments, modelSegments, relativeSpecifier, tagCategory, tagSection } from '../../layout';
+import {
+  clientSegments,
+  modelSegments,
+  relativeSpecifier,
+  tagCategory,
+  tagSection,
+} from '../../layout';
 import {
   ancestorsOf,
   clear,
@@ -132,9 +138,7 @@ ${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(opt
   const noun = op.name.slice(3);
   const allowEmpty = op.name === 'getWorld' || op.name === 'getControlPoint';
   const signatures = [
-    ...(allowEmpty
-      ? [tsDoc(tag, op, option, []) + `    ${op.name}(): ${result};`]
-      : []),
+    ...(allowEmpty ? [tsDoc(tag, op, option, []) + `    ${op.name}(): ${result};`] : []),
     tsDoc(tag, op, option, [{ name: 'index', description: `The ${noun} index to look up.` }]) +
       `    ${op.name}(index: number): ${result};`,
     tsDoc(tag, op, option, [{ name: 'name', description: `The ${noun} name to look up.` }]) +
@@ -163,4 +167,3 @@ ${tsDoc(tag, op, option, [{ name: 'indexOrName', description: `The ${noun} index
         ${body}
     }`;
 }
-

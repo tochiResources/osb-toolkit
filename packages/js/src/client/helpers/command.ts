@@ -68,10 +68,7 @@ export abstract class CommandHelpers {
    * Merges adjacent commands that are continuous in time and value.
    */
 
-  static mergeCommands(
-    commands: StoryboardCommand[],
-    tolerance: number = 0
-  ): StoryboardCommand[] {
+  static mergeCommands(commands: StoryboardCommand[], tolerance: number = 0): StoryboardCommand[] {
     return callHelper('command.mergeCommands', { commands, tolerance });
   }
 
@@ -179,10 +176,7 @@ export abstract class CommandHelpers {
    * Sets an easing on every command (apply an easing to a whole group/scene).
    */
 
-  static setEasing(
-    commands: StoryboardCommand[],
-    easing: EasingValue
-  ): StoryboardCommand[] {
+  static setEasing(commands: StoryboardCommand[], easing: EasingValue): StoryboardCommand[] {
     return callHelper('command.setEasing', { commands, easing });
   }
 

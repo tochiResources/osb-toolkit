@@ -230,7 +230,9 @@ async function mixSoundtrack(
   const Offline = globalThis.OfflineAudioContext;
   const hasRate = Math.abs((settings.audioRate ?? 1) - 1) > 1e-9;
   if (typeof Offline !== 'function' && (hitsounds?.length || hasRate)) {
-    throw new Error('Mixing or rate-adjusting audio in the browser needs the Web Audio API (OfflineAudioContext).');
+    throw new Error(
+      'Mixing or rate-adjusting audio in the browser needs the Web Audio API (OfflineAudioContext).'
+    );
   }
   const sampleRate = 44_100;
   const context = new Offline(2, Math.max(1, Math.ceil(duration * sampleRate)), sampleRate);

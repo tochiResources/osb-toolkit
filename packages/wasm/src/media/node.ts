@@ -182,7 +182,10 @@ async function runTool(
   });
 }
 
-async function probeOutput(file: string, ffprobePath: string | null | undefined): Promise<MediaInfo> {
+async function probeOutput(
+  file: string,
+  ffprobePath: string | null | undefined
+): Promise<MediaInfo> {
   const configured = configuredTools();
   const ffprobe = resolveTool('ffprobe', ffprobePath, configured.ffprobe, () =>
     ffprobeSibling(configured.ffmpeg)
@@ -283,7 +286,8 @@ async function encodeFrames(
   if (result.code !== 0) {
     const message = Buffer.concat(stderr).toString('utf8').trim();
     throw new Error(
-      message || `ffmpeg exited with ${result.signal ? `signal ${result.signal}` : `code ${result.code}`}`
+      message ||
+        `ffmpeg exited with ${result.signal ? `signal ${result.signal}` : `code ${result.code}`}`
     );
   }
   if (writeFailure) throw new Error(`ffmpeg: ${writeFailure.message}`);

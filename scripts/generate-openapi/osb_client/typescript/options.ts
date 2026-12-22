@@ -106,5 +106,3 @@ export function isStoryboardOptions(value: unknown): value is StoryboardOptions 
   const text = `${customImports.length ? `${customImports.join('\n')}\n\n` : ''}${interfaces}\n\n${customInterfaces}\n${commandEasingHelpers}`;
   writeFileSync(join(dir, 'options.ts'), text, 'utf8');
 }
-
-

@@ -82,6 +82,10 @@ export function duration(milliseconds: number): string {
 /** Axis, grid and legend colours that follow the VitePress light/dark mode. */
 export function themeColors(isDark: boolean) {
   return isDark
-    ? { text: 'rgba(255, 255, 245, 0.86)', muted: 'rgba(235, 235, 245, 0.6)', grid: 'rgba(84, 84, 88, 0.48)' }
+    ? {
+        text: 'rgba(255, 255, 245, 0.86)',
+        muted: 'rgba(235, 235, 245, 0.6)',
+        grid: 'rgba(84, 84, 88, 0.48)',
+      }
     : { text: 'rgba(60, 60, 67)', muted: 'rgba(60, 60, 67, 0.78)', grid: 'rgba(60, 60, 67, 0.12)' };
 }

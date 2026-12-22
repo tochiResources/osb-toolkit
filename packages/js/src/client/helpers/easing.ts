@@ -105,13 +105,7 @@ export abstract class EasingHelpers {
    * Samples a cubic-bezier easing at `count` points in `[0, 1]`.
    */
 
-  static sampleBezier(
-    x1: number,
-    y1: number,
-    x2: number,
-    y2: number,
-    count: number = 8
-  ): number[] {
+  static sampleBezier(x1: number, y1: number, x2: number, y2: number, count: number = 8): number[] {
     return callHelper('easing.sampleBezier', { x1, y1, x2, y2, count });
   }
 

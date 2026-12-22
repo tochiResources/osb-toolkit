@@ -51,9 +51,9 @@ describe('@tochii/osb-sdk-wasm project folders', () => {
       expect(
         (Stateless.IO.readString({ path: `${target}/assets/sub/a.png` }) as { value: string }).value
       ).toBe('a');
-      expect((Stateless.IO.readString({ path: `${target}/osbp.db` }) as { value: string }).value).toBe(
-        'db'
-      );
+      expect(
+        (Stateless.IO.readString({ path: `${target}/osbp.db` }) as { value: string }).value
+      ).toBe('db');
       expect(Stateless.IO.exists({ path: `${target}/project.aep` })).toMatchObject({ value: true });
       expect(existsSync(join(tmpdir(), 'osbtk-wasm-unpacked'))).toBe(false);
     } finally {

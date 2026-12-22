@@ -106,10 +106,7 @@ export function createStoryboard<T>(
   height: number,
   callback: StoryboardCallback<T>
 ): T;
-export function createStoryboard<T>(
-  options: StoryboardOptions,
-  callback: StoryboardCallback<T>
-): T;
+export function createStoryboard<T>(options: StoryboardOptions, callback: StoryboardCallback<T>): T;
 export function createStoryboard<T>(
   first: StoryboardArgument<T>,
   second?: StoryboardCallback<T> | number,

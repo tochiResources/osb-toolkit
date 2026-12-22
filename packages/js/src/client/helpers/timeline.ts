@@ -50,11 +50,7 @@ export abstract class TimelineHelpers {
    * Tiles the timeline `count` times.
    */
 
-  static repeat(
-    tl: TimelineTree,
-    count: number = 2,
-    pingPong: boolean = false
-  ): TimelineTree {
+  static repeat(tl: TimelineTree, count: number = 2, pingPong: boolean = false): TimelineTree {
     return callHelper('timeline.repeatTimeline', { timeline: tl, count, pingPong });
   }
 

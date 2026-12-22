@@ -176,10 +176,7 @@ export abstract class ColorHelpers {
    */
 
   static offsetChannel(channel: Channel, delta: number[], space?: ColorSpace): Channel;
-  static offsetChannel(
-    channel: Channel,
-    options: { space?: ColorSpace; delta: number[] }
-  ): Channel;
+  static offsetChannel(channel: Channel, options: { space?: ColorSpace; delta: number[] }): Channel;
   static offsetChannel(
     channel: Channel,
     optionsOrDelta: { space?: ColorSpace; delta: number[] } | number[],
@@ -196,10 +193,7 @@ export abstract class ColorHelpers {
    */
 
   static scaleChannel(channel: Channel, factor: number[], space?: ColorSpace): Channel;
-  static scaleChannel(
-    channel: Channel,
-    options: { space?: ColorSpace; factor: number[] }
-  ): Channel;
+  static scaleChannel(channel: Channel, options: { space?: ColorSpace; factor: number[] }): Channel;
   static scaleChannel(
     channel: Channel,
     optionsOrFactor: { space?: ColorSpace; factor: number[] } | number[],

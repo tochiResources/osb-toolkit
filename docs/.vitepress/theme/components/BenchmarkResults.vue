@@ -14,6 +14,7 @@ import {
 import { useData, withBase } from 'vitepress';
 import { computed } from 'vue';
 import { Bar } from 'vue-chartjs';
+
 import { OPERATIONS, benchmarks, duration, themeColors } from '../benchmarks';
 
 ChartJS.register(BarElement, CategoryScale, LogarithmicScale, Legend, Tooltip);
@@ -24,7 +25,9 @@ const { isDark } = useData();
 const title = computed(() => benchmarks.sdks.find(sdk => sdk.id === props.sdk)?.title ?? props.sdk);
 const scenarios = computed(() => benchmarks.scenarios.filter(item => props.sdk in item.results));
 const operations = computed(() =>
-  OPERATIONS.filter(op => scenarios.value.some(item => item.results[props.sdk]?.[op.key] !== undefined))
+  OPERATIONS.filter(op =>
+    scenarios.value.some(item => item.results[props.sdk]?.[op.key] !== undefined)
+  )
 );
 const transport = computed(() => benchmarks.transport[props.sdk]);
 
@@ -55,7 +58,9 @@ const chartOptions = computed<ChartOptions<'bar'>>(() => {
     color: colors.text,
     plugins: {
       legend: { labels: { color: colors.text } },
-      tooltip: { callbacks: { label: item => `${item.dataset.label}: ${duration(item.parsed.x)}` } },
+      tooltip: {
+        callbacks: { label: item => `${item.dataset.label}: ${duration(item.parsed.x)}` },
+      },
     },
     scales: {
       // Scenarios span milliseconds to minutes, so the time axis is logarithmic.
@@ -77,9 +82,10 @@ const height = computed(
 <template>
   <div v-if="scenarios.length" class="benchmark-results">
     <p>
-      {{ title }} on {{ benchmarks.machine }}<template v-if="transport !== undefined">;
-      one <code>Engine.version</code> call costs {{ transport.toFixed(2) }} µs</template>. The ratio is
-      against the Rust SDK; all SDKs are compared on the
+      {{ title }} on {{ benchmarks.machine
+      }}<template v-if="transport !== undefined"
+        >; one <code>Engine.version</code> call costs {{ transport.toFixed(2) }} µs</template
+      >. The ratio is against the Rust SDK; all SDKs are compared on the
       <a :href="withBase('/benchmarks')">benchmarks page</a>.
     </p>
     <table>
@@ -95,7 +101,9 @@ const height = computed(
       <tbody>
         <tr v-for="(item, index) in scenarios" :key="item.id">
           <td>
-            <a v-if="item.link" :href="item.link" target="_blank" rel="noreferrer">{{ item.name }}</a>
+            <a v-if="item.link" :href="item.link" target="_blank" rel="noreferrer">{{
+              item.name
+            }}</a>
             <template v-else>{{ item.name }}</template>
           </td>
           <td>{{ item.commands.toLocaleString('en-US') }}</td>
@@ -109,9 +117,7 @@ const height = computed(
       </ClientOnly>
     </div>
   </div>
-  <p v-else>
-    No results yet: run <code>yarn bench --write</code> to measure this SDK.
-  </p>
+  <p v-else>No results yet: run <code>yarn bench --write</code> to measure this SDK.</p>
 </template>
 
 <style scoped>

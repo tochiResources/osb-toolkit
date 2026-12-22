@@ -16,6 +16,7 @@ import {
 import { useData } from 'vitepress';
 import { computed } from 'vue';
 import { Bar } from 'vue-chartjs';
+
 import { benchmarks, duration, themeColors } from '../benchmarks';
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Legend, Tooltip);
@@ -26,9 +27,7 @@ const { isDark } = useData();
 const optimization = computed(() => benchmarks.optimization);
 const profiles = computed(() => optimization.value?.profiles ?? []);
 const sdks = computed(() =>
-  benchmarks.sdks.filter(sdk =>
-    profiles.value.some(profile => profile.times[sdk.id] !== undefined)
-  )
+  benchmarks.sdks.filter(sdk => profiles.value.some(profile => profile.times[sdk.id] !== undefined))
 );
 const isTime = computed(() => props.mode === 'time');
 
@@ -40,9 +39,15 @@ const chartData = computed<ChartData<'bar'>>(() => {
       datasets: sdks.value.map((sdk, index) => ({
         label: sdk.title,
         data: profiles.value.map(profile => profile.times[sdk.id] ?? 0),
-        backgroundColor: ['#8b5cf6', '#3b82f6', '#f59e0b', '#10b981', '#ec4899', '#0ea5e9', '#f97316'][
-          index % 7
-        ],
+        backgroundColor: [
+          '#8b5cf6',
+          '#3b82f6',
+          '#f59e0b',
+          '#10b981',
+          '#ec4899',
+          '#0ea5e9',
+          '#f97316',
+        ][index % 7],
       })),
     };
   }

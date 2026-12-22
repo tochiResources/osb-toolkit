@@ -5,7 +5,10 @@
 // the browser, the system ffmpeg on Node.
 import { currentIOContext, createStoryboardVideo } from '../runtime/wasm.js';
 import type { IOFileHost } from '../types/index.js';
-import { exportStoryboardVideo as exportWithFfmpeg, mediaInfo as probeWithFfprobe } from './node.js';
+import {
+  exportStoryboardVideo as exportWithFfmpeg,
+  mediaInfo as probeWithFfprobe,
+} from './node.js';
 import type {
   MediaInfo,
   MediaInfoRequest,
@@ -41,12 +44,8 @@ async function exportInBrowser(request: StoryboardVideoExportRequest): Promise<M
     const settings = JSON.parse(frames.webSettings()) as WebVideoSettings;
     const host = mediaHost();
     const audio = settings.audioPath ? host.read(settings.audioPath) : undefined;
-    const thumbnail = settings.thumbnailPath
-      ? host.read(settings.thumbnailPath)
-      : undefined;
-    const hitsounds = settings.hitsoundPath
-      ? host.read(settings.hitsoundPath)
-      : undefined;
+    const thumbnail = settings.thumbnailPath ? host.read(settings.thumbnailPath) : undefined;
+    const hitsounds = settings.hitsoundPath ? host.read(settings.hitsoundPath) : undefined;
     const { bytes, info } = await encodeVideo(frames, settings, audio, thumbnail, hitsounds);
     host.write(settings.output, bytes);
     return info;

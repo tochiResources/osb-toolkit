@@ -1,7 +1,13 @@
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { clientSegments, modelSegments, relativeSpecifier, tagCategory, tagSection } from '../../layout';
+import {
+  clientSegments,
+  modelSegments,
+  relativeSpecifier,
+  tagCategory,
+  tagSection,
+} from '../../layout';
 import { targets } from '../../shared';
 import {
   ancestorsOf,
@@ -445,7 +451,6 @@ function emitTypeScript(contract: Contract): void {
     'utf8'
   );
 }
-
 
 export function emitTypeScriptClient(): void {
   emitTypeScript(readContract());

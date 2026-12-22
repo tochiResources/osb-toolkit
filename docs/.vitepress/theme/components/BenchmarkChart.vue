@@ -16,6 +16,7 @@ import {
 import { useData } from 'vitepress';
 import { computed } from 'vue';
 import { Bar } from 'vue-chartjs';
+
 import { OPERATIONS, benchmarks, duration, themeColors } from '../benchmarks';
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Legend, Tooltip);
@@ -47,13 +48,13 @@ const chartData = computed<ChartData<'bar'>>(() => {
   const results = scenario.value?.results ?? {};
   return {
     labels,
-    datasets: OPERATIONS.filter(op => sdks.value.some(sdk => results[sdk.id]?.[op.key] !== undefined)).map(
-      op => ({
-        label: op.label,
-        data: sdks.value.map(sdk => results[sdk.id]?.[op.key] ?? 0),
-        backgroundColor: op.color,
-      })
-    ),
+    datasets: OPERATIONS.filter(op =>
+      sdks.value.some(sdk => results[sdk.id]?.[op.key] !== undefined)
+    ).map(op => ({
+      label: op.label,
+      data: sdks.value.map(sdk => results[sdk.id]?.[op.key] ?? 0),
+      backgroundColor: op.color,
+    })),
   };
 });
 

@@ -1,4 +1,12 @@
 import {
+  clientSegments,
+  modelSegments,
+  relativeSpecifier,
+  tagCategory,
+  tagSection,
+} from '../../layout';
+import { targets } from '../../shared';
+import {
   ancestorsOf,
   clear,
   clientName,
@@ -24,8 +32,6 @@ import {
   valueRequestBinding,
 } from '../shared';
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from '../shared';
-import { clientSegments, modelSegments, relativeSpecifier, tagCategory, tagSection } from '../../layout';
-import { targets } from '../../shared';
 import {
   identityType,
   isLayerCreateOption,
@@ -424,4 +430,3 @@ export function tsMethod(
 }
 
 /** The typed command helpers on the osbClient `Sprite` client (the three shapes). */
-

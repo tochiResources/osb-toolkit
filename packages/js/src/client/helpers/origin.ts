@@ -15,12 +15,7 @@ export abstract class OriginHelpers {
    * The effective pivot: the enum origin vector plus an explicit anchor offset.
    */
 
-  static resolveAnchor(
-    origin: OsbOrigin,
-    anchor: Vector2,
-    width: number,
-    height: number
-  ): Vector2 {
+  static resolveAnchor(origin: OsbOrigin, anchor: Vector2, width: number, height: number): Vector2 {
     return callHelper('origin.resolveAnchor', { origin, anchor, width, height });
   }
 

@@ -309,7 +309,8 @@ function rustValueDirectMethod(
 }
 
 function rustStoryboardVideoRequest(): string {
-  return 'models::StoryboardVideoRequest {\n' +
+  return (
+    'models::StoryboardVideoRequest {\n' +
     '            audio_bitrate: options.audio_bitrate.map(Some),\n' +
     '            audio_codec: options.audio_codec.map(Some),\n' +
     '            audio_path: options.audio_path.map(Some),\n' +
@@ -348,7 +349,8 @@ function rustStoryboardVideoRequest(): string {
     '            thumbnail_time: options.thumbnail_time.map(Some),\n' +
     '            video_bitrate: options.video_bitrate.map(Some),\n' +
     '            width: options.width,\n' +
-    '        }';
+    '        }'
+  );
 }
 
 function rustBody(tag: string, op: Operation): string {
@@ -1021,11 +1023,7 @@ function rustSceneOperations(contract: Contract, tag: string): { op: Operation; 
   return result;
 }
 
-function rustRuntimeMethod(
-  tag: string,
-  op: Operation,
-  option: OptionModel | undefined
-): string {
+function rustRuntimeMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const specialLookup = tag === 'Generator' && isGeneratorObjectGetter(tag, op);
   const specialHandle = (tag === 'Layer' || tag === 'Group') && op.body === 'HandleRequest';
