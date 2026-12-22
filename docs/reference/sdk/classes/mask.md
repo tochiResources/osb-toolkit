@@ -19,8 +19,8 @@ Mask every sprite of a storyboard layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Mask.layer(storyboard, layer, mask);
-const result = await Mask.layer(storyboard, layer, mask, options);
+const result = Mask.layer(storyboard, layer, mask);
+const result = Mask.layer(storyboard, layer, mask, options);
 ```
 
 ```ts [WebAssembly]
@@ -75,8 +75,8 @@ Mask a sprite with a rect, ellipse, polygon or alpha-ramp region by resampling i
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Mask.sprite(sprite, mask);
-const result = await Mask.sprite(sprite, mask, options);
+const result = Mask.sprite(sprite, mask);
+const result = Mask.sprite(sprite, mask, options);
 ```
 
 ```ts [WebAssembly]

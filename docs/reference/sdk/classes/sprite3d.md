@@ -37,8 +37,8 @@ Apply an additive-blend command to the 3d sprite.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.additive(time);
-const result = await sprite3d.additive(startTime, endTime);
+const result = sprite3d.additive(time);
+const result = sprite3d.additive(startTime, endTime);
 ```
 
 ```ts [WebAssembly]
@@ -94,7 +94,7 @@ Return whether the 3d sprite is additive at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.additiveAt(time);
+const result = sprite3d.additiveAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -143,7 +143,7 @@ Sample the 3d sprite's local anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.anchorAt(time);
+const result = sprite3d.anchorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -192,7 +192,7 @@ Sample the 3d sprite's color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.colorAt(time);
+const result = sprite3d.colorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -241,7 +241,7 @@ Set the 3d sprite's static configuration (name, layer, export flags, texture) an
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.configure();
+const result = sprite3d.configure();
 ```
 
 ```ts [WebAssembly]
@@ -283,7 +283,7 @@ Return the 3d sprite's depth-of-field fallback information at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.dofAt(time);
+const result = sprite3d.dofAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -332,7 +332,7 @@ Return the 3d sprite's identity, transform, texture and fallback information.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.info();
+const result = sprite3d.info();
 ```
 
 ```ts [WebAssembly]
@@ -380,7 +380,7 @@ Return the 3d sprite's level-of-detail fallback information at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.lodAt(time);
+const result = sprite3d.lodAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -429,7 +429,7 @@ Sample the 3d sprite's opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.opacityAt(time);
+const result = sprite3d.opacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -478,7 +478,7 @@ Sample the 3d sprite's local position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.positionAt(time);
+const result = sprite3d.positionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -527,7 +527,7 @@ Sample the 3d sprite's local rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.rotationAt(time);
+const result = sprite3d.rotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -576,7 +576,7 @@ Sample the 3d sprite's local scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.scaleAt(time);
+const result = sprite3d.scaleAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -625,7 +625,7 @@ Sample the 3d sprite's full state including texture, additive, animation DOF and
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.stateAt(time);
+const result = sprite3d.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -674,7 +674,7 @@ Return the 3d sprite's active texture path at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.texturePathAt(time);
+const result = sprite3d.texturePathAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -723,7 +723,7 @@ Sample the 3d sprite's world color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.worldColorAt(time);
+const result = sprite3d.worldColorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -772,7 +772,7 @@ Sample the 3d sprite's world opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.worldOpacityAt(time);
+const result = sprite3d.worldOpacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -821,7 +821,7 @@ Sample the 3d sprite's world position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.worldPositionAt(time);
+const result = sprite3d.worldPositionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -870,7 +870,7 @@ Sample the 3d sprite's world rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.worldRotationAt(time);
+const result = sprite3d.worldRotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -919,7 +919,7 @@ Sample the 3d sprite's world scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.worldScaleAt(time);
+const result = sprite3d.worldScaleAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -968,8 +968,8 @@ Write the 3d sprite as .osb text.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite3d.writeOsb();
-const result = await sprite3d.writeOsb(exportSettings);
+const result = sprite3d.writeOsb();
+const result = sprite3d.writeOsb(exportSettings);
 ```
 
 ```ts [WebAssembly]

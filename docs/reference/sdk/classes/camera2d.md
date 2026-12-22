@@ -30,7 +30,7 @@ Sample the 2d camera's anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.anchorAt(time);
+const result = camera2d.anchorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -79,7 +79,7 @@ Sample the 2d camera's color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.colorAt(time);
+const result = camera2d.colorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -128,7 +128,7 @@ Set the 2d camera's static configuration (name, layer, export flags) and return 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.configure();
+const result = camera2d.configure();
 ```
 
 ```ts [WebAssembly]
@@ -170,7 +170,7 @@ Sample depth-of-field opacity and blur for a 2d camera distance.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.dofAt(distance);
+const result = camera2d.dofAt(distance);
 ```
 
 ```ts [WebAssembly]
@@ -219,7 +219,7 @@ Return the 2d camera's identity, transform and projection information.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.info();
+const result = camera2d.info();
 ```
 
 ```ts [WebAssembly]
@@ -267,7 +267,7 @@ Select the 2d camera LOD level for a distance.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.lodAt(distance);
+const result = camera2d.lodAt(distance);
 ```
 
 ```ts [WebAssembly]
@@ -316,7 +316,7 @@ Sample the 2d camera's opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.opacityAt(time);
+const result = camera2d.opacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -365,7 +365,7 @@ Sample the 2d camera's position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.positionAt(time);
+const result = camera2d.positionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -414,7 +414,7 @@ Sample the 2d camera's rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.rotationAt(time);
+const result = camera2d.rotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -463,7 +463,7 @@ Sample a 2D camera's position, zoom and rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.stateAt(time);
+const result = camera2d.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -512,7 +512,7 @@ Sample the 2d camera's world position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.worldPositionAt(time);
+const result = camera2d.worldPositionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -561,7 +561,7 @@ Sample the 2d camera's world rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.worldRotationAt(time);
+const result = camera2d.worldRotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -610,7 +610,7 @@ Sample the 2d camera's zoom at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera2d.zoomAt(time);
+const result = camera2d.zoomAt(time);
 ```
 
 ```ts [WebAssembly]

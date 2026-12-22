@@ -18,8 +18,8 @@ Classify an After Effects project's layers (native, bake, synthesize, skip) and 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Render.planBakes(project);
-const result = await Render.planBakes(project, options);
+const result = Render.planBakes(project);
+const result = Render.planBakes(project, options);
 ```
 
 ```ts [WebAssembly]

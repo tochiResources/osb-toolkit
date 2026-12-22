@@ -32,10 +32,10 @@ Create a 3D animation on the layer; the layer is assigned from this layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.createAnimation(texturePath);
-const result = await layer3d.createAnimation(texturePath, origin);
-const result = await layer3d.createAnimation(texturePath, origin, name);
-const result = await layer3d.createAnimation(texturePath, origin, name, options);
+const result = layer3d.createAnimation(texturePath);
+const result = layer3d.createAnimation(texturePath, origin);
+const result = layer3d.createAnimation(texturePath, origin, name);
+const result = layer3d.createAnimation(texturePath, origin, name, options);
 ```
 
 ```ts [WebAssembly]
@@ -89,19 +89,13 @@ Create an autopilot/replay cursor on the layer as one 3D node holding a sprite c
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.createGameplayCursor3d();
-const result = await layer3d.createGameplayCursor3d(beatmap);
-const result = await layer3d.createGameplayCursor3d(beatmap, replayPath);
-const result = await layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode);
-const result = await layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode, gameplay);
-const result = await layer3d.createGameplayCursor3d(
-  beatmap,
-  replayPath,
-  replayMode,
-  gameplay,
-  mods
-);
-const result = await layer3d.createGameplayCursor3d(
+const result = layer3d.createGameplayCursor3d();
+const result = layer3d.createGameplayCursor3d(beatmap);
+const result = layer3d.createGameplayCursor3d(beatmap, replayPath);
+const result = layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode);
+const result = layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode, gameplay);
+const result = layer3d.createGameplayCursor3d(beatmap, replayPath, replayMode, gameplay, mods);
+const result = layer3d.createGameplayCursor3d(
   beatmap,
   replayPath,
   replayMode,
@@ -109,7 +103,7 @@ const result = await layer3d.createGameplayCursor3d(
   mods,
   skinPath
 );
-const result = await layer3d.createGameplayCursor3d(
+const result = layer3d.createGameplayCursor3d(
   beatmap,
   replayPath,
   replayMode,
@@ -118,7 +112,7 @@ const result = await layer3d.createGameplayCursor3d(
   skinPath,
   directory
 );
-const result = await layer3d.createGameplayCursor3d(
+const result = layer3d.createGameplayCursor3d(
   beatmap,
   replayPath,
   replayMode,
@@ -201,19 +195,13 @@ Create the beatmap's hit objects (circles, sliders and spinners) on the layer as
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.createGameplayHitobjects3d();
-const result = await layer3d.createGameplayHitobjects3d(beatmap);
-const result = await layer3d.createGameplayHitobjects3d(beatmap, gameplay);
-const result = await layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods);
-const result = await layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods, skinPath);
-const result = await layer3d.createGameplayHitobjects3d(
-  beatmap,
-  gameplay,
-  mods,
-  skinPath,
-  directory
-);
-const result = await layer3d.createGameplayHitobjects3d(
+const result = layer3d.createGameplayHitobjects3d();
+const result = layer3d.createGameplayHitobjects3d(beatmap);
+const result = layer3d.createGameplayHitobjects3d(beatmap, gameplay);
+const result = layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods);
+const result = layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods, skinPath);
+const result = layer3d.createGameplayHitobjects3d(beatmap, gameplay, mods, skinPath, directory);
+const result = layer3d.createGameplayHitobjects3d(
   beatmap,
   gameplay,
   mods,
@@ -286,20 +274,13 @@ Create the beatmap's spinners on the layer as one 3D node holding a sprite child
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.createGameplaySpinners3d();
-const result = await layer3d.createGameplaySpinners3d(beatmap);
-const result = await layer3d.createGameplaySpinners3d(beatmap, gameplay);
-const result = await layer3d.createGameplaySpinners3d(beatmap, gameplay, mods);
-const result = await layer3d.createGameplaySpinners3d(beatmap, gameplay, mods, skinPath);
-const result = await layer3d.createGameplaySpinners3d(beatmap, gameplay, mods, skinPath, directory);
-const result = await layer3d.createGameplaySpinners3d(
-  beatmap,
-  gameplay,
-  mods,
-  skinPath,
-  directory,
-  name
-);
+const result = layer3d.createGameplaySpinners3d();
+const result = layer3d.createGameplaySpinners3d(beatmap);
+const result = layer3d.createGameplaySpinners3d(beatmap, gameplay);
+const result = layer3d.createGameplaySpinners3d(beatmap, gameplay, mods);
+const result = layer3d.createGameplaySpinners3d(beatmap, gameplay, mods, skinPath);
+const result = layer3d.createGameplaySpinners3d(beatmap, gameplay, mods, skinPath, directory);
+const result = layer3d.createGameplaySpinners3d(beatmap, gameplay, mods, skinPath, directory, name);
 ```
 
 ```ts [WebAssembly]
@@ -365,10 +346,10 @@ Create a 3D line on the layer; the layer is assigned from this layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.createLine(texturePath);
-const result = await layer3d.createLine(texturePath, bitmapSize);
-const result = await layer3d.createLine(texturePath, bitmapSize, origin);
-const result = await layer3d.createLine(texturePath, bitmapSize, origin, name);
+const result = layer3d.createLine(texturePath);
+const result = layer3d.createLine(texturePath, bitmapSize);
+const result = layer3d.createLine(texturePath, bitmapSize, origin);
+const result = layer3d.createLine(texturePath, bitmapSize, origin, name);
 ```
 
 ```ts [WebAssembly]
@@ -422,11 +403,11 @@ Create an extended 3D line with edge and cap sprites on the layer; the layer is 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.createLineEx(texturePath);
-const result = await layer3d.createLineEx(texturePath, edgeSprite);
-const result = await layer3d.createLineEx(texturePath, edgeSprite, capSprite);
-const result = await layer3d.createLineEx(texturePath, edgeSprite, capSprite, origin);
-const result = await layer3d.createLineEx(texturePath, edgeSprite, capSprite, origin, options);
+const result = layer3d.createLineEx(texturePath);
+const result = layer3d.createLineEx(texturePath, edgeSprite);
+const result = layer3d.createLineEx(texturePath, edgeSprite, capSprite);
+const result = layer3d.createLineEx(texturePath, edgeSprite, capSprite, origin);
+const result = layer3d.createLineEx(texturePath, edgeSprite, capSprite, origin, options);
 ```
 
 ```ts [WebAssembly]
@@ -484,8 +465,8 @@ Create a 3D mesh on the layer; the layer is assigned from this layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.createMesh();
-const result = await layer3d.createMesh(name);
+const result = layer3d.createMesh();
+const result = layer3d.createMesh(name);
 ```
 
 ```ts [WebAssembly]
@@ -531,10 +512,10 @@ Create a 3D sprite on the layer; the layer is assigned from this layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.createSprite(texturePath);
-const result = await layer3d.createSprite(texturePath, origin);
-const result = await layer3d.createSprite(texturePath, origin, name);
-const result = await layer3d.createSprite(texturePath, origin, name, options);
+const result = layer3d.createSprite(texturePath);
+const result = layer3d.createSprite(texturePath, origin);
+const result = layer3d.createSprite(texturePath, origin, name);
+const result = layer3d.createSprite(texturePath, origin, name, options);
 ```
 
 ```ts [WebAssembly]
@@ -588,11 +569,11 @@ Create a text on the layer: a 3D node at `position` holding one sprite child per
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.createText(text);
-const result = await layer3d.createText(text, position);
-const result = await layer3d.createText(text, position, unit);
-const result = await layer3d.createText(text, position, unit, style);
-const result = await layer3d.createText(text, position, unit, style, options);
+const result = layer3d.createText(text);
+const result = layer3d.createText(text, position);
+const result = layer3d.createText(text, position, unit);
+const result = layer3d.createText(text, position, unit, style);
+const result = layer3d.createText(text, position, unit, style, options);
 ```
 
 ```ts [WebAssembly]
@@ -663,10 +644,10 @@ Create a 3D triangle on the layer; the layer is assigned from this layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.createTriangle(texturePath);
-const result = await layer3d.createTriangle(texturePath, bitmapSize);
-const result = await layer3d.createTriangle(texturePath, bitmapSize, origin);
-const result = await layer3d.createTriangle(texturePath, bitmapSize, origin, name);
+const result = layer3d.createTriangle(texturePath);
+const result = layer3d.createTriangle(texturePath, bitmapSize);
+const result = layer3d.createTriangle(texturePath, bitmapSize, origin);
+const result = layer3d.createTriangle(texturePath, bitmapSize, origin, name);
 ```
 
 ```ts [WebAssembly]
@@ -720,9 +701,9 @@ Look up a 3D animation created on the layer by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.getAnimation();
-const result = await layer3d.getAnimation(index);
-const result = await layer3d.getAnimation(index, options);
+const result = layer3d.getAnimation();
+const result = layer3d.getAnimation(index);
+const result = layer3d.getAnimation(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -780,9 +761,9 @@ Look up a 3D line created on the layer by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.getLine();
-const result = await layer3d.getLine(index);
-const result = await layer3d.getLine(index, options);
+const result = layer3d.getLine();
+const result = layer3d.getLine(index);
+const result = layer3d.getLine(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -840,9 +821,9 @@ Look up a 3D mesh created on the layer by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.getMesh();
-const result = await layer3d.getMesh(index);
-const result = await layer3d.getMesh(index, options);
+const result = layer3d.getMesh();
+const result = layer3d.getMesh(index);
+const result = layer3d.getMesh(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -900,9 +881,9 @@ Look up a 3D sprite created on the layer by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.getSprite();
-const result = await layer3d.getSprite(index);
-const result = await layer3d.getSprite(index, options);
+const result = layer3d.getSprite();
+const result = layer3d.getSprite(index);
+const result = layer3d.getSprite(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -960,9 +941,9 @@ Look up a 3D triangle created on the layer by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer3d.getTriangle();
-const result = await layer3d.getTriangle(index);
-const result = await layer3d.getTriangle(index, options);
+const result = layer3d.getTriangle();
+const result = layer3d.getTriangle(index);
+const result = layer3d.getTriangle(index, options);
 ```
 
 ```ts [WebAssembly]

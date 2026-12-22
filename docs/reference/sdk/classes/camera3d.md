@@ -32,7 +32,7 @@ Sample the 3d camera's anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.anchorAt(time);
+const result = camera3d.anchorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -81,7 +81,7 @@ Sample the 3d camera's color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.colorAt(time);
+const result = camera3d.colorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -130,7 +130,7 @@ Set the 3d camera's static configuration (name, layer, export flags) and return 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.configure();
+const result = camera3d.configure();
 ```
 
 ```ts [WebAssembly]
@@ -172,7 +172,7 @@ Sample depth-of-field opacity and blur for a 3d camera distance.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.dofAt(distance);
+const result = camera3d.dofAt(distance);
 ```
 
 ```ts [WebAssembly]
@@ -221,7 +221,7 @@ Return the 3d camera's identity, transform and projection information.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.info();
+const result = camera3d.info();
 ```
 
 ```ts [WebAssembly]
@@ -269,7 +269,7 @@ Linearize a normalized device depth value through the camera's clip planes.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.linearizeZ(camera, z);
+const result = camera3d.linearizeZ(camera, z);
 ```
 
 ```ts [WebAssembly]
@@ -318,7 +318,7 @@ Select the 3d camera LOD level for a distance.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.lodAt(distance);
+const result = camera3d.lodAt(distance);
 ```
 
 ```ts [WebAssembly]
@@ -367,7 +367,7 @@ Sample the 3d camera's opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.opacityAt(time);
+const result = camera3d.opacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -416,7 +416,7 @@ Sample the 3d camera's position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.positionAt(time);
+const result = camera3d.positionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -465,7 +465,7 @@ Sample the 3d camera's rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.rotationAt(time);
+const result = camera3d.rotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -514,7 +514,7 @@ Sample a 3D camera's projection and view state at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.stateAt(time);
+const result = camera3d.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -563,7 +563,7 @@ Project a 3D point through the camera into screen-space x, y, depth and w.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.toScreenSpace(camera, transform, point);
+const result = camera3d.toScreenSpace(camera, transform, point);
 ```
 
 ```ts [WebAssembly]
@@ -613,7 +613,7 @@ Sample the 3d camera's world position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.worldPositionAt(time);
+const result = camera3d.worldPositionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -662,7 +662,7 @@ Sample the 3d camera's world rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.worldRotationAt(time);
+const result = camera3d.worldRotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -711,7 +711,7 @@ Sample the 3d camera's depth at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await camera3d.zDepthAt(time);
+const result = camera3d.zDepthAt(time);
 ```
 
 ```ts [WebAssembly]

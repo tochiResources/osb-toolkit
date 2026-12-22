@@ -22,7 +22,7 @@ Diagnose a beatmap model for timing, structure and metadata issues.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Diagnostics.diagnoseBeatmap(beatmap);
+const result = Diagnostics.diagnoseBeatmap(beatmap);
 ```
 
 ```ts [WebAssembly]
@@ -70,7 +70,7 @@ Diagnose .osb storyboard text for parse and authoring issues.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Diagnostics.diagnoseOsb(text);
+const result = Diagnostics.diagnoseOsb(text);
 ```
 
 ```ts [WebAssembly]
@@ -118,7 +118,7 @@ Diagnose .osu beatmap text for timing and structure issues.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Diagnostics.diagnoseOsu(text);
+const result = Diagnostics.diagnoseOsu(text);
 ```
 
 ```ts [WebAssembly]
@@ -166,7 +166,7 @@ Diagnose a storyboard model for command, timing and overlap issues.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Diagnostics.diagnoseStoryboard(storyboard);
+const result = Diagnostics.diagnoseStoryboard(storyboard);
 ```
 
 ```ts [WebAssembly]
@@ -214,8 +214,8 @@ Sample a storyboard model's frames for load: active sprites and commands, comman
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Diagnostics.frameStats(storyboard);
-const result = await Diagnostics.frameStats(storyboard, options);
+const result = Diagnostics.frameStats(storyboard);
+const result = Diagnostics.frameStats(storyboard, options);
 ```
 
 ```ts [WebAssembly]

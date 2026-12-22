@@ -20,10 +20,10 @@ Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source cla
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Scriptgen.aebrew();
-const result = await Scriptgen.aebrew(storyboard);
-const result = await Scriptgen.aebrew(storyboard, options);
-const result = await Scriptgen.aebrew(storyboard, options, moreOptions);
+const result = Scriptgen.aebrew();
+const result = Scriptgen.aebrew(storyboard);
+const result = Scriptgen.aebrew(storyboard, options);
+const result = Scriptgen.aebrew(storyboard, options, moreOptions);
 ```
 
 ```ts [WebAssembly]
@@ -87,9 +87,9 @@ Emit typed accessors (composition and layer constants) for an After Effects proj
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Scriptgen.sdk(project);
-const result = await Scriptgen.sdk(project, language);
-const result = await Scriptgen.sdk(project, language, module);
+const result = Scriptgen.sdk(project);
+const result = Scriptgen.sdk(project, language);
+const result = Scriptgen.sdk(project, language, module);
 ```
 
 ```ts [WebAssembly]
@@ -147,10 +147,10 @@ Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Scriptgen.storybrew();
-const result = await Scriptgen.storybrew(storyboard);
-const result = await Scriptgen.storybrew(storyboard, options);
-const result = await Scriptgen.storybrew(storyboard, options, moreOptions);
+const result = Scriptgen.storybrew();
+const result = Scriptgen.storybrew(storyboard);
+const result = Scriptgen.storybrew(storyboard, options);
+const result = Scriptgen.storybrew(storyboard, options, moreOptions);
 ```
 
 ```ts [WebAssembly]

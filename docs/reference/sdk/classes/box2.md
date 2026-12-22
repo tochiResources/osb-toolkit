@@ -21,7 +21,7 @@ Return the center point of a 2D bounding box.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Box2.center(value);
+const result = Box2.center(value);
 ```
 
 ```ts [WebAssembly]
@@ -69,7 +69,7 @@ Return whether a point lies inside or on a 2D bounding box.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Box2.contains(point, value);
+const result = Box2.contains(point, value);
 ```
 
 ```ts [WebAssembly]
@@ -118,7 +118,7 @@ Build a 2D bounding box from its center and size.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Box2.fromCenterSize(center, size);
+const result = Box2.fromCenterSize(center, size);
 ```
 
 ```ts [WebAssembly]
@@ -167,7 +167,7 @@ Return the width and height of a 2D bounding box as a vector.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Box2.size(value);
+const result = Box2.size(value);
 ```
 
 ```ts [WebAssembly]

@@ -40,7 +40,7 @@ Bevel an image's alpha edges and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.bevel(path, output, strength, highlight, shadow);
+const result = Image.bevel(path, output, strength, highlight, shadow);
 ```
 
 ```ts [WebAssembly]
@@ -82,7 +82,7 @@ Gaussian-blur an image by a sigma and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.blur(path, output, amount);
+const result = Image.blur(path, output, amount);
 ```
 
 ```ts [WebAssembly]
@@ -132,7 +132,7 @@ Change an image's brightness (`-1..=1`) and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.brightness(path, output, amount);
+const result = Image.brightness(path, output, amount);
 ```
 
 ```ts [WebAssembly]
@@ -182,7 +182,7 @@ Change an image's contrast (`-1..=1`) and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.contrast(path, output, amount);
+const result = Image.contrast(path, output, amount);
 ```
 
 ```ts [WebAssembly]
@@ -232,7 +232,7 @@ Create a reusable bevel effect.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.createBevel(strength, highlight, shadow);
+const result = Image.createBevel(strength, highlight, shadow);
 ```
 
 ```ts [WebAssembly]
@@ -274,7 +274,7 @@ Create an 8-bit RGBA image color.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.createColor(r, g, b, a);
+const result = Image.createColor(r, g, b, a);
 ```
 
 ```ts [WebAssembly]
@@ -316,7 +316,7 @@ Create a reusable drop-shadow effect.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.createDropShadow(offsetX, offsetY, blur, color);
+const result = Image.createDropShadow(offsetX, offsetY, blur, color);
 ```
 
 ```ts [WebAssembly]
@@ -358,7 +358,7 @@ Create a reusable glow effect.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.createGlow(radius, color);
+const result = Image.createGlow(radius, color);
 ```
 
 ```ts [WebAssembly]
@@ -400,7 +400,7 @@ Create a reusable gradient-map effect.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.createGradientMap(black, white);
+const result = Image.createGradientMap(black, white);
 ```
 
 ```ts [WebAssembly]
@@ -442,7 +442,7 @@ Create a reusable outline effect.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.createOutline(width, color);
+const result = Image.createOutline(width, color);
 ```
 
 ```ts [WebAssembly]
@@ -484,7 +484,7 @@ Create a reusable pattern effect.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.createPattern(kind, size, color, opacity);
+const result = Image.createPattern(kind, size, color, opacity);
 ```
 
 ```ts [WebAssembly]
@@ -526,7 +526,7 @@ Draw a drop shadow behind an image and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.dropShadow(path, output, offsetX, offsetY, blur, color);
+const result = Image.dropShadow(path, output, offsetX, offsetY, blur, color);
 ```
 
 ```ts [WebAssembly]
@@ -568,7 +568,7 @@ Draw a glow behind an image and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.glow(path, output, radius, color);
+const result = Image.glow(path, output, radius, color);
 ```
 
 ```ts [WebAssembly]
@@ -610,7 +610,7 @@ Remap an image's luminance between two colors and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.gradientMap(path, output, black, white);
+const result = Image.gradientMap(path, output, black, white);
 ```
 
 ```ts [WebAssembly]
@@ -652,7 +652,7 @@ Convert an image to grayscale and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.grayscale(path, output);
+const result = Image.grayscale(path, output);
 ```
 
 ```ts [WebAssembly]
@@ -701,7 +701,7 @@ Read an image's dimensions and format metadata from a file path.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.info(path);
+const result = Image.info(path);
 ```
 
 ```ts [WebAssembly]
@@ -749,7 +749,7 @@ Invert an image's colors and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.invert(path, output);
+const result = Image.invert(path, output);
 ```
 
 ```ts [WebAssembly]
@@ -798,7 +798,7 @@ Draw an outline behind an image and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.outline(path, output, width, color);
+const result = Image.outline(path, output, width, color);
 ```
 
 ```ts [WebAssembly]
@@ -840,7 +840,7 @@ Overlay a repeating pattern on an image and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.pattern(path, output, kind, size, color, opacity);
+const result = Image.pattern(path, output, kind, size, color, opacity);
 ```
 
 ```ts [WebAssembly]
@@ -882,7 +882,7 @@ Pixelate an image with a block size and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.pixelate(path, output, amount);
+const result = Image.pixelate(path, output, amount);
 ```
 
 ```ts [WebAssembly]
@@ -932,7 +932,7 @@ Apply image filters, transforms and effects and write the result to an output pa
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.process(path, output, options);
+const result = Image.process(path, output, options);
 ```
 
 ```ts [WebAssembly]
@@ -982,9 +982,9 @@ Resize an image and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.resize(path, output);
-const result = await Image.resize(path, output, width);
-const result = await Image.resize(path, output, width, height);
+const result = Image.resize(path, output);
+const result = Image.resize(path, output, width);
+const result = Image.resize(path, output, width, height);
 ```
 
 ```ts [WebAssembly]
@@ -1043,7 +1043,7 @@ Unsharp-mask an image by a sigma and write the result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Image.sharpen(path, output, amount);
+const result = Image.sharpen(path, output, amount);
 ```
 
 ```ts [WebAssembly]

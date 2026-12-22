@@ -47,8 +47,8 @@ Snap command times to a beat grid and quantize scalar values to a step.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.alignCommands(commands);
-const result = await Command.alignCommands(commands, options);
+const result = Command.alignCommands(commands);
+const result = Command.alignCommands(commands, options);
 ```
 
 ```ts [WebAssembly]
@@ -104,8 +104,8 @@ Re-ease command spans using a cubic-bezier control curve.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.applyBezier(commands, kind, x1, y1, x2, y2);
-const result = await Command.applyBezier(commands, kind, x1, y1, x2, y2, options);
+const result = Command.applyBezier(commands, kind, x1, y1, x2, y2);
+const result = Command.applyBezier(commands, kind, x1, y1, x2, y2, options);
 ```
 
 ```ts [WebAssembly]
@@ -163,8 +163,8 @@ Re-ease command spans using the requested easing function.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.applyEasing(commands, kind, easing);
-const result = await Command.applyEasing(commands, kind, easing, options);
+const result = Command.applyEasing(commands, kind, easing);
+const result = Command.applyEasing(commands, kind, easing, options);
 ```
 
 ```ts [WebAssembly]
@@ -219,8 +219,8 @@ Dispatch a raw storyboard command helper by name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.call(name);
-const result = await Command.call(name, input);
+const result = Command.call(name);
+const result = Command.call(name, input);
 ```
 
 ```ts [WebAssembly]
@@ -273,9 +273,9 @@ Build an `anchor` command from start and end anchor offsets.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.createAnchor(time, anchor);
-const result = await Command.createAnchor(startTime, endTime, startAnchor, endAnchor);
-const result = await Command.createAnchor(easing, startTime, endTime, startAnchor, endAnchor);
+const result = Command.createAnchor(time, anchor);
+const result = Command.createAnchor(startTime, endTime, startAnchor, endAnchor);
+const result = Command.createAnchor(easing, startTime, endTime, startAnchor, endAnchor);
 ```
 
 ```ts [WebAssembly]
@@ -335,9 +335,9 @@ Build a `color` command from start and end RGB colors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.createColor(time, color);
-const result = await Command.createColor(startTime, endTime, startColor, endColor);
-const result = await Command.createColor(easing, startTime, endTime, startColor, endColor);
+const result = Command.createColor(time, color);
+const result = Command.createColor(startTime, endTime, startColor, endColor);
+const result = Command.createColor(easing, startTime, endTime, startColor, endColor);
 ```
 
 ```ts [WebAssembly]
@@ -397,9 +397,9 @@ Build a `colorHsb` command from start and end HSB colors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.createColorHsb(time, color);
-const result = await Command.createColorHsb(startTime, endTime, startColor, endColor);
-const result = await Command.createColorHsb(easing, startTime, endTime, startColor, endColor);
+const result = Command.createColorHsb(time, color);
+const result = Command.createColorHsb(startTime, endTime, startColor, endColor);
+const result = Command.createColorHsb(easing, startTime, endTime, startColor, endColor);
 ```
 
 ```ts [WebAssembly]
@@ -459,9 +459,9 @@ Build a storyboard command of any kind from typed start and end values.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.createCommand(kind, time, value);
-const result = await Command.createCommand(kind, startTime, endTime, startValue, endValue);
-const result = await Command.createCommand(kind, easing, startTime, endTime, startValue, endValue);
+const result = Command.createCommand(kind, time, value);
+const result = Command.createCommand(kind, startTime, endTime, startValue, endValue);
+const result = Command.createCommand(kind, easing, startTime, endTime, startValue, endValue);
 ```
 
 ```ts [WebAssembly]
@@ -522,9 +522,9 @@ Build a `fade` command from start and end opacities.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.createFade(time, fade);
-const result = await Command.createFade(startTime, endTime, startFade, endFade);
-const result = await Command.createFade(easing, startTime, endTime, startFade, endFade);
+const result = Command.createFade(time, fade);
+const result = Command.createFade(startTime, endTime, startFade, endFade);
+const result = Command.createFade(easing, startTime, endTime, startFade, endFade);
 ```
 
 ```ts [WebAssembly]
@@ -584,9 +584,9 @@ Build a `move` command from start and end positions.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.createMove(time, position);
-const result = await Command.createMove(startTime, endTime, startPosition, endPosition);
-const result = await Command.createMove(easing, startTime, endTime, startPosition, endPosition);
+const result = Command.createMove(time, position);
+const result = Command.createMove(startTime, endTime, startPosition, endPosition);
+const result = Command.createMove(easing, startTime, endTime, startPosition, endPosition);
 ```
 
 ```ts [WebAssembly]
@@ -646,9 +646,9 @@ Build a `moveX` command from start and end X positions.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.createMoveX(time, x);
-const result = await Command.createMoveX(startTime, endTime, startX, endX);
-const result = await Command.createMoveX(easing, startTime, endTime, startX, endX);
+const result = Command.createMoveX(time, x);
+const result = Command.createMoveX(startTime, endTime, startX, endX);
+const result = Command.createMoveX(easing, startTime, endTime, startX, endX);
 ```
 
 ```ts [WebAssembly]
@@ -708,9 +708,9 @@ Build a `moveY` command from start and end Y positions.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.createMoveY(time, y);
-const result = await Command.createMoveY(startTime, endTime, startY, endY);
-const result = await Command.createMoveY(easing, startTime, endTime, startY, endY);
+const result = Command.createMoveY(time, y);
+const result = Command.createMoveY(startTime, endTime, startY, endY);
+const result = Command.createMoveY(easing, startTime, endTime, startY, endY);
 ```
 
 ```ts [WebAssembly]
@@ -770,9 +770,9 @@ Build a `parameter` command (additive, flipH or flipV) over a time range.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.createParameter(time, parameter);
-const result = await Command.createParameter(startTime, endTime, parameter);
-const result = await Command.createParameter(easing, startTime, endTime, parameter);
+const result = Command.createParameter(time, parameter);
+const result = Command.createParameter(startTime, endTime, parameter);
+const result = Command.createParameter(easing, startTime, endTime, parameter);
 ```
 
 ```ts [WebAssembly]
@@ -831,9 +831,9 @@ Build a `rotate` command from start and end rotations in radians.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.createRotate(time, rotation);
-const result = await Command.createRotate(startTime, endTime, startRotation, endRotation);
-const result = await Command.createRotate(easing, startTime, endTime, startRotation, endRotation);
+const result = Command.createRotate(time, rotation);
+const result = Command.createRotate(startTime, endTime, startRotation, endRotation);
+const result = Command.createRotate(easing, startTime, endTime, startRotation, endRotation);
 ```
 
 ```ts [WebAssembly]
@@ -893,9 +893,9 @@ Build a uniform `scale` command from start and end scales.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.createScale(time, scale);
-const result = await Command.createScale(startTime, endTime, startScale, endScale);
-const result = await Command.createScale(easing, startTime, endTime, startScale, endScale);
+const result = Command.createScale(time, scale);
+const result = Command.createScale(startTime, endTime, startScale, endScale);
+const result = Command.createScale(easing, startTime, endTime, startScale, endScale);
 ```
 
 ```ts [WebAssembly]
@@ -955,9 +955,9 @@ Build a `scaleVec` command from start and end per-axis scales.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.createScaleVec(time, scale);
-const result = await Command.createScaleVec(startTime, endTime, startScale, endScale);
-const result = await Command.createScaleVec(easing, startTime, endTime, startScale, endScale);
+const result = Command.createScaleVec(time, scale);
+const result = Command.createScaleVec(startTime, endTime, startScale, endScale);
+const result = Command.createScaleVec(easing, startTime, endTime, startScale, endScale);
 ```
 
 ```ts [WebAssembly]
@@ -1017,8 +1017,8 @@ Clone a command set several times, shifting each copy by an offset in millisecon
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.duplicateCommands(commands);
-const result = await Command.duplicateCommands(commands, options);
+const result = Command.duplicateCommands(commands);
+const result = Command.duplicateCommands(commands, options);
 ```
 
 ```ts [WebAssembly]
@@ -1072,8 +1072,8 @@ Keep only commands matching the kind or time range.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.filterCommands(commands);
-const result = await Command.filterCommands(commands, options);
+const result = Command.filterCommands(commands);
+const result = Command.filterCommands(commands, options);
 ```
 
 ```ts [WebAssembly]
@@ -1128,8 +1128,8 @@ Collapse commands to a single constant span using the chosen flatten mode.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.flattenCommands(commands);
-const result = await Command.flattenCommands(commands, options);
+const result = Command.flattenCommands(commands);
+const result = Command.flattenCommands(commands, options);
 ```
 
 ```ts [WebAssembly]
@@ -1184,8 +1184,8 @@ Map scalar command values through a scale and offset transform.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.mapCommands(commands);
-const result = await Command.mapCommands(commands, options);
+const result = Command.mapCommands(commands);
+const result = Command.mapCommands(commands, options);
 ```
 
 ```ts [WebAssembly]
@@ -1239,8 +1239,8 @@ Merge adjacent continuous commands of the same kind within a tolerance.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.mergeCommands(commands);
-const result = await Command.mergeCommands(commands, options);
+const result = Command.mergeCommands(commands);
+const result = Command.mergeCommands(commands, options);
 ```
 
 ```ts [WebAssembly]
@@ -1293,8 +1293,8 @@ Round command times and scalar values to the requested steps.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.quantizeCommands(commands);
-const result = await Command.quantizeCommands(commands, options);
+const result = Command.quantizeCommands(commands);
+const result = Command.quantizeCommands(commands, options);
 ```
 
 ```ts [WebAssembly]
@@ -1348,8 +1348,8 @@ Add seeded jitter to command endpoint values within a range.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.randomizeCommands(commands);
-const result = await Command.randomizeCommands(commands, options);
+const result = Command.randomizeCommands(commands);
+const result = Command.randomizeCommands(commands, options);
 ```
 
 ```ts [WebAssembly]
@@ -1404,8 +1404,8 @@ Remove commands matching the kind or time range.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.removeCommands(commands);
-const result = await Command.removeCommands(commands, options);
+const result = Command.removeCommands(commands);
+const result = Command.removeCommands(commands, options);
 ```
 
 ```ts [WebAssembly]
@@ -1460,7 +1460,7 @@ Reverse command order and values in time about a span.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.reverseCommands(commands, start, end);
+const result = Command.reverseCommands(commands, start, end);
 ```
 
 ```ts [WebAssembly]
@@ -1510,8 +1510,8 @@ Scale command times about an anchor by a factor.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.scaleCommands(commands, factor);
-const result = await Command.scaleCommands(commands, factor, options);
+const result = Command.scaleCommands(commands, factor);
+const result = Command.scaleCommands(commands, factor, options);
 ```
 
 ```ts [WebAssembly]
@@ -1565,8 +1565,8 @@ Select commands matching a kind and/or time range without mutating the input.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.selectCommands(commands);
-const result = await Command.selectCommands(commands, options);
+const result = Command.selectCommands(commands);
+const result = Command.selectCommands(commands, options);
 ```
 
 ```ts [WebAssembly]
@@ -1621,7 +1621,7 @@ Set the easing function on every command in the set.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.setEasing(commands, easing);
+const result = Command.setEasing(commands, easing);
 ```
 
 ```ts [WebAssembly]
@@ -1670,7 +1670,7 @@ Shift every command's start and end time by a delta in milliseconds.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.shiftCommands(commands, delta);
+const result = Command.shiftCommands(commands, delta);
 ```
 
 ```ts [WebAssembly]
@@ -1719,7 +1719,7 @@ Split commands spanning a time into two linear pieces.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Command.splitCommands(commands, at);
+const result = Command.splitCommands(commands, at);
 ```
 
 ```ts [WebAssembly]

@@ -34,8 +34,8 @@ Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.amplifyBezier(x1, y1, x2, y2, t);
-const result = await Easing.amplifyBezier(x1, y1, x2, y2, t, options);
+const result = Easing.amplifyBezier(x1, y1, x2, y2, t);
+const result = Easing.amplifyBezier(x1, y1, x2, y2, t, options);
 ```
 
 ```ts [WebAssembly]
@@ -92,7 +92,7 @@ Strengthen or relax an easing curve toward linear while keeping its endpoints fi
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.amplifyEasing(easing, t, amount);
+const result = Easing.amplifyEasing(easing, t, amount);
 ```
 
 ```ts [WebAssembly]
@@ -142,7 +142,7 @@ Evaluate a named easing function at a normalized time in 0..1.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.applyEasing(easing, t);
+const result = Easing.applyEasing(easing, t);
 ```
 
 ```ts [WebAssembly]
@@ -191,7 +191,7 @@ Evaluate a cubic-bezier easing curve at normalized time t.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.bezierValue(x1, y1, x2, y2, t);
+const result = Easing.bezierValue(x1, y1, x2, y2, t);
 ```
 
 ```ts [WebAssembly]
@@ -243,8 +243,8 @@ Blend the outputs of two easing functions by an amount in 0..1.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.blendEasing(a, b, t);
-const result = await Easing.blendEasing(a, b, t, options);
+const result = Easing.blendEasing(a, b, t);
+const result = Easing.blendEasing(a, b, t, options);
 ```
 
 ```ts [WebAssembly]
@@ -299,8 +299,8 @@ Dispatch a raw easing helper by name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.call(name);
-const result = await Easing.call(name, input);
+const result = Easing.call(name);
+const result = Easing.call(name, input);
 ```
 
 ```ts [WebAssembly]
@@ -353,7 +353,7 @@ Compose two easing functions as outer(inner(t)).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.composeEasing(outer, inner, t);
+const result = Easing.composeEasing(outer, inner, t);
 ```
 
 ```ts [WebAssembly]
@@ -403,8 +403,8 @@ Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.easingValue(t);
-const result = await Easing.easingValue(t, easing);
+const result = Easing.easingValue(t);
+const result = Easing.easingValue(t, easing);
 ```
 
 ```ts [WebAssembly]
@@ -457,7 +457,7 @@ Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.mirrorEasing(easing, t);
+const result = Easing.mirrorEasing(easing, t);
 ```
 
 ```ts [WebAssembly]
@@ -506,7 +506,7 @@ Run an easing forward over the first half and backward over the second.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.pingPongEasing(easing, t);
+const result = Easing.pingPongEasing(easing, t);
 ```
 
 ```ts [WebAssembly]
@@ -555,7 +555,7 @@ Evaluate a piecewise easing remap defined by segments.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.remapEasing(segments, t);
+const result = Easing.remapEasing(segments, t);
 ```
 
 ```ts [WebAssembly]
@@ -604,8 +604,8 @@ Tile an easing function a number of times across normalized time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.repeatEasing(easing, t);
-const result = await Easing.repeatEasing(easing, t, options);
+const result = Easing.repeatEasing(easing, t);
+const result = Easing.repeatEasing(easing, t, options);
 ```
 
 ```ts [WebAssembly]
@@ -659,7 +659,7 @@ Time-reverse an easing function while keeping the endpoints fixed.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.reverseEasing(easing, t);
+const result = Easing.reverseEasing(easing, t);
 ```
 
 ```ts [WebAssembly]
@@ -708,8 +708,8 @@ Sample a cubic-bezier easing curve into a list of values.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.sampleBezier(x1, y1, x2, y2);
-const result = await Easing.sampleBezier(x1, y1, x2, y2, options);
+const result = Easing.sampleBezier(x1, y1, x2, y2);
+const result = Easing.sampleBezier(x1, y1, x2, y2, options);
 ```
 
 ```ts [WebAssembly]
@@ -765,8 +765,8 @@ Sample a named easing function into a list of evenly spaced values.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.sampleEasing(easing);
-const result = await Easing.sampleEasing(easing, options);
+const result = Easing.sampleEasing(easing);
+const result = Easing.sampleEasing(easing, options);
 ```
 
 ```ts [WebAssembly]
@@ -819,7 +819,7 @@ Return the stagger offset for an element index and step.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.staggerEasing(index, step);
+const result = Easing.staggerEasing(index, step);
 ```
 
 ```ts [WebAssembly]
@@ -868,7 +868,7 @@ Evaluate an easing over a subrange by remapping normalized time before applying 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Easing.stretchEasing(easing, t, from, to);
+const result = Easing.stretchEasing(easing, t, from, to);
 ```
 
 ```ts [WebAssembly]

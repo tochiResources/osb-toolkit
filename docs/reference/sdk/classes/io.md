@@ -155,7 +155,7 @@ Return the absolute, normalized form of a path. On the native file system the pa
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.absoluteSync(path);
+const result = IO.absoluteSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -301,7 +301,7 @@ Append a binary payload to a file, creating it when missing. Synchronous variant
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.appendBlobSync(path, blob);
+const result = IO.appendBlobSync(path, blob);
 ```
 
 ```ts [WebAssembly]
@@ -399,7 +399,7 @@ Append a byte buffer to a file, creating it when missing. Synchronous variant of
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.appendBufferSync(path, buffer);
+const result = IO.appendBufferSync(path, buffer);
 ```
 
 ```ts [WebAssembly]
@@ -497,7 +497,7 @@ Append UTF-8 text to a file, creating it when missing. Synchronous variant of `I
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.appendStringSync(path, content);
+const result = IO.appendStringSync(path, content);
 ```
 
 ```ts [WebAssembly]
@@ -546,7 +546,7 @@ Append bytes to a file, creating it when missing. Synchronous variant of `IO.app
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.appendSync(path, content);
+const result = IO.appendSync(path, content);
 ```
 
 ```ts [WebAssembly]
@@ -643,7 +643,7 @@ Close and discard any open stream session without persisting a write stream's by
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.cancelStreamSync(id);
+const result = IO.cancelStreamSync(id);
 ```
 
 ```ts [WebAssembly]
@@ -739,7 +739,7 @@ Close and release an open read stream session. Synchronous variant of `IO.closeR
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.closeReadStreamSync(id);
+const result = IO.closeReadStreamSync(id);
 ```
 
 ```ts [WebAssembly]
@@ -835,7 +835,7 @@ Close an open write stream, persisting its bytes and returning the write result.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.closeWriteStreamSync(id);
+const result = IO.closeWriteStreamSync(id);
 ```
 
 ```ts [WebAssembly]
@@ -932,7 +932,7 @@ Copy a file from one path to another. Synchronous variant of `IO.copy`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.copySync(from, to);
+const result = IO.copySync(from, to);
 ```
 
 ```ts [WebAssembly]
@@ -1029,7 +1029,7 @@ Create a directory and any missing parents. Synchronous variant of `IO.createDir
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.createDirAllSync(path);
+const result = IO.createDirAllSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -1130,8 +1130,8 @@ Create and return a unique temporary directory inside the temporary directory. S
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.createTempDirSync();
-const result = await IO.createTempDirSync(prefix);
+const result = IO.createTempDirSync();
+const result = IO.createTempDirSync(prefix);
 ```
 
 ```ts [WebAssembly]
@@ -1225,7 +1225,7 @@ Detect the host environment the filesystem bridge is running in. Synchronous var
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.environmentSync();
+const result = IO.environmentSync();
 ```
 
 ```ts [WebAssembly]
@@ -1315,7 +1315,7 @@ Whether a path exists. Synchronous variant of `IO.exists`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.existsSync(path);
+const result = IO.existsSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -1616,7 +1616,7 @@ Return the size of a file in bytes. Synchronous variant of `IO.fileSize`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.fileSizeSync(path);
+const result = IO.fileSizeSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -1912,7 +1912,7 @@ Install a filesystem host from globalThis.__osbtk_io when the embedder provides 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.installGlobalHostSync();
+const result = IO.installGlobalHostSync();
 ```
 
 ```ts [WebAssembly]
@@ -2002,7 +2002,7 @@ Whether a path is a directory. Synchronous variant of `IO.isDir`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.isDirSync(path);
+const result = IO.isDirSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -2098,7 +2098,7 @@ Whether a path is a regular file. Synchronous variant of `IO.isFile`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.isFileSync(path);
+const result = IO.isFileSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -2248,8 +2248,8 @@ List a directory's entries with their stats, sorted by path; with `recursive`, e
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.listEntriesSync(path);
-const result = await IO.listEntriesSync(path, options);
+const result = IO.listEntriesSync(path);
+const result = IO.listEntriesSync(path, options);
 ```
 
 ```ts [WebAssembly]
@@ -2302,7 +2302,7 @@ List a directory's entry names, sorted. Synchronous variant of `IO.list`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.listSync(path);
+const result = IO.listSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -2398,7 +2398,7 @@ Return when a file or directory was last modified, in milliseconds since the Uni
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.modifiedTimeSync(path);
+const result = IO.modifiedTimeSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -2494,7 +2494,7 @@ Open a chunked read stream over a file and return its session handle. Synchronou
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.openReadStreamSync(path);
+const result = IO.openReadStreamSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -2590,7 +2590,7 @@ Open a chunked write stream targeting a file and return its session handle. Sync
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.openWriteStreamSync(path);
+const result = IO.openWriteStreamSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -2734,7 +2734,7 @@ Read a file as a binary payload with a media type inferred from its extension. S
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.readBlobSync(path);
+const result = IO.readBlobSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -2830,7 +2830,7 @@ Read a file into an owned byte buffer. Synchronous variant of `IO.readBuffer`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.readBufferSync(path);
+const result = IO.readBufferSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -2932,8 +2932,8 @@ Read the next chunk from an open read stream. Synchronous variant of `IO.readStr
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.readStreamChunkSync(id);
-const result = await IO.readStreamChunkSync(id, options);
+const result = IO.readStreamChunkSync(id);
+const result = IO.readStreamChunkSync(id, options);
 ```
 
 ```ts [WebAssembly]
@@ -3034,7 +3034,7 @@ Read a file into a UTF-8 string. Synchronous variant of `IO.readString`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.readStringSync(path);
+const result = IO.readStringSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -3082,7 +3082,7 @@ Read a file into a byte array. Synchronous variant of `IO.read`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.readSync(path);
+const result = IO.readSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -3226,7 +3226,7 @@ Remove a directory and everything inside it. Synchronous variant of `IO.removeDi
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.removeDirAllSync(path);
+const result = IO.removeDirAllSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -3274,7 +3274,7 @@ Remove an empty directory. Synchronous variant of `IO.removeDir`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.removeDirSync(path);
+const result = IO.removeDirSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -3370,7 +3370,7 @@ Remove a file. Synchronous variant of `IO.removeFile`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.removeFileSync(path);
+const result = IO.removeFileSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -3467,7 +3467,7 @@ Rename or move a file from one path to another. Synchronous variant of `IO.renam
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.renameSync(from, to);
+const result = IO.renameSync(from, to);
 ```
 
 ```ts [WebAssembly]
@@ -3570,8 +3570,8 @@ Set when a file was last modified, in milliseconds since the Unix epoch (default
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.setModifiedTimeSync(path);
-const result = await IO.setModifiedTimeSync(path, options);
+const result = IO.setModifiedTimeSync(path);
+const result = IO.setModifiedTimeSync(path, options);
 ```
 
 ```ts [WebAssembly]
@@ -3672,7 +3672,7 @@ Return what a path is (file, directory or symbolic link), its size in bytes and 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.statSync(path);
+const result = IO.statSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -3762,7 +3762,7 @@ Return the temporary directory used by the active filesystem context. Synchronou
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.tempDirSync();
+const result = IO.tempDirSync();
 ```
 
 ```ts [WebAssembly]
@@ -3857,8 +3857,8 @@ Return a unique path inside the temporary directory (not created). Synchronous v
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.tempPathSync();
-const result = await IO.tempPathSync(prefix);
+const result = IO.tempPathSync();
+const result = IO.tempPathSync(prefix);
 ```
 
 ```ts [WebAssembly]
@@ -3958,7 +3958,7 @@ Create a file when it is missing, then set its modification time to now. Synchro
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.touchSync(path);
+const result = IO.touchSync(path);
 ```
 
 ```ts [WebAssembly]
@@ -4104,7 +4104,7 @@ Write a binary payload to a file and return the written bytes' write result. Syn
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.writeBlobSync(path, blob);
+const result = IO.writeBlobSync(path, blob);
 ```
 
 ```ts [WebAssembly]
@@ -4202,7 +4202,7 @@ Write a byte buffer to a file and return the written buffer's write result. Sync
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.writeBufferSync(path, buffer);
+const result = IO.writeBufferSync(path, buffer);
 ```
 
 ```ts [WebAssembly]
@@ -4300,7 +4300,7 @@ Append a chunk of bytes to an open write stream. Synchronous variant of `IO.writ
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.writeStreamChunkSync(id, content);
+const result = IO.writeStreamChunkSync(id, content);
 ```
 
 ```ts [WebAssembly]
@@ -4398,7 +4398,7 @@ Write a UTF-8 string to a file and return whether the content was written, the w
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.writeStringSync(path, content);
+const result = IO.writeStringSync(path, content);
 ```
 
 ```ts [WebAssembly]
@@ -4447,7 +4447,7 @@ Write bytes to a file and return whether the content was written, the written co
 ::: code-group
 
 ```ts [TypeScript]
-const result = await IO.writeSync(path, content);
+const result = IO.writeSync(path, content);
 ```
 
 ```ts [WebAssembly]

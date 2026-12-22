@@ -18,7 +18,7 @@ Resolve a sprite's screen-space rotation and scale from its orientation mode and
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Orientation.resolve(orientation, context);
+const result = Orientation.resolve(orientation, context);
 ```
 
 ```ts [WebAssembly]

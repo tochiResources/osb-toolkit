@@ -21,7 +21,7 @@ Get an adapter by id.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Adapter.get(id);
+const result = Adapter.get(id);
 ```
 
 ```ts [WebAssembly]
@@ -69,7 +69,7 @@ List the registered adapters: the official `osb`, `ae`, `storybrew` and `aebrew`
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Adapter.list();
+const result = Adapter.list();
 ```
 
 ```ts [WebAssembly]
@@ -111,7 +111,7 @@ Register a host adapter descriptor for this process, replacing one with the same
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Adapter.register(adapter);
+const result = Adapter.register(adapter);
 ```
 
 ```ts [WebAssembly]
@@ -159,7 +159,7 @@ Remove a host adapter. Returns whether one was removed; official adapters cannot
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Adapter.unregister(id);
+const result = Adapter.unregister(id);
 ```
 
 ```ts [WebAssembly]

@@ -18,14 +18,7 @@ Generate procedural sprite resources and return the manifest of written files.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Procedural.generate(
-  context,
-  sourcePath,
-  outDir,
-  anchor,
-  projection,
-  bitmapSize
-);
+const result = Procedural.generate(context, sourcePath, outDir, anchor, projection, bitmapSize);
 ```
 
 ```ts [WebAssembly]

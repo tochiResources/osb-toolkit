@@ -33,7 +33,7 @@ Save (see `Sqlite.save`) and close a database; a mounted database is unmounted f
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.close(handle);
+const result = Sqlite.close(handle);
 ```
 
 ```ts [WebAssembly]
@@ -81,7 +81,7 @@ Return the settings the `Sqlite` operations use when a request leaves them out: 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.defaults();
+const result = Sqlite.defaults();
 ```
 
 ```ts [WebAssembly]
@@ -123,8 +123,8 @@ Run one SQL statement with optional parameters and return the rows it changed an
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.execute(handle, sql);
-const result = await Sqlite.execute(handle, sql, options);
+const result = Sqlite.execute(handle, sql);
+const result = Sqlite.execute(handle, sql, options);
 ```
 
 ```ts [WebAssembly]
@@ -178,7 +178,7 @@ Run several `;`-separated SQL statements without parameters (schema setup, migra
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.executeBatch(handle, sql);
+const result = Sqlite.executeBatch(handle, sql);
 ```
 
 ```ts [WebAssembly]
@@ -227,8 +227,8 @@ Migrate a database's schema: run, in version order and in one transaction, every
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.migrate(handle, migrations);
-const result = await Sqlite.migrate(handle, migrations, options);
+const result = Sqlite.migrate(handle, migrations);
+const result = Sqlite.migrate(handle, migrations, options);
 ```
 
 ```ts [WebAssembly]
@@ -282,8 +282,8 @@ Make a database the file system of every `IO` operation (and the project tools) 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.mount(handle);
-const result = await Sqlite.mount(handle, options);
+const result = Sqlite.mount(handle);
+const result = Sqlite.mount(handle, options);
 ```
 
 ```ts [WebAssembly]
@@ -337,9 +337,9 @@ Open a SQLite database by path (`:memory:` for one that lives only in memory; wi
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.open();
-const result = await Sqlite.open(create);
-const result = await Sqlite.open(create, options);
+const result = Sqlite.open();
+const result = Sqlite.open(create);
+const result = Sqlite.open(create, options);
 ```
 
 ```ts [WebAssembly]
@@ -397,8 +397,8 @@ Run one query with optional parameters and return its column names and every row
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.query(handle, sql);
-const result = await Sqlite.query(handle, sql, options);
+const result = Sqlite.query(handle, sql);
+const result = Sqlite.query(handle, sql, options);
 ```
 
 ```ts [WebAssembly]
@@ -452,7 +452,7 @@ Restore the built-in defaults (`osbtk.db`, the `osbtk_files` table with `path`, 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.resetDefaults();
+const result = Sqlite.resetDefaults();
 ```
 
 ```ts [WebAssembly]
@@ -494,7 +494,7 @@ Write an in-memory copy of a database file back to its path through the IO layer
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.save(handle);
+const result = Sqlite.save(handle);
 ```
 
 ```ts [WebAssembly]
@@ -542,7 +542,7 @@ Return the serialized bytes of a database (the content of a `.db` file).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.serialize(handle);
+const result = Sqlite.serialize(handle);
 ```
 
 ```ts [WebAssembly]
@@ -590,9 +590,9 @@ Change the defaults for the whole process; only the given fields change. Names a
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.setDefaults();
-const result = await Sqlite.setDefaults(columns);
-const result = await Sqlite.setDefaults(columns, options);
+const result = Sqlite.setDefaults();
+const result = Sqlite.setDefaults(columns);
+const result = Sqlite.setDefaults(columns, options);
 ```
 
 ```ts [WebAssembly]
@@ -651,7 +651,7 @@ Set a database's schema version (`PRAGMA user_version`).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.setUserVersion(handle, version);
+const result = Sqlite.setUserVersion(handle, version);
 ```
 
 ```ts [WebAssembly]
@@ -700,7 +700,7 @@ Return the `IO` operations to the file system below the mounted database.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.unmount();
+const result = Sqlite.unmount();
 ```
 
 ```ts [WebAssembly]
@@ -742,7 +742,7 @@ Return a database's schema version (`PRAGMA user_version`), for migrations.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.userVersion(handle);
+const result = Sqlite.userVersion(handle);
 ```
 
 ```ts [WebAssembly]
@@ -790,7 +790,7 @@ Return the bundled SQLite library version.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Sqlite.version();
+const result = Sqlite.version();
 ```
 
 ```ts [WebAssembly]

@@ -35,7 +35,7 @@ Return whether the 2d mesh is additive at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.additiveAt(time);
+const result = mesh2d.additiveAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -84,7 +84,7 @@ Sample the 2d mesh's local anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.anchorAt(time);
+const result = mesh2d.anchorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -133,7 +133,7 @@ Sample the 2d mesh's color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.colorAt(time);
+const result = mesh2d.colorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -182,7 +182,7 @@ Set the 2d mesh's static configuration (name, layer, export flags, texture and g
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.configure();
+const result = mesh2d.configure();
 ```
 
 ```ts [WebAssembly]
@@ -224,7 +224,7 @@ Return the 2d mesh's depth-of-field fallback information at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.dofAt(time);
+const result = mesh2d.dofAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -273,7 +273,7 @@ Return the 2d mesh's faces at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.facesAt(time);
+const result = mesh2d.facesAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -322,7 +322,7 @@ Return the 2d mesh's identity, transform and geometry information.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.info();
+const result = mesh2d.info();
 ```
 
 ```ts [WebAssembly]
@@ -370,7 +370,7 @@ Return the 2d mesh's level-of-detail fallback information at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.lodAt(time);
+const result = mesh2d.lodAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -419,7 +419,7 @@ Return the 2d mesh's material map at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.materialsAt(time);
+const result = mesh2d.materialsAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -468,7 +468,7 @@ Sample the 2d mesh's opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.opacityAt(time);
+const result = mesh2d.opacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -517,7 +517,7 @@ Sample the 2d mesh's points at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.pointsAt(time);
+const result = mesh2d.pointsAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -566,7 +566,7 @@ Sample the 2d mesh's local position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.positionAt(time);
+const result = mesh2d.positionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -615,7 +615,7 @@ Sample the 2d mesh's local rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.rotationAt(time);
+const result = mesh2d.rotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -664,8 +664,8 @@ Flip the rotation of a 2d mesh state.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.rotationFlip(state);
-const result = await mesh2d.rotationFlip(state, options);
+const result = mesh2d.rotationFlip(state);
+const result = mesh2d.rotationFlip(state, options);
 ```
 
 ```ts [WebAssembly]
@@ -718,7 +718,7 @@ Sample the 2d mesh's local scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.scaleAt(time);
+const result = mesh2d.scaleAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -767,7 +767,7 @@ Sample the 2d mesh's full sprite and mesh state at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.stateAt(time);
+const result = mesh2d.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -816,7 +816,7 @@ Return the 2d mesh's active texture path at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.texturePathAt(time);
+const result = mesh2d.texturePathAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -865,7 +865,7 @@ Sample the 2d mesh's vertices at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await mesh2d.verticesAt(time);
+const result = mesh2d.verticesAt(time);
 ```
 
 ```ts [WebAssembly]

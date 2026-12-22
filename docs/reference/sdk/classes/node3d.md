@@ -87,8 +87,8 @@ Toggle additive blending on to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.additive(time);
-const result = await node3d.additive(startTime, endTime);
+const result = node3d.additive(time);
+const result = node3d.additive(startTime, endTime);
 ```
 
 ```ts [WebAssembly]
@@ -142,7 +142,7 @@ Sample the eased normalized progress (0..1) of the active additive command on th
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.additiveEasingAt(time);
+const result = node3d.additiveEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -191,9 +191,9 @@ Append an anchor command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.anchor(time, anchor);
-const result = await node3d.anchor(startTime, endTime, startAnchor, endAnchor);
-const result = await node3d.anchor(easing, startTime, endTime, startAnchor, endAnchor);
+const result = node3d.anchor(time, anchor);
+const result = node3d.anchor(startTime, endTime, startAnchor, endAnchor);
+const result = node3d.anchor(easing, startTime, endTime, startAnchor, endAnchor);
 ```
 
 ```ts [WebAssembly]
@@ -254,7 +254,7 @@ Sample the 3d node's local anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.anchorAt(time);
+const result = node3d.anchorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -303,7 +303,7 @@ Sample the eased normalized progress (0..1) of the active anchor command on the 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.anchorEasingAt(time);
+const result = node3d.anchorEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -352,9 +352,9 @@ Append an X-axis anchor command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.anchorX(time, anchorX);
-const result = await node3d.anchorX(startTime, endTime, startAnchorX, endAnchorX);
-const result = await node3d.anchorX(easing, startTime, endTime, startAnchorX, endAnchorX);
+const result = node3d.anchorX(time, anchorX);
+const result = node3d.anchorX(startTime, endTime, startAnchorX, endAnchorX);
+const result = node3d.anchorX(easing, startTime, endTime, startAnchorX, endAnchorX);
 ```
 
 ```ts [WebAssembly]
@@ -415,7 +415,7 @@ Sample the eased normalized progress (0..1) of the active anchorX command on the
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.anchorXEasingAt(time);
+const result = node3d.anchorXEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -464,9 +464,9 @@ Append a Y-axis anchor command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.anchorY(time, anchorY);
-const result = await node3d.anchorY(startTime, endTime, startAnchorY, endAnchorY);
-const result = await node3d.anchorY(easing, startTime, endTime, startAnchorY, endAnchorY);
+const result = node3d.anchorY(time, anchorY);
+const result = node3d.anchorY(startTime, endTime, startAnchorY, endAnchorY);
+const result = node3d.anchorY(easing, startTime, endTime, startAnchorY, endAnchorY);
 ```
 
 ```ts [WebAssembly]
@@ -527,7 +527,7 @@ Sample the eased normalized progress (0..1) of the active anchorY command on the
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.anchorYEasingAt(time);
+const result = node3d.anchorYEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -576,9 +576,9 @@ Append a Z-axis anchor command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.anchorZ(time, anchorZ);
-const result = await node3d.anchorZ(startTime, endTime, startAnchorZ, endAnchorZ);
-const result = await node3d.anchorZ(easing, startTime, endTime, startAnchorZ, endAnchorZ);
+const result = node3d.anchorZ(time, anchorZ);
+const result = node3d.anchorZ(startTime, endTime, startAnchorZ, endAnchorZ);
+const result = node3d.anchorZ(easing, startTime, endTime, startAnchorZ, endAnchorZ);
 ```
 
 ```ts [WebAssembly]
@@ -639,7 +639,7 @@ Sample the eased normalized progress (0..1) of the active anchorZ command on the
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.anchorZEasingAt(time);
+const result = node3d.anchorZEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -688,9 +688,9 @@ Remove all commands from the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.clearAllCommands();
-const result = await node3d.clearAllCommands(cleanCut);
-const result = await node3d.clearAllCommands(cleanCut, options);
+const result = node3d.clearAllCommands();
+const result = node3d.clearAllCommands(cleanCut);
+const result = node3d.clearAllCommands(cleanCut, options);
 ```
 
 ```ts [WebAssembly]
@@ -750,9 +750,9 @@ Clear matching commands from the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.clearCommands();
-const result = await node3d.clearCommands(cleanCut);
-const result = await node3d.clearCommands(cleanCut, options);
+const result = node3d.clearCommands();
+const result = node3d.clearCommands(cleanCut);
+const result = node3d.clearCommands(cleanCut, options);
 ```
 
 ```ts [WebAssembly]
@@ -812,18 +812,10 @@ Append a transform command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.command(kind, time, value);
-const result = await node3d.command(kind, startTime, endTime, startValue, endValue);
-const result = await node3d.command(kind, easing, startTime, endTime, startValue, endValue);
-const result = await node3d.command(
-  kind,
-  easing,
-  startTime,
-  endTime,
-  startValue,
-  endValue,
-  options
-);
+const result = node3d.command(kind, time, value);
+const result = node3d.command(kind, startTime, endTime, startValue, endValue);
+const result = node3d.command(kind, easing, startTime, endTime, startValue, endValue);
+const result = node3d.command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```ts [WebAssembly]
@@ -890,7 +882,7 @@ Return the 3d node's commands, loops and triggers.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.commands();
+const result = node3d.commands();
 ```
 
 ```ts [WebAssembly]
@@ -938,7 +930,7 @@ Return command statistics for the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.commandStats();
+const result = node3d.commandStats();
 ```
 
 ```ts [WebAssembly]
@@ -986,7 +978,7 @@ Set the 3d node's static configuration (name, layer, export flags) and return it
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.configure();
+const result = node3d.configure();
 ```
 
 ```ts [WebAssembly]
@@ -1028,7 +1020,7 @@ Sample the 3d node's dimensions at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.dimensionsAt(time);
+const result = node3d.dimensionsAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1077,7 +1069,7 @@ Close the most recent loop or trigger command group on the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.endGroup();
+const result = node3d.endGroup();
 ```
 
 ```ts [WebAssembly]
@@ -1125,8 +1117,8 @@ Toggle horizontal flipping on to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.flipH(time);
-const result = await node3d.flipH(startTime, endTime);
+const result = node3d.flipH(time);
+const result = node3d.flipH(startTime, endTime);
 ```
 
 ```ts [WebAssembly]
@@ -1180,7 +1172,7 @@ Sample the eased normalized progress (0..1) of the active flipH command on the N
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.flipHEasingAt(time);
+const result = node3d.flipHEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1229,8 +1221,8 @@ Toggle vertical flipping on to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.flipV(time);
-const result = await node3d.flipV(startTime, endTime);
+const result = node3d.flipV(time);
+const result = node3d.flipV(startTime, endTime);
 ```
 
 ```ts [WebAssembly]
@@ -1284,7 +1276,7 @@ Sample the eased normalized progress (0..1) of the active flipV command on the N
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.flipVEasingAt(time);
+const result = node3d.flipVEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1333,7 +1325,7 @@ Return the 3d node's identity, hierarchy and transform information.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.info();
+const result = node3d.info();
 ```
 
 ```ts [WebAssembly]
@@ -1381,8 +1373,8 @@ Check whether the 3d node's sampled bounds intersect the screen.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.inScreenBounds(time, size);
-const result = await node3d.inScreenBounds(time, size, options);
+const result = node3d.inScreenBounds(time, size);
+const result = node3d.inScreenBounds(time, size, options);
 ```
 
 ```ts [WebAssembly]
@@ -1438,9 +1430,9 @@ Append a move command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.move(time, position);
-const result = await node3d.move(startTime, endTime, startPosition, endPosition);
-const result = await node3d.move(easing, startTime, endTime, startPosition, endPosition);
+const result = node3d.move(time, position);
+const result = node3d.move(startTime, endTime, startPosition, endPosition);
+const result = node3d.move(easing, startTime, endTime, startPosition, endPosition);
 ```
 
 ```ts [WebAssembly]
@@ -1501,7 +1493,7 @@ Sample the eased normalized progress (0..1) of the active move command on the No
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.moveEasingAt(time);
+const result = node3d.moveEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1550,9 +1542,9 @@ Append a horizontal move command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.moveX(time, x);
-const result = await node3d.moveX(startTime, endTime, startX, endX);
-const result = await node3d.moveX(easing, startTime, endTime, startX, endX);
+const result = node3d.moveX(time, x);
+const result = node3d.moveX(startTime, endTime, startX, endX);
+const result = node3d.moveX(easing, startTime, endTime, startX, endX);
 ```
 
 ```ts [WebAssembly]
@@ -1613,7 +1605,7 @@ Sample the eased normalized progress (0..1) of the active moveX command on the N
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.moveXEasingAt(time);
+const result = node3d.moveXEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1662,9 +1654,9 @@ Append a vertical move command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.moveY(time, y);
-const result = await node3d.moveY(startTime, endTime, startY, endY);
-const result = await node3d.moveY(easing, startTime, endTime, startY, endY);
+const result = node3d.moveY(time, y);
+const result = node3d.moveY(startTime, endTime, startY, endY);
+const result = node3d.moveY(easing, startTime, endTime, startY, endY);
 ```
 
 ```ts [WebAssembly]
@@ -1725,7 +1717,7 @@ Sample the eased normalized progress (0..1) of the active moveY command on the N
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.moveYEasingAt(time);
+const result = node3d.moveYEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1774,9 +1766,9 @@ Append a Z-axis move command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.moveZ(time, z);
-const result = await node3d.moveZ(startTime, endTime, startZ, endZ);
-const result = await node3d.moveZ(easing, startTime, endTime, startZ, endZ);
+const result = node3d.moveZ(time, z);
+const result = node3d.moveZ(startTime, endTime, startZ, endZ);
+const result = node3d.moveZ(easing, startTime, endTime, startZ, endZ);
 ```
 
 ```ts [WebAssembly]
@@ -1837,7 +1829,7 @@ Sample the eased normalized progress (0..1) of the active moveZ command on the N
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.moveZEasingAt(time);
+const result = node3d.moveZEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1886,16 +1878,10 @@ Append a quaternion orientation command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.orientation(time, orientation);
-const result = await node3d.orientation(startTime, endTime, startOrientation, endOrientation);
-const result = await node3d.orientation(
-  easing,
-  startTime,
-  endTime,
-  startOrientation,
-  endOrientation
-);
-const result = await node3d.orientation(
+const result = node3d.orientation(time, orientation);
+const result = node3d.orientation(startTime, endTime, startOrientation, endOrientation);
+const result = node3d.orientation(easing, startTime, endTime, startOrientation, endOrientation);
+const result = node3d.orientation(
   easing,
   startTime,
   endTime,
@@ -1968,7 +1954,7 @@ Sample the 3d node's orientation quaternion at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.orientationAt(time);
+const result = node3d.orientationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2017,7 +2003,7 @@ Sample the eased normalized progress (0..1) of the active orientation command on
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.orientationEasingAt(time);
+const result = node3d.orientationEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2066,9 +2052,9 @@ Append a parameter command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.parameter(time, parameter);
-const result = await node3d.parameter(startTime, endTime, parameter);
-const result = await node3d.parameter(easing, startTime, endTime, parameter);
+const result = node3d.parameter(time, parameter);
+const result = node3d.parameter(startTime, endTime, parameter);
+const result = node3d.parameter(easing, startTime, endTime, parameter);
 ```
 
 ```ts [WebAssembly]
@@ -2130,7 +2116,7 @@ Sample the eased normalized progress (0..1) of the active parameter command on t
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.parameterEasingAt(time);
+const result = node3d.parameterEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2179,7 +2165,7 @@ Sample the 3d node's local position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.positionAt(time);
+const result = node3d.positionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2228,9 +2214,9 @@ Append a rotation command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.rotate(time, rotation);
-const result = await node3d.rotate(startTime, endTime, startRotation, endRotation);
-const result = await node3d.rotate(easing, startTime, endTime, startRotation, endRotation);
+const result = node3d.rotate(time, rotation);
+const result = node3d.rotate(startTime, endTime, startRotation, endRotation);
+const result = node3d.rotate(easing, startTime, endTime, startRotation, endRotation);
 ```
 
 ```ts [WebAssembly]
@@ -2291,7 +2277,7 @@ Sample the eased normalized progress (0..1) of the active rotate command on the 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.rotateEasingAt(time);
+const result = node3d.rotateEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2340,9 +2326,9 @@ Append an X-axis rotation command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.rotateX(time, rotationX);
-const result = await node3d.rotateX(startTime, endTime, startRotationX, endRotationX);
-const result = await node3d.rotateX(easing, startTime, endTime, startRotationX, endRotationX);
+const result = node3d.rotateX(time, rotationX);
+const result = node3d.rotateX(startTime, endTime, startRotationX, endRotationX);
+const result = node3d.rotateX(easing, startTime, endTime, startRotationX, endRotationX);
 ```
 
 ```ts [WebAssembly]
@@ -2403,7 +2389,7 @@ Sample the eased normalized progress (0..1) of the active rotateX command on the
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.rotateXEasingAt(time);
+const result = node3d.rotateXEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2452,9 +2438,9 @@ Append a Y-axis rotation command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.rotateY(time, rotationY);
-const result = await node3d.rotateY(startTime, endTime, startRotationY, endRotationY);
-const result = await node3d.rotateY(easing, startTime, endTime, startRotationY, endRotationY);
+const result = node3d.rotateY(time, rotationY);
+const result = node3d.rotateY(startTime, endTime, startRotationY, endRotationY);
+const result = node3d.rotateY(easing, startTime, endTime, startRotationY, endRotationY);
 ```
 
 ```ts [WebAssembly]
@@ -2515,7 +2501,7 @@ Sample the eased normalized progress (0..1) of the active rotateY command on the
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.rotateYEasingAt(time);
+const result = node3d.rotateYEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2564,9 +2550,9 @@ Append a Z-axis rotation command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.rotateZ(time, rotationZ);
-const result = await node3d.rotateZ(startTime, endTime, startRotationZ, endRotationZ);
-const result = await node3d.rotateZ(easing, startTime, endTime, startRotationZ, endRotationZ);
+const result = node3d.rotateZ(time, rotationZ);
+const result = node3d.rotateZ(startTime, endTime, startRotationZ, endRotationZ);
+const result = node3d.rotateZ(easing, startTime, endTime, startRotationZ, endRotationZ);
 ```
 
 ```ts [WebAssembly]
@@ -2627,7 +2613,7 @@ Sample the eased normalized progress (0..1) of the active rotateZ command on the
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.rotateZEasingAt(time);
+const result = node3d.rotateZEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2676,7 +2662,7 @@ Sample the 3d node's local rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.rotationAt(time);
+const result = node3d.rotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2725,9 +2711,9 @@ Append a uniform scale command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.scale(time, scale);
-const result = await node3d.scale(startTime, endTime, startScale, endScale);
-const result = await node3d.scale(easing, startTime, endTime, startScale, endScale);
+const result = node3d.scale(time, scale);
+const result = node3d.scale(startTime, endTime, startScale, endScale);
+const result = node3d.scale(easing, startTime, endTime, startScale, endScale);
 ```
 
 ```ts [WebAssembly]
@@ -2788,7 +2774,7 @@ Sample the 3d node's local scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.scaleAt(time);
+const result = node3d.scaleAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2837,7 +2823,7 @@ Sample the eased normalized progress (0..1) of the active scale command on the N
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.scaleEasingAt(time);
+const result = node3d.scaleEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2886,9 +2872,9 @@ Append a per-axis scale command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.scaleVec(time, scale);
-const result = await node3d.scaleVec(startTime, endTime, startScale, endScale);
-const result = await node3d.scaleVec(easing, startTime, endTime, startScale, endScale);
+const result = node3d.scaleVec(time, scale);
+const result = node3d.scaleVec(startTime, endTime, startScale, endScale);
+const result = node3d.scaleVec(easing, startTime, endTime, startScale, endScale);
 ```
 
 ```ts [WebAssembly]
@@ -2949,7 +2935,7 @@ Sample the eased normalized progress (0..1) of the active scaleVec command on th
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.scaleVecEasingAt(time);
+const result = node3d.scaleVecEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2998,9 +2984,9 @@ Append an X-axis scale command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.scaleX(time, scaleX);
-const result = await node3d.scaleX(startTime, endTime, startScaleX, endScaleX);
-const result = await node3d.scaleX(easing, startTime, endTime, startScaleX, endScaleX);
+const result = node3d.scaleX(time, scaleX);
+const result = node3d.scaleX(startTime, endTime, startScaleX, endScaleX);
+const result = node3d.scaleX(easing, startTime, endTime, startScaleX, endScaleX);
 ```
 
 ```ts [WebAssembly]
@@ -3061,7 +3047,7 @@ Sample the eased normalized progress (0..1) of the active scaleX command on the 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.scaleXEasingAt(time);
+const result = node3d.scaleXEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3110,9 +3096,9 @@ Append a Y-axis scale command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.scaleY(time, scaleY);
-const result = await node3d.scaleY(startTime, endTime, startScaleY, endScaleY);
-const result = await node3d.scaleY(easing, startTime, endTime, startScaleY, endScaleY);
+const result = node3d.scaleY(time, scaleY);
+const result = node3d.scaleY(startTime, endTime, startScaleY, endScaleY);
+const result = node3d.scaleY(easing, startTime, endTime, startScaleY, endScaleY);
 ```
 
 ```ts [WebAssembly]
@@ -3173,7 +3159,7 @@ Sample the eased normalized progress (0..1) of the active scaleY command on the 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.scaleYEasingAt(time);
+const result = node3d.scaleYEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3222,9 +3208,9 @@ Append a Z-axis scale command to the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.scaleZ(time, scaleZ);
-const result = await node3d.scaleZ(startTime, endTime, startScaleZ, endScaleZ);
-const result = await node3d.scaleZ(easing, startTime, endTime, startScaleZ, endScaleZ);
+const result = node3d.scaleZ(time, scaleZ);
+const result = node3d.scaleZ(startTime, endTime, startScaleZ, endScaleZ);
+const result = node3d.scaleZ(easing, startTime, endTime, startScaleZ, endScaleZ);
 ```
 
 ```ts [WebAssembly]
@@ -3285,7 +3271,7 @@ Sample the eased normalized progress (0..1) of the active scaleZ command on the 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.scaleZEasingAt(time);
+const result = node3d.scaleZEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3334,8 +3320,8 @@ Set the 3d node's display name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.setName();
-const result = await node3d.setName(name);
+const result = node3d.setName();
+const result = node3d.setName(name);
 ```
 
 ```ts [WebAssembly]
@@ -3388,9 +3374,9 @@ Start a loop command group on the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.startLoopGroup();
-const result = await node3d.startLoopGroup(count);
-const result = await node3d.startLoopGroup(count, options);
+const result = node3d.startLoopGroup();
+const result = node3d.startLoopGroup(count);
+const result = node3d.startLoopGroup(count, options);
 ```
 
 ```ts [WebAssembly]
@@ -3448,9 +3434,9 @@ Start a trigger command group on the 3d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.startTriggerGroup();
-const result = await node3d.startTriggerGroup(endTime);
-const result = await node3d.startTriggerGroup(endTime, options);
+const result = node3d.startTriggerGroup();
+const result = node3d.startTriggerGroup(endTime);
+const result = node3d.startTriggerGroup(endTime, options);
 ```
 
 ```ts [WebAssembly]
@@ -3510,7 +3496,7 @@ Sample the 3d node's transform and object state at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.stateAt(time);
+const result = node3d.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3559,7 +3545,7 @@ Sample the 3d node's world dimensions at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.worldDimensionsAt(time);
+const result = node3d.worldDimensionsAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3608,7 +3594,7 @@ Sample the 3d node's world opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.worldOpacityAt(time);
+const result = node3d.worldOpacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3657,7 +3643,7 @@ Sample the 3d node's world position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.worldPositionAt(time);
+const result = node3d.worldPositionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3706,7 +3692,7 @@ Sample the 3d node's world rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.worldRotationAt(time);
+const result = node3d.worldRotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3755,7 +3741,7 @@ Sample the 3d node's world scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.worldScaleAt(time);
+const result = node3d.worldScaleAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3804,7 +3790,7 @@ Sample the 3d node's world depth at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.worldZDepthAt(time);
+const result = node3d.worldZDepthAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3853,7 +3839,7 @@ Sample the 3d node's local depth at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node3d.zDepthAt(time);
+const result = node3d.zDepthAt(time);
 ```
 
 ```ts [WebAssembly]

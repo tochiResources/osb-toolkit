@@ -33,7 +33,7 @@ Return whether the 3d line is additive at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.additiveAt(time);
+const result = line3d.additiveAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -82,7 +82,7 @@ Sample the 3d line's local anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.anchorAt(time);
+const result = line3d.anchorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -131,7 +131,7 @@ Sample the 3d line's color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.colorAt(time);
+const result = line3d.colorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -180,7 +180,7 @@ Set the 3d line's static configuration (name, layer, export flags, texture and g
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.configure();
+const result = line3d.configure();
 ```
 
 ```ts [WebAssembly]
@@ -222,7 +222,7 @@ Return the 3d line's depth-of-field fallback information at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.dofAt(time);
+const result = line3d.dofAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -271,7 +271,7 @@ Sample the 3d line's end point at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.endAt(time);
+const result = line3d.endAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -320,7 +320,7 @@ Return the 3d line's identity, sprite, endpoint and thickness information.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.info();
+const result = line3d.info();
 ```
 
 ```ts [WebAssembly]
@@ -368,7 +368,7 @@ Return the 3d line's level-of-detail fallback information at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.lodAt(time);
+const result = line3d.lodAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -417,7 +417,7 @@ Sample the 3d line's opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.opacityAt(time);
+const result = line3d.opacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -466,7 +466,7 @@ Sample the 3d line's local position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.positionAt(time);
+const result = line3d.positionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -515,7 +515,7 @@ Sample the 3d line's local rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.rotationAt(time);
+const result = line3d.rotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -564,7 +564,7 @@ Sample the 3d line's local scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.scaleAt(time);
+const result = line3d.scaleAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -613,7 +613,7 @@ Sample the 3d line's start point at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.startAt(time);
+const result = line3d.startAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -662,7 +662,7 @@ Sample the 3d line's full sprite and line state at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.stateAt(time);
+const result = line3d.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -711,7 +711,7 @@ Return the 3d line's active texture path at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.texturePathAt(time);
+const result = line3d.texturePathAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -760,7 +760,7 @@ Sample the 3d line's thickness at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await line3d.thicknessAt(time);
+const result = line3d.thicknessAt(time);
 ```
 
 ```ts [WebAssembly]

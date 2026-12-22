@@ -28,7 +28,7 @@ Add two 3D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector3.add(a, b);
+const result = Vector3.add(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -77,7 +77,7 @@ Compute the cross product of two 3D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector3.cross(a, b);
+const result = Vector3.cross(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -126,7 +126,7 @@ Compute the dot product of two 3D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector3.dot(a, b);
+const result = Vector3.dot(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -175,7 +175,7 @@ Return the length of a 3D vector.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector3.length(value);
+const result = Vector3.length(value);
 ```
 
 ```ts [WebAssembly]
@@ -223,7 +223,7 @@ Linearly interpolate between two 3D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector3.lerp(a, b, t);
+const result = Vector3.lerp(a, b, t);
 ```
 
 ```ts [WebAssembly]
@@ -273,7 +273,7 @@ Multiply two 3D vectors component-wise.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector3.multiply(a, b);
+const result = Vector3.multiply(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -322,7 +322,7 @@ Negate a 3D vector.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector3.negate(value);
+const result = Vector3.negate(value);
 ```
 
 ```ts [WebAssembly]
@@ -370,7 +370,7 @@ Normalize a 3D vector to unit length.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector3.normalize(value);
+const result = Vector3.normalize(value);
 ```
 
 ```ts [WebAssembly]
@@ -418,7 +418,7 @@ Scale a 3D vector by a scalar.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector3.scale(value, factor);
+const result = Vector3.scale(value, factor);
 ```
 
 ```ts [WebAssembly]
@@ -467,7 +467,7 @@ Subtract two 3D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector3.subtract(a, b);
+const result = Vector3.subtract(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -516,7 +516,7 @@ Return the XY components of a 3D vector.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector3.xy(value);
+const result = Vector3.xy(value);
 ```
 
 ```ts [WebAssembly]

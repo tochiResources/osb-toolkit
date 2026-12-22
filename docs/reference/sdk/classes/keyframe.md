@@ -35,9 +35,9 @@ Snap keyframe times to a beat grid with optional offset and subdivision.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.alignKeyframes();
-const result = await Keyframe.alignKeyframes(beat);
-const result = await Keyframe.alignKeyframes(beat, options);
+const result = Keyframe.alignKeyframes();
+const result = Keyframe.alignKeyframes(beat);
+const result = Keyframe.alignKeyframes(beat, options);
 ```
 
 ```ts [WebAssembly]
@@ -98,8 +98,8 @@ Dispatch a raw keyframe helper by name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.call(name);
-const result = await Keyframe.call(name, input);
+const result = Keyframe.call(name);
+const result = Keyframe.call(name, input);
 ```
 
 ```ts [WebAssembly]
@@ -152,8 +152,8 @@ Re-ease keyframe spans by inserting intermediate samples for the requested easin
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.easeKeyframes(easing);
-const result = await Keyframe.easeKeyframes(easing, options);
+const result = Keyframe.easeKeyframes(easing);
+const result = Keyframe.easeKeyframes(easing, options);
 ```
 
 ```ts [WebAssembly]
@@ -209,9 +209,9 @@ Collapse a keyframe channel to a constant value using the chosen mode.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.flatten();
-const result = await Keyframe.flatten(axis);
-const result = await Keyframe.flatten(axis, options);
+const result = Keyframe.flatten();
+const result = Keyframe.flatten(axis);
+const result = Keyframe.flatten(axis, options);
 ```
 
 ```ts [WebAssembly]
@@ -272,9 +272,9 @@ Repeat a keyframe channel several times, optionally ping-ponging copies.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.loopKeyframes();
-const result = await Keyframe.loopKeyframes(channel);
-const result = await Keyframe.loopKeyframes(channel, options);
+const result = Keyframe.loopKeyframes();
+const result = Keyframe.loopKeyframes(channel);
+const result = Keyframe.loopKeyframes(channel, options);
 ```
 
 ```ts [WebAssembly]
@@ -336,8 +336,8 @@ Blend a second keyframe channel into the first by the requested amount.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.mergeKeyframes(other);
-const result = await Keyframe.mergeKeyframes(other, options);
+const result = Keyframe.mergeKeyframes(other);
+const result = Keyframe.mergeKeyframes(other, options);
 ```
 
 ```ts [WebAssembly]
@@ -393,9 +393,9 @@ Reflect keyframe values about a pivot value.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.mirror();
-const result = await Keyframe.mirror(axis);
-const result = await Keyframe.mirror(axis, options);
+const result = Keyframe.mirror();
+const result = Keyframe.mirror(axis);
+const result = Keyframe.mirror(axis, options);
 ```
 
 ```ts [WebAssembly]
@@ -455,9 +455,9 @@ Offset keyframe values by a scalar delta or a delta channel.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.offsetKeyframes();
-const result = await Keyframe.offsetKeyframes(channel);
-const result = await Keyframe.offsetKeyframes(channel, options);
+const result = Keyframe.offsetKeyframes();
+const result = Keyframe.offsetKeyframes(channel);
+const result = Keyframe.offsetKeyframes(channel, options);
 ```
 
 ```ts [WebAssembly]
@@ -517,9 +517,9 @@ Build a sinusoidal pulse channel around a base value with amplitude, frequency a
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.pulse();
-const result = await Keyframe.pulse(amplitude);
-const result = await Keyframe.pulse(amplitude, options);
+const result = Keyframe.pulse();
+const result = Keyframe.pulse(amplitude);
+const result = Keyframe.pulse(amplitude, options);
 ```
 
 ```ts [WebAssembly]
@@ -580,9 +580,9 @@ Add seeded jitter to keyframe values within the requested range and step.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.randomize();
-const result = await Keyframe.randomize(axis);
-const result = await Keyframe.randomize(axis, options);
+const result = Keyframe.randomize();
+const result = Keyframe.randomize(axis);
+const result = Keyframe.randomize(axis, options);
 ```
 
 ```ts [WebAssembly]
@@ -645,9 +645,9 @@ Repeat a keyframe channel several times across a time span.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.repeatKeyframes();
-const result = await Keyframe.repeatKeyframes(channel);
-const result = await Keyframe.repeatKeyframes(channel, options);
+const result = Keyframe.repeatKeyframes();
+const result = Keyframe.repeatKeyframes(channel);
+const result = Keyframe.repeatKeyframes(channel, options);
 ```
 
 ```ts [WebAssembly]
@@ -709,9 +709,9 @@ Resample a keyframe channel to a fixed time step or sample count.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.resampleKeyframes();
-const result = await Keyframe.resampleKeyframes(channel);
-const result = await Keyframe.resampleKeyframes(channel, options);
+const result = Keyframe.resampleKeyframes();
+const result = Keyframe.resampleKeyframes(channel);
+const result = Keyframe.resampleKeyframes(channel, options);
 ```
 
 ```ts [WebAssembly]
@@ -771,9 +771,9 @@ Reverse keyframe timing within a time range while preserving values.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.reverseKeyframes();
-const result = await Keyframe.reverseKeyframes(channel);
-const result = await Keyframe.reverseKeyframes(channel, options);
+const result = Keyframe.reverseKeyframes();
+const result = Keyframe.reverseKeyframes(channel);
+const result = Keyframe.reverseKeyframes(channel, options);
 ```
 
 ```ts [WebAssembly]
@@ -833,8 +833,8 @@ Multiply keyframe values by a scaling factor.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.scaleKeyframes(factor);
-const result = await Keyframe.scaleKeyframes(factor, options);
+const result = Keyframe.scaleKeyframes(factor);
+const result = Keyframe.scaleKeyframes(factor, options);
 ```
 
 ```ts [WebAssembly]
@@ -889,9 +889,9 @@ Generate seeded scattered 3D points around a center with a spread.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.scatter();
-const result = await Keyframe.scatter(count);
-const result = await Keyframe.scatter(count, options);
+const result = Keyframe.scatter();
+const result = Keyframe.scatter(count);
+const result = Keyframe.scatter(count, options);
 ```
 
 ```ts [WebAssembly]
@@ -951,9 +951,9 @@ Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.simplifyKeyframes();
-const result = await Keyframe.simplifyKeyframes(channel);
-const result = await Keyframe.simplifyKeyframes(channel, options);
+const result = Keyframe.simplifyKeyframes();
+const result = Keyframe.simplifyKeyframes(channel);
+const result = Keyframe.simplifyKeyframes(channel, options);
 ```
 
 ```ts [WebAssembly]
@@ -1013,9 +1013,9 @@ Smooth keyframe values with a moving-average window.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.smoothKeyframes();
-const result = await Keyframe.smoothKeyframes(channel);
-const result = await Keyframe.smoothKeyframes(channel, options);
+const result = Keyframe.smoothKeyframes();
+const result = Keyframe.smoothKeyframes(channel);
+const result = Keyframe.smoothKeyframes(channel, options);
 ```
 
 ```ts [WebAssembly]
@@ -1074,7 +1074,7 @@ Return the stagger offset for an element index and step.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Keyframe.stagger(index, step);
+const result = Keyframe.stagger(index, step);
 ```
 
 ```ts [WebAssembly]

@@ -19,8 +19,8 @@ Pack frame images into a sprite atlas and return its frames and output metadata.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await ImageGen.packAtlas(paths, output, maxWidth);
-const result = await ImageGen.packAtlas(paths, output, maxWidth, options);
+const result = ImageGen.packAtlas(paths, output, maxWidth);
+const result = ImageGen.packAtlas(paths, output, maxWidth, options);
 ```
 
 ```ts [WebAssembly]
@@ -75,9 +75,9 @@ Render vector shapes into an image and return its dimensions and metadata.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await ImageGen.renderShapes(width, height, shapes, output);
-const result = await ImageGen.renderShapes(width, height, shapes, output, background);
-const result = await ImageGen.renderShapes(width, height, shapes, output, background, options);
+const result = ImageGen.renderShapes(width, height, shapes, output);
+const result = ImageGen.renderShapes(width, height, shapes, output, background);
+const result = ImageGen.renderShapes(width, height, shapes, output, background, options);
 ```
 
 ```ts [WebAssembly]

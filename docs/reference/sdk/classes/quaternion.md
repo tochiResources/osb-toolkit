@@ -28,7 +28,7 @@ Return the conjugate of a quaternion.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Quaternion.conjugate(quaternion);
+const result = Quaternion.conjugate(quaternion);
 ```
 
 ```ts [WebAssembly]
@@ -76,7 +76,7 @@ Compute the dot product of two quaternions.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Quaternion.dot(a, b);
+const result = Quaternion.dot(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -125,7 +125,7 @@ Build a quaternion from an axis and an angle (radians).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Quaternion.fromAxisAngle(axis, angle);
+const result = Quaternion.fromAxisAngle(axis, angle);
 ```
 
 ```ts [WebAssembly]
@@ -174,7 +174,7 @@ Build a quaternion from intrinsic XYZ Euler angles (radians).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Quaternion.fromEuler(x, y, z);
+const result = Quaternion.fromEuler(x, y, z);
 ```
 
 ```ts [WebAssembly]
@@ -224,7 +224,7 @@ Return the identity quaternion.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Quaternion.identity();
+const result = Quaternion.identity();
 ```
 
 ```ts [WebAssembly]
@@ -266,7 +266,7 @@ Return the length of a quaternion.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Quaternion.length(quaternion);
+const result = Quaternion.length(quaternion);
 ```
 
 ```ts [WebAssembly]
@@ -314,7 +314,7 @@ Multiply two quaternions.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Quaternion.multiply(a, b);
+const result = Quaternion.multiply(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -363,7 +363,7 @@ Normalize a quaternion to unit length.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Quaternion.normalize(quaternion);
+const result = Quaternion.normalize(quaternion);
 ```
 
 ```ts [WebAssembly]
@@ -411,7 +411,7 @@ Rotate a 3D vector by a quaternion.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Quaternion.rotateVector(quaternion, vector);
+const result = Quaternion.rotateVector(quaternion, vector);
 ```
 
 ```ts [WebAssembly]
@@ -460,7 +460,7 @@ Spherically interpolate between two quaternions.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Quaternion.slerp(a, b, t);
+const result = Quaternion.slerp(a, b, t);
 ```
 
 ```ts [WebAssembly]
@@ -510,7 +510,7 @@ Convert a quaternion to a rotation matrix.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Quaternion.toMatrix(quaternion);
+const result = Quaternion.toMatrix(quaternion);
 ```
 
 ```ts [WebAssembly]

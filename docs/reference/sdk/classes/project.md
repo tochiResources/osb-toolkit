@@ -27,7 +27,7 @@ List a project archive's entries without extracting them.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Project.list(bytes);
+const result = Project.list(bytes);
 ```
 
 ```ts [WebAssembly]
@@ -75,8 +75,8 @@ Open a project folder: its manifest, asset files and whether its database exists
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Project.open(root);
-const result = await Project.open(root, options);
+const result = Project.open(root);
+const result = Project.open(root, options);
 ```
 
 ```ts [WebAssembly]
@@ -129,8 +129,8 @@ Pack files into a gzipped project archive.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Project.pack(entries);
-const result = await Project.pack(entries, options);
+const result = Project.pack(entries);
+const result = Project.pack(entries, options);
 ```
 
 ```ts [WebAssembly]
@@ -183,8 +183,8 @@ Pack a project folder (manifest, database and assets, plus extra files) into an 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Project.packFolder(root);
-const result = await Project.packFolder(root, options);
+const result = Project.packFolder(root);
+const result = Project.packFolder(root, options);
 ```
 
 ```ts [WebAssembly]
@@ -240,7 +240,7 @@ Parse project manifest YAML; unknown fields are kept verbatim.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Project.parseManifest(text);
+const result = Project.parseManifest(text);
 ```
 
 ```ts [WebAssembly]
@@ -288,7 +288,7 @@ Set (or with `null` remove) an adapter's data in a manifest's `extensions`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Project.setExtension(manifest, adapterId, value);
+const result = Project.setExtension(manifest, adapterId, value);
 ```
 
 ```ts [WebAssembly]
@@ -338,8 +338,8 @@ Read the live-extraction rows (compositions, layers, keyframes) of a project fol
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Project.snapshotAe(root);
-const result = await Project.snapshotAe(root, options);
+const result = Project.snapshotAe(root);
+const result = Project.snapshotAe(root, options);
 ```
 
 ```ts [WebAssembly]
@@ -392,7 +392,7 @@ Unpack a project archive's files (unsafe paths are rejected).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Project.unpack(bytes);
+const result = Project.unpack(bytes);
 ```
 
 ```ts [WebAssembly]
@@ -440,8 +440,8 @@ Extract a project archive (bytes or file) into a folder and return its manifest.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Project.unpackFolder(target);
-const result = await Project.unpackFolder(target, options);
+const result = Project.unpackFolder(target);
+const result = Project.unpackFolder(target, options);
 ```
 
 ```ts [WebAssembly]
@@ -496,7 +496,7 @@ Write a project manifest as YAML.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Project.writeManifest(manifest);
+const result = Project.writeManifest(manifest);
 ```
 
 ```ts [WebAssembly]

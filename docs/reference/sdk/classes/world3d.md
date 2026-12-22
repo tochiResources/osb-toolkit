@@ -18,9 +18,9 @@ Create a world value with an initial empty 3D scene, its default 20x scene-space
 ::: code-group
 
 ```ts [TypeScript]
-const result = await world3d.create();
-const result = await world3d.create(children);
-const result = await world3d.create(children, options);
+const result = world3d.create();
+const result = world3d.create(children);
+const result = world3d.create(children, options);
 ```
 
 ```ts [WebAssembly]

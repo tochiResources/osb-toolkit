@@ -60,7 +60,7 @@ Append a child object to a 3D parent object and return the updated object.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.addChild(child);
+const result = object3d.addChild(child);
 ```
 
 ```ts [WebAssembly]
@@ -109,7 +109,7 @@ Append several children to a 3D parent object and return the updated object.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.addChildren(children);
+const result = object3d.addChildren(children);
 ```
 
 ```ts [WebAssembly]
@@ -158,7 +158,7 @@ Sample the 2D (3D) object's local anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.anchorAt(time);
+const result = object3d.anchorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -207,7 +207,7 @@ Sample the 3D object's local X anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.anchorXAt(time);
+const result = object3d.anchorXAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -256,7 +256,7 @@ Sample the 3D object's local Y anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.anchorYAt(time);
+const result = object3d.anchorYAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -305,7 +305,7 @@ Sample the 3D object's local Z anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.anchorZAt(time);
+const result = object3d.anchorZAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -354,9 +354,9 @@ Apply a color command to the 2D (3D) object and its descendants.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.color(time, color);
-const result = await object3d.color(startTime, endTime, startColor, endColor);
-const result = await object3d.color(easing, startTime, endTime, startColor, endColor);
+const result = object3d.color(time, color);
+const result = object3d.color(startTime, endTime, startColor, endColor);
+const result = object3d.color(easing, startTime, endTime, startColor, endColor);
 ```
 
 ```ts [WebAssembly]
@@ -418,7 +418,7 @@ Sample the 2D (3D) object's color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.colorAt(time);
+const result = object3d.colorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -467,7 +467,7 @@ Sample the eased normalized progress (0..1) of the active color command on the O
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.colorEasingAt(time);
+const result = object3d.colorEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -516,9 +516,9 @@ Apply a color-HSB command to the 2D (3D) object and its descendants.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.colorHsb(time, color);
-const result = await object3d.colorHsb(startTime, endTime, startColor, endColor);
-const result = await object3d.colorHsb(easing, startTime, endTime, startColor, endColor);
+const result = object3d.colorHsb(time, color);
+const result = object3d.colorHsb(startTime, endTime, startColor, endColor);
+const result = object3d.colorHsb(easing, startTime, endTime, startColor, endColor);
 ```
 
 ```ts [WebAssembly]
@@ -580,7 +580,7 @@ Sample the 2D (3D) object's color-HSB value at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.colorHsbAt(time);
+const result = object3d.colorHsbAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -629,7 +629,7 @@ Sample the eased normalized progress (0..1) of the active colorHsb command on th
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.colorHsbEasingAt(time);
+const result = object3d.colorHsbEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -678,7 +678,7 @@ Set the 3D object's static configuration (name, layer, export flags) and return 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.configure();
+const result = object3d.configure();
 ```
 
 ```ts [WebAssembly]
@@ -720,9 +720,9 @@ Apply an opacity fade command to the 2D (3D) object and its descendants.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.fade(time, fade);
-const result = await object3d.fade(startTime, endTime, startFade, endFade);
-const result = await object3d.fade(easing, startTime, endTime, startFade, endFade);
+const result = object3d.fade(time, fade);
+const result = object3d.fade(startTime, endTime, startFade, endFade);
+const result = object3d.fade(easing, startTime, endTime, startFade, endFade);
 ```
 
 ```ts [WebAssembly]
@@ -784,7 +784,7 @@ Sample the eased normalized progress (0..1) of the active fade command on the Ob
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.fadeEasingAt(time);
+const result = object3d.fadeEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -833,7 +833,7 @@ Return the child at an index of a 3D parent object, such as one unit of a text.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.getChild(index);
+const result = object3d.getChild(index);
 ```
 
 ```ts [WebAssembly]
@@ -882,7 +882,7 @@ Return the 2D (3D) object's identity, hierarchy and configuration information.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.info();
+const result = object3d.info();
 ```
 
 ```ts [WebAssembly]
@@ -930,7 +930,7 @@ Return whether the 2D (3D) object has active commands at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.isActive(time);
+const result = object3d.isActive(time);
 ```
 
 ```ts [WebAssembly]
@@ -979,7 +979,7 @@ Sample the 2D (3D) object's opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.opacityAt(time);
+const result = object3d.opacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1028,9 +1028,9 @@ Return the 2D (3D) object's parent in its scene tree, when present.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.parent();
-const result = await object3d.parent(scene);
-const result = await object3d.parent(scene, options);
+const result = object3d.parent();
+const result = object3d.parent(scene);
+const result = object3d.parent(scene, options);
 ```
 
 ```ts [WebAssembly]
@@ -1089,7 +1089,7 @@ Sample the 2D (3D) object's local position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.positionAt(time);
+const result = object3d.positionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1138,7 +1138,7 @@ Sample the 3D object's local X position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.positionXAt(time);
+const result = object3d.positionXAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1187,7 +1187,7 @@ Sample the 3D object's local Y position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.positionYAt(time);
+const result = object3d.positionYAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1236,7 +1236,7 @@ Sample the 3D object's local Z position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.positionZAt(time);
+const result = object3d.positionZAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1285,7 +1285,7 @@ Remove a child by index from a 3D parent object and return the updated object.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.removeChild(index);
+const result = object3d.removeChild(index);
 ```
 
 ```ts [WebAssembly]
@@ -1334,7 +1334,7 @@ Remove several children by index from a 3D parent object and return the updated 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.removeChildren(indexes);
+const result = object3d.removeChildren(indexes);
 ```
 
 ```ts [WebAssembly]
@@ -1383,7 +1383,7 @@ Sample the 2D (3D) object's local rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.rotationAt(time);
+const result = object3d.rotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1432,7 +1432,7 @@ Sample the 3D object's local X rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.rotationXAt(time);
+const result = object3d.rotationXAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1481,7 +1481,7 @@ Sample the 3D object's local Y rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.rotationYAt(time);
+const result = object3d.rotationYAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1530,7 +1530,7 @@ Sample the 3D object's local Z rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.rotationZAt(time);
+const result = object3d.rotationZAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1579,7 +1579,7 @@ Sample the 2D (3D) object's local scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.scaleAt(time);
+const result = object3d.scaleAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1628,7 +1628,7 @@ Sample the 3D object's local X scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.scaleXAt(time);
+const result = object3d.scaleXAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1677,7 +1677,7 @@ Sample the 3D object's local Y scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.scaleYAt(time);
+const result = object3d.scaleYAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1726,7 +1726,7 @@ Sample the 3D object's local Z scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.scaleZAt(time);
+const result = object3d.scaleZAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1775,7 +1775,7 @@ Set whether the 2D (3D) object is excluded from output.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.setExclude(exclude);
+const result = object3d.setExclude(exclude);
 ```
 
 ```ts [WebAssembly]
@@ -1824,7 +1824,7 @@ Sample a 3D object node's world transform, opacity and depth state at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.stateAt(time);
+const result = object3d.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1873,7 +1873,7 @@ Return the 2D (3D) object subtree's keyframed time span.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.timeRange();
+const result = object3d.timeRange();
 ```
 
 ```ts [WebAssembly]
@@ -1921,7 +1921,7 @@ Sample the 2D (3D) object's world anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.worldAnchorAt(time);
+const result = object3d.worldAnchorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1970,7 +1970,7 @@ Sample the 2D (3D) object's world color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.worldColorAt(time);
+const result = object3d.worldColorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2019,7 +2019,7 @@ Sample the 2D (3D) object's world opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.worldOpacityAt(time);
+const result = object3d.worldOpacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2068,7 +2068,7 @@ Sample the 2D (3D) object's world position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.worldPositionAt(time);
+const result = object3d.worldPositionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2117,7 +2117,7 @@ Sample the 2D (3D) object's world rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.worldRotationAt(time);
+const result = object3d.worldRotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2166,7 +2166,7 @@ Sample the 2D (3D) object's world scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object3d.worldScaleAt(time);
+const result = object3d.worldScaleAt(time);
 ```
 
 ```ts [WebAssembly]

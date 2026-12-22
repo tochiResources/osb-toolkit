@@ -24,8 +24,10 @@ in-memory filesystem), or in TypeScript the resolved `node`/`browser`/`auto`
 host context. Write results report whether content was persisted through their
 `written` flag. Set `dispose: false` to keep the runtime alive after the
 callback for explicit cleanup; the callback's result (for example the built
-storyboard model) is returned. The default client also exposes this as
-`client.create(...)` with the same overloads. Generated methods likewise take
+storyboard model) is returned. The runtime client returned by `createClient()`
+also exposes this as `client.create(...)` with the same overloads. The package
+exports no default client singleton; create an instance explicitly when you
+want the client facade. Generated methods likewise take
 required fields positionally (for example
 `layer.createSprite('sb/dot.png', OsbOrigin.Centre)`) before the options form.
 
@@ -108,9 +110,11 @@ The cross-platform build pipeline is driven by `yarn sdk:build` (see
 native runtime libraries and built SDK packages for each target under
 `dist/sdk/<target>/` with a manifest, and `yarn sdk:test --target <target>` runs
 the examples in `examples/` against those staged packages (switching imports
-from workspace sources to the built artifacts). The dbx-managed
-`.github/workflows/sdk.yml` matrix runs the same build/test flow on Windows,
-Linux, macOS and WASM runners.
+from workspace sources to the built artifacts). Rust and SDK builds default to
+the debug/dev profile; pass `--release` (or use `yarn sdk:build:release`) only
+when release artifacts are needed. The dbx-managed `.github/workflows/sdk.yml`
+matrix runs the debug build/test flow on Windows, Linux, macOS and WASM runners,
+while `.github/workflows/release.yml` uses `yarn sdk:build:release`.
 
 Changelog versioning uses the `individual` target so each workspace only bumps
 when its own source or a dependency changed. The top-level `changelog` config
@@ -254,8 +258,9 @@ Rust). The `byIndex` and `byIndexReversed` sorters compare `sortIndex`, while
 ## `.osb` parsing and export
 
 ```ts
-import { client } from '@tochii/osb-sdk-js';
+import { createClient } from '@tochii/osb-sdk-js';
 
+const client = createClient();
 const text = await client.io.readString({ path: 'storyboard.osb' });
 
 // Parse into the typed model (summary/validation path).
@@ -451,6 +456,7 @@ SDK's `Parsing` and `Optimize` clients.
 
 ## Scene values
 
+These snippets use `client`, created with `const client = createClient();`.
 Scenes are values and bake themselves. Generators create scenes, cameras,
 worlds, groups and timelines; layers and groups create layer-bound storyboard
 sprites, animations and samples; and the 2D/3D scene value clients create their

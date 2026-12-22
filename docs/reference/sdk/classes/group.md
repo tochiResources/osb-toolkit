@@ -46,7 +46,7 @@ Record a depth index on the group for ordering diagnostics and exports.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.addIndex(index);
+const result = group.addIndex(index);
 ```
 
 ```ts [WebAssembly]
@@ -95,7 +95,7 @@ Move the group to a different standard osu! layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.changePosition(osbLayer);
+const result = group.changePosition(osbLayer);
 ```
 
 ```ts [WebAssembly]
@@ -144,9 +144,9 @@ Remove all transform commands from the group and report whether any were cleared
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.clearAllCommands();
-const result = await group.clearAllCommands(cleanCut);
-const result = await group.clearAllCommands(cleanCut, options);
+const result = group.clearAllCommands();
+const result = group.clearAllCommands(cleanCut);
+const result = group.clearAllCommands(cleanCut, options);
 ```
 
 ```ts [WebAssembly]
@@ -205,8 +205,8 @@ Clear group transform commands matching a kind or time range.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.clearCommands(kind);
-const result = await group.clearCommands(kind, options);
+const result = group.clearCommands(kind);
+const result = group.clearCommands(kind, options);
 ```
 
 ```ts [WebAssembly]
@@ -262,10 +262,10 @@ Append a transform command to the group that applies vector math to all descenda
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.command(kind, time, value);
-const result = await group.command(kind, startTime, endTime, startValue, endValue);
-const result = await group.command(kind, easing, startTime, endTime, startValue, endValue);
-const result = await group.command(kind, easing, startTime, endTime, startValue, endValue, options);
+const result = group.command(kind, time, value);
+const result = group.command(kind, startTime, endTime, startValue, endValue);
+const result = group.command(kind, easing, startTime, endTime, startValue, endValue);
+const result = group.command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```ts [WebAssembly]
@@ -332,7 +332,7 @@ Return the group's transform commands, loops and triggers.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.commands();
+const result = group.commands();
 ```
 
 ```ts [WebAssembly]
@@ -380,7 +380,7 @@ Return command counts, costs, bounds and diagnostics for the group transform.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.commandStats();
+const result = group.commandStats();
 ```
 
 ```ts [WebAssembly]
@@ -428,16 +428,8 @@ Create an animation sprite inside this group and return its layer/sprite handle.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.createAnimation(path, frames, frameDelay, loopType, origin, position);
-const result = await group.createAnimation(
-  path,
-  frames,
-  frameDelay,
-  loopType,
-  origin,
-  position,
-  layer
-);
+const result = group.createAnimation(path, frames, frameDelay, loopType, origin, position);
+const result = group.createAnimation(path, frames, frameDelay, loopType, origin, position, layer);
 ```
 
 ```ts [WebAssembly]
@@ -496,7 +488,7 @@ Create a nested child group inside this group and return its handle.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.createGroup();
+const result = group.createGroup();
 ```
 
 ```ts [WebAssembly]
@@ -544,9 +536,9 @@ Create a sound sample inside this group and return its layer/sample handle.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.createSample(path, time);
-const result = await group.createSample(path, time, volume);
-const result = await group.createSample(path, time, volume, layer);
+const result = group.createSample(path, time);
+const result = group.createSample(path, time, volume);
+const result = group.createSample(path, time, volume, layer);
 ```
 
 ```ts [WebAssembly]
@@ -606,9 +598,9 @@ Create a sprite inside this group and return its layer/sprite handle.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.createSprite(path, origin);
-const result = await group.createSprite(path, origin, position);
-const result = await group.createSprite(path, origin, position, layer);
+const result = group.createSprite(path, origin);
+const result = group.createSprite(path, origin, position);
+const result = group.createSprite(path, origin, position, layer);
 ```
 
 ```ts [WebAssembly]
@@ -668,11 +660,11 @@ Create a text as a sprite group on this group: one sprite per letter, word, sent
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.createText(text);
-const result = await group.createText(text, position);
-const result = await group.createText(text, position, unit);
-const result = await group.createText(text, position, unit, style);
-const result = await group.createText(text, position, unit, style, options);
+const result = group.createText(text);
+const result = group.createText(text, position);
+const result = group.createText(text, position, unit);
+const result = group.createText(text, position, unit, style);
+const result = group.createText(text, position, unit, style, options);
 ```
 
 ```ts [WebAssembly]
@@ -742,7 +734,7 @@ Discard the group and its contents from the storyboard, returning the top-level 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.discard();
+const result = group.discard();
 ```
 
 ```ts [WebAssembly]
@@ -790,7 +782,7 @@ Exclude a direct child sprite of the group from output and report whether it exi
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.discardSprite();
+const result = group.discardSprite();
 ```
 
 ```ts [WebAssembly]
@@ -839,7 +831,7 @@ Flush zero-duration sprites from the group and return the removed count.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.flush();
+const result = group.flush();
 ```
 
 ```ts [WebAssembly]
@@ -887,7 +879,7 @@ Look up a animation on the group by index.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.getAnimation(index);
+const result = group.getAnimation(index);
 ```
 
 ```ts [WebAssembly]
@@ -936,7 +928,7 @@ Look up a sample on the group by index.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.getSample(index);
+const result = group.getSample(index);
 ```
 
 ```ts [WebAssembly]
@@ -985,7 +977,7 @@ Look up a sprite (animations excluded) on the group by index.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.getSprite(index);
+const result = group.getSprite(index);
 ```
 
 ```ts [WebAssembly]
@@ -1034,7 +1026,7 @@ Return the group's recorded depth indexes with their lowest and highest bounds.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.indexes();
+const result = group.indexes();
 ```
 
 ```ts [WebAssembly]
@@ -1082,8 +1074,8 @@ Check whether the group's sampled bounds intersect the screen at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.inScreenBounds(time, size);
-const result = await group.inScreenBounds(time, size, options);
+const result = group.inScreenBounds(time, size);
+const result = group.inScreenBounds(time, size, options);
 ```
 
 ```ts [WebAssembly]
@@ -1139,7 +1131,7 @@ Return whether any group transform command is active at the requested time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.isActive(time);
+const result = group.isActive(time);
 ```
 
 ```ts [WebAssembly]
@@ -1188,7 +1180,7 @@ Move the group first among its siblings so it draws below them.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.moveToBottom();
+const result = group.moveToBottom();
 ```
 
 ```ts [WebAssembly]
@@ -1236,7 +1228,7 @@ Move the group last among its siblings so it draws above them.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.moveToTop();
+const result = group.moveToTop();
 ```
 
 ```ts [WebAssembly]
@@ -1284,7 +1276,7 @@ Set whether the group's children are emitted in reverse depth order.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.reverseDepth(value);
+const result = group.reverseDepth(value);
 ```
 
 ```ts [WebAssembly]
@@ -1333,7 +1325,7 @@ Return the sound samples directly attached to this group.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.samples();
+const result = group.samples();
 ```
 
 ```ts [WebAssembly]
@@ -1381,9 +1373,9 @@ Update the group's initial position, scale, rotation, opacity, color, anchor or 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.setInitialState();
-const result = await group.setInitialState(additive);
-const result = await group.setInitialState(additive, options);
+const result = group.setInitialState();
+const result = group.setInitialState(additive);
+const result = group.setInitialState(additive, options);
 ```
 
 ```ts [WebAssembly]
@@ -1448,7 +1440,7 @@ Return the sprites directly attached to this group.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.sprites();
+const result = group.sprites();
 ```
 
 ```ts [WebAssembly]
@@ -1496,7 +1488,7 @@ Sample the group's transform state at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.stateAt(time);
+const result = group.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1545,7 +1537,7 @@ Return the group's transform command time span.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await group.timeRange();
+const result = group.timeRange();
 ```
 
 ```ts [WebAssembly]

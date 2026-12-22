@@ -29,7 +29,7 @@ Return the beat duration in milliseconds from the timing point active at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await beatmap.beatDurationAt(time);
+const result = beatmap.beatDurationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -78,7 +78,7 @@ Return the beats per minute from the timing point active at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await beatmap.bpmAt(time);
+const result = beatmap.bpmAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -127,7 +127,7 @@ Update the beatmap runtime value's metadata fields and return it.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await beatmap.configure();
+const result = beatmap.configure();
 ```
 
 ```ts [WebAssembly]
@@ -180,7 +180,7 @@ Return the control point active at a time, or no result when none applies.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await beatmap.controlPointAt(time);
+const result = beatmap.controlPointAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -229,7 +229,7 @@ Return every timing and inherited control point in playback order.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await beatmap.controlPoints();
+const result = beatmap.controlPoints();
 ```
 
 ```ts [WebAssembly]
@@ -277,7 +277,7 @@ Scale a difficulty setting between min, mid and max across difficulty 0..10.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await beatmap.difficultyRange(difficulty, min, mid, max);
+const result = beatmap.difficultyRange(difficulty, min, mid, max);
 ```
 
 ```ts [WebAssembly]
@@ -328,7 +328,7 @@ Return the number of hit objects in the beatmap.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await beatmap.hitObjectCount();
+const result = beatmap.hitObjectCount();
 ```
 
 ```ts [WebAssembly]
@@ -376,7 +376,7 @@ Return the beatmap's hit objects with their geometry, timing and sample data.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await beatmap.hitObjects();
+const result = beatmap.hitObjects();
 ```
 
 ```ts [WebAssembly]
@@ -424,7 +424,7 @@ Return the beatmap's metadata, timing points and hit objects.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await beatmap.info();
+const result = beatmap.info();
 ```
 
 ```ts [WebAssembly]
@@ -472,7 +472,7 @@ Return the red (uninherited) timing point active at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await beatmap.timingPointAt(time);
+const result = beatmap.timingPointAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -521,7 +521,7 @@ Return all red timing points in the beatmap.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await beatmap.timingPoints();
+const result = beatmap.timingPoints();
 ```
 
 ```ts [WebAssembly]
@@ -569,7 +569,7 @@ Generate snap ticks across a time range using the beatmap's timing points.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await beatmap.timingTicks(startTime, endTime, snapDivisor);
+const result = beatmap.timingTicks(startTime, endTime, snapDivisor);
 ```
 
 ```ts [WebAssembly]

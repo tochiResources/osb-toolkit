@@ -22,7 +22,7 @@ Set the sample's static configuration (export flag and in/out points; a sample p
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sample.configure();
+const result = sample.configure();
 ```
 
 ```ts [WebAssembly]
@@ -73,9 +73,9 @@ Create a sound sample on a target layer and return its handle.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sample.create(path, time);
-const result = await sample.create(path, time, volume);
-const result = await sample.create(path, time, volume, layer);
+const result = sample.create(path, time);
+const result = sample.create(path, time, volume);
+const result = sample.create(path, time, volume, layer);
 ```
 
 ```ts [WebAssembly]
@@ -135,7 +135,7 @@ Return a sample's path, time, volume and exclusion state.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sample.info();
+const result = sample.info();
 ```
 
 ```ts [WebAssembly]
@@ -184,7 +184,7 @@ Set whether a sample is excluded from storyboard output.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sample.setExclude(exclude);
+const result = sample.setExclude(exclude);
 ```
 
 ```ts [WebAssembly]
@@ -234,8 +234,8 @@ Write a sample as its .osb line with optional export settings.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sample.writeOsb();
-const result = await sample.writeOsb(exportSettings);
+const result = sample.writeOsb();
+const result = sample.writeOsb(exportSettings);
 ```
 
 ```ts [WebAssembly]

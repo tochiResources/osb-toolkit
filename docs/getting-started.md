@@ -20,19 +20,28 @@ yarn test
 ## Build
 
 ```bash
-yarn build          # TypeScript packages
-yarn build:native   # the osb-native C ABI
+yarn build          # TypeScript packages (debug/dev profile)
+yarn build:native   # the osb-native C ABI (debug/dev profile)
 yarn openapi        # regenerate the contract and every SDK
 ```
+
+Rust and SDK builds default to the debug/dev profile. Only build for release when
+you need optimized artifacts: pass `--release` (for example
+`yarn sdk:build --release`) or use the dedicated release scripts
+(`yarn build:release`, `yarn build:native:release`, `yarn sdk:build:release`).
 
 ## Use an SDK
 
 ```ts
-import { Core, client } from '@tochii/osb-sdk-js';
+import { createClient } from '@tochii/osb-sdk-js';
 
-const beatmap = await Core.parsing.parseOsu({ text });
+const client = createClient();
+const beatmap = await client.parsing.parseOsu({ text });
 const report = await client.diagnostics.diagnoseOsu({ text });
 ```
+
+The package does not export a default client singleton; call `createClient()` when
+you need a client instance.
 
 The same surface is generated for C#, Python, Go, Java, C++, Rust, WebAssembly and TypeScript.
 

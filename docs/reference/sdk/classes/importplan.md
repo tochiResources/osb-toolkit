@@ -22,9 +22,9 @@ Bake an After Effects project into a storyboard with texture rendering for shape
 ::: code-group
 
 ```ts [TypeScript]
-const result = await ImportPlan.bakeAeProject(project);
-const result = await ImportPlan.bakeAeProject(project, options);
-const result = await ImportPlan.bakeAeProject(project, options, generate);
+const result = ImportPlan.bakeAeProject(project);
+const result = ImportPlan.bakeAeProject(project, options);
+const result = ImportPlan.bakeAeProject(project, options, generate);
 ```
 
 ```ts [WebAssembly]
@@ -82,8 +82,8 @@ The storyboard base name for a mapset folder and optional beatmap metadata: `<ma
 ::: code-group
 
 ```ts [TypeScript]
-const result = await ImportPlan.baseName(mapset);
-const result = await ImportPlan.baseName(mapset, options);
+const result = ImportPlan.baseName(mapset);
+const result = ImportPlan.baseName(mapset, options);
 ```
 
 ```ts [WebAssembly]
@@ -137,8 +137,8 @@ Plan a storyboard's import into After Effects: one host layer per sprite, animat
 ::: code-group
 
 ```ts [TypeScript]
-const result = await ImportPlan.create(storyboard);
-const result = await ImportPlan.create(storyboard, options);
+const result = ImportPlan.create(storyboard);
+const result = ImportPlan.create(storyboard, options);
 ```
 
 ```ts [WebAssembly]
@@ -191,8 +191,8 @@ Estimate how long a host takes to materialize an import plan at a layers-per-com
 ::: code-group
 
 ```ts [TypeScript]
-const result = await ImportPlan.estimate(plan);
-const result = await ImportPlan.estimate(plan, options);
+const result = ImportPlan.estimate(plan);
+const result = ImportPlan.estimate(plan, options);
 ```
 
 ```ts [WebAssembly]
@@ -245,9 +245,9 @@ Bake an After Effects project into a storyboard: each supported, visible layer b
 ::: code-group
 
 ```ts [TypeScript]
-const result = await ImportPlan.fromAeProject(project);
-const result = await ImportPlan.fromAeProject(project, options);
-const result = await ImportPlan.fromAeProject(project, options, generate);
+const result = ImportPlan.fromAeProject(project);
+const result = ImportPlan.fromAeProject(project, options);
+const result = ImportPlan.fromAeProject(project, options, generate);
 ```
 
 ```ts [WebAssembly]

@@ -23,8 +23,8 @@ Parse a glTF binary or text mesh into a 3D mesh node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Parsing.parseGltf(bytes);
-const result = await Parsing.parseGltf(bytes, options);
+const result = Parsing.parseGltf(bytes);
+const result = Parsing.parseGltf(bytes, options);
 ```
 
 ```ts [WebAssembly]
@@ -77,8 +77,8 @@ Parse Wavefront OBJ text into a 3D mesh node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Parsing.parseObj(text);
-const result = await Parsing.parseObj(text, options);
+const result = Parsing.parseObj(text);
+const result = Parsing.parseObj(text, options);
 ```
 
 ```ts [WebAssembly]
@@ -131,7 +131,7 @@ Parse .osb storyboard text into a sprite-count summary.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Parsing.parseOsb(text);
+const result = Parsing.parseOsb(text);
 ```
 
 ```ts [WebAssembly]
@@ -179,7 +179,7 @@ Parse .osu beatmap text into the typed beatmap model.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Parsing.parseOsu(text);
+const result = Parsing.parseOsu(text);
 ```
 
 ```ts [WebAssembly]
@@ -227,8 +227,8 @@ Parse binary or text STL mesh data into a 3D mesh node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Parsing.parseStl(bytes);
-const result = await Parsing.parseStl(bytes, options);
+const result = Parsing.parseStl(bytes);
+const result = Parsing.parseStl(bytes, options);
 ```
 
 ```ts [WebAssembly]
@@ -281,7 +281,7 @@ Parse .osb (or .osu [Events]) storyboard text into the storyboard model: layers,
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Parsing.parseStoryboard(text);
+const result = Parsing.parseStoryboard(text);
 ```
 
 ```ts [WebAssembly]

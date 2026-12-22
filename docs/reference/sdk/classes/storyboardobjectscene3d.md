@@ -19,10 +19,10 @@ Resolve or create a storyboard layer by name or index and bind it to the 2D obje
 ::: code-group
 
 ```ts [TypeScript]
-const result = await storyboardObjectScene3d.getLayer2d();
-const result = await storyboardObjectScene3d.getLayer2d(name);
-const result = await storyboardObjectScene3d.getLayer2d(name, osbLayer);
-const result = await storyboardObjectScene3d.getLayer2d(name, osbLayer, options);
+const result = storyboardObjectScene3d.getLayer2d();
+const result = storyboardObjectScene3d.getLayer2d(name);
+const result = storyboardObjectScene3d.getLayer2d(name, osbLayer);
+const result = storyboardObjectScene3d.getLayer2d(name, osbLayer, options);
 ```
 
 ```ts [WebAssembly]
@@ -85,10 +85,10 @@ Resolve or create a storyboard layer by name or index and bind it to the 3D obje
 ::: code-group
 
 ```ts [TypeScript]
-const result = await storyboardObjectScene3d.getLayer3d();
-const result = await storyboardObjectScene3d.getLayer3d(name);
-const result = await storyboardObjectScene3d.getLayer3d(name, osbLayer);
-const result = await storyboardObjectScene3d.getLayer3d(name, osbLayer, options);
+const result = storyboardObjectScene3d.getLayer3d();
+const result = storyboardObjectScene3d.getLayer3d(name);
+const result = storyboardObjectScene3d.getLayer3d(name, osbLayer);
+const result = storyboardObjectScene3d.getLayer3d(name, osbLayer, options);
 ```
 
 ```ts [WebAssembly]

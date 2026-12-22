@@ -20,8 +20,8 @@ Dispatch a shared motion-graphics helper by name with a raw input object.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Helpers.call(name);
-const result = await Helpers.call(name, input);
+const result = Helpers.call(name);
+const result = Helpers.call(name, input);
 ```
 
 ```ts [WebAssembly]
@@ -74,8 +74,8 @@ Dispatch a storyboard command helper such as select, shift or merge by name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Helpers.commands(name);
-const result = await Helpers.commands(name, input);
+const result = Helpers.commands(name);
+const result = Helpers.commands(name, input);
 ```
 
 ```ts [WebAssembly]
@@ -128,8 +128,8 @@ Dispatch a keyframe channel helper such as flatten, scale or align by name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Helpers.keyframes(name);
-const result = await Helpers.keyframes(name, input);
+const result = Helpers.keyframes(name);
+const result = Helpers.keyframes(name, input);
 ```
 
 ```ts [WebAssembly]

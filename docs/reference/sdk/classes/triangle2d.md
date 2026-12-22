@@ -31,7 +31,7 @@ Return whether the 2d triangle is additive at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.additiveAt(time);
+const result = triangle2d.additiveAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -80,7 +80,7 @@ Sample the 2d triangle's local anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.anchorAt(time);
+const result = triangle2d.anchorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -129,7 +129,7 @@ Sample the 2d triangle's color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.colorAt(time);
+const result = triangle2d.colorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -178,7 +178,7 @@ Set the 2d triangle's static configuration (name, layer, export flags, texture a
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.configure();
+const result = triangle2d.configure();
 ```
 
 ```ts [WebAssembly]
@@ -220,7 +220,7 @@ Return the 2d triangle's depth-of-field fallback information at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.dofAt(time);
+const result = triangle2d.dofAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -269,7 +269,7 @@ Return the 2d triangle's identity, sprite, points and bitmap-size information.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.info();
+const result = triangle2d.info();
 ```
 
 ```ts [WebAssembly]
@@ -317,7 +317,7 @@ Return the 2d triangle's level-of-detail fallback information at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.lodAt(time);
+const result = triangle2d.lodAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -366,7 +366,7 @@ Sample the 2d triangle's opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.opacityAt(time);
+const result = triangle2d.opacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -415,7 +415,7 @@ Sample the 2d triangle's points at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.pointsAt(time);
+const result = triangle2d.pointsAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -464,7 +464,7 @@ Sample the 2d triangle's local position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.positionAt(time);
+const result = triangle2d.positionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -513,7 +513,7 @@ Sample the 2d triangle's local rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.rotationAt(time);
+const result = triangle2d.rotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -562,7 +562,7 @@ Sample the 2d triangle's local scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.scaleAt(time);
+const result = triangle2d.scaleAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -611,7 +611,7 @@ Sample the 2d triangle's full sprite and triangle state at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.stateAt(time);
+const result = triangle2d.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -660,7 +660,7 @@ Return the 2d triangle's active texture path at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await triangle2d.texturePathAt(time);
+const result = triangle2d.texturePathAt(time);
 ```
 
 ```ts [WebAssembly]

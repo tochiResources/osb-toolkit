@@ -33,7 +33,7 @@ Compute the determinant of a 4x4 matrix.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.determinant(value);
+const result = Matrix4.determinant(value);
 ```
 
 ```ts [WebAssembly]
@@ -81,7 +81,7 @@ Build a rotation matrix from intrinsic XYZ Euler angles (radians).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.fromEuler(x, y, z);
+const result = Matrix4.fromEuler(x, y, z);
 ```
 
 ```ts [WebAssembly]
@@ -131,7 +131,7 @@ Convert a quaternion to a rotation matrix.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.fromQuaternion(quaternion);
+const result = Matrix4.fromQuaternion(quaternion);
 ```
 
 ```ts [WebAssembly]
@@ -179,7 +179,7 @@ Return the 4x4 identity matrix.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.identity();
+const result = Matrix4.identity();
 ```
 
 ```ts [WebAssembly]
@@ -221,7 +221,7 @@ Build a right-handed look-at view matrix.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.lookAt(eye, target, up);
+const result = Matrix4.lookAt(eye, target, up);
 ```
 
 ```ts [WebAssembly]
@@ -271,7 +271,7 @@ Multiply two 4x4 matrices.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.multiply(a, b);
+const result = Matrix4.multiply(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -320,7 +320,7 @@ Build a right-handed orthographic projection matrix.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.orthographic(left, right, bottom, top, near, far);
+const result = Matrix4.orthographic(left, right, bottom, top, near, far);
 ```
 
 ```ts [WebAssembly]
@@ -373,7 +373,7 @@ Build a right-handed perspective projection matrix.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.perspective(fovY, aspect, near, far);
+const result = Matrix4.perspective(fovY, aspect, near, far);
 ```
 
 ```ts [WebAssembly]
@@ -424,7 +424,7 @@ Build a rotation matrix around the X axis (radians).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.rotationX(angle);
+const result = Matrix4.rotationX(angle);
 ```
 
 ```ts [WebAssembly]
@@ -472,7 +472,7 @@ Build a rotation matrix around the Y axis (radians).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.rotationY(angle);
+const result = Matrix4.rotationY(angle);
 ```
 
 ```ts [WebAssembly]
@@ -520,7 +520,7 @@ Build a rotation matrix around the Z axis (radians).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.rotationZ(angle);
+const result = Matrix4.rotationZ(angle);
 ```
 
 ```ts [WebAssembly]
@@ -568,7 +568,7 @@ Build a scale matrix.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.scale(scale);
+const result = Matrix4.scale(scale);
 ```
 
 ```ts [WebAssembly]
@@ -616,7 +616,7 @@ Project a 3D point through a 4x4 matrix.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.transformPoint(matrix, point);
+const result = Matrix4.transformPoint(matrix, point);
 ```
 
 ```ts [WebAssembly]
@@ -665,7 +665,7 @@ Transform a 4D vector by a 4x4 matrix.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.transformVector(matrix, vector);
+const result = Matrix4.transformVector(matrix, vector);
 ```
 
 ```ts [WebAssembly]
@@ -714,7 +714,7 @@ Build a translation matrix.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.translation(translation);
+const result = Matrix4.translation(translation);
 ```
 
 ```ts [WebAssembly]
@@ -762,7 +762,7 @@ Transpose a 4x4 matrix.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Matrix4.transpose(value);
+const result = Matrix4.transpose(value);
 ```
 
 ```ts [WebAssembly]

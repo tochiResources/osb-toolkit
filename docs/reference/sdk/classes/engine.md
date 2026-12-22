@@ -18,7 +18,7 @@ Return the native osbTK engine version string.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Engine.version();
+const result = Engine.version();
 ```
 
 ```ts [WebAssembly]

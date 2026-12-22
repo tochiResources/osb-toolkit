@@ -28,10 +28,10 @@ Encode an image sequence into a video file and return its media metadata.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Media.encodeVideo(inputPattern, output, fps);
-const result = await Media.encodeVideo(inputPattern, output, fps, codec);
-const result = await Media.encodeVideo(inputPattern, output, fps, codec, crf);
-const result = await Media.encodeVideo(inputPattern, output, fps, codec, crf, options);
+const result = Media.encodeVideo(inputPattern, output, fps);
+const result = Media.encodeVideo(inputPattern, output, fps, codec);
+const result = Media.encodeVideo(inputPattern, output, fps, codec, crf);
+const result = Media.encodeVideo(inputPattern, output, fps, codec, crf, options);
 ```
 
 ```ts [WebAssembly]
@@ -98,15 +98,8 @@ Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Media.exportStoryboardFrames(text, resourceDir, output, width, height);
-const result = await Media.exportStoryboardFrames(
-  text,
-  resourceDir,
-  output,
-  width,
-  height,
-  options
-);
+const result = Media.exportStoryboardFrames(text, resourceDir, output, width, height);
+const result = Media.exportStoryboardFrames(text, resourceDir, output, width, height, options);
 ```
 
 ```ts [WebAssembly]
@@ -195,8 +188,8 @@ Render storyboard text (with optional beatmap gameplay, skin, replay and beatmap
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Media.exportStoryboardGIF(text, resourceDir, output, width, height);
-const result = await Media.exportStoryboardGIF(text, resourceDir, output, width, height, options);
+const result = Media.exportStoryboardGIF(text, resourceDir, output, width, height);
+const result = Media.exportStoryboardGIF(text, resourceDir, output, width, height, options);
 ```
 
 ```ts [WebAssembly]
@@ -375,8 +368,8 @@ Extract the audio track from a media file to the requested output path.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Media.extractAudio(input, output);
-const result = await Media.extractAudio(input, output, options);
+const result = Media.extractAudio(input, output);
+const result = Media.extractAudio(input, output, options);
 ```
 
 ```ts [WebAssembly]
@@ -430,8 +423,8 @@ Extract image frames from a video file and return the frame count.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Media.extractFrames(input, outputDir);
-const result = await Media.extractFrames(input, outputDir, options);
+const result = Media.extractFrames(input, outputDir);
+const result = Media.extractFrames(input, outputDir, options);
 ```
 
 ```ts [WebAssembly]
@@ -492,7 +485,7 @@ Return the `ffmpeg`/`ffprobe` executables media operations would run now: the on
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Media.findTools();
+const result = Media.findTools();
 ```
 
 ```ts [WebAssembly]
@@ -588,7 +581,7 @@ Forget the executables set with `Media.setTools`: `ffmpeg` and `ffprobe` are sea
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Media.resetTools();
+const result = Media.resetTools();
 ```
 
 ```ts [WebAssembly]
@@ -630,9 +623,9 @@ Point every later media operation at these `ffmpeg`/`ffprobe` executables (for w
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Media.setTools();
-const result = await Media.setTools(ffmpeg);
-const result = await Media.setTools(ffmpeg, options);
+const result = Media.setTools();
+const result = Media.setTools(ffmpeg);
+const result = Media.setTools(ffmpeg, options);
 ```
 
 ```ts [WebAssembly]
@@ -689,7 +682,7 @@ Return the `ffmpeg`/`ffprobe` executables set with `Media.setTools` (unset field
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Media.tools();
+const result = Media.tools();
 ```
 
 ```ts [WebAssembly]

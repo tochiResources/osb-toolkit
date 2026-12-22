@@ -22,8 +22,8 @@ Dispatch a raw origin helper by name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Origin.call(name);
-const result = await Origin.call(name, input);
+const result = Origin.call(name);
+const result = Origin.call(name, input);
 ```
 
 ```ts [WebAssembly]
@@ -76,7 +76,7 @@ Return an anchor origin's offset vector for an image size.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Origin.getOriginVector(origin, width, height);
+const result = Origin.getOriginVector(origin, width, height);
 ```
 
 ```ts [WebAssembly]
@@ -126,7 +126,7 @@ Check whether a rotated sprite's bounds intersect the screen.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Origin.inScreenBounds(position, size, rotation, origin);
+const result = Origin.inScreenBounds(position, size, rotation, origin);
 ```
 
 ```ts [WebAssembly]
@@ -177,7 +177,7 @@ Resolve a 2D anchor point relative to an image size and origin.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Origin.resolveAnchor(origin, anchor, width, height);
+const result = Origin.resolveAnchor(origin, anchor, width, height);
 ```
 
 ```ts [WebAssembly]
@@ -228,7 +228,7 @@ Resolve a 3D anchor point relative to an image size and origin.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Origin.resolveAnchor3d(origin, anchor, width, height);
+const result = Origin.resolveAnchor3d(origin, anchor, width, height);
 ```
 
 ```ts [WebAssembly]

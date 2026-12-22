@@ -38,7 +38,7 @@ Add a timeline context to a 2D scene and return the updated scene.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.addTimeline(timeline);
+const result = scene2d.addTimeline(timeline);
 ```
 
 ```ts [WebAssembly]
@@ -87,7 +87,7 @@ Sample the 2d scene's color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.colorAt(time);
+const result = scene2d.colorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -136,7 +136,7 @@ Set the 2d scene's static configuration (name, layer, export flags) and return i
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.configure();
+const result = scene2d.configure();
 ```
 
 ```ts [WebAssembly]
@@ -178,9 +178,9 @@ Create a 2D camera value for the 2d scene.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.createCamera2d();
-const result = await scene2d.createCamera2d(index);
-const result = await scene2d.createCamera2d(index, options);
+const result = scene2d.createCamera2d();
+const result = scene2d.createCamera2d(index);
+const result = scene2d.createCamera2d(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -237,9 +237,9 @@ Create a 3D camera value for the 2d scene.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.createCamera3d();
-const result = await scene2d.createCamera3d(index);
-const result = await scene2d.createCamera3d(index, options);
+const result = scene2d.createCamera3d();
+const result = scene2d.createCamera3d(index);
+const result = scene2d.createCamera3d(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -297,9 +297,9 @@ Create a group node in the 2d scene.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.createNode();
-const result = await scene2d.createNode(layer);
-const result = await scene2d.createNode(layer, name);
+const result = scene2d.createNode();
+const result = scene2d.createNode(layer);
+const result = scene2d.createNode(layer, name);
 ```
 
 ```ts [WebAssembly]
@@ -357,9 +357,9 @@ Find a camera attached to the 2d scene by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.getCamera();
-const result = await scene2d.getCamera(index);
-const result = await scene2d.getCamera(index, options);
+const result = scene2d.getCamera();
+const result = scene2d.getCamera(index);
+const result = scene2d.getCamera(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -418,9 +418,9 @@ Find a 2D camera attached to the 2d scene by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.getCamera2d();
-const result = await scene2d.getCamera2d(index);
-const result = await scene2d.getCamera2d(index, options);
+const result = scene2d.getCamera2d();
+const result = scene2d.getCamera2d(index);
+const result = scene2d.getCamera2d(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -479,9 +479,9 @@ Find a 3D camera attached to the 2d scene by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.getCamera3d();
-const result = await scene2d.getCamera3d(index);
-const result = await scene2d.getCamera3d(index, options);
+const result = scene2d.getCamera3d();
+const result = scene2d.getCamera3d(index);
+const result = scene2d.getCamera3d(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -540,9 +540,9 @@ Find a node in the 2d scene by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.getNode();
-const result = await scene2d.getNode(index);
-const result = await scene2d.getNode(index, options);
+const result = scene2d.getNode();
+const result = scene2d.getNode(index);
+const result = scene2d.getNode(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -601,7 +601,7 @@ Return the 2d scene's identity, root, timeline and bake information.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.info();
+const result = scene2d.info();
 ```
 
 ```ts [WebAssembly]
@@ -649,7 +649,7 @@ Sample the 2d scene's opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.opacityAt(time);
+const result = scene2d.opacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -698,7 +698,7 @@ Sample the 2d scene's position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.positionAt(time);
+const result = scene2d.positionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -747,7 +747,7 @@ Sample the 2d scene's rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.rotationAt(time);
+const result = scene2d.rotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -796,7 +796,7 @@ Sample the 2d scene's scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.scaleAt(time);
+const result = scene2d.scaleAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -845,7 +845,7 @@ Sample the 2d scene's state at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.stateAt(time);
+const result = scene2d.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -894,7 +894,7 @@ Sample the 2d scene's world color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.worldColorAt(time);
+const result = scene2d.worldColorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -943,7 +943,7 @@ Sample the 2d scene's world opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.worldOpacityAt(time);
+const result = scene2d.worldOpacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -992,7 +992,7 @@ Sample the 2d scene's world position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.worldPositionAt(time);
+const result = scene2d.worldPositionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1041,7 +1041,7 @@ Sample the 2d scene's world rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.worldRotationAt(time);
+const result = scene2d.worldRotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1090,7 +1090,7 @@ Sample the 2d scene's world scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await scene2d.worldScaleAt(time);
+const result = scene2d.worldScaleAt(time);
 ```
 
 ```ts [WebAssembly]

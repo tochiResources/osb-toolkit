@@ -40,7 +40,7 @@ Record a depth index on the layer or group for ordering diagnostics and exports.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.addIndex(index);
+const result = layer.addIndex(index);
 ```
 
 ```ts [WebAssembly]
@@ -89,7 +89,7 @@ Move the layer or group to a different standard osu! layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.changePosition(osbLayer);
+const result = layer.changePosition(osbLayer);
 ```
 
 ```ts [WebAssembly]
@@ -138,7 +138,7 @@ Set the layer's or group's static configuration: reverse depth and in/out points
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.configure();
+const result = layer.configure();
 ```
 
 ```ts [WebAssembly]
@@ -188,16 +188,8 @@ Create an animation sprite on a layer or group and return its layer/sprite handl
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.createAnimation(path, frames, frameDelay, loopType, origin, position);
-const result = await layer.createAnimation(
-  path,
-  frames,
-  frameDelay,
-  loopType,
-  origin,
-  position,
-  layer
-);
+const result = layer.createAnimation(path, frames, frameDelay, loopType, origin, position);
+const result = layer.createAnimation(path, frames, frameDelay, loopType, origin, position, layer);
 ```
 
 ```ts [WebAssembly]
@@ -256,13 +248,13 @@ Create an autopilot/replay cursor (and its trail and Flashlight overlay) on this
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.createGameplayCursor();
-const result = await layer.createGameplayCursor(beatmap);
-const result = await layer.createGameplayCursor(beatmap, replayPath);
-const result = await layer.createGameplayCursor(beatmap, replayPath, replayMode);
-const result = await layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay);
-const result = await layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay, mods);
-const result = await layer.createGameplayCursor(
+const result = layer.createGameplayCursor();
+const result = layer.createGameplayCursor(beatmap);
+const result = layer.createGameplayCursor(beatmap, replayPath);
+const result = layer.createGameplayCursor(beatmap, replayPath, replayMode);
+const result = layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay);
+const result = layer.createGameplayCursor(beatmap, replayPath, replayMode, gameplay, mods);
+const result = layer.createGameplayCursor(
   beatmap,
   replayPath,
   replayMode,
@@ -270,7 +262,7 @@ const result = await layer.createGameplayCursor(
   mods,
   skinPath
 );
-const result = await layer.createGameplayCursor(
+const result = layer.createGameplayCursor(
   beatmap,
   replayPath,
   replayMode,
@@ -279,7 +271,7 @@ const result = await layer.createGameplayCursor(
   skinPath,
   directory
 );
-const result = await layer.createGameplayCursor(
+const result = layer.createGameplayCursor(
   beatmap,
   replayPath,
   replayMode,
@@ -362,20 +354,13 @@ Create the beatmap's hit objects (circles, sliders and spinners) on this layer a
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.createGameplayHitobjects();
-const result = await layer.createGameplayHitobjects(beatmap);
-const result = await layer.createGameplayHitobjects(beatmap, gameplay);
-const result = await layer.createGameplayHitobjects(beatmap, gameplay, mods);
-const result = await layer.createGameplayHitobjects(beatmap, gameplay, mods, skinPath);
-const result = await layer.createGameplayHitobjects(beatmap, gameplay, mods, skinPath, directory);
-const result = await layer.createGameplayHitobjects(
-  beatmap,
-  gameplay,
-  mods,
-  skinPath,
-  directory,
-  name
-);
+const result = layer.createGameplayHitobjects();
+const result = layer.createGameplayHitobjects(beatmap);
+const result = layer.createGameplayHitobjects(beatmap, gameplay);
+const result = layer.createGameplayHitobjects(beatmap, gameplay, mods);
+const result = layer.createGameplayHitobjects(beatmap, gameplay, mods, skinPath);
+const result = layer.createGameplayHitobjects(beatmap, gameplay, mods, skinPath, directory);
+const result = layer.createGameplayHitobjects(beatmap, gameplay, mods, skinPath, directory, name);
 ```
 
 ```ts [WebAssembly]
@@ -441,20 +426,13 @@ Create the beatmap's spinners on this layer as a sprite group using the shared g
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.createGameplaySpinners();
-const result = await layer.createGameplaySpinners(beatmap);
-const result = await layer.createGameplaySpinners(beatmap, gameplay);
-const result = await layer.createGameplaySpinners(beatmap, gameplay, mods);
-const result = await layer.createGameplaySpinners(beatmap, gameplay, mods, skinPath);
-const result = await layer.createGameplaySpinners(beatmap, gameplay, mods, skinPath, directory);
-const result = await layer.createGameplaySpinners(
-  beatmap,
-  gameplay,
-  mods,
-  skinPath,
-  directory,
-  name
-);
+const result = layer.createGameplaySpinners();
+const result = layer.createGameplaySpinners(beatmap);
+const result = layer.createGameplaySpinners(beatmap, gameplay);
+const result = layer.createGameplaySpinners(beatmap, gameplay, mods);
+const result = layer.createGameplaySpinners(beatmap, gameplay, mods, skinPath);
+const result = layer.createGameplaySpinners(beatmap, gameplay, mods, skinPath, directory);
+const result = layer.createGameplaySpinners(beatmap, gameplay, mods, skinPath, directory, name);
 ```
 
 ```ts [WebAssembly]
@@ -520,7 +498,7 @@ Create a nested child group under this layer or group and return its handle.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.createGroup();
+const result = layer.createGroup();
 ```
 
 ```ts [WebAssembly]
@@ -568,9 +546,9 @@ Create a sound sample on a layer or group and return its layer/sample handle.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.createSample(path, time);
-const result = await layer.createSample(path, time, volume);
-const result = await layer.createSample(path, time, volume, layer);
+const result = layer.createSample(path, time);
+const result = layer.createSample(path, time, volume);
+const result = layer.createSample(path, time, volume, layer);
 ```
 
 ```ts [WebAssembly]
@@ -630,9 +608,9 @@ Create a sprite on a layer or group and return its layer/sprite handle.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.createSprite(path, origin);
-const result = await layer.createSprite(path, origin, position);
-const result = await layer.createSprite(path, origin, position, layer);
+const result = layer.createSprite(path, origin);
+const result = layer.createSprite(path, origin, position);
+const result = layer.createSprite(path, origin, position, layer);
 ```
 
 ```ts [WebAssembly]
@@ -692,11 +670,11 @@ Create a text as a sprite group on this layer: one sprite per letter, word, sent
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.createText(text);
-const result = await layer.createText(text, position);
-const result = await layer.createText(text, position, unit);
-const result = await layer.createText(text, position, unit, style);
-const result = await layer.createText(text, position, unit, style, options);
+const result = layer.createText(text);
+const result = layer.createText(text, position);
+const result = layer.createText(text, position, unit);
+const result = layer.createText(text, position, unit, style);
+const result = layer.createText(text, position, unit, style, options);
 ```
 
 ```ts [WebAssembly]
@@ -766,7 +744,7 @@ Discard the layer or group and its contents from the storyboard, returning the t
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.discard();
+const result = layer.discard();
 ```
 
 ```ts [WebAssembly]
@@ -814,7 +792,7 @@ Exclude a sprite from storyboard output and report whether it existed.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.discardSprite();
+const result = layer.discardSprite();
 ```
 
 ```ts [WebAssembly]
@@ -863,7 +841,7 @@ Flush zero-duration sprites from the layer or group and return the removed count
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.flush();
+const result = layer.flush();
 ```
 
 ```ts [WebAssembly]
@@ -911,7 +889,7 @@ Look up a animation on the layer by index.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.getAnimation(index);
+const result = layer.getAnimation(index);
 ```
 
 ```ts [WebAssembly]
@@ -960,7 +938,7 @@ Look up a sample on the layer by index.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.getSample(index);
+const result = layer.getSample(index);
 ```
 
 ```ts [WebAssembly]
@@ -1009,7 +987,7 @@ Look up a sprite (animations excluded) on the layer by index.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.getSprite(index);
+const result = layer.getSprite(index);
 ```
 
 ```ts [WebAssembly]
@@ -1058,7 +1036,7 @@ Return the layer or group's recorded depth indexes with their lowest and highest
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.indexes();
+const result = layer.indexes();
 ```
 
 ```ts [WebAssembly]
@@ -1106,7 +1084,7 @@ Move the layer or group first among its siblings so it draws below them.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.moveToBottom();
+const result = layer.moveToBottom();
 ```
 
 ```ts [WebAssembly]
@@ -1154,7 +1132,7 @@ Move the layer or group last among its siblings so it draws above them.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.moveToTop();
+const result = layer.moveToTop();
 ```
 
 ```ts [WebAssembly]
@@ -1202,7 +1180,7 @@ Set whether the layer or group emits its children in reverse depth order.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.reverseDepth(value);
+const result = layer.reverseDepth(value);
 ```
 
 ```ts [WebAssembly]
@@ -1251,7 +1229,7 @@ Return the sound samples attached to the layer or group.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.samples();
+const result = layer.samples();
 ```
 
 ```ts [WebAssembly]
@@ -1299,7 +1277,7 @@ Return the sprites attached to the layer or group.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer.sprites();
+const result = layer.sprites();
 ```
 
 ```ts [WebAssembly]

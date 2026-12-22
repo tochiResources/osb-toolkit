@@ -21,7 +21,7 @@ Return the duration of the runtime's loaded audio in milliseconds.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await audio.audioDuration();
+const result = audio.audioDuration();
 ```
 
 ```ts [WebAssembly]
@@ -63,8 +63,8 @@ Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Audio.fft(path);
-const result = await Audio.fft(path, options);
+const result = Audio.fft(path);
+const result = Audio.fft(path, options);
 ```
 
 ```ts [WebAssembly]
@@ -125,10 +125,10 @@ Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and a
 ::: code-group
 
 ```ts [TypeScript]
-const result = await audio.getFft(time, magnitudes);
-const result = await audio.getFft(time, magnitudes, cutoff);
-const result = await audio.getFft(time, magnitudes, cutoff, easing);
-const result = await audio.getFft(time, magnitudes, cutoff, easing, options);
+const result = audio.getFft(time, magnitudes);
+const result = audio.getFft(time, magnitudes, cutoff);
+const result = audio.getFft(time, magnitudes, cutoff, easing);
+const result = audio.getFft(time, magnitudes, cutoff, easing, options);
 ```
 
 ```ts [WebAssembly]
@@ -197,9 +197,9 @@ Return the dominant or custom FFT frequency in hertz.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await audio.getFftFrequency();
-const result = await audio.getFftFrequency(customFrequency);
-const result = await audio.getFftFrequency(customFrequency, options);
+const result = audio.getFftFrequency();
+const result = audio.getFftFrequency(customFrequency);
+const result = audio.getFftFrequency(customFrequency, options);
 ```
 
 ```ts [WebAssembly]

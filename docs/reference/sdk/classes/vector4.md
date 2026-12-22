@@ -23,7 +23,7 @@ Add two 4D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector4.add(a, b);
+const result = Vector4.add(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -72,7 +72,7 @@ Compute the dot product of two 4D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector4.dot(a, b);
+const result = Vector4.dot(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -121,7 +121,7 @@ Return the length of a 4D vector.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector4.length(value);
+const result = Vector4.length(value);
 ```
 
 ```ts [WebAssembly]
@@ -169,7 +169,7 @@ Normalize a 4D vector to unit length.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector4.normalize(value);
+const result = Vector4.normalize(value);
 ```
 
 ```ts [WebAssembly]
@@ -217,7 +217,7 @@ Scale a 4D vector by a scalar.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector4.scale(value, factor);
+const result = Vector4.scale(value, factor);
 ```
 
 ```ts [WebAssembly]
@@ -266,7 +266,7 @@ Subtract two 4D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector4.subtract(a, b);
+const result = Vector4.subtract(a, b);
 ```
 
 ```ts [WebAssembly]

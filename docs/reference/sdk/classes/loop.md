@@ -18,7 +18,7 @@ Detect a repeating loop period in a channel or sample sequence.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Loop.detect(samples, minPeriod, maxPeriod, tolerance);
+const result = Loop.detect(samples, minPeriod, maxPeriod, tolerance);
 ```
 
 ```ts [WebAssembly]

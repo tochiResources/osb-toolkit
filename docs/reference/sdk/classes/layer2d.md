@@ -31,10 +31,10 @@ Create a 2D animation on the layer; the layer is assigned from this layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.createAnimation(texturePath);
-const result = await layer2d.createAnimation(texturePath, origin);
-const result = await layer2d.createAnimation(texturePath, origin, name);
-const result = await layer2d.createAnimation(texturePath, origin, name, options);
+const result = layer2d.createAnimation(texturePath);
+const result = layer2d.createAnimation(texturePath, origin);
+const result = layer2d.createAnimation(texturePath, origin, name);
+const result = layer2d.createAnimation(texturePath, origin, name, options);
 ```
 
 ```ts [WebAssembly]
@@ -88,19 +88,13 @@ Create an autopilot/replay cursor on the layer as one 2D node holding a sprite c
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.createGameplayCursor2d();
-const result = await layer2d.createGameplayCursor2d(beatmap);
-const result = await layer2d.createGameplayCursor2d(beatmap, replayPath);
-const result = await layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode);
-const result = await layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode, gameplay);
-const result = await layer2d.createGameplayCursor2d(
-  beatmap,
-  replayPath,
-  replayMode,
-  gameplay,
-  mods
-);
-const result = await layer2d.createGameplayCursor2d(
+const result = layer2d.createGameplayCursor2d();
+const result = layer2d.createGameplayCursor2d(beatmap);
+const result = layer2d.createGameplayCursor2d(beatmap, replayPath);
+const result = layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode);
+const result = layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode, gameplay);
+const result = layer2d.createGameplayCursor2d(beatmap, replayPath, replayMode, gameplay, mods);
+const result = layer2d.createGameplayCursor2d(
   beatmap,
   replayPath,
   replayMode,
@@ -108,7 +102,7 @@ const result = await layer2d.createGameplayCursor2d(
   mods,
   skinPath
 );
-const result = await layer2d.createGameplayCursor2d(
+const result = layer2d.createGameplayCursor2d(
   beatmap,
   replayPath,
   replayMode,
@@ -117,7 +111,7 @@ const result = await layer2d.createGameplayCursor2d(
   skinPath,
   directory
 );
-const result = await layer2d.createGameplayCursor2d(
+const result = layer2d.createGameplayCursor2d(
   beatmap,
   replayPath,
   replayMode,
@@ -200,19 +194,13 @@ Create the beatmap's hit objects (circles, sliders and spinners) on the layer as
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.createGameplayHitobjects2d();
-const result = await layer2d.createGameplayHitobjects2d(beatmap);
-const result = await layer2d.createGameplayHitobjects2d(beatmap, gameplay);
-const result = await layer2d.createGameplayHitobjects2d(beatmap, gameplay, mods);
-const result = await layer2d.createGameplayHitobjects2d(beatmap, gameplay, mods, skinPath);
-const result = await layer2d.createGameplayHitobjects2d(
-  beatmap,
-  gameplay,
-  mods,
-  skinPath,
-  directory
-);
-const result = await layer2d.createGameplayHitobjects2d(
+const result = layer2d.createGameplayHitobjects2d();
+const result = layer2d.createGameplayHitobjects2d(beatmap);
+const result = layer2d.createGameplayHitobjects2d(beatmap, gameplay);
+const result = layer2d.createGameplayHitobjects2d(beatmap, gameplay, mods);
+const result = layer2d.createGameplayHitobjects2d(beatmap, gameplay, mods, skinPath);
+const result = layer2d.createGameplayHitobjects2d(beatmap, gameplay, mods, skinPath, directory);
+const result = layer2d.createGameplayHitobjects2d(
   beatmap,
   gameplay,
   mods,
@@ -285,20 +273,13 @@ Create the beatmap's spinners on the layer as one 2D node holding a sprite child
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.createGameplaySpinners2d();
-const result = await layer2d.createGameplaySpinners2d(beatmap);
-const result = await layer2d.createGameplaySpinners2d(beatmap, gameplay);
-const result = await layer2d.createGameplaySpinners2d(beatmap, gameplay, mods);
-const result = await layer2d.createGameplaySpinners2d(beatmap, gameplay, mods, skinPath);
-const result = await layer2d.createGameplaySpinners2d(beatmap, gameplay, mods, skinPath, directory);
-const result = await layer2d.createGameplaySpinners2d(
-  beatmap,
-  gameplay,
-  mods,
-  skinPath,
-  directory,
-  name
-);
+const result = layer2d.createGameplaySpinners2d();
+const result = layer2d.createGameplaySpinners2d(beatmap);
+const result = layer2d.createGameplaySpinners2d(beatmap, gameplay);
+const result = layer2d.createGameplaySpinners2d(beatmap, gameplay, mods);
+const result = layer2d.createGameplaySpinners2d(beatmap, gameplay, mods, skinPath);
+const result = layer2d.createGameplaySpinners2d(beatmap, gameplay, mods, skinPath, directory);
+const result = layer2d.createGameplaySpinners2d(beatmap, gameplay, mods, skinPath, directory, name);
 ```
 
 ```ts [WebAssembly]
@@ -364,10 +345,10 @@ Create a 2D line on the layer; the layer is assigned from this layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.createLine(texturePath);
-const result = await layer2d.createLine(texturePath, bitmapSize);
-const result = await layer2d.createLine(texturePath, bitmapSize, origin);
-const result = await layer2d.createLine(texturePath, bitmapSize, origin, name);
+const result = layer2d.createLine(texturePath);
+const result = layer2d.createLine(texturePath, bitmapSize);
+const result = layer2d.createLine(texturePath, bitmapSize, origin);
+const result = layer2d.createLine(texturePath, bitmapSize, origin, name);
 ```
 
 ```ts [WebAssembly]
@@ -421,11 +402,11 @@ Create a 2D mesh on the layer; the layer is assigned from this layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.createMesh();
-const result = await layer2d.createMesh(texturePath);
-const result = await layer2d.createMesh(texturePath, origin);
-const result = await layer2d.createMesh(texturePath, origin, name);
-const result = await layer2d.createMesh(texturePath, origin, name, options);
+const result = layer2d.createMesh();
+const result = layer2d.createMesh(texturePath);
+const result = layer2d.createMesh(texturePath, origin);
+const result = layer2d.createMesh(texturePath, origin, name);
+const result = layer2d.createMesh(texturePath, origin, name, options);
 ```
 
 ```ts [WebAssembly]
@@ -483,10 +464,10 @@ Create a 2D sprite on the layer; the layer is assigned from this layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.createSprite(texturePath);
-const result = await layer2d.createSprite(texturePath, origin);
-const result = await layer2d.createSprite(texturePath, origin, name);
-const result = await layer2d.createSprite(texturePath, origin, name, options);
+const result = layer2d.createSprite(texturePath);
+const result = layer2d.createSprite(texturePath, origin);
+const result = layer2d.createSprite(texturePath, origin, name);
+const result = layer2d.createSprite(texturePath, origin, name, options);
 ```
 
 ```ts [WebAssembly]
@@ -540,11 +521,11 @@ Create a text on the layer: a 2D node at `position` holding one sprite child per
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.createText(text);
-const result = await layer2d.createText(text, position);
-const result = await layer2d.createText(text, position, unit);
-const result = await layer2d.createText(text, position, unit, style);
-const result = await layer2d.createText(text, position, unit, style, options);
+const result = layer2d.createText(text);
+const result = layer2d.createText(text, position);
+const result = layer2d.createText(text, position, unit);
+const result = layer2d.createText(text, position, unit, style);
+const result = layer2d.createText(text, position, unit, style, options);
 ```
 
 ```ts [WebAssembly]
@@ -615,10 +596,10 @@ Create a 2D triangle on the layer; the layer is assigned from this layer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.createTriangle(texturePath);
-const result = await layer2d.createTriangle(texturePath, bitmapSize);
-const result = await layer2d.createTriangle(texturePath, bitmapSize, origin);
-const result = await layer2d.createTriangle(texturePath, bitmapSize, origin, name);
+const result = layer2d.createTriangle(texturePath);
+const result = layer2d.createTriangle(texturePath, bitmapSize);
+const result = layer2d.createTriangle(texturePath, bitmapSize, origin);
+const result = layer2d.createTriangle(texturePath, bitmapSize, origin, name);
 ```
 
 ```ts [WebAssembly]
@@ -672,9 +653,9 @@ Look up a 2D animation created on the layer by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.getAnimation();
-const result = await layer2d.getAnimation(index);
-const result = await layer2d.getAnimation(index, options);
+const result = layer2d.getAnimation();
+const result = layer2d.getAnimation(index);
+const result = layer2d.getAnimation(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -732,9 +713,9 @@ Look up a 2D line created on the layer by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.getLine();
-const result = await layer2d.getLine(index);
-const result = await layer2d.getLine(index, options);
+const result = layer2d.getLine();
+const result = layer2d.getLine(index);
+const result = layer2d.getLine(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -792,9 +773,9 @@ Look up a 2D mesh created on the layer by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.getMesh();
-const result = await layer2d.getMesh(index);
-const result = await layer2d.getMesh(index, options);
+const result = layer2d.getMesh();
+const result = layer2d.getMesh(index);
+const result = layer2d.getMesh(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -852,9 +833,9 @@ Look up a 2D sprite created on the layer by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.getSprite();
-const result = await layer2d.getSprite(index);
-const result = await layer2d.getSprite(index, options);
+const result = layer2d.getSprite();
+const result = layer2d.getSprite(index);
+const result = layer2d.getSprite(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -912,9 +893,9 @@ Look up a 2D triangle created on the layer by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await layer2d.getTriangle();
-const result = await layer2d.getTriangle(index);
-const result = await layer2d.getTriangle(index, options);
+const result = layer2d.getTriangle();
+const result = layer2d.getTriangle(index);
+const result = layer2d.getTriangle(index, options);
 ```
 
 ```ts [WebAssembly]

@@ -56,7 +56,7 @@ Rotate a color's HSL hue by the given angle in degrees.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.adjustHue(color, degrees);
+const result = Color.adjustHue(color, degrees);
 ```
 
 ```ts [WebAssembly]
@@ -105,8 +105,8 @@ Apply a named color operation to a single color.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.apply(color, op);
-const result = await Color.apply(color, op, options);
+const result = Color.apply(color, op);
+const result = Color.apply(color, op, options);
 ```
 
 ```ts [WebAssembly]
@@ -167,8 +167,8 @@ Apply a named color operation to every keyframe in a color channel.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.applyChannel(channel, op);
-const result = await Color.applyChannel(channel, op, options);
+const result = Color.applyChannel(channel, op);
+const result = Color.applyChannel(channel, op, options);
 ```
 
 ```ts [WebAssembly]
@@ -229,8 +229,8 @@ Dispatch a raw color helper by name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.call(name);
-const result = await Color.call(name, input);
+const result = Color.call(name);
+const result = Color.call(name, input);
 ```
 
 ```ts [WebAssembly]
@@ -283,7 +283,7 @@ Return the color with its HSL hue rotated by 180 degrees.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.complement(color);
+const result = Color.complement(color);
 ```
 
 ```ts [WebAssembly]
@@ -331,7 +331,7 @@ Reduce a color's HSL lightness by the given amount.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.darken(color, amount);
+const result = Color.darken(color, amount);
 ```
 
 ```ts [WebAssembly]
@@ -380,7 +380,7 @@ Reduce a color's HSL saturation by the given amount.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.desaturate(color, amount);
+const result = Color.desaturate(color, amount);
 ```
 
 ```ts [WebAssembly]
@@ -429,7 +429,7 @@ Set a color's alpha channel to the given alpha value.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.fade(color, alpha);
+const result = Color.fade(color, alpha);
 ```
 
 ```ts [WebAssembly]
@@ -478,7 +478,7 @@ Raise a color's alpha channel by the given amount.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.fadeIn(color, amount);
+const result = Color.fadeIn(color, amount);
 ```
 
 ```ts [WebAssembly]
@@ -527,7 +527,7 @@ Lower a color's alpha channel by the given amount.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.fadeOut(color, amount);
+const result = Color.fadeOut(color, amount);
 ```
 
 ```ts [WebAssembly]
@@ -576,7 +576,7 @@ Build a color from hue/saturation/brightness/alpha components.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.fromHsb(hue, saturation, brightness, alpha);
+const result = Color.fromHsb(hue, saturation, brightness, alpha);
 ```
 
 ```ts [WebAssembly]
@@ -627,7 +627,7 @@ Build a color from an HSL vector `[h, s, l, a]`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.fromHsl(hsl);
+const result = Color.fromHsl(hsl);
 ```
 
 ```ts [WebAssembly]
@@ -675,8 +675,8 @@ Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.fromSpace(value);
-const result = await Color.fromSpace(value, options);
+const result = Color.fromSpace(value);
+const result = Color.fromSpace(value, options);
 ```
 
 ```ts [WebAssembly]
@@ -729,8 +729,8 @@ Sample a multi-stop gradient at a normalized time in the chosen color space.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.gradient(stops, t);
-const result = await Color.gradient(stops, t, options);
+const result = Color.gradient(stops, t);
+const result = Color.gradient(stops, t, options);
 ```
 
 ```ts [WebAssembly]
@@ -785,8 +785,8 @@ Build a color keyframe channel by sampling a gradient across a time range.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.gradientChannel(stops);
-const result = await Color.gradientChannel(stops, options);
+const result = Color.gradientChannel(stops);
+const result = Color.gradientChannel(stops, options);
 ```
 
 ```ts [WebAssembly]
@@ -843,7 +843,7 @@ Drop HSL saturation to zero while preserving lightness and alpha.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.grayscale(color);
+const result = Color.grayscale(color);
 ```
 
 ```ts [WebAssembly]
@@ -891,7 +891,7 @@ Invert RGB channels while keeping alpha unchanged.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.invert(color);
+const result = Color.invert(color);
 ```
 
 ```ts [WebAssembly]
@@ -939,7 +939,7 @@ Linearly interpolate between two colors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.lerp(a, b, t);
+const result = Color.lerp(a, b, t);
 ```
 
 ```ts [WebAssembly]
@@ -989,7 +989,7 @@ Raise a color's HSL lightness by the given amount.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.lighten(color, amount);
+const result = Color.lighten(color, amount);
 ```
 
 ```ts [WebAssembly]
@@ -1038,8 +1038,8 @@ Blend two colors using a weighted mix that accounts for alpha.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.mix(color, other);
-const result = await Color.mix(color, other, options);
+const result = Color.mix(color, other);
+const result = Color.mix(color, other, options);
 ```
 
 ```ts [WebAssembly]
@@ -1094,7 +1094,7 @@ Multiply a color RGB channels by a factor, preserving alpha.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.multiplyRgb(color, factor);
+const result = Color.multiplyRgb(color, factor);
 ```
 
 ```ts [WebAssembly]
@@ -1143,7 +1143,7 @@ Return a named color from the OpenTK palette.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.named(name);
+const result = Color.named(name);
 ```
 
 ```ts [WebAssembly]
@@ -1191,8 +1191,8 @@ Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.offset(color, delta);
-const result = await Color.offset(color, delta, options);
+const result = Color.offset(color, delta);
+const result = Color.offset(color, delta, options);
 ```
 
 ```ts [WebAssembly]
@@ -1246,8 +1246,8 @@ Offset every keyframe in a color channel by a per-component delta.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.offsetChannel(channel, delta);
-const result = await Color.offsetChannel(channel, delta, options);
+const result = Color.offsetChannel(channel, delta);
+const result = Color.offsetChannel(channel, delta, options);
 ```
 
 ```ts [WebAssembly]
@@ -1301,7 +1301,7 @@ Increase a color's alpha channel by the given amount.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.opacify(color, amount);
+const result = Color.opacify(color, amount);
 ```
 
 ```ts [WebAssembly]
@@ -1350,8 +1350,8 @@ Jitter a color's components within seeded per-component ranges in the chosen spa
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.randomize(color);
-const result = await Color.randomize(color, options);
+const result = Color.randomize(color);
+const result = Color.randomize(color, options);
 ```
 
 ```ts [WebAssembly]
@@ -1407,8 +1407,8 @@ Jitter every keyframe of a color channel within seeded per-component ranges.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.randomizeChannel(channel);
-const result = await Color.randomizeChannel(channel, options);
+const result = Color.randomizeChannel(channel);
+const result = Color.randomizeChannel(channel, options);
 ```
 
 ```ts [WebAssembly]
@@ -1464,7 +1464,7 @@ Rotate a color's HSL hue by the given angle in degrees.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.rotateHue(color, degrees);
+const result = Color.rotateHue(color, degrees);
 ```
 
 ```ts [WebAssembly]
@@ -1513,7 +1513,7 @@ Raise a color's HSL saturation by the given amount.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.saturate(color, amount);
+const result = Color.saturate(color, amount);
 ```
 
 ```ts [WebAssembly]
@@ -1562,8 +1562,8 @@ Multiply a color's components by a per-component factor in the chosen color spac
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.scale(color, factor);
-const result = await Color.scale(color, factor, options);
+const result = Color.scale(color, factor);
+const result = Color.scale(color, factor, options);
 ```
 
 ```ts [WebAssembly]
@@ -1617,8 +1617,8 @@ Multiply every keyframe of a color channel by a per-component factor.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.scaleChannel(channel, factor);
-const result = await Color.scaleChannel(channel, factor, options);
+const result = Color.scaleChannel(channel, factor);
+const result = Color.scaleChannel(channel, factor, options);
 ```
 
 ```ts [WebAssembly]
@@ -1672,8 +1672,8 @@ Replace one component of a color in the chosen color space.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.setComponent(color, component, value);
-const result = await Color.setComponent(color, component, value, options);
+const result = Color.setComponent(color, component, value);
+const result = Color.setComponent(color, component, value, options);
 ```
 
 ```ts [WebAssembly]
@@ -1728,8 +1728,8 @@ Mix a color toward black by the given weight.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.shade(color);
-const result = await Color.shade(color, options);
+const result = Color.shade(color);
+const result = Color.shade(color, options);
 ```
 
 ```ts [WebAssembly]
@@ -1783,8 +1783,8 @@ Mix a color toward white by the given weight.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.tint(color);
-const result = await Color.tint(color, options);
+const result = Color.tint(color);
+const result = Color.tint(color, options);
 ```
 
 ```ts [WebAssembly]
@@ -1838,7 +1838,7 @@ Convert a color to its HSL vector `[h, s, l, a]`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.toHsl(color);
+const result = Color.toHsl(color);
 ```
 
 ```ts [WebAssembly]
@@ -1886,7 +1886,7 @@ Convert a color to 8-bit RGBA channels.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.toRgba8(color);
+const result = Color.toRgba8(color);
 ```
 
 ```ts [WebAssembly]
@@ -1934,8 +1934,8 @@ Convert a color to an (x, y, z, w) tuple in the chosen color space.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.toSpace(color);
-const result = await Color.toSpace(color, options);
+const result = Color.toSpace(color);
+const result = Color.toSpace(color, options);
 ```
 
 ```ts [WebAssembly]
@@ -1988,7 +1988,7 @@ Decrease a color's alpha channel by the given amount.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.transparentize(color, amount);
+const result = Color.transparentize(color, amount);
 ```
 
 ```ts [WebAssembly]
@@ -2037,7 +2037,7 @@ Return a color with its alpha channel set to the given value.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Color.withAlpha(color, alpha);
+const result = Color.withAlpha(color, alpha);
 ```
 
 ```ts [WebAssembly]

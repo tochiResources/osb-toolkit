@@ -26,8 +26,8 @@ Select the active world camera: the active-command camera with the largest index
 ::: code-group
 
 ```ts [TypeScript]
-const result = await world.activeCamera();
-const result = await world.activeCamera(time);
+const result = world.activeCamera();
+const result = world.activeCamera(time);
 ```
 
 ```ts [WebAssembly]
@@ -80,8 +80,8 @@ Select the active world scene: the active-command scene with the largest index.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await world.activeScene();
-const result = await world.activeScene(time);
+const result = world.activeScene();
+const result = world.activeScene(time);
 ```
 
 ```ts [WebAssembly]
@@ -134,8 +134,8 @@ Select the active world timeline: the active-command timeline with the largest i
 ::: code-group
 
 ```ts [TypeScript]
-const result = await world.activeTimeline();
-const result = await world.activeTimeline(time);
+const result = world.activeTimeline();
+const result = world.activeTimeline(time);
 ```
 
 ```ts [WebAssembly]
@@ -188,7 +188,7 @@ Add a 2D or 3D camera node to a world; cameras belong only to worlds and control
 ::: code-group
 
 ```ts [TypeScript]
-const result = await world.addCamera(camera);
+const result = world.addCamera(camera);
 ```
 
 ```ts [WebAssembly]
@@ -237,7 +237,7 @@ Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await world.addScene(scene);
+const result = world.addScene(scene);
 ```
 
 ```ts [WebAssembly]
@@ -286,7 +286,7 @@ Add a timeline context to a world; timelines may only belong to worlds and scene
 ::: code-group
 
 ```ts [TypeScript]
-const result = await world.addTimeline(timeline);
+const result = world.addTimeline(timeline);
 ```
 
 ```ts [WebAssembly]
@@ -335,8 +335,8 @@ Bake a world's active scene or world elements through its active camera and worl
 ::: code-group
 
 ```ts [TypeScript]
-const result = await world.generate();
-const result = await world.generate(options);
+const result = world.generate();
+const result = world.generate(options);
 ```
 
 ```ts [WebAssembly]
@@ -389,7 +389,7 @@ Resolve the world's initial space scale, size and transform matrices.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await world.space();
+const result = world.space();
 ```
 
 ```ts [WebAssembly]
@@ -437,7 +437,7 @@ Return the keyframed time span across a world's scenes, cameras, timelines and w
 ::: code-group
 
 ```ts [TypeScript]
-const result = await world.timeRange();
+const result = world.timeRange();
 ```
 
 ```ts [WebAssembly]

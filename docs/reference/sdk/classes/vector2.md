@@ -32,7 +32,7 @@ Add two 2D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.add(a, b);
+const result = Vector2.add(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -81,7 +81,7 @@ Return the distance between two 2D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.distance(a, b);
+const result = Vector2.distance(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -130,7 +130,7 @@ Compute the dot product of two 2D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.dot(a, b);
+const result = Vector2.dot(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -179,7 +179,7 @@ Return the length of a 2D vector.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.length(value);
+const result = Vector2.length(value);
 ```
 
 ```ts [WebAssembly]
@@ -227,7 +227,7 @@ Return the squared length of a 2D vector.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.lengthSquared(value);
+const result = Vector2.lengthSquared(value);
 ```
 
 ```ts [WebAssembly]
@@ -275,7 +275,7 @@ Linearly interpolate between two 2D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.lerp(a, b, t);
+const result = Vector2.lerp(a, b, t);
 ```
 
 ```ts [WebAssembly]
@@ -325,7 +325,7 @@ Return the component-wise maximum of two 2D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.max(a, b);
+const result = Vector2.max(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -374,7 +374,7 @@ Return the component-wise minimum of two 2D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.min(a, b);
+const result = Vector2.min(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -423,7 +423,7 @@ Multiply two 2D vectors component-wise.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.multiply(a, b);
+const result = Vector2.multiply(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -472,7 +472,7 @@ Negate a 2D vector.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.negate(value);
+const result = Vector2.negate(value);
 ```
 
 ```ts [WebAssembly]
@@ -520,7 +520,7 @@ Normalize a 2D vector to unit length.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.normalize(value);
+const result = Vector2.normalize(value);
 ```
 
 ```ts [WebAssembly]
@@ -568,7 +568,7 @@ Return a 2D vector rotated 90 degrees counter-clockwise.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.perpendicular(value);
+const result = Vector2.perpendicular(value);
 ```
 
 ```ts [WebAssembly]
@@ -616,7 +616,7 @@ Reflect a 2D vector about a normal.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.reflect(vector, normal);
+const result = Vector2.reflect(vector, normal);
 ```
 
 ```ts [WebAssembly]
@@ -665,7 +665,7 @@ Scale a 2D vector by a scalar.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.scale(value, factor);
+const result = Vector2.scale(value, factor);
 ```
 
 ```ts [WebAssembly]
@@ -714,7 +714,7 @@ Subtract two 2D vectors.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Vector2.subtract(a, b);
+const result = Vector2.subtract(a, b);
 ```
 
 ```ts [WebAssembly]

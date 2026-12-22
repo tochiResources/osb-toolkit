@@ -56,7 +56,7 @@ Append a child object to a 2D parent object and return the updated object.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.addChild(child);
+const result = object2d.addChild(child);
 ```
 
 ```ts [WebAssembly]
@@ -105,7 +105,7 @@ Append several children to a 2D parent object and return the updated object.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.addChildren(children);
+const result = object2d.addChildren(children);
 ```
 
 ```ts [WebAssembly]
@@ -154,7 +154,7 @@ Sample the 2D object's local anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.anchorAt(time);
+const result = object2d.anchorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -203,7 +203,7 @@ Sample the 2D object's local X anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.anchorXAt(time);
+const result = object2d.anchorXAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -252,7 +252,7 @@ Sample the 2D object's local Y anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.anchorYAt(time);
+const result = object2d.anchorYAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -301,9 +301,9 @@ Apply a color command to the 2D object and its descendants.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.color(time, color);
-const result = await object2d.color(startTime, endTime, startColor, endColor);
-const result = await object2d.color(easing, startTime, endTime, startColor, endColor);
+const result = object2d.color(time, color);
+const result = object2d.color(startTime, endTime, startColor, endColor);
+const result = object2d.color(easing, startTime, endTime, startColor, endColor);
 ```
 
 ```ts [WebAssembly]
@@ -365,7 +365,7 @@ Sample the 2D object's color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.colorAt(time);
+const result = object2d.colorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -414,7 +414,7 @@ Sample the eased normalized progress (0..1) of the active color command on the O
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.colorEasingAt(time);
+const result = object2d.colorEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -463,9 +463,9 @@ Apply a color-HSB command to the 2D object and its descendants.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.colorHsb(time, color);
-const result = await object2d.colorHsb(startTime, endTime, startColor, endColor);
-const result = await object2d.colorHsb(easing, startTime, endTime, startColor, endColor);
+const result = object2d.colorHsb(time, color);
+const result = object2d.colorHsb(startTime, endTime, startColor, endColor);
+const result = object2d.colorHsb(easing, startTime, endTime, startColor, endColor);
 ```
 
 ```ts [WebAssembly]
@@ -527,7 +527,7 @@ Sample the 2D object's color-HSB value at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.colorHsbAt(time);
+const result = object2d.colorHsbAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -576,7 +576,7 @@ Sample the eased normalized progress (0..1) of the active colorHsb command on th
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.colorHsbEasingAt(time);
+const result = object2d.colorHsbEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -625,7 +625,7 @@ Set the 2D object's static configuration (name, layer, export flags) and return 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.configure();
+const result = object2d.configure();
 ```
 
 ```ts [WebAssembly]
@@ -667,9 +667,9 @@ Apply an opacity fade command to the 2D object and its descendants.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.fade(time, fade);
-const result = await object2d.fade(startTime, endTime, startFade, endFade);
-const result = await object2d.fade(easing, startTime, endTime, startFade, endFade);
+const result = object2d.fade(time, fade);
+const result = object2d.fade(startTime, endTime, startFade, endFade);
+const result = object2d.fade(easing, startTime, endTime, startFade, endFade);
 ```
 
 ```ts [WebAssembly]
@@ -731,7 +731,7 @@ Sample the eased normalized progress (0..1) of the active fade command on the Ob
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.fadeEasingAt(time);
+const result = object2d.fadeEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -780,7 +780,7 @@ Return the child at an index of a 2D parent object, such as one unit of a text.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.getChild(index);
+const result = object2d.getChild(index);
 ```
 
 ```ts [WebAssembly]
@@ -829,7 +829,7 @@ Return the 2D object's identity, hierarchy and configuration information.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.info();
+const result = object2d.info();
 ```
 
 ```ts [WebAssembly]
@@ -877,7 +877,7 @@ Return whether the 2D object has active commands at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.isActive(time);
+const result = object2d.isActive(time);
 ```
 
 ```ts [WebAssembly]
@@ -926,7 +926,7 @@ Sample the 2D object's opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.opacityAt(time);
+const result = object2d.opacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -975,9 +975,9 @@ Return the 2D object's parent in its scene tree, when present.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.parent();
-const result = await object2d.parent(scene);
-const result = await object2d.parent(scene, options);
+const result = object2d.parent();
+const result = object2d.parent(scene);
+const result = object2d.parent(scene, options);
 ```
 
 ```ts [WebAssembly]
@@ -1036,7 +1036,7 @@ Sample the 2D object's local position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.positionAt(time);
+const result = object2d.positionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1085,7 +1085,7 @@ Sample the 2D object's local X position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.positionXAt(time);
+const result = object2d.positionXAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1134,7 +1134,7 @@ Sample the 2D object's local Y position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.positionYAt(time);
+const result = object2d.positionYAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1183,7 +1183,7 @@ Remove a child by index from a 2D parent object and return the updated object.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.removeChild(index);
+const result = object2d.removeChild(index);
 ```
 
 ```ts [WebAssembly]
@@ -1232,7 +1232,7 @@ Remove several children by index from a 2D parent object and return the updated 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.removeChildren(indexes);
+const result = object2d.removeChildren(indexes);
 ```
 
 ```ts [WebAssembly]
@@ -1281,7 +1281,7 @@ Sample the 2D object's local rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.rotationAt(time);
+const result = object2d.rotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1330,7 +1330,7 @@ Sample the 2D object's local X rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.rotationXAt(time);
+const result = object2d.rotationXAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1379,7 +1379,7 @@ Sample the 2D object's local Y rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.rotationYAt(time);
+const result = object2d.rotationYAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1428,7 +1428,7 @@ Sample the 2D object's local scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.scaleAt(time);
+const result = object2d.scaleAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1477,7 +1477,7 @@ Sample the 2D object's local X scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.scaleXAt(time);
+const result = object2d.scaleXAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1526,7 +1526,7 @@ Sample the 2D object's local Y scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.scaleYAt(time);
+const result = object2d.scaleYAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1575,7 +1575,7 @@ Set whether the 2D object is excluded from output.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.setExclude(exclude);
+const result = object2d.setExclude(exclude);
 ```
 
 ```ts [WebAssembly]
@@ -1624,7 +1624,7 @@ Sample a 2D object node's transform, opacity and color state at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.stateAt(time);
+const result = object2d.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1673,7 +1673,7 @@ Return the 2D object subtree's keyframed time span.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.timeRange();
+const result = object2d.timeRange();
 ```
 
 ```ts [WebAssembly]
@@ -1721,7 +1721,7 @@ Sample the 2D object's world anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.worldAnchorAt(time);
+const result = object2d.worldAnchorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1770,7 +1770,7 @@ Sample the 2D object's world color at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.worldColorAt(time);
+const result = object2d.worldColorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1819,7 +1819,7 @@ Sample the 2D object's world opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.worldOpacityAt(time);
+const result = object2d.worldOpacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1868,7 +1868,7 @@ Sample the 2D object's world position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.worldPositionAt(time);
+const result = object2d.worldPositionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1917,7 +1917,7 @@ Sample the 2D object's world rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.worldRotationAt(time);
+const result = object2d.worldRotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1966,7 +1966,7 @@ Sample the 2D object's world scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await object2d.worldScaleAt(time);
+const result = object2d.worldScaleAt(time);
 ```
 
 ```ts [WebAssembly]

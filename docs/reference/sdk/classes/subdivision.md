@@ -18,7 +18,7 @@ Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Subdivision.sprite(context, anchor, projection, bitmapSize);
+const result = Subdivision.sprite(context, anchor, projection, bitmapSize);
 ```
 
 ```ts [WebAssembly]

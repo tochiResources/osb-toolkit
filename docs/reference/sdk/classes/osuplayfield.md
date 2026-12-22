@@ -27,7 +27,7 @@ Return the storyboard centre (320, 240).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await OsuPlayfield.getCentre();
+const result = OsuPlayfield.getCentre();
 ```
 
 ```ts [WebAssembly]
@@ -69,7 +69,7 @@ Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await OsuPlayfield.getHitobjectStackingOffset();
+const result = OsuPlayfield.getHitobjectStackingOffset();
 ```
 
 ```ts [WebAssembly]
@@ -111,7 +111,7 @@ Return the base osu! hit-object radius before circle-size scaling (64).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await OsuPlayfield.getObjectRadius();
+const result = OsuPlayfield.getObjectRadius();
 ```
 
 ```ts [WebAssembly]
@@ -153,7 +153,7 @@ Return the osu! playfield (editor grid) centre in playfield coordinates (256, 19
 ::: code-group
 
 ```ts [TypeScript]
-const result = await OsuPlayfield.getPlayfieldCentre();
+const result = OsuPlayfield.getPlayfieldCentre();
 ```
 
 ```ts [WebAssembly]
@@ -195,7 +195,7 @@ Return the osu! playfield (editor grid) size in osu! pixels (512x384).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await OsuPlayfield.getSize();
+const result = OsuPlayfield.getSize();
 ```
 
 ```ts [WebAssembly]
@@ -237,7 +237,7 @@ Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await OsuPlayfield.getStoryboardBounds();
+const result = OsuPlayfield.getStoryboardBounds();
 ```
 
 ```ts [WebAssembly]
@@ -279,7 +279,7 @@ Return the offset added to playfield coordinates to produce storyboard coordinat
 ::: code-group
 
 ```ts [TypeScript]
-const result = await OsuPlayfield.getStoryboardOffset();
+const result = OsuPlayfield.getStoryboardOffset();
 ```
 
 ```ts [WebAssembly]
@@ -321,7 +321,7 @@ Return the compact storyboard canvas size used for playfield conversion (640x480
 ::: code-group
 
 ```ts [TypeScript]
-const result = await OsuPlayfield.getStoryboardSize();
+const result = OsuPlayfield.getStoryboardSize();
 ```
 
 ```ts [WebAssembly]
@@ -363,7 +363,7 @@ Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await OsuPlayfield.getStoryboardWidescreenBounds();
+const result = OsuPlayfield.getStoryboardWidescreenBounds();
 ```
 
 ```ts [WebAssembly]
@@ -405,7 +405,7 @@ Return the widescreen storyboard canvas size (854x480).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await OsuPlayfield.getStoryboardWidescreenSize();
+const result = OsuPlayfield.getStoryboardWidescreenSize();
 ```
 
 ```ts [WebAssembly]

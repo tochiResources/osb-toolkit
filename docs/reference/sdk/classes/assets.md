@@ -20,7 +20,7 @@ Run a copy plan, creating target folders. Returns the number of files copied.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Assets.copy(entries);
+const result = Assets.copy(entries);
 ```
 
 ```ts [WebAssembly]
@@ -68,7 +68,7 @@ Resolve a manifest into absolute copies from the project root to the mapset root
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Assets.copyPlan(entries, projectRoot, mapsetRoot);
+const result = Assets.copyPlan(entries, projectRoot, mapsetRoot);
 ```
 
 ```ts [WebAssembly]
@@ -118,8 +118,8 @@ Map project assets to their paths in the mapset's storyboard folder (a leading `
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Assets.manifest(assets);
-const result = await Assets.manifest(assets, options);
+const result = Assets.manifest(assets);
+const result = Assets.manifest(assets, options);
 ```
 
 ```ts [WebAssembly]

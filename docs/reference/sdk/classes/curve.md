@@ -34,8 +34,8 @@ Sample points along a circular arc defined by center, radius and sweep angle.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.arc(center, radius, startAngle, sweepAngle);
-const result = await Curve.arc(center, radius, startAngle, sweepAngle, count);
+const result = Curve.arc(center, radius, startAngle, sweepAngle);
+const result = Curve.arc(center, radius, startAngle, sweepAngle, count);
 ```
 
 ```ts [WebAssembly]
@@ -91,7 +91,7 @@ Combine two closed contours with a boolean polygon operation.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.boolean(subject, clip, operation);
+const result = Curve.boolean(subject, clip, operation);
 ```
 
 ```ts [WebAssembly]
@@ -141,7 +141,7 @@ Return the axis-aligned bounding box of a curve or polyline.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.boundingBox(curve);
+const result = Curve.boundingBox(curve);
 ```
 
 ```ts [WebAssembly]
@@ -189,8 +189,8 @@ Return the signed curvature of the curve at parameter t.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.curvature(curve, t);
-const result = await Curve.curvature(curve, t, options);
+const result = Curve.curvature(curve, t);
+const result = Curve.curvature(curve, t, options);
 ```
 
 ```ts [WebAssembly]
@@ -244,7 +244,7 @@ Return the shortest distance from a point to the curve.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.distanceTo(curve, point);
+const result = Curve.distanceTo(curve, point);
 ```
 
 ```ts [WebAssembly]
@@ -293,8 +293,8 @@ Sample points around an ellipse defined by center and radii.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.ellipse(center, radiusX, radiusY);
-const result = await Curve.ellipse(center, radiusX, radiusY, count);
+const result = Curve.ellipse(center, radiusX, radiusY);
+const result = Curve.ellipse(center, radiusX, radiusY, count);
 ```
 
 ```ts [WebAssembly]
@@ -349,7 +349,7 @@ Fit cubic Bezier segments to a polyline within a tolerance.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.fit(points, tolerance);
+const result = Curve.fit(points, tolerance);
 ```
 
 ```ts [WebAssembly]
@@ -398,7 +398,7 @@ Flatten a curve into a polyline of points.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.flatten(curve);
+const result = Curve.flatten(curve);
 ```
 
 ```ts [WebAssembly]
@@ -446,7 +446,7 @@ Return the arc length of the curve.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.length(curve);
+const result = Curve.length(curve);
 ```
 
 ```ts [WebAssembly]
@@ -494,7 +494,7 @@ Return the intersection of two line segments, or null when they do not cross.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.lineIntersect(a1, a2, b1, b2);
+const result = Curve.lineIntersect(a1, a2, b1, b2);
 ```
 
 ```ts [WebAssembly]
@@ -545,8 +545,8 @@ Return the unit normal vector at parameter t.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.normal(curve, t);
-const result = await Curve.normal(curve, t, options);
+const result = Curve.normal(curve, t);
+const result = Curve.normal(curve, t, options);
 ```
 
 ```ts [WebAssembly]
@@ -600,7 +600,7 @@ Offset a curve along its normal by a distance.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.offset(curve, distance);
+const result = Curve.offset(curve, distance);
 ```
 
 ```ts [WebAssembly]
@@ -649,8 +649,8 @@ Evaluate the curve at t parametrically or by arc length.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.point(curve, t);
-const result = await Curve.point(curve, t, options);
+const result = Curve.point(curve, t);
+const result = Curve.point(curve, t, options);
 ```
 
 ```ts [WebAssembly]
@@ -704,8 +704,8 @@ Sample evenly spaced points along the curve.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.sample(curve, count);
-const result = await Curve.sample(curve, count, options);
+const result = Curve.sample(curve, count);
+const result = Curve.sample(curve, count, options);
 ```
 
 ```ts [WebAssembly]
@@ -759,7 +759,7 @@ Simplify a polyline with Douglas-Peucker tolerance.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.simplify(points, tolerance);
+const result = Curve.simplify(points, tolerance);
 ```
 
 ```ts [WebAssembly]
@@ -808,8 +808,8 @@ Build the closed outline of a stroked polyline with the given width.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.stroke(points, width);
-const result = await Curve.stroke(points, width, options);
+const result = Curve.stroke(points, width);
+const result = Curve.stroke(points, width, options);
 ```
 
 ```ts [WebAssembly]
@@ -863,8 +863,8 @@ Return the unit tangent vector at parameter t.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Curve.tangent(curve, t);
-const result = await Curve.tangent(curve, t, options);
+const result = Curve.tangent(curve, t);
+const result = Curve.tangent(curve, t, options);
 ```
 
 ```ts [WebAssembly]

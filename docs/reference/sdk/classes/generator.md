@@ -127,9 +127,9 @@ Return the active timeline context's mapsets, selected difficulty, beatmap metad
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.activeContext();
-const result = await generator.activeContext(time);
-const result = await generator.activeContext(time, options);
+const result = generator.activeContext();
+const result = generator.activeContext(time);
+const result = generator.activeContext(time, options);
 ```
 
 ```ts [WebAssembly]
@@ -186,9 +186,9 @@ Select the active timeline at a time: the active-command timeline with the large
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.activeTimeline();
-const result = await generator.activeTimeline(time);
-const result = await generator.activeTimeline(time, options);
+const result = generator.activeTimeline();
+const result = generator.activeTimeline(time);
+const result = generator.activeTimeline(time, options);
 ```
 
 ```ts [WebAssembly]
@@ -245,7 +245,7 @@ Register a project-relative path as a generator dependency for host watching.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.addDependency(path);
+const result = generator.addDependency(path);
 ```
 
 ```ts [WebAssembly]
@@ -293,8 +293,8 @@ Apply the generate post-process to the layer objects themselves instead of to a 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.applyGenerate();
-const result = await generator.applyGenerate(options);
+const result = generator.applyGenerate();
+const result = generator.applyGenerate(options);
 ```
 
 ```ts [WebAssembly]
@@ -346,8 +346,8 @@ Assign an .osu difficulty to a runtime timeline mapset and optionally activate i
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.assignDifficulty(beatmap);
-const result = await generator.assignDifficulty(beatmap, options);
+const result = generator.assignDifficulty(beatmap);
+const result = generator.assignDifficulty(beatmap, options);
 ```
 
 ```ts [WebAssembly]
@@ -402,8 +402,8 @@ Assign a mapset and its .osu difficulties to a runtime timeline and optionally a
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.assignMapset(mapset);
-const result = await generator.assignMapset(mapset, options);
+const result = generator.assignMapset(mapset);
+const result = generator.assignMapset(mapset, options);
 ```
 
 ```ts [WebAssembly]
@@ -457,7 +457,7 @@ Return the duration of the runtime's loaded audio in milliseconds.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.audioDuration();
+const result = generator.audioDuration();
 ```
 
 ```ts [WebAssembly]
@@ -499,7 +499,7 @@ Return the active beatmap's beat duration at a time, preferring the active timel
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.beatDurationAt(time);
+const result = generator.beatDurationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -547,7 +547,7 @@ Return the currently selected beatmap, or null when none is loaded.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.beatmap();
+const result = generator.beatmap();
 ```
 
 ```ts [WebAssembly]
@@ -589,7 +589,7 @@ Return the number of beatmaps loaded into the generator context.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.beatmapCount();
+const result = generator.beatmapCount();
 ```
 
 ```ts [WebAssembly]
@@ -631,7 +631,7 @@ Return every beatmap loaded into the generator context.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.beatmaps();
+const result = generator.beatmaps();
 ```
 
 ```ts [WebAssembly]
@@ -673,7 +673,7 @@ Snapshot the current storyboard so later changes can be rolled back.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.beginTransaction();
+const result = generator.beginTransaction();
 ```
 
 ```ts [WebAssembly]
@@ -715,7 +715,7 @@ Return the active beatmap's BPM at a time, preferring the active timeline diffic
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.bpmAt(time);
+const result = generator.bpmAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -763,7 +763,7 @@ Clear the shared generator memory and disk cache, including cached `Generator.ap
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.clearCache();
+const result = generator.clearCache();
 ```
 
 ```ts [WebAssembly]
@@ -805,7 +805,7 @@ Accept the most recent transaction snapshot and keep its changes.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.commitTransaction();
+const result = generator.commitTransaction();
 ```
 
 ```ts [WebAssembly]
@@ -847,9 +847,9 @@ Update the generator context paths, name, storyboard folder and RNG seed.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.configureContext();
-const result = await generator.configureContext(baseName);
-const result = await generator.configureContext(baseName, options);
+const result = generator.configureContext();
+const result = generator.configureContext(baseName);
+const result = generator.configureContext(baseName, options);
 ```
 
 ```ts [WebAssembly]
@@ -914,10 +914,10 @@ Layer a command sampling over the generator's: the sampling baked objects (texts
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.configureSampling();
-const result = await generator.configureSampling(algorithm);
-const result = await generator.configureSampling(algorithm, timeStep);
-const result = await generator.configureSampling(algorithm, timeStep, options);
+const result = generator.configureSampling();
+const result = generator.configureSampling(algorithm);
+const result = generator.configureSampling(algorithm, timeStep);
+const result = generator.configureSampling(algorithm, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -993,11 +993,11 @@ Set the generator's sampling of generated `color` commands. Returns the configur
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.configureSamplingColor();
-const result = await generator.configureSamplingColor(algorithm);
-const result = await generator.configureSamplingColor(algorithm, tolerance);
-const result = await generator.configureSamplingColor(algorithm, tolerance, timeStep);
-const result = await generator.configureSamplingColor(algorithm, tolerance, timeStep, options);
+const result = generator.configureSamplingColor();
+const result = generator.configureSamplingColor(algorithm);
+const result = generator.configureSamplingColor(algorithm, tolerance);
+const result = generator.configureSamplingColor(algorithm, tolerance, timeStep);
+const result = generator.configureSamplingColor(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -1070,11 +1070,11 @@ Set the generator's sampling of generated `fade` commands. Returns the configure
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.configureSamplingFade();
-const result = await generator.configureSamplingFade(algorithm);
-const result = await generator.configureSamplingFade(algorithm, tolerance);
-const result = await generator.configureSamplingFade(algorithm, tolerance, timeStep);
-const result = await generator.configureSamplingFade(algorithm, tolerance, timeStep, options);
+const result = generator.configureSamplingFade();
+const result = generator.configureSamplingFade(algorithm);
+const result = generator.configureSamplingFade(algorithm, tolerance);
+const result = generator.configureSamplingFade(algorithm, tolerance, timeStep);
+const result = generator.configureSamplingFade(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -1147,11 +1147,11 @@ Set the generator's sampling of generated `move` commands. Returns the configure
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.configureSamplingMove();
-const result = await generator.configureSamplingMove(algorithm);
-const result = await generator.configureSamplingMove(algorithm, tolerance);
-const result = await generator.configureSamplingMove(algorithm, tolerance, timeStep);
-const result = await generator.configureSamplingMove(algorithm, tolerance, timeStep, options);
+const result = generator.configureSamplingMove();
+const result = generator.configureSamplingMove(algorithm);
+const result = generator.configureSamplingMove(algorithm, tolerance);
+const result = generator.configureSamplingMove(algorithm, tolerance, timeStep);
+const result = generator.configureSamplingMove(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -1224,11 +1224,11 @@ Set the generator's sampling of generated `moveX` commands. Returns the configur
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.configureSamplingMoveX();
-const result = await generator.configureSamplingMoveX(algorithm);
-const result = await generator.configureSamplingMoveX(algorithm, tolerance);
-const result = await generator.configureSamplingMoveX(algorithm, tolerance, timeStep);
-const result = await generator.configureSamplingMoveX(algorithm, tolerance, timeStep, options);
+const result = generator.configureSamplingMoveX();
+const result = generator.configureSamplingMoveX(algorithm);
+const result = generator.configureSamplingMoveX(algorithm, tolerance);
+const result = generator.configureSamplingMoveX(algorithm, tolerance, timeStep);
+const result = generator.configureSamplingMoveX(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -1301,11 +1301,11 @@ Set the generator's sampling of generated `moveY` commands. Returns the configur
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.configureSamplingMoveY();
-const result = await generator.configureSamplingMoveY(algorithm);
-const result = await generator.configureSamplingMoveY(algorithm, tolerance);
-const result = await generator.configureSamplingMoveY(algorithm, tolerance, timeStep);
-const result = await generator.configureSamplingMoveY(algorithm, tolerance, timeStep, options);
+const result = generator.configureSamplingMoveY();
+const result = generator.configureSamplingMoveY(algorithm);
+const result = generator.configureSamplingMoveY(algorithm, tolerance);
+const result = generator.configureSamplingMoveY(algorithm, tolerance, timeStep);
+const result = generator.configureSamplingMoveY(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -1378,11 +1378,11 @@ Set the generator's sampling of generated `rotate` commands. Returns the configu
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.configureSamplingRotate();
-const result = await generator.configureSamplingRotate(algorithm);
-const result = await generator.configureSamplingRotate(algorithm, tolerance);
-const result = await generator.configureSamplingRotate(algorithm, tolerance, timeStep);
-const result = await generator.configureSamplingRotate(algorithm, tolerance, timeStep, options);
+const result = generator.configureSamplingRotate();
+const result = generator.configureSamplingRotate(algorithm);
+const result = generator.configureSamplingRotate(algorithm, tolerance);
+const result = generator.configureSamplingRotate(algorithm, tolerance, timeStep);
+const result = generator.configureSamplingRotate(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -1455,11 +1455,11 @@ Set the generator's sampling of generated `scale` commands. Returns the configur
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.configureSamplingScale();
-const result = await generator.configureSamplingScale(algorithm);
-const result = await generator.configureSamplingScale(algorithm, tolerance);
-const result = await generator.configureSamplingScale(algorithm, tolerance, timeStep);
-const result = await generator.configureSamplingScale(algorithm, tolerance, timeStep, options);
+const result = generator.configureSamplingScale();
+const result = generator.configureSamplingScale(algorithm);
+const result = generator.configureSamplingScale(algorithm, tolerance);
+const result = generator.configureSamplingScale(algorithm, tolerance, timeStep);
+const result = generator.configureSamplingScale(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -1532,11 +1532,11 @@ Set the generator's sampling of generated `scaleVec` commands. Returns the confi
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.configureSamplingScaleVec();
-const result = await generator.configureSamplingScaleVec(algorithm);
-const result = await generator.configureSamplingScaleVec(algorithm, tolerance);
-const result = await generator.configureSamplingScaleVec(algorithm, tolerance, timeStep);
-const result = await generator.configureSamplingScaleVec(algorithm, tolerance, timeStep, options);
+const result = generator.configureSamplingScaleVec();
+const result = generator.configureSamplingScaleVec(algorithm);
+const result = generator.configureSamplingScaleVec(algorithm, tolerance);
+const result = generator.configureSamplingScaleVec(algorithm, tolerance, timeStep);
+const result = generator.configureSamplingScaleVec(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -1609,7 +1609,7 @@ Return the generator context metadata, log and tracked dependencies.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.contextInfo();
+const result = generator.contextInfo();
 ```
 
 ```ts [WebAssembly]
@@ -1651,7 +1651,7 @@ Return the control point active in the loaded beatmap at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.controlPointAt(time);
+const result = generator.controlPointAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1699,7 +1699,7 @@ Return all control points from the loaded beatmap.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.controlPoints();
+const result = generator.controlPoints();
 ```
 
 ```ts [WebAssembly]
@@ -1741,7 +1741,7 @@ Create an audio client bound to this generator's runtime.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createAudio();
+const result = generator.createAudio();
 ```
 
 ```ts [WebAssembly]
@@ -1783,9 +1783,9 @@ Create a beatmap value from typed fields and return the runtime Beatmap client.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createBeatmap();
-const result = await generator.createBeatmap(approachRate);
-const result = await generator.createBeatmap(approachRate, options);
+const result = generator.createBeatmap();
+const result = generator.createBeatmap(approachRate);
+const result = generator.createBeatmap(approachRate, options);
 ```
 
 ```ts [WebAssembly]
@@ -1868,9 +1868,9 @@ Create an empty 2D camera value for use in a world.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createCamera2d();
-const result = await generator.createCamera2d(index);
-const result = await generator.createCamera2d(index, options);
+const result = generator.createCamera2d();
+const result = generator.createCamera2d(index);
+const result = generator.createCamera2d(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -1927,9 +1927,9 @@ Create an empty 3D camera value for use in a world.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createCamera3d();
-const result = await generator.createCamera3d(index);
-const result = await generator.createCamera3d(index, options);
+const result = generator.createCamera3d();
+const result = generator.createCamera3d(index);
+const result = generator.createCamera3d(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -1987,9 +1987,9 @@ Create a loop that wraps generated commands (every top-level command, or the lis
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createCommandLoop(count);
-const result = await generator.createCommandLoop(count, startTime);
-const result = await generator.createCommandLoop(count, startTime, kinds);
+const result = generator.createCommandLoop(count);
+const result = generator.createCommandLoop(count, startTime);
+const result = generator.createCommandLoop(count, startTime, kinds);
 ```
 
 ```ts [WebAssembly]
@@ -2047,8 +2047,8 @@ Create a time offset for generated commands (every command, or the listed kinds)
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createCommandOffset(offset);
-const result = await generator.createCommandOffset(offset, kinds);
+const result = generator.createCommandOffset(offset);
+const result = generator.createCommandOffset(offset, kinds);
 ```
 
 ```ts [WebAssembly]
@@ -2101,9 +2101,9 @@ Create a control-point value from typed fields and return the runtime ControlPoi
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createControlPoint();
-const result = await generator.createControlPoint(beatDuration);
-const result = await generator.createControlPoint(beatDuration, options);
+const result = generator.createControlPoint();
+const result = generator.createControlPoint(beatDuration);
+const result = generator.createControlPoint(beatDuration, options);
 ```
 
 ```ts [WebAssembly]
@@ -2169,8 +2169,8 @@ Create an easing intensity for generated commands (every command, or the listed 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createEasingIntensity(intensity);
-const result = await generator.createEasingIntensity(intensity, kinds);
+const result = generator.createEasingIntensity(intensity);
+const result = generator.createEasingIntensity(intensity, kinds);
 ```
 
 ```ts [WebAssembly]
@@ -2223,9 +2223,9 @@ Create an include or exclude filter for `Generator.generate`: layers, sprites an
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createGenerateFilter();
-const result = await generator.createGenerateFilter(names);
-const result = await generator.createGenerateFilter(names, options);
+const result = generator.createGenerateFilter();
+const result = generator.createGenerateFilter(names);
+const result = generator.createGenerateFilter(names, options);
 ```
 
 ```ts [WebAssembly]
@@ -2285,10 +2285,10 @@ Create options for `Generator.generate`: time step, sampling, offsets, loops, in
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createGenerateOptions();
-const result = await generator.createGenerateOptions(sampling);
-const result = await generator.createGenerateOptions(sampling, timeStep);
-const result = await generator.createGenerateOptions(sampling, timeStep, options);
+const result = generator.createGenerateOptions();
+const result = generator.createGenerateOptions(sampling);
+const result = generator.createGenerateOptions(sampling, timeStep);
+const result = generator.createGenerateOptions(sampling, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -2376,10 +2376,10 @@ Create an anonymous nested child group beneath a layer selected like getLayer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createGroup();
-const result = await generator.createGroup(name);
-const result = await generator.createGroup(name, osbLayer);
-const result = await generator.createGroup(name, osbLayer, options);
+const result = generator.createGroup();
+const result = generator.createGroup(name);
+const result = generator.createGroup(name, osbLayer);
+const result = generator.createGroup(name, osbLayer, options);
 ```
 
 ```ts [WebAssembly]
@@ -2442,9 +2442,9 @@ Create an empty 2D group node with an optional layer and name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createNode2d();
-const result = await generator.createNode2d(layer);
-const result = await generator.createNode2d(layer, name);
+const result = generator.createNode2d();
+const result = generator.createNode2d(layer);
+const result = generator.createNode2d(layer, name);
 ```
 
 ```ts [WebAssembly]
@@ -2502,9 +2502,9 @@ Create an empty 3D group node with an optional layer and name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createNode3d();
-const result = await generator.createNode3d(layer);
-const result = await generator.createNode3d(layer, name);
+const result = generator.createNode3d();
+const result = generator.createNode3d(layer);
+const result = generator.createNode3d(layer, name);
 ```
 
 ```ts [WebAssembly]
@@ -2562,9 +2562,9 @@ Create an empty 2D object value.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createObject2d();
-const result = await generator.createObject2d(layer);
-const result = await generator.createObject2d(layer, name);
+const result = generator.createObject2d();
+const result = generator.createObject2d(layer);
+const result = generator.createObject2d(layer, name);
 ```
 
 ```ts [WebAssembly]
@@ -2622,9 +2622,9 @@ Create an empty 3D object value.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createObject3d();
-const result = await generator.createObject3d(layer);
-const result = await generator.createObject3d(layer, name);
+const result = generator.createObject3d();
+const result = generator.createObject3d(layer);
+const result = generator.createObject3d(layer, name);
 ```
 
 ```ts [WebAssembly]
@@ -2682,10 +2682,10 @@ Create a command sampling for every generated command kind (defaults, per-kind m
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createSampling();
-const result = await generator.createSampling(algorithm);
-const result = await generator.createSampling(algorithm, timeStep);
-const result = await generator.createSampling(algorithm, timeStep, options);
+const result = generator.createSampling();
+const result = generator.createSampling(algorithm);
+const result = generator.createSampling(algorithm, timeStep);
+const result = generator.createSampling(algorithm, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -2761,11 +2761,11 @@ Create the sampling of generated `color` commands: time step, reduction algorith
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createSamplingColor();
-const result = await generator.createSamplingColor(algorithm);
-const result = await generator.createSamplingColor(algorithm, tolerance);
-const result = await generator.createSamplingColor(algorithm, tolerance, timeStep);
-const result = await generator.createSamplingColor(algorithm, tolerance, timeStep, options);
+const result = generator.createSamplingColor();
+const result = generator.createSamplingColor(algorithm);
+const result = generator.createSamplingColor(algorithm, tolerance);
+const result = generator.createSamplingColor(algorithm, tolerance, timeStep);
+const result = generator.createSamplingColor(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -2838,11 +2838,11 @@ Create the sampling of generated `fade` commands: time step, reduction algorithm
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createSamplingFade();
-const result = await generator.createSamplingFade(algorithm);
-const result = await generator.createSamplingFade(algorithm, tolerance);
-const result = await generator.createSamplingFade(algorithm, tolerance, timeStep);
-const result = await generator.createSamplingFade(algorithm, tolerance, timeStep, options);
+const result = generator.createSamplingFade();
+const result = generator.createSamplingFade(algorithm);
+const result = generator.createSamplingFade(algorithm, tolerance);
+const result = generator.createSamplingFade(algorithm, tolerance, timeStep);
+const result = generator.createSamplingFade(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -2915,11 +2915,11 @@ Create the sampling of generated `move` commands: time step, reduction algorithm
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createSamplingMove();
-const result = await generator.createSamplingMove(algorithm);
-const result = await generator.createSamplingMove(algorithm, tolerance);
-const result = await generator.createSamplingMove(algorithm, tolerance, timeStep);
-const result = await generator.createSamplingMove(algorithm, tolerance, timeStep, options);
+const result = generator.createSamplingMove();
+const result = generator.createSamplingMove(algorithm);
+const result = generator.createSamplingMove(algorithm, tolerance);
+const result = generator.createSamplingMove(algorithm, tolerance, timeStep);
+const result = generator.createSamplingMove(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -2992,11 +2992,11 @@ Create the sampling of generated `moveX` commands: time step, reduction algorith
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createSamplingMoveX();
-const result = await generator.createSamplingMoveX(algorithm);
-const result = await generator.createSamplingMoveX(algorithm, tolerance);
-const result = await generator.createSamplingMoveX(algorithm, tolerance, timeStep);
-const result = await generator.createSamplingMoveX(algorithm, tolerance, timeStep, options);
+const result = generator.createSamplingMoveX();
+const result = generator.createSamplingMoveX(algorithm);
+const result = generator.createSamplingMoveX(algorithm, tolerance);
+const result = generator.createSamplingMoveX(algorithm, tolerance, timeStep);
+const result = generator.createSamplingMoveX(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -3069,11 +3069,11 @@ Create the sampling of generated `moveY` commands: time step, reduction algorith
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createSamplingMoveY();
-const result = await generator.createSamplingMoveY(algorithm);
-const result = await generator.createSamplingMoveY(algorithm, tolerance);
-const result = await generator.createSamplingMoveY(algorithm, tolerance, timeStep);
-const result = await generator.createSamplingMoveY(algorithm, tolerance, timeStep, options);
+const result = generator.createSamplingMoveY();
+const result = generator.createSamplingMoveY(algorithm);
+const result = generator.createSamplingMoveY(algorithm, tolerance);
+const result = generator.createSamplingMoveY(algorithm, tolerance, timeStep);
+const result = generator.createSamplingMoveY(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -3146,11 +3146,11 @@ Create the sampling of generated `rotate` commands: time step, reduction algorit
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createSamplingRotate();
-const result = await generator.createSamplingRotate(algorithm);
-const result = await generator.createSamplingRotate(algorithm, tolerance);
-const result = await generator.createSamplingRotate(algorithm, tolerance, timeStep);
-const result = await generator.createSamplingRotate(algorithm, tolerance, timeStep, options);
+const result = generator.createSamplingRotate();
+const result = generator.createSamplingRotate(algorithm);
+const result = generator.createSamplingRotate(algorithm, tolerance);
+const result = generator.createSamplingRotate(algorithm, tolerance, timeStep);
+const result = generator.createSamplingRotate(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -3223,11 +3223,11 @@ Create the sampling of generated `scale` commands: time step, reduction algorith
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createSamplingScale();
-const result = await generator.createSamplingScale(algorithm);
-const result = await generator.createSamplingScale(algorithm, tolerance);
-const result = await generator.createSamplingScale(algorithm, tolerance, timeStep);
-const result = await generator.createSamplingScale(algorithm, tolerance, timeStep, options);
+const result = generator.createSamplingScale();
+const result = generator.createSamplingScale(algorithm);
+const result = generator.createSamplingScale(algorithm, tolerance);
+const result = generator.createSamplingScale(algorithm, tolerance, timeStep);
+const result = generator.createSamplingScale(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -3300,11 +3300,11 @@ Create the sampling of generated `scaleVec` commands: time step, reduction algor
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createSamplingScaleVec();
-const result = await generator.createSamplingScaleVec(algorithm);
-const result = await generator.createSamplingScaleVec(algorithm, tolerance);
-const result = await generator.createSamplingScaleVec(algorithm, tolerance, timeStep);
-const result = await generator.createSamplingScaleVec(algorithm, tolerance, timeStep, options);
+const result = generator.createSamplingScaleVec();
+const result = generator.createSamplingScaleVec(algorithm);
+const result = generator.createSamplingScaleVec(algorithm, tolerance);
+const result = generator.createSamplingScaleVec(algorithm, tolerance, timeStep);
+const result = generator.createSamplingScaleVec(algorithm, tolerance, timeStep, options);
 ```
 
 ```ts [WebAssembly]
@@ -3377,9 +3377,9 @@ Create an empty 2D scene value for building a baked storyboard.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createScene2d();
-const result = await generator.createScene2d(index);
-const result = await generator.createScene2d(index, options);
+const result = generator.createScene2d();
+const result = generator.createScene2d(index);
+const result = generator.createScene2d(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -3436,9 +3436,9 @@ Create an empty 3D scene value for building a baked storyboard.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createScene3d();
-const result = await generator.createScene3d(index);
-const result = await generator.createScene3d(index, options);
+const result = generator.createScene3d();
+const result = generator.createScene3d(index);
+const result = generator.createScene3d(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -3495,9 +3495,9 @@ Create a timeline context and append it to the runtime's world when one exists.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createTimeline();
-const result = await generator.createTimeline(index);
-const result = await generator.createTimeline(index, options);
+const result = generator.createTimeline();
+const result = generator.createTimeline(index);
+const result = generator.createTimeline(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -3554,9 +3554,9 @@ Create the runtime's single world (fails in a live runtime when a world already 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createWorld();
-const result = await generator.createWorld(children);
-const result = await generator.createWorld(children, options);
+const result = generator.createWorld();
+const result = generator.createWorld(children);
+const result = generator.createWorld(children, options);
 ```
 
 ```ts [WebAssembly]
@@ -3626,9 +3626,9 @@ Create the runtime's single world (fails when a world already exists) with an in
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createWorld2d();
-const result = await generator.createWorld2d(children);
-const result = await generator.createWorld2d(children, options);
+const result = generator.createWorld2d();
+const result = generator.createWorld2d(children);
+const result = generator.createWorld2d(children, options);
 ```
 
 ```ts [WebAssembly]
@@ -3698,9 +3698,9 @@ Create the runtime's single world (fails when a world already exists) with an in
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.createWorld3d();
-const result = await generator.createWorld3d(children);
-const result = await generator.createWorld3d(children, options);
+const result = generator.createWorld3d();
+const result = generator.createWorld3d(children);
+const result = generator.createWorld3d(children, options);
 ```
 
 ```ts [WebAssembly]
@@ -3770,8 +3770,8 @@ Build and return the storyboard model authored through the generator runtime. Ba
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.generate();
-const result = await generator.generate(options);
+const result = generator.generate();
+const result = generator.generate(options);
 ```
 
 ```ts [WebAssembly]
@@ -3823,8 +3823,8 @@ Bake a 2D or 3D scene into a storyboard model, with optional time step, command 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.generateScene(scene);
-const result = await generator.generateScene(scene, options);
+const result = generator.generateScene(scene);
+const result = generator.generateScene(scene, options);
 ```
 
 ```ts [WebAssembly]
@@ -3877,7 +3877,7 @@ Return a loaded beatmap by difficulty name, or null when it is missing.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getBeatmap(name);
+const result = generator.getBeatmap(name);
 ```
 
 ```ts [WebAssembly]
@@ -3925,7 +3925,7 @@ Read image dimensions and metadata from an arbitrary file path.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getBitmap(path);
+const result = generator.getBitmap(path);
 ```
 
 ```ts [WebAssembly]
@@ -3973,7 +3973,7 @@ Find a generator or world camera by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getCamera();
+const result = generator.getCamera();
 ```
 
 ```ts [WebAssembly]
@@ -4022,7 +4022,7 @@ Find a 2D generator or world camera by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getCamera2d();
+const result = generator.getCamera2d();
 ```
 
 ```ts [WebAssembly]
@@ -4071,7 +4071,7 @@ Find a 3D generator or world camera by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getCamera3d();
+const result = generator.getCamera3d();
 ```
 
 ```ts [WebAssembly]
@@ -4120,7 +4120,7 @@ Find a control point in the generator's active beatmap by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getControlPoint();
+const result = generator.getControlPoint();
 ```
 
 ```ts [WebAssembly]
@@ -4169,10 +4169,10 @@ Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getFft(time, magnitudes);
-const result = await generator.getFft(time, magnitudes, cutoff);
-const result = await generator.getFft(time, magnitudes, cutoff, easing);
-const result = await generator.getFft(time, magnitudes, cutoff, easing, options);
+const result = generator.getFft(time, magnitudes);
+const result = generator.getFft(time, magnitudes, cutoff);
+const result = generator.getFft(time, magnitudes, cutoff, easing);
+const result = generator.getFft(time, magnitudes, cutoff, easing, options);
 ```
 
 ```ts [WebAssembly]
@@ -4241,9 +4241,9 @@ Return the dominant or custom FFT frequency for the loaded audio.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getFftFrequency();
-const result = await generator.getFftFrequency(customFrequency);
-const result = await generator.getFftFrequency(customFrequency, options);
+const result = generator.getFftFrequency();
+const result = generator.getFftFrequency(customFrequency);
+const result = generator.getFftFrequency(customFrequency, options);
 ```
 
 ```ts [WebAssembly]
@@ -4300,7 +4300,7 @@ Find a storyboard group by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getGroup();
+const result = generator.getGroup();
 ```
 
 ```ts [WebAssembly]
@@ -4349,10 +4349,10 @@ Resolve a layer by name (creating a custom layer on first use with an optional o
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getLayer();
-const result = await generator.getLayer(name);
-const result = await generator.getLayer(name, osbLayer);
-const result = await generator.getLayer(name, osbLayer, options);
+const result = generator.getLayer();
+const result = generator.getLayer(name);
+const result = generator.getLayer(name, osbLayer);
+const result = generator.getLayer(name, osbLayer, options);
 ```
 
 ```ts [WebAssembly]
@@ -4415,10 +4415,10 @@ Resolve or create a storyboard layer by name or index and bind it to the 2D obje
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getLayer2d();
-const result = await generator.getLayer2d(name);
-const result = await generator.getLayer2d(name, osbLayer);
-const result = await generator.getLayer2d(name, osbLayer, options);
+const result = generator.getLayer2d();
+const result = generator.getLayer2d(name);
+const result = generator.getLayer2d(name, osbLayer);
+const result = generator.getLayer2d(name, osbLayer, options);
 ```
 
 ```ts [WebAssembly]
@@ -4481,10 +4481,10 @@ Resolve or create a storyboard layer by name or index and bind it to the 3D obje
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getLayer3d();
-const result = await generator.getLayer3d(name);
-const result = await generator.getLayer3d(name, osbLayer);
-const result = await generator.getLayer3d(name, osbLayer, options);
+const result = generator.getLayer3d();
+const result = generator.getLayer3d(name);
+const result = generator.getLayer3d(name, osbLayer);
+const result = generator.getLayer3d(name, osbLayer, options);
 ```
 
 ```ts [WebAssembly]
@@ -4547,7 +4547,7 @@ Read image dimensions from a path relative to the mapset root.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getMapsetBitmap(path);
+const result = generator.getMapsetBitmap(path);
 ```
 
 ```ts [WebAssembly]
@@ -4595,7 +4595,7 @@ Find a generator or scene node by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getNode();
+const result = generator.getNode();
 ```
 
 ```ts [WebAssembly]
@@ -4644,7 +4644,7 @@ Find a generator or 2D scene node by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getNode2d();
+const result = generator.getNode2d();
 ```
 
 ```ts [WebAssembly]
@@ -4693,7 +4693,7 @@ Find a generator or 3D scene node by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getNode3d();
+const result = generator.getNode3d();
 ```
 
 ```ts [WebAssembly]
@@ -4742,7 +4742,7 @@ Find a object object in the generator's 2d scene by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getObject2d();
+const result = generator.getObject2d();
 ```
 
 ```ts [WebAssembly]
@@ -4791,7 +4791,7 @@ Find a object object in the generator's 3d scene by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getObject3d();
+const result = generator.getObject3d();
 ```
 
 ```ts [WebAssembly]
@@ -4840,7 +4840,7 @@ Read image dimensions from a path relative to the project root.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getProjectBitmap(path);
+const result = generator.getProjectBitmap(path);
 ```
 
 ```ts [WebAssembly]
@@ -4888,7 +4888,7 @@ Find a generator scene by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getScene();
+const result = generator.getScene();
 ```
 
 ```ts [WebAssembly]
@@ -4937,7 +4937,7 @@ Find the generator runtime's world by index or name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.getWorld();
+const result = generator.getWorld();
 ```
 
 ```ts [WebAssembly]
@@ -4986,7 +4986,7 @@ Return the hit objects from the loaded beatmap.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.hitObjects();
+const result = generator.hitObjects();
 ```
 
 ```ts [WebAssembly]
@@ -5028,7 +5028,7 @@ Import a .osb storyboard file (read through `IO.importOsb`) into the active stor
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.importOsb(path);
+const result = generator.importOsb(path);
 ```
 
 ```ts [WebAssembly]
@@ -5076,7 +5076,7 @@ Return whether a path is registered as a generator dependency.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.isWatched(path);
+const result = generator.isWatched(path);
 ```
 
 ```ts [WebAssembly]
@@ -5124,7 +5124,7 @@ Load a WAV audio file into the generator context and return its duration.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.loadAudio(path);
+const result = generator.loadAudio(path);
 ```
 
 ```ts [WebAssembly]
@@ -5172,7 +5172,7 @@ Parse .osu text and make it the active beatmap.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.loadBeatmap(text);
+const result = generator.loadBeatmap(text);
 ```
 
 ```ts [WebAssembly]
@@ -5220,7 +5220,7 @@ Parse a .osu file and make it the active beatmap.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.loadBeatmapFile(path);
+const result = generator.loadBeatmapFile(path);
 ```
 
 ```ts [WebAssembly]
@@ -5268,7 +5268,7 @@ Load every .osu file from a mapset directory into the context.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.loadMapset(path);
+const result = generator.loadMapset(path);
 ```
 
 ```ts [WebAssembly]
@@ -5316,7 +5316,7 @@ Append a line to the generator log.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.log(text);
+const result = generator.log(text);
 ```
 
 ```ts [WebAssembly]
@@ -5364,7 +5364,7 @@ Return the accumulated generator log text.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.logText();
+const result = generator.logText();
 ```
 
 ```ts [WebAssembly]
@@ -5406,7 +5406,7 @@ Return a deterministic random number in the requested range.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.random(min, max);
+const result = generator.random(min, max);
 ```
 
 ```ts [WebAssembly]
@@ -5455,7 +5455,7 @@ Return a deterministic random 64-bit integer in the requested range.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.randomInt(min, max);
+const result = generator.randomInt(min, max);
 ```
 
 ```ts [WebAssembly]
@@ -5504,7 +5504,7 @@ Return the current deterministic RNG seed.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.randomSeed();
+const result = generator.randomSeed();
 ```
 
 ```ts [WebAssembly]
@@ -5546,7 +5546,7 @@ Read a text file relative to the mapset root.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.readMapsetFile(path);
+const result = generator.readMapsetFile(path);
 ```
 
 ```ts [WebAssembly]
@@ -5594,7 +5594,7 @@ Read a text file relative to the project root.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.readProjectFile(path);
+const result = generator.readProjectFile(path);
 ```
 
 ```ts [WebAssembly]
@@ -5642,7 +5642,7 @@ Restore the storyboard to the most recent transaction snapshot.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.rollbackTransaction();
+const result = generator.rollbackTransaction();
 ```
 
 ```ts [WebAssembly]
@@ -5684,7 +5684,7 @@ Return the generator's configured command sampling.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.sampling();
+const result = generator.sampling();
 ```
 
 ```ts [WebAssembly]
@@ -5726,7 +5726,7 @@ Return the scenes created in the runtime and their count.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.scenes();
+const result = generator.scenes();
 ```
 
 ```ts [WebAssembly]
@@ -5768,7 +5768,7 @@ Set the generator's deterministic RNG seed and return it.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.seed(seed);
+const result = generator.seed(seed);
 ```
 
 ```ts [WebAssembly]
@@ -5816,7 +5816,7 @@ Select a loaded beatmap by difficulty name and report whether it exists.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.selectBeatmap(name);
+const result = generator.selectBeatmap(name);
 ```
 
 ```ts [WebAssembly]
@@ -5864,8 +5864,8 @@ Switch the active .osu difficulty of a runtime timeline context by name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.selectDifficulty(difficulty);
-const result = await generator.selectDifficulty(difficulty, options);
+const result = generator.selectDifficulty(difficulty);
+const result = generator.selectDifficulty(difficulty, options);
 ```
 
 ```ts [WebAssembly]
@@ -5919,8 +5919,8 @@ Switch the active mapset of a runtime timeline context by name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.selectMapset(name);
-const result = await generator.selectMapset(name, options);
+const result = generator.selectMapset(name);
+const result = generator.selectMapset(name, options);
 ```
 
 ```ts [WebAssembly]
@@ -5973,9 +5973,9 @@ Select the active timeline context by index or name for generator context querie
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.selectTimeline();
-const result = await generator.selectTimeline(index);
-const result = await generator.selectTimeline(index, options);
+const result = generator.selectTimeline();
+const result = generator.selectTimeline(index);
+const result = generator.selectTimeline(index, options);
 ```
 
 ```ts [WebAssembly]
@@ -6032,7 +6032,7 @@ Replace the generator log text.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.setLog(text);
+const result = generator.setLog(text);
 ```
 
 ```ts [WebAssembly]
@@ -6080,7 +6080,7 @@ Return the number of sprites in the generated storyboard.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.spriteCount();
+const result = generator.spriteCount();
 ```
 
 ```ts [WebAssembly]
@@ -6122,7 +6122,7 @@ Return the current storyboard model built by the generator.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.storyboard();
+const result = generator.storyboard();
 ```
 
 ```ts [WebAssembly]
@@ -6164,7 +6164,7 @@ Return the red timing point active in the loaded beatmap at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.timingPointAt(time);
+const result = generator.timingPointAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -6212,7 +6212,7 @@ Return the red timing points from the loaded beatmap.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.timingPoints();
+const result = generator.timingPoints();
 ```
 
 ```ts [WebAssembly]
@@ -6254,7 +6254,7 @@ Generate timing ticks over a span using the loaded beatmap.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.timingTicks(startTime, endTime, snapDivisor);
+const result = generator.timingTicks(startTime, endTime, snapDivisor);
 ```
 
 ```ts [WebAssembly]
@@ -6304,7 +6304,7 @@ Return the runtime's single world, or null when no world has been created yet.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await generator.world();
+const result = generator.world();
 ```
 
 ```ts [WebAssembly]

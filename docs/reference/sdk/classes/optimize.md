@@ -23,8 +23,8 @@ Optimize .osb storyboard text and return the rewritten text with statistics.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Optimize.optimizeOsb(text, options);
-const result = await Optimize.optimizeOsb(text, options, moreOptions);
+const result = Optimize.optimizeOsb(text, options);
+const result = Optimize.optimizeOsb(text, options, moreOptions);
 ```
 
 ```ts [WebAssembly]
@@ -78,7 +78,7 @@ Remove duplicate or unnecessary timing points from .osu text and return statisti
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Optimize.optimizeOsu(text);
+const result = Optimize.optimizeOsu(text);
 ```
 
 ```ts [WebAssembly]
@@ -126,8 +126,8 @@ Optimize a storyboard model and return the rewritten .osb text with statistics.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Optimize.optimizeStoryboard(storyboard, options);
-const result = await Optimize.optimizeStoryboard(storyboard, options, moreOptions);
+const result = Optimize.optimizeStoryboard(storyboard, options);
+const result = Optimize.optimizeStoryboard(storyboard, options, moreOptions);
 ```
 
 ```ts [WebAssembly]
@@ -181,8 +181,8 @@ Resample and simplify an existing storyboard's sprite commands per kind with the
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Optimize.reduceCommands(storyboard);
-const result = await Optimize.reduceCommands(storyboard, options);
+const result = Optimize.reduceCommands(storyboard);
+const result = Optimize.reduceCommands(storyboard, options);
 ```
 
 ```ts [WebAssembly]
@@ -237,8 +237,8 @@ Simplify a keyframe list on its own with a sampling algorithm (Douglas-Peucker b
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Optimize.reduceKeyframes(keyframes);
-const result = await Optimize.reduceKeyframes(keyframes, options);
+const result = Optimize.reduceKeyframes(keyframes);
+const result = Optimize.reduceKeyframes(keyframes, options);
 ```
 
 ```ts [WebAssembly]
@@ -292,8 +292,8 @@ Remove jitter from a keyframe list with a zero-phase One Euro filter, keeping ev
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Optimize.smoothKeyframes(keyframes);
-const result = await Optimize.smoothKeyframes(keyframes, options);
+const result = Optimize.smoothKeyframes(keyframes);
+const result = Optimize.smoothKeyframes(keyframes, options);
 ```
 
 ```ts [WebAssembly]

@@ -26,7 +26,7 @@ Return the 3d animation's active frame index at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation3d.animationFrameAt(time);
+const result = animation3d.animationFrameAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -75,7 +75,7 @@ Return the 3d animation's active frame texture path at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation3d.animationFrameTexturePathAt(time);
+const result = animation3d.animationFrameTexturePathAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -124,7 +124,7 @@ Set the 3d animation sprite's static configuration (name, layer, export flags, t
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation3d.configure();
+const result = animation3d.configure();
 ```
 
 ```ts [WebAssembly]
@@ -166,7 +166,7 @@ Return the effective end time of the 3d animation sprite.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation3d.endTime();
+const result = animation3d.endTime();
 ```
 
 ```ts [WebAssembly]
@@ -214,7 +214,7 @@ Return the 3d animation frame active at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation3d.frameAt(time);
+const result = animation3d.frameAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -263,7 +263,7 @@ Return the 3d animation sprite's identity, animation and frame information.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation3d.info();
+const result = animation3d.info();
 ```
 
 ```ts [WebAssembly]
@@ -311,7 +311,7 @@ Return one 3d animation loop duration in milliseconds.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation3d.loopDuration();
+const result = animation3d.loopDuration();
 ```
 
 ```ts [WebAssembly]
@@ -359,7 +359,7 @@ Sample the 3d animation sprite's state at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation3d.stateAt(time);
+const result = animation3d.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -408,7 +408,7 @@ Return the 3d animation frame texture path active at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation3d.texturePathAt(time);
+const result = animation3d.texturePathAt(time);
 ```
 
 ```ts [WebAssembly]

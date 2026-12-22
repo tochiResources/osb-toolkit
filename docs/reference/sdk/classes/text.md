@@ -23,11 +23,11 @@ Create a reusable text style (font, size, color, spacing, direction, alignment, 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Text.createStyle();
-const result = await Text.createStyle(size);
-const result = await Text.createStyle(size, color);
-const result = await Text.createStyle(size, color, font);
-const result = await Text.createStyle(size, color, font, options);
+const result = Text.createStyle();
+const result = Text.createStyle(size);
+const result = Text.createStyle(size, color);
+const result = Text.createStyle(size, color, font);
+const result = Text.createStyle(size, color, font, options);
 ```
 
 ```ts [WebAssembly]
@@ -85,8 +85,8 @@ Lay out text against a bitmap glyph atlas and return positioned glyphs.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Text.layout(text, atlas);
-const result = await Text.layout(text, atlas, options);
+const result = Text.layout(text, atlas);
+const result = Text.layout(text, atlas, options);
 ```
 
 ```ts [WebAssembly]
@@ -140,8 +140,8 @@ Lay out a text and return its measured data (size, lines, baseline and every cha
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Text.measure(text);
-const result = await Text.measure(text, style);
+const result = Text.measure(text);
+const result = Text.measure(text, style);
 ```
 
 ```ts [WebAssembly]
@@ -194,8 +194,8 @@ Create a 3D text node ready to add to a scene from laid-out glyphs.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Text.plane(text, atlas);
-const result = await Text.plane(text, atlas, options);
+const result = Text.plane(text, atlas);
+const result = Text.plane(text, atlas, options);
 ```
 
 ```ts [WebAssembly]
@@ -249,8 +249,8 @@ Render a whole text into one image with a font, style and image effects.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Text.render(text, output);
-const result = await Text.render(text, output, style);
+const result = Text.render(text, output);
+const result = Text.render(text, output, style);
 ```
 
 ```ts [WebAssembly]
@@ -304,10 +304,10 @@ Render each letter, word, sentence, line or paragraph of a text into its own ima
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Text.renderUnits(text, directory);
-const result = await Text.renderUnits(text, directory, unit);
-const result = await Text.renderUnits(text, directory, unit, style);
-const result = await Text.renderUnits(text, directory, unit, style, options);
+const result = Text.renderUnits(text, directory);
+const result = Text.renderUnits(text, directory, unit);
+const result = Text.renderUnits(text, directory, unit, style);
+const result = Text.renderUnits(text, directory, unit, style, options);
 ```
 
 ```ts [WebAssembly]

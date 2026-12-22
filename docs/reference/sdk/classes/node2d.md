@@ -75,8 +75,8 @@ Toggle additive blending on to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.additive(time);
-const result = await node2d.additive(startTime, endTime);
+const result = node2d.additive(time);
+const result = node2d.additive(startTime, endTime);
 ```
 
 ```ts [WebAssembly]
@@ -130,7 +130,7 @@ Sample the eased normalized progress (0..1) of the active additive command on th
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.additiveEasingAt(time);
+const result = node2d.additiveEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -179,9 +179,9 @@ Append an anchor command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.anchor(time, anchor);
-const result = await node2d.anchor(startTime, endTime, startAnchor, endAnchor);
-const result = await node2d.anchor(easing, startTime, endTime, startAnchor, endAnchor);
+const result = node2d.anchor(time, anchor);
+const result = node2d.anchor(startTime, endTime, startAnchor, endAnchor);
+const result = node2d.anchor(easing, startTime, endTime, startAnchor, endAnchor);
 ```
 
 ```ts [WebAssembly]
@@ -242,7 +242,7 @@ Sample the 2d node's local anchor at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.anchorAt(time);
+const result = node2d.anchorAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -291,7 +291,7 @@ Sample the eased normalized progress (0..1) of the active anchor command on the 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.anchorEasingAt(time);
+const result = node2d.anchorEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -340,9 +340,9 @@ Append an X-axis anchor command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.anchorX(time, anchorX);
-const result = await node2d.anchorX(startTime, endTime, startAnchorX, endAnchorX);
-const result = await node2d.anchorX(easing, startTime, endTime, startAnchorX, endAnchorX);
+const result = node2d.anchorX(time, anchorX);
+const result = node2d.anchorX(startTime, endTime, startAnchorX, endAnchorX);
+const result = node2d.anchorX(easing, startTime, endTime, startAnchorX, endAnchorX);
 ```
 
 ```ts [WebAssembly]
@@ -403,7 +403,7 @@ Sample the eased normalized progress (0..1) of the active anchorX command on the
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.anchorXEasingAt(time);
+const result = node2d.anchorXEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -452,9 +452,9 @@ Append a Y-axis anchor command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.anchorY(time, anchorY);
-const result = await node2d.anchorY(startTime, endTime, startAnchorY, endAnchorY);
-const result = await node2d.anchorY(easing, startTime, endTime, startAnchorY, endAnchorY);
+const result = node2d.anchorY(time, anchorY);
+const result = node2d.anchorY(startTime, endTime, startAnchorY, endAnchorY);
+const result = node2d.anchorY(easing, startTime, endTime, startAnchorY, endAnchorY);
 ```
 
 ```ts [WebAssembly]
@@ -515,7 +515,7 @@ Sample the eased normalized progress (0..1) of the active anchorY command on the
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.anchorYEasingAt(time);
+const result = node2d.anchorYEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -564,9 +564,9 @@ Remove all commands from the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.clearAllCommands();
-const result = await node2d.clearAllCommands(cleanCut);
-const result = await node2d.clearAllCommands(cleanCut, options);
+const result = node2d.clearAllCommands();
+const result = node2d.clearAllCommands(cleanCut);
+const result = node2d.clearAllCommands(cleanCut, options);
 ```
 
 ```ts [WebAssembly]
@@ -626,9 +626,9 @@ Clear matching commands from the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.clearCommands();
-const result = await node2d.clearCommands(cleanCut);
-const result = await node2d.clearCommands(cleanCut, options);
+const result = node2d.clearCommands();
+const result = node2d.clearCommands(cleanCut);
+const result = node2d.clearCommands(cleanCut, options);
 ```
 
 ```ts [WebAssembly]
@@ -688,18 +688,10 @@ Append a transform command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.command(kind, time, value);
-const result = await node2d.command(kind, startTime, endTime, startValue, endValue);
-const result = await node2d.command(kind, easing, startTime, endTime, startValue, endValue);
-const result = await node2d.command(
-  kind,
-  easing,
-  startTime,
-  endTime,
-  startValue,
-  endValue,
-  options
-);
+const result = node2d.command(kind, time, value);
+const result = node2d.command(kind, startTime, endTime, startValue, endValue);
+const result = node2d.command(kind, easing, startTime, endTime, startValue, endValue);
+const result = node2d.command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```ts [WebAssembly]
@@ -766,7 +758,7 @@ Return the 2d node's commands, loops and triggers.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.commands();
+const result = node2d.commands();
 ```
 
 ```ts [WebAssembly]
@@ -814,7 +806,7 @@ Return command statistics for the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.commandStats();
+const result = node2d.commandStats();
 ```
 
 ```ts [WebAssembly]
@@ -862,7 +854,7 @@ Set the 2d node's static configuration (name, layer, export flags) and return it
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.configure();
+const result = node2d.configure();
 ```
 
 ```ts [WebAssembly]
@@ -904,7 +896,7 @@ Close the most recent loop or trigger command group on the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.endGroup();
+const result = node2d.endGroup();
 ```
 
 ```ts [WebAssembly]
@@ -952,8 +944,8 @@ Toggle horizontal flipping on to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.flipH(time);
-const result = await node2d.flipH(startTime, endTime);
+const result = node2d.flipH(time);
+const result = node2d.flipH(startTime, endTime);
 ```
 
 ```ts [WebAssembly]
@@ -1007,7 +999,7 @@ Sample the eased normalized progress (0..1) of the active flipH command on the N
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.flipHEasingAt(time);
+const result = node2d.flipHEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1056,8 +1048,8 @@ Toggle vertical flipping on to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.flipV(time);
-const result = await node2d.flipV(startTime, endTime);
+const result = node2d.flipV(time);
+const result = node2d.flipV(startTime, endTime);
 ```
 
 ```ts [WebAssembly]
@@ -1111,7 +1103,7 @@ Sample the eased normalized progress (0..1) of the active flipV command on the N
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.flipVEasingAt(time);
+const result = node2d.flipVEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1160,7 +1152,7 @@ Return the 2d node's identity, hierarchy and transform information.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.info();
+const result = node2d.info();
 ```
 
 ```ts [WebAssembly]
@@ -1208,8 +1200,8 @@ Check whether the 2d node's sampled bounds intersect the screen.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.inScreenBounds(time, size);
-const result = await node2d.inScreenBounds(time, size, options);
+const result = node2d.inScreenBounds(time, size);
+const result = node2d.inScreenBounds(time, size, options);
 ```
 
 ```ts [WebAssembly]
@@ -1265,9 +1257,9 @@ Append a move command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.move(time, position);
-const result = await node2d.move(startTime, endTime, startPosition, endPosition);
-const result = await node2d.move(easing, startTime, endTime, startPosition, endPosition);
+const result = node2d.move(time, position);
+const result = node2d.move(startTime, endTime, startPosition, endPosition);
+const result = node2d.move(easing, startTime, endTime, startPosition, endPosition);
 ```
 
 ```ts [WebAssembly]
@@ -1328,7 +1320,7 @@ Sample the eased normalized progress (0..1) of the active move command on the No
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.moveEasingAt(time);
+const result = node2d.moveEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1377,9 +1369,9 @@ Append a horizontal move command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.moveX(time, x);
-const result = await node2d.moveX(startTime, endTime, startX, endX);
-const result = await node2d.moveX(easing, startTime, endTime, startX, endX);
+const result = node2d.moveX(time, x);
+const result = node2d.moveX(startTime, endTime, startX, endX);
+const result = node2d.moveX(easing, startTime, endTime, startX, endX);
 ```
 
 ```ts [WebAssembly]
@@ -1440,7 +1432,7 @@ Sample the eased normalized progress (0..1) of the active moveX command on the N
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.moveXEasingAt(time);
+const result = node2d.moveXEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1489,9 +1481,9 @@ Append a vertical move command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.moveY(time, y);
-const result = await node2d.moveY(startTime, endTime, startY, endY);
-const result = await node2d.moveY(easing, startTime, endTime, startY, endY);
+const result = node2d.moveY(time, y);
+const result = node2d.moveY(startTime, endTime, startY, endY);
+const result = node2d.moveY(easing, startTime, endTime, startY, endY);
 ```
 
 ```ts [WebAssembly]
@@ -1552,7 +1544,7 @@ Sample the eased normalized progress (0..1) of the active moveY command on the N
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.moveYEasingAt(time);
+const result = node2d.moveYEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1601,16 +1593,10 @@ Append a quaternion orientation command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.orientation(time, orientation);
-const result = await node2d.orientation(startTime, endTime, startOrientation, endOrientation);
-const result = await node2d.orientation(
-  easing,
-  startTime,
-  endTime,
-  startOrientation,
-  endOrientation
-);
-const result = await node2d.orientation(
+const result = node2d.orientation(time, orientation);
+const result = node2d.orientation(startTime, endTime, startOrientation, endOrientation);
+const result = node2d.orientation(easing, startTime, endTime, startOrientation, endOrientation);
+const result = node2d.orientation(
   easing,
   startTime,
   endTime,
@@ -1683,7 +1669,7 @@ Sample the 2d node's orientation quaternion at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.orientationAt(time);
+const result = node2d.orientationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1732,7 +1718,7 @@ Sample the eased normalized progress (0..1) of the active orientation command on
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.orientationEasingAt(time);
+const result = node2d.orientationEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1781,9 +1767,9 @@ Append a parameter command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.parameter(time, parameter);
-const result = await node2d.parameter(startTime, endTime, parameter);
-const result = await node2d.parameter(easing, startTime, endTime, parameter);
+const result = node2d.parameter(time, parameter);
+const result = node2d.parameter(startTime, endTime, parameter);
+const result = node2d.parameter(easing, startTime, endTime, parameter);
 ```
 
 ```ts [WebAssembly]
@@ -1845,7 +1831,7 @@ Sample the eased normalized progress (0..1) of the active parameter command on t
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.parameterEasingAt(time);
+const result = node2d.parameterEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1894,7 +1880,7 @@ Sample the 2d node's local position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.positionAt(time);
+const result = node2d.positionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1943,9 +1929,9 @@ Append a rotation command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.rotate(time, rotation);
-const result = await node2d.rotate(startTime, endTime, startRotation, endRotation);
-const result = await node2d.rotate(easing, startTime, endTime, startRotation, endRotation);
+const result = node2d.rotate(time, rotation);
+const result = node2d.rotate(startTime, endTime, startRotation, endRotation);
+const result = node2d.rotate(easing, startTime, endTime, startRotation, endRotation);
 ```
 
 ```ts [WebAssembly]
@@ -2006,7 +1992,7 @@ Sample the eased normalized progress (0..1) of the active rotate command on the 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.rotateEasingAt(time);
+const result = node2d.rotateEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2055,9 +2041,9 @@ Append an X-axis rotation command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.rotateX(time, rotationX);
-const result = await node2d.rotateX(startTime, endTime, startRotationX, endRotationX);
-const result = await node2d.rotateX(easing, startTime, endTime, startRotationX, endRotationX);
+const result = node2d.rotateX(time, rotationX);
+const result = node2d.rotateX(startTime, endTime, startRotationX, endRotationX);
+const result = node2d.rotateX(easing, startTime, endTime, startRotationX, endRotationX);
 ```
 
 ```ts [WebAssembly]
@@ -2118,7 +2104,7 @@ Sample the eased normalized progress (0..1) of the active rotateX command on the
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.rotateXEasingAt(time);
+const result = node2d.rotateXEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2167,9 +2153,9 @@ Append a Y-axis rotation command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.rotateY(time, rotationY);
-const result = await node2d.rotateY(startTime, endTime, startRotationY, endRotationY);
-const result = await node2d.rotateY(easing, startTime, endTime, startRotationY, endRotationY);
+const result = node2d.rotateY(time, rotationY);
+const result = node2d.rotateY(startTime, endTime, startRotationY, endRotationY);
+const result = node2d.rotateY(easing, startTime, endTime, startRotationY, endRotationY);
 ```
 
 ```ts [WebAssembly]
@@ -2230,7 +2216,7 @@ Sample the eased normalized progress (0..1) of the active rotateY command on the
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.rotateYEasingAt(time);
+const result = node2d.rotateYEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2279,7 +2265,7 @@ Sample the 2d node's local rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.rotationAt(time);
+const result = node2d.rotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2328,9 +2314,9 @@ Append a uniform scale command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.scale(time, scale);
-const result = await node2d.scale(startTime, endTime, startScale, endScale);
-const result = await node2d.scale(easing, startTime, endTime, startScale, endScale);
+const result = node2d.scale(time, scale);
+const result = node2d.scale(startTime, endTime, startScale, endScale);
+const result = node2d.scale(easing, startTime, endTime, startScale, endScale);
 ```
 
 ```ts [WebAssembly]
@@ -2391,7 +2377,7 @@ Sample the 2d node's local scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.scaleAt(time);
+const result = node2d.scaleAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2440,7 +2426,7 @@ Sample the eased normalized progress (0..1) of the active scale command on the N
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.scaleEasingAt(time);
+const result = node2d.scaleEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2489,9 +2475,9 @@ Append a per-axis scale command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.scaleVec(time, scale);
-const result = await node2d.scaleVec(startTime, endTime, startScale, endScale);
-const result = await node2d.scaleVec(easing, startTime, endTime, startScale, endScale);
+const result = node2d.scaleVec(time, scale);
+const result = node2d.scaleVec(startTime, endTime, startScale, endScale);
+const result = node2d.scaleVec(easing, startTime, endTime, startScale, endScale);
 ```
 
 ```ts [WebAssembly]
@@ -2552,7 +2538,7 @@ Sample the eased normalized progress (0..1) of the active scaleVec command on th
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.scaleVecEasingAt(time);
+const result = node2d.scaleVecEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2601,9 +2587,9 @@ Append an X-axis scale command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.scaleX(time, scaleX);
-const result = await node2d.scaleX(startTime, endTime, startScaleX, endScaleX);
-const result = await node2d.scaleX(easing, startTime, endTime, startScaleX, endScaleX);
+const result = node2d.scaleX(time, scaleX);
+const result = node2d.scaleX(startTime, endTime, startScaleX, endScaleX);
+const result = node2d.scaleX(easing, startTime, endTime, startScaleX, endScaleX);
 ```
 
 ```ts [WebAssembly]
@@ -2664,7 +2650,7 @@ Sample the eased normalized progress (0..1) of the active scaleX command on the 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.scaleXEasingAt(time);
+const result = node2d.scaleXEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2713,9 +2699,9 @@ Append a Y-axis scale command to the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.scaleY(time, scaleY);
-const result = await node2d.scaleY(startTime, endTime, startScaleY, endScaleY);
-const result = await node2d.scaleY(easing, startTime, endTime, startScaleY, endScaleY);
+const result = node2d.scaleY(time, scaleY);
+const result = node2d.scaleY(startTime, endTime, startScaleY, endScaleY);
+const result = node2d.scaleY(easing, startTime, endTime, startScaleY, endScaleY);
 ```
 
 ```ts [WebAssembly]
@@ -2776,7 +2762,7 @@ Sample the eased normalized progress (0..1) of the active scaleY command on the 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.scaleYEasingAt(time);
+const result = node2d.scaleYEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -2825,8 +2811,8 @@ Set the 2d node's display name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.setName();
-const result = await node2d.setName(name);
+const result = node2d.setName();
+const result = node2d.setName(name);
 ```
 
 ```ts [WebAssembly]
@@ -2879,9 +2865,9 @@ Start a loop command group on the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.startLoopGroup();
-const result = await node2d.startLoopGroup(count);
-const result = await node2d.startLoopGroup(count, options);
+const result = node2d.startLoopGroup();
+const result = node2d.startLoopGroup(count);
+const result = node2d.startLoopGroup(count, options);
 ```
 
 ```ts [WebAssembly]
@@ -2939,9 +2925,9 @@ Start a trigger command group on the 2d node.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.startTriggerGroup();
-const result = await node2d.startTriggerGroup(endTime);
-const result = await node2d.startTriggerGroup(endTime, options);
+const result = node2d.startTriggerGroup();
+const result = node2d.startTriggerGroup(endTime);
+const result = node2d.startTriggerGroup(endTime, options);
 ```
 
 ```ts [WebAssembly]
@@ -3001,7 +2987,7 @@ Sample the 2d node's transform and object state at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.stateAt(time);
+const result = node2d.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3050,7 +3036,7 @@ Sample the 2d node's world opacity at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.worldOpacityAt(time);
+const result = node2d.worldOpacityAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3099,7 +3085,7 @@ Sample the 2d node's world position at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.worldPositionAt(time);
+const result = node2d.worldPositionAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3148,7 +3134,7 @@ Sample the 2d node's world rotation at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.worldRotationAt(time);
+const result = node2d.worldRotationAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -3197,7 +3183,7 @@ Sample the 2d node's world scale at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await node2d.worldScaleAt(time);
+const result = node2d.worldScaleAt(time);
 ```
 
 ```ts [WebAssembly]

@@ -20,7 +20,7 @@ Return the control point's effective beats per minute.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await controlPoint.bpm();
+const result = controlPoint.bpm();
 ```
 
 ```ts [WebAssembly]
@@ -68,7 +68,7 @@ Update the control point runtime value's fields and return it.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await controlPoint.configure();
+const result = controlPoint.configure();
 ```
 
 ```ts [WebAssembly]
@@ -119,7 +119,7 @@ Return whether the control point is inherited rather than a red timing point.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await controlPoint.isInherited();
+const result = controlPoint.isInherited();
 ```
 
 ```ts [WebAssembly]

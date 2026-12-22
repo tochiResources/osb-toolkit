@@ -32,7 +32,7 @@ The SDKs are generated from one OpenAPI 3.1 contract ([packages/openapi/osbtk.op
 
 The SDK packages live in `packages/` (`packages/js`, `packages/wasm`, `packages/csharp`, `packages/cpp`, `packages/go`, `packages/java`, `packages/python`, `packages/openapi`), and the generated TypeScript output uses `packages/js/src/generated/`. See [docs/authoring.md](./docs/authoring.md#generated-package-and-category-layout) for the category-folder layout and namespace rules.
 
-The SDK clients uses a small per-language interceptor that routes them to the native JSON bridge (`osbtk_exec` / `osbtk_runtime_exec`).
+The SDK clients use a small per-language interceptor that routes them to the native JSON bridge (`osbtk_exec` / `osbtk_runtime_exec`); byte-carrying IO operations use the raw binary transport (`osbtk_exec_blob` / `exec_blob` / `execBlob`) so payloads never round-trip as JSON number arrays.
 
 TypeScript, C#, Java, Python and C++ expose positional overloads for required
 fields (and keep the `<X>Options` forms); Go and Rust cannot overload, so they
@@ -82,24 +82,39 @@ yarn test:all          # all three
 yarn check:all         # typecheck, lint and test:all
 
 yarn build             # yarn openapi, docs:generate, then build:packages (CI runs build:packages alone)
-yarn build:packages    # the TypeScript packages and the docs site
-yarn build:native      # the osb-native C ABI
+yarn build:packages    # the TypeScript packages and the docs site (debug profile)
+yarn build:native      # the osb-native C ABI (debug profile)
+yarn build:js-native   # the Node-API addon used by the JS SDK (debug profile)
 yarn build:all         # yarn build, then the staged SDK artifacts (yarn sdk:build)
 yarn openapi           # only regenerate the contract, every SDK and the SDK reference
 yarn docs:generate     # example pages, SDK reference and diagrams
 yarn clean             # every build output (clean:rust, clean:incremental and clean:partial are the narrower variants)
 
-yarn sdk:build         # build staged native/SDK artifacts for the host target
+yarn sdk:build         # build staged native/SDK artifacts for the host target (debug profile)
 yarn sdk:build --target windows-x64
 yarn sdk:build --help  # target, profile and component flags
 yarn sdk:build --target windows-x86,linux-arm  # 32-bit targets (needs their Rust targets/linkers)
 yarn sdk:test --target windows-x64  # run examples against the staged built SDKs
+
+# Release builds are opt-in. Only use these when you actually need optimized artifacts.
+yarn build:release          # release profile for the TypeScript/WASM packages and docs
+yarn build:packages:release # release profile for the workspace package build tasks
+yarn build:native:release   # release osb-native C ABI
+yarn build:js-native:release # release Node-API addon
+yarn sdk:build:release      # release staged SDK artifacts (same as yarn sdk:build --release)
+yarn build:all:release      # release packages plus release staged SDK artifacts
 yarn bench             # benchmark every SDK (docs/benchmarks.md)
 yarn sdk:changelog --dry-run  # preview syncing root version/changelog to SDKs
 yarn sdk:publish --dry-run    # preview publishing changed SDK versions
 
 yarn w:docs dev        # run the documentation site
 ```
+
+Rust and SDK builds default to the debug/dev profile; pass `--release` to
+`yarn sdk:build`, `yarn build:native`, `yarn build:js-native`,
+`yarn workspace @tochii/osb-sdk-wasm build:wasm` and `tsx scripts/ensure-native.ts`,
+or use the `*:release` scripts, only when you need release artifacts. The release CI
+matrix uses `yarn sdk:build:release`.
 
 The Rust build caches grow quickly. `yarn build`, `yarn test` and the other
 Rust-building scripts first run `yarn clean:partial`, which keeps `target/` under

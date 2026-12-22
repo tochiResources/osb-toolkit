@@ -25,7 +25,7 @@ Return the active .osu beatmap selected by a timeline's mapset and difficulty co
 ::: code-group
 
 ```ts [TypeScript]
-const result = await TimelineContext.activeBeatmap(timeline);
+const result = TimelineContext.activeBeatmap(timeline);
 ```
 
 ```ts [WebAssembly]
@@ -73,7 +73,7 @@ Add a scene to a timeline context; scenes may belong to worlds and timelines.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await TimelineContext.addScene(timeline, scene);
+const result = TimelineContext.addScene(timeline, scene);
 ```
 
 ```ts [WebAssembly]
@@ -122,8 +122,8 @@ Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activ
 ::: code-group
 
 ```ts [TypeScript]
-const result = await TimelineContext.assignDifficulty(timeline, beatmap);
-const result = await TimelineContext.assignDifficulty(timeline, beatmap, options);
+const result = TimelineContext.assignDifficulty(timeline, beatmap);
+const result = TimelineContext.assignDifficulty(timeline, beatmap, options);
 ```
 
 ```ts [WebAssembly]
@@ -178,8 +178,8 @@ Assign a named mapset with its .osu difficulties to a timeline and optionally ac
 ::: code-group
 
 ```ts [TypeScript]
-const result = await TimelineContext.assignMapset(timeline, mapset);
-const result = await TimelineContext.assignMapset(timeline, mapset, options);
+const result = TimelineContext.assignMapset(timeline, mapset);
+const result = TimelineContext.assignMapset(timeline, mapset, options);
 ```
 
 ```ts [WebAssembly]
@@ -233,8 +233,8 @@ Return the active mapset, difficulty, beatmap metadata and sampled BPM of a time
 ::: code-group
 
 ```ts [TypeScript]
-const result = await TimelineContext.contextInfo(timeline);
-const result = await TimelineContext.contextInfo(timeline, options);
+const result = TimelineContext.contextInfo(timeline);
+const result = TimelineContext.contextInfo(timeline, options);
 ```
 
 ```ts [WebAssembly]
@@ -287,9 +287,9 @@ Create an empty timeline context that can host scenes, mapsets and difficulties.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await TimelineContext.create();
-const result = await TimelineContext.create(endTime);
-const result = await TimelineContext.create(endTime, options);
+const result = TimelineContext.create();
+const result = TimelineContext.create(endTime);
+const result = TimelineContext.create(endTime, options);
 ```
 
 ```ts [WebAssembly]
@@ -348,8 +348,8 @@ Switch a timeline's active .osu difficulty by name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await TimelineContext.selectDifficulty(timeline, difficulty);
-const result = await TimelineContext.selectDifficulty(timeline, difficulty, options);
+const result = TimelineContext.selectDifficulty(timeline, difficulty);
+const result = TimelineContext.selectDifficulty(timeline, difficulty, options);
 ```
 
 ```ts [WebAssembly]
@@ -403,7 +403,7 @@ Switch a timeline's active mapset by name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await TimelineContext.selectMapset(timeline, name);
+const result = TimelineContext.selectMapset(timeline, name);
 ```
 
 ```ts [WebAssembly]

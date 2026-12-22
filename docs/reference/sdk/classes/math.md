@@ -47,7 +47,7 @@ Return the absolute value.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.abs(value);
+const result = Math.abs(value);
 ```
 
 ```ts [WebAssembly]
@@ -95,7 +95,7 @@ Return the arccosine in radians.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.acos(value);
+const result = Math.acos(value);
 ```
 
 ```ts [WebAssembly]
@@ -143,7 +143,7 @@ Return the arcsine in radians.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.asin(value);
+const result = Math.asin(value);
 ```
 
 ```ts [WebAssembly]
@@ -191,7 +191,7 @@ Return the arctangent in radians.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.atan(value);
+const result = Math.atan(value);
 ```
 
 ```ts [WebAssembly]
@@ -239,7 +239,7 @@ Return the four-quadrant arctangent of `y / x`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.atan2(y, x);
+const result = Math.atan2(y, x);
 ```
 
 ```ts [WebAssembly]
@@ -288,7 +288,7 @@ Round up to the nearest integer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.ceil(value);
+const result = Math.ceil(value);
 ```
 
 ```ts [WebAssembly]
@@ -336,7 +336,7 @@ Clamp a value to the inclusive range `min..=max`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.clamp(value, min, max);
+const result = Math.clamp(value, min, max);
 ```
 
 ```ts [WebAssembly]
@@ -386,7 +386,7 @@ Clamp a value to the interval `0.0..=1.0`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.clamp01(value);
+const result = Math.clamp01(value);
 ```
 
 ```ts [WebAssembly]
@@ -434,7 +434,7 @@ Return the cosine of an angle in radians.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.cos(value);
+const result = Math.cos(value);
 ```
 
 ```ts [WebAssembly]
@@ -482,7 +482,7 @@ Convert radians to degrees.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.degrees(radians);
+const result = Math.degrees(radians);
 ```
 
 ```ts [WebAssembly]
@@ -530,7 +530,7 @@ Return `e` raised to the value.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.exp(value);
+const result = Math.exp(value);
 ```
 
 ```ts [WebAssembly]
@@ -578,7 +578,7 @@ Round down to the nearest integer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.floor(value);
+const result = Math.floor(value);
 ```
 
 ```ts [WebAssembly]
@@ -626,7 +626,7 @@ Return the Euclidean distance from the origin to the point `(a, b)`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.hypot(a, b);
+const result = Math.hypot(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -675,7 +675,7 @@ Linearly interpolate between two scalars by `t`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.lerp(a, b, t);
+const result = Math.lerp(a, b, t);
 ```
 
 ```ts [WebAssembly]
@@ -725,7 +725,7 @@ Return the natural logarithm.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.log(value);
+const result = Math.log(value);
 ```
 
 ```ts [WebAssembly]
@@ -773,7 +773,7 @@ Return the base-10 logarithm.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.log10(value);
+const result = Math.log10(value);
 ```
 
 ```ts [WebAssembly]
@@ -821,7 +821,7 @@ Return the base-2 logarithm.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.log2(value);
+const result = Math.log2(value);
 ```
 
 ```ts [WebAssembly]
@@ -869,7 +869,7 @@ Remap a value from one range to another.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.mapRange(value, inMin, inMax, outMin, outMax);
+const result = Math.mapRange(value, inMin, inMax, outMin, outMax);
 ```
 
 ```ts [WebAssembly]
@@ -921,7 +921,7 @@ Return the larger of two scalars.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.max(a, b);
+const result = Math.max(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -970,7 +970,7 @@ Return the smaller of two scalars.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.min(a, b);
+const result = Math.min(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -1019,7 +1019,7 @@ Raise `a` to the power `b`.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.pow(a, b);
+const result = Math.pow(a, b);
 ```
 
 ```ts [WebAssembly]
@@ -1068,7 +1068,7 @@ Convert degrees to radians.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.radians(degrees);
+const result = Math.radians(degrees);
 ```
 
 ```ts [WebAssembly]
@@ -1116,7 +1116,7 @@ Round to the nearest integer.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.round(value);
+const result = Math.round(value);
 ```
 
 ```ts [WebAssembly]
@@ -1164,7 +1164,7 @@ Round a value to the requested number of decimal digits.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.roundTo(value, digits);
+const result = Math.roundTo(value, digits);
 ```
 
 ```ts [WebAssembly]
@@ -1213,7 +1213,7 @@ Return the sign of a value (`-1`, `0` or `1`).
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.sign(value);
+const result = Math.sign(value);
 ```
 
 ```ts [WebAssembly]
@@ -1261,7 +1261,7 @@ Return the sine of an angle in radians.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.sin(value);
+const result = Math.sin(value);
 ```
 
 ```ts [WebAssembly]
@@ -1309,7 +1309,7 @@ Evaluate a smooth Hermite interpolation between two edges.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.smoothstep(edge0, edge1, x);
+const result = Math.smoothstep(edge0, edge1, x);
 ```
 
 ```ts [WebAssembly]
@@ -1359,7 +1359,7 @@ Return the square root.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.sqrt(value);
+const result = Math.sqrt(value);
 ```
 
 ```ts [WebAssembly]
@@ -1407,7 +1407,7 @@ Return the tangent of an angle in radians.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.tan(value);
+const result = Math.tan(value);
 ```
 
 ```ts [WebAssembly]
@@ -1455,7 +1455,7 @@ Truncate toward zero.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Math.trunc(value);
+const result = Math.trunc(value);
 ```
 
 ```ts [WebAssembly]

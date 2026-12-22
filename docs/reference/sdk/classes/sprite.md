@@ -50,7 +50,7 @@ Sample the eased normalized progress (0..1) of the active additive command on th
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.additiveEasingAt(time);
+const result = sprite.additiveEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -100,7 +100,7 @@ Sample the eased normalized progress (0..1) of the active anchor command on the 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.anchorEasingAt(time);
+const result = sprite.anchorEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -150,9 +150,9 @@ Remove all commands from the sprite and report whether any were cleared.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.clearAllCommands();
-const result = await sprite.clearAllCommands(cleanCut);
-const result = await sprite.clearAllCommands(cleanCut, options);
+const result = sprite.clearAllCommands();
+const result = sprite.clearAllCommands(cleanCut);
+const result = sprite.clearAllCommands(cleanCut, options);
 ```
 
 ```ts [WebAssembly]
@@ -212,8 +212,8 @@ Clear sprite commands matching a kind, time range or selector.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.clearCommands(kind);
-const result = await sprite.clearCommands(kind, options);
+const result = sprite.clearCommands(kind);
+const result = sprite.clearCommands(kind, options);
 ```
 
 ```ts [WebAssembly]
@@ -270,7 +270,7 @@ Sample the eased normalized progress (0..1) of the active color command on the s
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.colorEasingAt(time);
+const result = sprite.colorEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -320,7 +320,7 @@ Sample the eased normalized progress (0..1) of the active colorHsb command on th
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.colorHsbEasingAt(time);
+const result = sprite.colorHsbEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -370,18 +370,10 @@ Append a typed sprite command such as move, scale, fade or parameter.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.command(kind, time, value);
-const result = await sprite.command(kind, startTime, endTime, startValue, endValue);
-const result = await sprite.command(kind, easing, startTime, endTime, startValue, endValue);
-const result = await sprite.command(
-  kind,
-  easing,
-  startTime,
-  endTime,
-  startValue,
-  endValue,
-  options
-);
+const result = sprite.command(kind, time, value);
+const result = sprite.command(kind, startTime, endTime, startValue, endValue);
+const result = sprite.command(kind, easing, startTime, endTime, startValue, endValue);
+const result = sprite.command(kind, easing, startTime, endTime, startValue, endValue, options);
 ```
 
 ```ts [WebAssembly]
@@ -449,7 +441,7 @@ Return the sprite's top-level commands, loop groups and trigger groups.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.commands();
+const result = sprite.commands();
 ```
 
 ```ts [WebAssembly]
@@ -498,7 +490,7 @@ Return command counts, costs, bounds and diagnostics for the sprite.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.commandStats();
+const result = sprite.commandStats();
 ```
 
 ```ts [WebAssembly]
@@ -547,7 +539,7 @@ Set the sprite's static configuration (name, export flags and After Effects-styl
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.configure();
+const result = sprite.configure();
 ```
 
 ```ts [WebAssembly]
@@ -600,7 +592,7 @@ Close the most recent loop or trigger command group on the sprite.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.endGroup();
+const result = sprite.endGroup();
 ```
 
 ```ts [WebAssembly]
@@ -649,7 +641,7 @@ Sample the eased normalized progress (0..1) of the active fade command on the sp
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.fadeEasingAt(time);
+const result = sprite.fadeEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -699,7 +691,7 @@ Sample the eased normalized progress (0..1) of the active flipH command on the s
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.flipHEasingAt(time);
+const result = sprite.flipHEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -749,7 +741,7 @@ Sample the eased normalized progress (0..1) of the active flipV command on the s
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.flipVEasingAt(time);
+const result = sprite.flipVEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -799,7 +791,7 @@ Return the sprite's identifier, texture, origin and initial state.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.info();
+const result = sprite.info();
 ```
 
 ```ts [WebAssembly]
@@ -848,8 +840,8 @@ Check whether the sprite's sampled bounds intersect the screen at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.inScreenBounds(time, size);
-const result = await sprite.inScreenBounds(time, size, options);
+const result = sprite.inScreenBounds(time, size);
+const result = sprite.inScreenBounds(time, size, options);
 ```
 
 ```ts [WebAssembly]
@@ -906,7 +898,7 @@ Return whether any sprite command is active at the requested time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.isActive(time);
+const result = sprite.isActive(time);
 ```
 
 ```ts [WebAssembly]
@@ -956,7 +948,7 @@ Sample the eased normalized progress (0..1) of the active move command on the sp
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.moveEasingAt(time);
+const result = sprite.moveEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1006,7 +998,7 @@ Sample the eased normalized progress (0..1) of the active moveX command on the s
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.moveXEasingAt(time);
+const result = sprite.moveXEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1056,7 +1048,7 @@ Sample the eased normalized progress (0..1) of the active moveY command on the s
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.moveYEasingAt(time);
+const result = sprite.moveYEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1106,7 +1098,7 @@ Sample the eased normalized progress (0..1) of the active parameter command on t
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.parameterEasingAt(time);
+const result = sprite.parameterEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1156,7 +1148,7 @@ Sample the eased normalized progress (0..1) of the active rotate command on the 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.rotateEasingAt(time);
+const result = sprite.rotateEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1206,7 +1198,7 @@ Sample the eased normalized progress (0..1) of the active scale command on the s
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.scaleEasingAt(time);
+const result = sprite.scaleEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1256,7 +1248,7 @@ Sample the eased normalized progress (0..1) of the active scaleVec command on th
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.scaleVecEasingAt(time);
+const result = sprite.scaleVecEasingAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1306,7 +1298,7 @@ Set whether the sprite is excluded from storyboard output.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.setExclude(exclude);
+const result = sprite.setExclude(exclude);
 ```
 
 ```ts [WebAssembly]
@@ -1356,9 +1348,9 @@ Update the sprite's initial texture, origin, position, transform or flags.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.setInitialState();
-const result = await sprite.setInitialState(additive);
-const result = await sprite.setInitialState(additive, options);
+const result = sprite.setInitialState();
+const result = sprite.setInitialState(additive);
+const result = sprite.setInitialState(additive, options);
 ```
 
 ```ts [WebAssembly]
@@ -1428,7 +1420,7 @@ Set the sprite's display name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.setName(name);
+const result = sprite.setName(name);
 ```
 
 ```ts [WebAssembly]
@@ -1478,7 +1470,7 @@ Start a loop command group on the sprite with a count and start time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.startLoopGroup(startTime, count);
+const result = sprite.startLoopGroup(startTime, count);
 ```
 
 ```ts [WebAssembly]
@@ -1529,7 +1521,7 @@ Start a trigger command group on the sprite with a name, time span and group id.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.startTriggerGroup(name, startTime, endTime, group);
+const result = sprite.startTriggerGroup(name, startTime, endTime, group);
 ```
 
 ```ts [WebAssembly]
@@ -1582,7 +1574,7 @@ Sample the sprite's position, scale, rotation, opacity, color and flags at a tim
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.stateAt(time);
+const result = sprite.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -1632,8 +1624,8 @@ Switch the sprite to another texture at a time with a hard cut: a new sprite con
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.switchTexture(time, texturePath);
-const result = await sprite.switchTexture(time, texturePath, overlap);
+const result = sprite.switchTexture(time, texturePath);
+const result = sprite.switchTexture(time, texturePath, overlap);
 ```
 
 ```ts [WebAssembly]
@@ -1689,7 +1681,7 @@ Return the sprite's effective command time span.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.timeRange();
+const result = sprite.timeRange();
 ```
 
 ```ts [WebAssembly]
@@ -1738,8 +1730,8 @@ Write the sprite as .osb text using optional writer settings.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await sprite.writeOsb();
-const result = await sprite.writeOsb(exportSettings);
+const result = sprite.writeOsb();
+const result = sprite.writeOsb(exportSettings);
 ```
 
 ```ts [WebAssembly]

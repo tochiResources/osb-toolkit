@@ -24,7 +24,7 @@ Clear the shared memory and disk cache used by After Effects baking and generato
 ::: code-group
 
 ```ts [TypeScript]
-const result = await AfterEffects.clearCache();
+const result = AfterEffects.clearCache();
 ```
 
 ```ts [WebAssembly]
@@ -66,9 +66,9 @@ Parse a binary After Effects project (.aep, RIFX) without After Effects into the
 ::: code-group
 
 ```ts [TypeScript]
-const result = await AfterEffects.parseAep();
-const result = await AfterEffects.parseAep(bytes);
-const result = await AfterEffects.parseAep(bytes, options);
+const result = AfterEffects.parseAep();
+const result = AfterEffects.parseAep(bytes);
+const result = AfterEffects.parseAep(bytes, options);
 ```
 
 ```ts [WebAssembly]
@@ -126,9 +126,9 @@ Parse an XML After Effects project (.aepx) into the same project model as `parse
 ::: code-group
 
 ```ts [TypeScript]
-const result = await AfterEffects.parseAepx();
-const result = await AfterEffects.parseAepx(options);
-const result = await AfterEffects.parseAepx(options, moreOptions);
+const result = AfterEffects.parseAepx();
+const result = AfterEffects.parseAepx(options);
+const result = AfterEffects.parseAepx(options, moreOptions);
 ```
 
 ```ts [WebAssembly]
@@ -186,9 +186,9 @@ Parse a binary `.aep` or XML `.aepx` after Effects project into its lossless doc
 ::: code-group
 
 ```ts [TypeScript]
-const result = await AfterEffects.parseDocument();
-const result = await AfterEffects.parseDocument(bytes);
-const result = await AfterEffects.parseDocument(bytes, options);
+const result = AfterEffects.parseDocument();
+const result = AfterEffects.parseDocument(bytes);
+const result = AfterEffects.parseDocument(bytes, options);
 ```
 
 ```ts [WebAssembly]
@@ -246,8 +246,8 @@ Build the project model from the rows of a live After Effects extraction (the co
 ::: code-group
 
 ```ts [TypeScript]
-const result = await AfterEffects.parseLive(snapshot);
-const result = await AfterEffects.parseLive(snapshot, options);
+const result = AfterEffects.parseLive(snapshot);
+const result = AfterEffects.parseLive(snapshot, options);
 ```
 
 ```ts [WebAssembly]
@@ -301,8 +301,8 @@ Write an After Effects document chunk tree as a binary `.aep` RIFX container, op
 ::: code-group
 
 ```ts [TypeScript]
-const result = await AfterEffects.writeAep(document);
-const result = await AfterEffects.writeAep(document, options);
+const result = AfterEffects.writeAep(document);
+const result = AfterEffects.writeAep(document, options);
 ```
 
 ```ts [WebAssembly]
@@ -356,8 +356,8 @@ Write an After Effects document chunk tree as `.aepx` XML. Refuses lossy output 
 ::: code-group
 
 ```ts [TypeScript]
-const result = await AfterEffects.writeAepx(document);
-const result = await AfterEffects.writeAepx(document, options);
+const result = AfterEffects.writeAepx(document);
+const result = AfterEffects.writeAepx(document, options);
 ```
 
 ```ts [WebAssembly]

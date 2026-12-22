@@ -24,7 +24,7 @@ Set the animation's static configuration (name, export flags and After Effects-s
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation.configure();
+const result = animation.configure();
 ```
 
 ```ts [WebAssembly]
@@ -77,7 +77,7 @@ Return the effective end time of the animation sprite in milliseconds.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation.endTime();
+const result = animation.endTime();
 ```
 
 ```ts [WebAssembly]
@@ -126,7 +126,7 @@ Return the frame index active at the requested time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation.frameAt(time);
+const result = animation.frameAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -176,7 +176,7 @@ Return the animation sprite's initial state and frame metadata.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation.info();
+const result = animation.info();
 ```
 
 ```ts [WebAssembly]
@@ -225,7 +225,7 @@ Return the duration of one complete animation loop in milliseconds.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation.loopDuration();
+const result = animation.loopDuration();
 ```
 
 ```ts [WebAssembly]
@@ -274,7 +274,7 @@ Sample the animation sprite's state at a time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation.stateAt(time);
+const result = animation.stateAt(time);
 ```
 
 ```ts [WebAssembly]
@@ -324,7 +324,7 @@ Return the frame-numbered texture path active at the requested time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await animation.texturePathAt(time);
+const result = animation.texturePathAt(time);
 ```
 
 ```ts [WebAssembly]

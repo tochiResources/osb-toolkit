@@ -34,8 +34,8 @@ Add a keyframe channel clip to a timeline at a start time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.add(timeline, channel);
-const result = await Timeline.add(timeline, channel, options);
+const result = Timeline.add(timeline, channel);
+const result = Timeline.add(timeline, channel, options);
 ```
 
 ```ts [WebAssembly]
@@ -89,7 +89,7 @@ Return every clip in a timeline tree in shared time coordinates.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.allClips(timeline);
+const result = Timeline.allClips(timeline);
 ```
 
 ```ts [WebAssembly]
@@ -137,8 +137,8 @@ Dispatch a raw timeline helper by name.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.call(name);
-const result = await Timeline.call(name, input);
+const result = Timeline.call(name);
+const result = Timeline.call(name, input);
 ```
 
 ```ts [WebAssembly]
@@ -191,7 +191,7 @@ Return the number of direct child timelines.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.childCount(timeline);
+const result = Timeline.childCount(timeline);
 ```
 
 ```ts [WebAssembly]
@@ -239,7 +239,7 @@ Return the total number of clips across a timeline tree.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.clipCount(timeline);
+const result = Timeline.clipCount(timeline);
 ```
 
 ```ts [WebAssembly]
@@ -287,7 +287,7 @@ Return a timeline tree's latest clip end time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.duration(timeline);
+const result = Timeline.duration(timeline);
 ```
 
 ```ts [WebAssembly]
@@ -335,7 +335,7 @@ Flatten a timeline tree and resolve every clip to absolute time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.flush(timeline);
+const result = Timeline.flush(timeline);
 ```
 
 ```ts [WebAssembly]
@@ -383,8 +383,8 @@ Add a child timeline group and return the updated timeline.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.group(timeline);
-const result = await Timeline.group(timeline, options);
+const result = Timeline.group(timeline);
+const result = Timeline.group(timeline, options);
 ```
 
 ```ts [WebAssembly]
@@ -437,7 +437,7 @@ Overlay another timeline's clips and children onto a timeline.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.merge(timeline, other);
+const result = Timeline.merge(timeline, other);
 ```
 
 ```ts [WebAssembly]
@@ -486,7 +486,7 @@ Create an empty timeline model.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.new();
+const result = Timeline.new();
 ```
 
 ```ts [WebAssembly]
@@ -528,8 +528,8 @@ Tile a timeline several times, optionally ping-ponging alternate copies.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.repeat(timeline);
-const result = await Timeline.repeat(timeline, options);
+const result = Timeline.repeat(timeline);
+const result = Timeline.repeat(timeline, options);
 ```
 
 ```ts [WebAssembly]
@@ -583,8 +583,8 @@ Reverse a timeline in time about a start and end time.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.reverse(timeline);
-const result = await Timeline.reverse(timeline, options);
+const result = Timeline.reverse(timeline);
+const result = Timeline.reverse(timeline, options);
 ```
 
 ```ts [WebAssembly]
@@ -638,8 +638,8 @@ Scale a timeline in time about an anchor by a factor.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.scale(timeline, factor);
-const result = await Timeline.scale(timeline, factor, options);
+const result = Timeline.scale(timeline, factor);
+const result = Timeline.scale(timeline, factor, options);
 ```
 
 ```ts [WebAssembly]
@@ -693,7 +693,7 @@ Shift a timeline and its children by a delta in milliseconds.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.shift(timeline, delta);
+const result = Timeline.shift(timeline, delta);
 ```
 
 ```ts [WebAssembly]
@@ -742,8 +742,8 @@ Extract a sub-timeline over a time range and rebase it to zero.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.slice(timeline, start);
-const result = await Timeline.slice(timeline, start, options);
+const result = Timeline.slice(timeline, start);
+const result = Timeline.slice(timeline, start, options);
 ```
 
 ```ts [WebAssembly]
@@ -797,7 +797,7 @@ Offset each clip in a timeline by an index times a step.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.stagger(timeline, step);
+const result = Timeline.stagger(timeline, step);
 ```
 
 ```ts [WebAssembly]
@@ -846,7 +846,7 @@ Return a timeline's occupied start and end time, or null when empty.
 ::: code-group
 
 ```ts [TypeScript]
-const result = await Timeline.timeRange(timeline);
+const result = Timeline.timeRange(timeline);
 ```
 
 ```ts [WebAssembly]
