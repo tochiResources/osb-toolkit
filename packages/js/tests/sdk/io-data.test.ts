@@ -63,6 +63,39 @@ describe('typed async and Sync IO', () => {
     }
   });
 
+  it('writes and appends arrays of byte chunks instead of treating them as numeric bytes', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'osbtk-io-chunks-'));
+    const syncStream = join(root, 'sync-stream.bin');
+    const asyncStream = join(root, 'async-stream.bin');
+    const syncWrite = join(root, 'sync-write.bin');
+    const asyncWrite = join(root, 'async-write.bin');
+    const chunks = () => [Uint8Array.from([97, 98]), Uint8Array.from([99, 100])];
+    try {
+      expect(Array.from(IO.writeStreamSync(syncStream, chunks()).content)).toEqual([
+        97, 98, 99, 100,
+      ]);
+      expect(Array.from(IO.readSync(syncStream))).toEqual([97, 98, 99, 100]);
+      expect(Array.from((await IO.writeStream(asyncStream, chunks())).content)).toEqual([
+        97, 98, 99, 100,
+      ]);
+      expect(Array.from((await IO.read(asyncStream)) || [])).toEqual([97, 98, 99, 100]);
+
+      IO.appendStreamSync(syncStream, chunks());
+      expect(Array.from(IO.readSync(syncStream))).toEqual([97, 98, 99, 100, 97, 98, 99, 100]);
+      await IO.appendStream(asyncStream, chunks());
+      expect(Array.from(await IO.read(asyncStream))).toEqual([97, 98, 99, 100, 97, 98, 99, 100]);
+
+      await IO.write(syncWrite, chunks());
+      expect(Array.from(IO.readSync(syncWrite))).toEqual([97, 98, 99, 100]);
+      await IO.append(asyncWrite, chunks());
+      expect(Array.from(IO.readSync(asyncWrite))).toEqual([97, 98, 99, 100]);
+      await IO.write(asyncWrite, [1, 2, 3]);
+      expect(Array.from(IO.readSync(asyncWrite))).toEqual([1, 2, 3]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it('exposes temp-dir operations asynchronously and synchronously', async () => {
     const dir = await client.io.createTempDir('osbtk-js-temp-');
     let syncDir: string | undefined;

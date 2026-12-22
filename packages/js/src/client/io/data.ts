@@ -8,7 +8,7 @@ import type {
 
 import { syncIORaw } from '../../generated/bridge';
 import type { IORawBytes } from '../../types/io';
-import { ioToArrayBuffer, ioToBytes, isArrayBuffer } from './internal';
+import { ioIsByteArray, ioToArrayBuffer, ioToBytes, isArrayBuffer } from './internal';
 import { ioAppendStream, ioAppendStreamSync, ioWriteStream, ioWriteStreamSync } from './streams';
 
 function ioOp(base: string, sync: boolean): string {
@@ -99,19 +99,15 @@ export function ioWriteBuffer(path: string, buffer: IORawBytes): BytesWriteResul
   return ioWriteBufferWith(false, path, buffer);
 }
 
-function ioWriteDataWith(
-  sync: boolean,
-  path: string,
-  data: IOSyncDataSource | readonly number[]
-): BytesWriteResult {
+function ioIsDataBytes(data: unknown): data is IORawBytes {
+  return ioIsByteArray(data) || isArrayBuffer(data) || ArrayBuffer.isView(data);
+}
+
+function ioWriteDataWith(sync: boolean, path: string, data: string | IORawBytes): BytesWriteResult {
   if (typeof data === 'string') {
     return ioWriteBytesWith(sync, path, new TextEncoder().encode(data));
   }
-  if (Array.isArray(data) || isArrayBuffer(data) || ArrayBuffer.isView(data)) {
-    return ioWriteBytesWith(sync, path, ioToBytes(data as IORawBytes));
-  }
-  if (sync) return ioWriteStreamSync(path, data);
-  return ioWriteStreamSync(path, data);
+  return ioWriteBytesWith(sync, path, ioToBytes(data));
 }
 
 /** Writes synchronously available data to a file. */
@@ -119,7 +115,10 @@ export function ioWriteSync(
   path: string,
   data: IOSyncDataSource | readonly number[]
 ): BytesWriteResult {
-  return ioWriteDataWith(true, path, data);
+  if (typeof data === 'string' || ioIsDataBytes(data)) {
+    return ioWriteDataWith(true, path, data);
+  }
+  return ioWriteStreamSync(path, data);
 }
 
 /** Writes a stream, blob, iterable or buffer to a file asynchronously. */
@@ -127,13 +126,8 @@ export async function ioWrite(
   path: string,
   data: IODataSource | readonly number[]
 ): Promise<BytesWriteResult> {
-  if (
-    typeof data === 'string' ||
-    Array.isArray(data) ||
-    isArrayBuffer(data) ||
-    ArrayBuffer.isView(data)
-  ) {
-    return ioWriteDataWith(false, path, data as IOSyncDataSource | readonly number[]);
+  if (typeof data === 'string' || ioIsDataBytes(data)) {
+    return ioWriteDataWith(false, path, data);
   }
   return ioWriteStream(path, data as IOStreamSource);
 }
@@ -176,8 +170,8 @@ export function ioAppendSync(path: string, data: IOSyncDataSource | readonly num
     ioAppendBytesWith(true, path, new TextEncoder().encode(data));
     return;
   }
-  if (Array.isArray(data) || isArrayBuffer(data) || ArrayBuffer.isView(data)) {
-    ioAppendBytesWith(true, path, ioToBytes(data as IORawBytes));
+  if (ioIsDataBytes(data)) {
+    ioAppendBytesWith(true, path, ioToBytes(data));
     return;
   }
   ioAppendStreamSync(path, data);
@@ -192,8 +186,8 @@ export async function ioAppend(
     ioAppendBytesWith(false, path, new TextEncoder().encode(data));
     return;
   }
-  if (Array.isArray(data) || isArrayBuffer(data) || ArrayBuffer.isView(data)) {
-    ioAppendBytesWith(false, path, ioToBytes(data as IORawBytes));
+  if (ioIsDataBytes(data)) {
+    ioAppendBytesWith(false, path, ioToBytes(data));
     return;
   }
   await ioAppendStream(path, data as IOStreamSource);

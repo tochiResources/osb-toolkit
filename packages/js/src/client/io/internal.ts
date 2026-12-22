@@ -11,6 +11,11 @@ export function isArrayBuffer(value: unknown): value is ArrayBuffer {
   return Object.prototype.toString.call(value) === '[object ArrayBuffer]';
 }
 
+/** Whether `value` is a plain numeric byte array rather than an array of chunks. */
+export function ioIsByteArray(value: unknown): value is readonly number[] {
+  return Array.isArray(value) && value.every(item => typeof item === 'number');
+}
+
 export function ioToBytes(value: IORawBytes): Uint8Array {
   if (Array.isArray(value)) return Uint8Array.from(value as number[]);
   if (isArrayBuffer(value)) return new Uint8Array(value);
@@ -47,7 +52,7 @@ export function ioSyncChunks(source: IOSyncDataSource | readonly number[]): Uint
     );
   }
   if (typeof source === 'string') return [new TextEncoder().encode(source)];
-  if (Array.isArray(source)) return [Uint8Array.from(source as number[])];
+  if (ioIsByteArray(source)) return [Uint8Array.from(source)];
   if (isArrayBuffer(source) || ArrayBuffer.isView(source)) {
     return [ioToBytes(source as IORawBytes)];
   }
@@ -59,8 +64,8 @@ export function ioSyncChunks(source: IOSyncDataSource | readonly number[]): Uint
 export async function* ioAsyncChunks(
   source: IOStreamSource | readonly number[]
 ): AsyncGenerator<Uint8Array> {
-  if (Array.isArray(source)) {
-    yield Uint8Array.from(source as number[]);
+  if (ioIsByteArray(source)) {
+    yield Uint8Array.from(source);
     return;
   }
   if (isArrayBuffer(source) || ArrayBuffer.isView(source)) {
