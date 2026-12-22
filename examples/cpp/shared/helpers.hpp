@@ -182,7 +182,7 @@ inline std::string find_library() {
     fs::path directory = fs::current_path();
     for (int depth = 0; depth < 8; ++depth) {
         for (const char* name : {"osb_native.dll", "libosb_native.so", "libosb_native.dylib"}) {
-            for (const char* profile : {"release", "debug"}) {
+            for (const char* profile : {"debug", "release"}) {
                 fs::path candidate = directory / "target" / profile / name;
                 if (fs::exists(candidate)) {
                     return candidate.string();

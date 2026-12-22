@@ -58,6 +58,13 @@ export default defineConfig({
           output: ['dist/**', 'wasm/**'],
         },
       },
+      'build:release': {
+        command: 'yarn build:pkg:release',
+        cache: {
+          input: [{ auto: true }, '!dist/**', '!wasm/**'],
+          output: ['dist/**', 'wasm/**'],
+        },
+      },
       test: {
         command: 'yarn build:pkg && vp test run',
         cache: { input: [{ auto: true }], output: [] },

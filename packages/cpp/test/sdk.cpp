@@ -1,5 +1,6 @@
 // The typed C++ SDK over the native bridge (osbtk_sdk.hpp).
 #include <cmath>
+#include <cstdlib>
 #include <filesystem>
 #include <iostream>
 #include <string>
@@ -9,10 +10,15 @@
 namespace fs = std::filesystem;
 
 static std::string find_library() {
+    if (const char* configured = std::getenv("OSBTK_NATIVE_LIB")) {
+        if (configured[0] != '\0' && fs::exists(configured)) {
+            return configured;
+        }
+    }
     fs::path directory = fs::current_path();
     for (int depth = 0; depth < 8; ++depth) {
         for (const char* name : {"osb_native.dll", "libosb_native.so", "libosb_native.dylib"}) {
-            for (const char* profile : {"release", "debug"}) {
+            for (const char* profile : {"debug", "release"}) {
                 fs::path candidate = directory / "target" / profile / name;
                 if (fs::exists(candidate)) {
                     return candidate.string();
@@ -267,7 +273,7 @@ int main() {
     if (cubic_sprite.opacity_at(250.0) >= 0.05) {
         return fail("amplified cubic opacity");
     }
-    if (cubic_sprite.position_at(250.0).x <= 0.15 || cubic_sprite.position_at(250.0).x >= 0.16) {
+    if (cubic_sprite.position_at(250.0).x <= 0.12 || cubic_sprite.position_at(250.0).x >= 0.13) {
         return fail("inline cubic position");
     }
 

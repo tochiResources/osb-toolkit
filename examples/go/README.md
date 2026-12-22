@@ -9,14 +9,15 @@ file. Shared fixtures and host helpers live in
 Every example file carries `//go:build ignore` so it can be run individually
 with `go run`, while the `shared` package stays importable. Always run commands
 from `examples/go` (the module root with the `../../packages/go` replace).
-Build the native library first (`cargo build -p osb-native --release` or
-`yarn test`), or point `OSBTK_NATIVE_LIB` at an existing shared library.
+Build the native library first (`cargo build -p osb-native` builds debug by
+default; add `--release` only for release builds, or run `yarn test`), or point
+`OSBTK_NATIVE_LIB` at an existing shared library.
 
 ## Storyboard
 
-| File                                                        | Run command                                | What it shows                                                                                                                                                                              |
-| ----------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`simple_storyboard.go`](./storyboard/simple_storyboard.go) | `go run ./storyboard/simple_storyboard.go` | A runnable minimal storyboard: `CreateStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO. |
+| File                                                        | Run command                                | What it shows                                                                                                                                                                                                                                                                                                             |
+| ----------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`simple_storyboard.go`](./storyboard/simple_storyboard.go) | `go run ./storyboard/simple_storyboard.go` | A runnable minimal storyboard: `CreateStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO.                                                                                                                                |
 | [`full_pipeline.go`](./storyboard/full_pipeline.go)         | `go run ./storyboard/full_pipeline.go`     | End-to-end Angelic Layer pipeline recreating the ["Angelic layer (Kurubukko Remix)"](https://osu.ppy.sh/beatmapsets/2301567) storyboard by [tochiii](https://osu.ppy.sh/users/3664366): synthetic beatmap, live 2D effects, 3D world bakes, diagnostics, optimized `.osb` export, parser round-trip and temp file output. |
 
 ## Runtime

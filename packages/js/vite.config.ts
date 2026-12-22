@@ -58,6 +58,10 @@ export default defineConfig({
         command: 'vp pack && tsx ../../scripts/build-js-native.ts --skip-pack',
         cache: { input: [{ auto: true }, '!dist/**'], output: ['dist/**'] },
       },
+      'build:release': {
+        command: 'vp pack && tsx ../../scripts/build-js-native.ts --skip-pack --release',
+        cache: { input: [{ auto: true }, '!dist/**'], output: ['dist/**'] },
+      },
       test: {
         command:
           'yarn workspace @tochii/osb-sdk-wasm build:pkg && vp pack && tsx ../../scripts/build-js-native.ts --skip-pack && vp test run',

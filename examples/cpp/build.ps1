@@ -6,13 +6,15 @@
 #   .\examples\cpp\build.ps1 -All
 #   .\examples\cpp\build.ps1 libraries/core -NoRun
 #   .\examples\cpp\build.ps1 -List
+#   .\examples\cpp\build.ps1 -All -Release   # release native library
 param(
     [Parameter(Position = 0)]
     [string[]]$Example = @(),
     [switch]$All,
     [switch]$List,
     [switch]$NoRun,
-    [switch]$Clean
+    [switch]$Clean,
+    [switch]$Release
 )
 
 $ErrorActionPreference = "Stop"
@@ -77,19 +79,27 @@ if ($All) {
 
 New-Item -ItemType Directory -Force $out | Out-Null
 
-$dll = Join-Path $root "target\release\osb_native.dll"
-$so = Join-Path $root "target\release\libosb_native.so"
-$dylib = Join-Path $root "target\release\libosb_native.dylib"
-$hasLibrary = [bool]$env:OSBTK_NATIVE_LIB -or (Test-Path $dll) -or (Test-Path (Join-Path $root "target\debug\osb_native.dll")) -or
-    (Test-Path $so) -or (Test-Path $dylib) -or
-    (Test-Path (Join-Path $root "target\debug\libosb_native.so")) -or
-    (Test-Path (Join-Path $root "target\debug\libosb_native.dylib"))
-if (-not $hasLibrary) {
-    Push-Location $root
-    try { cargo build -p osb-native --release } finally { Pop-Location }
-}
-
+$cargoProfile = if ($Release) { "release" } else { "debug" }
 $onWindows = $IsWindows -or $env:OS -eq "Windows_NT"
+$nativeNames = if ($onWindows) { @("osb_native.dll") } elseif ($IsMacOS) { @("libosb_native.dylib") } else { @("libosb_native.so") }
+$nativeLibrary = $null
+foreach ($name in $nativeNames) {
+    $candidate = Join-Path $root "target\$cargoProfile\$name"
+    if (Test-Path $candidate) { $nativeLibrary = $candidate; break }
+}
+if ($env:OSBTK_NATIVE_LIB) { $nativeLibrary = $env:OSBTK_NATIVE_LIB }
+if (-not $nativeLibrary) {
+    $cargoArgs = @("build", "-p", "osb-native")
+    if ($Release) { $cargoArgs += "--release" }
+    Push-Location $root
+    try { cargo @cargoArgs } finally { Pop-Location }
+    foreach ($name in $nativeNames) {
+        $candidate = Join-Path $root "target\$cargoProfile\$name"
+        if (Test-Path $candidate) { $nativeLibrary = $candidate; break }
+    }
+}
+if ($nativeLibrary) { $env:OSBTK_NATIVE_LIB = $nativeLibrary }
+
 if ($onWindows) {
     $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
     $vs = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath

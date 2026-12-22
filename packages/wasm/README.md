@@ -5,16 +5,16 @@ github: [tochiResources/osb-toolkit](https://github.com/tochiResources/osb-toolk
 
 ## Entry points
 
-| Import                                   | What it is                                          |
-| ---------------------------------------- | --------------------------------------------------- |
-| `@tochii/osb-sdk-wasm`                   | The runtime (same as `/runtime`).                   |
-| `@tochii/osb-sdk-wasm/async`              | The runtime with an asynchronous WASM initializer.  |
-| `@tochii/osb-sdk-wasm/async/node`         | The Node host with the asynchronous initializer.    |
-| `@tochii/osb-sdk-wasm/async/browser`      | The browser host with the asynchronous initializer. |
-| `@tochii/osb-sdk-wasm/runtime`            | The runtime.                                        |
-| `@tochii/osb-sdk-wasm/node`               | The Node filesystem host.                           |
-| `@tochii/osb-sdk-wasm/browser`            | The browser (in-memory) filesystem host.            |
-| `@tochii/osb-sdk-wasm/types[/...]`        | Types only.                                         |
+| Import                               | What it is                                          |
+| ------------------------------------ | --------------------------------------------------- |
+| `@tochii/osb-sdk-wasm`               | The runtime (same as `/runtime`).                   |
+| `@tochii/osb-sdk-wasm/async`         | The runtime with an asynchronous WASM initializer.  |
+| `@tochii/osb-sdk-wasm/async/node`    | The Node host with the asynchronous initializer.    |
+| `@tochii/osb-sdk-wasm/async/browser` | The browser host with the asynchronous initializer. |
+| `@tochii/osb-sdk-wasm/runtime`       | The runtime.                                        |
+| `@tochii/osb-sdk-wasm/node`          | The Node filesystem host.                           |
+| `@tochii/osb-sdk-wasm/browser`       | The browser (in-memory) filesystem host.            |
+| `@tochii/osb-sdk-wasm/types[/...]`   | Types only.                                         |
 
 The WASM binary loads on the first runtime call. The synchronous loader throws
 an error listing every tried candidate and each candidate's real failure.
@@ -62,10 +62,16 @@ Node 17+ (V8 9.6+) and is never published. To use it, build it into this
 package's `wasm/` from a checkout of the repository:
 
 ```sh
-yarn workspace @tochii/osb-sdk-wasm build:wasm --full
+yarn workspace @tochii/osb-sdk-wasm build:wasm --full --release
 ```
 
-`yarn workspace @tochii/osb-sdk-wasm build:wasm` restores the published build.
+WASM builds default to the debug profile; add `--release` (or run
+`yarn workspace @tochii/osb-sdk-wasm build:wasm:release`) only when you need a
+release/optimized build.
+
+`yarn workspace @tochii/osb-sdk-wasm build:wasm` builds the debug profile;
+`yarn workspace @tochii/osb-sdk-wasm build:wasm:release` builds the release
+profile. Only build for release when needed.
 
 ### Integers and memory
 

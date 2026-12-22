@@ -14,7 +14,9 @@
     "scripts": {
         "build:dist": "vp pack",
         "build:pkg": "yarn build:wasm && yarn build:dist",
-        "build:wasm": "tsx ../../scripts/build-wasm.ts"
+        "build:pkg:release": "yarn build:wasm:release && yarn build:dist",
+        "build:wasm": "tsx ../../scripts/build-wasm.ts",
+        "build:wasm:release": "tsx ../../scripts/build-wasm.ts --release"
     },
     "dependencies": {
         "mediabunny": "^1.66.8"

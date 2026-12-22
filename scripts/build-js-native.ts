@@ -17,8 +17,10 @@ const cargoArgs = ['build', '-p', 'osb-native-js'];
 if (release) cargoArgs.push('--release');
 run('cargo', cargoArgs, { cwd: root });
 
-const extension = process.platform === 'win32' ? 'dll' : process.platform === 'darwin' ? 'dylib' : 'so';
-const libraryName = process.platform === 'win32' ? `osb_native_js.${extension}` : `libosb_native_js.${extension}`;
+const extension =
+  process.platform === 'win32' ? 'dll' : process.platform === 'darwin' ? 'dylib' : 'so';
+const libraryName =
+  process.platform === 'win32' ? `osb_native_js.${extension}` : `libosb_native_js.${extension}`;
 const source = join(root, 'target', profile, libraryName);
 if (!existsSync(source)) {
   throw new Error(`built native addon not found: ${source}`);

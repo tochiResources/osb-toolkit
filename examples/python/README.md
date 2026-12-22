@@ -9,9 +9,9 @@ file staging and host helpers live in
 
 ## Storyboard
 
-| File                                                        | What it shows                                                                                                                                                                                    |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`simple_storyboard.py`](./storyboard/simple_storyboard.py) | A runnable minimal storyboard: `create_storyboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and parsing. |
+| File                                                        | What it shows                                                                                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`simple_storyboard.py`](./storyboard/simple_storyboard.py) | A runnable minimal storyboard: `create_storyboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and parsing.                                                                                                                                    |
 | [`full_pipeline.py`](./storyboard/full_pipeline.py)         | End-to-end pipeline recreating the "Angelic layer (Kurubukko Remix)" storyboard by [tochiii](https://osu.ppy.sh/users/3664366) ([mapset](https://osu.ppy.sh/beatmapsets/2301567)) with live 2D effects, synthetic beatmap parsing and 3D world bakes, then diagnostics, optimized `.osb` export, parser round-trip and file output. |
 
 ## Runtime
@@ -84,7 +84,8 @@ python examples/python/benchmark/benchmark.py
 
 The examples locate `packages/python` and the native library automatically from
 a repository checkout. Build the native library first if it is not already
-present (`cargo build -p osb-native`; release or debug is detected).
+present (`cargo build -p osb-native` builds debug by default; add `--release`
+only for release builds).
 
 Run any example from the repository root:
 

@@ -128,8 +128,9 @@ export default defineConfig({
                     sync: { tokens: { setupVpVersion: 'v1.23.1' } },
                     ci: {
                         tokens: { setupVpVersion: 'v1.23.1' },
-                        // CI builds the packages only; the umbrella `yarn build` also
-                        // regenerates the SDKs and docs, which is for local runs.
+                        // CI builds the packages in the debug profile only; the umbrella
+                        // `yarn build` also regenerates the SDKs and docs, which is for
+                        // local runs, and `yarn build:release` is for release builds.
                         build: 'yarn build:packages',
                         jobOverrides: {
                             ci: {
@@ -322,10 +323,11 @@ git push origin dev`,
  * runners' language runtimes are 64-bit and cannot load a 32-bit library.
  * `clean` adds `--clean` (the release build starts from an empty `dist/sdk`).
  */
-function crossSdkMatrix(clean: boolean): Record<string, string>[] {
+function crossSdkMatrix(clean: boolean, release = false): Record<string, string>[] {
     const components = 'native,dotnet,java,python,go,cpp';
+    const script = release ? 'sdk:build:release' : 'sdk:build';
     const build = (target: string) =>
-        `yarn sdk:build --target ${target} --components ${components}${clean ? ' --clean' : ''}`;
+        `yarn ${script} --target ${target} --components ${components}${clean ? ' --clean' : ''}`;
     return [
         {
             name: 'windows-x86',
@@ -388,7 +390,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                                     os: 'windows-latest',
                                     platform: 'windows',
                                     'rust-targets': '',
-                                    build: 'yarn sdk:build --platform windows --components native,dotnet,java,python,go,rust,cpp --clean',
+                                    build: 'yarn sdk:build:release --platform windows --components native,dotnet,java,python,go,rust,cpp --clean',
                                     test: 'yarn sdk:test',
                                 },
                                 {
@@ -396,7 +398,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                                     os: 'ubuntu-latest',
                                     platform: 'linux',
                                     'rust-targets': '',
-                                    build: 'yarn sdk:build --platform linux --components native,dotnet,java,python,go,rust,cpp --clean',
+                                    build: 'yarn sdk:build:release --platform linux --components native,dotnet,java,python,go,rust,cpp --clean',
                                     test: 'yarn sdk:test',
                                 },
                                 {
@@ -404,7 +406,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                                     os: 'macos-latest',
                                     platform: 'macos',
                                     'rust-targets': '',
-                                    build: 'yarn sdk:build --platform macos --components native,dotnet,java,python,go,rust,cpp --clean',
+                                    build: 'yarn sdk:build:release --platform macos --components native,dotnet,java,python,go,rust,cpp --clean',
                                     test: 'yarn sdk:test',
                                 },
                                 {
@@ -414,10 +416,10 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                                     'rust-targets': 'wasm32-unknown-unknown',
                                     // clang and llvm-ar compile SQLite for wasm32 (osb-sqlite).
                                     apt: 'clang llvm',
-                                    build: 'yarn sdk:build --target wasm32-unknown-unknown --components wasm,js --clean',
+                                    build: 'yarn sdk:build:release --target wasm32-unknown-unknown --components wasm,js --clean',
                                     test: 'yarn sdk:test --target wasm32-unknown-unknown',
                                 },
-                                ...crossSdkMatrix(true),
+                                ...crossSdkMatrix(true, true),
                             ],
                         },
                     },

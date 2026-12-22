@@ -1,6 +1,10 @@
 # Builds and runs the header-only C++ binding and SDK tests against the
 # osb-native cdylib. Locates MSVC with vswhere (Windows) or falls back to a
 # system C++ compiler.
+param(
+    [switch]$Release
+)
+
 $ErrorActionPreference = "Stop"
 # MSVC's compiler starts vctip.exe (its telemetry), which lingers after the
 # build: stop the ones this run started, on success or failure.
@@ -15,11 +19,16 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $out = Join-Path $PSScriptRoot "test\build"
 New-Item -ItemType Directory -Force $out | Out-Null
 
-$dll = Join-Path $root "target\release\osb_native.dll"
-if (-not (Test-Path $dll)) {
+$cargoProfile = if ($Release) { "release" } else { "debug" }
+$libraryName = if ($IsWindows -or $env:OS -eq "Windows_NT") { "osb_native.dll" } else { "libosb_native.so" }
+$nativeLibrary = Join-Path $root "target\$cargoProfile\$libraryName"
+if (-not (Test-Path $nativeLibrary)) {
+    $cargoArgs = @("build", "-p", "osb-native")
+    if ($Release) { $cargoArgs += "--release" }
     Push-Location $root
-    try { cargo build -p osb-native --release } finally { Pop-Location }
+    try { cargo @cargoArgs } finally { Pop-Location }
 }
+$env:OSBTK_NATIVE_LIB = $nativeLibrary
 
 $isWindows = $IsWindows -or $env:OS -eq "Windows_NT"
 if ($isWindows) {

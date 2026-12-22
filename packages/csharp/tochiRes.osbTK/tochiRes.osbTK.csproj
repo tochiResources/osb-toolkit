@@ -15,12 +15,12 @@
     <PackageTags>osu;storyboard;osbtk;sdk</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsPackable>true</IsPackable>
-    <OsbtkNativeDir Condition="'$(OsbtkNativeDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\release</OsbtkNativeDir>
+    <OsbtkNativeDir Condition="'$(OsbtkNativeDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\debug</OsbtkNativeDir>
     <OsbtkNativeWinX64 Condition="'$(OsbtkNativeWinX64)' == ''">$(OsbtkNativeDir)\osb_native.dll</OsbtkNativeWinX64>
     <!-- 32-bit targets default to their cross-build output, never the host library. -->
-    <OsbtkNativeWinX86 Condition="'$(OsbtkNativeWinX86)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\i686-pc-windows-msvc\release\osb_native.dll</OsbtkNativeWinX86>
-    <OsbtkNativeLinuxX86 Condition="'$(OsbtkNativeLinuxX86)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\i686-unknown-linux-gnu\release\libosb_native.so</OsbtkNativeLinuxX86>
-    <OsbtkNativeLinuxArm Condition="'$(OsbtkNativeLinuxArm)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\armv7-unknown-linux-gnueabihf\release\libosb_native.so</OsbtkNativeLinuxArm>
+    <OsbtkNativeWinX86 Condition="'$(OsbtkNativeWinX86)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\i686-pc-windows-msvc\debug\osb_native.dll</OsbtkNativeWinX86>
+    <OsbtkNativeLinuxX86 Condition="'$(OsbtkNativeLinuxX86)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\i686-unknown-linux-gnu\debug\libosb_native.so</OsbtkNativeLinuxX86>
+    <OsbtkNativeLinuxArm Condition="'$(OsbtkNativeLinuxArm)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\armv7-unknown-linux-gnueabihf\debug\libosb_native.so</OsbtkNativeLinuxArm>
     <OsbtkNativeWinArm64 Condition="'$(OsbtkNativeWinArm64)' == ''">$(OsbtkNativeDir)\osb_native.dll</OsbtkNativeWinArm64>
     <OsbtkNativeLinuxX64 Condition="'$(OsbtkNativeLinuxX64)' == ''">$(OsbtkNativeDir)\libosb_native.so</OsbtkNativeLinuxX64>
     <OsbtkNativeLinuxArm64 Condition="'$(OsbtkNativeLinuxArm64)' == ''">$(OsbtkNativeDir)\libosb_native.so</OsbtkNativeLinuxArm64>

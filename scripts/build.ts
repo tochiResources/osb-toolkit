@@ -71,7 +71,8 @@ Options:
   -p, --platform <name>       windows | linux | macos | wasm (uses --arch)
   -a, --arch <x64|x86|arm64|arm>  Architecture for --platform (default: host arch)
       --all                   Build all targets
-      --profile <name>        release (default) or debug
+      --profile <name>        debug (default) or release
+      --release               Use the release profile (same as --profile release)
       --components <list>     native,wasm,js,dotnet,java,python,go,rust,cpp,all
   -o, --out <dir>             Output root (default: dist/sdk)
       --clean                 Remove each target output before building
@@ -82,6 +83,7 @@ Examples:
   yarn sdk:build
   yarn sdk:build --target windows-x64
   yarn sdk:build --target windows-x64 --components native,cpp
+  yarn sdk:build --release --target windows-x64
   yarn sdk:build --platform windows --arch x64
   yarn sdk:build --target linux-x64,macos-arm64,wasm32-unknown-unknown --all-components
 `;
@@ -89,7 +91,7 @@ Examples:
 
 function parseArgs(argv: string[]): BuildOptions {
   const targets: string[] = [];
-  let profile: Profile = 'release';
+  let profile: Profile = 'debug';
   let components: Set<Component> | undefined;
   let outDir = defaultOutDir();
   let clean = false;
@@ -129,6 +131,9 @@ function parseArgs(argv: string[]): BuildOptions {
         break;
       case '--all':
         all = true;
+        break;
+      case '--release':
+        profile = 'release';
         break;
       case '--profile': {
         const value = next();
@@ -304,6 +309,7 @@ function buildDotnet(
   target: SdkTarget,
   targetDir: string,
   nativePath: string,
+  profile: Profile,
   dryRun: boolean
 ): NonNullable<SdkManifest['artifacts']['dotnet']> {
   const version = packageVersions().dotnet;
@@ -315,7 +321,7 @@ function buildDotnet(
       'pack',
       join(root, 'packages', 'csharp', 'tochiRes.osbTK', 'tochiRes.osbTK.csproj'),
       '-c',
-      'Release',
+      profile === 'release' ? 'Release' : 'Debug',
       '-o',
       outDir,
       '--nologo',
@@ -591,7 +597,13 @@ function buildTarget(target: SdkTarget, options: BuildOptions): void {
 
     if (components.has('cpp')) manifest.artifacts.cpp = buildCpp(targetDir, options.dryRun);
     if (components.has('dotnet')) {
-      manifest.artifacts.dotnet = buildDotnet(target, targetDir, nativePath, options.dryRun);
+      manifest.artifacts.dotnet = buildDotnet(
+        target,
+        targetDir,
+        nativePath,
+        options.profile,
+        options.dryRun
+      );
     }
     if (components.has('java')) {
       manifest.artifacts.java = buildJava(target, targetDir, nativePath, options.dryRun);

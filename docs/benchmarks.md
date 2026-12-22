@@ -45,17 +45,17 @@ The scenarios:
   [`fixtures/storyboards`](https://github.com/tochiResources/osb-toolkit/tree/dev/fixtures/storyboards)
   so every machine and CI run measures the same files:
 
-    | Beatmap set                                                                                                             | Storyboarder                                | Commands | `.osb` size |
-    | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | -------- | ----------- |
-    | [SHIKI - Angelic layer (Kurubukko Remix)](https://osu.ppy.sh/beatmapsets/2301567)                                       | [tochiii](https://osu.ppy.sh/users/3664366) | 188,875  | 7.7 MB      |
-    | [compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1](https://osu.ppy.sh/beatmapsets/1777727) | [tochiii](https://osu.ppy.sh/users/3664366) | 112,036  | 4.2 MB      |
-    | [Endorfin. & Feryquitous - Sincuvate](https://osu.ppy.sh/beatmapsets/1382661)                                           | [LeeGod](https://osu.ppy.sh/users/15148343) | 217,725  | 7.6 MB      |
-    | [Camellia vs Akira Complex - Reality Distortion](https://osu.ppy.sh/beatmapsets/582089)                                 | [rrtyui](https://osu.ppy.sh/users/352328)   | 491,311  | 20.7 MB     |
+  | Beatmap set                                                                                                             | Storyboarder                                | Commands | `.osb` size |
+  | ----------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | -------- | ----------- |
+  | [SHIKI - Angelic layer (Kurubukko Remix)](https://osu.ppy.sh/beatmapsets/2301567)                                       | [tochiii](https://osu.ppy.sh/users/3664366) | 188,875  | 7.7 MB      |
+  | [compllege / Diverse System / wavforme - Taishi.App.Team//songs_compilation::1](https://osu.ppy.sh/beatmapsets/1777727) | [tochiii](https://osu.ppy.sh/users/3664366) | 112,036  | 4.2 MB      |
+  | [Endorfin. & Feryquitous - Sincuvate](https://osu.ppy.sh/beatmapsets/1382661)                                           | [LeeGod](https://osu.ppy.sh/users/15148343) | 217,725  | 7.6 MB      |
+  | [Camellia vs Akira Complex - Reality Distortion](https://osu.ppy.sh/beatmapsets/582089)                                 | [rrtyui](https://osu.ppy.sh/users/352328)   | 491,311  | 20.7 MB     |
 
-    Commands are the indented lines of the `[Events]` section, loops and
-    triggers included. Each storyboard is its storyboarder's work, credited
-    above and in `fixtures/storyboards/index.json`; they are used here only to
-    measure the toolkit.
+  Commands are the indented lines of the `[Events]` section, loops and
+  triggers included. Each storyboard is its storyboarder's work, credited
+  above and in `fixtures/storyboards/index.json`; they are used here only to
+  measure the toolkit.
 
 Each figure is the median of the timed runs after a warm-up: 7 runs on the
 generated storyboards, 3 on the real ones.
@@ -93,6 +93,8 @@ variables: `OSBTK_BENCH_OSB` (a `.osb` file), `OSBTK_BENCH_SPRITES`,
 the Angelic Layer pipeline) and `OSBTK_BENCH_OPTIMIZE` (also time every
 optimization pass).
 
-`yarn bench` builds the release native library first. An SDK whose toolchain is
-missing is skipped. The TypeScript benchmark needs the WASM package
-(`yarn workspace @tochii/osb-sdk-wasm build:wasm`).
+`yarn bench` is the exception: it explicitly builds the release native library
+first so timings reflect optimized code. An SDK whose toolchain is missing is
+skipped. The TypeScript benchmark needs a release WASM package for meaningful
+numbers (`yarn workspace @tochii/osb-sdk-wasm build:wasm:release`); ordinary
+development builds of the WASM package default to debug.

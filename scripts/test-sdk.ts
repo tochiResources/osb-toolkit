@@ -284,9 +284,10 @@ function testRust(targetDir: string, manifest: SdkManifest, testDir: string): nu
   const names = [...cargoToml.matchAll(/\[\[example\]\]\s*\nname\s*=\s*"([^"]+)"/g)].map(
     match => match[1]!
   );
+  const profileArgs = manifest.profile === 'release' ? ['--release'] : [];
   for (const name of names) {
     console.log(`=== rust ${name} ===`);
-    run('cargo', ['run', '--release', '--manifest-path', cargoPath, '--example', name], {
+    run('cargo', ['run', ...profileArgs, '--manifest-path', cargoPath, '--example', name], {
       cwd: workspace,
       env: {
         CARGO_TARGET_DIR: join(root, 'target'),
@@ -326,10 +327,15 @@ function testCsharp(targetDir: string, manifest: SdkManifest, testDir: string): 
     cwd: workspace,
     env: dotnetEnv,
   });
-  run('dotnet', ['build', 'Examples.csproj', '-c', 'Release', '--no-restore', '--nologo'], {
-    cwd: workspace,
-    env: dotnetEnv,
-  });
+  const dotnetConfiguration = manifest.profile === 'release' ? 'Release' : 'Debug';
+  run(
+    'dotnet',
+    ['build', 'Examples.csproj', '-c', dotnetConfiguration, '--no-restore', '--nologo'],
+    {
+      cwd: workspace,
+      env: dotnetEnv,
+    }
+  );
   const files = exampleFiles(workspace, ['.cs']);
   const startups: string[] = [];
   for (const file of files) {
@@ -350,7 +356,7 @@ function testCsharp(targetDir: string, manifest: SdkManifest, testDir: string): 
         '--project',
         'Examples.csproj',
         '-c',
-        'Release',
+        dotnetConfiguration,
         '--no-restore',
         '-p:ExampleStartup=' + startup,
       ],

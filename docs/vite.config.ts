@@ -23,6 +23,10 @@ export default defineConfig({
         command: 'vitepress build --outDir dist',
         cache: { input: [{ auto: true }], output: ['dist/**'] },
       },
+      'build:release': {
+        command: 'vitepress build --outDir dist',
+        cache: { input: [{ auto: true }], output: ['dist/**'] },
+      },
       test: {
         command: 'vp test run --passWithNoTests',
         cache: { input: [{ auto: true }], output: [] },

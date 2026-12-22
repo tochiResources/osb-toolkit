@@ -19,47 +19,47 @@ jobs:
             os: windows-latest
             platform: windows
             rust-targets: ""
-            build: yarn sdk:build --platform windows --components native,dotnet,java,python,go,rust,cpp --clean
+            build: yarn sdk:build:release --platform windows --components native,dotnet,java,python,go,rust,cpp --clean
             test: yarn sdk:test
           - name: linux
             os: ubuntu-latest
             platform: linux
             rust-targets: ""
-            build: yarn sdk:build --platform linux --components native,dotnet,java,python,go,rust,cpp --clean
+            build: yarn sdk:build:release --platform linux --components native,dotnet,java,python,go,rust,cpp --clean
             test: yarn sdk:test
           - name: macos
             os: macos-latest
             platform: macos
             rust-targets: ""
-            build: yarn sdk:build --platform macos --components native,dotnet,java,python,go,rust,cpp --clean
+            build: yarn sdk:build:release --platform macos --components native,dotnet,java,python,go,rust,cpp --clean
             test: yarn sdk:test
           - name: wasm
             os: ubuntu-latest
             platform: wasm
             rust-targets: wasm32-unknown-unknown
             apt: clang llvm
-            build: yarn sdk:build --target wasm32-unknown-unknown --components wasm,js --clean
+            build: yarn sdk:build:release --target wasm32-unknown-unknown --components wasm,js --clean
             test: yarn sdk:test --target wasm32-unknown-unknown
           - name: windows-x86
             os: windows-latest
             platform: windows
             rust-targets: i686-pc-windows-msvc
             apt: ""
-            build: yarn sdk:build --target windows-x86 --components native,dotnet,java,python,go,cpp --clean
+            build: yarn sdk:build:release --target windows-x86 --components native,dotnet,java,python,go,cpp --clean
             test: ""
           - name: linux-x86
             os: ubuntu-latest
             platform: linux
             rust-targets: i686-unknown-linux-gnu
             apt: gcc-multilib g++-multilib
-            build: yarn sdk:build --target linux-x86 --components native,dotnet,java,python,go,cpp --clean
+            build: yarn sdk:build:release --target linux-x86 --components native,dotnet,java,python,go,cpp --clean
             test: ""
           - name: linux-arm
             os: ubuntu-latest
             platform: linux
             rust-targets: armv7-unknown-linux-gnueabihf
             apt: gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf
-            build: yarn sdk:build --target linux-arm --components native,dotnet,java,python,go,cpp --clean
+            build: yarn sdk:build:release --target linux-arm --components native,dotnet,java,python,go,cpp --clean
             test: ""
     steps:
       - name: Checkout
