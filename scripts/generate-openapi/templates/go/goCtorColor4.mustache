@@ -1,0 +1,12 @@
+// NewColor4 instantiates a new Color4 object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewColor4(r float64, g float64, b float64, a float64) *Color4 {
+	this := Color4{}
+	this.R = r
+	this.G = g
+	this.B = b
+	this.A = a
+	return &this
+}

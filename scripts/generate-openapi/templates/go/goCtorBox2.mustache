@@ -1,0 +1,10 @@
+// NewBox2 instantiates a new Box2 object
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed
+func NewBox2(min Vector2, max Vector2) *Box2 {
+	this := Box2{}
+	this.Min = min
+	this.Max = max
+	return &this
+}

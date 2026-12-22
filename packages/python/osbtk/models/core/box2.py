@@ -16,7 +16,6 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
-import math
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
@@ -24,9 +23,6 @@ from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
-
-_MODEL_FIELD_UNSET: Any = object()
-
 
 class Box2(BaseModel):
     """
@@ -43,19 +39,6 @@ class Box2(BaseModel):
         protected_namespaces=(),
     )
 
-
-    def __init__(
-        self,
-        max: Vector2 = _MODEL_FIELD_UNSET,
-        min: Vector2 = _MODEL_FIELD_UNSET,
-        **data: Any,
-    ) -> None:
-        """Initializes the model with its required fields populated."""
-        if max is not _MODEL_FIELD_UNSET:
-            data["max"] = max
-        if min is not _MODEL_FIELD_UNSET:
-            data["min"] = min
-        super().__init__(**data)
 
     def __math_ops__(self) -> None:
         """Marker for injected math operations."""

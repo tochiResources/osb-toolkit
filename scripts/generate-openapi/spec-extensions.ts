@@ -84,12 +84,17 @@ export function annotateAllOfInheritance(document: Document): void {
       if (!(key in inherited.properties)) properties[key] = value;
     }
     const required = [...new Set([...inherited.required, ...own.required])];
+    const parentFile = parent
+      .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+      .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
+      .toLowerCase();
     schemas[name] = {
       description: schema.description,
       type: 'object',
       properties,
       ...(required.length > 0 ? { required } : {}),
       'x-osbtk-parent': parent,
+      'x-osbtk-parent-file': parentFile,
     };
   }
 }

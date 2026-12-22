@@ -69,7 +69,7 @@ type Triangle3dInfo struct {
 	Sorter NullableSorterType `json:"sorter,omitempty"`
 	// The earliest command time, or `0` when the object has none.
 	StartTime *float64 `json:"startTime,omitempty"`
-	// The sprite texture path.
+	// The texture path or sprite path.
 	TexturePath *string `json:"texturePath,omitempty"`
 	// The number of trigger groups.
 	TriggerCount *int32 `json:"triggerCount,omitempty"`

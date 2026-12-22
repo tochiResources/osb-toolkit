@@ -1,0 +1,18 @@
+
+impl From<models::StoryboardSprite> for {{classname}} {
+    fn from(value: models::StoryboardSprite) -> Self {
+        Self::StoryboardSprite(Box::new(value))
+    }
+}
+
+impl From<models::StoryboardLayer> for {{classname}} {
+    fn from(value: models::StoryboardLayer) -> Self {
+        Self::StoryboardLayer(Box::new(value))
+    }
+}
+
+impl From<models::{{vendorExtensions.x-osbtk-rust-child-node}}> for {{classname}} {
+    fn from(value: models::{{vendorExtensions.x-osbtk-rust-child-node}}) -> Self {
+        Self::{{vendorExtensions.x-osbtk-rust-child-node}}(Box::new(value))
+    }
+}

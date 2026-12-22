@@ -14,8 +14,9 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"math"
 )
+
+import "math"
 
 // checks if the Vector4 type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Vector4{}

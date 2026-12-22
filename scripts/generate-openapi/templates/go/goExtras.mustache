@@ -1,0 +1,38 @@
+{{#vendorExtensions.x-osbtk-go-vector2}}
+{{>goMathVector2}}
+{{/vendorExtensions.x-osbtk-go-vector2}}
+{{#vendorExtensions.x-osbtk-go-vector3}}
+{{>goMathVector3}}
+{{/vendorExtensions.x-osbtk-go-vector3}}
+{{#vendorExtensions.x-osbtk-go-vector4}}
+{{>goMathVector4}}
+{{/vendorExtensions.x-osbtk-go-vector4}}
+{{#vendorExtensions.x-osbtk-go-box2}}
+{{>goMathBox2}}
+{{/vendorExtensions.x-osbtk-go-box2}}
+{{#vendorExtensions.x-osbtk-go-quaternion}}
+{{>goMathQuaternion}}
+{{/vendorExtensions.x-osbtk-go-quaternion}}
+{{#vendorExtensions.x-osbtk-go-color4}}
+{{>goMathColor4}}
+{{/vendorExtensions.x-osbtk-go-color4}}
+{{#vendorExtensions.x-osbtk-go-matrix4}}
+{{>goMathMatrix4}}
+{{/vendorExtensions.x-osbtk-go-matrix4}}
+{{#vendorExtensions.x-osbtk-go-easing-value-helpers}}
+
+// OsbEasingValue wraps a named easing in an EasingValue pointer.
+func OsbEasingValue(value OsbEasing) *EasingValue {
+	return &EasingValue{OsbEasing: &value}
+}
+
+// NamedEasingValue wraps a named easing with intensity in an EasingValue pointer.
+func NamedEasingValue(value OsbEasing, intensity ...float64) *EasingValue {
+	return &EasingValue{Easing: NewEasing(value, intensity...)}
+}
+
+// CubicBezierEasingValue wraps a cubic-bezier easing in an EasingValue pointer.
+func CubicBezierEasingValue(x1, y1, x2, y2 float64, intensity ...float64) *EasingValue {
+	return &EasingValue{CubicBezierEasing: NewCubicBezierEasing(x1, y1, x2, y2, intensity...)}
+}
+{{/vendorExtensions.x-osbtk-go-easing-value-helpers}}

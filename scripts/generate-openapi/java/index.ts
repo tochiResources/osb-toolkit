@@ -11,16 +11,13 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { specPath, runGenerator, targets } from '../shared';
+import { specPath, runGenerator, targets, templateDir } from '../shared';
 import {
   addCubicBezierConstructors,
   addEasingConstructors,
-  addCommandValueFactories,
   addRequiredModelConstructors,
-  addJavaMathConvenience,
   fixJavaMathConstructors,
   emitJavaClient,
-  protectJavaTransport,
 } from './post-process';
 
 type SchemaShape = {
@@ -278,12 +275,34 @@ function restrictModelTypeAdapters(modelDir: string): void {
 }
 
 /** Generates the Java SDK (models + one API class per tag + supporting files). */
+const JAVA_MATH_MODELS = [
+  'Vector2',
+  'Vector3',
+  'Vector4',
+  'Box2',
+  'Quaternion',
+  'Color4',
+  'Matrix4',
+];
+
+/** Annotates the temporary generation spec for the custom templates. */
+function annotateJavaSpec(document: any): void {
+  for (const name of JAVA_MATH_MODELS) {
+    const schema = document.components?.schemas?.[name];
+    if (schema) schema[`x-osbtk-java-math-${name.toLowerCase()}`] = true;
+  }
+  const commandValue = document.components?.schemas?.CommandValue;
+  if (commandValue) commandValue['x-osbtk-java-command-factories'] = true;
+}
+
 export function generateJava(): void {
   const out = mkdtempSync(join(tmpdir(), 'osbtk-ogen-java-'));
   try {
     runGenerator({
       out,
       generator: 'java',
+      templateDir: templateDir('java'),
+      transformSpec: annotateJavaSpec,
       globalProperty: 'models,apis,supportingFiles',
       additionalProperties:
         'groupId=moe.tochi,artifactId=osbtk-sdk,invokerPackage=moe.tochi.osbtk,apiPackage=moe.tochi.osbtk.api,modelPackage=moe.tochi.osbtk.model,library=okhttp-gson,hideGenerationTimestamp=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
@@ -316,11 +335,8 @@ export function generateJava(): void {
       rmSync(ioApi, { force: true });
       writeFileSync(join(apiDir, 'IOAPI.java'), text, 'utf8');
     }
-    protectJavaTransport(apiDir);
     addCubicBezierConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     addEasingConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
-    addCommandValueFactories(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
-    addJavaMathConvenience(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     addRequiredModelConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     fixJavaMathConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     addAllOfModelInheritance(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));

@@ -30,7 +30,7 @@ pub struct Animation3dInfo {
     #[serde(rename = "exclude", skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
     /// The object's zero-based index among its siblings.
-    #[serde(rename = "index")]
+    #[serde(rename = "index", default, skip_serializing)]
     pub index: i32,
     /// The osu! layer this object writes to.
     #[serde(
@@ -147,13 +147,13 @@ pub struct Animation3dInfo {
 
 impl Animation3dInfo {
     /// Identity and animation information for a 3D animation sprite.
-    pub fn new(index: i32) -> Animation3dInfo {
+    pub fn new() -> Animation3dInfo {
         Animation3dInfo {
             children: None,
             command_split_threshold: None,
             dof_disabled: None,
             exclude: None,
-            index,
+            index: 0,
             layer: None,
             lod_disabled: None,
             name: None,

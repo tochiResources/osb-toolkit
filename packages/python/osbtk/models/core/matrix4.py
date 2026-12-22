@@ -24,9 +24,6 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-_MODEL_FIELD_UNSET: Any = object()
-
-
 class Matrix4(BaseModel):
     """
     A 4x4 matrix, column-major (OpenGL convention): element `m[col * 4 + row]`.
@@ -41,16 +38,6 @@ class Matrix4(BaseModel):
         protected_namespaces=(),
     )
 
-
-    def __init__(
-        self,
-        m: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
-        **data: Any,
-    ) -> None:
-        """Initializes the model with its required fields populated."""
-        if m is not _MODEL_FIELD_UNSET:
-            data["m"] = m
-        super().__init__(**data)
 
     def __math_ops__(self) -> None:
         """Marker for injected math operations."""

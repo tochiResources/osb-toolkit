@@ -38,7 +38,7 @@ pub struct Object2d {
     )]
     pub id: Option<Option<i64>>,
     /// The node's zero-based index among its parent's children (`0` for a root node).
-    #[serde(rename = "index")]
+    #[serde(rename = "index", default, skip_serializing)]
     pub index: i32,
     /// Whether children inherit this node's tint.
     #[serde(
@@ -141,7 +141,7 @@ pub struct Object2d {
 
 impl Object2d {
     /// The base wire value for every 2D scene object.
-    pub fn new(index: i32) -> Object2d {
+    pub fn new() -> Object2d {
         Object2d {
             active_spans: None,
             children: None,
@@ -149,7 +149,7 @@ impl Object2d {
             dof_level: None,
             dof_sprites: None,
             id: None,
-            index,
+            index: 0,
             inherits_color: None,
             inherits_opacity: None,
             inherits_transform: None,

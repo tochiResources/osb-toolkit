@@ -30,7 +30,7 @@ pub struct Scene3dInfo {
     #[serde(rename = "exclude", skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
     /// The object's zero-based index among its siblings.
-    #[serde(rename = "index")]
+    #[serde(rename = "index", default, skip_serializing)]
     pub index: i32,
     /// The osu! layer this object writes to.
     #[serde(
@@ -72,13 +72,13 @@ pub struct Scene3dInfo {
 
 impl Scene3dInfo {
     /// Identity information for a 3D scene.
-    pub fn new(index: i32) -> Scene3dInfo {
+    pub fn new() -> Scene3dInfo {
         Scene3dInfo {
             children: None,
             command_split_threshold: None,
             dof_disabled: None,
             exclude: None,
-            index,
+            index: 0,
             layer: None,
             lod_disabled: None,
             name: None,

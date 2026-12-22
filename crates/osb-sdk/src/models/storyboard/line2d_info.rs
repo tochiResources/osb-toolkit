@@ -30,7 +30,7 @@ pub struct Line2dInfo {
     #[serde(rename = "exclude", skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
     /// The object's zero-based index among its siblings.
-    #[serde(rename = "index")]
+    #[serde(rename = "index", default, skip_serializing)]
     pub index: i32,
     /// The osu! layer this object writes to.
     #[serde(
@@ -138,13 +138,13 @@ pub struct Line2dInfo {
 
 impl Line2dInfo {
     /// Identity information for a 2D line leaf.
-    pub fn new(index: i32) -> Line2dInfo {
+    pub fn new() -> Line2dInfo {
         Line2dInfo {
             children: None,
             command_split_threshold: None,
             dof_disabled: None,
             exclude: None,
-            index,
+            index: 0,
             layer: None,
             lod_disabled: None,
             name: None,

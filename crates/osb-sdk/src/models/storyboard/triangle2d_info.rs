@@ -30,7 +30,7 @@ pub struct Triangle2dInfo {
     #[serde(rename = "exclude", skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
     /// The object's zero-based index among its siblings.
-    #[serde(rename = "index")]
+    #[serde(rename = "index", default, skip_serializing)]
     pub index: i32,
     /// The osu! layer this object writes to.
     #[serde(
@@ -117,13 +117,13 @@ pub struct Triangle2dInfo {
 
 impl Triangle2dInfo {
     /// Identity information for a 2D triangle leaf.
-    pub fn new(index: i32) -> Triangle2dInfo {
+    pub fn new() -> Triangle2dInfo {
         Triangle2dInfo {
             children: None,
             command_split_threshold: None,
             dof_disabled: None,
             exclude: None,
-            index,
+            index: 0,
             layer: None,
             lod_disabled: None,
             name: None,

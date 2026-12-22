@@ -149,7 +149,7 @@ pub struct Object3d {
     )]
     pub id: Option<Option<i64>>,
     /// The node's zero-based index among its parent's children (`0` for a root node).
-    #[serde(rename = "index")]
+    #[serde(rename = "index", default, skip_serializing)]
     pub index: i32,
     /// Whether the node inherits its parent's tint.
     #[serde(
@@ -373,7 +373,7 @@ pub struct Object3d {
 
 impl Object3d {
     /// The base wire value for every 3D scene object.
-    pub fn new(index: i32) -> Object3d {
+    pub fn new() -> Object3d {
         Object3d {
             active_spans: None,
             additive: None,
@@ -398,7 +398,7 @@ impl Object3d {
             frames: None,
             has3d: None,
             id: None,
-            index,
+            index: 0,
             inherits_color: None,
             inherits_opacity: None,
             inherits_rotation: None,

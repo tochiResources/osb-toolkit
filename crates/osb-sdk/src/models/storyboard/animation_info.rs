@@ -47,7 +47,7 @@ pub struct AnimationInfo {
     #[serde(rename = "flipV")]
     pub flip_v: bool,
     /// The sprite's zero-based index within its layer.
-    #[serde(rename = "index")]
+    #[serde(rename = "index", default, skip_serializing)]
     pub index: i32,
     /// The layer index the sprite lives on.
     #[serde(rename = "layer")]
@@ -98,7 +98,6 @@ impl AnimationInfo {
         exclude: bool,
         flip_h: bool,
         flip_v: bool,
-        index: i32,
         layer: i32,
         loop_count: i32,
         name: String,
@@ -122,7 +121,7 @@ impl AnimationInfo {
             exclude,
             flip_h,
             flip_v,
-            index,
+            index: 0,
             layer,
             loop_count,
             name,
