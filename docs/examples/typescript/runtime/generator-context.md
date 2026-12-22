@@ -22,9 +22,11 @@ yarn tsx examples/typescript/runtime/generator-context.ts
 ```ts
 import { join } from 'node:path';
 
-import { createStoryboard, client } from '@tochii/osb-sdk-js';
+import { createStoryboard, createClient } from '@tochii/osb-sdk-js';
 
 import { attempt, createTempRoot, writeWav } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const root = await createTempRoot('runtime-context');

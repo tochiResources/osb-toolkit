@@ -270,3 +270,46 @@ export function createClient(
     adapter: Adapter,
   };
 }
+
+// Re-export the stateless surface explicitly: the runtime exports above already
+// include the generated models/options, and star-exporting `core` as well would
+// make shared names (such as `Beatmap` or `Scene2d`) ambiguous in both JS and
+// `.d.ts` output.
+export {
+  Engine,
+  EngineColor,
+  EngineCommand,
+  EngineEasing,
+  EngineKeyframe,
+  EngineMath,
+  EngineOrigin,
+  EngineOsuPlayfield,
+  EngineStoryboardField,
+  EngineTimeline,
+  CoreColor,
+  CoreCommand,
+  CoreEasing,
+  CoreKeyframe,
+  CoreMath,
+  CoreVector2,
+  CoreVector3,
+  CoreVector4,
+  CoreMatrix4,
+  CoreQuaternion,
+  CoreBox2,
+  CoreOrigin,
+  CoreOsuPlayfield,
+  CoreStoryboardField,
+  CoreTimeline,
+  Curve,
+  Parsing,
+} from '../core/api';
+export { FetchError, RequiredError, ResponseError } from '../generated/runtime';
+export type { BridgeExec } from '../interceptor';
+export {
+  bridgeFetch,
+  nativeConfiguration,
+  nativeFetch,
+  runtimeConfiguration,
+  runtimeFetch,
+} from '../interceptor';

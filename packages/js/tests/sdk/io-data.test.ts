@@ -4,7 +4,9 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { IO, client } from '../../src/index';
+import { IO, createClient } from '../../src/index';
+
+const client = createClient();
 
 describe('typed async and Sync IO', () => {
   it('reads and writes raw bytes, buffers, blobs and streams', async () => {
@@ -28,9 +30,9 @@ describe('typed async and Sync IO', () => {
 
       await client.io.writeBlob(blobFile, new Blob([Uint8Array.from([4, 5])]));
       expect(Array.from(await client.io.read(blobFile))).toEqual([4, 5]);
-      expect(() =>
-        client.io.writeBlobSync(blobFile, new Blob([Uint8Array.from([1])]))
-      ).toThrow(/synchronously/);
+      expect(() => client.io.writeBlobSync(blobFile, new Blob([Uint8Array.from([1])]))).toThrow(
+        /synchronously/
+      );
 
       await client.io.writeStream(
         streamFile,

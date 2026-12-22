@@ -1,9 +1,9 @@
 import { initialize as initializeWasm } from '@tochii/osb-sdk-wasm/async';
 import type { IOContext } from '@tochii/osb-sdk-wasm/types';
 
-import type { Configuration } from '../generated/runtime';
 import type { Client } from '../client';
 import { createClient as createSdkClient } from '../client';
+import type { Configuration } from '../generated/runtime';
 import '../hosts/browser';
 
 /** Initializes the WASM runtime through the asynchronous loader. */

@@ -39,10 +39,12 @@ import {
   Parsing,
   type Generator,
   createStoryboard,
-  client,
+  createClient,
 } from '@tochii/osb-sdk-js';
 
 import { OSU } from '../shared/helpers';
+
+const client = createClient();
 
 async function author(generator: Generator): Promise<void> {
   // ## Layers and sprites
@@ -182,10 +184,12 @@ import {
   Parsing,
   type Generator,
   createStoryboard,
-  client,
+  createClient,
 } from '@tochii/osb-sdk-js';
 
 import { OSU } from '../shared/helpers';
+
+const client = createClient();
 
 async function author(generator: Generator): Promise<void> {
 ```

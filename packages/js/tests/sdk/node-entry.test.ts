@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { client, Engine, IO } from '../../src/node/index';
 import { resolveIO } from '../../src/generated/bridge';
+import { createClient, Engine, IO } from '../../src/node/index';
 
 describe('@tochii/osb-sdk-js/node', () => {
   it('keeps using the WASM bridge with the Node IO context when a native addon is present', async () => {
@@ -31,6 +31,7 @@ describe('@tochii/osb-sdk-js/node', () => {
     try {
       expect(await IO.environment()).toBe('node');
       expect(resolveIO().environmentSync()).toBe('node');
+      const client = createClient();
       expect(typeof client.version()).toBe('string');
       expect(typeof (await Engine.version())).toBe('string');
       expect(nativeCalls).toBe(0);

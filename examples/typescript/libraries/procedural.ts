@@ -5,9 +5,11 @@
 
 import { join } from 'node:path';
 
-import { ShapeKind, client } from '@tochii/osb-sdk-js';
+import { ShapeKind, createClient } from '@tochii/osb-sdk-js';
 
 import { attempt, cameraContext, createTempRoot } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const root = await createTempRoot('libraries-procedural');

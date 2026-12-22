@@ -1,4 +1,4 @@
-// Enables the Node-API transport before the shared `client` singleton is built.
+// Enables the Node-API transport before an SDK client is created.
 import { enableNativeTransport } from '../native';
 
 enableNativeTransport();

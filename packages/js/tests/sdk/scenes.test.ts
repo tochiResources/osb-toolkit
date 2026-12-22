@@ -10,8 +10,10 @@ import {
   OsbOrigin,
   Parsing,
   World3d,
-  client,
+  createClient,
 } from '../../src/index';
+const client = createClient();
+
 describe('@tochii/osb-sdk-js (scenes)', () => {
   it('supports 3D rotation, Line3dEx and camera/state helpers', async () => {
     const generator = new Generator();

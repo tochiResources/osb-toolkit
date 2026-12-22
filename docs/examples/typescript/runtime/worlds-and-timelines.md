@@ -27,8 +27,10 @@ import {
   OsbOrigin,
   Parsing,
   Scene2d,
-  client,
+  createClient,
 } from '@tochii/osb-sdk-js';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const generator = new Generator();

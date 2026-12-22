@@ -10,11 +10,13 @@ import {
   Generator,
   OsbLoopType,
   OsbOrigin,
-  client,
+  createClient,
   IO,
   Parsing,
   type StoryboardCommand,
 } from '../../src/index';
+const client = createClient();
+
 describe('@tochii/osb-sdk-js (storyboard)', () => {
   it('exports a rich authored storyboard through optimizeStoryboard and round-trips', async () => {
     class Rich extends EffectGenerator {
@@ -362,7 +364,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           { kind: 'scalar', value: 1 }
         );
         sprite.endGroup();
-        expect((sprite.stateAt(500)).position.x).toBeCloseTo(50, 4);
+        expect(sprite.stateAt(500).position.x).toBeCloseTo(50, 4);
         expect(this.spriteCount()).toBe(1);
         return super.generate();
       }
@@ -388,7 +390,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
           { kind: 'vector2', value: { x: 0, y: 0 } },
           { kind: 'vector2', value: { x: 100, y: 50 } }
         );
-        const mid = (sprite.stateAt(500)).anchor;
+        const mid = sprite.stateAt(500).anchor;
         expect(mid.x).toBeCloseTo(50, 4);
         expect(mid.y).toBeCloseTo(25, 4);
         return super.generate();

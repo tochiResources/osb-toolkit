@@ -5,7 +5,9 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { Parsing, ShapeKind, client } from '../../src/index';
+import { Parsing, ShapeKind, createClient } from '../../src/index';
+
+const client = createClient();
 
 const hasFfmpeg = () =>
   spawnSync('ffmpeg', ['-version'], { stdio: 'ignore' }).status === 0 &&

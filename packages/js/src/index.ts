@@ -4,4 +4,4 @@
 import './hosts/node';
 import './hosts/browser';
 
-export * from './api';
+export * from './client';

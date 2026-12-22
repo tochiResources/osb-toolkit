@@ -9,10 +9,12 @@ import {
   OsbOrigin,
   type StoryboardCommand,
   type TimelineTree,
-  client,
+  createClient,
 } from '@tochii/osb-sdk-js';
 
 import { RGB } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const channel = {

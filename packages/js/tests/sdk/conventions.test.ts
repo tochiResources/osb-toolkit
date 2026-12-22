@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { OsuPlayfield, StoryboardField, client } from '../../src/index';
+import { OsuPlayfield, StoryboardField, createClient } from '../../src/index';
+
+const client = createClient();
 
 describe('osu! storyboard conventions', () => {
   it('exposes static field and playfield constants', () => {

@@ -22,9 +22,11 @@ yarn tsx examples/typescript/libraries/audio.ts
 ```ts
 import { join } from 'node:path';
 
-import { client, createStoryboard } from '@tochii/osb-sdk-js';
+import { createClient, createStoryboard } from '@tochii/osb-sdk-js';
 
 import { attempt, createTempRoot, writeWav } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const root = await createTempRoot('libraries-audio');

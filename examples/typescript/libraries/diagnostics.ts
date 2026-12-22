@@ -3,9 +3,11 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/diagnostics.ts
 
-import { Parsing, client } from '@tochii/osb-sdk-js';
+import { Parsing, createClient } from '@tochii/osb-sdk-js';
 
 import { OSB, OSU } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const beatmap = await Parsing.parseOsu(OSU);

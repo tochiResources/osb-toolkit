@@ -29,9 +29,11 @@ yarn tsx examples/typescript/libraries/image.ts
 
 import { join } from 'node:path';
 
-import { ImagePatternKind, ShapeKind, client } from '@tochii/osb-sdk-js';
+import { ImagePatternKind, ShapeKind, createClient } from '@tochii/osb-sdk-js';
 
 import { attempt, createTempRoot } from '../shared/helpers';
+
+const client = createClient();
 
 const BLACK = { r: 0, g: 0, b: 0, a: 255 };
 const WHITE = { r: 255, g: 255, b: 255, a: 255 };
@@ -121,9 +123,11 @@ await main();
 ```ts
 import { join } from 'node:path';
 
-import { ImagePatternKind, ShapeKind, client } from '@tochii/osb-sdk-js';
+import { ImagePatternKind, ShapeKind, createClient } from '@tochii/osb-sdk-js';
 
 import { attempt, createTempRoot } from '../shared/helpers';
+
+const client = createClient();
 
 const BLACK = { r: 0, g: 0, b: 0, a: 255 };
 const WHITE = { r: 255, g: 255, b: 255, a: 255 };

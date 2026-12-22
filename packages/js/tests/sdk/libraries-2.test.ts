@@ -8,13 +8,15 @@ import {
   OsbEasing,
   Generator,
   OsbOrigin,
-  client,
+  createClient,
   IO,
   Parsing,
   type StoryboardCommand,
   type TimelineClipItem,
   type TimelineTree,
 } from '../../src/index';
+const client = createClient();
+
 describe('@tochii/osb-sdk-js (libraries-2)', () => {
   it('manipulates colors across spaces and gradients', async () => {
     const gray = { r: 0.5, g: 0.5, b: 0.5, a: 1 };

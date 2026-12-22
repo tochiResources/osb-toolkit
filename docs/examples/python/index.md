@@ -92,7 +92,8 @@ python examples/python/benchmark/benchmark.py
 
 The examples locate `packages/python` and the native library automatically from
 a repository checkout. Build the native library first if it is not already
-present (`cargo build -p osb-native`; release or debug is detected).
+present (`cargo build -p osb-native` builds debug by default; add `--release`
+only for release builds).
 
 Run any example from the repository root:
 

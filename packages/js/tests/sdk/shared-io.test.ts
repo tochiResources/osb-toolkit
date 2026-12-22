@@ -15,9 +15,11 @@ import {
   Media,
   IO,
   ShapeKind,
-  client,
+  createClient,
   createStoryboard,
 } from '../../src/index';
+
+const client = createClient();
 
 const OSU =
   'osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n' +

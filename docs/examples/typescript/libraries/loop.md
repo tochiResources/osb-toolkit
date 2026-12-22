@@ -20,7 +20,9 @@ yarn tsx examples/typescript/libraries/loop.ts
 ```
 
 ```ts
-import { client } from '@tochii/osb-sdk-js';
+import { createClient } from '@tochii/osb-sdk-js';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const loop = await client.loop.detect({

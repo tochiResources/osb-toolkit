@@ -20,9 +20,11 @@ yarn tsx examples/typescript/runtime/timeline-context.ts
 ```
 
 ```ts
-import { Generator, Object2d, OsbOrigin, Parsing, Scene2d, client } from '@tochii/osb-sdk-js';
+import { Generator, Object2d, OsbOrigin, Parsing, Scene2d, createClient } from '@tochii/osb-sdk-js';
 
 import { OSU } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const easyText = OSU.replace('Version:Normal', 'Version:Easy');

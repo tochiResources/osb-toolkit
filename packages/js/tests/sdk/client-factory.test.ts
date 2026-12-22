@@ -5,9 +5,14 @@ import { describe, expect, it } from 'vitest';
 
 import { IO as GeneratedIO } from '../../src/generated/client/libraries/io/IO';
 import { Configuration, jsonResponse } from '../../src/generated/runtime';
-import { createClient, createStoryboard, client, Generator, Helpers, IO } from '../../src/index';
+import { createClient, createStoryboard, Generator, Helpers, IO } from '../../src/index';
 
 describe('handwritten client factory and context IO', () => {
+  it('does not export a static default client', async () => {
+    const sdk = await import('../../src/index');
+    expect('client' in sdk).toBe(false);
+  });
+
   it('exposes stateless helpers/io classes and no runtime generator or dispose', () => {
     const created = createClient();
     expect('audio' in created).toBe(false);
@@ -57,7 +62,7 @@ describe('handwritten client factory and context IO', () => {
         writable: true,
       });
       expect(await IO.environment()).toBe('node');
-      expect(await client.io.environment()).toBe('node');
+      expect(await createClient().io.environment()).toBe('node');
     } finally {
       if (descriptor) Object.defineProperty(globalThis, 'window', descriptor);
       else delete (globalThis as Record<string, unknown>).window;

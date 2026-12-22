@@ -27,9 +27,11 @@ yarn tsx examples/typescript/libraries/optimize.ts
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/optimize.ts
 
-import { client } from '@tochii/osb-sdk-js';
+import { createClient } from '@tochii/osb-sdk-js';
 
 import { OSB, OSU } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const optimizeOptions = {
@@ -73,9 +75,11 @@ await main();
 :::
 
 ```ts
-import { client } from '@tochii/osb-sdk-js';
+import { createClient } from '@tochii/osb-sdk-js';
 
 import { OSB, OSU } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const optimizeOptions = {

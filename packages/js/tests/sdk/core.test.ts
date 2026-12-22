@@ -13,12 +13,14 @@ import {
   OsbLayer,
   OsbLoopType,
   OsbOrigin,
-  client,
+  createClient,
   Parsing,
   Sample,
   Sprite as OsbClientSprite,
 } from '../../src/index';
 import { OSU } from './helpers';
+const client = createClient();
+
 describe('@tochii/osb-sdk-js (core)', () => {
   it('exposes the native version', () => {
     expect(client.version()).toBeTruthy();

@@ -7,11 +7,13 @@ import {
   OsbEasing,
   EffectGenerator,
   OsbOrigin,
-  client,
+  createClient,
   type StoryboardCommand,
   type TimelineClipItem,
   type TimelineTree,
 } from '../../src/index';
+const client = createClient();
+
 describe('@tochii/osb-sdk-js (libraries)', () => {
   it('applies group transforms to descendant sprites', async () => {
     class Effect extends EffectGenerator {

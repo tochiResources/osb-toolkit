@@ -30,9 +30,11 @@ yarn tsx examples/typescript/libraries/parsing.ts
 
 import { join } from 'node:path';
 
-import { Curve, Parsing, client } from '@tochii/osb-sdk-js';
+import { Curve, Parsing, createClient } from '@tochii/osb-sdk-js';
 
 import { OSB, OSU, createTempRoot } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const root = await createTempRoot('libraries-parsing');
@@ -79,9 +81,11 @@ await main();
 ```ts
 import { join } from 'node:path';
 
-import { Curve, Parsing, client } from '@tochii/osb-sdk-js';
+import { Curve, Parsing, createClient } from '@tochii/osb-sdk-js';
 
 import { OSB, OSU, createTempRoot } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const root = await createTempRoot('libraries-parsing');

@@ -95,8 +95,8 @@ dotnet run -c Release --project examples/csharp/Examples.csproj -p:ExampleStartu
 ## Running
 
 The examples require the .NET 8 SDK or newer and a built native library
-(`target/debug/osb_native.dll` or `target/release/osb_native.dll`; set
-`OSBTK_NATIVE_LIB` to override the path). From the repository root:
+(`target/debug/osb_native.dll` or `target/release/osb_native.dll`, debug first;
+set `OSBTK_NATIVE_LIB` to override the path). From the repository root:
 
 ```bash
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Storyboard.SimpleStoryboard

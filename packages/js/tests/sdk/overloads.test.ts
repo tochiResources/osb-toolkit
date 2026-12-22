@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { ColorHelpers, KeyframeHelpers, client, createStoryboard } from '../../src/index';
+import { ColorHelpers, KeyframeHelpers, createClient, createStoryboard } from '../../src/index';
+
+const client = createClient();
 
 describe('positional overloads', () => {
   it('accepts positional storyboard resolution forms', async () => {

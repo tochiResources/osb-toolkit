@@ -3,9 +3,11 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/subdivision.ts
 
-import { client } from '@tochii/osb-sdk-js';
+import { createClient } from '@tochii/osb-sdk-js';
 
 import { attempt, cameraContext } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const projection = { mode: 'grid', slicesX: 2, slicesY: 2 } as const;

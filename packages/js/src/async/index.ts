@@ -1,17 +1,16 @@
 import { initialize as initializeWasm } from '@tochii/osb-sdk-wasm/async';
 import type { IOContext } from '@tochii/osb-sdk-wasm/types';
 
-import type { Configuration } from '../generated/runtime';
 import type { Client } from '../client';
 import { createClient as createSdkClient } from '../client';
+import type { Configuration } from '../generated/runtime';
 import '../hosts/node';
 import '../hosts/browser';
 
 /**
  * Initializes the osbTK WASM runtime through `osb_wasm_async.js` (async
  * `WebAssembly.compile()`), avoiding synchronous module compilation on hosts
- * such as Adobe CEP/NW.js. Call this before importing the normal `client`
- * singleton or creating an SDK client.
+ * such as Adobe CEP/NW.js. Call this before creating an SDK client.
  */
 export async function initialize(): Promise<void> {
   await initializeWasm();

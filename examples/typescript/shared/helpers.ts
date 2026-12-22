@@ -3,7 +3,9 @@
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { Color4, Matrix4, Vector2, Vector3, client } from '@tochii/osb-sdk-js';
+import { Color4, Matrix4, Vector2, Vector3, createClient } from '@tochii/osb-sdk-js';
+
+const client = createClient();
 
 export const OSU = `osu file format v14
 

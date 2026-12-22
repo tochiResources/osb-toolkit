@@ -36,11 +36,13 @@ import {
   OsbOrigin,
   TextDirection,
   TextUnit,
-  client,
+  createClient,
   createStoryboard,
 } from '@tochii/osb-sdk-js';
 
 import { createTempRoot } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const root = await createTempRoot('libraries-text');
@@ -161,11 +163,13 @@ import {
   OsbOrigin,
   TextDirection,
   TextUnit,
-  client,
+  createClient,
   createStoryboard,
 } from '@tochii/osb-sdk-js';
 
 import { createTempRoot } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const root = await createTempRoot('libraries-text');

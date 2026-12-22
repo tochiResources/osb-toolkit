@@ -17,8 +17,9 @@ file. Shared fixtures and host helpers live in
 Every example file carries `//go:build ignore` so it can be run individually
 with `go run`, while the `shared` package stays importable. Always run commands
 from `examples/go` (the module root with the `../../packages/go` replace).
-Build the native library first (`cargo build -p osb-native --release` or
-`yarn test`), or point `OSBTK_NATIVE_LIB` at an existing shared library.
+Build the native library first (`cargo build -p osb-native` builds debug by
+default; add `--release` only for release builds, or run `yarn test`), or point
+`OSBTK_NATIVE_LIB` at an existing shared library.
 
 ## Storyboard
 

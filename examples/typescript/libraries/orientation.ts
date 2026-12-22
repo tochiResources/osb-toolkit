@@ -3,9 +3,11 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/orientation.ts
 
-import { client } from '@tochii/osb-sdk-js';
+import { createClient } from '@tochii/osb-sdk-js';
 
 import { cameraContext } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const orientation = await client.orientation.resolve({

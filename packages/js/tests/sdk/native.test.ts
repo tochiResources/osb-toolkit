@@ -6,8 +6,8 @@ import { describe, expect, it } from 'vitest';
 
 import { BrowserIO } from '@tochii/osb-sdk-wasm/browser';
 
+import { resolveFilesystem, resolveIO } from '../../src/generated/bridge';
 import {
-  client,
   createClient,
   createStoryboard,
   Engine,
@@ -15,7 +15,6 @@ import {
   IO,
   OsbOrigin,
 } from '../../src/native/index';
-import { resolveFilesystem, resolveIO } from '../../src/generated/bridge';
 
 describe('@tochii/osb-sdk-js/native', () => {
   it('uses the native FFI bridge with the native filesystem by default', async () => {
@@ -53,6 +52,7 @@ describe('@tochii/osb-sdk-js/native', () => {
   it('can switch from the native context to the browser/memory context and back', async () => {
     const root = mkdtempSync(join(tmpdir(), 'osbtk-native-switch-'));
     const diskFile = join(root, 'disk.txt').replaceAll('\\', '/');
+    const client = createClient();
     try {
       expect(await IO.environment()).toBe('native');
 

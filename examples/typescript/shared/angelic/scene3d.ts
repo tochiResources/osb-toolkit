@@ -5,7 +5,7 @@ import {
   type Generator,
   OsbLayer,
   OsbOrigin,
-  client,
+  createClient,
   type Storyboard,
   type StoryboardLayer,
 } from '@tochii/osb-sdk-js';
@@ -34,6 +34,8 @@ import {
   vector2Keys,
   type Channel3,
 } from './core';
+
+const client = createClient();
 
 export function combineStoryboards(parts: Storyboard[]): Storyboard {
   const order: StoryboardLayer['osbLayer'][] = [

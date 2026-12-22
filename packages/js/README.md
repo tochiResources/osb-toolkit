@@ -8,19 +8,24 @@ github: [tochiResources/osb-toolkit](https://github.com/tochiResources/osb-toolk
 Every entry point exports the same SDK. They differ in the bridge and the IO
 contexts they install:
 
-| Import                             | Bridge / IO contexts                                                   |
-| ---------------------------------- | ---------------------------------------------------------------------- |
-| `@tochii/osb-sdk-js`               | WASM bridge, Node and browser                                          |
-| `@tochii/osb-sdk-js/async`         | WASM bridge, Node and browser, with an async WASM initializer         |
-| `@tochii/osb-sdk-js/async/node`    | WASM bridge, Node plus memory, with an async WASM initializer          |
-| `@tochii/osb-sdk-js/async/browser` | WASM bridge, browser (in-memory), with an async WASM initializer       |
-| `@tochii/osb-sdk-js/node`          | WASM bridge, Node plus the in-memory host (`filesystem: 'memory'`)     |
+| Import                             | Bridge / IO contexts                                                                       |
+| ---------------------------------- | ------------------------------------------------------------------------------------------ |
+| `@tochii/osb-sdk-js`               | WASM bridge, Node and browser                                                              |
+| `@tochii/osb-sdk-js/async`         | WASM bridge, Node and browser, with an async WASM initializer                              |
+| `@tochii/osb-sdk-js/async/node`    | WASM bridge, Node plus memory, with an async WASM initializer                              |
+| `@tochii/osb-sdk-js/async/browser` | WASM bridge, browser (in-memory), with an async WASM initializer                           |
+| `@tochii/osb-sdk-js/node`          | WASM bridge, Node plus the in-memory host (`filesystem: 'memory'`)                         |
 | `@tochii/osb-sdk-js/native`        | native `osb-native-js` FFI bridge, native context by default; can switch to browser/memory |
-| `@tochii/osb-sdk-js/browser`       | WASM bridge, browser (in-memory) only                                  |
-| `@tochii/osb-sdk-js/core`          | WASM bridge, Node and browser (the non-runtime stateless API)          |
+| `@tochii/osb-sdk-js/browser`       | WASM bridge, browser (in-memory) only                                                      |
+| `@tochii/osb-sdk-js/core`          | WASM bridge, Node and browser (the non-runtime stateless API)                              |
 
 The main entry point imports neither `/node`, `/native` nor `/browser`, so a
 bundle ships only the hosts of the entry point it imports.
+
+No default client singleton is created on import. Call `createClient()` from a
+synchronous entry point (or `await createClient()` from an `/async` entry point)
+to create a client instance explicitly; the generated stateless classes can also
+be used directly without creating a client.
 
 ### Native FFI entry
 
@@ -48,10 +53,10 @@ const client = await createClient();
 console.log(client.version());
 ```
 
-`initialize()` / `init()` await the WASM runtime before an existing client or
-the main `client` singleton is created. The async entries do not eagerly create
-the default client; `createClient` (alias `createClientAsync`) resolves to the
-same client shape as the matching synchronous entry point.
+`initialize()` / `init()` await the WASM runtime before creating a client. The
+async entries never eagerly create a client; `createClient` (alias
+`createClientAsync`) resolves to the same client shape as the matching
+synchronous entry point.
 
 ## Module formats
 
@@ -78,8 +83,12 @@ non-trapping float-to-int; Node 17+) can be built locally from a checkout of the
 repository into `@tochii/osb-sdk-wasm`, which this package then runs on:
 
 ```sh
-yarn workspace @tochii/osb-sdk-wasm build:wasm --full
+yarn workspace @tochii/osb-sdk-wasm build:wasm --full --release
 ```
+
+WASM builds default to the debug profile; add `--release` (or run
+`yarn workspace @tochii/osb-sdk-wasm build:wasm:release`) only when you need a
+release/optimized build.
 
 See the [`@tochii/osb-sdk-wasm` README](../wasm/README.md#wasm-build) for details.
 

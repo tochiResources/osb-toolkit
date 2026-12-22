@@ -5,9 +5,15 @@
 
 import { join } from 'node:path';
 
-import { ControlPoint as ControlPointClient, createStoryboard, client } from '@tochii/osb-sdk-js';
+import {
+  ControlPoint as ControlPointClient,
+  createStoryboard,
+  createClient,
+} from '@tochii/osb-sdk-js';
 
 import { OSU, attempt, createTempRoot } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const root = await createTempRoot('runtime-beatmaps');

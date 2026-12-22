@@ -22,9 +22,11 @@ yarn tsx examples/typescript/libraries/io.ts
 ```ts
 import { join } from 'node:path';
 
-import { client } from '@tochii/osb-sdk-js';
+import { createClient } from '@tochii/osb-sdk-js';
 
 import { createTempRoot } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const root = await createTempRoot('libraries-io');

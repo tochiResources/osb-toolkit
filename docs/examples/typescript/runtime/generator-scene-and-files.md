@@ -22,9 +22,11 @@ yarn tsx examples/typescript/runtime/generator-scene-and-files.ts
 ```ts
 import { join } from 'node:path';
 
-import { OsbLayer, createStoryboard, client } from '@tochii/osb-sdk-js';
+import { OsbLayer, createStoryboard, createClient } from '@tochii/osb-sdk-js';
 
 import { OSU, attempt, createTempRoot } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const root = await createTempRoot('runtime-generator');

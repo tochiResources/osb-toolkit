@@ -19,11 +19,13 @@ import {
   Generator,
   Layer as OsbClientLayer,
   OsbOrigin,
-  client,
+  createClient,
   ResponseError,
   Sprite as OsbClientSprite,
   type StoryboardCommand,
 } from '../../src/index';
+const client = createClient();
+
 describe('@tochii/osb-sdk-js (runtime)', () => {
   it('edits sprite commands, stats, bounds and initial state', async () => {
     const sb = new Generator();

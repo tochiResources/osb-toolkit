@@ -9,10 +9,12 @@
 
 import { join } from 'node:path';
 
-import { Parsing, client } from '@tochii/osb-sdk-js';
+import { Parsing, createClient } from '@tochii/osb-sdk-js';
 
 import { buildAngelicLayer } from '../shared/angelic-layer';
 import { createTempRoot } from '../shared/helpers';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const storyboard = await buildAngelicLayer();

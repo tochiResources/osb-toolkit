@@ -34,8 +34,10 @@ import {
   OsbEasing,
   OsbOrigin,
   Vector2,
-  client,
+  createClient,
 } from '@tochii/osb-sdk-js';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const version = client.version();
@@ -86,8 +88,10 @@ import {
   OsbEasing,
   OsbOrigin,
   Vector2,
-  client,
+  createClient,
 } from '@tochii/osb-sdk-js';
+
+const client = createClient();
 
 async function main(): Promise<void> {
   const version = client.version();

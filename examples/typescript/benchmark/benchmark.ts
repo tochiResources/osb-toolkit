@@ -22,9 +22,11 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { performance } from 'node:perf_hooks';
 
-import { client, type OptimizeOptions } from '@tochii/osb-sdk-js';
+import { createClient, type OptimizeOptions } from '@tochii/osb-sdk-js';
 
 import { buildAngelicLayer } from '../shared/angelic-layer';
+
+const client = createClient();
 
 function setting(name: string, fallback: number): number {
   const value = Number.parseInt(process.env[name] ?? '', 10);
