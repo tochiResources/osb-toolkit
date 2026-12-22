@@ -44,7 +44,7 @@ class ProjectFolderRequest(BaseModel):
 
     def __init__(
         self,
-        root: StrictStr = _MODEL_FIELD_UNSET,
+        root: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -105,4 +105,6 @@ class ProjectFolderRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ProjectFolderRequest.model_rebuild(raise_errors=False)
 

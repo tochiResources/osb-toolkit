@@ -64,7 +64,6 @@ public class TimelineStaggerRequest {
 
   public TimelineStaggerRequest() {
   }
-
   /**
    * Creates a new {@code TimelineStaggerRequest} with its required fields populated.
    *

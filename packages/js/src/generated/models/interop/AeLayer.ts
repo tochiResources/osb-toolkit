@@ -13,27 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { AeLayerType } from './AeLayerType';
-import {
-    AeLayerTypeFromJSON,
-    AeLayerTypeFromJSONTyped,
-    AeLayerTypeToJSON,
-    AeLayerTypeToJSONTyped,
-} from './AeLayerType';
-import type { AeLayerStyle } from './AeLayerStyle';
-import {
-    AeLayerStyleFromJSON,
-    AeLayerStyleFromJSONTyped,
-    AeLayerStyleToJSON,
-    AeLayerStyleToJSONTyped,
-} from './AeLayerStyle';
-import type { AeChannel } from './AeChannel';
-import {
-    AeChannelFromJSON,
-    AeChannelFromJSONTyped,
-    AeChannelToJSON,
-    AeChannelToJSONTyped,
-} from './AeChannel';
 import type { AeCamera } from './AeCamera';
 import {
     AeCameraFromJSON,
@@ -41,76 +20,13 @@ import {
     AeCameraToJSON,
     AeCameraToJSONTyped,
 } from './AeCamera';
-import type { OsbOrigin } from '../core/OsbOrigin';
+import type { AeChannel } from './AeChannel';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
-} from '../core/OsbOrigin';
-import type { AePrimitive3d } from './AePrimitive3d';
-import {
-    AePrimitive3dFromJSON,
-    AePrimitive3dFromJSONTyped,
-    AePrimitive3dToJSON,
-    AePrimitive3dToJSONTyped,
-} from './AePrimitive3d';
-import type { AeMarker } from './AeMarker';
-import {
-    AeMarkerFromJSON,
-    AeMarkerFromJSONTyped,
-    AeMarkerToJSON,
-    AeMarkerToJSONTyped,
-} from './AeMarker';
-import type { AeShape } from './AeShape';
-import {
-    AeShapeFromJSON,
-    AeShapeFromJSONTyped,
-    AeShapeToJSON,
-    AeShapeToJSONTyped,
-} from './AeShape';
-import type { AeMask } from './AeMask';
-import {
-    AeMaskFromJSON,
-    AeMaskFromJSONTyped,
-    AeMaskToJSON,
-    AeMaskToJSONTyped,
-} from './AeMask';
-import type { AeTrackMatte } from './AeTrackMatte';
-import {
-    AeTrackMatteFromJSON,
-    AeTrackMatteFromJSONTyped,
-    AeTrackMatteToJSON,
-    AeTrackMatteToJSONTyped,
-} from './AeTrackMatte';
-import type { AeText } from './AeText';
-import {
-    AeTextFromJSON,
-    AeTextFromJSONTyped,
-    AeTextToJSON,
-    AeTextToJSONTyped,
-} from './AeText';
-import type { AePuppet } from './AePuppet';
-import {
-    AePuppetFromJSON,
-    AePuppetFromJSONTyped,
-    AePuppetToJSON,
-    AePuppetToJSONTyped,
-} from './AePuppet';
-import type { OsbLayer } from '../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
-import type { AeSolid } from './AeSolid';
-import {
-    AeSolidFromJSON,
-    AeSolidFromJSONTyped,
-    AeSolidToJSON,
-    AeSolidToJSONTyped,
-} from './AeSolid';
+    AeChannelFromJSON,
+    AeChannelFromJSONTyped,
+    AeChannelToJSON,
+    AeChannelToJSONTyped,
+} from './AeChannel';
 import type { AeEffect } from './AeEffect';
 import {
     AeEffectFromJSON,
@@ -118,13 +34,6 @@ import {
     AeEffectToJSON,
     AeEffectToJSONTyped,
 } from './AeEffect';
-import type { AeLight } from './AeLight';
-import {
-    AeLightFromJSON,
-    AeLightFromJSONTyped,
-    AeLightToJSON,
-    AeLightToJSONTyped,
-} from './AeLight';
 import type { AeExpression } from './AeExpression';
 import {
     AeExpressionFromJSON,
@@ -132,6 +41,97 @@ import {
     AeExpressionToJSON,
     AeExpressionToJSONTyped,
 } from './AeExpression';
+import type { AeLayerStyle } from './AeLayerStyle';
+import {
+    AeLayerStyleFromJSON,
+    AeLayerStyleFromJSONTyped,
+    AeLayerStyleToJSON,
+    AeLayerStyleToJSONTyped,
+} from './AeLayerStyle';
+import type { AeLayerType } from './AeLayerType';
+import {
+    AeLayerTypeFromJSON,
+    AeLayerTypeFromJSONTyped,
+    AeLayerTypeToJSON,
+    AeLayerTypeToJSONTyped,
+} from './AeLayerType';
+import type { AeLight } from './AeLight';
+import {
+    AeLightFromJSON,
+    AeLightFromJSONTyped,
+    AeLightToJSON,
+    AeLightToJSONTyped,
+} from './AeLight';
+import type { AeMarker } from './AeMarker';
+import {
+    AeMarkerFromJSON,
+    AeMarkerFromJSONTyped,
+    AeMarkerToJSON,
+    AeMarkerToJSONTyped,
+} from './AeMarker';
+import type { AeMask } from './AeMask';
+import {
+    AeMaskFromJSON,
+    AeMaskFromJSONTyped,
+    AeMaskToJSON,
+    AeMaskToJSONTyped,
+} from './AeMask';
+import type { AePrimitive3d } from './AePrimitive3d';
+import {
+    AePrimitive3dFromJSON,
+    AePrimitive3dFromJSONTyped,
+    AePrimitive3dToJSON,
+    AePrimitive3dToJSONTyped,
+} from './AePrimitive3d';
+import type { AePuppet } from './AePuppet';
+import {
+    AePuppetFromJSON,
+    AePuppetFromJSONTyped,
+    AePuppetToJSON,
+    AePuppetToJSONTyped,
+} from './AePuppet';
+import type { AeShape } from './AeShape';
+import {
+    AeShapeFromJSON,
+    AeShapeFromJSONTyped,
+    AeShapeToJSON,
+    AeShapeToJSONTyped,
+} from './AeShape';
+import type { AeSolid } from './AeSolid';
+import {
+    AeSolidFromJSON,
+    AeSolidFromJSONTyped,
+    AeSolidToJSON,
+    AeSolidToJSONTyped,
+} from './AeSolid';
+import type { AeText } from './AeText';
+import {
+    AeTextFromJSON,
+    AeTextFromJSONTyped,
+    AeTextToJSON,
+    AeTextToJSONTyped,
+} from './AeText';
+import type { AeTrackMatte } from './AeTrackMatte';
+import {
+    AeTrackMatteFromJSON,
+    AeTrackMatteFromJSONTyped,
+    AeTrackMatteToJSON,
+    AeTrackMatteToJSONTyped,
+} from './AeTrackMatte';
+import type { OsbLayer } from '../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
+import type { OsbOrigin } from '../core/OsbOrigin';
+import {
+    OsbOriginFromJSON,
+    OsbOriginFromJSONTyped,
+    OsbOriginToJSON,
+    OsbOriginToJSONTyped,
+} from '../core/OsbOrigin';
 
 /**
  * A composition layer.

@@ -60,7 +60,6 @@ public class ProjectBytesRequest {
 
   public ProjectBytesRequest() {
   }
-
   /**
    * Creates a new {@code ProjectBytesRequest} with its required fields populated.
    *

@@ -17,6 +17,10 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
+from osbtk.models.procedural.auto_flip_settings import AutoFlipSettings
+from osbtk.models.orientation.axis_anchor import AxisAnchor
+from osbtk.models.orientation.billboard_kind import BillboardKind
+from osbtk.models.orientation.legacy_axis import LegacyAxis
 from osbtk.models.orientation.sprite_orientation_auto_flip import SpriteOrientationAutoFlip
 from osbtk.models.orientation.sprite_orientation_billboard import SpriteOrientationBillboard
 from osbtk.models.orientation.sprite_orientation_free import SpriteOrientationFree

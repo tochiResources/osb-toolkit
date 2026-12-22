@@ -13,27 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { Keyframe4 } from '../keyframe/Keyframe4';
-import {
-    Keyframe4FromJSON,
-    Keyframe4FromJSONTyped,
-    Keyframe4ToJSON,
-    Keyframe4ToJSONTyped,
-} from '../keyframe/Keyframe4';
-import type { TimelineContext } from '../timeline/TimelineContext';
-import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
-} from '../timeline/TimelineContext';
-import type { Keyframe3 } from '../keyframe/Keyframe3';
-import {
-    Keyframe3FromJSON,
-    Keyframe3FromJSONTyped,
-    Keyframe3ToJSON,
-    Keyframe3ToJSONTyped,
-} from '../keyframe/Keyframe3';
 import type { Keyframe1 } from '../keyframe/Keyframe1';
 import {
     Keyframe1FromJSON,
@@ -41,13 +20,20 @@ import {
     Keyframe1ToJSON,
     Keyframe1ToJSONTyped,
 } from '../keyframe/Keyframe1';
-import type { TransformTimeline3d } from '../storyboard/TransformTimeline3d';
+import type { Keyframe3 } from '../keyframe/Keyframe3';
 import {
-    TransformTimeline3dFromJSON,
-    TransformTimeline3dFromJSONTyped,
-    TransformTimeline3dToJSON,
-    TransformTimeline3dToJSONTyped,
-} from '../storyboard/TransformTimeline3d';
+    Keyframe3FromJSON,
+    Keyframe3FromJSONTyped,
+    Keyframe3ToJSON,
+    Keyframe3ToJSONTyped,
+} from '../keyframe/Keyframe3';
+import type { Keyframe4 } from '../keyframe/Keyframe4';
+import {
+    Keyframe4FromJSON,
+    Keyframe4FromJSONTyped,
+    Keyframe4ToJSON,
+    Keyframe4ToJSONTyped,
+} from '../keyframe/Keyframe4';
 import type { Node3d } from '../storyboard/Node3d';
 import {
     Node3dFromJSON,
@@ -55,20 +41,6 @@ import {
     Node3dToJSON,
     Node3dToJSONTyped,
 } from '../storyboard/Node3d';
-import type { SceneCameraValue } from './SceneCameraValue';
-import {
-    SceneCameraValueFromJSON,
-    SceneCameraValueFromJSONTyped,
-    SceneCameraValueToJSON,
-    SceneCameraValueToJSONTyped,
-} from './SceneCameraValue';
-import type { WorldSpace } from './WorldSpace';
-import {
-    WorldSpaceFromJSON,
-    WorldSpaceFromJSONTyped,
-    WorldSpaceToJSON,
-    WorldSpaceToJSONTyped,
-} from './WorldSpace';
 import type { Scene } from './Scene';
 import {
     SceneFromJSON,
@@ -76,6 +48,34 @@ import {
     SceneToJSON,
     SceneToJSONTyped,
 } from './Scene';
+import type { SceneCameraValue } from './SceneCameraValue';
+import {
+    SceneCameraValueFromJSON,
+    SceneCameraValueFromJSONTyped,
+    SceneCameraValueToJSON,
+    SceneCameraValueToJSONTyped,
+} from './SceneCameraValue';
+import type { TimelineContext } from '../timeline/TimelineContext';
+import {
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from '../timeline/TimelineContext';
+import type { TransformTimeline3d } from '../storyboard/TransformTimeline3d';
+import {
+    TransformTimeline3dFromJSON,
+    TransformTimeline3dFromJSONTyped,
+    TransformTimeline3dToJSON,
+    TransformTimeline3dToJSONTyped,
+} from '../storyboard/TransformTimeline3d';
+import type { WorldSpace } from './WorldSpace';
+import {
+    WorldSpaceFromJSON,
+    WorldSpaceFromJSONTyped,
+    WorldSpaceToJSON,
+    WorldSpaceToJSONTyped,
+} from './WorldSpace';
 
 /**
  * A world container: the single root space hosting scenes, cameras and

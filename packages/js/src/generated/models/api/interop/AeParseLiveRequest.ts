@@ -20,13 +20,6 @@ import {
     AeLiveEnrichmentToJSON,
     AeLiveEnrichmentToJSONTyped,
 } from '../../interop/AeLiveEnrichment';
-import type { AeParseOptions } from '../../interop/AeParseOptions';
-import {
-    AeParseOptionsFromJSON,
-    AeParseOptionsFromJSONTyped,
-    AeParseOptionsToJSON,
-    AeParseOptionsToJSONTyped,
-} from '../../interop/AeParseOptions';
 import type { AeLiveSnapshot } from '../../interop/AeLiveSnapshot';
 import {
     AeLiveSnapshotFromJSON,
@@ -34,6 +27,13 @@ import {
     AeLiveSnapshotToJSON,
     AeLiveSnapshotToJSONTyped,
 } from '../../interop/AeLiveSnapshot';
+import type { AeParseOptions } from '../../interop/AeParseOptions';
+import {
+    AeParseOptionsFromJSON,
+    AeParseOptionsFromJSONTyped,
+    AeParseOptionsToJSON,
+    AeParseOptionsToJSONTyped,
+} from '../../interop/AeParseOptions';
 
 /**
  * `AfterEffects.parseLive`: the live-extraction rows of a project database.

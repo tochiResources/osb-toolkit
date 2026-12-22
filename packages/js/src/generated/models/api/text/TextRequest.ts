@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * A request carrying a block of text (an effect script, `.osu` or `.osb`).
  * @export

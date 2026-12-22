@@ -80,7 +80,6 @@ public class GroupClearCommandsRequest {
 
   public GroupClearCommandsRequest() {
   }
-
   /**
    * Creates a new {@code GroupClearCommandsRequest} with its required fields populated.
    *

@@ -84,7 +84,6 @@ public class EasingAmplifyBezierRequest {
 
   public EasingAmplifyBezierRequest() {
   }
-
   /**
    * Creates a new {@code EasingAmplifyBezierRequest} with its required fields populated.
    *

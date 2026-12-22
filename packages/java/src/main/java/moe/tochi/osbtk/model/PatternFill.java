@@ -75,7 +75,6 @@ public class PatternFill {
 
   public PatternFill() {
   }
-
   /**
    * Creates a new {@code PatternFill} with its required fields populated.
    *

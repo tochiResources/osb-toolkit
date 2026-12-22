@@ -80,7 +80,6 @@ public class CommandScalarCreateRequest {
 
   public CommandScalarCreateRequest() {
   }
-
   /**
    * Creates a new {@code CommandScalarCreateRequest} with its required fields populated.
    *

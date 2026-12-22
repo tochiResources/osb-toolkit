@@ -15,19 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.beatmap.beatmap import Beatmap
-from osbtk.models.api.beatmap.beatmap_configure_request import BeatmapConfigureRequest
-from osbtk.models.api.beatmap.beatmap_time_request import BeatmapTimeRequest
-from osbtk.models.api.beatmap.beatmap_value_request import BeatmapValueRequest
-from osbtk.models.beatmap.control_point import ControlPoint
-from osbtk.models.api.beatmap.control_points_result import ControlPointsResult
-from osbtk.models.api.beatmap.difficulty_range_request import DifficultyRangeRequest
-from osbtk.models.api.beatmap.hit_objects_result import HitObjectsResult
-from osbtk.models.api.beatmap.optional_control_point_result import OptionalControlPointResult
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.beatmap.timing_points_result import TimingPointsResult
-from osbtk.models.api.beatmap.timing_tick_request import TimingTickRequest
-from osbtk.models.api.beatmap.timing_ticks_result import TimingTicksResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

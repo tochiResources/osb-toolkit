@@ -58,7 +58,6 @@ public class MathLog2Request {
 
   public MathLog2Request() {
   }
-
   /**
    * Creates a new {@code MathLog2Request} with its required fields populated.
    *

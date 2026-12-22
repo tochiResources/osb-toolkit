@@ -68,7 +68,6 @@ public class SpriteExcludeRequest {
 
   public SpriteExcludeRequest() {
   }
-
   /**
    * Creates a new {@code SpriteExcludeRequest} with its required fields populated.
    *

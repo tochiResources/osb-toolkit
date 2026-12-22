@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { SampleSet } from './SampleSet';
-import {
-    SampleSetFromJSON,
-    SampleSetFromJSONTyped,
-    SampleSetToJSON,
-    SampleSetToJSONTyped,
-} from './SampleSet';
 import type { Color4 } from '../color/Color4';
 import {
     Color4FromJSON,
@@ -27,6 +20,20 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../color/Color4';
+import type { HitObjectKind } from './HitObjectKind';
+import {
+    HitObjectKindFromJSON,
+    HitObjectKindFromJSONTyped,
+    HitObjectKindToJSON,
+    HitObjectKindToJSONTyped,
+} from './HitObjectKind';
+import type { SampleSet } from './SampleSet';
+import {
+    SampleSetFromJSON,
+    SampleSetFromJSONTyped,
+    SampleSetToJSON,
+    SampleSetToJSONTyped,
+} from './SampleSet';
 import type { SliderData } from './SliderData';
 import {
     SliderDataFromJSON,
@@ -41,13 +48,6 @@ import {
     Vector2ToJSON,
     Vector2ToJSONTyped,
 } from '../core/Vector2';
-import type { HitObjectKind } from './HitObjectKind';
-import {
-    HitObjectKindFromJSON,
-    HitObjectKindFromJSONTyped,
-    HitObjectKindToJSON,
-    HitObjectKindToJSONTyped,
-} from './HitObjectKind';
 
 /**
  * A single beatmap hit object.

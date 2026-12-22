@@ -102,4 +102,6 @@ class Vector4NormalizeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector4NormalizeRequest.model_rebuild(raise_errors=False)
 

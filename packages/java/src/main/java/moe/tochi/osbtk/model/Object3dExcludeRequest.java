@@ -64,6 +64,16 @@ public class Object3dExcludeRequest {
 
   public Object3dExcludeRequest() {
   }
+  /**
+   * Creates a new {@code Object3dExcludeRequest} with its required fields populated.
+   *
+   * @param exclude the exclude value
+   * @param _object the _object value
+   */
+  public Object3dExcludeRequest(Boolean exclude, Object3d _object) {
+    this.exclude = java.util.Objects.requireNonNull(exclude, "exclude");
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+  }
 
   public Object3dExcludeRequest exclude(@javax.annotation.Nonnull Boolean exclude) {
     this.exclude = exclude;

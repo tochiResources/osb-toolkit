@@ -93,4 +93,6 @@ class AeMeshVertex(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeMeshVertex.model_rebuild(raise_errors=False)
 

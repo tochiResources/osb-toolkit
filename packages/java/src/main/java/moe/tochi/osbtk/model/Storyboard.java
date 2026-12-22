@@ -61,7 +61,6 @@ public class Storyboard {
 
   public Storyboard() {
   }
-
   /**
    * Creates a new {@code Storyboard} with its required fields populated.
    *

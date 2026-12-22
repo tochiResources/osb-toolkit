@@ -59,14 +59,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Node3dInfo extends Object3dInfo {
-
-
-
-
-
-
-
-
   public static final String SERIALIZED_NAME_DIMENSIONS = "dimensions";
   @SerializedName(SERIALIZED_NAME_DIMENSIONS)
   @javax.annotation.Nullable
@@ -164,37 +156,6 @@ public class Node3dInfo extends Object3dInfo {
 
   public Node3dInfo() {
   }
-
-  public Node3dInfo(
-     Integer index
-  ) {
-    this();
-    super.setIndex(index);
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

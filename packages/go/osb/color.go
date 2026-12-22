@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// ColorService ColorAPI service
+// ColorService Color service
 type ColorService service
 
 type ColorAPIAdjustHueRequest struct {

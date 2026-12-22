@@ -83,7 +83,6 @@ public class StartTriggerGroupRequest {
 
   public StartTriggerGroupRequest() {
   }
-
   /**
    * Creates a new {@code StartTriggerGroupRequest} with its required fields populated.
    *

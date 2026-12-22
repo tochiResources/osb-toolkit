@@ -48,10 +48,10 @@ class TextImage(BaseModel):
 
     def __init__(
         self,
-        height: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        height: int = _MODEL_FIELD_UNSET,
         metrics: TextMetrics = _MODEL_FIELD_UNSET,
-        path: StrictStr = _MODEL_FIELD_UNSET,
-        width: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        path: str = _MODEL_FIELD_UNSET,
+        width: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -118,4 +118,6 @@ class TextImage(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TextImage.model_rebuild(raise_errors=False)
 

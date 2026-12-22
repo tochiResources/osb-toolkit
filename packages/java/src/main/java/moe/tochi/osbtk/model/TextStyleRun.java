@@ -96,7 +96,6 @@ public class TextStyleRun {
 
   public TextStyleRun() {
   }
-
   /**
    * Creates a new {@code TextStyleRun} with its required fields populated.
    *

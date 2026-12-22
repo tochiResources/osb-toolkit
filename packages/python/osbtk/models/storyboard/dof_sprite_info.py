@@ -90,4 +90,6 @@ class DOFSpriteInfo(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+DOFSpriteInfo.model_rebuild(raise_errors=False)
 

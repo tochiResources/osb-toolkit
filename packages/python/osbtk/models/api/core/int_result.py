@@ -43,7 +43,7 @@ class IntResult(BaseModel):
 
     def __init__(
         self,
-        value: StrictInt = _MODEL_FIELD_UNSET,
+        value: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class IntResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+IntResult.model_rebuild(raise_errors=False)
 

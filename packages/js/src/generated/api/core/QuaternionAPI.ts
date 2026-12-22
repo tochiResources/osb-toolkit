@@ -17,72 +17,72 @@ import {
     type Matrix4Result,
     Matrix4ResultFromJSON,
     Matrix4ResultToJSON,
-} from '../../models/api/core/Matrix4Result';
+} from '../../models/index';
 import {
     type QuaternionConjugateRequest,
     QuaternionConjugateRequestFromJSON,
     QuaternionConjugateRequestToJSON,
-} from '../../models/api/core/QuaternionConjugateRequest';
+} from '../../models/index';
 import {
     type QuaternionDotRequest,
     QuaternionDotRequestFromJSON,
     QuaternionDotRequestToJSON,
-} from '../../models/api/core/QuaternionDotRequest';
+} from '../../models/index';
 import {
     type QuaternionFromAxisAngleRequest,
     QuaternionFromAxisAngleRequestFromJSON,
     QuaternionFromAxisAngleRequestToJSON,
-} from '../../models/api/core/QuaternionFromAxisAngleRequest';
+} from '../../models/index';
 import {
     type QuaternionFromEulerRequest,
     QuaternionFromEulerRequestFromJSON,
     QuaternionFromEulerRequestToJSON,
-} from '../../models/api/core/QuaternionFromEulerRequest';
+} from '../../models/index';
 import {
     type QuaternionLengthRequest,
     QuaternionLengthRequestFromJSON,
     QuaternionLengthRequestToJSON,
-} from '../../models/api/core/QuaternionLengthRequest';
+} from '../../models/index';
 import {
     type QuaternionMultiplyRequest,
     QuaternionMultiplyRequestFromJSON,
     QuaternionMultiplyRequestToJSON,
-} from '../../models/api/core/QuaternionMultiplyRequest';
+} from '../../models/index';
 import {
     type QuaternionNormalizeRequest,
     QuaternionNormalizeRequestFromJSON,
     QuaternionNormalizeRequestToJSON,
-} from '../../models/api/core/QuaternionNormalizeRequest';
+} from '../../models/index';
 import {
     type QuaternionResult,
     QuaternionResultFromJSON,
     QuaternionResultToJSON,
-} from '../../models/api/core/QuaternionResult';
+} from '../../models/index';
 import {
     type QuaternionRotateVectorRequest,
     QuaternionRotateVectorRequestFromJSON,
     QuaternionRotateVectorRequestToJSON,
-} from '../../models/api/core/QuaternionRotateVectorRequest';
+} from '../../models/index';
 import {
     type QuaternionSlerpRequest,
     QuaternionSlerpRequestFromJSON,
     QuaternionSlerpRequestToJSON,
-} from '../../models/api/core/QuaternionSlerpRequest';
+} from '../../models/index';
 import {
     type QuaternionToMatrixRequest,
     QuaternionToMatrixRequestFromJSON,
     QuaternionToMatrixRequestToJSON,
-} from '../../models/api/core/QuaternionToMatrixRequest';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type Vector3Result,
     Vector3ResultFromJSON,
     Vector3ResultToJSON,
-} from '../../models/api/core/Vector3Result';
+} from '../../models/index';
 
 /**
  * 

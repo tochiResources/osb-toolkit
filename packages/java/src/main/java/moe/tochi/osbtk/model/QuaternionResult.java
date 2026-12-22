@@ -59,7 +59,6 @@ public class QuaternionResult {
 
   public QuaternionResult() {
   }
-
   /**
    * Creates a new {@code QuaternionResult} with its required fields populated.
    *

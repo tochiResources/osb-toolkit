@@ -45,7 +45,7 @@ class ExportOsbRequest(BaseModel):
 
     def __init__(
         self,
-        text: StrictStr = _MODEL_FIELD_UNSET,
+        text: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -109,4 +109,6 @@ class ExportOsbRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ExportOsbRequest.model_rebuild(raise_errors=False)
 

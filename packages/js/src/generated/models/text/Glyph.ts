@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * One glyph in a bitmap atlas.
  * @export

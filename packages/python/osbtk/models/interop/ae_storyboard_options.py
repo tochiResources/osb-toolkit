@@ -271,4 +271,6 @@ class AeStoryboardOptions(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeStoryboardOptions.model_rebuild(raise_errors=False)
 

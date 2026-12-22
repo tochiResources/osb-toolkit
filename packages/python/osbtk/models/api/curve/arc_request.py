@@ -50,9 +50,9 @@ class ArcRequest(BaseModel):
     def __init__(
         self,
         center: Vector2 = _MODEL_FIELD_UNSET,
-        radius: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        start_angle: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        sweep_angle: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        radius: float = _MODEL_FIELD_UNSET,
+        start_angle: float = _MODEL_FIELD_UNSET,
+        sweep_angle: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -125,4 +125,6 @@ class ArcRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ArcRequest.model_rebuild(raise_errors=False)
 

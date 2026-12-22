@@ -48,7 +48,7 @@ class Vector2LerpRequest(BaseModel):
         self,
         a: Vector2 = _MODEL_FIELD_UNSET,
         b: Vector2 = _MODEL_FIELD_UNSET,
-        t: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        t: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -115,4 +115,6 @@ class Vector2LerpRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector2LerpRequest.model_rebuild(raise_errors=False)
 

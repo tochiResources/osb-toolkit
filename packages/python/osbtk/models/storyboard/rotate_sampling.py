@@ -156,4 +156,6 @@ class RotateSampling(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+RotateSampling.model_rebuild(raise_errors=False)
 

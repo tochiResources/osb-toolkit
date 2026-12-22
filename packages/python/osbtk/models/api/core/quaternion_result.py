@@ -102,4 +102,6 @@ class QuaternionResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+QuaternionResult.model_rebuild(raise_errors=False)
 

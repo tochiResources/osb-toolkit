@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Shape } from '../../image/Shape';
-import {
-    ShapeFromJSON,
-    ShapeFromJSONTyped,
-    ShapeToJSON,
-    ShapeToJSONTyped,
-} from '../../image/Shape';
 import type { RgbaColor } from '../../color/RgbaColor';
 import {
     RgbaColorFromJSON,
@@ -27,6 +20,13 @@ import {
     RgbaColorToJSON,
     RgbaColorToJSONTyped,
 } from '../../color/RgbaColor';
+import type { Shape } from '../../image/Shape';
+import {
+    ShapeFromJSON,
+    ShapeFromJSONTyped,
+    ShapeToJSON,
+    ShapeToJSONTyped,
+} from '../../image/Shape';
 
 /**
  * A shape-rendering request: a canvas, a background and a shape list.

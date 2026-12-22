@@ -47,7 +47,6 @@ type _Object2dInfo Object2dInfo
 // will change when the set of required properties is changed
 func NewObject2dInfo() *Object2dInfo {
 	this := Object2dInfo{}
-
 	return &this
 }
 

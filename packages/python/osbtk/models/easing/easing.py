@@ -98,4 +98,6 @@ class Easing(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Easing.model_rebuild(raise_errors=False)
 

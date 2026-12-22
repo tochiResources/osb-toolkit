@@ -123,4 +123,6 @@ class Node2dClearRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node2dClearRequest.model_rebuild(raise_errors=False)
 

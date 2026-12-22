@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { ImagePatternKind } from './ImagePatternKind';
-import {
-    ImagePatternKindFromJSON,
-    ImagePatternKindFromJSONTyped,
-    ImagePatternKindToJSON,
-    ImagePatternKindToJSONTyped,
-} from './ImagePatternKind';
 import type { ImageColor } from './ImageColor';
 import {
     ImageColorFromJSON,
@@ -27,6 +20,13 @@ import {
     ImageColorToJSON,
     ImageColorToJSONTyped,
 } from './ImageColor';
+import type { ImagePatternKind } from './ImagePatternKind';
+import {
+    ImagePatternKindFromJSON,
+    ImagePatternKindFromJSONTyped,
+    ImagePatternKindToJSON,
+    ImagePatternKindToJSONTyped,
+} from './ImagePatternKind';
 
 /**
  * A pattern overlaid on the image.

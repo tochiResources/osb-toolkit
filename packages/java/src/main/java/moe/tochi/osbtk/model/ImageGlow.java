@@ -64,7 +64,6 @@ public class ImageGlow {
 
   public ImageGlow() {
   }
-
   /**
    * Creates a new {@code ImageGlow} with its required fields populated.
    *

@@ -76,7 +76,6 @@ public class ColorSetComponentRequest {
 
   public ColorSetComponentRequest() {
   }
-
   /**
    * Creates a new {@code ColorSetComponentRequest} with its required fields populated.
    *

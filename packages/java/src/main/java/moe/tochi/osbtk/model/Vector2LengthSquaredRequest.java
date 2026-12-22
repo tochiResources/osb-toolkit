@@ -59,7 +59,6 @@ public class Vector2LengthSquaredRequest {
 
   public Vector2LengthSquaredRequest() {
   }
-
   /**
    * Creates a new {@code Vector2LengthSquaredRequest} with its required fields populated.
    *

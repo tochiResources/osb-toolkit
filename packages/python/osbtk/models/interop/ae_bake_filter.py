@@ -107,4 +107,6 @@ class AeBakeFilter(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeBakeFilter.model_rebuild(raise_errors=False)
 

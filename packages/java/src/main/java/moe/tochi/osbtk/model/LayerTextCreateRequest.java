@@ -92,7 +92,6 @@ public class LayerTextCreateRequest {
 
   public LayerTextCreateRequest() {
   }
-
   /**
    * Creates a new {@code LayerTextCreateRequest} with its required fields populated.
    *

@@ -79,7 +79,6 @@ public class InjectOsuEventsRequest {
 
   public InjectOsuEventsRequest() {
   }
-
   /**
    * Creates a new {@code InjectOsuEventsRequest} with its required fields populated.
    *

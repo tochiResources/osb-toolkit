@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// SpriteService SpriteAPI service
+// SpriteService Sprite service
 type SpriteService service
 
 type SpriteAPIAdditiveEasingAtRequest struct {

@@ -66,7 +66,6 @@ public class SceneListResult {
 
   public SceneListResult() {
   }
-
   /**
    * Creates a new {@code SceneListResult} with its required fields populated.
    *

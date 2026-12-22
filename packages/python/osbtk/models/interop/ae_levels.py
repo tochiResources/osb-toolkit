@@ -88,4 +88,6 @@ class AeLevels(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeLevels.model_rebuild(raise_errors=False)
 

@@ -14,20 +14,6 @@
 
 import { mapValues } from '../../runtime';
 import type { Sprite3dInfo as ParentModel } from './Sprite3dInfo';
-import type { Color4 } from '../color/Color4';
-import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
-} from '../color/Color4';
-import type { OsbLayer } from '../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
 import type { AnimationMeta } from './AnimationMeta';
 import {
     AnimationMetaFromJSON,
@@ -35,6 +21,20 @@ import {
     AnimationMetaToJSON,
     AnimationMetaToJSONTyped,
 } from './AnimationMeta';
+import type { Color4 } from '../color/Color4';
+import {
+    Color4FromJSON,
+    Color4FromJSONTyped,
+    Color4ToJSON,
+    Color4ToJSONTyped,
+} from '../color/Color4';
+import type { DOFSpriteInfo } from './DOFSpriteInfo';
+import {
+    DOFSpriteInfoFromJSON,
+    DOFSpriteInfoFromJSONTyped,
+    DOFSpriteInfoToJSON,
+    DOFSpriteInfoToJSONTyped,
+} from './DOFSpriteInfo';
 import type { LODSpriteInfo } from './LODSpriteInfo';
 import {
     LODSpriteInfoFromJSON,
@@ -49,6 +49,13 @@ import {
     Object3dInfoToJSON,
     Object3dInfoToJSONTyped,
 } from './Object3dInfo';
+import type { OsbLayer } from '../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
 import type { SorterType } from './SorterType';
 import {
     SorterTypeFromJSON,
@@ -56,6 +63,13 @@ import {
     SorterTypeToJSON,
     SorterTypeToJSONTyped,
 } from './SorterType';
+import type { Sprite3dInfo } from './Sprite3dInfo';
+import {
+    Sprite3dInfoFromJSON,
+    Sprite3dInfoFromJSONTyped,
+    Sprite3dInfoToJSON,
+    Sprite3dInfoToJSONTyped,
+} from './Sprite3dInfo';
 import type { Vector3 } from '../core/Vector3';
 import {
     Vector3FromJSON,
@@ -70,13 +84,6 @@ import {
     Vector4ToJSON,
     Vector4ToJSONTyped,
 } from '../core/Vector4';
-import type { DOFSpriteInfo } from './DOFSpriteInfo';
-import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
-} from './DOFSpriteInfo';
 
 /**
  * Identity and animation information for a 3D animation sprite.

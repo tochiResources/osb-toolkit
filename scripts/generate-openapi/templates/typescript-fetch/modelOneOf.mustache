@@ -1,27 +1,16 @@
 {{^isDateLibraryString}}
-import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../runtime{{importFileExtension}}';
+import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '{{vendorExtensions.x-osbtk-ts-runtime}}{{importFileExtension}}';
 {{/isDateLibraryString}}
-{{#hasImports}}
-{{#oneOfArrays}}
-import type { {{{.}}} } from './{{.}}{{importFileExtension}}';
+{{#vendorExtensions.x-osbtk-ts-imports}}
+import type { {{{name}}} } from '{{path}}{{importFileExtension}}';
 import {
-    instanceOf{{{.}}},
-    {{{.}}}FromJSON,
-    {{{.}}}FromJSONTyped,
-    {{{.}}}ToJSON,
-} from './{{.}}{{importFileExtension}}';
-{{/oneOfArrays}}
-{{#oneOfModels}}
-import type { {{{.}}} } from './{{.}}{{importFileExtension}}';
-import {
-    instanceOf{{{.}}},
-    {{{.}}}FromJSON,
-    {{{.}}}FromJSONTyped,
-    {{{.}}}ToJSON,
-} from './{{.}}{{importFileExtension}}';
-{{/oneOfModels}}
+    instanceOf{{{name}}},
+    {{{name}}}FromJSON,
+    {{{name}}}FromJSONTyped,
+    {{{name}}}ToJSON,
+} from '{{path}}{{importFileExtension}}';
+{{/vendorExtensions.x-osbtk-ts-imports}}
 
-{{/hasImports}}
 {{>modelOneOfInterfaces}}
 
 

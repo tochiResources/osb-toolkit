@@ -15,9 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.storyboard.layer2d import Layer2d
-from osbtk.models.storyboard.layer3d import Layer3d
-from osbtk.models.api.storyboard.layer_handle_request import LayerHandleRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

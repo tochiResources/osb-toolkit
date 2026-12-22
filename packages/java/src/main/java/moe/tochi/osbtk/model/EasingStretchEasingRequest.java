@@ -74,7 +74,6 @@ public class EasingStretchEasingRequest {
 
   public EasingStretchEasingRequest() {
   }
-
   /**
    * Creates a new {@code EasingStretchEasingRequest} with its required fields populated.
    *

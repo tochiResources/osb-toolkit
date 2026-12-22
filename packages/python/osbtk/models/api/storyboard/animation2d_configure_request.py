@@ -26,6 +26,7 @@ from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.object2d import Object2d
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_origin import OsbOrigin
+from osbtk.models.api.storyboard.sprite2d_configure_request import Sprite2dConfigureRequest
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -209,4 +210,6 @@ class Animation2dConfigureRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Animation2dConfigureRequest.model_rebuild(raise_errors=False)
 

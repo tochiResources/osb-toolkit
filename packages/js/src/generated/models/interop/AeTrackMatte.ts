@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * A normalized track matte on a layer.
  * @export

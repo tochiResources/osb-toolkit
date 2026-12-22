@@ -17,12 +17,12 @@ import {
     type OrientationResolveRequest,
     OrientationResolveRequestFromJSON,
     OrientationResolveRequestToJSON,
-} from '../../models/api/orientation/OrientationResolveRequest';
+} from '../../models/index';
 import {
     type ResolvedSpriteOutput,
     ResolvedSpriteOutputFromJSON,
     ResolvedSpriteOutputToJSON,
-} from '../../models/procedural/ResolvedSpriteOutput';
+} from '../../models/index';
 
 /**
  * 

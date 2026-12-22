@@ -105,4 +105,6 @@ class PointListResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+PointListResult.model_rebuild(raise_errors=False)
 

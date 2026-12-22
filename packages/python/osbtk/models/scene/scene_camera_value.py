@@ -105,4 +105,6 @@ class SceneCameraValue(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SceneCameraValue.model_rebuild(raise_errors=False)
 

@@ -64,7 +64,6 @@ public class TimelineMergeRequest {
 
   public TimelineMergeRequest() {
   }
-
   /**
    * Creates a new {@code TimelineMergeRequest} with its required fields populated.
    *

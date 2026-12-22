@@ -113,6 +113,16 @@ public class BakedValueScalar {
 
   public BakedValueScalar() {
   }
+  /**
+   * Creates a new {@code BakedValueScalar} with its required fields populated.
+   *
+   * @param kind the kind value
+   * @param value the value value
+   */
+  public BakedValueScalar(KindEnum kind, Double value) {
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
 
   public BakedValueScalar kind(@javax.annotation.Nonnull KindEnum kind) {
     this.kind = kind;

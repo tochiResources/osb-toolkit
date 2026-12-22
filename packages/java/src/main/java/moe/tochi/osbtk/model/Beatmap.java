@@ -200,7 +200,6 @@ public class Beatmap {
 
   public Beatmap() {
   }
-
   /**
    * Creates a new {@code Beatmap} with its required fields populated.
    *

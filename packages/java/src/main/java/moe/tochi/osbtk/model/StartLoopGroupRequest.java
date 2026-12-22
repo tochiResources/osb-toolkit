@@ -73,7 +73,6 @@ public class StartLoopGroupRequest {
 
   public StartLoopGroupRequest() {
   }
-
   /**
    * Creates a new {@code StartLoopGroupRequest} with its required fields populated.
    *

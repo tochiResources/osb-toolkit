@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { ParameterType } from '../../command/ParameterType';
-import {
-    ParameterTypeFromJSON,
-    ParameterTypeFromJSONTyped,
-    ParameterTypeToJSON,
-    ParameterTypeToJSONTyped,
-} from '../../command/ParameterType';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
     EasingValueFromJSON,
@@ -27,6 +20,13 @@ import {
     EasingValueToJSON,
     EasingValueToJSONTyped,
 } from '../../easing/EasingValue';
+import type { ParameterType } from '../../command/ParameterType';
+import {
+    ParameterTypeFromJSON,
+    ParameterTypeFromJSONTyped,
+    ParameterTypeToJSON,
+    ParameterTypeToJSONTyped,
+} from '../../command/ParameterType';
 
 /**
  * A request to build a parameter command (additive, flipH, flipV).

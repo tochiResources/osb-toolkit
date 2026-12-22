@@ -64,6 +64,16 @@ public class Object2dTimeRequest {
 
   public Object2dTimeRequest() {
   }
+  /**
+   * Creates a new {@code Object2dTimeRequest} with its required fields populated.
+   *
+   * @param _object the _object value
+   * @param time the time value
+   */
+  public Object2dTimeRequest(Object2d _object, Double time) {
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
 
   public Object2dTimeRequest _object(@javax.annotation.Nonnull Object2d _object) {
     this._object = _object;

@@ -82,7 +82,6 @@ public class CommandAlignCommandsRequest {
 
   public CommandAlignCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandAlignCommandsRequest} with its required fields populated.
    *

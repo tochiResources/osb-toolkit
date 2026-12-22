@@ -52,7 +52,7 @@ class Diagnostic(BaseModel):
     def __init__(
         self,
         code: DiagnosticCode = _MODEL_FIELD_UNSET,
-        message: StrictStr = _MODEL_FIELD_UNSET,
+        message: str = _MODEL_FIELD_UNSET,
         severity: DiagnosticSeverity = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -132,4 +132,6 @@ class Diagnostic(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Diagnostic.model_rebuild(raise_errors=False)
 

@@ -75,7 +75,6 @@ public class EasingBlendEasingRequest {
 
   public EasingBlendEasingRequest() {
   }
-
   /**
    * Creates a new {@code EasingBlendEasingRequest} with its required fields populated.
    *

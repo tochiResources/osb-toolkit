@@ -61,7 +61,6 @@ public class KeyframesResult {
 
   public KeyframesResult() {
   }
-
   /**
    * Creates a new {@code KeyframesResult} with its required fields populated.
    *

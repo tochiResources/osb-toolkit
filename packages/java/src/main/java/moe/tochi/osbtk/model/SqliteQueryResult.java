@@ -65,7 +65,6 @@ public class SqliteQueryResult {
 
   public SqliteQueryResult() {
   }
-
   /**
    * Creates a new {@code SqliteQueryResult} with its required fields populated.
    *

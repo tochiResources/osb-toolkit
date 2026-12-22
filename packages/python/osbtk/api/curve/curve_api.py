@@ -15,25 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.curve.arc_request import ArcRequest
-from osbtk.models.api.curve.boolean_request import BooleanRequest
-from osbtk.models.core.box2 import Box2
-from osbtk.models.api.curve.contour_list_result import ContourListResult
-from osbtk.models.api.curve.curve_distance_request import CurveDistanceRequest
-from osbtk.models.api.curve.curve_offset_request import CurveOffsetRequest
-from osbtk.models.api.curve.curve_point_request import CurvePointRequest
-from osbtk.models.api.curve.curve_request import CurveRequest
-from osbtk.models.api.curve.curve_sample_request import CurveSampleRequest
-from osbtk.models.api.curve.ellipse_request import EllipseRequest
-from osbtk.models.api.curve.fit_request import FitRequest
-from osbtk.models.api.curve.fit_result import FitResult
-from osbtk.models.api.curve.line_intersect_request import LineIntersectRequest
-from osbtk.models.api.curve.optional_point_result import OptionalPointResult
-from osbtk.models.api.curve.point_list_result import PointListResult
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.curve.simplify_request import SimplifyRequest
-from osbtk.models.api.curve.stroke_request import StrokeRequest
-from osbtk.models.core.vector2 import Vector2
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

@@ -21,9 +21,13 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
 from osbtk.models.image.image_color import ImageColor
+from osbtk.models.image.image_drop_shadow import ImageDropShadow
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
+
+_MODEL_FIELD_UNSET: Any = object()
+
 
 class ImageDropShadowRequest(BaseModel):
     """
@@ -44,6 +48,31 @@ class ImageDropShadowRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        blur: int = _MODEL_FIELD_UNSET,
+        color: ImageColor = _MODEL_FIELD_UNSET,
+        offset_x: int = _MODEL_FIELD_UNSET,
+        offset_y: int = _MODEL_FIELD_UNSET,
+        output: str = _MODEL_FIELD_UNSET,
+        path: str = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if blur is not _MODEL_FIELD_UNSET:
+            data["blur"] = blur
+        if color is not _MODEL_FIELD_UNSET:
+            data["color"] = color
+        if offset_x is not _MODEL_FIELD_UNSET:
+            data["offset_x"] = offset_x
+        if offset_y is not _MODEL_FIELD_UNSET:
+            data["offset_y"] = offset_y
+        if output is not _MODEL_FIELD_UNSET:
+            data["output"] = output
+        if path is not _MODEL_FIELD_UNSET:
+            data["path"] = path
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -100,4 +129,6 @@ class ImageDropShadowRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImageDropShadowRequest.model_rebuild(raise_errors=False)
 

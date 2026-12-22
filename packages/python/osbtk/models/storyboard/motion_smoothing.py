@@ -89,4 +89,6 @@ class MotionSmoothing(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MotionSmoothing.model_rebuild(raise_errors=False)
 

@@ -58,7 +58,6 @@ public class MathRoundRequest {
 
   public MathRoundRequest() {
   }
-
   /**
    * Creates a new {@code MathRoundRequest} with its required fields populated.
    *

@@ -79,7 +79,6 @@ public class LodSampleResult {
 
   public LodSampleResult() {
   }
-
   /**
    * Creates a new {@code LodSampleResult} with its required fields populated.
    *

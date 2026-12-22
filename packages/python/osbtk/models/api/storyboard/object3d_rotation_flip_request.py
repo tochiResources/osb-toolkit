@@ -109,4 +109,6 @@ class Object3dRotationFlipRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Object3dRotationFlipRequest.model_rebuild(raise_errors=False)
 

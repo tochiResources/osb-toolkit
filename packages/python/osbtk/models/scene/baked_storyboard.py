@@ -105,4 +105,6 @@ class BakedStoryboard(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+BakedStoryboard.model_rebuild(raise_errors=False)
 

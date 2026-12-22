@@ -65,7 +65,6 @@ public class IoStreamChunk {
 
   public IoStreamChunk() {
   }
-
   /**
    * Creates a new {@code IoStreamChunk} with its required fields populated.
    *

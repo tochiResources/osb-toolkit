@@ -46,7 +46,7 @@ class TimelineScaleRequest(BaseModel):
 
     def __init__(
         self,
-        factor: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        factor: float = _MODEL_FIELD_UNSET,
         timeline: TimelineTree = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -114,4 +114,6 @@ class TimelineScaleRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineScaleRequest.model_rebuild(raise_errors=False)
 

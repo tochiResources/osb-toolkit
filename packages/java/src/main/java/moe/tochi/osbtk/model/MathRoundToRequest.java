@@ -63,7 +63,6 @@ public class MathRoundToRequest {
 
   public MathRoundToRequest() {
   }
-
   /**
    * Creates a new {@code MathRoundToRequest} with its required fields populated.
    *

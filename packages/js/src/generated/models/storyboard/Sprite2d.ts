@@ -20,13 +20,6 @@ import {
     OsbLoopTypeToJSON,
     OsbLoopTypeToJSONTyped,
 } from '../core/OsbLoopType';
-import type { StoryboardCommand } from '../command/StoryboardCommand';
-import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
-} from '../command/StoryboardCommand';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
     OsbOriginFromJSON,
@@ -34,6 +27,13 @@ import {
     OsbOriginToJSON,
     OsbOriginToJSONTyped,
 } from '../core/OsbOrigin';
+import type { StoryboardCommand } from '../command/StoryboardCommand';
+import {
+    StoryboardCommandFromJSON,
+    StoryboardCommandFromJSONTyped,
+    StoryboardCommandToJSON,
+    StoryboardCommandToJSONTyped,
+} from '../command/StoryboardCommand';
 
 /**
  * A sprite leaf inside a 2D scene.

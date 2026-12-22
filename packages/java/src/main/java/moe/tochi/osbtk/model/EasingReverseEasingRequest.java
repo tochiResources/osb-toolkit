@@ -64,7 +64,6 @@ public class EasingReverseEasingRequest {
 
   public EasingReverseEasingRequest() {
   }
-
   /**
    * Creates a new {@code EasingReverseEasingRequest} with its required fields populated.
    *

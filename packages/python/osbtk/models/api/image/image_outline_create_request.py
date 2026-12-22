@@ -21,9 +21,13 @@ from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
 from osbtk.models.image.image_color import ImageColor
+from osbtk.models.image.image_outline import ImageOutline
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
+
+_MODEL_FIELD_UNSET: Any = object()
+
 
 class ImageOutlineCreateRequest(BaseModel):
     """
@@ -40,6 +44,19 @@ class ImageOutlineCreateRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        color: ImageColor = _MODEL_FIELD_UNSET,
+        width: int = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if color is not _MODEL_FIELD_UNSET:
+            data["color"] = color
+        if width is not _MODEL_FIELD_UNSET:
+            data["width"] = width
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -92,4 +109,6 @@ class ImageOutlineCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImageOutlineCreateRequest.model_rebuild(raise_errors=False)
 

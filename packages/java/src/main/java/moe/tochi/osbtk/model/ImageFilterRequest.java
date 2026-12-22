@@ -63,7 +63,6 @@ public class ImageFilterRequest {
 
   public ImageFilterRequest() {
   }
-
   /**
    * Creates a new {@code ImageFilterRequest} with its required fields populated.
    *

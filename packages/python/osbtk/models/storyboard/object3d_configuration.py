@@ -183,4 +183,6 @@ class Object3dConfiguration(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Object3dConfiguration.model_rebuild(raise_errors=False)
 

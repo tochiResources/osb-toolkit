@@ -13,34 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { CommandLoop } from './CommandLoop';
-import {
-    CommandLoopFromJSON,
-    CommandLoopFromJSONTyped,
-    CommandLoopToJSON,
-    CommandLoopToJSONTyped,
-} from './CommandLoop';
-import type { CommandSampling } from './CommandSampling';
-import {
-    CommandSamplingFromJSON,
-    CommandSamplingFromJSONTyped,
-    CommandSamplingToJSON,
-    CommandSamplingToJSONTyped,
-} from './CommandSampling';
-import type { EasingIntensity } from './EasingIntensity';
-import {
-    EasingIntensityFromJSON,
-    EasingIntensityFromJSONTyped,
-    EasingIntensityToJSON,
-    EasingIntensityToJSONTyped,
-} from './EasingIntensity';
-import type { ProcessingBackend } from '../interop/ProcessingBackend';
-import {
-    ProcessingBackendFromJSON,
-    ProcessingBackendFromJSONTyped,
-    ProcessingBackendToJSON,
-    ProcessingBackendToJSONTyped,
-} from '../interop/ProcessingBackend';
 import type { AeProjectionMode } from '../interop/AeProjectionMode';
 import {
     AeProjectionModeFromJSON,
@@ -48,20 +20,13 @@ import {
     AeProjectionModeToJSON,
     AeProjectionModeToJSONTyped,
 } from '../interop/AeProjectionMode';
-import type { EasingBake } from '../easing/EasingBake';
+import type { CommandLoop } from './CommandLoop';
 import {
-    EasingBakeFromJSON,
-    EasingBakeFromJSONTyped,
-    EasingBakeToJSON,
-    EasingBakeToJSONTyped,
-} from '../easing/EasingBake';
-import type { GenerateFilter } from './GenerateFilter';
-import {
-    GenerateFilterFromJSON,
-    GenerateFilterFromJSONTyped,
-    GenerateFilterToJSON,
-    GenerateFilterToJSONTyped,
-} from './GenerateFilter';
+    CommandLoopFromJSON,
+    CommandLoopFromJSONTyped,
+    CommandLoopToJSON,
+    CommandLoopToJSONTyped,
+} from './CommandLoop';
 import type { CommandOffset } from './CommandOffset';
 import {
     CommandOffsetFromJSON,
@@ -69,6 +34,41 @@ import {
     CommandOffsetToJSON,
     CommandOffsetToJSONTyped,
 } from './CommandOffset';
+import type { CommandSampling } from './CommandSampling';
+import {
+    CommandSamplingFromJSON,
+    CommandSamplingFromJSONTyped,
+    CommandSamplingToJSON,
+    CommandSamplingToJSONTyped,
+} from './CommandSampling';
+import type { EasingBake } from '../easing/EasingBake';
+import {
+    EasingBakeFromJSON,
+    EasingBakeFromJSONTyped,
+    EasingBakeToJSON,
+    EasingBakeToJSONTyped,
+} from '../easing/EasingBake';
+import type { EasingIntensity } from './EasingIntensity';
+import {
+    EasingIntensityFromJSON,
+    EasingIntensityFromJSONTyped,
+    EasingIntensityToJSON,
+    EasingIntensityToJSONTyped,
+} from './EasingIntensity';
+import type { GenerateFilter } from './GenerateFilter';
+import {
+    GenerateFilterFromJSON,
+    GenerateFilterFromJSONTyped,
+    GenerateFilterToJSON,
+    GenerateFilterToJSONTyped,
+} from './GenerateFilter';
+import type { ProcessingBackend } from '../interop/ProcessingBackend';
+import {
+    ProcessingBackendFromJSON,
+    ProcessingBackendFromJSONTyped,
+    ProcessingBackendToJSON,
+    ProcessingBackendToJSONTyped,
+} from '../interop/ProcessingBackend';
 
 /**
  * Options for `Generator.generate` and `Generator.generateScene`.

@@ -45,8 +45,8 @@ class IoStreamChunk(BaseModel):
 
     def __init__(
         self,
-        content: List[Annotated[int, Field(strict=True, ge=0)]] = _MODEL_FIELD_UNSET,
-        done: StrictBool = _MODEL_FIELD_UNSET,
+        content: List[int] = _MODEL_FIELD_UNSET,
+        done: bool = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -104,4 +104,6 @@ class IoStreamChunk(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+IoStreamChunk.model_rebuild(raise_errors=False)
 

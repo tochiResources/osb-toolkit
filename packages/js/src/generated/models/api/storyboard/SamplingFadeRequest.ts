@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
-import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
-} from '../../storyboard/MotionSmoothing';
-import type { FadeSampling } from '../../storyboard/FadeSampling';
-import {
-    FadeSamplingFromJSON,
-    FadeSamplingFromJSONTyped,
-    FadeSamplingToJSON,
-    FadeSamplingToJSONTyped,
-} from '../../storyboard/FadeSampling';
 import type { EasingBake } from '../../easing/EasingBake';
 import {
     EasingBakeFromJSON,
@@ -34,6 +20,20 @@ import {
     EasingBakeToJSON,
     EasingBakeToJSONTyped,
 } from '../../easing/EasingBake';
+import type { FadeSampling } from '../../storyboard/FadeSampling';
+import {
+    FadeSamplingFromJSON,
+    FadeSamplingFromJSONTyped,
+    FadeSamplingToJSON,
+    FadeSamplingToJSONTyped,
+} from '../../storyboard/FadeSampling';
+import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
+import {
+    MotionSmoothingFromJSON,
+    MotionSmoothingFromJSONTyped,
+    MotionSmoothingToJSON,
+    MotionSmoothingToJSONTyped,
+} from '../../storyboard/MotionSmoothing';
 import type { SamplingAlgorithm } from '../../storyboard/SamplingAlgorithm';
 import {
     SamplingAlgorithmFromJSON,

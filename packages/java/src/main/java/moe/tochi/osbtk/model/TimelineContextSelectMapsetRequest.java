@@ -64,7 +64,6 @@ public class TimelineContextSelectMapsetRequest {
 
   public TimelineContextSelectMapsetRequest() {
   }
-
   /**
    * Creates a new {@code TimelineContextSelectMapsetRequest} with its required fields populated.
    *

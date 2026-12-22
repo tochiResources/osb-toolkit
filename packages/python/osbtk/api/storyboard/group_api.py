@@ -15,36 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.bool_result import BoolResult
-from osbtk.models.api.storyboard.create_animation_request import CreateAnimationRequest
-from osbtk.models.api.storyboard.create_sample_request import CreateSampleRequest
-from osbtk.models.api.storyboard.create_sprite_request import CreateSpriteRequest
-from osbtk.models.api.storyboard.group_add_index_request import GroupAddIndexRequest
-from osbtk.models.api.storyboard.group_bounds_request import GroupBoundsRequest
-from osbtk.models.api.storyboard.group_change_position_request import GroupChangePositionRequest
-from osbtk.models.api.storyboard.group_clear_commands_request import GroupClearCommandsRequest
-from osbtk.models.api.storyboard.group_clear_request import GroupClearRequest
-from osbtk.models.api.storyboard.group_command_request import GroupCommandRequest
-from osbtk.models.api.storyboard.group_discard_result import GroupDiscardResult
-from osbtk.models.api.storyboard.group_flush_result import GroupFlushResult
-from osbtk.models.api.storyboard.group_indexes_result import GroupIndexesResult
-from osbtk.models.api.storyboard.group_initial_state_request import GroupInitialStateRequest
-from osbtk.models.api.storyboard.group_request import GroupRequest
-from osbtk.models.api.storyboard.group_reverse_depth_request import GroupReverseDepthRequest
-from osbtk.models.api.storyboard.group_time_request import GroupTimeRequest
-from osbtk.models.storyboard.handle import Handle
-from osbtk.models.api.storyboard.handle_request import HandleRequest
-from osbtk.models.storyboard.layer_handle import LayerHandle
-from osbtk.models.api.storyboard.layer_object_request import LayerObjectRequest
-from osbtk.models.api.text.layer_text_create_request import LayerTextCreateRequest
-from osbtk.models.api.core.ok_result import OkResult
-from osbtk.models.storyboard.sample_handle import SampleHandle
-from osbtk.models.api.storyboard.samples_result import SamplesResult
-from osbtk.models.storyboard.sprite_command_stats import SpriteCommandStats
-from osbtk.models.api.storyboard.sprite_commands_result import SpriteCommandsResult
-from osbtk.models.storyboard.sprite_state import SpriteState
-from osbtk.models.api.storyboard.sprites_result import SpritesResult
-from osbtk.models.api.timeline.time_range_result import TimeRangeResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

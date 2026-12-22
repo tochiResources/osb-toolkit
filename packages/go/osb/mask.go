@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// MaskService MaskAPI service
+// MaskService Mask service
 type MaskService service
 
 type MaskAPILayerRequest struct {

@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// ParsingService ParsingAPI service
+// ParsingService Parsing service
 type ParsingService service
 
 type ParsingAPIParseGltfRequest struct {

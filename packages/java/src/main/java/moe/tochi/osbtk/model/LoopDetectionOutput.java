@@ -68,7 +68,6 @@ public class LoopDetectionOutput {
 
   public LoopDetectionOutput() {
   }
-
   /**
    * Creates a new {@code LoopDetectionOutput} with its required fields populated.
    *

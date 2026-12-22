@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// OptimizeService OptimizeAPI service
+// OptimizeService Optimize service
 type OptimizeService service
 
 type OptimizeAPIOptimizeOsbRequest struct {

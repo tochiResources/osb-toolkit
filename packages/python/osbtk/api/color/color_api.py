@@ -15,51 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.keyframe.channel_result import ChannelResult
-from osbtk.models.api.color.color_adjust_hue_request import ColorAdjustHueRequest
-from osbtk.models.api.color.color_apply_channel_request import ColorApplyChannelRequest
-from osbtk.models.api.color.color_apply_request import ColorApplyRequest
-from osbtk.models.api.color.color_complement_request import ColorComplementRequest
-from osbtk.models.api.color.color_darken_request import ColorDarkenRequest
-from osbtk.models.api.color.color_desaturate_request import ColorDesaturateRequest
-from osbtk.models.api.color.color_fade_in_request import ColorFadeInRequest
-from osbtk.models.api.color.color_fade_out_request import ColorFadeOutRequest
-from osbtk.models.api.color.color_fade_request import ColorFadeRequest
-from osbtk.models.api.color.color_from_hsb_request import ColorFromHsbRequest
-from osbtk.models.api.color.color_from_hsl_request import ColorFromHslRequest
-from osbtk.models.api.color.color_from_space_request import ColorFromSpaceRequest
-from osbtk.models.api.color.color_gradient_channel_request import ColorGradientChannelRequest
-from osbtk.models.api.color.color_gradient_request import ColorGradientRequest
-from osbtk.models.api.color.color_grayscale_request import ColorGrayscaleRequest
-from osbtk.models.api.color.color_invert_request import ColorInvertRequest
-from osbtk.models.api.color.color_lerp_request import ColorLerpRequest
-from osbtk.models.api.color.color_lighten_request import ColorLightenRequest
-from osbtk.models.api.color.color_mix_request import ColorMixRequest
-from osbtk.models.api.color.color_multiply_rgb_request import ColorMultiplyRgbRequest
-from osbtk.models.api.color.color_named_request import ColorNamedRequest
-from osbtk.models.api.color.color_offset_channel_request import ColorOffsetChannelRequest
-from osbtk.models.api.color.color_offset_request import ColorOffsetRequest
-from osbtk.models.api.color.color_opacify_request import ColorOpacifyRequest
-from osbtk.models.api.color.color_randomize_channel_request import ColorRandomizeChannelRequest
-from osbtk.models.api.color.color_randomize_request import ColorRandomizeRequest
-from osbtk.models.api.color.color_result import ColorResult
-from osbtk.models.api.color.color_rotate_hue_request import ColorRotateHueRequest
-from osbtk.models.api.color.color_saturate_request import ColorSaturateRequest
-from osbtk.models.api.color.color_scale_channel_request import ColorScaleChannelRequest
-from osbtk.models.api.color.color_scale_request import ColorScaleRequest
-from osbtk.models.api.color.color_set_component_request import ColorSetComponentRequest
-from osbtk.models.api.color.color_shade_request import ColorShadeRequest
-from osbtk.models.api.color.color_tint_request import ColorTintRequest
-from osbtk.models.api.color.color_to_hsl_request import ColorToHslRequest
-from osbtk.models.api.color.color_to_rgba8_request import ColorToRgba8Request
-from osbtk.models.api.color.color_to_space_request import ColorToSpaceRequest
-from osbtk.models.api.color.color_transparentize_request import ColorTransparentizeRequest
-from osbtk.models.api.color.color_with_alpha_request import ColorWithAlphaRequest
-from osbtk.models.api.core.helper_request import HelperRequest
-from osbtk.models.api.core.helper_result import HelperResult
-from osbtk.models.api.core.number_list_result import NumberListResult
-from osbtk.models.api.color.rgba_color_result import RgbaColorResult
-from osbtk.models.api.core.vector4_result import Vector4Result
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

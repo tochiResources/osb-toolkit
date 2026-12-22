@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { OsbLoopType } from '../../core/OsbLoopType';
-import {
-    OsbLoopTypeFromJSON,
-    OsbLoopTypeFromJSONTyped,
-    OsbLoopTypeToJSON,
-    OsbLoopTypeToJSONTyped,
-} from '../../core/OsbLoopType';
-import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from '../../storyboard/LODSpriteInfo';
 import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
 import {
     DOFSpriteInfoFromJSON,
@@ -34,6 +20,20 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from '../../storyboard/DOFSpriteInfo';
+import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from '../../storyboard/LODSpriteInfo';
+import type { OsbLoopType } from '../../core/OsbLoopType';
+import {
+    OsbLoopTypeFromJSON,
+    OsbLoopTypeFromJSONTyped,
+    OsbLoopTypeToJSON,
+    OsbLoopTypeToJSONTyped,
+} from '../../core/OsbLoopType';
 
 /**
  * Create a 3D sprite node value.

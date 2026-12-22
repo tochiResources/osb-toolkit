@@ -44,8 +44,8 @@ class MathMaxRequest(BaseModel):
 
     def __init__(
         self,
-        a: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        b: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        a: float = _MODEL_FIELD_UNSET,
+        b: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -103,4 +103,6 @@ class MathMaxRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MathMaxRequest.model_rebuild(raise_errors=False)
 

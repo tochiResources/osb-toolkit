@@ -54,16 +54,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Node2dState extends Object2dState {
-
-
-
-
-
-
-
-
-
-
   public static final String SERIALIZED_NAME_ORIGIN = "origin";
   @SerializedName(SERIALIZED_NAME_ORIGIN)
   @javax.annotation.Nullable
@@ -101,36 +91,6 @@ public class Node2dState extends Object2dState {
 
   public Node2dState() {
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -72,7 +72,6 @@ public class CommandLoopCreateRequest {
 
   public CommandLoopCreateRequest() {
   }
-
   /**
    * Creates a new {@code CommandLoopCreateRequest} with its required fields populated.
    *

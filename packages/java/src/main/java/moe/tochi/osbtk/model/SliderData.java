@@ -97,7 +97,6 @@ public class SliderData {
 
   public SliderData() {
   }
-
   /**
    * Creates a new {@code SliderData} with its required fields populated.
    *

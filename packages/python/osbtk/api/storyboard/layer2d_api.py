@@ -15,17 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.text.layer2d_autopilot_cursor_create_request import Layer2dAutopilotCursorCreateRequest
-from osbtk.models.api.text.layer2d_hitobjects_create_request import Layer2dHitobjectsCreateRequest
-from osbtk.models.api.storyboard.layer2d_line_create_request import Layer2dLineCreateRequest
-from osbtk.models.api.storyboard.layer2d_mesh_create_request import Layer2dMeshCreateRequest
-from osbtk.models.api.storyboard.layer2d_object_request import Layer2dObjectRequest
-from osbtk.models.api.text.layer2d_spinner_create_request import Layer2dSpinnerCreateRequest
-from osbtk.models.api.storyboard.layer2d_sprite_create_request import Layer2dSpriteCreateRequest
-from osbtk.models.api.text.layer2d_text_create_request import Layer2dTextCreateRequest
-from osbtk.models.api.storyboard.layer2d_triangle_create_request import Layer2dTriangleCreateRequest
-from osbtk.models.storyboard.node2d import Node2d
-from osbtk.models.storyboard.object2d import Object2d
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

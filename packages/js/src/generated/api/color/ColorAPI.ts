@@ -17,227 +17,227 @@ import {
     type ChannelResult,
     ChannelResultFromJSON,
     ChannelResultToJSON,
-} from '../../models/api/keyframe/ChannelResult';
+} from '../../models/index';
 import {
     type ColorAdjustHueRequest,
     ColorAdjustHueRequestFromJSON,
     ColorAdjustHueRequestToJSON,
-} from '../../models/api/color/ColorAdjustHueRequest';
+} from '../../models/index';
 import {
     type ColorApplyChannelRequest,
     ColorApplyChannelRequestFromJSON,
     ColorApplyChannelRequestToJSON,
-} from '../../models/api/color/ColorApplyChannelRequest';
+} from '../../models/index';
 import {
     type ColorApplyRequest,
     ColorApplyRequestFromJSON,
     ColorApplyRequestToJSON,
-} from '../../models/api/color/ColorApplyRequest';
+} from '../../models/index';
 import {
     type ColorComplementRequest,
     ColorComplementRequestFromJSON,
     ColorComplementRequestToJSON,
-} from '../../models/api/color/ColorComplementRequest';
+} from '../../models/index';
 import {
     type ColorDarkenRequest,
     ColorDarkenRequestFromJSON,
     ColorDarkenRequestToJSON,
-} from '../../models/api/color/ColorDarkenRequest';
+} from '../../models/index';
 import {
     type ColorDesaturateRequest,
     ColorDesaturateRequestFromJSON,
     ColorDesaturateRequestToJSON,
-} from '../../models/api/color/ColorDesaturateRequest';
+} from '../../models/index';
 import {
     type ColorFadeInRequest,
     ColorFadeInRequestFromJSON,
     ColorFadeInRequestToJSON,
-} from '../../models/api/color/ColorFadeInRequest';
+} from '../../models/index';
 import {
     type ColorFadeOutRequest,
     ColorFadeOutRequestFromJSON,
     ColorFadeOutRequestToJSON,
-} from '../../models/api/color/ColorFadeOutRequest';
+} from '../../models/index';
 import {
     type ColorFadeRequest,
     ColorFadeRequestFromJSON,
     ColorFadeRequestToJSON,
-} from '../../models/api/color/ColorFadeRequest';
+} from '../../models/index';
 import {
     type ColorFromHsbRequest,
     ColorFromHsbRequestFromJSON,
     ColorFromHsbRequestToJSON,
-} from '../../models/api/color/ColorFromHsbRequest';
+} from '../../models/index';
 import {
     type ColorFromHslRequest,
     ColorFromHslRequestFromJSON,
     ColorFromHslRequestToJSON,
-} from '../../models/api/color/ColorFromHslRequest';
+} from '../../models/index';
 import {
     type ColorFromSpaceRequest,
     ColorFromSpaceRequestFromJSON,
     ColorFromSpaceRequestToJSON,
-} from '../../models/api/color/ColorFromSpaceRequest';
+} from '../../models/index';
 import {
     type ColorGradientChannelRequest,
     ColorGradientChannelRequestFromJSON,
     ColorGradientChannelRequestToJSON,
-} from '../../models/api/color/ColorGradientChannelRequest';
+} from '../../models/index';
 import {
     type ColorGradientRequest,
     ColorGradientRequestFromJSON,
     ColorGradientRequestToJSON,
-} from '../../models/api/color/ColorGradientRequest';
+} from '../../models/index';
 import {
     type ColorGrayscaleRequest,
     ColorGrayscaleRequestFromJSON,
     ColorGrayscaleRequestToJSON,
-} from '../../models/api/color/ColorGrayscaleRequest';
+} from '../../models/index';
 import {
     type ColorInvertRequest,
     ColorInvertRequestFromJSON,
     ColorInvertRequestToJSON,
-} from '../../models/api/color/ColorInvertRequest';
+} from '../../models/index';
 import {
     type ColorLerpRequest,
     ColorLerpRequestFromJSON,
     ColorLerpRequestToJSON,
-} from '../../models/api/color/ColorLerpRequest';
+} from '../../models/index';
 import {
     type ColorLightenRequest,
     ColorLightenRequestFromJSON,
     ColorLightenRequestToJSON,
-} from '../../models/api/color/ColorLightenRequest';
+} from '../../models/index';
 import {
     type ColorMixRequest,
     ColorMixRequestFromJSON,
     ColorMixRequestToJSON,
-} from '../../models/api/color/ColorMixRequest';
+} from '../../models/index';
 import {
     type ColorMultiplyRgbRequest,
     ColorMultiplyRgbRequestFromJSON,
     ColorMultiplyRgbRequestToJSON,
-} from '../../models/api/color/ColorMultiplyRgbRequest';
+} from '../../models/index';
 import {
     type ColorNamedRequest,
     ColorNamedRequestFromJSON,
     ColorNamedRequestToJSON,
-} from '../../models/api/color/ColorNamedRequest';
+} from '../../models/index';
 import {
     type ColorOffsetChannelRequest,
     ColorOffsetChannelRequestFromJSON,
     ColorOffsetChannelRequestToJSON,
-} from '../../models/api/color/ColorOffsetChannelRequest';
+} from '../../models/index';
 import {
     type ColorOffsetRequest,
     ColorOffsetRequestFromJSON,
     ColorOffsetRequestToJSON,
-} from '../../models/api/color/ColorOffsetRequest';
+} from '../../models/index';
 import {
     type ColorOpacifyRequest,
     ColorOpacifyRequestFromJSON,
     ColorOpacifyRequestToJSON,
-} from '../../models/api/color/ColorOpacifyRequest';
+} from '../../models/index';
 import {
     type ColorRandomizeChannelRequest,
     ColorRandomizeChannelRequestFromJSON,
     ColorRandomizeChannelRequestToJSON,
-} from '../../models/api/color/ColorRandomizeChannelRequest';
+} from '../../models/index';
 import {
     type ColorRandomizeRequest,
     ColorRandomizeRequestFromJSON,
     ColorRandomizeRequestToJSON,
-} from '../../models/api/color/ColorRandomizeRequest';
+} from '../../models/index';
 import {
     type ColorResult,
     ColorResultFromJSON,
     ColorResultToJSON,
-} from '../../models/api/color/ColorResult';
+} from '../../models/index';
 import {
     type ColorRotateHueRequest,
     ColorRotateHueRequestFromJSON,
     ColorRotateHueRequestToJSON,
-} from '../../models/api/color/ColorRotateHueRequest';
+} from '../../models/index';
 import {
     type ColorSaturateRequest,
     ColorSaturateRequestFromJSON,
     ColorSaturateRequestToJSON,
-} from '../../models/api/color/ColorSaturateRequest';
+} from '../../models/index';
 import {
     type ColorScaleChannelRequest,
     ColorScaleChannelRequestFromJSON,
     ColorScaleChannelRequestToJSON,
-} from '../../models/api/color/ColorScaleChannelRequest';
+} from '../../models/index';
 import {
     type ColorScaleRequest,
     ColorScaleRequestFromJSON,
     ColorScaleRequestToJSON,
-} from '../../models/api/color/ColorScaleRequest';
+} from '../../models/index';
 import {
     type ColorSetComponentRequest,
     ColorSetComponentRequestFromJSON,
     ColorSetComponentRequestToJSON,
-} from '../../models/api/color/ColorSetComponentRequest';
+} from '../../models/index';
 import {
     type ColorShadeRequest,
     ColorShadeRequestFromJSON,
     ColorShadeRequestToJSON,
-} from '../../models/api/color/ColorShadeRequest';
+} from '../../models/index';
 import {
     type ColorTintRequest,
     ColorTintRequestFromJSON,
     ColorTintRequestToJSON,
-} from '../../models/api/color/ColorTintRequest';
+} from '../../models/index';
 import {
     type ColorToHslRequest,
     ColorToHslRequestFromJSON,
     ColorToHslRequestToJSON,
-} from '../../models/api/color/ColorToHslRequest';
+} from '../../models/index';
 import {
     type ColorToRgba8Request,
     ColorToRgba8RequestFromJSON,
     ColorToRgba8RequestToJSON,
-} from '../../models/api/color/ColorToRgba8Request';
+} from '../../models/index';
 import {
     type ColorToSpaceRequest,
     ColorToSpaceRequestFromJSON,
     ColorToSpaceRequestToJSON,
-} from '../../models/api/color/ColorToSpaceRequest';
+} from '../../models/index';
 import {
     type ColorTransparentizeRequest,
     ColorTransparentizeRequestFromJSON,
     ColorTransparentizeRequestToJSON,
-} from '../../models/api/color/ColorTransparentizeRequest';
+} from '../../models/index';
 import {
     type ColorWithAlphaRequest,
     ColorWithAlphaRequestFromJSON,
     ColorWithAlphaRequestToJSON,
-} from '../../models/api/color/ColorWithAlphaRequest';
+} from '../../models/index';
 import {
     type HelperRequest,
     HelperRequestFromJSON,
     HelperRequestToJSON,
-} from '../../models/api/core/HelperRequest';
+} from '../../models/index';
 import {
     type HelperResult,
     HelperResultFromJSON,
     HelperResultToJSON,
-} from '../../models/api/core/HelperResult';
+} from '../../models/index';
 import {
     type NumberListResult,
     NumberListResultFromJSON,
     NumberListResultToJSON,
-} from '../../models/api/core/NumberListResult';
+} from '../../models/index';
 import {
     type RgbaColorResult,
     RgbaColorResultFromJSON,
     RgbaColorResultToJSON,
-} from '../../models/api/color/RgbaColorResult';
+} from '../../models/index';
 import {
     type Vector4Result,
     Vector4ResultFromJSON,
     Vector4ResultToJSON,
-} from '../../models/api/core/Vector4Result';
+} from '../../models/index';
 
 /**
  * 

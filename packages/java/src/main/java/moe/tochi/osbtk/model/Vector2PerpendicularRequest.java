@@ -59,7 +59,6 @@ public class Vector2PerpendicularRequest {
 
   public Vector2PerpendicularRequest() {
   }
-
   /**
    * Creates a new {@code Vector2PerpendicularRequest} with its required fields populated.
    *

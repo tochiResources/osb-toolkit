@@ -114,6 +114,14 @@ public class SpriteOrientationLegacy {
 
   public SpriteOrientationLegacy() {
   }
+  /**
+   * Creates a new {@code SpriteOrientationLegacy} with its required fields populated.
+   *
+   * @param mode the mode value
+   */
+  public SpriteOrientationLegacy(ModeEnum mode) {
+    this.mode = java.util.Objects.requireNonNull(mode, "mode");
+  }
 
   public SpriteOrientationLegacy axis(@javax.annotation.Nullable LegacyAxis axis) {
     this.axis = axis;

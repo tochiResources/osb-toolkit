@@ -68,7 +68,6 @@ public class VisibilityWindow {
 
   public VisibilityWindow() {
   }
-
   /**
    * Creates a new {@code VisibilityWindow} with its required fields populated.
    *

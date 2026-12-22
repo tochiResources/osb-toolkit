@@ -63,7 +63,6 @@ public class IoWriteTextRequest {
 
   public IoWriteTextRequest() {
   }
-
   /**
    * Creates a new {@code IoWriteTextRequest} with its required fields populated.
    *

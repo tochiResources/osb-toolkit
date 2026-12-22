@@ -64,7 +64,6 @@ public class IoWriteBlobRequest {
 
   public IoWriteBlobRequest() {
   }
-
   /**
    * Creates a new {@code IoWriteBlobRequest} with its required fields populated.
    *

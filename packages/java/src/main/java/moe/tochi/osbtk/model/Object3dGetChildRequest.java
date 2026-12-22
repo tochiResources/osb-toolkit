@@ -64,6 +64,16 @@ public class Object3dGetChildRequest {
 
   public Object3dGetChildRequest() {
   }
+  /**
+   * Creates a new {@code Object3dGetChildRequest} with its required fields populated.
+   *
+   * @param index the index value
+   * @param _object the _object value
+   */
+  public Object3dGetChildRequest(Integer index, Object3d _object) {
+    this.index = java.util.Objects.requireNonNull(index, "index");
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+  }
 
   public Object3dGetChildRequest index(@javax.annotation.Nonnull Integer index) {
     this.index = index;

@@ -92,7 +92,6 @@ public class Node2dParameterCommandRequest {
 
   public Node2dParameterCommandRequest() {
   }
-
   /**
    * Creates a new {@code Node2dParameterCommandRequest} with its required fields populated.
    *

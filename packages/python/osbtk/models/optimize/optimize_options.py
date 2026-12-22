@@ -146,4 +146,6 @@ class OptimizeOptions(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptimizeOptions.model_rebuild(raise_errors=False)
 

@@ -45,7 +45,7 @@ class TimelineStaggerRequest(BaseModel):
 
     def __init__(
         self,
-        step: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        step: float = _MODEL_FIELD_UNSET,
         timeline: TimelineTree = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -107,4 +107,6 @@ class TimelineStaggerRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineStaggerRequest.model_rebuild(raise_errors=False)
 

@@ -20,13 +20,6 @@ import {
     GradientKindToJSON,
     GradientKindToJSONTyped,
 } from './GradientKind';
-import type { Vector2 } from '../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../core/Vector2';
 import type { GradientStop } from './GradientStop';
 import {
     GradientStopFromJSON,
@@ -34,6 +27,13 @@ import {
     GradientStopToJSON,
     GradientStopToJSONTyped,
 } from './GradientStop';
+import type { Vector2 } from '../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../core/Vector2';
 
 /**
  * A multi-stop linear or radial gradient fill, in offsets from the shape center.

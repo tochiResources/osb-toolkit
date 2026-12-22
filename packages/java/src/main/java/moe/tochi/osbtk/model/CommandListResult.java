@@ -61,7 +61,6 @@ public class CommandListResult {
 
   public CommandListResult() {
   }
-
   /**
    * Creates a new {@code CommandListResult} with its required fields populated.
    *

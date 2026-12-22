@@ -59,7 +59,6 @@ public class ColorToRgba8Request {
 
   public ColorToRgba8Request() {
   }
-
   /**
    * Creates a new {@code ColorToRgba8Request} with its required fields populated.
    *

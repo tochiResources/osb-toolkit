@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Scene2d } from '../../scene/Scene2d';
-import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
-} from '../../scene/Scene2d';
-import type { Scene3d } from '../../scene/Scene3d';
-import {
-    Scene3dFromJSON,
-    Scene3dFromJSONTyped,
-    Scene3dToJSON,
-    Scene3dToJSONTyped,
-} from '../../scene/Scene3d';
 import type { Object2d } from '../../storyboard/Object2d';
 import {
     Object2dFromJSON,
@@ -41,6 +27,20 @@ import {
     Object3dToJSON,
     Object3dToJSONTyped,
 } from '../../storyboard/Object3d';
+import type { Scene2d } from '../../scene/Scene2d';
+import {
+    Scene2dFromJSON,
+    Scene2dFromJSONTyped,
+    Scene2dToJSON,
+    Scene2dToJSONTyped,
+} from '../../scene/Scene2d';
+import type { Scene3d } from '../../scene/Scene3d';
+import {
+    Scene3dFromJSON,
+    Scene3dFromJSONTyped,
+    Scene3dToJSON,
+    Scene3dToJSONTyped,
+} from '../../scene/Scene3d';
 
 /**
  * A request for the current object's parent in a tree.

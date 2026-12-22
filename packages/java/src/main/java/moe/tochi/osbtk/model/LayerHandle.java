@@ -58,7 +58,6 @@ public class LayerHandle {
 
   public LayerHandle() {
   }
-
   /**
    * Creates a new {@code LayerHandle} with its required fields populated.
    *

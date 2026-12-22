@@ -54,8 +54,8 @@ class GetFftRequest(BaseModel):
 
     def __init__(
         self,
-        magnitudes: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        magnitudes: int = _MODEL_FIELD_UNSET,
+        time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -161,4 +161,6 @@ class GetFftRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GetFftRequest.model_rebuild(raise_errors=False)
 

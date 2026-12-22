@@ -91,4 +91,6 @@ class AeTextBox(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeTextBox.model_rebuild(raise_errors=False)
 

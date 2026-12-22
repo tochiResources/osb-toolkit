@@ -24,6 +24,7 @@ from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.object2d import Object2d
+from osbtk.models.storyboard.object2d_configuration import Object2dConfiguration
 from osbtk.models.core.osb_layer import OsbLayer
 from typing import Optional, Set
 from typing_extensions import Self
@@ -194,4 +195,6 @@ class Object2dConfigureRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Object2dConfigureRequest.model_rebuild(raise_errors=False)
 

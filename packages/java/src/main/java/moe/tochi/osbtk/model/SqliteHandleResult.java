@@ -58,7 +58,6 @@ public class SqliteHandleResult {
 
   public SqliteHandleResult() {
   }
-
   /**
    * Creates a new {@code SqliteHandleResult} with its required fields populated.
    *

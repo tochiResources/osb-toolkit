@@ -66,7 +66,6 @@ public class FrameStatsRequest {
 
   public FrameStatsRequest() {
   }
-
   /**
    * Creates a new {@code FrameStatsRequest} with its required fields populated.
    *

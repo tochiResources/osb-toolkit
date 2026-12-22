@@ -69,7 +69,6 @@ public class ImportPlanBaseNameRequest {
 
   public ImportPlanBaseNameRequest() {
   }
-
   /**
    * Creates a new {@code ImportPlanBaseNameRequest} with its required fields populated.
    *

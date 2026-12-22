@@ -105,4 +105,6 @@ class GeneratorCamera3dCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GeneratorCamera3dCreateRequest.model_rebuild(raise_errors=False)
 

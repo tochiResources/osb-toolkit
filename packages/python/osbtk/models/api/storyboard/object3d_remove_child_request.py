@@ -46,7 +46,7 @@ class Object3dRemoveChildRequest(BaseModel):
 
     def __init__(
         self,
-        index: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        index: int = _MODEL_FIELD_UNSET,
         object: Object3d = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -108,4 +108,6 @@ class Object3dRemoveChildRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Object3dRemoveChildRequest.model_rebuild(raise_errors=False)
 

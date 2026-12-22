@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { HitObject } from './HitObject';
-import {
-    HitObjectFromJSON,
-    HitObjectFromJSONTyped,
-    HitObjectToJSON,
-    HitObjectToJSONTyped,
-} from './HitObject';
-import type { Color4 } from '../color/Color4';
-import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
-} from '../color/Color4';
 import type { BeatmapBreak } from './BeatmapBreak';
 import {
     BeatmapBreakFromJSON,
@@ -34,6 +20,13 @@ import {
     BeatmapBreakToJSON,
     BeatmapBreakToJSONTyped,
 } from './BeatmapBreak';
+import type { Color4 } from '../color/Color4';
+import {
+    Color4FromJSON,
+    Color4FromJSONTyped,
+    Color4ToJSON,
+    Color4ToJSONTyped,
+} from '../color/Color4';
 import type { ControlPoint } from './ControlPoint';
 import {
     ControlPointFromJSON,
@@ -41,6 +34,13 @@ import {
     ControlPointToJSON,
     ControlPointToJSONTyped,
 } from './ControlPoint';
+import type { HitObject } from './HitObject';
+import {
+    HitObjectFromJSON,
+    HitObjectFromJSONTyped,
+    HitObjectToJSON,
+    HitObjectToJSONTyped,
+} from './HitObject';
 
 /**
  * A parsed beatmap: metadata, difficulty, control points and hit objects.

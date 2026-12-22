@@ -45,9 +45,9 @@ class IoWriteTextResult(BaseModel):
 
     def __init__(
         self,
-        content: StrictStr = _MODEL_FIELD_UNSET,
-        filepath: StrictStr = _MODEL_FIELD_UNSET,
-        written: StrictBool = _MODEL_FIELD_UNSET,
+        content: str = _MODEL_FIELD_UNSET,
+        filepath: str = _MODEL_FIELD_UNSET,
+        written: bool = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -108,4 +108,6 @@ class IoWriteTextResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+IoWriteTextResult.model_rebuild(raise_errors=False)
 

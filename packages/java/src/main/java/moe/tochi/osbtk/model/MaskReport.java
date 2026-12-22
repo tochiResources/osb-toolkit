@@ -75,7 +75,6 @@ public class MaskReport {
 
   public MaskReport() {
   }
-
   /**
    * Creates a new {@code MaskReport} with its required fields populated.
    *

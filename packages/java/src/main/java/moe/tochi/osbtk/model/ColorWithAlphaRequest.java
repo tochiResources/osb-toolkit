@@ -64,7 +64,6 @@ public class ColorWithAlphaRequest {
 
   public ColorWithAlphaRequest() {
   }
-
   /**
    * Creates a new {@code ColorWithAlphaRequest} with its required fields populated.
    *

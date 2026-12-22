@@ -70,7 +70,6 @@ public class TimelineReverseRequest {
 
   public TimelineReverseRequest() {
   }
-
   /**
    * Creates a new {@code TimelineReverseRequest} with its required fields populated.
    *

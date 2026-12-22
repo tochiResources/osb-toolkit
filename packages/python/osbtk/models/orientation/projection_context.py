@@ -55,7 +55,7 @@ class ProjectionContext(BaseModel):
         camera: Camera3dState = _MODEL_FIELD_UNSET,
         rotation_xyz: Vector3 = _MODEL_FIELD_UNSET,
         sprite_scale: Vector2 = _MODEL_FIELD_UNSET,
-        w: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        w: float = _MODEL_FIELD_UNSET,
         world_scale: Vector3 = _MODEL_FIELD_UNSET,
         wvp: Matrix4 = _MODEL_FIELD_UNSET,
         **data: Any,
@@ -142,4 +142,6 @@ class ProjectionContext(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ProjectionContext.model_rebuild(raise_errors=False)
 

@@ -45,7 +45,7 @@ class TimelineContextSelectMapsetRequest(BaseModel):
 
     def __init__(
         self,
-        name: StrictStr = _MODEL_FIELD_UNSET,
+        name: str = _MODEL_FIELD_UNSET,
         timeline: TimelineContext = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -107,4 +107,6 @@ class TimelineContextSelectMapsetRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineContextSelectMapsetRequest.model_rebuild(raise_errors=False)
 

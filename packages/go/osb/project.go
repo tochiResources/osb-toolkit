@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// ProjectService ProjectAPI service
+// ProjectService Project service
 type ProjectService service
 
 type ProjectAPIListRequest struct {

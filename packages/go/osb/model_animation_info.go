@@ -73,7 +73,7 @@ type _AnimationInfo AnimationInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAnimationInfo(activeSpans []ActiveSpan, additive bool, color Color4, commandSplitThreshold float64, endTime float64, exclude bool, flipH bool, flipV bool, index int32, layer int32, loopCount int32, name string, opacity float64, origin OsbOrigin, position Vector2, rotation float64, scale Vector2, sprite int32, startTime float64, texturePath string, triggerCount int32) *AnimationInfo {
+func NewAnimationInfo(activeSpans []ActiveSpan, additive bool, color Color4, commandSplitThreshold float64, endTime float64, exclude bool, flipH bool, flipV bool, layer int32, loopCount int32, name string, opacity float64, origin OsbOrigin, position Vector2, rotation float64, scale Vector2, sprite int32, startTime float64, texturePath string, triggerCount int32) *AnimationInfo {
 	this := AnimationInfo{}
 	this.ActiveSpans = activeSpans
 	this.Additive = additive
@@ -83,7 +83,6 @@ func NewAnimationInfo(activeSpans []ActiveSpan, additive bool, color Color4, com
 	this.Exclude = exclude
 	this.FlipH = flipH
 	this.FlipV = flipV
-	this.Index = index
 	this.Layer = layer
 	this.LoopCount = loopCount
 	this.Name = name
@@ -359,11 +358,6 @@ func (o *AnimationInfo) GetIndexOk() (*int32, bool) {
 		return nil, false
 	}
 	return &o.Index, true
-}
-
-// SetIndex sets field value
-func (o *AnimationInfo) SetIndex(v int32) {
-	o.Index = v
 }
 
 // GetLayer returns the Layer field value
@@ -675,7 +669,6 @@ func (o AnimationInfo) ToMap() (map[string]interface{}, error) {
 	toSerialize["exclude"] = o.Exclude
 	toSerialize["flipH"] = o.FlipH
 	toSerialize["flipV"] = o.FlipV
-	toSerialize["index"] = o.Index
 	toSerialize["layer"] = o.Layer
 	toSerialize["loopCount"] = o.LoopCount
 	toSerialize["name"] = o.Name
@@ -704,7 +697,6 @@ func (o *AnimationInfo) UnmarshalJSON(data []byte) (err error) {
 		"exclude",
 		"flipH",
 		"flipV",
-		"index",
 		"layer",
 		"loopCount",
 		"name",

@@ -49,12 +49,12 @@ class GeneratedSpriteOutput(BaseModel):
 
     def __init__(
         self,
-        index: List[Annotated[int, Field(strict=True, ge=0)]] = _MODEL_FIELD_UNSET,
-        position: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
-        rotation: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        scale: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
-        sprite_path: StrictStr = _MODEL_FIELD_UNSET,
-        uv: List[List[Union[StrictFloat, StrictInt]]] = _MODEL_FIELD_UNSET,
+        index: List[int] = _MODEL_FIELD_UNSET,
+        position: List[float] = _MODEL_FIELD_UNSET,
+        rotation: float = _MODEL_FIELD_UNSET,
+        scale: List[float] = _MODEL_FIELD_UNSET,
+        sprite_path: str = _MODEL_FIELD_UNSET,
+        uv: List[List[float]] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -124,4 +124,6 @@ class GeneratedSpriteOutput(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GeneratedSpriteOutput.model_rebuild(raise_errors=False)
 

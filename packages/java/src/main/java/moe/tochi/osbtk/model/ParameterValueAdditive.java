@@ -58,6 +58,14 @@ public class ParameterValueAdditive {
 
   public ParameterValueAdditive() {
   }
+  /**
+   * Creates a new {@code ParameterValueAdditive} with its required fields populated.
+   *
+   * @param additive the additive value
+   */
+  public ParameterValueAdditive(Double additive) {
+    this.additive = java.util.Objects.requireNonNull(additive, "additive");
+  }
 
   public ParameterValueAdditive additive(@javax.annotation.Nonnull Double additive) {
     this.additive = additive;

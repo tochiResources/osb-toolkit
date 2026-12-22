@@ -43,7 +43,7 @@ class AdapterIdRequest(BaseModel):
 
     def __init__(
         self,
-        id: StrictStr = _MODEL_FIELD_UNSET,
+        id: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class AdapterIdRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AdapterIdRequest.model_rebuild(raise_errors=False)
 

@@ -102,4 +102,6 @@ class WorldRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+WorldRequest.model_rebuild(raise_errors=False)
 

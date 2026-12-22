@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
  * @export

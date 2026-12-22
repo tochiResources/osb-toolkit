@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// StoryboardFieldService StoryboardFieldAPI service
+// StoryboardFieldService StoryboardField service
 type StoryboardFieldService service
 
 type StoryboardFieldAPIGetBoundsCompactRequest struct {

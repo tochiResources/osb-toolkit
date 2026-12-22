@@ -47,8 +47,8 @@ class AssetManifestEntry(BaseModel):
     def __init__(
         self,
         kind: AssetKind = _MODEL_FIELD_UNSET,
-        source: StrictStr = _MODEL_FIELD_UNSET,
-        target: StrictStr = _MODEL_FIELD_UNSET,
+        source: str = _MODEL_FIELD_UNSET,
+        target: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -109,4 +109,6 @@ class AssetManifestEntry(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AssetManifestEntry.model_rebuild(raise_errors=False)
 

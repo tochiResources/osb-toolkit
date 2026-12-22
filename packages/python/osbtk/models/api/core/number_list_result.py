@@ -43,7 +43,7 @@ class NumberListResult(BaseModel):
 
     def __init__(
         self,
-        value: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        value: List[float] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class NumberListResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+NumberListResult.model_rebuild(raise_errors=False)
 

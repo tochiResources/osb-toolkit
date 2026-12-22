@@ -76,7 +76,6 @@ public class LoopDetectRequest {
 
   public LoopDetectRequest() {
   }
-
   /**
    * Creates a new {@code LoopDetectRequest} with its required fields populated.
    *

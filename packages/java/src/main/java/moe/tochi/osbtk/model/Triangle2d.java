@@ -78,7 +78,6 @@ public class Triangle2d {
 
   public Triangle2d() {
   }
-
   /**
    * Creates a new {@code Triangle2d} with its required fields populated.
    *

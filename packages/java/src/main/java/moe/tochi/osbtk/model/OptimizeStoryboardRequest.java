@@ -72,7 +72,6 @@ public class OptimizeStoryboardRequest {
 
   public OptimizeStoryboardRequest() {
   }
-
   /**
    * Creates a new {@code OptimizeStoryboardRequest} with its required fields populated.
    *

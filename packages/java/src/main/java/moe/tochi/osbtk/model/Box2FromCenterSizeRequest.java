@@ -64,7 +64,6 @@ public class Box2FromCenterSizeRequest {
 
   public Box2FromCenterSizeRequest() {
   }
-
   /**
    * Creates a new {@code Box2FromCenterSizeRequest} with its required fields populated.
    *

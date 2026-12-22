@@ -47,8 +47,8 @@ class SubdivisionResult(BaseModel):
     def __init__(
         self,
         cells: List[SubSpriteOutput] = _MODEL_FIELD_UNSET,
-        reason: StrictStr = _MODEL_FIELD_UNSET,
-        subdivided: StrictBool = _MODEL_FIELD_UNSET,
+        reason: str = _MODEL_FIELD_UNSET,
+        subdivided: bool = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -115,4 +115,6 @@ class SubdivisionResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SubdivisionResult.model_rebuild(raise_errors=False)
 

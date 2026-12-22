@@ -72,7 +72,6 @@ public class CommandScaleCommandsRequest {
 
   public CommandScaleCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandScaleCommandsRequest} with its required fields populated.
    *

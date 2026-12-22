@@ -59,7 +59,6 @@ public class Box2CenterRequest {
 
   public Box2CenterRequest() {
   }
-
   /**
    * Creates a new {@code Box2CenterRequest} with its required fields populated.
    *

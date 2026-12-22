@@ -106,4 +106,6 @@ class CubicBezierEasing(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CubicBezierEasing.model_rebuild(raise_errors=False)
 

@@ -84,7 +84,6 @@ public class Scene3d {
 
   public Scene3d() {
   }
-
   /**
    * Creates a new {@code Scene3d} with its required fields populated.
    *

@@ -58,7 +58,6 @@ public class MathSqrtRequest {
 
   public MathSqrtRequest() {
   }
-
   /**
    * Creates a new {@code MathSqrtRequest} with its required fields populated.
    *

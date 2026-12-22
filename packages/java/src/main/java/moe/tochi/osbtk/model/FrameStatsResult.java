@@ -65,7 +65,6 @@ public class FrameStatsResult {
 
   public FrameStatsResult() {
   }
-
   /**
    * Creates a new {@code FrameStatsResult} with its required fields populated.
    *

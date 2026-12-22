@@ -15,11 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.interop.adapter_descriptor import AdapterDescriptor
-from osbtk.models.api.interop.adapter_id_request import AdapterIdRequest
-from osbtk.models.interop.adapter_list import AdapterList
-from osbtk.models.api.interop.adapter_register_request import AdapterRegisterRequest
-from osbtk.models.api.core.bool_result import BoolResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

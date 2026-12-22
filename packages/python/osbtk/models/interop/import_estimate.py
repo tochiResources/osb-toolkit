@@ -53,15 +53,15 @@ class ImportEstimate(BaseModel):
 
     def __init__(
         self,
-        assets: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        commands: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        compositions: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        estimated_seconds: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        estimated_text: StrictStr = _MODEL_FIELD_UNSET,
-        largest_composition: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        layers: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        assets: int = _MODEL_FIELD_UNSET,
+        commands: int = _MODEL_FIELD_UNSET,
+        compositions: int = _MODEL_FIELD_UNSET,
+        estimated_seconds: float = _MODEL_FIELD_UNSET,
+        estimated_text: str = _MODEL_FIELD_UNSET,
+        largest_composition: int = _MODEL_FIELD_UNSET,
+        layers: int = _MODEL_FIELD_UNSET,
         per_composition: List[ImportEstimateComposition] = _MODEL_FIELD_UNSET,
-        samples: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        samples: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -146,4 +146,6 @@ class ImportEstimate(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImportEstimate.model_rebuild(raise_errors=False)
 

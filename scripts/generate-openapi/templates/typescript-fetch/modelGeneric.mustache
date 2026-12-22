@@ -1,19 +1,17 @@
-import { mapValues{{^isDateLibraryString}}{{#vendorExtensions.x-hasDateVars}}, parseDate, parseDateTime, serializeDate, serializeDateTime{{/vendorExtensions.x-hasDateVars}}{{/isDateLibraryString}} } from '../runtime{{importFileExtension}}';
+import { mapValues{{^isDateLibraryString}}{{#vendorExtensions.x-hasDateVars}}, parseDate, parseDateTime, serializeDate, serializeDateTime{{/vendorExtensions.x-hasDateVars}}{{/isDateLibraryString}} } from '{{vendorExtensions.x-osbtk-ts-runtime}}{{importFileExtension}}';
 {{#vendorExtensions.x-osbtk-parent}}
-import type { {{{vendorExtensions.x-osbtk-parent}}} as ParentModel } from './{{vendorExtensions.x-osbtk-parent}}{{importFileExtension}}';
+import type { {{{vendorExtensions.x-osbtk-parent}}} as ParentModel } from '{{vendorExtensions.x-osbtk-ts-parent-import}}{{importFileExtension}}';
 {{/vendorExtensions.x-osbtk-parent}}
-{{#hasImports}}
-{{#tsImports}}
-import type { {{{classname}}} } from './{{filename}}{{importFileExtension}}';
+{{#vendorExtensions.x-osbtk-ts-imports}}
+import type { {{{name}}} } from '{{path}}{{importFileExtension}}';
 import {
-    {{classname}}FromJSON,
-    {{classname}}FromJSONTyped,
-    {{classname}}ToJSON,
-    {{classname}}ToJSONTyped,
-} from './{{filename}}{{importFileExtension}}';
-{{/tsImports}}
+    {{{name}}}FromJSON,
+    {{{name}}}FromJSONTyped,
+    {{{name}}}ToJSON,
+    {{{name}}}ToJSONTyped,
+} from '{{path}}{{importFileExtension}}';
+{{/vendorExtensions.x-osbtk-ts-imports}}
 
-{{/hasImports}}
 {{#discriminator}}
 {{#discriminator.mappedModels}}
 import { type {{modelName}}, {{modelName}}FromJSONTyped, {{modelName}}ToJSON, {{modelName}}ToJSONTyped } from './{{modelName}}{{importFileExtension}}';

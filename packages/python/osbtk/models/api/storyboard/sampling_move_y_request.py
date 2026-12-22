@@ -167,4 +167,6 @@ class SamplingMoveYRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SamplingMoveYRequest.model_rebuild(raise_errors=False)
 

@@ -58,14 +58,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Node2dInfo extends Object2dInfo {
-
-
-
-
-
-
-
-
   public static final String SERIALIZED_NAME_ANCHOR = "anchor";
   @SerializedName(SERIALIZED_NAME_ANCHOR)
   @javax.annotation.Nullable
@@ -128,37 +120,6 @@ public class Node2dInfo extends Object2dInfo {
 
   public Node2dInfo() {
   }
-
-  public Node2dInfo(
-     Integer index
-  ) {
-    this();
-    super.setIndex(index);
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

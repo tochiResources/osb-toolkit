@@ -47,10 +47,10 @@ class StartLoopGroupRequest(BaseModel):
 
     def __init__(
         self,
-        count: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        sprite: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        count: float = _MODEL_FIELD_UNSET,
+        layer: int = _MODEL_FIELD_UNSET,
+        sprite: int = _MODEL_FIELD_UNSET,
+        start_time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -114,4 +114,6 @@ class StartLoopGroupRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+StartLoopGroupRequest.model_rebuild(raise_errors=False)
 

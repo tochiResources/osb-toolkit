@@ -74,7 +74,6 @@ public class LineIntersectRequest {
 
   public LineIntersectRequest() {
   }
-
   /**
    * Creates a new {@code LineIntersectRequest} with its required fields populated.
    *

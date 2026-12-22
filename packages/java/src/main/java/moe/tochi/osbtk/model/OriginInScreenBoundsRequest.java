@@ -74,7 +74,6 @@ public class OriginInScreenBoundsRequest {
 
   public OriginInScreenBoundsRequest() {
   }
-
   /**
    * Creates a new {@code OriginInScreenBoundsRequest} with its required fields populated.
    *

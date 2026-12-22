@@ -120,4 +120,6 @@ class SceneTargetRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SceneTargetRequest.model_rebuild(raise_errors=False)
 

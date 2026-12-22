@@ -71,7 +71,6 @@ public class AtlasResult {
 
   public AtlasResult() {
   }
-
   /**
    * Creates a new {@code AtlasResult} with its required fields populated.
    *

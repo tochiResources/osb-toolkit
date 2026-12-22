@@ -45,9 +45,9 @@ class MathSmoothstepRequest(BaseModel):
 
     def __init__(
         self,
-        edge0: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        edge1: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        x: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        edge0: float = _MODEL_FIELD_UNSET,
+        edge1: float = _MODEL_FIELD_UNSET,
+        x: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -108,4 +108,6 @@ class MathSmoothstepRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MathSmoothstepRequest.model_rebuild(raise_errors=False)
 

@@ -78,7 +78,6 @@ public class CommandSelectCommandsRequest {
 
   public CommandSelectCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandSelectCommandsRequest} with its required fields populated.
    *

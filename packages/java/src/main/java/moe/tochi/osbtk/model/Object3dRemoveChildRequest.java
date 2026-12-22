@@ -64,6 +64,16 @@ public class Object3dRemoveChildRequest {
 
   public Object3dRemoveChildRequest() {
   }
+  /**
+   * Creates a new {@code Object3dRemoveChildRequest} with its required fields populated.
+   *
+   * @param index the index value
+   * @param _object the _object value
+   */
+  public Object3dRemoveChildRequest(Integer index, Object3d _object) {
+    this.index = java.util.Objects.requireNonNull(index, "index");
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+  }
 
   public Object3dRemoveChildRequest index(@javax.annotation.Nonnull Integer index) {
     this.index = index;

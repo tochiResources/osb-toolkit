@@ -15,17 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.beatmap.optional_beatmap_result import OptionalBeatmapResult
-from osbtk.models.timeline.timeline_context import TimelineContext
-from osbtk.models.api.timeline.timeline_context_add_scene_request import TimelineContextAddSceneRequest
-from osbtk.models.api.timeline.timeline_context_assign_difficulty_request import TimelineContextAssignDifficultyRequest
-from osbtk.models.api.timeline.timeline_context_assign_mapset_request import TimelineContextAssignMapsetRequest
-from osbtk.models.api.timeline.timeline_context_create_request import TimelineContextCreateRequest
-from osbtk.models.timeline.timeline_context_info import TimelineContextInfo
-from osbtk.models.api.timeline.timeline_context_request import TimelineContextRequest
-from osbtk.models.api.timeline.timeline_context_select_difficulty_request import TimelineContextSelectDifficultyRequest
-from osbtk.models.api.timeline.timeline_context_select_mapset_request import TimelineContextSelectMapsetRequest
-from osbtk.models.api.timeline.timeline_context_time_request import TimelineContextTimeRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

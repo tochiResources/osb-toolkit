@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// DiagnosticsService DiagnosticsAPI service
+// DiagnosticsService Diagnostics service
 type DiagnosticsService service
 
 type DiagnosticsAPIDiagnoseBeatmapRequest struct {

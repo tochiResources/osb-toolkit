@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { OptimizeOptions } from '../../optimize/OptimizeOptions';
-import {
-    OptimizeOptionsFromJSON,
-    OptimizeOptionsFromJSONTyped,
-    OptimizeOptionsToJSON,
-    OptimizeOptionsToJSONTyped,
-} from '../../optimize/OptimizeOptions';
 import type { ExportSettings } from '../../io/ExportSettings';
 import {
     ExportSettingsFromJSON,
@@ -27,6 +20,13 @@ import {
     ExportSettingsToJSON,
     ExportSettingsToJSONTyped,
 } from '../../io/ExportSettings';
+import type { OptimizeOptions } from '../../optimize/OptimizeOptions';
+import {
+    OptimizeOptionsFromJSON,
+    OptimizeOptionsFromJSONTyped,
+    OptimizeOptionsToJSON,
+    OptimizeOptionsToJSONTyped,
+} from '../../optimize/OptimizeOptions';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
     StoryboardFromJSON,

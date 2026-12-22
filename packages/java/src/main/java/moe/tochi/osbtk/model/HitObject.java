@@ -164,7 +164,6 @@ public class HitObject {
 
   public HitObject() {
   }
-
   /**
    * Creates a new {@code HitObject} with its required fields populated.
    *

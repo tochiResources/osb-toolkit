@@ -66,7 +66,6 @@ public class FitRequest {
 
   public FitRequest() {
   }
-
   /**
    * Creates a new {@code FitRequest} with its required fields populated.
    *

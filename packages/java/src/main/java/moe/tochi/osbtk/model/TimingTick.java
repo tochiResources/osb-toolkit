@@ -74,7 +74,6 @@ public class TimingTick {
 
   public TimingTick() {
   }
-
   /**
    * Creates a new {@code TimingTick} with its required fields populated.
    *

@@ -105,4 +105,6 @@ class TimingPointsResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimingPointsResult.model_rebuild(raise_errors=False)
 

@@ -3,6 +3,7 @@ package osb
 import (
 	"bytes"
 	"encoding/json"
+	"fmt"
 	"io"
 	"net/http"
 	"path"
@@ -38,12 +39,45 @@ func CurrentFilesystemContext() string {
 // JSON response.
 type bridgeExecutor func(request string) (string, error)
 
+// blobExecutor runs a byte-carrying IO request over the raw bridge transport.
+type blobExecutor func(request string, input []byte) (string, []byte, error)
+
+var rawIOOps = map[string]bool{
+	"IO.read": true, "IO.readSync": true,
+	"IO.readBuffer": true, "IO.readBufferSync": true,
+	"IO.readBlob": true, "IO.readBlobSync": true,
+	"IO.write": true, "IO.writeSync": true,
+	"IO.writeBuffer": true, "IO.writeBufferSync": true,
+	"IO.writeBlob": true, "IO.writeBlobSync": true,
+	"IO.append": true, "IO.appendSync": true,
+	"IO.appendBuffer": true, "IO.appendBufferSync": true,
+	"IO.appendBlob": true, "IO.appendBlobSync": true,
+	"IO.readStreamChunk": true, "IO.readStreamChunkSync": true,
+	"IO.writeStreamChunk": true, "IO.writeStreamChunkSync": true,
+	"IO.closeWriteStream": true, "IO.closeWriteStreamSync": true,
+}
+
+func bytesFromJSON(value any) []byte {
+	items, ok := value.([]any)
+	if !ok {
+		return nil
+	}
+	out := make([]byte, 0, len(items))
+	for _, item := range items {
+		if number, ok := item.(float64); ok {
+			out = append(out, byte(number))
+		}
+	}
+	return out
+}
+
 // bridgeTransport is an http.RoundTripper that routes the generated client's
 // requests to the native JSON bridge instead of the network. The operation is
 // the last path segment (which is exactly the native `op`); the request body is
 // merged with it. Bridge errors come back as a 400 so the client raises them.
 type bridgeTransport struct {
-	exec bridgeExecutor
+	exec     bridgeExecutor
+	execBlob blobExecutor
 }
 
 func (transport bridgeTransport) RoundTrip(request *http.Request) (*http.Response, error) {
@@ -59,18 +93,67 @@ func (transport bridgeTransport) RoundTrip(request *http.Request) (*http.Respons
 			}
 		}
 	}
-	body["op"] = path.Base(request.URL.Path)
+	op := path.Base(request.URL.Path)
+	body["op"] = op
 	if _, ok := body["filesystem"]; !ok {
 		body["filesystem"] = CurrentFilesystemContext()
 	}
-	encoded, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-
-	responseText, err := transport.exec(string(encoded))
-	if err != nil {
-		return nil, err
+	responseText := ""
+	if rawIOOps[op] && transport.execBlob != nil {
+		var input []byte
+		if content, ok := body["content"]; ok {
+			input = bytesFromJSON(content)
+			delete(body, "content")
+		}
+		if buffer, ok := body["buffer"].(map[string]any); ok {
+			if content, ok := buffer["content"]; ok {
+				input = bytesFromJSON(content)
+			}
+			delete(body, "buffer")
+		}
+		if blob, ok := body["blob"].(map[string]any); ok {
+			if content, ok := blob["content"]; ok {
+				input = bytesFromJSON(content)
+			}
+			if _, ok := body["mimeType"]; !ok {
+				if mime, ok := blob["mimeType"].(string); ok {
+					body["mimeType"] = mime
+				}
+			}
+			delete(body, "blob")
+		}
+		encoded, err := json.Marshal(body)
+		if err != nil {
+			return nil, err
+		}
+		meta, output, err := transport.execBlob(string(encoded), input)
+		if err != nil {
+			return nil, err
+		}
+		var response map[string]any
+		if err := json.Unmarshal([]byte(meta), &response); err != nil {
+			response = map[string]any{"error": fmt.Sprintf("invalid bridge response: %v", err)}
+		} else if strings.Contains(op, "read") || strings.Contains(op, "write") || strings.HasPrefix(op, "IO.closeWriteStream") {
+			content := make([]int32, len(output))
+			for index, value := range output {
+				content[index] = int32(value)
+			}
+			response["content"] = content
+		}
+		responseBytes, err := json.Marshal(response)
+		if err != nil {
+			return nil, err
+		}
+		responseText = string(responseBytes)
+	} else {
+		encoded, err := json.Marshal(body)
+		if err != nil {
+			return nil, err
+		}
+		responseText, err = transport.exec(string(encoded))
+		if err != nil {
+			return nil, err
+		}
 	}
 
 	status := http.StatusOK

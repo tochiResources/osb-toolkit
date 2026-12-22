@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Object2dService Object2dAPI service
+// Object2dService Object2d service
 type Object2dService service
 
 type Object2dAPIAddChildRequest struct {

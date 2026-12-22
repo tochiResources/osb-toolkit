@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * A request to resize an image (a missing side keeps the aspect ratio).
  * @export

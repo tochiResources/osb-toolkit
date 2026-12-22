@@ -94,7 +94,6 @@ public class IoStat {
 
   public IoStat() {
   }
-
   /**
    * Creates a new {@code IoStat} with its required fields populated.
    *

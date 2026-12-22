@@ -46,9 +46,9 @@ class OptimizeOsuStats(BaseModel):
 
     def __init__(
         self,
-        timing_points_after: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        timing_points_before: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        timing_points_removed: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        timing_points_after: int = _MODEL_FIELD_UNSET,
+        timing_points_before: int = _MODEL_FIELD_UNSET,
+        timing_points_removed: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -109,4 +109,6 @@ class OptimizeOsuStats(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptimizeOsuStats.model_rebuild(raise_errors=False)
 

@@ -286,8 +286,6 @@ func (o AdapterDescriptor) ToMap() (map[string]interface{}, error) {
 	}
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
-	if !IsNil(o.Official) {
-	}
 	toSerialize["version"] = o.Version
 	return toSerialize, nil
 }

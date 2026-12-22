@@ -74,7 +74,6 @@ public class TextImage {
 
   public TextImage() {
   }
-
   /**
    * Creates a new {@code TextImage} with its required fields populated.
    *

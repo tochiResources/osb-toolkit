@@ -14,20 +14,6 @@
 
 import { mapValues } from '../../runtime';
 import type { Object2dInfo as ParentModel } from '../storyboard/Object2dInfo';
-import type { OsbLayer } from '../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
-import type { Object2dInfo } from '../storyboard/Object2dInfo';
-import {
-    Object2dInfoFromJSON,
-    Object2dInfoFromJSONTyped,
-    Object2dInfoToJSON,
-    Object2dInfoToJSONTyped,
-} from '../storyboard/Object2dInfo';
 import type { Node2dInfo } from '../storyboard/Node2dInfo';
 import {
     Node2dInfoFromJSON,
@@ -35,6 +21,20 @@ import {
     Node2dInfoToJSON,
     Node2dInfoToJSONTyped,
 } from '../storyboard/Node2dInfo';
+import type { Object2dInfo } from '../storyboard/Object2dInfo';
+import {
+    Object2dInfoFromJSON,
+    Object2dInfoFromJSONTyped,
+    Object2dInfoToJSON,
+    Object2dInfoToJSONTyped,
+} from '../storyboard/Object2dInfo';
+import type { OsbLayer } from '../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
 
 /**
  * Identity information for a 2D scene.

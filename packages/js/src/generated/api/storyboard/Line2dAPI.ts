@@ -17,67 +17,67 @@ import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type ColorResult,
     ColorResultFromJSON,
     ColorResultToJSON,
-} from '../../models/api/color/ColorResult';
+} from '../../models/index';
 import {
     type DOFSpriteInfo,
     DOFSpriteInfoFromJSON,
     DOFSpriteInfoToJSON,
-} from '../../models/storyboard/DOFSpriteInfo';
+} from '../../models/index';
 import {
     type LODSpriteInfo,
     LODSpriteInfoFromJSON,
     LODSpriteInfoToJSON,
-} from '../../models/storyboard/LODSpriteInfo';
+} from '../../models/index';
 import {
     type Line2dConfigureRequest,
     Line2dConfigureRequestFromJSON,
     Line2dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Line2dConfigureRequest';
+} from '../../models/index';
 import {
     type Line2dInfo,
     Line2dInfoFromJSON,
     Line2dInfoToJSON,
-} from '../../models/storyboard/Line2dInfo';
+} from '../../models/index';
 import {
     type Line2dState,
     Line2dStateFromJSON,
     Line2dStateToJSON,
-} from '../../models/storyboard/Line2dState';
+} from '../../models/index';
 import {
     type Object2dRequest,
     Object2dRequestFromJSON,
     Object2dRequestToJSON,
-} from '../../models/api/storyboard/Object2dRequest';
+} from '../../models/index';
 import {
     type Object2dStateRequest,
     Object2dStateRequestFromJSON,
     Object2dStateRequestToJSON,
-} from '../../models/api/storyboard/Object2dStateRequest';
+} from '../../models/index';
 import {
     type Object2dTimeRequest,
     Object2dTimeRequestFromJSON,
     Object2dTimeRequestToJSON,
-} from '../../models/api/storyboard/Object2dTimeRequest';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type StringResult,
     StringResultFromJSON,
     StringResultToJSON,
-} from '../../models/api/core/StringResult';
+} from '../../models/index';
 import {
     type Vector2Result,
     Vector2ResultFromJSON,
     Vector2ResultToJSON,
-} from '../../models/api/core/Vector2Result';
+} from '../../models/index';
 
 /**
  * 

@@ -102,4 +102,6 @@ class AdapterRegisterRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AdapterRegisterRequest.model_rebuild(raise_errors=False)
 

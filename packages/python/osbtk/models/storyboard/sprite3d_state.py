@@ -24,13 +24,13 @@ from osbtk.models.color.color4 import Color4
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.core.matrix4 import Matrix4
+from osbtk.models.storyboard.node3d_state import Node3dState
 from osbtk.models.storyboard.sorter_type import SorterType
 from osbtk.models.core.vector3 import Vector3
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.node3d_state import Node3dState
 class Sprite3dState(Node3dState):
     """
     Sampled state of a 3D sprite.
@@ -175,4 +175,6 @@ class Sprite3dState(Node3dState):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Sprite3dState.model_rebuild(raise_errors=False)
 

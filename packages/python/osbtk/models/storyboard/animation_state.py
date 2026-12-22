@@ -21,12 +21,12 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.color.color4 import Color4
+from osbtk.models.storyboard.sprite_state import SpriteState
 from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.sprite_state import SpriteState
 class AnimationState(SpriteState):
     """
     A sprite's sampled state for an animation sprite.
@@ -122,4 +122,6 @@ class AnimationState(SpriteState):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AnimationState.model_rebuild(raise_errors=False)
 

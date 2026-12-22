@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
-import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
-} from '../../command/StoryboardCommandKind';
-import type { StoryboardCommand } from '../../command/StoryboardCommand';
-import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
-} from '../../command/StoryboardCommand';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
     Channel2dFromJSON,
@@ -41,6 +27,20 @@ import {
     ChannelAxisToJSON,
     ChannelAxisToJSONTyped,
 } from '../../keyframe/ChannelAxis';
+import type { StoryboardCommand } from '../../command/StoryboardCommand';
+import {
+    StoryboardCommandFromJSON,
+    StoryboardCommandFromJSONTyped,
+    StoryboardCommandToJSON,
+    StoryboardCommandToJSONTyped,
+} from '../../command/StoryboardCommand';
+import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
+import {
+    StoryboardCommandKindFromJSON,
+    StoryboardCommandKindFromJSONTyped,
+    StoryboardCommandKindToJSON,
+    StoryboardCommandKindToJSONTyped,
+} from '../../command/StoryboardCommandKind';
 
 /**
  * Add seeded jitter to keyframe values within the requested range and step.

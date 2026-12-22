@@ -127,4 +127,6 @@ class OptimizeReduceKeyframesRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptimizeReduceKeyframesRequest.model_rebuild(raise_errors=False)
 

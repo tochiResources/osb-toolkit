@@ -60,7 +60,6 @@ public class IoReadResult {
 
   public IoReadResult() {
   }
-
   /**
    * Creates a new {@code IoReadResult} with its required fields populated.
    *

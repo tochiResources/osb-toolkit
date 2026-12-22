@@ -16,21 +16,22 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+from pydantic import field_validator
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from osbtk.models.keyframe.channel2d import Channel2d
+from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
+from osbtk.models.easing.easing import Easing
 from osbtk.models.easing.easing_value import EasingValue
+from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.models.command.storyboard_command import StoryboardCommand
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.easing.osb_easing import OsbEasing
-from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
-from osbtk.models.easing.easing import Easing
 _MODEL_FIELD_UNSET: Any = object()
 
 
@@ -61,7 +62,6 @@ class KeyframeEaseKeyframesRequest(BaseModel):
         if isinstance(value, (OsbEasing, CubicBezierEasing, Easing)):
             return EasingValue(value)
         return value
-
     def __init__(
         self,
         easing: EasingValue = _MODEL_FIELD_UNSET,
@@ -155,4 +155,6 @@ class KeyframeEaseKeyframesRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+KeyframeEaseKeyframesRequest.model_rebuild(raise_errors=False)
 

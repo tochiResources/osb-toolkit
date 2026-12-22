@@ -70,7 +70,6 @@ public class SqliteMountRequest {
 
   public SqliteMountRequest() {
   }
-
   /**
    * Creates a new {@code SqliteMountRequest} with its required fields populated.
    *

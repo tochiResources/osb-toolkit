@@ -17,6 +17,8 @@ import (
 type nativeLibrary struct {
 	version     func() *byte
 	exec        func(*byte) *byte
+	execBlob    func(*byte, *byte, uintptr, **byte, **byte, *uintptr) int32
+	bytesFree   func(*byte, uintptr)
 	stringFree  func(*byte)
 	runtimeNew  func(float64, float64) uintptr
 	runtimeFree func(uintptr)
@@ -41,7 +43,7 @@ func libraryNames() []string {
 }
 
 // findLibrary locates the cdylib from OSBTK_NATIVE_LIB, next to the executable
-// or working directory, or by walking up to a cargo target/{release,debug}
+// or working directory, or by walking up to a cargo target/{debug,release}
 // directory. As a final fallback it returns the platform library name so the
 // OS loader can resolve a system-installed library from its search path.
 func findLibrary() (string, error) {
@@ -68,7 +70,7 @@ func findLibrary() (string, error) {
 		directory := root
 		for depth := 0; depth < 8; depth++ {
 			for _, name := range names {
-				for _, profile := range []string{"release", "debug"} {
+				for _, profile := range []string{"debug", "release"} {
 					candidate := filepath.Join(directory, "target", profile, name)
 					if _, err := os.Stat(candidate); err == nil {
 						return candidate, nil
@@ -100,6 +102,8 @@ func loadNative() (*nativeLibrary, error) {
 		library := &nativeLibrary{}
 		purego.RegisterLibFunc(&library.version, handle, "osbtk_version")
 		purego.RegisterLibFunc(&library.exec, handle, "osbtk_exec")
+		purego.RegisterLibFunc(&library.execBlob, handle, "osbtk_exec_blob")
+		purego.RegisterLibFunc(&library.bytesFree, handle, "osbtk_bytes_free")
 		purego.RegisterLibFunc(&library.stringFree, handle, "osbtk_string_free")
 		purego.RegisterLibFunc(&library.runtimeNew, handle, "osbtk_runtime_new")
 		purego.RegisterLibFunc(&library.runtimeFree, handle, "osbtk_runtime_free")
@@ -136,6 +140,33 @@ func (library *nativeLibrary) callExec(request string) (string, error) {
 	text := goString(result)
 	library.stringFree(result)
 	return text, nil
+}
+
+// callExecBlob runs a byte-carrying IO request over the raw bridge transport.
+func (library *nativeLibrary) callExecBlob(request string, input []byte) (string, []byte, error) {
+	buffer := cString(request)
+	var inputPtr *byte
+	if len(input) > 0 {
+		inputPtr = &input[0]
+	}
+	var outJSON *byte
+	var outData *byte
+	var outLen uintptr
+	library.execBlob(&buffer[0], inputPtr, uintptr(len(input)), &outJSON, &outData, &outLen)
+	runtime.KeepAlive(buffer)
+	runtime.KeepAlive(input)
+	if outJSON == nil {
+		return "", nil, fmt.Errorf("osb: null response")
+	}
+	meta := goString(outJSON)
+	library.stringFree(outJSON)
+	var output []byte
+	if outData != nil && outLen > 0 {
+		output = make([]byte, int(outLen))
+		copy(output, unsafe.Slice(outData, int(outLen)))
+		library.bytesFree(outData, outLen)
+	}
+	return meta, output, nil
 }
 
 // Version returns the native runtime version string.

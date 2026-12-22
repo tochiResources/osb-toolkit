@@ -86,7 +86,6 @@ public class ImportStructure {
 
   public ImportStructure() {
   }
-
   /**
    * Creates a new {@code ImportStructure} with its required fields populated.
    *

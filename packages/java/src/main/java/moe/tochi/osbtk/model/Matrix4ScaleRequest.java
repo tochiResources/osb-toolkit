@@ -59,7 +59,6 @@ public class Matrix4ScaleRequest {
 
   public Matrix4ScaleRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4ScaleRequest} with its required fields populated.
    *

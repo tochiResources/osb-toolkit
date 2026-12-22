@@ -103,7 +103,6 @@ public class CommandRequest {
 
   public CommandRequest() {
   }
-
   /**
    * Creates a new {@code CommandRequest} with its required fields populated.
    *

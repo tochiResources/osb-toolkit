@@ -69,7 +69,6 @@ public class Vector3LerpRequest {
 
   public Vector3LerpRequest() {
   }
-
   /**
    * Creates a new {@code Vector3LerpRequest} with its required fields populated.
    *

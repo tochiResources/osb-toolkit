@@ -79,7 +79,6 @@ public class KeyframeScaleKeyframesRequest {
 
   public KeyframeScaleKeyframesRequest() {
   }
-
   /**
    * Creates a new {@code KeyframeScaleKeyframesRequest} with its required fields populated.
    *

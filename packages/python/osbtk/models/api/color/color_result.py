@@ -102,4 +102,6 @@ class ColorResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorResult.model_rebuild(raise_errors=False)
 

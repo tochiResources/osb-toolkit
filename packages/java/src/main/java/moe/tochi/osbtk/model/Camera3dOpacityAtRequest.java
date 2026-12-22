@@ -64,7 +64,6 @@ public class Camera3dOpacityAtRequest {
 
   public Camera3dOpacityAtRequest() {
   }
-
   /**
    * Creates a new {@code Camera3dOpacityAtRequest} with its required fields populated.
    *

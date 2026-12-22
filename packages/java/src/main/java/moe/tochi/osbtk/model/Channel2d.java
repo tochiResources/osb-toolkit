@@ -61,7 +61,6 @@ public class Channel2d {
 
   public Channel2d() {
   }
-
   /**
    * Creates a new {@code Channel2d} with its required fields populated.
    *

@@ -53,13 +53,13 @@ class ImportPlan(BaseModel):
 
     def __init__(
         self,
-        composition: StrictStr = _MODEL_FIELD_UNSET,
-        duration: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        height: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        composition: str = _MODEL_FIELD_UNSET,
+        duration: float = _MODEL_FIELD_UNSET,
+        height: float = _MODEL_FIELD_UNSET,
         layers: List[ImportPlanLayer] = _MODEL_FIELD_UNSET,
         structure: ImportStructure = _MODEL_FIELD_UNSET,
-        time_offset: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        width: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        time_offset: float = _MODEL_FIELD_UNSET,
+        width: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -150,4 +150,6 @@ class ImportPlan(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImportPlan.model_rebuild(raise_errors=False)
 

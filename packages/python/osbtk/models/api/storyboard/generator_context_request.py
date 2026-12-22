@@ -154,4 +154,6 @@ class GeneratorContextRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GeneratorContextRequest.model_rebuild(raise_errors=False)
 

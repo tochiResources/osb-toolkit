@@ -113,4 +113,6 @@ class RenderPlanBakesRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+RenderPlanBakesRequest.model_rebuild(raise_errors=False)
 

@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.scene.camera3d_kind import Camera3dKind
+from osbtk.models.storyboard.node3d_info import Node3dInfo
 from osbtk.models.storyboard.object3d_info import Object3dInfo
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.storyboard.sorter_type import SorterType
@@ -31,7 +32,6 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.node3d_info import Node3dInfo
 class Camera3dInfo(Node3dInfo):
     """
     Identity information for a 3D camera.
@@ -233,4 +233,6 @@ class Camera3dInfo(Node3dInfo):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Camera3dInfo.model_rebuild(raise_errors=False)
 

@@ -44,8 +44,8 @@ class MaskPoint(BaseModel):
 
     def __init__(
         self,
-        x: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        y: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        x: float = _MODEL_FIELD_UNSET,
+        y: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -103,4 +103,6 @@ class MaskPoint(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MaskPoint.model_rebuild(raise_errors=False)
 

@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { ColorStop } from '../../color/ColorStop';
-import {
-    ColorStopFromJSON,
-    ColorStopFromJSONTyped,
-    ColorStopToJSON,
-    ColorStopToJSONTyped,
-} from '../../color/ColorStop';
 import type { ColorSpace } from '../../color/ColorSpace';
 import {
     ColorSpaceFromJSON,
@@ -27,6 +20,13 @@ import {
     ColorSpaceToJSON,
     ColorSpaceToJSONTyped,
 } from '../../color/ColorSpace';
+import type { ColorStop } from '../../color/ColorStop';
+import {
+    ColorStopFromJSON,
+    ColorStopFromJSONTyped,
+    ColorStopToJSON,
+    ColorStopToJSONTyped,
+} from '../../color/ColorStop';
 
 /**
  * Build a color keyframe channel by sampling a gradient across a time range.

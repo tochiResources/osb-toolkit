@@ -17,12 +17,12 @@ import {
     type LoopDetectRequest,
     LoopDetectRequestFromJSON,
     LoopDetectRequestToJSON,
-} from '../../models/api/loops/LoopDetectRequest';
+} from '../../models/index';
 import {
     type LoopDetectResult,
     LoopDetectResultFromJSON,
     LoopDetectResultToJSON,
-} from '../../models/api/loops/LoopDetectResult';
+} from '../../models/index';
 
 /**
  * 

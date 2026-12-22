@@ -112,4 +112,6 @@ class CommandMergeCommandsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandMergeCommandsRequest.model_rebuild(raise_errors=False)
 

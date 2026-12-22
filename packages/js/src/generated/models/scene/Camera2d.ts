@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { Channel2d } from '../keyframe/Channel2d';
+import {
+    Channel2dFromJSON,
+    Channel2dFromJSONTyped,
+    Channel2dToJSON,
+    Channel2dToJSONTyped,
+} from '../keyframe/Channel2d';
 import type { Node2d } from '../storyboard/Node2d';
 import {
     Node2dFromJSON,
@@ -27,13 +34,6 @@ import {
     TransformTimeline2dToJSON,
     TransformTimeline2dToJSONTyped,
 } from '../storyboard/TransformTimeline2d';
-import type { Channel2d } from '../keyframe/Channel2d';
-import {
-    Channel2dFromJSON,
-    Channel2dFromJSONTyped,
-    Channel2dToJSON,
-    Channel2dToJSONTyped,
-} from '../keyframe/Channel2d';
 
 /**
  * A 2D camera node: pan, zoom, roll and anchor channels plus node-level

@@ -17,47 +17,47 @@ import {
     type CreateSampleRequest,
     CreateSampleRequestFromJSON,
     CreateSampleRequestToJSON,
-} from '../../models/api/storyboard/CreateSampleRequest';
+} from '../../models/index';
 import {
     type OkResult,
     OkResultFromJSON,
     OkResultToJSON,
-} from '../../models/api/core/OkResult';
+} from '../../models/index';
 import {
     type SampleConfigureRequest,
     SampleConfigureRequestFromJSON,
     SampleConfigureRequestToJSON,
-} from '../../models/api/storyboard/SampleConfigureRequest';
+} from '../../models/index';
 import {
     type SampleExcludeRequest,
     SampleExcludeRequestFromJSON,
     SampleExcludeRequestToJSON,
-} from '../../models/api/storyboard/SampleExcludeRequest';
+} from '../../models/index';
 import {
     type SampleHandle,
     SampleHandleFromJSON,
     SampleHandleToJSON,
-} from '../../models/storyboard/SampleHandle';
+} from '../../models/index';
 import {
     type SampleHandleRequest,
     SampleHandleRequestFromJSON,
     SampleHandleRequestToJSON,
-} from '../../models/api/storyboard/SampleHandleRequest';
+} from '../../models/index';
 import {
     type SampleInfo,
     SampleInfoFromJSON,
     SampleInfoToJSON,
-} from '../../models/storyboard/SampleInfo';
+} from '../../models/index';
 import {
     type SampleWriteOsbRequest,
     SampleWriteOsbRequestFromJSON,
     SampleWriteOsbRequestToJSON,
-} from '../../models/api/storyboard/SampleWriteOsbRequest';
+} from '../../models/index';
 import {
     type StringResult,
     StringResultFromJSON,
     StringResultToJSON,
-} from '../../models/api/core/StringResult';
+} from '../../models/index';
 
 /**
  * 

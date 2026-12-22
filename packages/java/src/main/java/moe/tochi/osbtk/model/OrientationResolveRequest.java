@@ -65,7 +65,6 @@ public class OrientationResolveRequest {
 
   public OrientationResolveRequest() {
   }
-
   /**
    * Creates a new {@code OrientationResolveRequest} with its required fields populated.
    *

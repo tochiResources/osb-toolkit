@@ -72,7 +72,6 @@ public class CommandMapCommandsRequest {
 
   public CommandMapCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandMapCommandsRequest} with its required fields populated.
    *

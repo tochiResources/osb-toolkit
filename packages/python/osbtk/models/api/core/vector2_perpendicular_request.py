@@ -102,4 +102,6 @@ class Vector2PerpendicularRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector2PerpendicularRequest.model_rebuild(raise_errors=False)
 

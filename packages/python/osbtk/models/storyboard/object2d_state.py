@@ -118,4 +118,6 @@ class Object2dState(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Object2dState.model_rebuild(raise_errors=False)
 

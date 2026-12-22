@@ -49,7 +49,7 @@ class ImageBevel(BaseModel):
         self,
         highlight: ImageColor = _MODEL_FIELD_UNSET,
         shadow: ImageColor = _MODEL_FIELD_UNSET,
-        strength: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        strength: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -116,4 +116,6 @@ class ImageBevel(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImageBevel.model_rebuild(raise_errors=False)
 

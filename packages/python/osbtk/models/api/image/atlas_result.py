@@ -48,8 +48,8 @@ class AtlasResult(BaseModel):
     def __init__(
         self,
         frames: List[AtlasFrame] = _MODEL_FIELD_UNSET,
-        height: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        width: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        height: int = _MODEL_FIELD_UNSET,
+        width: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -116,4 +116,6 @@ class AtlasResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AtlasResult.model_rebuild(raise_errors=False)
 

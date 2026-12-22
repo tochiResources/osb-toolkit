@@ -21,6 +21,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../color/Color4';
+import type { Object2dState } from '../storyboard/Object2dState';
+import {
+    Object2dStateFromJSON,
+    Object2dStateFromJSONTyped,
+    Object2dStateToJSON,
+    Object2dStateToJSONTyped,
+} from '../storyboard/Object2dState';
 import type { Vector2 } from '../core/Vector2';
 import {
     Vector2FromJSON,

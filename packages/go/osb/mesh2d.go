@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Mesh2dService Mesh2dAPI service
+// Mesh2dService Mesh2d service
 type Mesh2dService service
 
 type Mesh2dAPIAdditiveAtRequest struct {

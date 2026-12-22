@@ -74,7 +74,6 @@ public class AdapterCapability {
 
   public AdapterCapability() {
   }
-
   /**
    * Creates a new {@code AdapterCapability} with its required fields populated.
    *

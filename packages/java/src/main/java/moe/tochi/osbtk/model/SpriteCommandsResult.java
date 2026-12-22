@@ -73,7 +73,6 @@ public class SpriteCommandsResult {
 
   public SpriteCommandsResult() {
   }
-
   /**
    * Creates a new {@code SpriteCommandsResult} with its required fields populated.
    *

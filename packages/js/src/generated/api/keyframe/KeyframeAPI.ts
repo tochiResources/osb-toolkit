@@ -17,117 +17,117 @@ import {
     type ChannelResult,
     ChannelResultFromJSON,
     ChannelResultToJSON,
-} from '../../models/api/keyframe/ChannelResult';
+} from '../../models/index';
 import {
     type HelperRequest,
     HelperRequestFromJSON,
     HelperRequestToJSON,
-} from '../../models/api/core/HelperRequest';
+} from '../../models/index';
 import {
     type HelperResult,
     HelperResultFromJSON,
     HelperResultToJSON,
-} from '../../models/api/core/HelperResult';
+} from '../../models/index';
 import {
     type KeyframeAlignKeyframesRequest,
     KeyframeAlignKeyframesRequestFromJSON,
     KeyframeAlignKeyframesRequestToJSON,
-} from '../../models/api/keyframe/KeyframeAlignKeyframesRequest';
+} from '../../models/index';
 import {
     type KeyframeEaseKeyframesRequest,
     KeyframeEaseKeyframesRequestFromJSON,
     KeyframeEaseKeyframesRequestToJSON,
-} from '../../models/api/keyframe/KeyframeEaseKeyframesRequest';
+} from '../../models/index';
 import {
     type KeyframeFlattenRequest,
     KeyframeFlattenRequestFromJSON,
     KeyframeFlattenRequestToJSON,
-} from '../../models/api/keyframe/KeyframeFlattenRequest';
+} from '../../models/index';
 import {
     type KeyframeLoopKeyframesRequest,
     KeyframeLoopKeyframesRequestFromJSON,
     KeyframeLoopKeyframesRequestToJSON,
-} from '../../models/api/keyframe/KeyframeLoopKeyframesRequest';
+} from '../../models/index';
 import {
     type KeyframeMergeKeyframesRequest,
     KeyframeMergeKeyframesRequestFromJSON,
     KeyframeMergeKeyframesRequestToJSON,
-} from '../../models/api/keyframe/KeyframeMergeKeyframesRequest';
+} from '../../models/index';
 import {
     type KeyframeMirrorRequest,
     KeyframeMirrorRequestFromJSON,
     KeyframeMirrorRequestToJSON,
-} from '../../models/api/keyframe/KeyframeMirrorRequest';
+} from '../../models/index';
 import {
     type KeyframeOffsetKeyframesRequest,
     KeyframeOffsetKeyframesRequestFromJSON,
     KeyframeOffsetKeyframesRequestToJSON,
-} from '../../models/api/keyframe/KeyframeOffsetKeyframesRequest';
+} from '../../models/index';
 import {
     type KeyframePulseRequest,
     KeyframePulseRequestFromJSON,
     KeyframePulseRequestToJSON,
-} from '../../models/api/keyframe/KeyframePulseRequest';
+} from '../../models/index';
 import {
     type KeyframeRandomizeRequest,
     KeyframeRandomizeRequestFromJSON,
     KeyframeRandomizeRequestToJSON,
-} from '../../models/api/keyframe/KeyframeRandomizeRequest';
+} from '../../models/index';
 import {
     type KeyframeRepeatKeyframesRequest,
     KeyframeRepeatKeyframesRequestFromJSON,
     KeyframeRepeatKeyframesRequestToJSON,
-} from '../../models/api/keyframe/KeyframeRepeatKeyframesRequest';
+} from '../../models/index';
 import {
     type KeyframeResampleKeyframesRequest,
     KeyframeResampleKeyframesRequestFromJSON,
     KeyframeResampleKeyframesRequestToJSON,
-} from '../../models/api/keyframe/KeyframeResampleKeyframesRequest';
+} from '../../models/index';
 import {
     type KeyframeReverseKeyframesRequest,
     KeyframeReverseKeyframesRequestFromJSON,
     KeyframeReverseKeyframesRequestToJSON,
-} from '../../models/api/keyframe/KeyframeReverseKeyframesRequest';
+} from '../../models/index';
 import {
     type KeyframeScaleKeyframesRequest,
     KeyframeScaleKeyframesRequestFromJSON,
     KeyframeScaleKeyframesRequestToJSON,
-} from '../../models/api/keyframe/KeyframeScaleKeyframesRequest';
+} from '../../models/index';
 import {
     type KeyframeScatterRequest,
     KeyframeScatterRequestFromJSON,
     KeyframeScatterRequestToJSON,
-} from '../../models/api/keyframe/KeyframeScatterRequest';
+} from '../../models/index';
 import {
     type KeyframeSimplifyKeyframesRequest,
     KeyframeSimplifyKeyframesRequestFromJSON,
     KeyframeSimplifyKeyframesRequestToJSON,
-} from '../../models/api/keyframe/KeyframeSimplifyKeyframesRequest';
+} from '../../models/index';
 import {
     type KeyframeSmoothKeyframesRequest,
     KeyframeSmoothKeyframesRequestFromJSON,
     KeyframeSmoothKeyframesRequestToJSON,
-} from '../../models/api/keyframe/KeyframeSmoothKeyframesRequest';
+} from '../../models/index';
 import {
     type KeyframeStaggerRequest,
     KeyframeStaggerRequestFromJSON,
     KeyframeStaggerRequestToJSON,
-} from '../../models/api/keyframe/KeyframeStaggerRequest';
+} from '../../models/index';
 import {
     type KeyframeTransformResult,
     KeyframeTransformResultFromJSON,
     KeyframeTransformResultToJSON,
-} from '../../models/api/keyframe/KeyframeTransformResult';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type Vector3ListResult,
     Vector3ListResultFromJSON,
     Vector3ListResultToJSON,
-} from '../../models/api/core/Vector3ListResult';
+} from '../../models/index';
 
 /**
  * 

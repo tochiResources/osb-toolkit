@@ -58,7 +58,6 @@ public class BeatmapNameRequest {
 
   public BeatmapNameRequest() {
   }
-
   /**
    * Creates a new {@code BeatmapNameRequest} with its required fields populated.
    *

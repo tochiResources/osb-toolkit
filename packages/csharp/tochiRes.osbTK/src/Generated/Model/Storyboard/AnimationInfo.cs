@@ -34,7 +34,6 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "AnimationInfo")]
     public partial class AnimationInfo : SpriteInfo, IValidatableObject
     {
-
         /// <summary>
         /// Initializes a new instance of the <see cref="AnimationInfo" /> class.
         /// </summary>

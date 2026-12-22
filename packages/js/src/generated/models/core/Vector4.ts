@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * A 4D vector.
  * @export

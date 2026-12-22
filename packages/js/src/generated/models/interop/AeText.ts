@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
+import type { AeKernRun } from './AeKernRun';
+import {
+    AeKernRunFromJSON,
+    AeKernRunFromJSONTyped,
+    AeKernRunToJSON,
+    AeKernRunToJSONTyped,
+} from './AeKernRun';
 import type { AeTextAnimator } from './AeTextAnimator';
 import {
     AeTextAnimatorFromJSON,
@@ -27,13 +34,6 @@ import {
     AeTextBoxToJSON,
     AeTextBoxToJSONTyped,
 } from './AeTextBox';
-import type { AeKernRun } from './AeKernRun';
-import {
-    AeKernRunFromJSON,
-    AeKernRunFromJSONTyped,
-    AeKernRunToJSON,
-    AeKernRunToJSONTyped,
-} from './AeKernRun';
 import type { AeTextParagraphRun } from './AeTextParagraphRun';
 import {
     AeTextParagraphRunFromJSON,

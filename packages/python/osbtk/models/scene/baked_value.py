@@ -20,6 +20,8 @@ from typing import Any, List, Optional
 from osbtk.models.scene.baked_value_color import BakedValueColor
 from osbtk.models.scene.baked_value_scalar import BakedValueScalar
 from osbtk.models.scene.baked_value_vector2 import BakedValueVector2
+from osbtk.models.color.color4 import Color4
+from osbtk.models.core.vector2 import Vector2
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self

@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { OsbLayer } from '../../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../../core/OsbLayer';
-import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from '../../storyboard/LODSpriteInfo';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
     ActiveSpanFromJSON,
@@ -34,6 +20,41 @@ import {
     ActiveSpanToJSON,
     ActiveSpanToJSONTyped,
 } from '../../storyboard/ActiveSpan';
+import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
+import {
+    DOFSpriteInfoFromJSON,
+    DOFSpriteInfoFromJSONTyped,
+    DOFSpriteInfoToJSON,
+    DOFSpriteInfoToJSONTyped,
+} from '../../storyboard/DOFSpriteInfo';
+import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from '../../storyboard/LODSpriteInfo';
+import type { Object3d } from '../../storyboard/Object3d';
+import {
+    Object3dFromJSON,
+    Object3dFromJSONTyped,
+    Object3dToJSON,
+    Object3dToJSONTyped,
+} from '../../storyboard/Object3d';
+import type { Object3dConfigureRequest } from './Object3dConfigureRequest';
+import {
+    Object3dConfigureRequestFromJSON,
+    Object3dConfigureRequestFromJSONTyped,
+    Object3dConfigureRequestToJSON,
+    Object3dConfigureRequestToJSONTyped,
+} from './Object3dConfigureRequest';
+import type { OsbLayer } from '../../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../../core/OsbLayer';
 import type { SorterType } from '../../storyboard/SorterType';
 import {
     SorterTypeFromJSON,
@@ -48,20 +69,6 @@ import {
     Vector3ToJSON,
     Vector3ToJSONTyped,
 } from '../../core/Vector3';
-import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
-import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
-} from '../../storyboard/DOFSpriteInfo';
-import type { Object3d } from '../../storyboard/Object3d';
-import {
-    Object3dFromJSON,
-    Object3dFromJSONTyped,
-    Object3dToJSON,
-    Object3dToJSONTyped,
-} from '../../storyboard/Object3d';
 
 /**
  * Set a 3D node's static configuration (the shared object configuration plus origin, pivot, depth and sorting).

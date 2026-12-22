@@ -102,4 +102,6 @@ class Scene2dGenerateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Scene2dGenerateRequest.model_rebuild(raise_errors=False)
 

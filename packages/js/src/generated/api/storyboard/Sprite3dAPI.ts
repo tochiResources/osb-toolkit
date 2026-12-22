@@ -17,82 +17,82 @@ import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type ColorResult,
     ColorResultFromJSON,
     ColorResultToJSON,
-} from '../../models/api/color/ColorResult';
+} from '../../models/index';
 import {
     type DOFSpriteInfo,
     DOFSpriteInfoFromJSON,
     DOFSpriteInfoToJSON,
-} from '../../models/storyboard/DOFSpriteInfo';
+} from '../../models/index';
 import {
     type LODSpriteInfo,
     LODSpriteInfoFromJSON,
     LODSpriteInfoToJSON,
-} from '../../models/storyboard/LODSpriteInfo';
+} from '../../models/index';
 import {
     type Object3dAdditiveRequest,
     Object3dAdditiveRequestFromJSON,
     Object3dAdditiveRequestToJSON,
-} from '../../models/api/storyboard/Object3dAdditiveRequest';
+} from '../../models/index';
 import {
     type Object3dRequest,
     Object3dRequestFromJSON,
     Object3dRequestToJSON,
-} from '../../models/api/storyboard/Object3dRequest';
+} from '../../models/index';
 import {
     type Object3dStateRequest,
     Object3dStateRequestFromJSON,
     Object3dStateRequestToJSON,
-} from '../../models/api/storyboard/Object3dStateRequest';
+} from '../../models/index';
 import {
     type Object3dTimeRequest,
     Object3dTimeRequestFromJSON,
     Object3dTimeRequestToJSON,
-} from '../../models/api/storyboard/Object3dTimeRequest';
+} from '../../models/index';
 import {
     type Object3dWriteOsbRequest,
     Object3dWriteOsbRequestFromJSON,
     Object3dWriteOsbRequestToJSON,
-} from '../../models/api/storyboard/Object3dWriteOsbRequest';
+} from '../../models/index';
 import {
     type OkResult,
     OkResultFromJSON,
     OkResultToJSON,
-} from '../../models/api/core/OkResult';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type Sprite3dConfigureRequest,
     Sprite3dConfigureRequestFromJSON,
     Sprite3dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Sprite3dConfigureRequest';
+} from '../../models/index';
 import {
     type Sprite3dInfo,
     Sprite3dInfoFromJSON,
     Sprite3dInfoToJSON,
-} from '../../models/storyboard/Sprite3dInfo';
+} from '../../models/index';
 import {
     type Sprite3dState,
     Sprite3dStateFromJSON,
     Sprite3dStateToJSON,
-} from '../../models/storyboard/Sprite3dState';
+} from '../../models/index';
 import {
     type StringResult,
     StringResultFromJSON,
     StringResultToJSON,
-} from '../../models/api/core/StringResult';
+} from '../../models/index';
 import {
     type Vector3Result,
     Vector3ResultFromJSON,
     Vector3ResultToJSON,
-} from '../../models/api/core/Vector3Result';
+} from '../../models/index';
 
 /**
  * 

@@ -64,6 +64,16 @@ public class ImageGradientMapCreateRequest {
 
   public ImageGradientMapCreateRequest() {
   }
+  /**
+   * Creates a new {@code ImageGradientMapCreateRequest} with its required fields populated.
+   *
+   * @param black the black value
+   * @param white the white value
+   */
+  public ImageGradientMapCreateRequest(ImageColor black, ImageColor white) {
+    this.black = java.util.Objects.requireNonNull(black, "black");
+    this.white = java.util.Objects.requireNonNull(white, "white");
+  }
 
   public ImageGradientMapCreateRequest black(@javax.annotation.Nonnull ImageColor black) {
     this.black = black;

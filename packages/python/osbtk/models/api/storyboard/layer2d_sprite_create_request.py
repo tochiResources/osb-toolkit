@@ -25,9 +25,13 @@ from osbtk.models.storyboard.layer2d import Layer2d
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.core.osb_loop_type import OsbLoopType
 from osbtk.models.core.osb_origin import OsbOrigin
+from osbtk.models.api.storyboard.sprite2d_create_request import Sprite2dCreateRequest
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
+
+_MODEL_FIELD_UNSET: Any = object()
+
 
 class Layer2dSpriteCreateRequest(BaseModel):
     """
@@ -56,6 +60,19 @@ class Layer2dSpriteCreateRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        texture_path: str = _MODEL_FIELD_UNSET,
+        layer: Layer2d = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if texture_path is not _MODEL_FIELD_UNSET:
+            data["texture_path"] = texture_path
+        if layer is not _MODEL_FIELD_UNSET:
+            data["layer"] = layer
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -162,4 +179,6 @@ class Layer2dSpriteCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Layer2dSpriteCreateRequest.model_rebuild(raise_errors=False)
 

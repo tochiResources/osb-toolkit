@@ -20,6 +20,13 @@ import {
     ImageColorToJSON,
     ImageColorToJSONTyped,
 } from '../../image/ImageColor';
+import type { ImageOutline } from '../../image/ImageOutline';
+import {
+    ImageOutlineFromJSON,
+    ImageOutlineFromJSONTyped,
+    ImageOutlineToJSON,
+    ImageOutlineToJSONTyped,
+} from '../../image/ImageOutline';
 
 /**
  * A request to draw an outline behind an image.

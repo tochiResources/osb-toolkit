@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * A request to write raw bytes to a file.
  * @export

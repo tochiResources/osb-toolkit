@@ -67,7 +67,6 @@ public class AssetManifestRequest {
 
   public AssetManifestRequest() {
   }
-
   /**
    * Creates a new {@code AssetManifestRequest} with its required fields populated.
    *

@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { MaskPoint } from './MaskPoint';
-import {
-    MaskPointFromJSON,
-    MaskPointFromJSONTyped,
-    MaskPointToJSON,
-    MaskPointToJSONTyped,
-} from './MaskPoint';
 import type { MaskKind } from './MaskKind';
 import {
     MaskKindFromJSON,
@@ -27,6 +20,13 @@ import {
     MaskKindToJSON,
     MaskKindToJSONTyped,
 } from './MaskKind';
+import type { MaskPoint } from './MaskPoint';
+import {
+    MaskPointFromJSON,
+    MaskPointFromJSONTyped,
+    MaskPointToJSON,
+    MaskPointToJSONTyped,
+} from './MaskPoint';
 
 /**
  * A mask region, in storyboard pixels.

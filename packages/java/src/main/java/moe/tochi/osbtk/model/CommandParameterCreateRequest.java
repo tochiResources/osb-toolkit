@@ -76,7 +76,6 @@ public class CommandParameterCreateRequest {
 
   public CommandParameterCreateRequest() {
   }
-
   /**
    * Creates a new {@code CommandParameterCreateRequest} with its required fields populated.
    *

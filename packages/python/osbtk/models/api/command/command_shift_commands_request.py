@@ -46,7 +46,7 @@ class CommandShiftCommandsRequest(BaseModel):
     def __init__(
         self,
         commands: List[StoryboardCommand] = _MODEL_FIELD_UNSET,
-        delta: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        delta: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -110,4 +110,6 @@ class CommandShiftCommandsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandShiftCommandsRequest.model_rebuild(raise_errors=False)
 

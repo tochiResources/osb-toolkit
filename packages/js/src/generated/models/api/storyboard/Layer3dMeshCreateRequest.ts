@@ -20,6 +20,13 @@ import {
     Layer3dToJSON,
     Layer3dToJSONTyped,
 } from '../../storyboard/Layer3d';
+import type { Mesh3dCreateRequest } from './Mesh3dCreateRequest';
+import {
+    Mesh3dCreateRequestFromJSON,
+    Mesh3dCreateRequestFromJSONTyped,
+    Mesh3dCreateRequestToJSON,
+    Mesh3dCreateRequestToJSONTyped,
+} from './Mesh3dCreateRequest';
 
 /**
  * Create a 3D mesh on a layer.

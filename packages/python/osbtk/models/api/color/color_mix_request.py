@@ -125,4 +125,6 @@ class ColorMixRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorMixRequest.model_rebuild(raise_errors=False)
 

@@ -17,127 +17,127 @@ import {
     type CommandAlignCommandsRequest,
     CommandAlignCommandsRequestFromJSON,
     CommandAlignCommandsRequestToJSON,
-} from '../../models/api/command/CommandAlignCommandsRequest';
+} from '../../models/index';
 import {
     type CommandApplyBezierRequest,
     CommandApplyBezierRequestFromJSON,
     CommandApplyBezierRequestToJSON,
-} from '../../models/api/command/CommandApplyBezierRequest';
+} from '../../models/index';
 import {
     type CommandApplyEasingRequest,
     CommandApplyEasingRequestFromJSON,
     CommandApplyEasingRequestToJSON,
-} from '../../models/api/command/CommandApplyEasingRequest';
+} from '../../models/index';
 import {
     type CommandColorCreateRequest,
     CommandColorCreateRequestFromJSON,
     CommandColorCreateRequestToJSON,
-} from '../../models/api/command/CommandColorCreateRequest';
+} from '../../models/index';
 import {
     type CommandCreateRequest,
     CommandCreateRequestFromJSON,
     CommandCreateRequestToJSON,
-} from '../../models/api/command/CommandCreateRequest';
+} from '../../models/index';
 import {
     type CommandDuplicateCommandsRequest,
     CommandDuplicateCommandsRequestFromJSON,
     CommandDuplicateCommandsRequestToJSON,
-} from '../../models/api/command/CommandDuplicateCommandsRequest';
+} from '../../models/index';
 import {
     type CommandFilterCommandsRequest,
     CommandFilterCommandsRequestFromJSON,
     CommandFilterCommandsRequestToJSON,
-} from '../../models/api/command/CommandFilterCommandsRequest';
+} from '../../models/index';
 import {
     type CommandFlattenCommandsRequest,
     CommandFlattenCommandsRequestFromJSON,
     CommandFlattenCommandsRequestToJSON,
-} from '../../models/api/command/CommandFlattenCommandsRequest';
+} from '../../models/index';
 import {
     type CommandListResult,
     CommandListResultFromJSON,
     CommandListResultToJSON,
-} from '../../models/api/command/CommandListResult';
+} from '../../models/index';
 import {
     type CommandMapCommandsRequest,
     CommandMapCommandsRequestFromJSON,
     CommandMapCommandsRequestToJSON,
-} from '../../models/api/command/CommandMapCommandsRequest';
+} from '../../models/index';
 import {
     type CommandMergeCommandsRequest,
     CommandMergeCommandsRequestFromJSON,
     CommandMergeCommandsRequestToJSON,
-} from '../../models/api/command/CommandMergeCommandsRequest';
+} from '../../models/index';
 import {
     type CommandParameterCreateRequest,
     CommandParameterCreateRequestFromJSON,
     CommandParameterCreateRequestToJSON,
-} from '../../models/api/command/CommandParameterCreateRequest';
+} from '../../models/index';
 import {
     type CommandQuantizeCommandsRequest,
     CommandQuantizeCommandsRequestFromJSON,
     CommandQuantizeCommandsRequestToJSON,
-} from '../../models/api/command/CommandQuantizeCommandsRequest';
+} from '../../models/index';
 import {
     type CommandRandomizeCommandsRequest,
     CommandRandomizeCommandsRequestFromJSON,
     CommandRandomizeCommandsRequestToJSON,
-} from '../../models/api/command/CommandRandomizeCommandsRequest';
+} from '../../models/index';
 import {
     type CommandRemoveCommandsRequest,
     CommandRemoveCommandsRequestFromJSON,
     CommandRemoveCommandsRequestToJSON,
-} from '../../models/api/command/CommandRemoveCommandsRequest';
+} from '../../models/index';
 import {
     type CommandReverseCommandsRequest,
     CommandReverseCommandsRequestFromJSON,
     CommandReverseCommandsRequestToJSON,
-} from '../../models/api/command/CommandReverseCommandsRequest';
+} from '../../models/index';
 import {
     type CommandScalarCreateRequest,
     CommandScalarCreateRequestFromJSON,
     CommandScalarCreateRequestToJSON,
-} from '../../models/api/command/CommandScalarCreateRequest';
+} from '../../models/index';
 import {
     type CommandScaleCommandsRequest,
     CommandScaleCommandsRequestFromJSON,
     CommandScaleCommandsRequestToJSON,
-} from '../../models/api/command/CommandScaleCommandsRequest';
+} from '../../models/index';
 import {
     type CommandSelectCommandsRequest,
     CommandSelectCommandsRequestFromJSON,
     CommandSelectCommandsRequestToJSON,
-} from '../../models/api/command/CommandSelectCommandsRequest';
+} from '../../models/index';
 import {
     type CommandSetEasingRequest,
     CommandSetEasingRequestFromJSON,
     CommandSetEasingRequestToJSON,
-} from '../../models/api/command/CommandSetEasingRequest';
+} from '../../models/index';
 import {
     type CommandShiftCommandsRequest,
     CommandShiftCommandsRequestFromJSON,
     CommandShiftCommandsRequestToJSON,
-} from '../../models/api/command/CommandShiftCommandsRequest';
+} from '../../models/index';
 import {
     type CommandSplitCommandsRequest,
     CommandSplitCommandsRequestFromJSON,
     CommandSplitCommandsRequestToJSON,
-} from '../../models/api/command/CommandSplitCommandsRequest';
+} from '../../models/index';
 import {
     type CommandVectorCreateRequest,
     CommandVectorCreateRequestFromJSON,
     CommandVectorCreateRequestToJSON,
-} from '../../models/api/command/CommandVectorCreateRequest';
+} from '../../models/index';
 import {
     type HelperRequest,
     HelperRequestFromJSON,
     HelperRequestToJSON,
-} from '../../models/api/core/HelperRequest';
+} from '../../models/index';
 import {
     type StoryboardCommand,
     StoryboardCommandFromJSON,
     StoryboardCommandToJSON,
-} from '../../models/command/StoryboardCommand';
+} from '../../models/index';
 
 /**
  * 

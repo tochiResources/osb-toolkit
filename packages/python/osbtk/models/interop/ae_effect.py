@@ -230,4 +230,6 @@ class AeEffect(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeEffect.model_rebuild(raise_errors=False)
 

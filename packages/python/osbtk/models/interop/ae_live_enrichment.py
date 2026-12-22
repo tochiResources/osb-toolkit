@@ -122,4 +122,6 @@ class AeLiveEnrichment(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeLiveEnrichment.model_rebuild(raise_errors=False)
 

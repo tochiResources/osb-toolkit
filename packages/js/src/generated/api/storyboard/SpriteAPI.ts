@@ -17,122 +17,122 @@ import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type CommandRequest,
     CommandRequestFromJSON,
     CommandRequestToJSON,
-} from '../../models/api/command/CommandRequest';
+} from '../../models/index';
 import {
     type Handle,
     HandleFromJSON,
     HandleToJSON,
-} from '../../models/storyboard/Handle';
+} from '../../models/index';
 import {
     type HandleRequest,
     HandleRequestFromJSON,
     HandleRequestToJSON,
-} from '../../models/api/storyboard/HandleRequest';
+} from '../../models/index';
 import {
     type OkResult,
     OkResultFromJSON,
     OkResultToJSON,
-} from '../../models/api/core/OkResult';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type SpriteBoundsRequest,
     SpriteBoundsRequestFromJSON,
     SpriteBoundsRequestToJSON,
-} from '../../models/api/storyboard/SpriteBoundsRequest';
+} from '../../models/index';
 import {
     type SpriteClearCommandsRequest,
     SpriteClearCommandsRequestFromJSON,
     SpriteClearCommandsRequestToJSON,
-} from '../../models/api/storyboard/SpriteClearCommandsRequest';
+} from '../../models/index';
 import {
     type SpriteClearRequest,
     SpriteClearRequestFromJSON,
     SpriteClearRequestToJSON,
-} from '../../models/api/storyboard/SpriteClearRequest';
+} from '../../models/index';
 import {
     type SpriteCommandStats,
     SpriteCommandStatsFromJSON,
     SpriteCommandStatsToJSON,
-} from '../../models/storyboard/SpriteCommandStats';
+} from '../../models/index';
 import {
     type SpriteCommandsResult,
     SpriteCommandsResultFromJSON,
     SpriteCommandsResultToJSON,
-} from '../../models/api/storyboard/SpriteCommandsResult';
+} from '../../models/index';
 import {
     type SpriteConfigureRequest,
     SpriteConfigureRequestFromJSON,
     SpriteConfigureRequestToJSON,
-} from '../../models/api/storyboard/SpriteConfigureRequest';
+} from '../../models/index';
 import {
     type SpriteExcludeRequest,
     SpriteExcludeRequestFromJSON,
     SpriteExcludeRequestToJSON,
-} from '../../models/api/storyboard/SpriteExcludeRequest';
+} from '../../models/index';
 import {
     type SpriteInfo,
     SpriteInfoFromJSON,
     SpriteInfoToJSON,
-} from '../../models/storyboard/SpriteInfo';
+} from '../../models/index';
 import {
     type SpriteInitialStateRequest,
     SpriteInitialStateRequestFromJSON,
     SpriteInitialStateRequestToJSON,
-} from '../../models/api/storyboard/SpriteInitialStateRequest';
+} from '../../models/index';
 import {
     type SpriteNameRequest,
     SpriteNameRequestFromJSON,
     SpriteNameRequestToJSON,
-} from '../../models/api/storyboard/SpriteNameRequest';
+} from '../../models/index';
 import {
     type SpriteState,
     SpriteStateFromJSON,
     SpriteStateToJSON,
-} from '../../models/storyboard/SpriteState';
+} from '../../models/index';
 import {
     type SpriteSwitchTextureRequest,
     SpriteSwitchTextureRequestFromJSON,
     SpriteSwitchTextureRequestToJSON,
-} from '../../models/api/storyboard/SpriteSwitchTextureRequest';
+} from '../../models/index';
 import {
     type SpriteTimeRequest,
     SpriteTimeRequestFromJSON,
     SpriteTimeRequestToJSON,
-} from '../../models/api/storyboard/SpriteTimeRequest';
+} from '../../models/index';
 import {
     type SpriteWriteOsbRequest,
     SpriteWriteOsbRequestFromJSON,
     SpriteWriteOsbRequestToJSON,
-} from '../../models/api/storyboard/SpriteWriteOsbRequest';
+} from '../../models/index';
 import {
     type StartLoopGroupRequest,
     StartLoopGroupRequestFromJSON,
     StartLoopGroupRequestToJSON,
-} from '../../models/api/storyboard/StartLoopGroupRequest';
+} from '../../models/index';
 import {
     type StartTriggerGroupRequest,
     StartTriggerGroupRequestFromJSON,
     StartTriggerGroupRequestToJSON,
-} from '../../models/api/storyboard/StartTriggerGroupRequest';
+} from '../../models/index';
 import {
     type StringResult,
     StringResultFromJSON,
     StringResultToJSON,
-} from '../../models/api/core/StringResult';
+} from '../../models/index';
 import {
     type TimeRangeResult,
     TimeRangeResultFromJSON,
     TimeRangeResultToJSON,
-} from '../../models/api/timeline/TimeRangeResult';
+} from '../../models/index';
 
 /**
  * 

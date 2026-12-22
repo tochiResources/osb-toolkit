@@ -68,7 +68,6 @@ public class QuaternionFromEulerRequest {
 
   public QuaternionFromEulerRequest() {
   }
-
   /**
    * Creates a new {@code QuaternionFromEulerRequest} with its required fields populated.
    *

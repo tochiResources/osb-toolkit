@@ -122,4 +122,6 @@ class OptimizeStoryboardRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptimizeStoryboardRequest.model_rebuild(raise_errors=False)
 

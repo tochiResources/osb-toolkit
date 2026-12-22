@@ -102,4 +102,6 @@ class QuaternionNormalizeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+QuaternionNormalizeRequest.model_rebuild(raise_errors=False)
 

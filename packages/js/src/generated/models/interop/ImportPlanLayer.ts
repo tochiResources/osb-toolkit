@@ -27,20 +27,6 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../core/OsbLayer';
-import type { VisibilityWindow } from './VisibilityWindow';
-import {
-    VisibilityWindowFromJSON,
-    VisibilityWindowFromJSONTyped,
-    VisibilityWindowToJSON,
-    VisibilityWindowToJSONTyped,
-} from './VisibilityWindow';
-import type { StoryboardSprite } from '../storyboard/StoryboardSprite';
-import {
-    StoryboardSpriteFromJSON,
-    StoryboardSpriteFromJSONTyped,
-    StoryboardSpriteToJSON,
-    StoryboardSpriteToJSONTyped,
-} from '../storyboard/StoryboardSprite';
 import type { StoryboardSample } from '../storyboard/StoryboardSample';
 import {
     StoryboardSampleFromJSON,
@@ -48,6 +34,20 @@ import {
     StoryboardSampleToJSON,
     StoryboardSampleToJSONTyped,
 } from '../storyboard/StoryboardSample';
+import type { StoryboardSprite } from '../storyboard/StoryboardSprite';
+import {
+    StoryboardSpriteFromJSON,
+    StoryboardSpriteFromJSONTyped,
+    StoryboardSpriteToJSON,
+    StoryboardSpriteToJSONTyped,
+} from '../storyboard/StoryboardSprite';
+import type { VisibilityWindow } from './VisibilityWindow';
+import {
+    VisibilityWindowFromJSON,
+    VisibilityWindowFromJSONTyped,
+    VisibilityWindowToJSON,
+    VisibilityWindowToJSONTyped,
+} from './VisibilityWindow';
 
 /**
  * One planned host layer.

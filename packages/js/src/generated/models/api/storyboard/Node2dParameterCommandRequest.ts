@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { ParameterType } from '../../command/ParameterType';
-import {
-    ParameterTypeFromJSON,
-    ParameterTypeFromJSONTyped,
-    ParameterTypeToJSON,
-    ParameterTypeToJSONTyped,
-} from '../../command/ParameterType';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
     EasingValueFromJSON,
@@ -34,6 +27,13 @@ import {
     Object2dToJSON,
     Object2dToJSONTyped,
 } from '../../storyboard/Object2d';
+import type { ParameterType } from '../../command/ParameterType';
+import {
+    ParameterTypeFromJSON,
+    ParameterTypeFromJSONTyped,
+    ParameterTypeToJSON,
+    ParameterTypeToJSONTyped,
+} from '../../command/ParameterType';
 
 /**
  * A parameter command request for a 2D node.

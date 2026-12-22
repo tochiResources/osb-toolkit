@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Vector3 } from '../../core/Vector3';
-import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
-} from '../../core/Vector3';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
     EasingValueFromJSON,
@@ -34,6 +27,13 @@ import {
     Object3dToJSON,
     Object3dToJSONTyped,
 } from '../../storyboard/Object3d';
+import type { Vector3 } from '../../core/Vector3';
+import {
+    Vector3FromJSON,
+    Vector3FromJSONTyped,
+    Vector3ToJSON,
+    Vector3ToJSONTyped,
+} from '../../core/Vector3';
 
 /**
  * A vector command request for a 3D node.

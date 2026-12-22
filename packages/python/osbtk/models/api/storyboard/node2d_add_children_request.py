@@ -16,17 +16,18 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+from pydantic import field_validator
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from osbtk.models.storyboard.node2d import Node2d
 from osbtk.models.storyboard.node2d_child import Node2dChild
+from osbtk.models.storyboard.storyboard_layer import StoryboardLayer
+from osbtk.models.storyboard.storyboard_sprite import StoryboardSprite
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.storyboard_sprite import StoryboardSprite
-from osbtk.models.storyboard.storyboard_layer import StoryboardLayer
 _MODEL_FIELD_UNSET: Any = object()
 
 
@@ -57,7 +58,6 @@ class Node2dAddChildrenRequest(BaseModel):
             else Node2dChild(item)
             for item in value
         ]
-
     def __init__(
         self,
         children: List[Node2dChild] = _MODEL_FIELD_UNSET,
@@ -128,4 +128,6 @@ class Node2dAddChildrenRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node2dAddChildrenRequest.model_rebuild(raise_errors=False)
 

@@ -45,8 +45,8 @@ class EasingStaggerEasingRequest(BaseModel):
 
     def __init__(
         self,
-        index: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        step: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        index: int = _MODEL_FIELD_UNSET,
+        step: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -104,4 +104,6 @@ class EasingStaggerEasingRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+EasingStaggerEasingRequest.model_rebuild(raise_errors=False)
 

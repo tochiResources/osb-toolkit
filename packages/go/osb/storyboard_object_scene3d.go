@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// StoryboardObjectScene3dService StoryboardObjectScene3dAPI service
+// StoryboardObjectScene3dService StoryboardObjectScene3d service
 type StoryboardObjectScene3dService service
 
 type StoryboardObjectScene3dAPIGetLayer2dRequest struct {

@@ -70,7 +70,6 @@ public class Node2dToggleCommandRequest {
 
   public Node2dToggleCommandRequest() {
   }
-
   /**
    * Creates a new {@code Node2dToggleCommandRequest} with its required fields populated.
    *

@@ -64,7 +64,6 @@ public class ProjectFolderRequest {
 
   public ProjectFolderRequest() {
   }
-
   /**
    * Creates a new {@code ProjectFolderRequest} with its required fields populated.
    *

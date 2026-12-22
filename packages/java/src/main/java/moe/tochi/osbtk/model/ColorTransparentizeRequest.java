@@ -64,7 +64,6 @@ public class ColorTransparentizeRequest {
 
   public ColorTransparentizeRequest() {
   }
-
   /**
    * Creates a new {@code ColorTransparentizeRequest} with its required fields populated.
    *

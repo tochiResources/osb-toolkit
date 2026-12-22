@@ -59,7 +59,6 @@ public class ColorGrayscaleRequest {
 
   public ColorGrayscaleRequest() {
   }
-
   /**
    * Creates a new {@code ColorGrayscaleRequest} with its required fields populated.
    *

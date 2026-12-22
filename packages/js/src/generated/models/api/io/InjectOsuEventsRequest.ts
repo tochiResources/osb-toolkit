@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { OsbLayer } from '../../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../../core/OsbLayer';
 import type { ExportSettings } from '../../io/ExportSettings';
 import {
     ExportSettingsFromJSON,
@@ -27,6 +20,13 @@ import {
     ExportSettingsToJSON,
     ExportSettingsToJSONTyped,
 } from '../../io/ExportSettings';
+import type { OsbLayer } from '../../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../../core/OsbLayer';
 import type { Storyboard } from '../../storyboard/Storyboard';
 import {
     StoryboardFromJSON,

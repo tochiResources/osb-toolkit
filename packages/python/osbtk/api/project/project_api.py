@@ -15,21 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.interop.ae_live_snapshot import AeLiveSnapshot
-from osbtk.models.project.project_archive import ProjectArchive
-from osbtk.models.project.project_archive_entries import ProjectArchiveEntries
-from osbtk.models.project.project_archive_listing import ProjectArchiveListing
-from osbtk.models.api.project.project_bytes_request import ProjectBytesRequest
-from osbtk.models.api.project.project_folder_request import ProjectFolderRequest
-from osbtk.models.project.project_info import ProjectInfo
-from osbtk.models.project.project_manifest import ProjectManifest
-from osbtk.models.api.project.project_manifest_request import ProjectManifestRequest
-from osbtk.models.api.project.project_pack_folder_request import ProjectPackFolderRequest
-from osbtk.models.api.project.project_pack_request import ProjectPackRequest
-from osbtk.models.api.project.project_set_extension_request import ProjectSetExtensionRequest
-from osbtk.models.api.project.project_unpack_folder_request import ProjectUnpackFolderRequest
-from osbtk.models.api.core.string_result import StringResult
-from osbtk.models.api.text.text_request import TextRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

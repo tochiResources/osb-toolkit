@@ -45,9 +45,9 @@ class ImportAudio(BaseModel):
 
     def __init__(
         self,
-        path: StrictStr = _MODEL_FIELD_UNSET,
-        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        volume: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        path: str = _MODEL_FIELD_UNSET,
+        time: float = _MODEL_FIELD_UNSET,
+        volume: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -108,4 +108,6 @@ class ImportAudio(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImportAudio.model_rebuild(raise_errors=False)
 

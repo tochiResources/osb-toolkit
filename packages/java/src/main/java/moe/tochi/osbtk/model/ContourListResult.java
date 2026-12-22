@@ -61,7 +61,6 @@ public class ContourListResult {
 
   public ContourListResult() {
   }
-
   /**
    * Creates a new {@code ContourListResult} with its required fields populated.
    *

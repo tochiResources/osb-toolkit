@@ -20,13 +20,6 @@ import {
     OsbLoopTypeToJSON,
     OsbLoopTypeToJSONTyped,
 } from '../../core/OsbLoopType';
-import type { Vector2 } from '../../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../../core/Vector2';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
     OsbOriginFromJSON,
@@ -34,6 +27,13 @@ import {
     OsbOriginToJSON,
     OsbOriginToJSONTyped,
 } from '../../core/OsbOrigin';
+import type { Vector2 } from '../../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../../core/Vector2';
 
 /**
  * Create an animation sprite.

@@ -28,6 +28,7 @@ from osbtk.models.storyboard.mesh_face import MeshFace
 from osbtk.models.storyboard.object2d import Object2d
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_origin import OsbOrigin
+from osbtk.models.api.storyboard.sprite2d_configure_request import Sprite2dConfigureRequest
 from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
@@ -245,4 +246,6 @@ class Mesh2dConfigureRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Mesh2dConfigureRequest.model_rebuild(raise_errors=False)
 

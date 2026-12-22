@@ -59,7 +59,6 @@ public class Vector2LengthRequest {
 
   public Vector2LengthRequest() {
   }
-
   /**
    * Creates a new {@code Vector2LengthRequest} with its required fields populated.
    *

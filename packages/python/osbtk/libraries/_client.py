@@ -7,14 +7,14 @@ Every library facade in :mod:`osbtk.libraries` drives the same stateless
 
 from __future__ import annotations
 
-from osbtk._native import exec
+from osbtk._native import exec, exec_blob
 from osbtk.api_client import ApiClient
 from osbtk.bridge import BridgeRestClient
 
 
 def _stateless_client() -> ApiClient:
     client = ApiClient()
-    client.rest_client = BridgeRestClient(exec)
+    client.rest_client = BridgeRestClient(exec, exec_blob)
     return client
 
 

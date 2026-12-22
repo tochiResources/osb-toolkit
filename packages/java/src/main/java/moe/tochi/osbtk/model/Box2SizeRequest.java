@@ -59,7 +59,6 @@ public class Box2SizeRequest {
 
   public Box2SizeRequest() {
   }
-
   /**
    * Creates a new {@code Box2SizeRequest} with its required fields populated.
    *

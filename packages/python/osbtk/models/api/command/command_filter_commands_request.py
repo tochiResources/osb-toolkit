@@ -127,4 +127,6 @@ class CommandFilterCommandsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandFilterCommandsRequest.model_rebuild(raise_errors=False)
 

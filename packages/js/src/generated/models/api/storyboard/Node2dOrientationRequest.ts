@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Vector4 } from '../../core/Vector4';
-import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
-} from '../../core/Vector4';
 import type { ChannelAxis } from '../../keyframe/ChannelAxis';
 import {
     ChannelAxisFromJSON,
@@ -41,6 +34,13 @@ import {
     Object2dToJSON,
     Object2dToJSONTyped,
 } from '../../storyboard/Object2d';
+import type { Vector4 } from '../../core/Vector4';
+import {
+    Vector4FromJSON,
+    Vector4FromJSONTyped,
+    Vector4ToJSON,
+    Vector4ToJSONTyped,
+} from '../../core/Vector4';
 
 /**
  * An orientation command request for a 2D node using quaternion interpolation.

@@ -17,32 +17,32 @@ import {
     type AudioDurationResult,
     AudioDurationResultFromJSON,
     AudioDurationResultToJSON,
-} from '../../models/api/audio/AudioDurationResult';
+} from '../../models/index';
 import {
     type FftFrequencyRequest,
     FftFrequencyRequestFromJSON,
     FftFrequencyRequestToJSON,
-} from '../../models/api/audio/FftFrequencyRequest';
+} from '../../models/index';
 import {
     type FftRequest,
     FftRequestFromJSON,
     FftRequestToJSON,
-} from '../../models/api/audio/FftRequest';
+} from '../../models/index';
 import {
     type FftResult,
     FftResultFromJSON,
     FftResultToJSON,
-} from '../../models/api/audio/FftResult';
+} from '../../models/index';
 import {
     type GetFftRequest,
     GetFftRequestFromJSON,
     GetFftRequestToJSON,
-} from '../../models/api/audio/GetFftRequest';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 
 /**
  * 

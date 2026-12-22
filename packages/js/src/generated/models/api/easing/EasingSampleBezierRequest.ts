@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * Sample a cubic-bezier easing curve into a list of values.
  * @export

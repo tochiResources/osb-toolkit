@@ -145,4 +145,6 @@ class KeyframeRepeatKeyframesRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+KeyframeRepeatKeyframesRequest.model_rebuild(raise_errors=False)
 

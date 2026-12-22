@@ -68,7 +68,6 @@ public class BitmapInfo {
 
   public BitmapInfo() {
   }
-
   /**
    * Creates a new {@code BitmapInfo} with its required fields populated.
    *

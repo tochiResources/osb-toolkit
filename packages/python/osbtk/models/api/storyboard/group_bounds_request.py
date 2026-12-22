@@ -50,9 +50,9 @@ class GroupBoundsRequest(BaseModel):
 
     def __init__(
         self,
-        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        layer: int = _MODEL_FIELD_UNSET,
         size: Vector2 = _MODEL_FIELD_UNSET,
-        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -134,4 +134,6 @@ class GroupBoundsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GroupBoundsRequest.model_rebuild(raise_errors=False)
 

@@ -59,7 +59,6 @@ public class ColorResult {
 
   public ColorResult() {
   }
-
   /**
    * Creates a new {@code ColorResult} with its required fields populated.
    *

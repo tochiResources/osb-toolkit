@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// GroupService GroupAPI service
+// GroupService Group service
 type GroupService service
 
 type GroupAPIAddIndexRequest struct {

@@ -5,13 +5,16 @@ import json
 {{#vendorExtensions.x-osbtk-py-uses-math}}
 import math
 {{/vendorExtensions.x-osbtk-py-uses-math}}
+{{#vendorExtensions.x-osbtk-py-child-unions}}
+from pydantic import field_validator
+{{/vendorExtensions.x-osbtk-py-child-unions}}
 
 {{#vendorExtensions.x-py-other-imports}}
 {{{.}}}
 {{/vendorExtensions.x-py-other-imports}}
-{{#vendorExtensions.x-py-model-imports}}
+{{#vendorExtensions.x-osbtk-py-imports}}
 {{{.}}}
-{{/vendorExtensions.x-py-model-imports}}
+{{/vendorExtensions.x-osbtk-py-imports}}
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -42,9 +45,11 @@ if TYPE_CHECKING:
 
 
 {{/compatibleWithPythonLegacy}}
-{{#vendorExtensions.x-osbtk-parent}}
-from {{packageName}}.models.{{vendorExtensions.x-osbtk-parent-file}} import {{vendorExtensions.x-osbtk-parent}}
-{{/vendorExtensions.x-osbtk-parent}}
+{{#vendorExtensions.x-osbtk-py-required-ctor}}
+_MODEL_FIELD_UNSET: Any = object()
+
+
+{{/vendorExtensions.x-osbtk-py-required-ctor}}
 class {{classname}}({{#parent}}{{{.}}}{{/parent}}{{^parent}}{{#vendorExtensions.x-osbtk-parent}}{{vendorExtensions.x-osbtk-parent}}{{/vendorExtensions.x-osbtk-parent}}{{^vendorExtensions.x-osbtk-parent}}BaseModel{{/vendorExtensions.x-osbtk-parent}}{{/parent}}):
     """
     {{#description}}{{{description}}}{{/description}}{{^description}}{{{classname}}}{{/description}}
@@ -656,13 +661,13 @@ https://github.com/OpenAPITools/openapi-generator/blob/c84b949df1a9ec04ba75989cb
 {{/vars}}
 {{/vendorExtensions.x-py-has-public-name-properties}}
 
-{{#vendorExtensions.x-py-postponed-model-imports.size}}
-{{#vendorExtensions.x-py-postponed-model-imports}}
+{{#vendorExtensions.x-osbtk-py-postponed-imports.size}}
+{{#vendorExtensions.x-osbtk-py-postponed-imports}}
 {{{.}}}
-{{/vendorExtensions.x-py-postponed-model-imports}}
+{{/vendorExtensions.x-osbtk-py-postponed-imports}}
 # TODO: Rewrite to not use raise_errors
 {{classname}}.model_rebuild(raise_errors=False)
-{{/vendorExtensions.x-py-postponed-model-imports.size}}
+{{/vendorExtensions.x-osbtk-py-postponed-imports.size}}
 {{#vendorExtensions.x-py-has-public-name-properties}}
 
 if TYPE_CHECKING:

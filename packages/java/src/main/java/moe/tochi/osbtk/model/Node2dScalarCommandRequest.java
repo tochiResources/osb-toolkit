@@ -86,7 +86,6 @@ public class Node2dScalarCommandRequest {
 
   public Node2dScalarCommandRequest() {
   }
-
   /**
    * Creates a new {@code Node2dScalarCommandRequest} with its required fields populated.
    *

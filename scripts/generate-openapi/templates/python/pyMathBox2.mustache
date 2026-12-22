@@ -3,7 +3,7 @@
         pass
 
     def __init__(self, min: Any = None, max: Any = None, **data: Any) -> None:
-        from osbtk.models.vector2 import Vector2
+        from osbtk.models.core.vector2 import Vector2
         if min is None:
             min = Vector2(0.0, 0.0)
         if max is None:
@@ -55,7 +55,7 @@
 
     @classmethod
     def from_points(cls, points: List[Any]) -> "Box2":
-        from osbtk.models.vector2 import Vector2
+        from osbtk.models.core.vector2 import Vector2
         if not points:
             return cls(Vector2(0.0, 0.0), Vector2(0.0, 0.0))
         minimum = points[0]

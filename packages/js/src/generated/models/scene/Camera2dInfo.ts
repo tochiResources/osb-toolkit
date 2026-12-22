@@ -14,6 +14,20 @@
 
 import { mapValues } from '../../runtime';
 import type { Node2dInfo as ParentModel } from '../storyboard/Node2dInfo';
+import type { Node2dInfo } from '../storyboard/Node2dInfo';
+import {
+    Node2dInfoFromJSON,
+    Node2dInfoFromJSONTyped,
+    Node2dInfoToJSON,
+    Node2dInfoToJSONTyped,
+} from '../storyboard/Node2dInfo';
+import type { Object2dInfo } from '../storyboard/Object2dInfo';
+import {
+    Object2dInfoFromJSON,
+    Object2dInfoFromJSONTyped,
+    Object2dInfoToJSON,
+    Object2dInfoToJSONTyped,
+} from '../storyboard/Object2dInfo';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -21,6 +35,13 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../core/OsbLayer';
+import type { OsbOrigin } from '../core/OsbOrigin';
+import {
+    OsbOriginFromJSON,
+    OsbOriginFromJSONTyped,
+    OsbOriginToJSON,
+    OsbOriginToJSONTyped,
+} from '../core/OsbOrigin';
 import type { TransformTimeline2d } from '../storyboard/TransformTimeline2d';
 import {
     TransformTimeline2dFromJSON,
@@ -35,20 +56,6 @@ import {
     Vector2ToJSON,
     Vector2ToJSONTyped,
 } from '../core/Vector2';
-import type { OsbOrigin } from '../core/OsbOrigin';
-import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
-} from '../core/OsbOrigin';
-import type { Object2dInfo } from '../storyboard/Object2dInfo';
-import {
-    Object2dInfoFromJSON,
-    Object2dInfoFromJSONTyped,
-    Object2dInfoToJSON,
-    Object2dInfoToJSONTyped,
-} from '../storyboard/Object2dInfo';
 
 /**
  * Identity information for a 2D camera.

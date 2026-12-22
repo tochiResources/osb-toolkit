@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * One paragraph run of a text document.
  * @export

@@ -15,17 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.storyboard.node3d import Node3d
-from osbtk.models.text.text_image import TextImage
-from osbtk.models.api.text.text_layout_request import TextLayoutRequest
-from osbtk.models.api.text.text_layout_result import TextLayoutResult
-from osbtk.models.api.text.text_measure_request import TextMeasureRequest
-from osbtk.models.text.text_metrics import TextMetrics
-from osbtk.models.api.text.text_render_request import TextRenderRequest
-from osbtk.models.text.text_style import TextStyle
-from osbtk.models.api.text.text_style_create_request import TextStyleCreateRequest
-from osbtk.models.api.text.text_units_request import TextUnitsRequest
-from osbtk.models.api.text.text_units_result import TextUnitsResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

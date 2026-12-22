@@ -58,7 +58,6 @@ public class RandomResult {
 
   public RandomResult() {
   }
-
   /**
    * Creates a new {@code RandomResult} with its required fields populated.
    *

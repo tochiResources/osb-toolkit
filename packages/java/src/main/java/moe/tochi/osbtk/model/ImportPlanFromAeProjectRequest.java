@@ -72,7 +72,6 @@ public class ImportPlanFromAeProjectRequest {
 
   public ImportPlanFromAeProjectRequest() {
   }
-
   /**
    * Creates a new {@code ImportPlanFromAeProjectRequest} with its required fields populated.
    *

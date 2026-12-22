@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Object2d } from '../../storyboard/Object2d';
-import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
-} from '../../storyboard/Object2d';
 import type { ExportSettings } from '../../io/ExportSettings';
 import {
     ExportSettingsFromJSON,
@@ -27,6 +20,13 @@ import {
     ExportSettingsToJSON,
     ExportSettingsToJSONTyped,
 } from '../../io/ExportSettings';
+import type { Object2d } from '../../storyboard/Object2d';
+import {
+    Object2dFromJSON,
+    Object2dFromJSONTyped,
+    Object2dToJSON,
+    Object2dToJSONTyped,
+} from '../../storyboard/Object2d';
 
 /**
  * A `.osb` write request for a 2D object.

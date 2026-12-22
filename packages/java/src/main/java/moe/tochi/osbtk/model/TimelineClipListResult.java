@@ -61,7 +61,6 @@ public class TimelineClipListResult {
 
   public TimelineClipListResult() {
   }
-
   /**
    * Creates a new {@code TimelineClipListResult} with its required fields populated.
    *

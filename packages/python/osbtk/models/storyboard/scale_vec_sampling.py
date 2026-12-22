@@ -156,4 +156,6 @@ class ScaleVecSampling(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ScaleVecSampling.model_rebuild(raise_errors=False)
 

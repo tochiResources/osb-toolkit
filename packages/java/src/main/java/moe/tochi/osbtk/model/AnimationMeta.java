@@ -69,7 +69,6 @@ public class AnimationMeta {
 
   public AnimationMeta() {
   }
-
   /**
    * Creates a new {@code AnimationMeta} with its required fields populated.
    *

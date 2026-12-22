@@ -59,7 +59,6 @@ public class AdapterRegisterRequest {
 
   public AdapterRegisterRequest() {
   }
-
   /**
    * Creates a new {@code AdapterRegisterRequest} with its required fields populated.
    *

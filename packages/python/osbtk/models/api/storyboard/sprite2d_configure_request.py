@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
+from osbtk.models.api.storyboard.node2d_configure_request import Node2dConfigureRequest
 from osbtk.models.storyboard.object2d import Object2d
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_origin import OsbOrigin
@@ -209,4 +210,6 @@ class Sprite2dConfigureRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Sprite2dConfigureRequest.model_rebuild(raise_errors=False)
 

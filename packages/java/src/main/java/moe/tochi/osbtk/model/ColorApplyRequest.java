@@ -107,7 +107,6 @@ public class ColorApplyRequest {
 
   public ColorApplyRequest() {
   }
-
   /**
    * Creates a new {@code ColorApplyRequest} with its required fields populated.
    *

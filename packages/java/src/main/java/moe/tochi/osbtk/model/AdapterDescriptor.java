@@ -92,7 +92,6 @@ public class AdapterDescriptor {
 
   public AdapterDescriptor() {
   }
-
   /**
    * Creates a new {@code AdapterDescriptor} with its required fields populated.
    *

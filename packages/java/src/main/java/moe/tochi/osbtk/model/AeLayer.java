@@ -338,7 +338,6 @@ public class AeLayer {
 
   public AeLayer() {
   }
-
   /**
    * Creates a new {@code AeLayer} with its required fields populated.
    *

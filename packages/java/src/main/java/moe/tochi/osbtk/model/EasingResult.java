@@ -58,7 +58,6 @@ public class EasingResult {
 
   public EasingResult() {
   }
-
   /**
    * Creates a new {@code EasingResult} with its required fields populated.
    *

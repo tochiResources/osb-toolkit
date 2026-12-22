@@ -24,12 +24,12 @@ from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.animation_meta import AnimationMeta
 from osbtk.models.color.color4 import Color4
 from osbtk.models.core.osb_origin import OsbOrigin
+from osbtk.models.storyboard.sprite_info import SpriteInfo
 from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.sprite_info import SpriteInfo
 class AnimationInfo(SpriteInfo):
     """
     A sprite's initial state and metadata for an animation sprite.
@@ -137,4 +137,6 @@ class AnimationInfo(SpriteInfo):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AnimationInfo.model_rebuild(raise_errors=False)
 

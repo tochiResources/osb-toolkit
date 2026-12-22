@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * A unit quaternion (`xyz` vector, `w` scalar), matching OpenTK.
  * @export

@@ -17,77 +17,77 @@ import {
     type Camera3dConfigureRequest,
     Camera3dConfigureRequestFromJSON,
     Camera3dConfigureRequestToJSON,
-} from '../../models/api/scene/Camera3dConfigureRequest';
+} from '../../models/index';
 import {
     type Camera3dDistanceRequest,
     Camera3dDistanceRequestFromJSON,
     Camera3dDistanceRequestToJSON,
-} from '../../models/api/scene/Camera3dDistanceRequest';
+} from '../../models/index';
 import {
     type Camera3dInfo,
     Camera3dInfoFromJSON,
     Camera3dInfoToJSON,
-} from '../../models/scene/Camera3dInfo';
+} from '../../models/index';
 import {
     type Camera3dLinearizeZRequest,
     Camera3dLinearizeZRequestFromJSON,
     Camera3dLinearizeZRequestToJSON,
-} from '../../models/api/scene/Camera3dLinearizeZRequest';
+} from '../../models/index';
 import {
     type Camera3dRequest,
     Camera3dRequestFromJSON,
     Camera3dRequestToJSON,
-} from '../../models/api/scene/Camera3dRequest';
+} from '../../models/index';
 import {
     type Camera3dState,
     Camera3dStateFromJSON,
     Camera3dStateToJSON,
-} from '../../models/scene/Camera3dState';
+} from '../../models/index';
 import {
     type Camera3dStateRequest,
     Camera3dStateRequestFromJSON,
     Camera3dStateRequestToJSON,
-} from '../../models/api/scene/Camera3dStateRequest';
+} from '../../models/index';
 import {
     type Camera3dTimeRequest,
     Camera3dTimeRequestFromJSON,
     Camera3dTimeRequestToJSON,
-} from '../../models/api/scene/Camera3dTimeRequest';
+} from '../../models/index';
 import {
     type Camera3dToScreenSpaceRequest,
     Camera3dToScreenSpaceRequestFromJSON,
     Camera3dToScreenSpaceRequestToJSON,
-} from '../../models/api/scene/Camera3dToScreenSpaceRequest';
+} from '../../models/index';
 import {
     type ColorResult,
     ColorResultFromJSON,
     ColorResultToJSON,
-} from '../../models/api/color/ColorResult';
+} from '../../models/index';
 import {
     type LodSampleResult,
     LodSampleResultFromJSON,
     LodSampleResultToJSON,
-} from '../../models/api/media/LodSampleResult';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type Vector3Result,
     Vector3ResultFromJSON,
     Vector3ResultToJSON,
-} from '../../models/api/core/Vector3Result';
+} from '../../models/index';
 import {
     type Vector4,
     Vector4FromJSON,
     Vector4ToJSON,
-} from '../../models/core/Vector4';
+} from '../../models/index';
 import {
     type WorldDofResult,
     WorldDofResultFromJSON,
     WorldDofResultToJSON,
-} from '../../models/api/scene/WorldDofResult';
+} from '../../models/index';
 
 /**
  * 

@@ -128,4 +128,6 @@ class Mesh2d(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Mesh2d.model_rebuild(raise_errors=False)
 

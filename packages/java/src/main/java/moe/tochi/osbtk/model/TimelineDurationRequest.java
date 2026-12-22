@@ -59,7 +59,6 @@ public class TimelineDurationRequest {
 
   public TimelineDurationRequest() {
   }
-
   /**
    * Creates a new {@code TimelineDurationRequest} with its required fields populated.
    *

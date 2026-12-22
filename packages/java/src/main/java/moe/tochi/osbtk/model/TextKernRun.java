@@ -63,7 +63,6 @@ public class TextKernRun {
 
   public TextKernRun() {
   }
-
   /**
    * Creates a new {@code TextKernRun} with its required fields populated.
    *

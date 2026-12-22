@@ -44,8 +44,8 @@ class Keyframe4(BaseModel):
 
     def __init__(
         self,
-        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        value: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        time: float = _MODEL_FIELD_UNSET,
+        value: List[float] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -103,4 +103,6 @@ class Keyframe4(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Keyframe4.model_rebuild(raise_errors=False)
 

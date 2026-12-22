@@ -64,7 +64,6 @@ public class Camera3dDistanceRequest {
 
   public Camera3dDistanceRequest() {
   }
-
   /**
    * Creates a new {@code Camera3dDistanceRequest} with its required fields populated.
    *

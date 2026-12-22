@@ -49,9 +49,9 @@ class DiagnosticReport(BaseModel):
     def __init__(
         self,
         diagnostics: List[Diagnostic] = _MODEL_FIELD_UNSET,
-        error_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        info_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        warning_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        error_count: int = _MODEL_FIELD_UNSET,
+        info_count: int = _MODEL_FIELD_UNSET,
+        warning_count: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -121,4 +121,6 @@ class DiagnosticReport(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+DiagnosticReport.model_rebuild(raise_errors=False)
 

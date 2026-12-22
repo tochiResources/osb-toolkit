@@ -72,7 +72,6 @@ public class LayerConfigureRequest {
 
   public LayerConfigureRequest() {
   }
-
   /**
    * Creates a new {@code LayerConfigureRequest} with its required fields populated.
    *

@@ -52,9 +52,9 @@ class ActiveItemResult(BaseModel):
 
     def __init__(
         self,
-        active_commands: StrictBool = _MODEL_FIELD_UNSET,
-        found: StrictBool = _MODEL_FIELD_UNSET,
-        kind: StrictStr = _MODEL_FIELD_UNSET,
+        active_commands: bool = _MODEL_FIELD_UNSET,
+        found: bool = _MODEL_FIELD_UNSET,
+        kind: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -145,4 +145,6 @@ class ActiveItemResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ActiveItemResult.model_rebuild(raise_errors=False)
 

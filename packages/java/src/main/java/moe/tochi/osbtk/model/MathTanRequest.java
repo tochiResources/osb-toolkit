@@ -58,7 +58,6 @@ public class MathTanRequest {
 
   public MathTanRequest() {
   }
-
   /**
    * Creates a new {@code MathTanRequest} with its required fields populated.
    *

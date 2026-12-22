@@ -20,13 +20,6 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
-import type { Vector2 } from '../../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../../core/Vector2';
 import type { OsbOrigin } from '../../core/OsbOrigin';
 import {
     OsbOriginFromJSON,
@@ -34,6 +27,13 @@ import {
     OsbOriginToJSON,
     OsbOriginToJSONTyped,
 } from '../../core/OsbOrigin';
+import type { Vector2 } from '../../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../../core/Vector2';
 
 /**
  * Update a sprite's initial state, name or exclusion flag.

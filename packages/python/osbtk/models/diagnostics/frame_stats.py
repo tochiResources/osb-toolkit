@@ -52,15 +52,15 @@ class FrameStats(BaseModel):
 
     def __init__(
         self,
-        batches: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        commands: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        effective_commands: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        incompatible_commands: StrictBool = _MODEL_FIELD_UNSET,
-        overlapped_commands: StrictBool = _MODEL_FIELD_UNSET,
-        screen_fill: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        sprites: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        texture_memory_mb: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        batches: int = _MODEL_FIELD_UNSET,
+        commands: int = _MODEL_FIELD_UNSET,
+        effective_commands: int = _MODEL_FIELD_UNSET,
+        incompatible_commands: bool = _MODEL_FIELD_UNSET,
+        overlapped_commands: bool = _MODEL_FIELD_UNSET,
+        screen_fill: float = _MODEL_FIELD_UNSET,
+        sprites: int = _MODEL_FIELD_UNSET,
+        texture_memory_mb: float = _MODEL_FIELD_UNSET,
+        time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -139,4 +139,6 @@ class FrameStats(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+FrameStats.model_rebuild(raise_errors=False)
 

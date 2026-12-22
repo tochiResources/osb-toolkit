@@ -74,7 +74,6 @@ public class TextLine {
 
   public TextLine() {
   }
-
   /**
    * Creates a new {@code TextLine} with its required fields populated.
    *

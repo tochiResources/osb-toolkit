@@ -67,6 +67,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Layer3dLineCreateRequest with its required fields.
+        /// </summary>
+        /// <param name="TexturePath">The TexturePath value.</param>
+        /// <param name="Layer">The Layer value.</param>
+        public Layer3dLineCreateRequest(string TexturePath, Layer3d Layer)
+        {
+            this.TexturePath = TexturePath;
+            this.Layer = Layer;
+        }
+
+        /// <summary>
         /// The texture size used for scale conversion.
         /// </summary>
         /// <value>The texture size used for scale conversion.</value>

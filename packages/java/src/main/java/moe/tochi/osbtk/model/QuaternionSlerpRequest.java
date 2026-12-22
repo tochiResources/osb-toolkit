@@ -69,7 +69,6 @@ public class QuaternionSlerpRequest {
 
   public QuaternionSlerpRequest() {
   }
-
   /**
    * Creates a new {@code QuaternionSlerpRequest} with its required fields populated.
    *

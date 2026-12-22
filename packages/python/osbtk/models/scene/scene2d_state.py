@@ -21,12 +21,12 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.color.color4 import Color4
+from osbtk.models.storyboard.object2d_state import Object2dState
 from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.object2d_state import Object2dState
 class Scene2dState(Object2dState):
     """
     Sampled state of a 2D scene.
@@ -109,4 +109,6 @@ class Scene2dState(Object2dState):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Scene2dState.model_rebuild(raise_errors=False)
 

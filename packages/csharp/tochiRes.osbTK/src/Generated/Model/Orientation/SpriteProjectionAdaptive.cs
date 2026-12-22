@@ -72,6 +72,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of SpriteProjectionAdaptive with its required fields.
+        /// </summary>
+        /// <param name="Mode">The Mode value.</param>
+        public SpriteProjectionAdaptive(ModeEnum Mode)
+        {
+            this.Mode = Mode;
+        }
+
+        /// <summary>
         /// Maximum slices.
         /// </summary>
         /// <value>Maximum slices.</value>

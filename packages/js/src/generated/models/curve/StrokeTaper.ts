@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * A variable stroke width profile: linear taper from `start` to `end` times a
  * sine wave of `wave` amplitude at `wave_frequency` cycles over the path.

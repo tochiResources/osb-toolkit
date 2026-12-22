@@ -50,12 +50,12 @@ class ImportStructure(BaseModel):
 
     def __init__(
         self,
-        base: StrictStr = _MODEL_FIELD_UNSET,
+        base: str = _MODEL_FIELD_UNSET,
         groups: List[ImportLayerGroup] = _MODEL_FIELD_UNSET,
-        layers_bin: StrictStr = _MODEL_FIELD_UNSET,
-        main: StrictStr = _MODEL_FIELD_UNSET,
-        samples: List[Annotated[int, Field(strict=True, ge=0)]] = _MODEL_FIELD_UNSET,
-        samples_name: StrictStr = _MODEL_FIELD_UNSET,
+        layers_bin: str = _MODEL_FIELD_UNSET,
+        main: str = _MODEL_FIELD_UNSET,
+        samples: List[int] = _MODEL_FIELD_UNSET,
+        samples_name: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -131,4 +131,6 @@ class ImportStructure(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImportStructure.model_rebuild(raise_errors=False)
 

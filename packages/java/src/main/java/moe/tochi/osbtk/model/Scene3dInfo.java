@@ -58,14 +58,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Scene3dInfo extends Object3dInfo {
-
-
-
-
-
-
-
-
   public static final String SERIALIZED_NAME_NODES = "nodes";
   @SerializedName(SERIALIZED_NAME_NODES)
   @javax.annotation.Nullable
@@ -88,37 +80,6 @@ public class Scene3dInfo extends Object3dInfo {
 
   public Scene3dInfo() {
   }
-
-  public Scene3dInfo(
-     Integer index
-  ) {
-    this();
-    super.setIndex(index);
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

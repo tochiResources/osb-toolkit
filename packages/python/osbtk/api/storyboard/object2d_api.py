@@ -15,31 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.bool_result import BoolResult
-from osbtk.models.api.color.color_result import ColorResult
-from osbtk.models.storyboard.node2d import Node2d
-from osbtk.models.storyboard.object2d import Object2d
-from osbtk.models.api.storyboard.object2d_add_child_request import Object2dAddChildRequest
-from osbtk.models.api.storyboard.object2d_add_children_request import Object2dAddChildrenRequest
-from osbtk.models.api.storyboard.object2d_color_request import Object2dColorRequest
-from osbtk.models.api.storyboard.object2d_configure_request import Object2dConfigureRequest
-from osbtk.models.api.storyboard.object2d_exclude_request import Object2dExcludeRequest
-from osbtk.models.api.storyboard.object2d_fade_request import Object2dFadeRequest
-from osbtk.models.api.storyboard.object2d_get_child_request import Object2dGetChildRequest
-from osbtk.models.storyboard.object2d_info import Object2dInfo
-from osbtk.models.api.storyboard.object2d_remove_child_request import Object2dRemoveChildRequest
-from osbtk.models.api.storyboard.object2d_remove_children_request import Object2dRemoveChildrenRequest
-from osbtk.models.api.storyboard.object2d_request import Object2dRequest
-from osbtk.models.storyboard.object2d_state import Object2dState
-from osbtk.models.api.storyboard.object2d_state_request import Object2dStateRequest
-from osbtk.models.api.storyboard.object2d_time_range_request import Object2dTimeRangeRequest
-from osbtk.models.api.storyboard.object2d_time_request import Object2dTimeRequest
-from osbtk.models.api.core.ok_result import OkResult
-from osbtk.models.api.storyboard.optional_object2d_result import OptionalObject2dResult
-from osbtk.models.api.storyboard.parent_request import ParentRequest
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.timeline.time_range_result import TimeRangeResult
-from osbtk.models.api.core.vector2_result import Vector2Result
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

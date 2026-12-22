@@ -61,7 +61,6 @@ public class SpritesResult {
 
   public SpritesResult() {
   }
-
   /**
    * Creates a new {@code SpritesResult} with its required fields populated.
    *

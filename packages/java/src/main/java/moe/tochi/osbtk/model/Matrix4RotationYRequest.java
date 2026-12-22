@@ -58,7 +58,6 @@ public class Matrix4RotationYRequest {
 
   public Matrix4RotationYRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4RotationYRequest} with its required fields populated.
    *

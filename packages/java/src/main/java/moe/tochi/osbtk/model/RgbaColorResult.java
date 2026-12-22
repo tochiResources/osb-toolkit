@@ -59,7 +59,6 @@ public class RgbaColorResult {
 
   public RgbaColorResult() {
   }
-
   /**
    * Creates a new {@code RgbaColorResult} with its required fields populated.
    *

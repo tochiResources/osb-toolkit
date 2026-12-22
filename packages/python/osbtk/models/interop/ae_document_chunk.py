@@ -50,7 +50,7 @@ class AeDocumentChunk(BaseModel):
 
     def __init__(
         self,
-        id: StrictStr = _MODEL_FIELD_UNSET,
+        id: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""

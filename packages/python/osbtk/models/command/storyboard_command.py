@@ -53,10 +53,10 @@ class StoryboardCommand(BaseModel):
         self,
         easing: EasingValue = _MODEL_FIELD_UNSET,
         end: CommandValue = _MODEL_FIELD_UNSET,
-        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        end_time: float = _MODEL_FIELD_UNSET,
         kind: StoryboardCommandKind = _MODEL_FIELD_UNSET,
         start: CommandValue = _MODEL_FIELD_UNSET,
-        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        start_time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -135,4 +135,6 @@ class StoryboardCommand(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+StoryboardCommand.model_rebuild(raise_errors=False)
 

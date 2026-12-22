@@ -65,7 +65,6 @@ public class Keyframe4 {
 
   public Keyframe4() {
   }
-
   /**
    * Creates a new {@code Keyframe4} with its required fields populated.
    *

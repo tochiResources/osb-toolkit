@@ -46,7 +46,7 @@ class Camera3dLinearizeZRequest(BaseModel):
     def __init__(
         self,
         camera: Camera3dState = _MODEL_FIELD_UNSET,
-        z: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        z: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -107,4 +107,6 @@ class Camera3dLinearizeZRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Camera3dLinearizeZRequest.model_rebuild(raise_errors=False)
 

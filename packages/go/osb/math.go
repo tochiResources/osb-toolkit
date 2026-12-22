@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// MathService MathAPI service
+// MathService Math service
 type MathService service
 
 type MathAPIAbsRequest struct {

@@ -15,16 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.optimize.keyframes_result import KeyframesResult
-from osbtk.models.api.optimize.optimize_osu_request import OptimizeOsuRequest
-from osbtk.models.api.optimize.optimize_osu_result import OptimizeOsuResult
-from osbtk.models.api.optimize.optimize_reduce_commands_request import OptimizeReduceCommandsRequest
-from osbtk.models.api.optimize.optimize_reduce_commands_result import OptimizeReduceCommandsResult
-from osbtk.models.api.optimize.optimize_reduce_keyframes_request import OptimizeReduceKeyframesRequest
-from osbtk.models.api.optimize.optimize_request import OptimizeRequest
-from osbtk.models.api.optimize.optimize_result import OptimizeResult
-from osbtk.models.api.optimize.optimize_smooth_keyframes_request import OptimizeSmoothKeyframesRequest
-from osbtk.models.api.optimize.optimize_storyboard_request import OptimizeStoryboardRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

@@ -250,4 +250,6 @@ class GenerateOptionsCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GenerateOptionsCreateRequest.model_rebuild(raise_errors=False)
 

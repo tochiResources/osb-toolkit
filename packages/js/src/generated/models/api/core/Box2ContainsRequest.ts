@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Vector2 } from '../../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../../core/Vector2';
 import type { Box2 } from '../../core/Box2';
 import {
     Box2FromJSON,
@@ -27,6 +20,13 @@ import {
     Box2ToJSON,
     Box2ToJSONTyped,
 } from '../../core/Box2';
+import type { Vector2 } from '../../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../../core/Vector2';
 
 /**
  * Return whether a point lies inside or on a 2D bounding box.

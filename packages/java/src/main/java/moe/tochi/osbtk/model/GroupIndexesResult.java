@@ -70,7 +70,6 @@ public class GroupIndexesResult {
 
   public GroupIndexesResult() {
   }
-
   /**
    * Creates a new {@code GroupIndexesResult} with its required fields populated.
    *

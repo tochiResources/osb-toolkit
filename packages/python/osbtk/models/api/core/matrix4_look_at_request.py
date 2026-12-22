@@ -118,4 +118,6 @@ class Matrix4LookAtRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Matrix4LookAtRequest.model_rebuild(raise_errors=False)
 

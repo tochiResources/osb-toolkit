@@ -15,12 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.audio.audio_duration_result import AudioDurationResult
-from osbtk.models.api.audio.fft_frequency_request import FftFrequencyRequest
-from osbtk.models.api.audio.fft_request import FftRequest
-from osbtk.models.api.audio.fft_result import FftResult
-from osbtk.models.api.audio.get_fft_request import GetFftRequest
-from osbtk.models.api.core.scalar_result import ScalarResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

@@ -63,7 +63,6 @@ public class Vector2 {
 
   public Vector2() {
   }
-
   /**
    * Creates a new {@code Vector2} with its required fields populated.
    *

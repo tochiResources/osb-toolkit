@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Line3dService Line3dAPI service
+// Line3dService Line3d service
 type Line3dService service
 
 type Line3dAPIAdditiveAtRequest struct {

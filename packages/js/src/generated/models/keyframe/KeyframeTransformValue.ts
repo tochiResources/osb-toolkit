@@ -13,13 +13,6 @@
  */
 
 import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../../runtime';
-import type { StoryboardCommand } from '../command/StoryboardCommand';
-import {
-    instanceOfStoryboardCommand,
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-} from '../command/StoryboardCommand';
 import type { Channel2d } from './Channel2d';
 import {
     instanceOfChannel2d,
@@ -27,6 +20,13 @@ import {
     Channel2dFromJSONTyped,
     Channel2dToJSON,
 } from './Channel2d';
+import type { StoryboardCommand } from '../command/StoryboardCommand';
+import {
+    instanceOfStoryboardCommand,
+    StoryboardCommandFromJSON,
+    StoryboardCommandFromJSONTyped,
+    StoryboardCommandToJSON,
+} from '../command/StoryboardCommand';
 
 /**
  * @type KeyframeTransformValue

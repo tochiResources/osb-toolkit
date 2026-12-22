@@ -89,7 +89,6 @@ public class ImportPlanLayer {
 
   public ImportPlanLayer() {
   }
-
   /**
    * Creates a new {@code ImportPlanLayer} with its required fields populated.
    *

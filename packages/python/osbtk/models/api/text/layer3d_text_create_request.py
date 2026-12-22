@@ -56,7 +56,7 @@ class Layer3dTextCreateRequest(BaseModel):
     def __init__(
         self,
         layer: Layer3d = _MODEL_FIELD_UNSET,
-        text: StrictStr = _MODEL_FIELD_UNSET,
+        text: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -134,4 +134,6 @@ class Layer3dTextCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Layer3dTextCreateRequest.model_rebuild(raise_errors=False)
 

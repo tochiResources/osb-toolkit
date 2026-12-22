@@ -47,8 +47,8 @@ class AssetCopyPlanRequest(BaseModel):
     def __init__(
         self,
         entries: List[AssetManifestEntry] = _MODEL_FIELD_UNSET,
-        mapset_root: StrictStr = _MODEL_FIELD_UNSET,
-        project_root: StrictStr = _MODEL_FIELD_UNSET,
+        mapset_root: str = _MODEL_FIELD_UNSET,
+        project_root: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -115,4 +115,6 @@ class AssetCopyPlanRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AssetCopyPlanRequest.model_rebuild(raise_errors=False)
 

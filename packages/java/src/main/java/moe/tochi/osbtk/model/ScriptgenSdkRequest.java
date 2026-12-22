@@ -71,7 +71,6 @@ public class ScriptgenSdkRequest {
 
   public ScriptgenSdkRequest() {
   }
-
   /**
    * Creates a new {@code ScriptgenSdkRequest} with its required fields populated.
    *

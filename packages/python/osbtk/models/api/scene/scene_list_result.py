@@ -46,7 +46,7 @@ class SceneListResult(BaseModel):
 
     def __init__(
         self,
-        count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        count: int = _MODEL_FIELD_UNSET,
         scenes: List[Scene] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -111,4 +111,6 @@ class SceneListResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SceneListResult.model_rebuild(raise_errors=False)
 

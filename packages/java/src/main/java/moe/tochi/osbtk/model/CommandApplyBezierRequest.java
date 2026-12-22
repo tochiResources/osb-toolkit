@@ -93,7 +93,6 @@ public class CommandApplyBezierRequest {
 
   public CommandApplyBezierRequest() {
   }
-
   /**
    * Creates a new {@code CommandApplyBezierRequest} with its required fields populated.
    *

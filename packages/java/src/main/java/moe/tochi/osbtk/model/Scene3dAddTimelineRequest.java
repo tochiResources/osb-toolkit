@@ -65,7 +65,6 @@ public class Scene3dAddTimelineRequest {
 
   public Scene3dAddTimelineRequest() {
   }
-
   /**
    * Creates a new {@code Scene3dAddTimelineRequest} with its required fields populated.
    *

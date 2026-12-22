@@ -111,4 +111,6 @@ class QuaternionRotateVectorRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+QuaternionRotateVectorRequest.model_rebuild(raise_errors=False)
 

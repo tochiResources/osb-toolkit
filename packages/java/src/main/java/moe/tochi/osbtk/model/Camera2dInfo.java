@@ -59,26 +59,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Camera2dInfo extends Node2dInfo {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   public static final String SERIALIZED_NAME_CAMERA_INDEX = "cameraIndex";
   @SerializedName(SERIALIZED_NAME_CAMERA_INDEX)
   @javax.annotation.Nullable
@@ -96,73 +76,6 @@ public class Camera2dInfo extends Node2dInfo {
 
   public Camera2dInfo() {
   }
-
-  public Camera2dInfo(
-     Integer index
-  ) {
-    this();
-    super.setIndex(index);
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

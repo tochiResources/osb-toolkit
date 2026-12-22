@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// AssetsService AssetsAPI service
+// AssetsService Assets service
 type AssetsService service
 
 type AssetsAPICopyRequest struct {

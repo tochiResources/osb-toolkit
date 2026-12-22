@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Matrix4Service Matrix4API service
+// Matrix4Service Matrix4 service
 type Matrix4Service service
 
 type Matrix4APIDeterminantRequest struct {

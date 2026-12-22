@@ -171,7 +171,6 @@ public class SpriteInfo {
 
   public SpriteInfo() {
   }
-
   /**
    * Creates a new {@code SpriteInfo} with its required fields populated.
    *
@@ -642,10 +641,6 @@ public class SpriteInfo {
   }
 
 
-
-  public void setIndex(Integer index) {
-    this.index = index;
-  }
 
   @Override
   public boolean equals(Object o) {

@@ -15,12 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.project.asset_copy_plan import AssetCopyPlan
-from osbtk.models.api.project.asset_copy_plan_request import AssetCopyPlanRequest
-from osbtk.models.api.project.asset_copy_request import AssetCopyRequest
-from osbtk.models.project.asset_manifest import AssetManifest
-from osbtk.models.api.project.asset_manifest_request import AssetManifestRequest
-from osbtk.models.api.core.int_result import IntResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

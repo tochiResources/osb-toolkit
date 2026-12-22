@@ -118,4 +118,6 @@ class TimelineContextAssignMapsetRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineContextAssignMapsetRequest.model_rebuild(raise_errors=False)
 

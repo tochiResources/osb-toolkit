@@ -115,4 +115,6 @@ class AeExpression(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeExpression.model_rebuild(raise_errors=False)
 

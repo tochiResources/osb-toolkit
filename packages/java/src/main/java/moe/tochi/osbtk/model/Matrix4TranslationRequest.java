@@ -59,7 +59,6 @@ public class Matrix4TranslationRequest {
 
   public Matrix4TranslationRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4TranslationRequest} with its required fields populated.
    *

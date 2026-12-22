@@ -130,4 +130,6 @@ class TextOptions(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TextOptions.model_rebuild(raise_errors=False)
 

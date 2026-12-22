@@ -78,7 +78,6 @@ public class CurveSpec {
 
   public CurveSpec() {
   }
-
   /**
    * Creates a new {@code CurveSpec} with its required fields populated.
    *

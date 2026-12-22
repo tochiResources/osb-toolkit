@@ -17,62 +17,62 @@ import {
     type Camera2dConfigureRequest,
     Camera2dConfigureRequestFromJSON,
     Camera2dConfigureRequestToJSON,
-} from '../../models/api/scene/Camera2dConfigureRequest';
+} from '../../models/index';
 import {
     type Camera2dDistanceRequest,
     Camera2dDistanceRequestFromJSON,
     Camera2dDistanceRequestToJSON,
-} from '../../models/api/scene/Camera2dDistanceRequest';
+} from '../../models/index';
 import {
     type Camera2dInfo,
     Camera2dInfoFromJSON,
     Camera2dInfoToJSON,
-} from '../../models/scene/Camera2dInfo';
+} from '../../models/index';
 import {
     type Camera2dRequest,
     Camera2dRequestFromJSON,
     Camera2dRequestToJSON,
-} from '../../models/api/scene/Camera2dRequest';
+} from '../../models/index';
 import {
     type Camera2dState,
     Camera2dStateFromJSON,
     Camera2dStateToJSON,
-} from '../../models/scene/Camera2dState';
+} from '../../models/index';
 import {
     type Camera2dStateRequest,
     Camera2dStateRequestFromJSON,
     Camera2dStateRequestToJSON,
-} from '../../models/api/scene/Camera2dStateRequest';
+} from '../../models/index';
 import {
     type Camera2dTimeRequest,
     Camera2dTimeRequestFromJSON,
     Camera2dTimeRequestToJSON,
-} from '../../models/api/scene/Camera2dTimeRequest';
+} from '../../models/index';
 import {
     type ColorResult,
     ColorResultFromJSON,
     ColorResultToJSON,
-} from '../../models/api/color/ColorResult';
+} from '../../models/index';
 import {
     type LodSampleResult,
     LodSampleResultFromJSON,
     LodSampleResultToJSON,
-} from '../../models/api/media/LodSampleResult';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type Vector2Result,
     Vector2ResultFromJSON,
     Vector2ResultToJSON,
-} from '../../models/api/core/Vector2Result';
+} from '../../models/index';
 import {
     type WorldDofResult,
     WorldDofResultFromJSON,
     WorldDofResultToJSON,
-} from '../../models/api/scene/WorldDofResult';
+} from '../../models/index';
 
 /**
  * 

@@ -17,67 +17,67 @@ import {
     type Beatmap,
     BeatmapFromJSON,
     BeatmapToJSON,
-} from '../../models/beatmap/Beatmap';
+} from '../../models/index';
 import {
     type BeatmapConfigureRequest,
     BeatmapConfigureRequestFromJSON,
     BeatmapConfigureRequestToJSON,
-} from '../../models/api/beatmap/BeatmapConfigureRequest';
+} from '../../models/index';
 import {
     type BeatmapTimeRequest,
     BeatmapTimeRequestFromJSON,
     BeatmapTimeRequestToJSON,
-} from '../../models/api/beatmap/BeatmapTimeRequest';
+} from '../../models/index';
 import {
     type BeatmapValueRequest,
     BeatmapValueRequestFromJSON,
     BeatmapValueRequestToJSON,
-} from '../../models/api/beatmap/BeatmapValueRequest';
+} from '../../models/index';
 import {
     type ControlPoint,
     ControlPointFromJSON,
     ControlPointToJSON,
-} from '../../models/beatmap/ControlPoint';
+} from '../../models/index';
 import {
     type ControlPointsResult,
     ControlPointsResultFromJSON,
     ControlPointsResultToJSON,
-} from '../../models/api/beatmap/ControlPointsResult';
+} from '../../models/index';
 import {
     type DifficultyRangeRequest,
     DifficultyRangeRequestFromJSON,
     DifficultyRangeRequestToJSON,
-} from '../../models/api/beatmap/DifficultyRangeRequest';
+} from '../../models/index';
 import {
     type HitObjectsResult,
     HitObjectsResultFromJSON,
     HitObjectsResultToJSON,
-} from '../../models/api/beatmap/HitObjectsResult';
+} from '../../models/index';
 import {
     type OptionalControlPointResult,
     OptionalControlPointResultFromJSON,
     OptionalControlPointResultToJSON,
-} from '../../models/api/beatmap/OptionalControlPointResult';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type TimingPointsResult,
     TimingPointsResultFromJSON,
     TimingPointsResultToJSON,
-} from '../../models/api/beatmap/TimingPointsResult';
+} from '../../models/index';
 import {
     type TimingTickRequest,
     TimingTickRequestFromJSON,
     TimingTickRequestToJSON,
-} from '../../models/api/beatmap/TimingTickRequest';
+} from '../../models/index';
 import {
     type TimingTicksResult,
     TimingTicksResultFromJSON,
     TimingTicksResultToJSON,
-} from '../../models/api/beatmap/TimingTicksResult';
+} from '../../models/index';
 
 /**
  * 

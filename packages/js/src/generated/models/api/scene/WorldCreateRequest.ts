@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Keyframe4 } from '../../keyframe/Keyframe4';
-import {
-    Keyframe4FromJSON,
-    Keyframe4FromJSONTyped,
-    Keyframe4ToJSON,
-    Keyframe4ToJSONTyped,
-} from '../../keyframe/Keyframe4';
-import type { Keyframe3 } from '../../keyframe/Keyframe3';
-import {
-    Keyframe3FromJSON,
-    Keyframe3FromJSONTyped,
-    Keyframe3ToJSON,
-    Keyframe3ToJSONTyped,
-} from '../../keyframe/Keyframe3';
 import type { Keyframe1 } from '../../keyframe/Keyframe1';
 import {
     Keyframe1FromJSON,
@@ -34,13 +20,20 @@ import {
     Keyframe1ToJSON,
     Keyframe1ToJSONTyped,
 } from '../../keyframe/Keyframe1';
-import type { TransformTimeline3d } from '../../storyboard/TransformTimeline3d';
+import type { Keyframe3 } from '../../keyframe/Keyframe3';
 import {
-    TransformTimeline3dFromJSON,
-    TransformTimeline3dFromJSONTyped,
-    TransformTimeline3dToJSON,
-    TransformTimeline3dToJSONTyped,
-} from '../../storyboard/TransformTimeline3d';
+    Keyframe3FromJSON,
+    Keyframe3FromJSONTyped,
+    Keyframe3ToJSON,
+    Keyframe3ToJSONTyped,
+} from '../../keyframe/Keyframe3';
+import type { Keyframe4 } from '../../keyframe/Keyframe4';
+import {
+    Keyframe4FromJSON,
+    Keyframe4FromJSONTyped,
+    Keyframe4ToJSON,
+    Keyframe4ToJSONTyped,
+} from '../../keyframe/Keyframe4';
 import type { Node3d } from '../../storyboard/Node3d';
 import {
     Node3dFromJSON,
@@ -48,6 +41,13 @@ import {
     Node3dToJSON,
     Node3dToJSONTyped,
 } from '../../storyboard/Node3d';
+import type { TransformTimeline3d } from '../../storyboard/TransformTimeline3d';
+import {
+    TransformTimeline3dFromJSON,
+    TransformTimeline3dFromJSONTyped,
+    TransformTimeline3dToJSON,
+    TransformTimeline3dToJSONTyped,
+} from '../../storyboard/TransformTimeline3d';
 import type { WorldSpace } from '../../scene/WorldSpace';
 import {
     WorldSpaceFromJSON,

@@ -45,7 +45,7 @@ class EasingIntensityCreateRequest(BaseModel):
 
     def __init__(
         self,
-        intensity: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        intensity: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -101,4 +101,6 @@ class EasingIntensityCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+EasingIntensityCreateRequest.model_rebuild(raise_errors=False)
 

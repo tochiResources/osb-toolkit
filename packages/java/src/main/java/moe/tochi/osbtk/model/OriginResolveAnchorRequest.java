@@ -75,7 +75,6 @@ public class OriginResolveAnchorRequest {
 
   public OriginResolveAnchorRequest() {
   }
-
   /**
    * Creates a new {@code OriginResolveAnchorRequest} with its required fields populated.
    *

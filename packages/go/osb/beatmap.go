@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// BeatmapService BeatmapAPI service
+// BeatmapService Beatmap service
 type BeatmapService service
 
 type BeatmapAPIBeatDurationAtRequest struct {

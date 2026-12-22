@@ -65,7 +65,6 @@ public class Mesh3dRotationFlipRequest {
 
   public Mesh3dRotationFlipRequest() {
   }
-
   /**
    * Creates a new {@code Mesh3dRotationFlipRequest} with its required fields populated.
    *

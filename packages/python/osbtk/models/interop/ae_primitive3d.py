@@ -111,4 +111,6 @@ class AePrimitive3d(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AePrimitive3d.model_rebuild(raise_errors=False)
 

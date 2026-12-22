@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * A request to apply one scalar adjustment to an image.
  * @export

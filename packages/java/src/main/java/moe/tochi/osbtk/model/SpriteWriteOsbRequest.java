@@ -70,7 +70,6 @@ public class SpriteWriteOsbRequest {
 
   public SpriteWriteOsbRequest() {
   }
-
   /**
    * Creates a new {@code SpriteWriteOsbRequest} with its required fields populated.
    *

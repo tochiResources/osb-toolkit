@@ -92,4 +92,6 @@ class AeLayerStyle(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeLayerStyle.model_rebuild(raise_errors=False)
 

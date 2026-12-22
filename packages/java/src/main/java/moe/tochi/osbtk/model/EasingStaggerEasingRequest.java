@@ -63,7 +63,6 @@ public class EasingStaggerEasingRequest {
 
   public EasingStaggerEasingRequest() {
   }
-
   /**
    * Creates a new {@code EasingStaggerEasingRequest} with its required fields populated.
    *

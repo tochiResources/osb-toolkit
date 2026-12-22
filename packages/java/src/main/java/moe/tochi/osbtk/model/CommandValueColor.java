@@ -114,6 +114,16 @@ public class CommandValueColor {
 
   public CommandValueColor() {
   }
+  /**
+   * Creates a new {@code CommandValueColor} with its required fields populated.
+   *
+   * @param kind the kind value
+   * @param value the value value
+   */
+  public CommandValueColor(KindEnum kind, Color4 value) {
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
 
   public CommandValueColor kind(@javax.annotation.Nonnull KindEnum kind) {
     this.kind = kind;

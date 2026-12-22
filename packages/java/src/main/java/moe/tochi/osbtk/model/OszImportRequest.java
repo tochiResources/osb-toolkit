@@ -63,7 +63,6 @@ public class OszImportRequest {
 
   public OszImportRequest() {
   }
-
   /**
    * Creates a new {@code OszImportRequest} with its required fields populated.
    *

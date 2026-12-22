@@ -101,7 +101,6 @@ public class ImportEstimate {
 
   public ImportEstimate() {
   }
-
   /**
    * Creates a new {@code ImportEstimate} with its required fields populated.
    *

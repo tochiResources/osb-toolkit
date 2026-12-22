@@ -106,4 +106,6 @@ class Node3dCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node3dCreateRequest.model_rebuild(raise_errors=False)
 

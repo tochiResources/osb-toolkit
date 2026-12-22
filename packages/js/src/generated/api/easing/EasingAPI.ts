@@ -17,102 +17,102 @@ import {
     type ApplyEasingRequest,
     ApplyEasingRequestFromJSON,
     ApplyEasingRequestToJSON,
-} from '../../models/api/easing/ApplyEasingRequest';
+} from '../../models/index';
 import {
     type EasingAmplifyBezierRequest,
     EasingAmplifyBezierRequestFromJSON,
     EasingAmplifyBezierRequestToJSON,
-} from '../../models/api/easing/EasingAmplifyBezierRequest';
+} from '../../models/index';
 import {
     type EasingAmplifyEasingRequest,
     EasingAmplifyEasingRequestFromJSON,
     EasingAmplifyEasingRequestToJSON,
-} from '../../models/api/easing/EasingAmplifyEasingRequest';
+} from '../../models/index';
 import {
     type EasingBezierValueRequest,
     EasingBezierValueRequestFromJSON,
     EasingBezierValueRequestToJSON,
-} from '../../models/api/easing/EasingBezierValueRequest';
+} from '../../models/index';
 import {
     type EasingBlendEasingRequest,
     EasingBlendEasingRequestFromJSON,
     EasingBlendEasingRequestToJSON,
-} from '../../models/api/easing/EasingBlendEasingRequest';
+} from '../../models/index';
 import {
     type EasingComposeEasingRequest,
     EasingComposeEasingRequestFromJSON,
     EasingComposeEasingRequestToJSON,
-} from '../../models/api/easing/EasingComposeEasingRequest';
+} from '../../models/index';
 import {
     type EasingMirrorEasingRequest,
     EasingMirrorEasingRequestFromJSON,
     EasingMirrorEasingRequestToJSON,
-} from '../../models/api/easing/EasingMirrorEasingRequest';
+} from '../../models/index';
 import {
     type EasingPingPongEasingRequest,
     EasingPingPongEasingRequestFromJSON,
     EasingPingPongEasingRequestToJSON,
-} from '../../models/api/easing/EasingPingPongEasingRequest';
+} from '../../models/index';
 import {
     type EasingRemapEasingRequest,
     EasingRemapEasingRequestFromJSON,
     EasingRemapEasingRequestToJSON,
-} from '../../models/api/easing/EasingRemapEasingRequest';
+} from '../../models/index';
 import {
     type EasingRepeatEasingRequest,
     EasingRepeatEasingRequestFromJSON,
     EasingRepeatEasingRequestToJSON,
-} from '../../models/api/easing/EasingRepeatEasingRequest';
+} from '../../models/index';
 import {
     type EasingResult,
     EasingResultFromJSON,
     EasingResultToJSON,
-} from '../../models/api/easing/EasingResult';
+} from '../../models/index';
 import {
     type EasingReverseEasingRequest,
     EasingReverseEasingRequestFromJSON,
     EasingReverseEasingRequestToJSON,
-} from '../../models/api/easing/EasingReverseEasingRequest';
+} from '../../models/index';
 import {
     type EasingSampleBezierRequest,
     EasingSampleBezierRequestFromJSON,
     EasingSampleBezierRequestToJSON,
-} from '../../models/api/easing/EasingSampleBezierRequest';
+} from '../../models/index';
 import {
     type EasingSampleEasingRequest,
     EasingSampleEasingRequestFromJSON,
     EasingSampleEasingRequestToJSON,
-} from '../../models/api/easing/EasingSampleEasingRequest';
+} from '../../models/index';
 import {
     type EasingStaggerEasingRequest,
     EasingStaggerEasingRequestFromJSON,
     EasingStaggerEasingRequestToJSON,
-} from '../../models/api/easing/EasingStaggerEasingRequest';
+} from '../../models/index';
 import {
     type EasingStretchEasingRequest,
     EasingStretchEasingRequestFromJSON,
     EasingStretchEasingRequestToJSON,
-} from '../../models/api/easing/EasingStretchEasingRequest';
+} from '../../models/index';
 import {
     type EasingValueRequest,
     EasingValueRequestFromJSON,
     EasingValueRequestToJSON,
-} from '../../models/api/easing/EasingValueRequest';
+} from '../../models/index';
 import {
     type HelperRequest,
     HelperRequestFromJSON,
     HelperRequestToJSON,
-} from '../../models/api/core/HelperRequest';
+} from '../../models/index';
 import {
     type HelperResult,
     HelperResultFromJSON,
     HelperResultToJSON,
-} from '../../models/api/core/HelperResult';
+} from '../../models/index';
 import {
     type NumberListResult,
     NumberListResultFromJSON,
     NumberListResultToJSON,
-} from '../../models/api/core/NumberListResult';
+} from '../../models/index';
 
 /**
  * 

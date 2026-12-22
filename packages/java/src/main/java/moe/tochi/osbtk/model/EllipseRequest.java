@@ -75,7 +75,6 @@ public class EllipseRequest {
 
   public EllipseRequest() {
   }
-
   /**
    * Creates a new {@code EllipseRequest} with its required fields populated.
    *

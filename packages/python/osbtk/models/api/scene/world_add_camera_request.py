@@ -111,4 +111,6 @@ class WorldAddCameraRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+WorldAddCameraRequest.model_rebuild(raise_errors=False)
 

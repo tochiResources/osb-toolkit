@@ -105,4 +105,6 @@ class Vector3ListResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector3ListResult.model_rebuild(raise_errors=False)
 

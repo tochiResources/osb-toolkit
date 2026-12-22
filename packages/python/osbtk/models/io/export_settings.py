@@ -119,4 +119,6 @@ class ExportSettings(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ExportSettings.model_rebuild(raise_errors=False)
 

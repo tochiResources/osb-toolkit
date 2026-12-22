@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from osbtk.models.storyboard.active_span import ActiveSpan
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
+from osbtk.models.api.storyboard.node3d_configure_request import Node3dConfigureRequest
 from osbtk.models.storyboard.object3d import Object3d
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.storyboard.sorter_type import SorterType
@@ -234,4 +235,6 @@ class Camera3dConfigureRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Camera3dConfigureRequest.model_rebuild(raise_errors=False)
 

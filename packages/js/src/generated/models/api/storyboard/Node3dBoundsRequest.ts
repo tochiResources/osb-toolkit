@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Vector2 } from '../../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../../core/Vector2';
 import type { Box2 } from '../../core/Box2';
 import {
     Box2FromJSON,
@@ -27,13 +20,6 @@ import {
     Box2ToJSON,
     Box2ToJSONTyped,
 } from '../../core/Box2';
-import type { Vector3 } from '../../core/Vector3';
-import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
-} from '../../core/Vector3';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
     Object3dFromJSON,
@@ -41,6 +27,20 @@ import {
     Object3dToJSON,
     Object3dToJSONTyped,
 } from '../../storyboard/Object3d';
+import type { Vector2 } from '../../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../../core/Vector2';
+import type { Vector3 } from '../../core/Vector3';
+import {
+    Vector3FromJSON,
+    Vector3FromJSONTyped,
+    Vector3ToJSON,
+    Vector3ToJSONTyped,
+} from '../../core/Vector3';
 
 /**
  * A node screen-bounds query in 3D.

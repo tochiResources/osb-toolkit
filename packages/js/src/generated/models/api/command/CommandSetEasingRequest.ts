@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { StoryboardCommand } from '../../command/StoryboardCommand';
-import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
-} from '../../command/StoryboardCommand';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
     EasingValueFromJSON,
@@ -27,6 +20,13 @@ import {
     EasingValueToJSON,
     EasingValueToJSONTyped,
 } from '../../easing/EasingValue';
+import type { StoryboardCommand } from '../../command/StoryboardCommand';
+import {
+    StoryboardCommandFromJSON,
+    StoryboardCommandFromJSONTyped,
+    StoryboardCommandToJSON,
+    StoryboardCommandToJSONTyped,
+} from '../../command/StoryboardCommand';
 
 /**
  * Set the easing function on every command in the set.

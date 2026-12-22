@@ -139,4 +139,6 @@ class KeyframeFlattenRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+KeyframeFlattenRequest.model_rebuild(raise_errors=False)
 

@@ -88,7 +88,6 @@ public class SpriteGenerateRequest {
 
   public SpriteGenerateRequest() {
   }
-
   /**
    * Creates a new {@code SpriteGenerateRequest} with its required fields populated.
    *

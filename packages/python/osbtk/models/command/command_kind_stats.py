@@ -47,8 +47,8 @@ class CommandKindStats(BaseModel):
 
     def __init__(
         self,
-        cost: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        cost: float = _MODEL_FIELD_UNSET,
+        count: int = _MODEL_FIELD_UNSET,
         kind: StoryboardCommandKind = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -110,4 +110,6 @@ class CommandKindStats(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandKindStats.model_rebuild(raise_errors=False)
 

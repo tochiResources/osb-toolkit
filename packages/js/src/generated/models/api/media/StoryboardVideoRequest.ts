@@ -13,55 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { GameplayOptions } from '../../media/GameplayOptions';
-import {
-    GameplayOptionsFromJSON,
-    GameplayOptionsFromJSONTyped,
-    GameplayOptionsToJSON,
-    GameplayOptionsToJSONTyped,
-} from '../../media/GameplayOptions';
-import type { Beatmap } from '../../beatmap/Beatmap';
-import {
-    BeatmapFromJSON,
-    BeatmapFromJSONTyped,
-    BeatmapToJSON,
-    BeatmapToJSONTyped,
-} from '../../beatmap/Beatmap';
-import type { ReplayMode } from '../../media/ReplayMode';
-import {
-    ReplayModeFromJSON,
-    ReplayModeFromJSONTyped,
-    ReplayModeToJSON,
-    ReplayModeToJSONTyped,
-} from '../../media/ReplayMode';
-import type { VideoPreset } from '../../media/VideoPreset';
-import {
-    VideoPresetFromJSON,
-    VideoPresetFromJSONTyped,
-    VideoPresetToJSON,
-    VideoPresetToJSONTyped,
-} from '../../media/VideoPreset';
-import type { PixelFormat } from '../../media/PixelFormat';
-import {
-    PixelFormatFromJSON,
-    PixelFormatFromJSONTyped,
-    PixelFormatToJSON,
-    PixelFormatToJSONTyped,
-} from '../../media/PixelFormat';
-import type { FrameImageFormat } from '../../media/FrameImageFormat';
-import {
-    FrameImageFormatFromJSON,
-    FrameImageFormatFromJSONTyped,
-    FrameImageFormatToJSON,
-    FrameImageFormatToJSONTyped,
-} from '../../media/FrameImageFormat';
-import type { VideoCodec } from '../../media/VideoCodec';
-import {
-    VideoCodecFromJSON,
-    VideoCodecFromJSONTyped,
-    VideoCodecToJSON,
-    VideoCodecToJSONTyped,
-} from '../../media/VideoCodec';
 import type { AudioCodec } from '../../media/AudioCodec';
 import {
     AudioCodecFromJSON,
@@ -69,6 +20,55 @@ import {
     AudioCodecToJSON,
     AudioCodecToJSONTyped,
 } from '../../media/AudioCodec';
+import type { Beatmap } from '../../beatmap/Beatmap';
+import {
+    BeatmapFromJSON,
+    BeatmapFromJSONTyped,
+    BeatmapToJSON,
+    BeatmapToJSONTyped,
+} from '../../beatmap/Beatmap';
+import type { FrameImageFormat } from '../../media/FrameImageFormat';
+import {
+    FrameImageFormatFromJSON,
+    FrameImageFormatFromJSONTyped,
+    FrameImageFormatToJSON,
+    FrameImageFormatToJSONTyped,
+} from '../../media/FrameImageFormat';
+import type { GameplayOptions } from '../../media/GameplayOptions';
+import {
+    GameplayOptionsFromJSON,
+    GameplayOptionsFromJSONTyped,
+    GameplayOptionsToJSON,
+    GameplayOptionsToJSONTyped,
+} from '../../media/GameplayOptions';
+import type { PixelFormat } from '../../media/PixelFormat';
+import {
+    PixelFormatFromJSON,
+    PixelFormatFromJSONTyped,
+    PixelFormatToJSON,
+    PixelFormatToJSONTyped,
+} from '../../media/PixelFormat';
+import type { ReplayMode } from '../../media/ReplayMode';
+import {
+    ReplayModeFromJSON,
+    ReplayModeFromJSONTyped,
+    ReplayModeToJSON,
+    ReplayModeToJSONTyped,
+} from '../../media/ReplayMode';
+import type { VideoCodec } from '../../media/VideoCodec';
+import {
+    VideoCodecFromJSON,
+    VideoCodecFromJSONTyped,
+    VideoCodecToJSON,
+    VideoCodecToJSONTyped,
+} from '../../media/VideoCodec';
+import type { VideoPreset } from '../../media/VideoPreset';
+import {
+    VideoPresetFromJSON,
+    VideoPresetFromJSONTyped,
+    VideoPresetToJSON,
+    VideoPresetToJSONTyped,
+} from '../../media/VideoPreset';
 
 /**
  * A storyboard-to-video export request.

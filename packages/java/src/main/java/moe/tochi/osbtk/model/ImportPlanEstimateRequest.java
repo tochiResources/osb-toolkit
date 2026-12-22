@@ -65,7 +65,6 @@ public class ImportPlanEstimateRequest {
 
   public ImportPlanEstimateRequest() {
   }
-
   /**
    * Creates a new {@code ImportPlanEstimateRequest} with its required fields populated.
    *

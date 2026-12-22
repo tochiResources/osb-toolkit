@@ -105,4 +105,6 @@ class ProjectArchiveListing(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ProjectArchiveListing.model_rebuild(raise_errors=False)
 

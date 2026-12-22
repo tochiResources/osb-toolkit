@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Layer2dService Layer2dAPI service
+// Layer2dService Layer2d service
 type Layer2dService service
 
 type Layer2dAPICreateAnimationRequest struct {

@@ -63,7 +63,6 @@ public class MathMaxRequest {
 
   public MathMaxRequest() {
   }
-
   /**
    * Creates a new {@code MathMaxRequest} with its required fields populated.
    *

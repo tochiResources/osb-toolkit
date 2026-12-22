@@ -94,4 +94,6 @@ class OptionalObject3dResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptionalObject3dResult.model_rebuild(raise_errors=False)
 

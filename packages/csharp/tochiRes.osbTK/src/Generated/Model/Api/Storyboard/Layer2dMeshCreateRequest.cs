@@ -69,6 +69,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Layer2dMeshCreateRequest with its required fields.
+        /// </summary>
+        /// <param name="Layer">The Layer value.</param>
+        public Layer2dMeshCreateRequest(Layer2d Layer)
+        {
+            this.Layer = Layer;
+        }
+
+        /// <summary>
         /// The texture size used for scale conversion.
         /// </summary>
         /// <value>The texture size used for scale conversion.</value>

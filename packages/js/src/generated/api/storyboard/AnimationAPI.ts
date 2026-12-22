@@ -17,42 +17,42 @@ import {
     type AnimationInfo,
     AnimationInfoFromJSON,
     AnimationInfoToJSON,
-} from '../../models/storyboard/AnimationInfo';
+} from '../../models/index';
 import {
     type AnimationState,
     AnimationStateFromJSON,
     AnimationStateToJSON,
-} from '../../models/storyboard/AnimationState';
+} from '../../models/index';
 import {
     type FrameIndexResult,
     FrameIndexResultFromJSON,
     FrameIndexResultToJSON,
-} from '../../models/api/media/FrameIndexResult';
+} from '../../models/index';
 import {
     type HandleRequest,
     HandleRequestFromJSON,
     HandleRequestToJSON,
-} from '../../models/api/storyboard/HandleRequest';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type SpriteConfigureRequest,
     SpriteConfigureRequestFromJSON,
     SpriteConfigureRequestToJSON,
-} from '../../models/api/storyboard/SpriteConfigureRequest';
+} from '../../models/index';
 import {
     type SpriteTimeRequest,
     SpriteTimeRequestFromJSON,
     SpriteTimeRequestToJSON,
-} from '../../models/api/storyboard/SpriteTimeRequest';
+} from '../../models/index';
 import {
     type StringResult,
     StringResultFromJSON,
     StringResultToJSON,
-} from '../../models/api/core/StringResult';
+} from '../../models/index';
 
 /**
  * 

@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * Clear all commands on a sprite, optionally within a time range.
  * @export

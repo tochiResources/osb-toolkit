@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// World3dService World3dAPI service
+// World3dService World3d service
 type World3dService service
 
 type World3dAPICreateRequest struct {

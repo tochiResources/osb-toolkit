@@ -58,7 +58,6 @@ public class OkResult {
 
   public OkResult() {
   }
-
   /**
    * Creates a new {@code OkResult} with its required fields populated.
    *

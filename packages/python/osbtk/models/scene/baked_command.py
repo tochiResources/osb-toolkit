@@ -50,10 +50,10 @@ class BakedCommand(BaseModel):
     def __init__(
         self,
         end: BakedValue = _MODEL_FIELD_UNSET,
-        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        end_time: float = _MODEL_FIELD_UNSET,
         kind: CommandKind = _MODEL_FIELD_UNSET,
         start: BakedValue = _MODEL_FIELD_UNSET,
-        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        start_time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -126,4 +126,6 @@ class BakedCommand(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+BakedCommand.model_rebuild(raise_errors=False)
 

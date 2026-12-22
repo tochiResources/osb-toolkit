@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { Vector3 } from '../core/Vector3';
-import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
-} from '../core/Vector3';
 import type { Matrix4 } from '../core/Matrix4';
 import {
     Matrix4FromJSON,
@@ -27,6 +20,13 @@ import {
     Matrix4ToJSON,
     Matrix4ToJSONTyped,
 } from '../core/Matrix4';
+import type { Vector3 } from '../core/Vector3';
+import {
+    Vector3FromJSON,
+    Vector3FromJSONTyped,
+    Vector3ToJSON,
+    Vector3ToJSONTyped,
+} from '../core/Vector3';
 
 /**
  * Configuration for the world's initial space.

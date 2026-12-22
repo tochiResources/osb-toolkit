@@ -15,30 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.bool_result import BoolResult
-from osbtk.models.api.command.command_request import CommandRequest
-from osbtk.models.storyboard.handle import Handle
-from osbtk.models.api.storyboard.handle_request import HandleRequest
-from osbtk.models.api.core.ok_result import OkResult
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.storyboard.sprite_bounds_request import SpriteBoundsRequest
-from osbtk.models.api.storyboard.sprite_clear_commands_request import SpriteClearCommandsRequest
-from osbtk.models.api.storyboard.sprite_clear_request import SpriteClearRequest
-from osbtk.models.storyboard.sprite_command_stats import SpriteCommandStats
-from osbtk.models.api.storyboard.sprite_commands_result import SpriteCommandsResult
-from osbtk.models.api.storyboard.sprite_configure_request import SpriteConfigureRequest
-from osbtk.models.api.storyboard.sprite_exclude_request import SpriteExcludeRequest
-from osbtk.models.storyboard.sprite_info import SpriteInfo
-from osbtk.models.api.storyboard.sprite_initial_state_request import SpriteInitialStateRequest
-from osbtk.models.api.storyboard.sprite_name_request import SpriteNameRequest
-from osbtk.models.storyboard.sprite_state import SpriteState
-from osbtk.models.api.storyboard.sprite_switch_texture_request import SpriteSwitchTextureRequest
-from osbtk.models.api.storyboard.sprite_time_request import SpriteTimeRequest
-from osbtk.models.api.storyboard.sprite_write_osb_request import SpriteWriteOsbRequest
-from osbtk.models.api.storyboard.start_loop_group_request import StartLoopGroupRequest
-from osbtk.models.api.storyboard.start_trigger_group_request import StartTriggerGroupRequest
-from osbtk.models.api.core.string_result import StringResult
-from osbtk.models.api.timeline.time_range_result import TimeRangeResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

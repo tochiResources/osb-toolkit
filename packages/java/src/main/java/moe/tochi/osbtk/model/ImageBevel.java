@@ -69,7 +69,6 @@ public class ImageBevel {
 
   public ImageBevel() {
   }
-
   /**
    * Creates a new {@code ImageBevel} with its required fields populated.
    *

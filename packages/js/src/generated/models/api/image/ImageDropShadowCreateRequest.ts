@@ -20,6 +20,13 @@ import {
     ImageColorToJSON,
     ImageColorToJSONTyped,
 } from '../../image/ImageColor';
+import type { ImageDropShadow } from '../../image/ImageDropShadow';
+import {
+    ImageDropShadowFromJSON,
+    ImageDropShadowFromJSONTyped,
+    ImageDropShadowToJSON,
+    ImageDropShadowToJSONTyped,
+} from '../../image/ImageDropShadow';
 
 /**
  * A request to create a drop-shadow effect.

@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * A break interval from the `.osu` `[Events]` section.
  * @export

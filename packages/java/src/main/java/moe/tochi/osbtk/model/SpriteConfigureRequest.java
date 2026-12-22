@@ -87,7 +87,6 @@ public class SpriteConfigureRequest {
 
   public SpriteConfigureRequest() {
   }
-
   /**
    * Creates a new {@code SpriteConfigureRequest} with its required fields populated.
    *

@@ -69,7 +69,6 @@ public class LinearGradient {
 
   public LinearGradient() {
   }
-
   /**
    * Creates a new {@code LinearGradient} with its required fields populated.
    *

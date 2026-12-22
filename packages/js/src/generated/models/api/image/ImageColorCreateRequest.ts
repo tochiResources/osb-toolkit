@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { ImageColor } from '../../image/ImageColor';
+import {
+    ImageColorFromJSON,
+    ImageColorFromJSONTyped,
+    ImageColorToJSON,
+    ImageColorToJSONTyped,
+} from '../../image/ImageColor';
+
 /**
  * A request to create an 8-bit RGBA image color.
  * @export

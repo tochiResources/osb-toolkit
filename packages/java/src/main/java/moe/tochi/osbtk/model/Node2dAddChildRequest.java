@@ -65,7 +65,6 @@ public class Node2dAddChildRequest {
 
   public Node2dAddChildRequest() {
   }
-
   /**
    * Creates a new {@code Node2dAddChildRequest} with its required fields populated.
    *

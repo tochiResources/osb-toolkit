@@ -43,7 +43,7 @@ class FftResult(BaseModel):
 
     def __init__(
         self,
-        magnitudes: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        magnitudes: List[float] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class FftResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+FftResult.model_rebuild(raise_errors=False)
 

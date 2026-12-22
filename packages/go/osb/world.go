@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// WorldService WorldAPI service
+// WorldService World service
 type WorldService service
 
 type WorldAPIActiveCameraRequest struct {

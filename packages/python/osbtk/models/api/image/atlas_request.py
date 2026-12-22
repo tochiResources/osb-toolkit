@@ -47,9 +47,9 @@ class AtlasRequest(BaseModel):
 
     def __init__(
         self,
-        max_width: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        output: StrictStr = _MODEL_FIELD_UNSET,
-        paths: List[StrictStr] = _MODEL_FIELD_UNSET,
+        max_width: int = _MODEL_FIELD_UNSET,
+        output: str = _MODEL_FIELD_UNSET,
+        paths: List[str] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -116,4 +116,6 @@ class AtlasRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AtlasRequest.model_rebuild(raise_errors=False)
 

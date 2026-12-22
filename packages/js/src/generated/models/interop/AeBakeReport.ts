@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * Details collected while baking an AE project into a storyboard.
  * @export

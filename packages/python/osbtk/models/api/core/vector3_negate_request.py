@@ -102,4 +102,6 @@ class Vector3NegateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector3NegateRequest.model_rebuild(raise_errors=False)
 

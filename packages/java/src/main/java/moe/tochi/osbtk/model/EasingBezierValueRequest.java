@@ -78,7 +78,6 @@ public class EasingBezierValueRequest {
 
   public EasingBezierValueRequest() {
   }
-
   /**
    * Creates a new {@code EasingBezierValueRequest} with its required fields populated.
    *

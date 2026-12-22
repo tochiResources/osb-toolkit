@@ -127,4 +127,6 @@ class ParentRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ParentRequest.model_rebuild(raise_errors=False)
 

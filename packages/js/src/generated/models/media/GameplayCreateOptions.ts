@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { GameplayOptions } from './GameplayOptions';
-import {
-    GameplayOptionsFromJSON,
-    GameplayOptionsFromJSONTyped,
-    GameplayOptionsToJSON,
-    GameplayOptionsToJSONTyped,
-} from './GameplayOptions';
 import type { Beatmap } from '../beatmap/Beatmap';
 import {
     BeatmapFromJSON,
@@ -27,6 +20,13 @@ import {
     BeatmapToJSON,
     BeatmapToJSONTyped,
 } from '../beatmap/Beatmap';
+import type { GameplayOptions } from './GameplayOptions';
+import {
+    GameplayOptionsFromJSON,
+    GameplayOptionsFromJSONTyped,
+    GameplayOptionsToJSON,
+    GameplayOptionsToJSONTyped,
+} from './GameplayOptions';
 
 /**
  * Shared gameplay creation options for a layer operation.

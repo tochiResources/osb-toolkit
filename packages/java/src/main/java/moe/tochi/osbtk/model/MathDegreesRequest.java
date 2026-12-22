@@ -58,7 +58,6 @@ public class MathDegreesRequest {
 
   public MathDegreesRequest() {
   }
-
   /**
    * Creates a new {@code MathDegreesRequest} with its required fields populated.
    *

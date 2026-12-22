@@ -94,4 +94,6 @@ class OptionalTimeRangeResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptionalTimeRangeResult.model_rebuild(raise_errors=False)
 

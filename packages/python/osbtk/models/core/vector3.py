@@ -184,6 +184,8 @@ class Vector3(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector3.model_rebuild(raise_errors=False)
 Vector3.Zero = Vector3(0.0, 0.0, 0.0)
 Vector3.One = Vector3(1.0, 1.0, 1.0)
 Vector3.UnitX = Vector3(1.0, 0.0, 0.0)

@@ -81,7 +81,6 @@ public class GroupBoundsRequest {
 
   public GroupBoundsRequest() {
   }
-
   /**
    * Creates a new {@code GroupBoundsRequest} with its required fields populated.
    *

@@ -63,7 +63,6 @@ public class BeatmapBreak {
 
   public BeatmapBreak() {
   }
-
   /**
    * Creates a new {@code BeatmapBreak} with its required fields populated.
    *

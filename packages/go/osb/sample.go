@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// SampleService SampleAPI service
+// SampleService Sample service
 type SampleService service
 
 type SampleAPIConfigureRequest struct {

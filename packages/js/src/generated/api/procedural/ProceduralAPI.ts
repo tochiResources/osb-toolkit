@@ -17,12 +17,12 @@ import {
     type SpriteGenerateRequest,
     SpriteGenerateRequestFromJSON,
     SpriteGenerateRequestToJSON,
-} from '../../models/api/procedural/SpriteGenerateRequest';
+} from '../../models/index';
 import {
     type SpriteManifestResult,
     SpriteManifestResultFromJSON,
     SpriteManifestResultToJSON,
-} from '../../models/api/procedural/SpriteManifestResult';
+} from '../../models/index';
 
 /**
  * 

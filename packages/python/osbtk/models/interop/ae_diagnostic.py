@@ -101,4 +101,6 @@ class AeDiagnostic(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeDiagnostic.model_rebuild(raise_errors=False)
 

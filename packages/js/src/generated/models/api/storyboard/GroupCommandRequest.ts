@@ -20,13 +20,6 @@ import {
     CommandRequestKindToJSON,
     CommandRequestKindToJSONTyped,
 } from '../../command/CommandRequestKind';
-import type { ParameterType } from '../../command/ParameterType';
-import {
-    ParameterTypeFromJSON,
-    ParameterTypeFromJSONTyped,
-    ParameterTypeToJSON,
-    ParameterTypeToJSONTyped,
-} from '../../command/ParameterType';
 import type { CommandValue } from '../../command/CommandValue';
 import {
     CommandValueFromJSON,
@@ -41,6 +34,13 @@ import {
     EasingValueToJSON,
     EasingValueToJSONTyped,
 } from '../../easing/EasingValue';
+import type { ParameterType } from '../../command/ParameterType';
+import {
+    ParameterTypeFromJSON,
+    ParameterTypeFromJSONTyped,
+    ParameterTypeToJSON,
+    ParameterTypeToJSONTyped,
+} from '../../command/ParameterType';
 
 /**
  * Append a transform command to a group.

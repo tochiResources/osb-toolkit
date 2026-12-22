@@ -43,7 +43,7 @@ class HelperResult(BaseModel):
 
     def __init__(
         self,
-        value: Optional[Any] = _MODEL_FIELD_UNSET,
+        value: Any = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -103,4 +103,6 @@ class HelperResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+HelperResult.model_rebuild(raise_errors=False)
 

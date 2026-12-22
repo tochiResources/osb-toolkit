@@ -132,7 +132,6 @@ public class SpriteInitialStateRequest {
 
   public SpriteInitialStateRequest() {
   }
-
   /**
    * Creates a new {@code SpriteInitialStateRequest} with its required fields populated.
    *

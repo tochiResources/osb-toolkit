@@ -63,7 +63,6 @@ public class MathPowRequest {
 
   public MathPowRequest() {
   }
-
   /**
    * Creates a new {@code MathPowRequest} with its required fields populated.
    *

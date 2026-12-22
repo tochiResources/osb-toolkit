@@ -13,34 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { AeExpressionRow } from './AeExpressionRow';
-import {
-    AeExpressionRowFromJSON,
-    AeExpressionRowFromJSONTyped,
-    AeExpressionRowToJSON,
-    AeExpressionRowToJSONTyped,
-} from './AeExpressionRow';
-import type { AeTextRow } from './AeTextRow';
-import {
-    AeTextRowFromJSON,
-    AeTextRowFromJSONTyped,
-    AeTextRowToJSON,
-    AeTextRowToJSONTyped,
-} from './AeTextRow';
-import type { AeKeyframeRow } from './AeKeyframeRow';
-import {
-    AeKeyframeRowFromJSON,
-    AeKeyframeRowFromJSONTyped,
-    AeKeyframeRowToJSON,
-    AeKeyframeRowToJSONTyped,
-} from './AeKeyframeRow';
-import type { AeMaskRow } from './AeMaskRow';
-import {
-    AeMaskRowFromJSON,
-    AeMaskRowFromJSONTyped,
-    AeMaskRowToJSON,
-    AeMaskRowToJSONTyped,
-} from './AeMaskRow';
 import type { AeCameraRow } from './AeCameraRow';
 import {
     AeCameraRowFromJSON,
@@ -48,27 +20,6 @@ import {
     AeCameraRowToJSON,
     AeCameraRowToJSONTyped,
 } from './AeCameraRow';
-import type { AeMatteRow } from './AeMatteRow';
-import {
-    AeMatteRowFromJSON,
-    AeMatteRowFromJSONTyped,
-    AeMatteRowToJSON,
-    AeMatteRowToJSONTyped,
-} from './AeMatteRow';
-import type { AeMarkerRow } from './AeMarkerRow';
-import {
-    AeMarkerRowFromJSON,
-    AeMarkerRowFromJSONTyped,
-    AeMarkerRowToJSON,
-    AeMarkerRowToJSONTyped,
-} from './AeMarkerRow';
-import type { AeSolidRow } from './AeSolidRow';
-import {
-    AeSolidRowFromJSON,
-    AeSolidRowFromJSONTyped,
-    AeSolidRowToJSON,
-    AeSolidRowToJSONTyped,
-} from './AeSolidRow';
 import type { AeCompositionRow } from './AeCompositionRow';
 import {
     AeCompositionRowFromJSON,
@@ -76,13 +27,6 @@ import {
     AeCompositionRowToJSON,
     AeCompositionRowToJSONTyped,
 } from './AeCompositionRow';
-import type { AeShapeRow } from './AeShapeRow';
-import {
-    AeShapeRowFromJSON,
-    AeShapeRowFromJSONTyped,
-    AeShapeRowToJSON,
-    AeShapeRowToJSONTyped,
-} from './AeShapeRow';
 import type { AeEffectRow } from './AeEffectRow';
 import {
     AeEffectRowFromJSON,
@@ -90,6 +34,20 @@ import {
     AeEffectRowToJSON,
     AeEffectRowToJSONTyped,
 } from './AeEffectRow';
+import type { AeExpressionRow } from './AeExpressionRow';
+import {
+    AeExpressionRowFromJSON,
+    AeExpressionRowFromJSONTyped,
+    AeExpressionRowToJSON,
+    AeExpressionRowToJSONTyped,
+} from './AeExpressionRow';
+import type { AeKeyframeRow } from './AeKeyframeRow';
+import {
+    AeKeyframeRowFromJSON,
+    AeKeyframeRowFromJSONTyped,
+    AeKeyframeRowToJSON,
+    AeKeyframeRowToJSONTyped,
+} from './AeKeyframeRow';
 import type { AeLayerRow } from './AeLayerRow';
 import {
     AeLayerRowFromJSON,
@@ -104,6 +62,48 @@ import {
     AeLightRowToJSON,
     AeLightRowToJSONTyped,
 } from './AeLightRow';
+import type { AeMarkerRow } from './AeMarkerRow';
+import {
+    AeMarkerRowFromJSON,
+    AeMarkerRowFromJSONTyped,
+    AeMarkerRowToJSON,
+    AeMarkerRowToJSONTyped,
+} from './AeMarkerRow';
+import type { AeMaskRow } from './AeMaskRow';
+import {
+    AeMaskRowFromJSON,
+    AeMaskRowFromJSONTyped,
+    AeMaskRowToJSON,
+    AeMaskRowToJSONTyped,
+} from './AeMaskRow';
+import type { AeMatteRow } from './AeMatteRow';
+import {
+    AeMatteRowFromJSON,
+    AeMatteRowFromJSONTyped,
+    AeMatteRowToJSON,
+    AeMatteRowToJSONTyped,
+} from './AeMatteRow';
+import type { AeShapeRow } from './AeShapeRow';
+import {
+    AeShapeRowFromJSON,
+    AeShapeRowFromJSONTyped,
+    AeShapeRowToJSON,
+    AeShapeRowToJSONTyped,
+} from './AeShapeRow';
+import type { AeSolidRow } from './AeSolidRow';
+import {
+    AeSolidRowFromJSON,
+    AeSolidRowFromJSONTyped,
+    AeSolidRowToJSON,
+    AeSolidRowToJSONTyped,
+} from './AeSolidRow';
+import type { AeTextRow } from './AeTextRow';
+import {
+    AeTextRowFromJSON,
+    AeTextRowFromJSONTyped,
+    AeTextRowToJSON,
+    AeTextRowToJSONTyped,
+} from './AeTextRow';
 
 /**
  * The rows of a live After Effects extraction (a project database).

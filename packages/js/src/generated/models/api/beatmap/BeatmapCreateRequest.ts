@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { HitObject } from '../../beatmap/HitObject';
-import {
-    HitObjectFromJSON,
-    HitObjectFromJSONTyped,
-    HitObjectToJSON,
-    HitObjectToJSONTyped,
-} from '../../beatmap/HitObject';
-import type { Color4 } from '../../color/Color4';
-import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
-} from '../../color/Color4';
 import type { BeatmapBreak } from '../../beatmap/BeatmapBreak';
 import {
     BeatmapBreakFromJSON,
@@ -34,6 +20,13 @@ import {
     BeatmapBreakToJSON,
     BeatmapBreakToJSONTyped,
 } from '../../beatmap/BeatmapBreak';
+import type { Color4 } from '../../color/Color4';
+import {
+    Color4FromJSON,
+    Color4FromJSONTyped,
+    Color4ToJSON,
+    Color4ToJSONTyped,
+} from '../../color/Color4';
 import type { ControlPoint } from '../../beatmap/ControlPoint';
 import {
     ControlPointFromJSON,
@@ -41,6 +34,13 @@ import {
     ControlPointToJSON,
     ControlPointToJSONTyped,
 } from '../../beatmap/ControlPoint';
+import type { HitObject } from '../../beatmap/HitObject';
+import {
+    HitObjectFromJSON,
+    HitObjectFromJSONTyped,
+    HitObjectToJSON,
+    HitObjectToJSONTyped,
+} from '../../beatmap/HitObject';
 
 /**
  * A `Sprite2d.create` / `Sprite3d.create` request (used by generator factories).

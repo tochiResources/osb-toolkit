@@ -63,7 +63,6 @@ public class MaskPoint {
 
   public MaskPoint() {
   }
-
   /**
    * Creates a new {@code MaskPoint} with its required fields populated.
    *

@@ -86,7 +86,6 @@ public class BakeOutput {
 
   public BakeOutput() {
   }
-
   /**
    * Creates a new {@code BakeOutput} with its required fields populated.
    *

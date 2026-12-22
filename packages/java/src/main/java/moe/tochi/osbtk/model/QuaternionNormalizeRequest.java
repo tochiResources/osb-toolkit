@@ -59,7 +59,6 @@ public class QuaternionNormalizeRequest {
 
   public QuaternionNormalizeRequest() {
   }
-
   /**
    * Creates a new {@code QuaternionNormalizeRequest} with its required fields populated.
    *

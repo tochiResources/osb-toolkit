@@ -44,8 +44,8 @@ class LoopSample(BaseModel):
 
     def __init__(
         self,
-        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        value: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        time: float = _MODEL_FIELD_UNSET,
+        value: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -103,4 +103,6 @@ class LoopSample(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+LoopSample.model_rebuild(raise_errors=False)
 

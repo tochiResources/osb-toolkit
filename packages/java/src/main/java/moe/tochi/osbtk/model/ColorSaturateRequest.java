@@ -64,7 +64,6 @@ public class ColorSaturateRequest {
 
   public ColorSaturateRequest() {
   }
-
   /**
    * Creates a new {@code ColorSaturateRequest} with its required fields populated.
    *

@@ -113,4 +113,6 @@ class FrameStatsOptions(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+FrameStatsOptions.model_rebuild(raise_errors=False)
 

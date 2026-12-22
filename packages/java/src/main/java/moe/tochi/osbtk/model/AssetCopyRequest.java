@@ -61,7 +61,6 @@ public class AssetCopyRequest {
 
   public AssetCopyRequest() {
   }
-
   /**
    * Creates a new {@code AssetCopyRequest} with its required fields populated.
    *

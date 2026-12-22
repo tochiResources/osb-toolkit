@@ -15,24 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.bool_result import BoolResult
-from osbtk.models.api.io.io_read_result import IoReadResult
-from osbtk.models.api.core.ok_result import OkResult
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.io.sqlite_batch_request import SqliteBatchRequest
-from osbtk.models.io.sqlite_defaults import SqliteDefaults
-from osbtk.models.api.io.sqlite_execute_result import SqliteExecuteResult
-from osbtk.models.api.io.sqlite_handle_request import SqliteHandleRequest
-from osbtk.models.api.io.sqlite_handle_result import SqliteHandleResult
-from osbtk.models.api.io.sqlite_migrate_request import SqliteMigrateRequest
-from osbtk.models.api.io.sqlite_migrate_result import SqliteMigrateResult
-from osbtk.models.api.io.sqlite_mount_request import SqliteMountRequest
-from osbtk.models.api.io.sqlite_open_request import SqliteOpenRequest
-from osbtk.models.api.io.sqlite_query_result import SqliteQueryResult
-from osbtk.models.api.io.sqlite_set_defaults_request import SqliteSetDefaultsRequest
-from osbtk.models.api.io.sqlite_statement_request import SqliteStatementRequest
-from osbtk.models.api.io.sqlite_user_version_request import SqliteUserVersionRequest
-from osbtk.models.api.core.string_result import StringResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

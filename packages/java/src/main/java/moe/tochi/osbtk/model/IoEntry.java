@@ -69,7 +69,6 @@ public class IoEntry {
 
   public IoEntry() {
   }
-
   /**
    * Creates a new {@code IoEntry} with its required fields populated.
    *

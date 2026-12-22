@@ -186,4 +186,6 @@ class Node3dInfo(Object3dInfo):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node3dInfo.model_rebuild(raise_errors=False)
 

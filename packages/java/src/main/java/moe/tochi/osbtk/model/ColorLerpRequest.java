@@ -69,7 +69,6 @@ public class ColorLerpRequest {
 
   public ColorLerpRequest() {
   }
-
   /**
    * Creates a new {@code ColorLerpRequest} with its required fields populated.
    *

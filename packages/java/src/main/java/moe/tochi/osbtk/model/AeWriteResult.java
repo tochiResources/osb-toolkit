@@ -66,7 +66,6 @@ public class AeWriteResult {
 
   public AeWriteResult() {
   }
-
   /**
    * Creates a new {@code AeWriteResult} with its required fields populated.
    *

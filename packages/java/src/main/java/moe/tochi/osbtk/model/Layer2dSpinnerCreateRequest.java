@@ -94,6 +94,14 @@ public class Layer2dSpinnerCreateRequest {
 
   public Layer2dSpinnerCreateRequest() {
   }
+  /**
+   * Creates a new {@code Layer2dSpinnerCreateRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   */
+  public Layer2dSpinnerCreateRequest(Layer2d layer) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
 
   public Layer2dSpinnerCreateRequest beatmap(@javax.annotation.Nullable Beatmap beatmap) {
     this.beatmap = beatmap;

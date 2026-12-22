@@ -17,57 +17,57 @@ import {
     type OptionalBeatmapResult,
     OptionalBeatmapResultFromJSON,
     OptionalBeatmapResultToJSON,
-} from '../../models/api/beatmap/OptionalBeatmapResult';
+} from '../../models/index';
 import {
     type TimelineContext,
     TimelineContextFromJSON,
     TimelineContextToJSON,
-} from '../../models/timeline/TimelineContext';
+} from '../../models/index';
 import {
     type TimelineContextAddSceneRequest,
     TimelineContextAddSceneRequestFromJSON,
     TimelineContextAddSceneRequestToJSON,
-} from '../../models/api/timeline/TimelineContextAddSceneRequest';
+} from '../../models/index';
 import {
     type TimelineContextAssignDifficultyRequest,
     TimelineContextAssignDifficultyRequestFromJSON,
     TimelineContextAssignDifficultyRequestToJSON,
-} from '../../models/api/timeline/TimelineContextAssignDifficultyRequest';
+} from '../../models/index';
 import {
     type TimelineContextAssignMapsetRequest,
     TimelineContextAssignMapsetRequestFromJSON,
     TimelineContextAssignMapsetRequestToJSON,
-} from '../../models/api/timeline/TimelineContextAssignMapsetRequest';
+} from '../../models/index';
 import {
     type TimelineContextCreateRequest,
     TimelineContextCreateRequestFromJSON,
     TimelineContextCreateRequestToJSON,
-} from '../../models/api/timeline/TimelineContextCreateRequest';
+} from '../../models/index';
 import {
     type TimelineContextInfo,
     TimelineContextInfoFromJSON,
     TimelineContextInfoToJSON,
-} from '../../models/timeline/TimelineContextInfo';
+} from '../../models/index';
 import {
     type TimelineContextRequest,
     TimelineContextRequestFromJSON,
     TimelineContextRequestToJSON,
-} from '../../models/api/timeline/TimelineContextRequest';
+} from '../../models/index';
 import {
     type TimelineContextSelectDifficultyRequest,
     TimelineContextSelectDifficultyRequestFromJSON,
     TimelineContextSelectDifficultyRequestToJSON,
-} from '../../models/api/timeline/TimelineContextSelectDifficultyRequest';
+} from '../../models/index';
 import {
     type TimelineContextSelectMapsetRequest,
     TimelineContextSelectMapsetRequestFromJSON,
     TimelineContextSelectMapsetRequestToJSON,
-} from '../../models/api/timeline/TimelineContextSelectMapsetRequest';
+} from '../../models/index';
 import {
     type TimelineContextTimeRequest,
     TimelineContextTimeRequestFromJSON,
     TimelineContextTimeRequestToJSON,
-} from '../../models/api/timeline/TimelineContextTimeRequest';
+} from '../../models/index';
 
 /**
  * 

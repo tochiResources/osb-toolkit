@@ -54,7 +54,7 @@ class ImportPlanLayer(BaseModel):
     def __init__(
         self,
         kind: ImportLayerKind = _MODEL_FIELD_UNSET,
-        name: StrictStr = _MODEL_FIELD_UNSET,
+        name: str = _MODEL_FIELD_UNSET,
         osb_layer: OsbLayer = _MODEL_FIELD_UNSET,
         visibility: VisibilityWindow = _MODEL_FIELD_UNSET,
         **data: Any,
@@ -141,4 +141,6 @@ class ImportPlanLayer(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImportPlanLayer.model_rebuild(raise_errors=False)
 

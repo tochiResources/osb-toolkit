@@ -63,7 +63,6 @@ public class AssetCopyEntry {
 
   public AssetCopyEntry() {
   }
-
   /**
    * Creates a new {@code AssetCopyEntry} with its required fields populated.
    *

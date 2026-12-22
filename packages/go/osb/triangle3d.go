@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Triangle3dService Triangle3dAPI service
+// Triangle3dService Triangle3d service
 type Triangle3dService service
 
 type Triangle3dAPIAdditiveAtRequest struct {

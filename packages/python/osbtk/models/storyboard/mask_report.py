@@ -46,10 +46,10 @@ class MaskReport(BaseModel):
 
     def __init__(
         self,
-        changed: StrictBool = _MODEL_FIELD_UNSET,
-        hidden: StrictBool = _MODEL_FIELD_UNSET,
-        needs_bake: StrictBool = _MODEL_FIELD_UNSET,
-        reasons: List[StrictStr] = _MODEL_FIELD_UNSET,
+        changed: bool = _MODEL_FIELD_UNSET,
+        hidden: bool = _MODEL_FIELD_UNSET,
+        needs_bake: bool = _MODEL_FIELD_UNSET,
+        reasons: List[str] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -113,4 +113,6 @@ class MaskReport(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MaskReport.model_rebuild(raise_errors=False)
 

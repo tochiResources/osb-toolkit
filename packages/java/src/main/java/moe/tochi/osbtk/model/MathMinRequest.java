@@ -63,7 +63,6 @@ public class MathMinRequest {
 
   public MathMinRequest() {
   }
-
   /**
    * Creates a new {@code MathMinRequest} with its required fields populated.
    *

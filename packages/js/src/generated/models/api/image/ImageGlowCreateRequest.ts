@@ -20,6 +20,13 @@ import {
     ImageColorToJSON,
     ImageColorToJSONTyped,
 } from '../../image/ImageColor';
+import type { ImageGlow } from '../../image/ImageGlow';
+import {
+    ImageGlowFromJSON,
+    ImageGlowFromJSONTyped,
+    ImageGlowToJSON,
+    ImageGlowToJSONTyped,
+} from '../../image/ImageGlow';
 
 /**
  * A request to create a glow effect.

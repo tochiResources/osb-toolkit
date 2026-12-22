@@ -66,7 +66,6 @@ public class ExportStoryboardRequest {
 
   public ExportStoryboardRequest() {
   }
-
   /**
    * Creates a new {@code ExportStoryboardRequest} with its required fields populated.
    *

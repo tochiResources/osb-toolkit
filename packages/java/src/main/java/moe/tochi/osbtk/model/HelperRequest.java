@@ -64,7 +64,6 @@ public class HelperRequest {
 
   public HelperRequest() {
   }
-
   /**
    * Creates a new {@code HelperRequest} with its required fields populated.
    *

@@ -53,7 +53,7 @@ class Node2dBoundsRequest(BaseModel):
         self,
         object: Object2d = _MODEL_FIELD_UNSET,
         size: Vector3 = _MODEL_FIELD_UNSET,
-        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -138,4 +138,6 @@ class Node2dBoundsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node2dBoundsRequest.model_rebuild(raise_errors=False)
 

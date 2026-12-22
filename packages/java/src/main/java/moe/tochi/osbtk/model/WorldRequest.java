@@ -59,7 +59,6 @@ public class WorldRequest {
 
   public WorldRequest() {
   }
-
   /**
    * Creates a new {@code WorldRequest} with its required fields populated.
    *

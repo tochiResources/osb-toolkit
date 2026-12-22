@@ -64,7 +64,6 @@ public class QuaternionFromAxisAngleRequest {
 
   public QuaternionFromAxisAngleRequest() {
   }
-
   /**
    * Creates a new {@code QuaternionFromAxisAngleRequest} with its required fields populated.
    *

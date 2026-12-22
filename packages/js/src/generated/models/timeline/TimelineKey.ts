@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * A timeline keyframe: a time, a value vector and an optional easing id.
  * @export

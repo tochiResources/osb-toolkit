@@ -121,4 +121,6 @@ class AeMask(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeMask.model_rebuild(raise_errors=False)
 

@@ -15,22 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.bool_result import BoolResult
-from osbtk.models.api.color.color_result import ColorResult
-from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
-from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
-from osbtk.models.api.storyboard.object2d_additive_request import Object2dAdditiveRequest
-from osbtk.models.api.storyboard.object2d_request import Object2dRequest
-from osbtk.models.api.storyboard.object2d_state_request import Object2dStateRequest
-from osbtk.models.api.storyboard.object2d_time_request import Object2dTimeRequest
-from osbtk.models.api.storyboard.object2d_write_osb_request import Object2dWriteOsbRequest
-from osbtk.models.api.core.ok_result import OkResult
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.storyboard.sprite2d_configure_request import Sprite2dConfigureRequest
-from osbtk.models.storyboard.sprite2d_info import Sprite2dInfo
-from osbtk.models.storyboard.sprite2d_state import Sprite2dState
-from osbtk.models.api.core.string_result import StringResult
-from osbtk.models.api.core.vector2_result import Vector2Result
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

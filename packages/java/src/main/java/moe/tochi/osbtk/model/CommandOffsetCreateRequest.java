@@ -66,7 +66,6 @@ public class CommandOffsetCreateRequest {
 
   public CommandOffsetCreateRequest() {
   }
-
   /**
    * Creates a new {@code CommandOffsetCreateRequest} with its required fields populated.
    *

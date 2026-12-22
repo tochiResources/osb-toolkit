@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
-import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
-} from '../../command/StoryboardCommandKind';
-import type { StoryboardCommand } from '../../command/StoryboardCommand';
-import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
-} from '../../command/StoryboardCommand';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
     Channel2dFromJSON,
@@ -41,6 +27,20 @@ import {
     EasingValueToJSON,
     EasingValueToJSONTyped,
 } from '../../easing/EasingValue';
+import type { StoryboardCommand } from '../../command/StoryboardCommand';
+import {
+    StoryboardCommandFromJSON,
+    StoryboardCommandFromJSONTyped,
+    StoryboardCommandToJSON,
+    StoryboardCommandToJSONTyped,
+} from '../../command/StoryboardCommand';
+import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
+import {
+    StoryboardCommandKindFromJSON,
+    StoryboardCommandKindFromJSONTyped,
+    StoryboardCommandKindToJSON,
+    StoryboardCommandKindToJSONTyped,
+} from '../../command/StoryboardCommandKind';
 
 /**
  * Re-ease keyframe spans by inserting intermediate samples for the requested easing.

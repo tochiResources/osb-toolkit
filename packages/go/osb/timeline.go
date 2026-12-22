@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// TimelineService TimelineAPI service
+// TimelineService Timeline service
 type TimelineService service
 
 type TimelineAPIAddRequest struct {

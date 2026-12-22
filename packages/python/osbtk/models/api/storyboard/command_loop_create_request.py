@@ -46,7 +46,7 @@ class CommandLoopCreateRequest(BaseModel):
 
     def __init__(
         self,
-        count: StrictInt = _MODEL_FIELD_UNSET,
+        count: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -108,4 +108,6 @@ class CommandLoopCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandLoopCreateRequest.model_rebuild(raise_errors=False)
 

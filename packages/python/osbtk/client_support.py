@@ -74,12 +74,12 @@ class ClientSessions:
     def stateless_configuration() -> Any:
         """Returns the shared stateless native bridge configuration."""
         if ClientSessions._stateless_configuration is None:
-            from osbtk._native import exec as native_exec
+            from osbtk._native import exec as native_exec, exec_blob as native_exec_blob
             from osbtk.api_client import ApiClient
             from osbtk.bridge import BridgeRestClient
 
             client = ApiClient()
-            client.rest_client = BridgeRestClient(native_exec)
+            client.rest_client = BridgeRestClient(native_exec, native_exec_blob)
             ClientSessions._stateless_configuration = client
         return ClientSessions._stateless_configuration
 
@@ -114,7 +114,7 @@ class ClientSessions:
 
         native = _NativeRuntime(width, height)
         client = ApiClient()
-        client.rest_client = BridgeRestClient(native.exec)
+        client.rest_client = BridgeRestClient(native.exec, native.exec_blob)
         session = _Session(client, native)
         ClientSessions._runtime_sessions[client] = session
         return ClientLease(client, session, True)

@@ -49,10 +49,10 @@ class StoryboardTrigger(BaseModel):
     def __init__(
         self,
         commands: List[StoryboardCommand] = _MODEL_FIELD_UNSET,
-        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        group: StrictInt = _MODEL_FIELD_UNSET,
-        name: StrictStr = _MODEL_FIELD_UNSET,
-        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        end_time: float = _MODEL_FIELD_UNSET,
+        group: int = _MODEL_FIELD_UNSET,
+        name: str = _MODEL_FIELD_UNSET,
+        start_time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -125,4 +125,6 @@ class StoryboardTrigger(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+StoryboardTrigger.model_rebuild(raise_errors=False)
 

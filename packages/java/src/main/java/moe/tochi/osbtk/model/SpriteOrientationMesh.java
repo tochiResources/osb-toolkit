@@ -108,6 +108,14 @@ public class SpriteOrientationMesh {
 
   public SpriteOrientationMesh() {
   }
+  /**
+   * Creates a new {@code SpriteOrientationMesh} with its required fields populated.
+   *
+   * @param mode the mode value
+   */
+  public SpriteOrientationMesh(ModeEnum mode) {
+    this.mode = java.util.Objects.requireNonNull(mode, "mode");
+  }
 
   public SpriteOrientationMesh mode(@javax.annotation.Nonnull ModeEnum mode) {
     this.mode = mode;

@@ -71,7 +71,6 @@ public class ImportLayerGroup {
 
   public ImportLayerGroup() {
   }
-
   /**
    * Creates a new {@code ImportLayerGroup} with its required fields populated.
    *

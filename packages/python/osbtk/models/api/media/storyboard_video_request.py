@@ -89,11 +89,11 @@ class StoryboardVideoRequest(BaseModel):
 
     def __init__(
         self,
-        height: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        output: StrictStr = _MODEL_FIELD_UNSET,
-        resource_dir: StrictStr = _MODEL_FIELD_UNSET,
-        text: StrictStr = _MODEL_FIELD_UNSET,
-        width: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        height: int = _MODEL_FIELD_UNSET,
+        output: str = _MODEL_FIELD_UNSET,
+        resource_dir: str = _MODEL_FIELD_UNSET,
+        text: str = _MODEL_FIELD_UNSET,
+        width: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -364,4 +364,6 @@ class StoryboardVideoRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+StoryboardVideoRequest.model_rebuild(raise_errors=False)
 

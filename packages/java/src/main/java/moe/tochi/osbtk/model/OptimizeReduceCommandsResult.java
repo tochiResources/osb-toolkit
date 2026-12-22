@@ -74,7 +74,6 @@ public class OptimizeReduceCommandsResult {
 
   public OptimizeReduceCommandsResult() {
   }
-
   /**
    * Creates a new {@code OptimizeReduceCommandsResult} with its required fields populated.
    *

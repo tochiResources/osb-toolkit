@@ -17,157 +17,157 @@ import {
     type MathAbsRequest,
     MathAbsRequestFromJSON,
     MathAbsRequestToJSON,
-} from '../../models/api/core/MathAbsRequest';
+} from '../../models/index';
 import {
     type MathAcosRequest,
     MathAcosRequestFromJSON,
     MathAcosRequestToJSON,
-} from '../../models/api/core/MathAcosRequest';
+} from '../../models/index';
 import {
     type MathAsinRequest,
     MathAsinRequestFromJSON,
     MathAsinRequestToJSON,
-} from '../../models/api/core/MathAsinRequest';
+} from '../../models/index';
 import {
     type MathAtan2Request,
     MathAtan2RequestFromJSON,
     MathAtan2RequestToJSON,
-} from '../../models/api/core/MathAtan2Request';
+} from '../../models/index';
 import {
     type MathAtanRequest,
     MathAtanRequestFromJSON,
     MathAtanRequestToJSON,
-} from '../../models/api/core/MathAtanRequest';
+} from '../../models/index';
 import {
     type MathCeilRequest,
     MathCeilRequestFromJSON,
     MathCeilRequestToJSON,
-} from '../../models/api/core/MathCeilRequest';
+} from '../../models/index';
 import {
     type MathClamp01Request,
     MathClamp01RequestFromJSON,
     MathClamp01RequestToJSON,
-} from '../../models/api/core/MathClamp01Request';
+} from '../../models/index';
 import {
     type MathClampRequest,
     MathClampRequestFromJSON,
     MathClampRequestToJSON,
-} from '../../models/api/core/MathClampRequest';
+} from '../../models/index';
 import {
     type MathCosRequest,
     MathCosRequestFromJSON,
     MathCosRequestToJSON,
-} from '../../models/api/core/MathCosRequest';
+} from '../../models/index';
 import {
     type MathDegreesRequest,
     MathDegreesRequestFromJSON,
     MathDegreesRequestToJSON,
-} from '../../models/api/core/MathDegreesRequest';
+} from '../../models/index';
 import {
     type MathExpRequest,
     MathExpRequestFromJSON,
     MathExpRequestToJSON,
-} from '../../models/api/core/MathExpRequest';
+} from '../../models/index';
 import {
     type MathFloorRequest,
     MathFloorRequestFromJSON,
     MathFloorRequestToJSON,
-} from '../../models/api/core/MathFloorRequest';
+} from '../../models/index';
 import {
     type MathHypotRequest,
     MathHypotRequestFromJSON,
     MathHypotRequestToJSON,
-} from '../../models/api/core/MathHypotRequest';
+} from '../../models/index';
 import {
     type MathLerpRequest,
     MathLerpRequestFromJSON,
     MathLerpRequestToJSON,
-} from '../../models/api/core/MathLerpRequest';
+} from '../../models/index';
 import {
     type MathLog10Request,
     MathLog10RequestFromJSON,
     MathLog10RequestToJSON,
-} from '../../models/api/core/MathLog10Request';
+} from '../../models/index';
 import {
     type MathLog2Request,
     MathLog2RequestFromJSON,
     MathLog2RequestToJSON,
-} from '../../models/api/core/MathLog2Request';
+} from '../../models/index';
 import {
     type MathLogRequest,
     MathLogRequestFromJSON,
     MathLogRequestToJSON,
-} from '../../models/api/core/MathLogRequest';
+} from '../../models/index';
 import {
     type MathMapRangeRequest,
     MathMapRangeRequestFromJSON,
     MathMapRangeRequestToJSON,
-} from '../../models/api/core/MathMapRangeRequest';
+} from '../../models/index';
 import {
     type MathMaxRequest,
     MathMaxRequestFromJSON,
     MathMaxRequestToJSON,
-} from '../../models/api/core/MathMaxRequest';
+} from '../../models/index';
 import {
     type MathMinRequest,
     MathMinRequestFromJSON,
     MathMinRequestToJSON,
-} from '../../models/api/core/MathMinRequest';
+} from '../../models/index';
 import {
     type MathPowRequest,
     MathPowRequestFromJSON,
     MathPowRequestToJSON,
-} from '../../models/api/core/MathPowRequest';
+} from '../../models/index';
 import {
     type MathRadiansRequest,
     MathRadiansRequestFromJSON,
     MathRadiansRequestToJSON,
-} from '../../models/api/core/MathRadiansRequest';
+} from '../../models/index';
 import {
     type MathRoundRequest,
     MathRoundRequestFromJSON,
     MathRoundRequestToJSON,
-} from '../../models/api/core/MathRoundRequest';
+} from '../../models/index';
 import {
     type MathRoundToRequest,
     MathRoundToRequestFromJSON,
     MathRoundToRequestToJSON,
-} from '../../models/api/core/MathRoundToRequest';
+} from '../../models/index';
 import {
     type MathSignRequest,
     MathSignRequestFromJSON,
     MathSignRequestToJSON,
-} from '../../models/api/core/MathSignRequest';
+} from '../../models/index';
 import {
     type MathSinRequest,
     MathSinRequestFromJSON,
     MathSinRequestToJSON,
-} from '../../models/api/core/MathSinRequest';
+} from '../../models/index';
 import {
     type MathSmoothstepRequest,
     MathSmoothstepRequestFromJSON,
     MathSmoothstepRequestToJSON,
-} from '../../models/api/core/MathSmoothstepRequest';
+} from '../../models/index';
 import {
     type MathSqrtRequest,
     MathSqrtRequestFromJSON,
     MathSqrtRequestToJSON,
-} from '../../models/api/core/MathSqrtRequest';
+} from '../../models/index';
 import {
     type MathTanRequest,
     MathTanRequestFromJSON,
     MathTanRequestToJSON,
-} from '../../models/api/core/MathTanRequest';
+} from '../../models/index';
 import {
     type MathTruncRequest,
     MathTruncRequestFromJSON,
     MathTruncRequestToJSON,
-} from '../../models/api/core/MathTruncRequest';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 
 /**
  * 

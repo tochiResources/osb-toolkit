@@ -15,11 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.bool_result import BoolResult
-from osbtk.models.beatmap.control_point import ControlPoint
-from osbtk.models.api.beatmap.control_point_configure_request import ControlPointConfigureRequest
-from osbtk.models.api.beatmap.control_point_value_request import ControlPointValueRequest
-from osbtk.models.api.core.scalar_result import ScalarResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

@@ -61,7 +61,6 @@ public class IoListEntriesResult {
 
   public IoListEntriesResult() {
   }
-
   /**
    * Creates a new {@code IoListEntriesResult} with its required fields populated.
    *

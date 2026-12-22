@@ -64,7 +64,6 @@ public class Vector3AddRequest {
 
   public Vector3AddRequest() {
   }
-
   /**
    * Creates a new {@code Vector3AddRequest} with its required fields populated.
    *

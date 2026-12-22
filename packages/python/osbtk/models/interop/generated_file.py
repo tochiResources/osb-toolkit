@@ -44,8 +44,8 @@ class GeneratedFile(BaseModel):
 
     def __init__(
         self,
-        contents: StrictStr = _MODEL_FIELD_UNSET,
-        path: StrictStr = _MODEL_FIELD_UNSET,
+        contents: str = _MODEL_FIELD_UNSET,
+        path: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -103,4 +103,6 @@ class GeneratedFile(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GeneratedFile.model_rebuild(raise_errors=False)
 

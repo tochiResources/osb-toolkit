@@ -3,7 +3,7 @@ C ABI ().
 
 The shared library is located from ``OSBTK_NATIVE_LIB``, in a wheel-installed
 ``osbtk/native/`` directory, or by walking up to the cargo
-``target/{release,debug}`` directory. When none of those match, the platform
+``target/{debug,release}`` directory. When none of those match, the platform
 loader search path is tried so system-installed libraries work as well.
 """
 
@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-__all__ = ["version", "exec", "parse_osu", "parse_osb", "fft", "Runtime"]
+__all__ = ["version", "exec", "exec_blob", "parse_osu", "parse_osb", "fft", "Runtime"]
 
 
 def _library_names() -> list[str]:
@@ -63,7 +63,7 @@ def _candidate_libraries() -> list[Path]:
     directory = package_directory
     while True:
         for name in names:
-            for profile in ("release", "debug"):
+            for profile in ("debug", "release"):
                 candidates.append(directory / "target" / profile / name)
         if directory.parent == directory:
             break
@@ -88,6 +88,16 @@ _lib = _load_library()
 _lib.osbtk_version.restype = ctypes.c_void_p
 _lib.osbtk_exec.argtypes = [ctypes.c_char_p]
 _lib.osbtk_exec.restype = ctypes.c_void_p
+_lib.osbtk_exec_blob.argtypes = [
+    ctypes.c_char_p,
+    ctypes.POINTER(ctypes.c_ubyte),
+    ctypes.c_size_t,
+    ctypes.POINTER(ctypes.c_void_p),
+    ctypes.POINTER(ctypes.c_void_p),
+    ctypes.POINTER(ctypes.c_size_t),
+]
+_lib.osbtk_exec_blob.restype = ctypes.c_int
+_lib.osbtk_bytes_free.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
 _lib.osbtk_string_free.argtypes = [ctypes.c_void_p]
 _lib.osbtk_runtime_new.argtypes = [ctypes.c_double, ctypes.c_double]
 _lib.osbtk_runtime_new.restype = ctypes.c_void_p
@@ -128,6 +138,37 @@ def exec(request_json: str) -> dict[str, Any]:
     return json.loads(_take(_lib.osbtk_exec(_with_filesystem(request_json).encode("utf-8"))))
 
 
+def exec_blob(request_json: str, input_bytes: bytes) -> tuple[dict[str, Any], bytes]:
+    """Runs a byte-carrying IO request and returns metadata and raw output bytes."""
+    payload = input_bytes or b""
+    if payload:
+        buffer = (ctypes.c_ubyte * len(payload)).from_buffer_copy(payload)
+        pointer = buffer
+    else:
+        pointer = None
+    out_json = ctypes.c_void_p()
+    out_data = ctypes.c_void_p()
+    out_len = ctypes.c_size_t()
+    _lib.osbtk_exec_blob(
+        _with_filesystem(request_json).encode("utf-8"),
+        pointer,
+        len(payload),
+        ctypes.byref(out_json),
+        ctypes.byref(out_data),
+        ctypes.byref(out_len),
+    )
+    meta = json.loads(_take(out_json.value))
+    length = out_len.value or 0
+    if out_data.value and length:
+        try:
+            data = ctypes.string_at(out_data.value, length)
+        finally:
+            _lib.osbtk_bytes_free(out_data.value, length)
+    else:
+        data = b""
+    return meta, data
+
+
 def parse_osu(text: str) -> dict[str, Any]:
     """Parses a `.osu` beatmap into a summary."""
     return exec(json.dumps({"op": "Parsing.parseOsu", "text": text}))
@@ -156,6 +197,11 @@ class Runtime:
         return json.loads(
             _take(_lib.osbtk_runtime_exec(self._handle, _with_filesystem(request_json).encode("utf-8")))
         )
+
+    def exec_blob(self, request_json: str, input_bytes: bytes) -> tuple[dict[str, Any], bytes]:
+        """Runs a runtime byte-carrying request against the stateless surface."""
+        # Runtime handles share the stateless native bridge for IO operations.
+        return exec_blob(request_json, input_bytes)
 
     def create_sprite(self, layer: str, path: str, origin: int = 4) -> dict[str, Any]:
         return self.exec(json.dumps({"op": "Layer.createSprite", "layer": layer, "path": path, "origin": origin}))

@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// LayerService LayerAPI service
+// LayerService Layer service
 type LayerService service
 
 type LayerAPIAddIndexRequest struct {

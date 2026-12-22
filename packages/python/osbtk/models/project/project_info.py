@@ -46,8 +46,8 @@ class ProjectInfo(BaseModel):
 
     def __init__(
         self,
-        assets: List[StrictStr] = _MODEL_FIELD_UNSET,
-        has_database: StrictBool = _MODEL_FIELD_UNSET,
+        assets: List[str] = _MODEL_FIELD_UNSET,
+        has_database: bool = _MODEL_FIELD_UNSET,
         manifest: ProjectManifest = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -112,4 +112,6 @@ class ProjectInfo(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ProjectInfo.model_rebuild(raise_errors=False)
 

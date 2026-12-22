@@ -74,7 +74,6 @@ public class OptimizeReduceKeyframesRequest {
 
   public OptimizeReduceKeyframesRequest() {
   }
-
   /**
    * Creates a new {@code OptimizeReduceKeyframesRequest} with its required fields populated.
    *

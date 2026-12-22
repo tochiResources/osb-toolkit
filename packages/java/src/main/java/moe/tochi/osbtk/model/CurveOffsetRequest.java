@@ -64,7 +64,6 @@ public class CurveOffsetRequest {
 
   public CurveOffsetRequest() {
   }
-
   /**
    * Creates a new {@code CurveOffsetRequest} with its required fields populated.
    *

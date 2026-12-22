@@ -71,7 +71,6 @@ public class AssetCopyPlanRequest {
 
   public AssetCopyPlanRequest() {
   }
-
   /**
    * Creates a new {@code AssetCopyPlanRequest} with its required fields populated.
    *

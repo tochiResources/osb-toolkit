@@ -59,7 +59,6 @@ public class Node2dTimeRangeRequest {
 
   public Node2dTimeRangeRequest() {
   }
-
   /**
    * Creates a new {@code Node2dTimeRangeRequest} with its required fields populated.
    *

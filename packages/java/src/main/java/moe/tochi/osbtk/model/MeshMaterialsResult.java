@@ -60,7 +60,6 @@ public class MeshMaterialsResult {
 
   public MeshMaterialsResult() {
   }
-
   /**
    * Creates a new {@code MeshMaterialsResult} with its required fields populated.
    *

@@ -65,7 +65,6 @@ public class OszExportRequest {
 
   public OszExportRequest() {
   }
-
   /**
    * Creates a new {@code OszExportRequest} with its required fields populated.
    *

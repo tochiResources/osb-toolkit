@@ -54,10 +54,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class SampleInfo extends StoryboardSample {
-
-
-
-
   public static final String SERIALIZED_NAME_ACTIVE_SPANS = "activeSpans";
   @SerializedName(SERIALIZED_NAME_ACTIVE_SPANS)
   @javax.annotation.Nonnull
@@ -75,18 +71,18 @@ public class SampleInfo extends StoryboardSample {
 
   public SampleInfo() {
   }
-
-
-
-
-
-
-
-
-
-
-
-
+  /**
+   * Creates a new {@code SampleInfo} with its required fields populated.
+   *
+   * @param activeSpans the activeSpans value
+   * @param layer the layer value
+   * @param sample the sample value
+   */
+  public SampleInfo(List<ActiveSpan> activeSpans, Integer layer, Integer sample) {
+    this.activeSpans = java.util.Objects.requireNonNull(activeSpans, "activeSpans");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+    this.sample = java.util.Objects.requireNonNull(sample, "sample");
+  }
 
 
 

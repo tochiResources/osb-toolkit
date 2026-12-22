@@ -67,7 +67,7 @@ type _StoryboardSprite StoryboardSprite
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewStoryboardSprite(additive bool, anchor Vector2, color Color4, flipH bool, flipV bool, opacity float64, position Vector2, rotation float64, scale Vector2, commandSplitThreshold float64, commands []StoryboardCommand, exclude bool, index int32, loops []StoryboardLoop, name string, origin OsbOrigin, texturePath string, triggers []StoryboardTrigger) *StoryboardSprite {
+func NewStoryboardSprite(additive bool, anchor Vector2, color Color4, flipH bool, flipV bool, opacity float64, position Vector2, rotation float64, scale Vector2, commandSplitThreshold float64, commands []StoryboardCommand, exclude bool, loops []StoryboardLoop, name string, origin OsbOrigin, texturePath string, triggers []StoryboardTrigger) *StoryboardSprite {
 	this := StoryboardSprite{}
 	this.Additive = additive
 	this.Anchor = anchor
@@ -81,7 +81,6 @@ func NewStoryboardSprite(additive bool, anchor Vector2, color Color4, flipH bool
 	this.CommandSplitThreshold = commandSplitThreshold
 	this.Commands = commands
 	this.Exclude = exclude
-	this.Index = index
 	this.Loops = loops
 	this.Name = name
 	this.Origin = origin
@@ -448,11 +447,6 @@ func (o *StoryboardSprite) GetIndexOk() (*int32, bool) {
 	return &o.Index, true
 }
 
-// SetIndex sets field value
-func (o *StoryboardSprite) SetIndex(v int32) {
-	o.Index = v
-}
-
 // GetLoops returns the Loops field value
 func (o *StoryboardSprite) GetLoops() []StoryboardLoop {
 	if o == nil {
@@ -598,7 +592,6 @@ func (o StoryboardSprite) ToMap() (map[string]interface{}, error) {
 	toSerialize["commandSplitThreshold"] = o.CommandSplitThreshold
 	toSerialize["commands"] = o.Commands
 	toSerialize["exclude"] = o.Exclude
-	toSerialize["index"] = o.Index
 	toSerialize["loops"] = o.Loops
 	toSerialize["name"] = o.Name
 	toSerialize["origin"] = o.Origin
@@ -624,7 +617,6 @@ func (o *StoryboardSprite) UnmarshalJSON(data []byte) (err error) {
 		"commandSplitThreshold",
 		"commands",
 		"exclude",
-		"index",
 		"loops",
 		"name",
 		"origin",

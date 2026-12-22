@@ -64,7 +64,6 @@ public class Object2dStateRequest {
 
   public Object2dStateRequest() {
   }
-
   /**
    * Creates a new {@code Object2dStateRequest} with its required fields populated.
    *

@@ -62,31 +62,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Triangle2dInfo extends Sprite2dInfo {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   public static final String SERIALIZED_NAME_BITMAP_SIZE = "bitmapSize";
   @SerializedName(SERIALIZED_NAME_BITMAP_SIZE)
   @javax.annotation.Nullable
@@ -99,90 +74,6 @@ public class Triangle2dInfo extends Sprite2dInfo {
 
   public Triangle2dInfo() {
   }
-
-  public Triangle2dInfo(
-     Integer index
-  ) {
-    this();
-    super.setIndex(index);
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

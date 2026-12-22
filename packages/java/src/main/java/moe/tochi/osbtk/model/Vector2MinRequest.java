@@ -64,7 +64,6 @@ public class Vector2MinRequest {
 
   public Vector2MinRequest() {
   }
-
   /**
    * Creates a new {@code Vector2MinRequest} with its required fields populated.
    *

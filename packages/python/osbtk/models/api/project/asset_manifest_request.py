@@ -112,4 +112,6 @@ class AssetManifestRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AssetManifestRequest.model_rebuild(raise_errors=False)
 

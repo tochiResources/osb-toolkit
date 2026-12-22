@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * Scale a difficulty setting between min, mid and max across difficulty 0..10.
  * @export

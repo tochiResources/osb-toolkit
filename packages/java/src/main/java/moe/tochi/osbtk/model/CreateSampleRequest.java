@@ -79,7 +79,6 @@ public class CreateSampleRequest {
 
   public CreateSampleRequest() {
   }
-
   /**
    * Creates a new {@code CreateSampleRequest} with its required fields populated.
    *

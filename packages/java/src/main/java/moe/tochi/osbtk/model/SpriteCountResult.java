@@ -58,7 +58,6 @@ public class SpriteCountResult {
 
   public SpriteCountResult() {
   }
-
   /**
    * Creates a new {@code SpriteCountResult} with its required fields populated.
    *

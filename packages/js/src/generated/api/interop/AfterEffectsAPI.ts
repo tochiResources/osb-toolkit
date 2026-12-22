@@ -17,47 +17,47 @@ import {
     type AeDocument,
     AeDocumentFromJSON,
     AeDocumentToJSON,
-} from '../../models/interop/AeDocument';
+} from '../../models/index';
 import {
     type AeDocumentParseRequest,
     AeDocumentParseRequestFromJSON,
     AeDocumentParseRequestToJSON,
-} from '../../models/api/interop/AeDocumentParseRequest';
+} from '../../models/index';
 import {
     type AeParseAepRequest,
     AeParseAepRequestFromJSON,
     AeParseAepRequestToJSON,
-} from '../../models/api/interop/AeParseAepRequest';
+} from '../../models/index';
 import {
     type AeParseAepxRequest,
     AeParseAepxRequestFromJSON,
     AeParseAepxRequestToJSON,
-} from '../../models/api/interop/AeParseAepxRequest';
+} from '../../models/index';
 import {
     type AeParseLiveRequest,
     AeParseLiveRequestFromJSON,
     AeParseLiveRequestToJSON,
-} from '../../models/api/interop/AeParseLiveRequest';
+} from '../../models/index';
 import {
     type AeProject,
     AeProjectFromJSON,
     AeProjectToJSON,
-} from '../../models/interop/AeProject';
+} from '../../models/index';
 import {
     type AeWriteDocumentRequest,
     AeWriteDocumentRequestFromJSON,
     AeWriteDocumentRequestToJSON,
-} from '../../models/api/interop/AeWriteDocumentRequest';
+} from '../../models/index';
 import {
     type AeWriteResult,
     AeWriteResultFromJSON,
     AeWriteResultToJSON,
-} from '../../models/api/interop/AeWriteResult';
+} from '../../models/index';
 import {
     type OkResult,
     OkResultFromJSON,
     OkResultToJSON,
-} from '../../models/api/core/OkResult';
+} from '../../models/index';
 
 /**
  * 

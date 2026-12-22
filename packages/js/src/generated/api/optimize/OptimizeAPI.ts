@@ -17,52 +17,52 @@ import {
     type KeyframesResult,
     KeyframesResultFromJSON,
     KeyframesResultToJSON,
-} from '../../models/api/optimize/KeyframesResult';
+} from '../../models/index';
 import {
     type OptimizeOsuRequest,
     OptimizeOsuRequestFromJSON,
     OptimizeOsuRequestToJSON,
-} from '../../models/api/optimize/OptimizeOsuRequest';
+} from '../../models/index';
 import {
     type OptimizeOsuResult,
     OptimizeOsuResultFromJSON,
     OptimizeOsuResultToJSON,
-} from '../../models/api/optimize/OptimizeOsuResult';
+} from '../../models/index';
 import {
     type OptimizeReduceCommandsRequest,
     OptimizeReduceCommandsRequestFromJSON,
     OptimizeReduceCommandsRequestToJSON,
-} from '../../models/api/optimize/OptimizeReduceCommandsRequest';
+} from '../../models/index';
 import {
     type OptimizeReduceCommandsResult,
     OptimizeReduceCommandsResultFromJSON,
     OptimizeReduceCommandsResultToJSON,
-} from '../../models/api/optimize/OptimizeReduceCommandsResult';
+} from '../../models/index';
 import {
     type OptimizeReduceKeyframesRequest,
     OptimizeReduceKeyframesRequestFromJSON,
     OptimizeReduceKeyframesRequestToJSON,
-} from '../../models/api/optimize/OptimizeReduceKeyframesRequest';
+} from '../../models/index';
 import {
     type OptimizeRequest,
     OptimizeRequestFromJSON,
     OptimizeRequestToJSON,
-} from '../../models/api/optimize/OptimizeRequest';
+} from '../../models/index';
 import {
     type OptimizeResult,
     OptimizeResultFromJSON,
     OptimizeResultToJSON,
-} from '../../models/api/optimize/OptimizeResult';
+} from '../../models/index';
 import {
     type OptimizeSmoothKeyframesRequest,
     OptimizeSmoothKeyframesRequestFromJSON,
     OptimizeSmoothKeyframesRequestToJSON,
-} from '../../models/api/optimize/OptimizeSmoothKeyframesRequest';
+} from '../../models/index';
 import {
     type OptimizeStoryboardRequest,
     OptimizeStoryboardRequestFromJSON,
     OptimizeStoryboardRequestToJSON,
-} from '../../models/api/optimize/OptimizeStoryboardRequest';
+} from '../../models/index';
 
 /**
  * 

@@ -74,7 +74,6 @@ public class ImageDropShadow {
 
   public ImageDropShadow() {
   }
-
   /**
    * Creates a new {@code ImageDropShadow} with its required fields populated.
    *

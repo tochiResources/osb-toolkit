@@ -15,29 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.keyframe.channel_result import ChannelResult
-from osbtk.models.api.core.helper_request import HelperRequest
-from osbtk.models.api.core.helper_result import HelperResult
-from osbtk.models.api.keyframe.keyframe_align_keyframes_request import KeyframeAlignKeyframesRequest
-from osbtk.models.api.keyframe.keyframe_ease_keyframes_request import KeyframeEaseKeyframesRequest
-from osbtk.models.api.keyframe.keyframe_flatten_request import KeyframeFlattenRequest
-from osbtk.models.api.keyframe.keyframe_loop_keyframes_request import KeyframeLoopKeyframesRequest
-from osbtk.models.api.keyframe.keyframe_merge_keyframes_request import KeyframeMergeKeyframesRequest
-from osbtk.models.api.keyframe.keyframe_mirror_request import KeyframeMirrorRequest
-from osbtk.models.api.keyframe.keyframe_offset_keyframes_request import KeyframeOffsetKeyframesRequest
-from osbtk.models.api.keyframe.keyframe_pulse_request import KeyframePulseRequest
-from osbtk.models.api.keyframe.keyframe_randomize_request import KeyframeRandomizeRequest
-from osbtk.models.api.keyframe.keyframe_repeat_keyframes_request import KeyframeRepeatKeyframesRequest
-from osbtk.models.api.keyframe.keyframe_resample_keyframes_request import KeyframeResampleKeyframesRequest
-from osbtk.models.api.keyframe.keyframe_reverse_keyframes_request import KeyframeReverseKeyframesRequest
-from osbtk.models.api.keyframe.keyframe_scale_keyframes_request import KeyframeScaleKeyframesRequest
-from osbtk.models.api.keyframe.keyframe_scatter_request import KeyframeScatterRequest
-from osbtk.models.api.keyframe.keyframe_simplify_keyframes_request import KeyframeSimplifyKeyframesRequest
-from osbtk.models.api.keyframe.keyframe_smooth_keyframes_request import KeyframeSmoothKeyframesRequest
-from osbtk.models.api.keyframe.keyframe_stagger_request import KeyframeStaggerRequest
-from osbtk.models.api.keyframe.keyframe_transform_result import KeyframeTransformResult
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.core.vector3_list_result import Vector3ListResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

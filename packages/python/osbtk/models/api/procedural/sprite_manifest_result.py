@@ -47,10 +47,10 @@ class SpriteManifestResult(BaseModel):
 
     def __init__(
         self,
-        cache_key: StrictStr = _MODEL_FIELD_UNSET,
+        cache_key: str = _MODEL_FIELD_UNSET,
         cells: List[GeneratedSpriteOutput] = _MODEL_FIELD_UNSET,
-        source_path: StrictStr = _MODEL_FIELD_UNSET,
-        subdivided: StrictBool = _MODEL_FIELD_UNSET,
+        source_path: str = _MODEL_FIELD_UNSET,
+        subdivided: bool = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -120,4 +120,6 @@ class SpriteManifestResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SpriteManifestResult.model_rebuild(raise_errors=False)
 

@@ -64,6 +64,16 @@ public class Object2dExcludeRequest {
 
   public Object2dExcludeRequest() {
   }
+  /**
+   * Creates a new {@code Object2dExcludeRequest} with its required fields populated.
+   *
+   * @param exclude the exclude value
+   * @param _object the _object value
+   */
+  public Object2dExcludeRequest(Boolean exclude, Object2d _object) {
+    this.exclude = java.util.Objects.requireNonNull(exclude, "exclude");
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+  }
 
   public Object2dExcludeRequest exclude(@javax.annotation.Nonnull Boolean exclude) {
     this.exclude = exclude;

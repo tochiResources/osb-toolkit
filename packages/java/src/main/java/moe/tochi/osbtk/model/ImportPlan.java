@@ -99,7 +99,6 @@ public class ImportPlan {
 
   public ImportPlan() {
   }
-
   /**
    * Creates a new {@code ImportPlan} with its required fields populated.
    *

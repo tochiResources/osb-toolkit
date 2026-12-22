@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Scene2d } from '../../scene/Scene2d';
-import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
-} from '../../scene/Scene2d';
 import type { Node2dChild } from '../../storyboard/Node2dChild';
 import {
     Node2dChildFromJSON,
@@ -27,6 +20,13 @@ import {
     Node2dChildToJSON,
     Node2dChildToJSONTyped,
 } from '../../storyboard/Node2dChild';
+import type { Scene2d } from '../../scene/Scene2d';
+import {
+    Scene2dFromJSON,
+    Scene2dFromJSONTyped,
+    Scene2dToJSON,
+    Scene2dToJSONTyped,
+} from '../../scene/Scene2d';
 
 /**
  * A `Scene2d.addChildren` request: append several children to a scene's root.

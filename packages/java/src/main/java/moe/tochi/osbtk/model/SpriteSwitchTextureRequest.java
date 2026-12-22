@@ -78,7 +78,6 @@ public class SpriteSwitchTextureRequest {
 
   public SpriteSwitchTextureRequest() {
   }
-
   /**
    * Creates a new {@code SpriteSwitchTextureRequest} with its required fields populated.
    *

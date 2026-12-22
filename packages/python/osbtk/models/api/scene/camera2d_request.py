@@ -102,4 +102,6 @@ class Camera2dRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Camera2dRequest.model_rebuild(raise_errors=False)
 

@@ -69,7 +69,7 @@
 
     @classmethod
     def look_at(cls, eye: Any, target: Any, up: Any) -> "Matrix4":
-        from osbtk.models.vector3 import Vector3
+        from osbtk.models.core.vector3 import Vector3
         forward = Vector3(target.x - eye.x, target.y - eye.y, target.z - eye.z).normalized()
         side = forward.cross(Vector3(up.x, up.y, up.z)).normalized()
         up2 = side.cross(forward)
@@ -112,7 +112,7 @@
         return Matrix4(out)
 
     def transform(self, value: Any) -> Any:
-        from osbtk.models.vector4 import Vector4
+        from osbtk.models.core.vector4 import Vector4
         m = self.m
         return Vector4(
             m[0] * value.x + m[4] * value.y + m[8] * value.z + m[12] * value.w,
@@ -122,8 +122,8 @@
         )
 
     def transform_point(self, value: Any) -> Any:
-        from osbtk.models.vector3 import Vector3
-        from osbtk.models.vector4 import Vector4
+        from osbtk.models.core.vector3 import Vector3
+        from osbtk.models.core.vector4 import Vector4
         clip = self.transform(Vector4(value.x, value.y, value.z, 1.0))
         if abs(clip.w) < 1e-12:
             return Vector3(clip.x, clip.y, clip.z)

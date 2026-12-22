@@ -53,15 +53,15 @@ class TextMetrics(BaseModel):
 
     def __init__(
         self,
-        ascent: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        baseline: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        descent: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        font: StrictStr = _MODEL_FIELD_UNSET,
+        ascent: float = _MODEL_FIELD_UNSET,
+        baseline: float = _MODEL_FIELD_UNSET,
+        descent: float = _MODEL_FIELD_UNSET,
+        font: str = _MODEL_FIELD_UNSET,
         glyphs: List[TextGlyph] = _MODEL_FIELD_UNSET,
-        height: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        line_height: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        height: float = _MODEL_FIELD_UNSET,
+        line_height: float = _MODEL_FIELD_UNSET,
         lines: List[TextLine] = _MODEL_FIELD_UNSET,
-        width: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        width: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -152,4 +152,6 @@ class TextMetrics(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TextMetrics.model_rebuild(raise_errors=False)
 

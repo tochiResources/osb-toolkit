@@ -68,7 +68,6 @@ public class MathClampRequest {
 
   public MathClampRequest() {
   }
-
   /**
    * Creates a new {@code MathClampRequest} with its required fields populated.
    *

@@ -97,4 +97,6 @@ class SceneCameraCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SceneCameraCreateRequest.model_rebuild(raise_errors=False)
 

@@ -78,7 +78,6 @@ public class GradientFill {
 
   public GradientFill() {
   }
-
   /**
    * Creates a new {@code GradientFill} with its required fields populated.
    *

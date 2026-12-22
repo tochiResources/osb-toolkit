@@ -20,13 +20,6 @@ import {
     ImportAudioToJSON,
     ImportAudioToJSONTyped,
 } from './ImportAudio';
-import type { ImportStructure } from './ImportStructure';
-import {
-    ImportStructureFromJSON,
-    ImportStructureFromJSONTyped,
-    ImportStructureToJSON,
-    ImportStructureToJSONTyped,
-} from './ImportStructure';
 import type { ImportPlanLayer } from './ImportPlanLayer';
 import {
     ImportPlanLayerFromJSON,
@@ -34,6 +27,13 @@ import {
     ImportPlanLayerToJSON,
     ImportPlanLayerToJSONTyped,
 } from './ImportPlanLayer';
+import type { ImportStructure } from './ImportStructure';
+import {
+    ImportStructureFromJSON,
+    ImportStructureFromJSONTyped,
+    ImportStructureToJSON,
+    ImportStructureToJSONTyped,
+} from './ImportStructure';
 
 /**
  * A storyboard import plan: the layers a host materializes, in draw order,

@@ -46,10 +46,10 @@ class Matrix4PerspectiveRequest(BaseModel):
 
     def __init__(
         self,
-        aspect: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        far: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        fov_y: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        near: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        aspect: float = _MODEL_FIELD_UNSET,
+        far: float = _MODEL_FIELD_UNSET,
+        fov_y: float = _MODEL_FIELD_UNSET,
+        near: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -113,4 +113,6 @@ class Matrix4PerspectiveRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Matrix4PerspectiveRequest.model_rebuild(raise_errors=False)
 

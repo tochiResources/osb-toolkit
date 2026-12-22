@@ -54,17 +54,17 @@ class OptimizeStats(BaseModel):
 
     def __init__(
         self,
-        commands_after: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        commands_before: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        deduplicated: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        loops_flattened: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        merged: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        removed: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        split: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        sprites_deduplicated: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        sprites_invisible: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        sprites_sorted: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        triggers_flattened: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        commands_after: int = _MODEL_FIELD_UNSET,
+        commands_before: int = _MODEL_FIELD_UNSET,
+        deduplicated: int = _MODEL_FIELD_UNSET,
+        loops_flattened: int = _MODEL_FIELD_UNSET,
+        merged: int = _MODEL_FIELD_UNSET,
+        removed: int = _MODEL_FIELD_UNSET,
+        split: int = _MODEL_FIELD_UNSET,
+        sprites_deduplicated: int = _MODEL_FIELD_UNSET,
+        sprites_invisible: int = _MODEL_FIELD_UNSET,
+        sprites_sorted: int = _MODEL_FIELD_UNSET,
+        triggers_flattened: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -149,4 +149,6 @@ class OptimizeStats(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptimizeStats.model_rebuild(raise_errors=False)
 

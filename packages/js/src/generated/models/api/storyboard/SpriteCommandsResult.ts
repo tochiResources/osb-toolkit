@@ -20,13 +20,6 @@ import {
     StoryboardCommandToJSON,
     StoryboardCommandToJSONTyped,
 } from '../../command/StoryboardCommand';
-import type { StoryboardTrigger } from '../../storyboard/StoryboardTrigger';
-import {
-    StoryboardTriggerFromJSON,
-    StoryboardTriggerFromJSONTyped,
-    StoryboardTriggerToJSON,
-    StoryboardTriggerToJSONTyped,
-} from '../../storyboard/StoryboardTrigger';
 import type { StoryboardLoop } from '../../storyboard/StoryboardLoop';
 import {
     StoryboardLoopFromJSON,
@@ -34,6 +27,13 @@ import {
     StoryboardLoopToJSON,
     StoryboardLoopToJSONTyped,
 } from '../../storyboard/StoryboardLoop';
+import type { StoryboardTrigger } from '../../storyboard/StoryboardTrigger';
+import {
+    StoryboardTriggerFromJSON,
+    StoryboardTriggerFromJSONTyped,
+    StoryboardTriggerToJSON,
+    StoryboardTriggerToJSONTyped,
+} from '../../storyboard/StoryboardTrigger';
 
 /**
  * A sprite's command list including loops and triggers.

@@ -1,3 +1,48 @@
+{{#vendorExtensions.x-osbtk-py-child-unions}}
+{{#list}}
+    @field_validator("{{field}}", mode='before')
+    @classmethod
+    def _coerce_child_union_{{field}}(cls, value):
+        if value is None:
+            return value
+        return [
+            item
+            if isinstance(item, {{union}}) or not isinstance(item, ({{#branches}}{{.}}{{^-last}}, {{/-last}}{{/branches}}))
+            else {{union}}(item)
+            for item in value
+        ]
+{{/list}}
+{{#scalar}}
+    @field_validator("{{field}}", mode='before')
+    @classmethod
+    def _coerce_child_union_{{field}}(cls, value):
+        if value is None or isinstance(value, {{union}}):
+            return value
+        if isinstance(value, ({{#branches}}{{.}}{{^-last}}, {{/-last}}{{/branches}})):
+            return {{union}}(value)
+        return value
+{{/scalar}}
+{{/vendorExtensions.x-osbtk-py-child-unions}}
+{{#vendorExtensions.x-osbtk-py-required-ctor}}
+    def __init__(
+        self,
+{{#requiredVars}}
+{{^isReadOnly}}
+        {{name}}: {{vendorExtensions.x-osbtk-py-ctor-type}} = _MODEL_FIELD_UNSET,
+{{/isReadOnly}}
+{{/requiredVars}}
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+{{#requiredVars}}
+{{^isReadOnly}}
+        if {{name}} is not _MODEL_FIELD_UNSET:
+            data["{{name}}"] = {{name}}
+{{/isReadOnly}}
+{{/requiredVars}}
+        super().__init__(**data)
+
+{{/vendorExtensions.x-osbtk-py-required-ctor}}
 {{#vendorExtensions.x-osbtk-py-cubic-bezier}}
     def __init__(
         self,

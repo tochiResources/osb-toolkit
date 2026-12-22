@@ -45,7 +45,7 @@ class ColorTransparentizeRequest(BaseModel):
 
     def __init__(
         self,
-        amount: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        amount: float = _MODEL_FIELD_UNSET,
         color: Color4 = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -107,4 +107,6 @@ class ColorTransparentizeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorTransparentizeRequest.model_rebuild(raise_errors=False)
 

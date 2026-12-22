@@ -15,31 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.bool_result import BoolResult
-from osbtk.models.api.storyboard.node2d_bounds_request import Node2dBoundsRequest
-from osbtk.models.api.storyboard.node2d_clear_request import Node2dClearRequest
-from osbtk.models.api.storyboard.node2d_command_request import Node2dCommandRequest
-from osbtk.models.api.storyboard.node2d_configure_request import Node2dConfigureRequest
-from osbtk.models.storyboard.node2d_info import Node2dInfo
-from osbtk.models.api.storyboard.node2d_loop_request import Node2dLoopRequest
-from osbtk.models.api.storyboard.node2d_name_request import Node2dNameRequest
-from osbtk.models.api.storyboard.node2d_orientation_request import Node2dOrientationRequest
-from osbtk.models.api.storyboard.node2d_parameter_command_request import Node2dParameterCommandRequest
-from osbtk.models.api.storyboard.node2d_request import Node2dRequest
-from osbtk.models.api.storyboard.node2d_scalar_command_request import Node2dScalarCommandRequest
-from osbtk.models.storyboard.node2d_state import Node2dState
-from osbtk.models.api.storyboard.node2d_toggle_command_request import Node2dToggleCommandRequest
-from osbtk.models.api.storyboard.node2d_trigger_request import Node2dTriggerRequest
-from osbtk.models.api.storyboard.node2d_vector_command_request import Node2dVectorCommandRequest
-from osbtk.models.api.storyboard.object2d_request import Object2dRequest
-from osbtk.models.api.storyboard.object2d_state_request import Object2dStateRequest
-from osbtk.models.api.storyboard.object2d_time_request import Object2dTimeRequest
-from osbtk.models.api.core.ok_result import OkResult
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.storyboard.sprite_command_stats import SpriteCommandStats
-from osbtk.models.api.storyboard.sprite_commands_result import SpriteCommandsResult
-from osbtk.models.api.core.vector2_result import Vector2Result
-from osbtk.models.api.core.vector4_result import Vector4Result
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

@@ -58,7 +58,6 @@ public class PathRequest {
 
   public PathRequest() {
   }
-
   /**
    * Creates a new {@code PathRequest} with its required fields populated.
    *

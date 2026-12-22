@@ -72,7 +72,6 @@ public class ColorOffsetChannelRequest {
 
   public ColorOffsetChannelRequest() {
   }
-
   /**
    * Creates a new {@code ColorOffsetChannelRequest} with its required fields populated.
    *

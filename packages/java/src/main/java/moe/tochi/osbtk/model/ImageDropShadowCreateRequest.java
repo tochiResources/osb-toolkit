@@ -74,6 +74,20 @@ public class ImageDropShadowCreateRequest {
 
   public ImageDropShadowCreateRequest() {
   }
+  /**
+   * Creates a new {@code ImageDropShadowCreateRequest} with its required fields populated.
+   *
+   * @param blur the blur value
+   * @param color the color value
+   * @param offsetX the offsetX value
+   * @param offsetY the offsetY value
+   */
+  public ImageDropShadowCreateRequest(Integer blur, ImageColor color, Integer offsetX, Integer offsetY) {
+    this.blur = java.util.Objects.requireNonNull(blur, "blur");
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.offsetX = java.util.Objects.requireNonNull(offsetX, "offsetX");
+    this.offsetY = java.util.Objects.requireNonNull(offsetY, "offsetY");
+  }
 
   public ImageDropShadowCreateRequest blur(@javax.annotation.Nonnull Integer blur) {
     this.blur = blur;

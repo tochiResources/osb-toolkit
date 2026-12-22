@@ -86,7 +86,6 @@ public class SpriteBoundsRequest {
 
   public SpriteBoundsRequest() {
   }
-
   /**
    * Creates a new {@code SpriteBoundsRequest} with its required fields populated.
    *

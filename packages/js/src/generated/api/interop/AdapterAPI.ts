@@ -17,27 +17,27 @@ import {
     type AdapterDescriptor,
     AdapterDescriptorFromJSON,
     AdapterDescriptorToJSON,
-} from '../../models/interop/AdapterDescriptor';
+} from '../../models/index';
 import {
     type AdapterIdRequest,
     AdapterIdRequestFromJSON,
     AdapterIdRequestToJSON,
-} from '../../models/api/interop/AdapterIdRequest';
+} from '../../models/index';
 import {
     type AdapterList,
     AdapterListFromJSON,
     AdapterListToJSON,
-} from '../../models/interop/AdapterList';
+} from '../../models/index';
 import {
     type AdapterRegisterRequest,
     AdapterRegisterRequestFromJSON,
     AdapterRegisterRequestToJSON,
-} from '../../models/api/interop/AdapterRegisterRequest';
+} from '../../models/index';
 import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 
 /**
  * 

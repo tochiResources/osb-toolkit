@@ -45,7 +45,7 @@ class CommandOffsetCreateRequest(BaseModel):
 
     def __init__(
         self,
-        offset: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        offset: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -101,4 +101,6 @@ class CommandOffsetCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandOffsetCreateRequest.model_rebuild(raise_errors=False)
 

@@ -72,7 +72,6 @@ public class CommandDuplicateCommandsRequest {
 
   public CommandDuplicateCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandDuplicateCommandsRequest} with its required fields populated.
    *

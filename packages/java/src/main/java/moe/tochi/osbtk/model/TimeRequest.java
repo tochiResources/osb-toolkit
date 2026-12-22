@@ -58,7 +58,6 @@ public class TimeRequest {
 
   public TimeRequest() {
   }
-
   /**
    * Creates a new {@code TimeRequest} with its required fields populated.
    *

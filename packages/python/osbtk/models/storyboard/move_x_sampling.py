@@ -156,4 +156,6 @@ class MoveXSampling(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MoveXSampling.model_rebuild(raise_errors=False)
 

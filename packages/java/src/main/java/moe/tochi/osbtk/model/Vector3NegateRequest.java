@@ -59,7 +59,6 @@ public class Vector3NegateRequest {
 
   public Vector3NegateRequest() {
   }
-
   /**
    * Creates a new {@code Vector3NegateRequest} with its required fields populated.
    *

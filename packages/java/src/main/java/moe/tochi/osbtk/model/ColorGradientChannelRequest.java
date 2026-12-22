@@ -88,7 +88,6 @@ public class ColorGradientChannelRequest {
 
   public ColorGradientChannelRequest() {
   }
-
   /**
    * Creates a new {@code ColorGradientChannelRequest} with its required fields populated.
    *

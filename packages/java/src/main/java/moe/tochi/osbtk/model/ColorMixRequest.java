@@ -76,7 +76,6 @@ public class ColorMixRequest {
 
   public ColorMixRequest() {
   }
-
   /**
    * Creates a new {@code ColorMixRequest} with its required fields populated.
    *

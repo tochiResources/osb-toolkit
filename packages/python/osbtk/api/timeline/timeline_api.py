@@ -15,28 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from typing import Any, Dict
-from osbtk.models.api.core.helper_request import HelperRequest
-from osbtk.models.api.core.helper_result import HelperResult
-from osbtk.models.api.timeline.optional_time_range_result import OptionalTimeRangeResult
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.timeline.timeline_add_request import TimelineAddRequest
-from osbtk.models.api.timeline.timeline_all_clips_request import TimelineAllClipsRequest
-from osbtk.models.api.timeline.timeline_child_count_request import TimelineChildCountRequest
-from osbtk.models.api.timeline.timeline_clip_count_request import TimelineClipCountRequest
-from osbtk.models.api.timeline.timeline_clip_list_result import TimelineClipListResult
-from osbtk.models.api.timeline.timeline_duration_request import TimelineDurationRequest
-from osbtk.models.api.timeline.timeline_flush_request import TimelineFlushRequest
-from osbtk.models.api.timeline.timeline_group_request import TimelineGroupRequest
-from osbtk.models.api.timeline.timeline_merge_request import TimelineMergeRequest
-from osbtk.models.api.timeline.timeline_repeat_request import TimelineRepeatRequest
-from osbtk.models.api.timeline.timeline_result import TimelineResult
-from osbtk.models.api.timeline.timeline_reverse_request import TimelineReverseRequest
-from osbtk.models.api.timeline.timeline_scale_request import TimelineScaleRequest
-from osbtk.models.api.timeline.timeline_shift_request import TimelineShiftRequest
-from osbtk.models.api.timeline.timeline_slice_request import TimelineSliceRequest
-from osbtk.models.api.timeline.timeline_stagger_request import TimelineStaggerRequest
-from osbtk.models.api.timeline.timeline_time_range_request import TimelineTimeRangeRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

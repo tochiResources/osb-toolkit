@@ -64,7 +64,6 @@ public class IoListEntriesRequest {
 
   public IoListEntriesRequest() {
   }
-
   /**
    * Creates a new {@code IoListEntriesRequest} with its required fields populated.
    *

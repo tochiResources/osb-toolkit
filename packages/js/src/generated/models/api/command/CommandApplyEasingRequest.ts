@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
-import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
-} from '../../command/StoryboardCommandKind';
-import type { StoryboardCommand } from '../../command/StoryboardCommand';
-import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
-} from '../../command/StoryboardCommand';
 import type { EasingValue } from '../../easing/EasingValue';
 import {
     EasingValueFromJSON,
@@ -34,6 +20,20 @@ import {
     EasingValueToJSON,
     EasingValueToJSONTyped,
 } from '../../easing/EasingValue';
+import type { StoryboardCommand } from '../../command/StoryboardCommand';
+import {
+    StoryboardCommandFromJSON,
+    StoryboardCommandFromJSONTyped,
+    StoryboardCommandToJSON,
+    StoryboardCommandToJSONTyped,
+} from '../../command/StoryboardCommand';
+import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
+import {
+    StoryboardCommandKindFromJSON,
+    StoryboardCommandKindFromJSONTyped,
+    StoryboardCommandKindToJSON,
+    StoryboardCommandKindToJSONTyped,
+} from '../../command/StoryboardCommandKind';
 
 /**
  * Re-ease command spans using the requested easing function.

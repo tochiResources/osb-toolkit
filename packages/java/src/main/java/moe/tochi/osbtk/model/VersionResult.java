@@ -58,7 +58,6 @@ public class VersionResult {
 
   public VersionResult() {
   }
-
   /**
    * Creates a new {@code VersionResult} with its required fields populated.
    *

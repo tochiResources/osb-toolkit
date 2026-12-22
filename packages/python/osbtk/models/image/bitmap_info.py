@@ -45,9 +45,9 @@ class BitmapInfo(BaseModel):
 
     def __init__(
         self,
-        found: StrictBool = _MODEL_FIELD_UNSET,
-        height: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        width: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        found: bool = _MODEL_FIELD_UNSET,
+        height: float = _MODEL_FIELD_UNSET,
+        width: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -108,4 +108,6 @@ class BitmapInfo(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+BitmapInfo.model_rebuild(raise_errors=False)
 

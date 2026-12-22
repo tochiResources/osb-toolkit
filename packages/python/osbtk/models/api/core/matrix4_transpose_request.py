@@ -102,4 +102,6 @@ class Matrix4TransposeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Matrix4TransposeRequest.model_rebuild(raise_errors=False)
 

@@ -34,7 +34,6 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "Mesh3dState")]
     public partial class Mesh3dState : Sprite3dState, IValidatableObject
     {
-
         /// <summary>
         /// Initializes a new instance of the <see cref="Mesh3dState" /> class.
         /// </summary>

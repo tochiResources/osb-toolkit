@@ -69,7 +69,6 @@ public class Layer3d {
 
   public Layer3d() {
   }
-
   /**
    * Creates a new {@code Layer3d} with its required fields populated.
    *

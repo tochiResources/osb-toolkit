@@ -48,10 +48,10 @@ class ImageDropShadow(BaseModel):
 
     def __init__(
         self,
-        blur: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        blur: int = _MODEL_FIELD_UNSET,
         color: ImageColor = _MODEL_FIELD_UNSET,
-        offset_x: StrictInt = _MODEL_FIELD_UNSET,
-        offset_y: StrictInt = _MODEL_FIELD_UNSET,
+        offset_x: int = _MODEL_FIELD_UNSET,
+        offset_y: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -118,4 +118,6 @@ class ImageDropShadow(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImageDropShadow.model_rebuild(raise_errors=False)
 

@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * A CSS-style cubic-bezier easing with an intensity about linear.
  * 

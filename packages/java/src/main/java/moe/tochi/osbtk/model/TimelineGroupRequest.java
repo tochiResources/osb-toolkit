@@ -65,7 +65,6 @@ public class TimelineGroupRequest {
 
   public TimelineGroupRequest() {
   }
-
   /**
    * Creates a new {@code TimelineGroupRequest} with its required fields populated.
    *

@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { OsbLayer } from '../../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../../core/OsbLayer';
-import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from '../../storyboard/LODSpriteInfo';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
     ActiveSpanFromJSON,
@@ -34,13 +20,6 @@ import {
     ActiveSpanToJSON,
     ActiveSpanToJSONTyped,
 } from '../../storyboard/ActiveSpan';
-import type { Object2d } from '../../storyboard/Object2d';
-import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
-} from '../../storyboard/Object2d';
 import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
 import {
     DOFSpriteInfoFromJSON,
@@ -48,6 +27,34 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from '../../storyboard/DOFSpriteInfo';
+import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from '../../storyboard/LODSpriteInfo';
+import type { Object2d } from '../../storyboard/Object2d';
+import {
+    Object2dFromJSON,
+    Object2dFromJSONTyped,
+    Object2dToJSON,
+    Object2dToJSONTyped,
+} from '../../storyboard/Object2d';
+import type { Object2dConfiguration } from '../../storyboard/Object2dConfiguration';
+import {
+    Object2dConfigurationFromJSON,
+    Object2dConfigurationFromJSONTyped,
+    Object2dConfigurationToJSON,
+    Object2dConfigurationToJSONTyped,
+} from '../../storyboard/Object2dConfiguration';
+import type { OsbLayer } from '../../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../../core/OsbLayer';
 
 /**
  * Set a 2D object's static configuration and return its information.

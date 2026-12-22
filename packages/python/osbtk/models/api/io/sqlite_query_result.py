@@ -44,7 +44,7 @@ class SqliteQueryResult(BaseModel):
 
     def __init__(
         self,
-        columns: List[StrictStr] = _MODEL_FIELD_UNSET,
+        columns: List[str] = _MODEL_FIELD_UNSET,
         rows: List[List[Any]] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -103,4 +103,6 @@ class SqliteQueryResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SqliteQueryResult.model_rebuild(raise_errors=False)
 

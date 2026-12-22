@@ -253,4 +253,6 @@ class World(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+World.model_rebuild(raise_errors=False)
 

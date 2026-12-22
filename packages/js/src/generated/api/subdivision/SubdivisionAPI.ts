@@ -17,12 +17,12 @@ import {
     type SubdivisionRequest,
     SubdivisionRequestFromJSON,
     SubdivisionRequestToJSON,
-} from '../../models/api/subdivision/SubdivisionRequest';
+} from '../../models/index';
 import {
     type SubdivisionResult,
     SubdivisionResultFromJSON,
     SubdivisionResultToJSON,
-} from '../../models/api/subdivision/SubdivisionResult';
+} from '../../models/index';
 
 /**
  * 

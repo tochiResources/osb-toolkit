@@ -45,9 +45,9 @@ class VisibilityWindow(BaseModel):
 
     def __init__(
         self,
-        end: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        start: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        visible: StrictBool = _MODEL_FIELD_UNSET,
+        end: float = _MODEL_FIELD_UNSET,
+        start: float = _MODEL_FIELD_UNSET,
+        visible: bool = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -108,4 +108,6 @@ class VisibilityWindow(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+VisibilityWindow.model_rebuild(raise_errors=False)
 

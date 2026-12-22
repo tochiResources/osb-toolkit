@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { TimelineContext } from '../../timeline/TimelineContext';
-import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
-} from '../../timeline/TimelineContext';
 import type { Scene2d } from '../../scene/Scene2d';
 import {
     Scene2dFromJSON,
@@ -27,6 +20,13 @@ import {
     Scene2dToJSON,
     Scene2dToJSONTyped,
 } from '../../scene/Scene2d';
+import type { TimelineContext } from '../../timeline/TimelineContext';
+import {
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from '../../timeline/TimelineContext';
 
 /**
  * Wire request for `Scene2d.addTimeline` with its payload fields.

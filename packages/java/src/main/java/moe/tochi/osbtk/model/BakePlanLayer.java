@@ -114,7 +114,6 @@ public class BakePlanLayer {
 
   public BakePlanLayer() {
   }
-
   /**
    * Creates a new {@code BakePlanLayer} with its required fields populated.
    *

@@ -70,6 +70,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of SpriteProjectionStrips with its required fields.
+        /// </summary>
+        /// <param name="Mode">The Mode value.</param>
+        public SpriteProjectionStrips(ModeEnum Mode)
+        {
+            this.Mode = Mode;
+        }
+
+        /// <summary>
         /// Number of slices.
         /// </summary>
         /// <value>Number of slices.</value>

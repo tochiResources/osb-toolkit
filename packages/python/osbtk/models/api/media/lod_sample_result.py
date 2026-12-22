@@ -48,10 +48,10 @@ class LodSampleResult(BaseModel):
 
     def __init__(
         self,
-        detail_scale: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        distance: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        level: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        ratio: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        detail_scale: float = _MODEL_FIELD_UNSET,
+        distance: float = _MODEL_FIELD_UNSET,
+        level: int = _MODEL_FIELD_UNSET,
+        ratio: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -121,4 +121,6 @@ class LodSampleResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+LodSampleResult.model_rebuild(raise_errors=False)
 

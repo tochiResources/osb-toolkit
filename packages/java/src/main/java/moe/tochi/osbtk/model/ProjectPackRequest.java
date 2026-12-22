@@ -67,7 +67,6 @@ public class ProjectPackRequest {
 
   public ProjectPackRequest() {
   }
-
   /**
    * Creates a new {@code ProjectPackRequest} with its required fields populated.
    *

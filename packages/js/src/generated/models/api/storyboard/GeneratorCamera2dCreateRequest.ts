@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * Create a 2D camera value for a generator runtime.
  * @export

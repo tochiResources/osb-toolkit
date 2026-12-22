@@ -153,6 +153,53 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Beatmap with its required fields.
+        /// </summary>
+        /// <param name="ApproachRate">The ApproachRate value.</param>
+        /// <param name="Artist">The Artist value.</param>
+        /// <param name="AudioFilename">The AudioFilename value.</param>
+        /// <param name="Bookmarks">The Bookmarks value.</param>
+        /// <param name="Breaks">The Breaks value.</param>
+        /// <param name="CircleSize">The CircleSize value.</param>
+        /// <param name="ComboColors">The ComboColors value.</param>
+        /// <param name="Creator">The Creator value.</param>
+        /// <param name="FormatVersion">The FormatVersion value.</param>
+        /// <param name="HitObjects">The HitObjects value.</param>
+        /// <param name="HpDrainRate">The HpDrainRate value.</param>
+        /// <param name="Id">The Id value.</param>
+        /// <param name="Mode">The Mode value.</param>
+        /// <param name="OverallDifficulty">The OverallDifficulty value.</param>
+        /// <param name="SliderMultiplier">The SliderMultiplier value.</param>
+        /// <param name="SliderTickRate">The SliderTickRate value.</param>
+        /// <param name="StackLeniency">The StackLeniency value.</param>
+        /// <param name="TimingPoints">The TimingPoints value.</param>
+        /// <param name="Title">The Title value.</param>
+        /// <param name="VarVersion">The VarVersion value.</param>
+        public Beatmap(double ApproachRate, string Artist, string AudioFilename, List<double> Bookmarks, List<BeatmapBreak> Breaks, double CircleSize, List<Color4> ComboColors, string Creator, int FormatVersion, List<HitObject> HitObjects, double HpDrainRate, long Id, int Mode, double OverallDifficulty, double SliderMultiplier, double SliderTickRate, double StackLeniency, List<ControlPoint> TimingPoints, string Title, string VarVersion)
+        {
+            this.ApproachRate = ApproachRate;
+            this.Artist = Artist;
+            this.AudioFilename = AudioFilename;
+            this.Bookmarks = Bookmarks;
+            this.Breaks = Breaks;
+            this.CircleSize = CircleSize;
+            this.ComboColors = ComboColors;
+            this.Creator = Creator;
+            this.FormatVersion = FormatVersion;
+            this.HitObjects = HitObjects;
+            this.HpDrainRate = HpDrainRate;
+            this.Id = Id;
+            this.Mode = Mode;
+            this.OverallDifficulty = OverallDifficulty;
+            this.SliderMultiplier = SliderMultiplier;
+            this.SliderTickRate = SliderTickRate;
+            this.StackLeniency = StackLeniency;
+            this.TimingPoints = TimingPoints;
+            this.Title = Title;
+            this.VarVersion = VarVersion;
+        }
+
+        /// <summary>
         /// Approach rate.
         /// </summary>
         /// <value>Approach rate.</value>

@@ -105,4 +105,6 @@ class SamplesResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SamplesResult.model_rebuild(raise_errors=False)
 

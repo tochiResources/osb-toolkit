@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { TextLine } from './TextLine';
-import {
-    TextLineFromJSON,
-    TextLineFromJSONTyped,
-    TextLineToJSON,
-    TextLineToJSONTyped,
-} from './TextLine';
 import type { TextGlyph } from './TextGlyph';
 import {
     TextGlyphFromJSON,
@@ -27,6 +20,13 @@ import {
     TextGlyphToJSON,
     TextGlyphToJSONTyped,
 } from './TextGlyph';
+import type { TextLine } from './TextLine';
+import {
+    TextLineFromJSON,
+    TextLineFromJSONTyped,
+    TextLineToJSON,
+    TextLineToJSONTyped,
+} from './TextLine';
 
 /**
  * The measured layout of a text.

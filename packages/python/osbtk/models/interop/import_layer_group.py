@@ -47,8 +47,8 @@ class ImportLayerGroup(BaseModel):
 
     def __init__(
         self,
-        layers: List[Annotated[int, Field(strict=True, ge=0)]] = _MODEL_FIELD_UNSET,
-        name: StrictStr = _MODEL_FIELD_UNSET,
+        layers: List[int] = _MODEL_FIELD_UNSET,
+        name: str = _MODEL_FIELD_UNSET,
         osb_layer: OsbLayer = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -110,4 +110,6 @@ class ImportLayerGroup(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImportLayerGroup.model_rebuild(raise_errors=False)
 

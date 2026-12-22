@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// SubdivisionService SubdivisionAPI service
+// SubdivisionService Subdivision service
 type SubdivisionService service
 
 type SubdivisionAPISpriteRequest struct {

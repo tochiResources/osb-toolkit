@@ -78,7 +78,6 @@ public class AtlasFrame {
 
   public AtlasFrame() {
   }
-
   /**
    * Creates a new {@code AtlasFrame} with its required fields populated.
    *

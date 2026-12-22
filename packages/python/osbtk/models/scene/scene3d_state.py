@@ -22,12 +22,12 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.color.color4 import Color4
 from osbtk.models.core.matrix4 import Matrix4
+from osbtk.models.storyboard.object3d_state import Object3dState
 from osbtk.models.core.vector3 import Vector3
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.object3d_state import Object3dState
 class Scene3dState(Object3dState):
     """
     Sampled state of a 3D scene.
@@ -124,4 +124,6 @@ class Scene3dState(Object3dState):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Scene3dState.model_rebuild(raise_errors=False)
 

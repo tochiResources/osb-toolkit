@@ -69,7 +69,6 @@ public class ProjectSetExtensionRequest {
 
   public ProjectSetExtensionRequest() {
   }
-
   /**
    * Creates a new {@code ProjectSetExtensionRequest} with its required fields populated.
    *

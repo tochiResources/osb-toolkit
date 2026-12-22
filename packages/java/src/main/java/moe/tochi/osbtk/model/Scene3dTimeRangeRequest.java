@@ -59,7 +59,6 @@ public class Scene3dTimeRangeRequest {
 
   public Scene3dTimeRangeRequest() {
   }
-
   /**
    * Creates a new {@code Scene3dTimeRangeRequest} with its required fields populated.
    *

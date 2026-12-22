@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * One layer style (Drop Shadow, Outer Glow, Bevel and Emboss, ...).
  * @export

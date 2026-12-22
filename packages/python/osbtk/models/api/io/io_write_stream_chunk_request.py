@@ -45,8 +45,8 @@ class IoWriteStreamChunkRequest(BaseModel):
 
     def __init__(
         self,
-        content: List[Annotated[int, Field(strict=True, ge=0)]] = _MODEL_FIELD_UNSET,
-        id: StrictStr = _MODEL_FIELD_UNSET,
+        content: List[int] = _MODEL_FIELD_UNSET,
+        id: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -104,4 +104,6 @@ class IoWriteStreamChunkRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+IoWriteStreamChunkRequest.model_rebuild(raise_errors=False)
 

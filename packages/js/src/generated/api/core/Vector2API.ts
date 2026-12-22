@@ -17,82 +17,82 @@ import {
     type Vector2AddRequest,
     Vector2AddRequestFromJSON,
     Vector2AddRequestToJSON,
-} from '../../models/api/core/Vector2AddRequest';
+} from '../../models/index';
 import {
     type Vector2DistanceRequest,
     Vector2DistanceRequestFromJSON,
     Vector2DistanceRequestToJSON,
-} from '../../models/api/core/Vector2DistanceRequest';
+} from '../../models/index';
 import {
     type Vector2DotRequest,
     Vector2DotRequestFromJSON,
     Vector2DotRequestToJSON,
-} from '../../models/api/core/Vector2DotRequest';
+} from '../../models/index';
 import {
     type Vector2LengthRequest,
     Vector2LengthRequestFromJSON,
     Vector2LengthRequestToJSON,
-} from '../../models/api/core/Vector2LengthRequest';
+} from '../../models/index';
 import {
     type Vector2LengthSquaredRequest,
     Vector2LengthSquaredRequestFromJSON,
     Vector2LengthSquaredRequestToJSON,
-} from '../../models/api/core/Vector2LengthSquaredRequest';
+} from '../../models/index';
 import {
     type Vector2LerpRequest,
     Vector2LerpRequestFromJSON,
     Vector2LerpRequestToJSON,
-} from '../../models/api/core/Vector2LerpRequest';
+} from '../../models/index';
 import {
     type Vector2MaxRequest,
     Vector2MaxRequestFromJSON,
     Vector2MaxRequestToJSON,
-} from '../../models/api/core/Vector2MaxRequest';
+} from '../../models/index';
 import {
     type Vector2MinRequest,
     Vector2MinRequestFromJSON,
     Vector2MinRequestToJSON,
-} from '../../models/api/core/Vector2MinRequest';
+} from '../../models/index';
 import {
     type Vector2MultiplyRequest,
     Vector2MultiplyRequestFromJSON,
     Vector2MultiplyRequestToJSON,
-} from '../../models/api/core/Vector2MultiplyRequest';
+} from '../../models/index';
 import {
     type Vector2NegateRequest,
     Vector2NegateRequestFromJSON,
     Vector2NegateRequestToJSON,
-} from '../../models/api/core/Vector2NegateRequest';
+} from '../../models/index';
 import {
     type Vector2NormalizeRequest,
     Vector2NormalizeRequestFromJSON,
     Vector2NormalizeRequestToJSON,
-} from '../../models/api/core/Vector2NormalizeRequest';
+} from '../../models/index';
 import {
     type Vector2PerpendicularRequest,
     Vector2PerpendicularRequestFromJSON,
     Vector2PerpendicularRequestToJSON,
-} from '../../models/api/core/Vector2PerpendicularRequest';
+} from '../../models/index';
 import {
     type Vector2ReflectRequest,
     Vector2ReflectRequestFromJSON,
     Vector2ReflectRequestToJSON,
-} from '../../models/api/core/Vector2ReflectRequest';
+} from '../../models/index';
 import {
     type Vector2Result,
     Vector2ResultFromJSON,
     Vector2ResultToJSON,
-} from '../../models/api/core/Vector2Result';
+} from '../../models/index';
 import {
     type Vector2ScaleRequest,
     Vector2ScaleRequestFromJSON,
     Vector2ScaleRequestToJSON,
-} from '../../models/api/core/Vector2ScaleRequest';
+} from '../../models/index';
 import {
     type Vector2SubtractRequest,
     Vector2SubtractRequestFromJSON,
     Vector2SubtractRequestToJSON,
-} from '../../models/api/core/Vector2SubtractRequest';
+} from '../../models/index';
 
 /**
  * 

@@ -65,7 +65,6 @@ public class WorldTimeRequest {
 
   public WorldTimeRequest() {
   }
-
   /**
    * Creates a new {@code WorldTimeRequest} with its required fields populated.
    *

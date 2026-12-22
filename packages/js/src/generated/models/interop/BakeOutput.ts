@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { OsbLoopType } from '../core/OsbLoopType';
-import {
-    OsbLoopTypeFromJSON,
-    OsbLoopTypeFromJSONTyped,
-    OsbLoopTypeToJSON,
-    OsbLoopTypeToJSONTyped,
-} from '../core/OsbLoopType';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -27,6 +20,13 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../core/OsbLayer';
+import type { OsbLoopType } from '../core/OsbLoopType';
+import {
+    OsbLoopTypeFromJSON,
+    OsbLoopTypeFromJSONTyped,
+    OsbLoopTypeToJSON,
+    OsbLoopTypeToJSONTyped,
+} from '../core/OsbLoopType';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
     OsbOriginFromJSON,

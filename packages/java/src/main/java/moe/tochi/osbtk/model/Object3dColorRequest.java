@@ -92,7 +92,6 @@ public class Object3dColorRequest {
 
   public Object3dColorRequest() {
   }
-
   /**
    * Creates a new {@code Object3dColorRequest} with its required fields populated.
    *

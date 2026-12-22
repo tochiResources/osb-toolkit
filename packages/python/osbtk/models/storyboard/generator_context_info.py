@@ -54,18 +54,18 @@ class GeneratorContextInfo(BaseModel):
 
     def __init__(
         self,
-        asset_path: StrictStr = _MODEL_FIELD_UNSET,
-        audio_duration: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        audio_sample_rate: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        base_name: StrictStr = _MODEL_FIELD_UNSET,
-        dependencies: List[StrictStr] = _MODEL_FIELD_UNSET,
-        log: StrictStr = _MODEL_FIELD_UNSET,
-        mapset_path: StrictStr = _MODEL_FIELD_UNSET,
-        multithreaded: StrictBool = _MODEL_FIELD_UNSET,
-        name: StrictStr = _MODEL_FIELD_UNSET,
-        project_path: StrictStr = _MODEL_FIELD_UNSET,
-        random_seed: StrictInt = _MODEL_FIELD_UNSET,
-        storyboard_folder: StrictStr = _MODEL_FIELD_UNSET,
+        asset_path: str = _MODEL_FIELD_UNSET,
+        audio_duration: float = _MODEL_FIELD_UNSET,
+        audio_sample_rate: float = _MODEL_FIELD_UNSET,
+        base_name: str = _MODEL_FIELD_UNSET,
+        dependencies: List[str] = _MODEL_FIELD_UNSET,
+        log: str = _MODEL_FIELD_UNSET,
+        mapset_path: str = _MODEL_FIELD_UNSET,
+        multithreaded: bool = _MODEL_FIELD_UNSET,
+        name: str = _MODEL_FIELD_UNSET,
+        project_path: str = _MODEL_FIELD_UNSET,
+        random_seed: int = _MODEL_FIELD_UNSET,
+        storyboard_folder: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -153,4 +153,6 @@ class GeneratorContextInfo(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GeneratorContextInfo.model_rebuild(raise_errors=False)
 

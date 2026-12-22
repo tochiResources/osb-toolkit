@@ -59,6 +59,14 @@ public class Node3dRequest {
 
   public Node3dRequest() {
   }
+  /**
+   * Creates a new {@code Node3dRequest} with its required fields populated.
+   *
+   * @param _object the _object value
+   */
+  public Node3dRequest(Object3d _object) {
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+  }
 
   public Node3dRequest _object(@javax.annotation.Nonnull Object3d _object) {
     this._object = _object;

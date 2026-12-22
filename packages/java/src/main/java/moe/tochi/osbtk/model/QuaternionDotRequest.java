@@ -64,7 +64,6 @@ public class QuaternionDotRequest {
 
   public QuaternionDotRequest() {
   }
-
   /**
    * Creates a new {@code QuaternionDotRequest} with its required fields populated.
    *

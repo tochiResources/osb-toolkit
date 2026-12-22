@@ -59,7 +59,6 @@ public class ChannelResult {
 
   public ChannelResult() {
   }
-
   /**
    * Creates a new {@code ChannelResult} with its required fields populated.
    *

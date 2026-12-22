@@ -58,7 +58,6 @@ public class GroupDiscardResult {
 
   public GroupDiscardResult() {
   }
-
   /**
    * Creates a new {@code GroupDiscardResult} with its required fields populated.
    *

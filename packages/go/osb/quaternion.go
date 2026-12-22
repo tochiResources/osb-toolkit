@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// QuaternionService QuaternionAPI service
+// QuaternionService Quaternion service
 type QuaternionService service
 
 type QuaternionAPIConjugateRequest struct {

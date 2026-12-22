@@ -58,7 +58,6 @@ public class ImportOsbResult {
 
   public ImportOsbResult() {
   }
-
   /**
    * Creates a new {@code ImportOsbResult} with its required fields populated.
    *

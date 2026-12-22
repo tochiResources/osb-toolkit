@@ -14,27 +14,6 @@
 
 import { mapValues } from '../../runtime';
 import type { Object2dInfo as ParentModel } from './Object2dInfo';
-import type { OsbLayer } from '../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
-import type { Vector2 } from '../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../core/Vector2';
-import type { OsbOrigin } from '../core/OsbOrigin';
-import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
-} from '../core/OsbOrigin';
 import type { Object2dInfo } from './Object2dInfo';
 import {
     Object2dInfoFromJSON,
@@ -42,6 +21,27 @@ import {
     Object2dInfoToJSON,
     Object2dInfoToJSONTyped,
 } from './Object2dInfo';
+import type { OsbLayer } from '../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
+import type { OsbOrigin } from '../core/OsbOrigin';
+import {
+    OsbOriginFromJSON,
+    OsbOriginFromJSONTyped,
+    OsbOriginToJSON,
+    OsbOriginToJSONTyped,
+} from '../core/OsbOrigin';
+import type { Vector2 } from '../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../core/Vector2';
 
 /**
  * Identity and transform information for a 2D node.

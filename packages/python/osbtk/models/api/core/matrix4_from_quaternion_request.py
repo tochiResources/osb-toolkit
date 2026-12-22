@@ -102,4 +102,6 @@ class Matrix4FromQuaternionRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Matrix4FromQuaternionRequest.model_rebuild(raise_errors=False)
 

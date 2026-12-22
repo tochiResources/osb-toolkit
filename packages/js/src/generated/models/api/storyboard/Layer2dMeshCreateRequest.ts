@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { OsbOrigin } from '../../core/OsbOrigin';
-import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
-} from '../../core/OsbOrigin';
 import type { Layer2d } from '../../storyboard/Layer2d';
 import {
     Layer2dFromJSON,
@@ -27,6 +20,20 @@ import {
     Layer2dToJSON,
     Layer2dToJSONTyped,
 } from '../../storyboard/Layer2d';
+import type { Mesh2dCreateRequest } from './Mesh2dCreateRequest';
+import {
+    Mesh2dCreateRequestFromJSON,
+    Mesh2dCreateRequestFromJSONTyped,
+    Mesh2dCreateRequestToJSON,
+    Mesh2dCreateRequestToJSONTyped,
+} from './Mesh2dCreateRequest';
+import type { OsbOrigin } from '../../core/OsbOrigin';
+import {
+    OsbOriginFromJSON,
+    OsbOriginFromJSONTyped,
+    OsbOriginToJSON,
+    OsbOriginToJSONTyped,
+} from '../../core/OsbOrigin';
 
 /**
  * Create a 2D mesh on a layer.

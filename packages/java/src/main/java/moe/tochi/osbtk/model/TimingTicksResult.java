@@ -61,7 +61,6 @@ public class TimingTicksResult {
 
   public TimingTicksResult() {
   }
-
   /**
    * Creates a new {@code TimingTicksResult} with its required fields populated.
    *

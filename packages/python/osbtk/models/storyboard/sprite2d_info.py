@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from osbtk.models.color.color4 import Color4
 from osbtk.models.storyboard.dof_sprite_info import DOFSpriteInfo
 from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
+from osbtk.models.storyboard.node2d_info import Node2dInfo
 from osbtk.models.storyboard.object2d_info import Object2dInfo
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_origin import OsbOrigin
@@ -31,7 +32,6 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.node2d_info import Node2dInfo
 class Sprite2dInfo(Node2dInfo):
     """
     Identity and sprite information for a 2D sprite.
@@ -164,4 +164,6 @@ class Sprite2dInfo(Node2dInfo):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Sprite2dInfo.model_rebuild(raise_errors=False)
 

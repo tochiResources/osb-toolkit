@@ -58,7 +58,6 @@ public class ErrorResult {
 
   public ErrorResult() {
   }
-
   /**
    * Creates a new {@code ErrorResult} with its required fields populated.
    *

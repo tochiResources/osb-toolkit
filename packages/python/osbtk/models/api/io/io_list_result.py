@@ -43,7 +43,7 @@ class IoListResult(BaseModel):
 
     def __init__(
         self,
-        entries: List[StrictStr] = _MODEL_FIELD_UNSET,
+        entries: List[str] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class IoListResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+IoListResult.model_rebuild(raise_errors=False)
 

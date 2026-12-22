@@ -59,7 +59,6 @@ public class Scene3dRequest {
 
   public Scene3dRequest() {
   }
-
   /**
    * Creates a new {@code Scene3dRequest} with its required fields populated.
    *

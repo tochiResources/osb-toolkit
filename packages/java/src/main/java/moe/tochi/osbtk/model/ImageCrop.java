@@ -73,7 +73,6 @@ public class ImageCrop {
 
   public ImageCrop() {
   }
-
   /**
    * Creates a new {@code ImageCrop} with its required fields populated.
    *

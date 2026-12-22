@@ -146,4 +146,6 @@ class Scene2dInfo(Object2dInfo):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Scene2dInfo.model_rebuild(raise_errors=False)
 

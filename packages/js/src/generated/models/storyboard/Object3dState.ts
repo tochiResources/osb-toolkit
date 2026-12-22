@@ -20,13 +20,6 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../color/Color4';
-import type { Vector3 } from '../core/Vector3';
-import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
-} from '../core/Vector3';
 import type { Matrix4 } from '../core/Matrix4';
 import {
     Matrix4FromJSON,
@@ -34,6 +27,13 @@ import {
     Matrix4ToJSON,
     Matrix4ToJSONTyped,
 } from '../core/Matrix4';
+import type { Vector3 } from '../core/Vector3';
+import {
+    Vector3FromJSON,
+    Vector3FromJSONTyped,
+    Vector3ToJSON,
+    Vector3ToJSONTyped,
+} from '../core/Vector3';
 
 /**
  * Sampled state of a 3D object.

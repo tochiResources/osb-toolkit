@@ -102,4 +102,6 @@ class CurveRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CurveRequest.model_rebuild(raise_errors=False)
 

@@ -58,7 +58,6 @@ public class AudioDurationResult {
 
   public AudioDurationResult() {
   }
-
   /**
    * Creates a new {@code AudioDurationResult} with its required fields populated.
    *

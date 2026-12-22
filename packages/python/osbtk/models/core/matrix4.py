@@ -246,6 +246,8 @@ class Matrix4(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Matrix4.model_rebuild(raise_errors=False)
 Matrix4.Identity = Matrix4()
 Matrix4.Zero = Matrix4([0.0] * 16)
 Matrix4.IDENTITY = Matrix4.Identity

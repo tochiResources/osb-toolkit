@@ -64,7 +64,6 @@ public class Vector3SubtractRequest {
 
   public Vector3SubtractRequest() {
   }
-
   /**
    * Creates a new {@code Vector3SubtractRequest} with its required fields populated.
    *

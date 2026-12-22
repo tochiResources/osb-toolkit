@@ -69,7 +69,6 @@ public class AssetSource {
 
   public AssetSource() {
   }
-
   /**
    * Creates a new {@code AssetSource} with its required fields populated.
    *

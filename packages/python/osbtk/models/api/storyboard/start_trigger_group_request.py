@@ -49,12 +49,12 @@ class StartTriggerGroupRequest(BaseModel):
 
     def __init__(
         self,
-        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        group: StrictInt = _MODEL_FIELD_UNSET,
-        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        name: StrictStr = _MODEL_FIELD_UNSET,
-        sprite: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        end_time: float = _MODEL_FIELD_UNSET,
+        group: int = _MODEL_FIELD_UNSET,
+        layer: int = _MODEL_FIELD_UNSET,
+        name: str = _MODEL_FIELD_UNSET,
+        sprite: int = _MODEL_FIELD_UNSET,
+        start_time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -124,4 +124,6 @@ class StartTriggerGroupRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+StartTriggerGroupRequest.model_rebuild(raise_errors=False)
 

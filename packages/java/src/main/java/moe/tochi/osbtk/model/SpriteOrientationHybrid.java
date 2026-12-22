@@ -118,6 +118,18 @@ public class SpriteOrientationHybrid {
 
   public SpriteOrientationHybrid() {
   }
+  /**
+   * Creates a new {@code SpriteOrientationHybrid} with its required fields populated.
+   *
+   * @param maxSlices the maxSlices value
+   * @param mode the mode value
+   * @param upgradeThresholdPx the upgradeThresholdPx value
+   */
+  public SpriteOrientationHybrid(Integer maxSlices, ModeEnum mode, Double upgradeThresholdPx) {
+    this.maxSlices = java.util.Objects.requireNonNull(maxSlices, "maxSlices");
+    this.mode = java.util.Objects.requireNonNull(mode, "mode");
+    this.upgradeThresholdPx = java.util.Objects.requireNonNull(upgradeThresholdPx, "upgradeThresholdPx");
+  }
 
   public SpriteOrientationHybrid maxSlices(@javax.annotation.Nonnull Integer maxSlices) {
     this.maxSlices = maxSlices;

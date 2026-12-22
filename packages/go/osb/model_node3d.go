@@ -161,7 +161,6 @@ type _Node3d Node3d
 // will change when the set of required properties is changed
 func NewNode3d() *Node3d {
 	this := Node3d{}
-
 	return &this
 }
 
@@ -1025,16 +1024,6 @@ func (o *Node3d) HasId() bool {
 	}
 
 	return false
-}
-
-// SetIdNil sets the value for Id to be an explicit nil
-func (o *Node3d) SetIdNil() {
-	o.Id.Set(nil)
-}
-
-// UnsetId ensures that no value is present for Id, not even an explicit nil
-func (o *Node3d) UnsetId() {
-	o.Id.Unset()
 }
 
 // GetIndex returns the Index field value
@@ -2652,8 +2641,6 @@ func (o Node3d) ToMap() (map[string]interface{}, error) {
 	}
 	if o.Has3d.IsSet() {
 		toSerialize["has3d"] = o.Has3d.Get()
-	}
-	if o.Id.IsSet() {
 	}
 	if o.InheritsColor.IsSet() {
 		toSerialize["inheritsColor"] = o.InheritsColor.Get()

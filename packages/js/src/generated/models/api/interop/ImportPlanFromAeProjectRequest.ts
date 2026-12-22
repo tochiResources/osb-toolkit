@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { AeProject } from '../../interop/AeProject';
+import {
+    AeProjectFromJSON,
+    AeProjectFromJSONTyped,
+    AeProjectToJSON,
+    AeProjectToJSONTyped,
+} from '../../interop/AeProject';
 import type { AeStoryboardOptions } from '../../interop/AeStoryboardOptions';
 import {
     AeStoryboardOptionsFromJSON,
@@ -27,13 +34,6 @@ import {
     GenerateOptionsToJSON,
     GenerateOptionsToJSONTyped,
 } from '../../storyboard/GenerateOptions';
-import type { AeProject } from '../../interop/AeProject';
-import {
-    AeProjectFromJSON,
-    AeProjectFromJSONTyped,
-    AeProjectToJSON,
-    AeProjectToJSONTyped,
-} from '../../interop/AeProject';
 
 /**
  * `ImportPlan.fromAeProject`.

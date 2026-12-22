@@ -81,9 +81,8 @@ type _Animation2dInfo Animation2dInfo
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewAnimation2dInfo(index int32) *Animation2dInfo {
+func NewAnimation2dInfo() *Animation2dInfo {
 	this := Animation2dInfo{}
-	this.Index = index
 	return &this
 }
 
@@ -240,11 +239,6 @@ func (o *Animation2dInfo) GetIndexOk() (*int32, bool) {
 		return nil, false
 	}
 	return &o.Index, true
-}
-
-// SetIndex sets field value
-func (o *Animation2dInfo) SetIndex(v int32) {
-	o.Index = v
 }
 
 // GetLayer returns the Layer field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -974,7 +968,6 @@ func (o Animation2dInfo) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Exclude) {
 		toSerialize["exclude"] = o.Exclude
 	}
-	toSerialize["index"] = o.Index
 	if o.Layer.IsSet() {
 		toSerialize["layer"] = o.Layer.Get()
 	}
@@ -1045,9 +1038,7 @@ func (o *Animation2dInfo) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"index",
-	}
+	requiredProperties := []string{}
 
 	allProperties := make(map[string]interface{})
 

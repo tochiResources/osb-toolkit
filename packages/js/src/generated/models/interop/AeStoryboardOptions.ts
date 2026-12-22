@@ -13,27 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { OsbLayer } from '../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
-import type { AeExpressionErrorMode } from './AeExpressionErrorMode';
-import {
-    AeExpressionErrorModeFromJSON,
-    AeExpressionErrorModeFromJSONTyped,
-    AeExpressionErrorModeToJSON,
-    AeExpressionErrorModeToJSONTyped,
-} from './AeExpressionErrorMode';
-import type { ProcessingBackend } from './ProcessingBackend';
-import {
-    ProcessingBackendFromJSON,
-    ProcessingBackendFromJSONTyped,
-    ProcessingBackendToJSON,
-    ProcessingBackendToJSONTyped,
-} from './ProcessingBackend';
 import type { AeBakeFilter } from './AeBakeFilter';
 import {
     AeBakeFilterFromJSON,
@@ -41,6 +20,13 @@ import {
     AeBakeFilterToJSON,
     AeBakeFilterToJSONTyped,
 } from './AeBakeFilter';
+import type { AeExpressionErrorMode } from './AeExpressionErrorMode';
+import {
+    AeExpressionErrorModeFromJSON,
+    AeExpressionErrorModeFromJSONTyped,
+    AeExpressionErrorModeToJSON,
+    AeExpressionErrorModeToJSONTyped,
+} from './AeExpressionErrorMode';
 import type { AeProjectionMode } from './AeProjectionMode';
 import {
     AeProjectionModeFromJSON,
@@ -48,6 +34,20 @@ import {
     AeProjectionModeToJSON,
     AeProjectionModeToJSONTyped,
 } from './AeProjectionMode';
+import type { OsbLayer } from '../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
+import type { ProcessingBackend } from './ProcessingBackend';
+import {
+    ProcessingBackendFromJSON,
+    ProcessingBackendFromJSONTyped,
+    ProcessingBackendToJSON,
+    ProcessingBackendToJSONTyped,
+} from './ProcessingBackend';
 
 /**
  * Options for [`from_ae_project`].

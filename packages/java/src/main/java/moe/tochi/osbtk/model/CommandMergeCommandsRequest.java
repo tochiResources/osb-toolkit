@@ -67,7 +67,6 @@ public class CommandMergeCommandsRequest {
 
   public CommandMergeCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandMergeCommandsRequest} with its required fields populated.
    *

@@ -100,7 +100,6 @@ public class SpriteState {
 
   public SpriteState() {
   }
-
   /**
    * Creates a new {@code SpriteState} with its required fields populated.
    *

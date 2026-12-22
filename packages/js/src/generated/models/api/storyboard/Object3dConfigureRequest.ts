@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { OsbLayer } from '../../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../../core/OsbLayer';
-import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from '../../storyboard/LODSpriteInfo';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
     ActiveSpanFromJSON,
@@ -41,6 +27,13 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from '../../storyboard/DOFSpriteInfo';
+import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from '../../storyboard/LODSpriteInfo';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
     Object3dFromJSON,
@@ -48,6 +41,20 @@ import {
     Object3dToJSON,
     Object3dToJSONTyped,
 } from '../../storyboard/Object3d';
+import type { Object3dConfiguration } from '../../storyboard/Object3dConfiguration';
+import {
+    Object3dConfigurationFromJSON,
+    Object3dConfigurationFromJSONTyped,
+    Object3dConfigurationToJSON,
+    Object3dConfigurationToJSONTyped,
+} from '../../storyboard/Object3dConfiguration';
+import type { OsbLayer } from '../../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../../core/OsbLayer';
 
 /**
  * Set a 3D object's static configuration and return its information.

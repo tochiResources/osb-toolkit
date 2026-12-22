@@ -169,4 +169,6 @@ class ColorApplyRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorApplyRequest.model_rebuild(raise_errors=False)
 

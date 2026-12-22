@@ -17,52 +17,52 @@ import {
     type Animation3dConfigureRequest,
     Animation3dConfigureRequestFromJSON,
     Animation3dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Animation3dConfigureRequest';
+} from '../../models/index';
 import {
     type Animation3dInfo,
     Animation3dInfoFromJSON,
     Animation3dInfoToJSON,
-} from '../../models/storyboard/Animation3dInfo';
+} from '../../models/index';
 import {
     type Animation3dState,
     Animation3dStateFromJSON,
     Animation3dStateToJSON,
-} from '../../models/storyboard/Animation3dState';
+} from '../../models/index';
 import {
     type IntResult,
     IntResultFromJSON,
     IntResultToJSON,
-} from '../../models/api/core/IntResult';
+} from '../../models/index';
 import {
     type Object3dRequest,
     Object3dRequestFromJSON,
     Object3dRequestToJSON,
-} from '../../models/api/storyboard/Object3dRequest';
+} from '../../models/index';
 import {
     type Object3dStateRequest,
     Object3dStateRequestFromJSON,
     Object3dStateRequestToJSON,
-} from '../../models/api/storyboard/Object3dStateRequest';
+} from '../../models/index';
 import {
     type Object3dTimeRequest,
     Object3dTimeRequestFromJSON,
     Object3dTimeRequestToJSON,
-} from '../../models/api/storyboard/Object3dTimeRequest';
+} from '../../models/index';
 import {
     type OptionalStringResult,
     OptionalStringResultFromJSON,
     OptionalStringResultToJSON,
-} from '../../models/api/core/OptionalStringResult';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type StringResult,
     StringResultFromJSON,
     StringResultToJSON,
-} from '../../models/api/core/StringResult';
+} from '../../models/index';
 
 /**
  * 

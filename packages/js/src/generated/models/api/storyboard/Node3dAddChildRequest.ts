@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Node3dChild } from '../../storyboard/Node3dChild';
-import {
-    Node3dChildFromJSON,
-    Node3dChildFromJSONTyped,
-    Node3dChildToJSON,
-    Node3dChildToJSONTyped,
-} from '../../storyboard/Node3dChild';
 import type { Node3d } from '../../storyboard/Node3d';
 import {
     Node3dFromJSON,
@@ -27,6 +20,13 @@ import {
     Node3dToJSON,
     Node3dToJSONTyped,
 } from '../../storyboard/Node3d';
+import type { Node3dChild } from '../../storyboard/Node3dChild';
+import {
+    Node3dChildFromJSON,
+    Node3dChildFromJSONTyped,
+    Node3dChildToJSON,
+    Node3dChildToJSONTyped,
+} from '../../storyboard/Node3dChild';
 
 /**
  * Append a child node, sprite or sprite group to a 3D group node and return

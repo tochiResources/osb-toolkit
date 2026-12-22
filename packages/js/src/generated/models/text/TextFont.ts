@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * Where a font comes from. With neither `path` nor `family` the built-in
  * 8x8 bitmap font is used.

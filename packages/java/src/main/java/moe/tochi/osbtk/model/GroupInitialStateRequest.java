@@ -106,7 +106,6 @@ public class GroupInitialStateRequest {
 
   public GroupInitialStateRequest() {
   }
-
   /**
    * Creates a new {@code GroupInitialStateRequest} with its required fields populated.
    *

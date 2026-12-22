@@ -95,7 +95,6 @@ public class TimelineContextInfo {
 
   public TimelineContextInfo() {
   }
-
   /**
    * Creates a new {@code TimelineContextInfo} with its required fields populated.
    *

@@ -66,7 +66,6 @@ public class SimplifyRequest {
 
   public SimplifyRequest() {
   }
-
   /**
    * Creates a new {@code SimplifyRequest} with its required fields populated.
    *

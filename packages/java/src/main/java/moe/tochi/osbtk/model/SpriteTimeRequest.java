@@ -68,7 +68,6 @@ public class SpriteTimeRequest {
 
   public SpriteTimeRequest() {
   }
-
   /**
    * Creates a new {@code SpriteTimeRequest} with its required fields populated.
    *

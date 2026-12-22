@@ -76,7 +76,6 @@ public class AtlasRequest {
 
   public AtlasRequest() {
   }
-
   /**
    * Creates a new {@code AtlasRequest} with its required fields populated.
    *

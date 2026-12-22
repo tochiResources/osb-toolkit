@@ -61,7 +61,6 @@ public class ProjectArchiveEntries {
 
   public ProjectArchiveEntries() {
   }
-
   /**
    * Creates a new {@code ProjectArchiveEntries} with its required fields populated.
    *

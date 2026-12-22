@@ -74,7 +74,6 @@ public class OptimizeSmoothKeyframesRequest {
 
   public OptimizeSmoothKeyframesRequest() {
   }
-
   /**
    * Creates a new {@code OptimizeSmoothKeyframesRequest} with its required fields populated.
    *

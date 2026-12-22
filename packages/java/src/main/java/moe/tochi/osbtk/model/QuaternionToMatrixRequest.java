@@ -59,7 +59,6 @@ public class QuaternionToMatrixRequest {
 
   public QuaternionToMatrixRequest() {
   }
-
   /**
    * Creates a new {@code QuaternionToMatrixRequest} with its required fields populated.
    *

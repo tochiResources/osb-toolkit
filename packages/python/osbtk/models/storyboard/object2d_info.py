@@ -33,7 +33,7 @@ class Object2dInfo(BaseModel):
     command_split_threshold: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The command split threshold for `.osb` export (`0` disables splitting).", alias="commandSplitThreshold")
     dof_disabled: Optional[StrictBool] = Field(default=None, description="Whether depth-of-field processing is disabled for this object.", alias="dofDisabled")
     exclude: Optional[StrictBool] = Field(default=None, description="Whether the object is excluded from output.")
-    index: Annotated[int, Field(strict=True, ge=0)] = Field(default=0, description="The object's zero-based index among its siblings.")
+    index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The object's zero-based index among its siblings.")
     layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer this object writes to.")
     lod_disabled: Optional[StrictBool] = Field(default=None, description="Whether level-of-detail processing is disabled for this object.", alias="lodDisabled")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")

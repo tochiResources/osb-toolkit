@@ -68,7 +68,6 @@ public class TimingTickSpanRequest {
 
   public TimingTickSpanRequest() {
   }
-
   /**
    * Creates a new {@code TimingTickSpanRequest} with its required fields populated.
    *

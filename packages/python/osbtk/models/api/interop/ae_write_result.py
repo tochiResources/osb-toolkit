@@ -105,4 +105,6 @@ class AeWriteResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeWriteResult.model_rebuild(raise_errors=False)
 

@@ -66,7 +66,6 @@ public class CommandSplitCommandsRequest {
 
   public CommandSplitCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandSplitCommandsRequest} with its required fields populated.
    *

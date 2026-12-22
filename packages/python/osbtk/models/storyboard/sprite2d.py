@@ -53,7 +53,7 @@ class Sprite2d(BaseModel):
     def __init__(
         self,
         origin: OsbOrigin = _MODEL_FIELD_UNSET,
-        texture_path: StrictStr = _MODEL_FIELD_UNSET,
+        texture_path: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -142,4 +142,6 @@ class Sprite2d(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Sprite2d.model_rebuild(raise_errors=False)
 

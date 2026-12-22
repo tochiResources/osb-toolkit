@@ -15,31 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.command.command_align_commands_request import CommandAlignCommandsRequest
-from osbtk.models.api.command.command_apply_bezier_request import CommandApplyBezierRequest
-from osbtk.models.api.command.command_apply_easing_request import CommandApplyEasingRequest
-from osbtk.models.api.command.command_color_create_request import CommandColorCreateRequest
-from osbtk.models.api.command.command_create_request import CommandCreateRequest
-from osbtk.models.api.command.command_duplicate_commands_request import CommandDuplicateCommandsRequest
-from osbtk.models.api.command.command_filter_commands_request import CommandFilterCommandsRequest
-from osbtk.models.api.command.command_flatten_commands_request import CommandFlattenCommandsRequest
-from osbtk.models.api.command.command_list_result import CommandListResult
-from osbtk.models.api.command.command_map_commands_request import CommandMapCommandsRequest
-from osbtk.models.api.command.command_merge_commands_request import CommandMergeCommandsRequest
-from osbtk.models.api.command.command_parameter_create_request import CommandParameterCreateRequest
-from osbtk.models.api.command.command_quantize_commands_request import CommandQuantizeCommandsRequest
-from osbtk.models.api.command.command_randomize_commands_request import CommandRandomizeCommandsRequest
-from osbtk.models.api.command.command_remove_commands_request import CommandRemoveCommandsRequest
-from osbtk.models.api.command.command_reverse_commands_request import CommandReverseCommandsRequest
-from osbtk.models.api.command.command_scalar_create_request import CommandScalarCreateRequest
-from osbtk.models.api.command.command_scale_commands_request import CommandScaleCommandsRequest
-from osbtk.models.api.command.command_select_commands_request import CommandSelectCommandsRequest
-from osbtk.models.api.command.command_set_easing_request import CommandSetEasingRequest
-from osbtk.models.api.command.command_shift_commands_request import CommandShiftCommandsRequest
-from osbtk.models.api.command.command_split_commands_request import CommandSplitCommandsRequest
-from osbtk.models.api.command.command_vector_create_request import CommandVectorCreateRequest
-from osbtk.models.api.core.helper_request import HelperRequest
-from osbtk.models.command.storyboard_command import StoryboardCommand
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

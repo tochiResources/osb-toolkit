@@ -68,7 +68,6 @@ public class Matrix4FromEulerRequest {
 
   public Matrix4FromEulerRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4FromEulerRequest} with its required fields populated.
    *

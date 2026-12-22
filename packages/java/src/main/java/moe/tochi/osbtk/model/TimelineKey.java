@@ -71,7 +71,6 @@ public class TimelineKey {
 
   public TimelineKey() {
   }
-
   /**
    * Creates a new {@code TimelineKey} with its required fields populated.
    *

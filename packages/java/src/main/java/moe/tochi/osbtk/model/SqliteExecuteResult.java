@@ -63,7 +63,6 @@ public class SqliteExecuteResult {
 
   public SqliteExecuteResult() {
   }
-
   /**
    * Creates a new {@code SqliteExecuteResult} with its required fields populated.
    *

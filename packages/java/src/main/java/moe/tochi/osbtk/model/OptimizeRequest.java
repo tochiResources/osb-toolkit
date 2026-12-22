@@ -71,7 +71,6 @@ public class OptimizeRequest {
 
   public OptimizeRequest() {
   }
-
   /**
    * Creates a new {@code OptimizeRequest} with its required fields populated.
    *

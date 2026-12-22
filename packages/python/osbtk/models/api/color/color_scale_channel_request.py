@@ -119,4 +119,6 @@ class ColorScaleChannelRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorScaleChannelRequest.model_rebuild(raise_errors=False)
 

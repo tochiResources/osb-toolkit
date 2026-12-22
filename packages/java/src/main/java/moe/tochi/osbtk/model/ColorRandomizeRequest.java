@@ -82,7 +82,6 @@ public class ColorRandomizeRequest {
 
   public ColorRandomizeRequest() {
   }
-
   /**
    * Creates a new {@code ColorRandomizeRequest} with its required fields populated.
    *

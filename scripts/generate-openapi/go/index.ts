@@ -3,14 +3,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { execFormatterWithRetry } from '../fs-retry';
+import { emitGoClient } from '../osb_client';
 import { runGenerator, targets, templateDir } from '../shared';
 import { annotateAllOfInheritance } from '../spec-extensions';
-import {
-  fixGoObjectDefaults,
-  makeGoReadOnlyFieldsReadOnly,
-  normalizeGoNames,
-  emitGoClient,
-} from './post-process';
 
 const GO_MATH_MODELS: Record<string, string> = {
   Vector2: 'vector2',
@@ -34,8 +29,8 @@ const GO_CUSTOM_CONSTRUCTORS: Record<string, string> = {
 /** Annotates the temporary generation spec for the custom templates. */
 function annotateGoSpec(document: any): void {
   annotateAllOfInheritance(document);
-  for (const [name, schema] of Object.entries<any>(document.components?.schemas ?? {})) {
-    if (!schema || typeof schema !== 'object') continue;
+  const annotate = (name: string, schema: any): void => {
+    if (!schema || typeof schema !== 'object') return;
     const math = GO_MATH_MODELS[name];
     if (math) {
       schema[`x-osbtk-go-${math}`] = true;
@@ -47,6 +42,31 @@ function annotateGoSpec(document: any): void {
       schema[`x-osbtk-go-ctor-${ctor}`] = true;
     }
     if (name === 'EasingValue') schema['x-osbtk-go-easing-value-helpers'] = true;
+    for (const definition of Object.values<any>(schema.properties ?? {})) {
+      if (
+        definition &&
+        typeof definition === 'object' &&
+        definition.default !== null &&
+        typeof definition.default === 'object' &&
+        !Array.isArray(definition.default)
+      ) {
+        definition['x-osbtk-go-skip-default'] = true;
+      }
+    }
+    for (const part of schema.oneOf ?? []) {
+      if (part?.title) annotate(part.title, part);
+    }
+  };
+  for (const [name, schema] of Object.entries<any>(document.components?.schemas ?? {})) {
+    annotate(name, schema);
+  }
+  for (const item of Object.values<any>(document.paths ?? {})) {
+    for (const operation of Object.values<any>(item)) {
+      if (!operation || typeof operation !== 'object' || !operation.operationId) continue;
+      const raw = String(operation.operationId);
+      const method = raw.includes('.') ? raw.slice(raw.lastIndexOf('.') + 1) : raw;
+      operation['x-osbtk-go-execute'] = method.charAt(0).toLowerCase() + method.slice(1);
+    }
   }
 }
 
@@ -61,7 +81,7 @@ export function generateGo(): void {
       transformSpec: annotateGoSpec,
       globalProperty: 'models,apis,supportingFiles',
       additionalProperties:
-        'packageName=osb,moduleName=github.com/tochiResources/osb-toolkit/packages/go,enumClassPrefix=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
+        'packageName=osb,moduleName=github.com/tochiResources/osb-toolkit/packages/go,enumClassPrefix=true,apiNameSuffix=,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
     });
 
     // The hand-written `native*.go`/`bridge.go`/`sdk.go`/`library_*.go`/
@@ -84,12 +104,10 @@ export function generateGo(): void {
     }
     for (const file of readdirSync(out)) {
       if (file.endsWith('.go') && !file.endsWith('_test.go')) {
-        cpSync(join(out, file), join(targets.go, file), { force: true });
+        const target = file.startsWith('api_') ? file.slice('api_'.length) : file;
+        cpSync(join(out, file), join(targets.go, target), { force: true });
       }
     }
-    normalizeGoNames(targets.go);
-    makeGoReadOnlyFieldsReadOnly(targets.go);
-    fixGoObjectDefaults(targets.go);
     emitGoClient();
     // Format the whole package tree, including the root models/APIs, the
     // emitters' osbClient clients and `clientkit`; `gofmt` recurses directories.

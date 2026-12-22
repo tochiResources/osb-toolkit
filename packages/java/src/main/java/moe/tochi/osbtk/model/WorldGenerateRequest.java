@@ -65,7 +65,6 @@ public class WorldGenerateRequest {
 
   public WorldGenerateRequest() {
   }
-
   /**
    * Creates a new {@code WorldGenerateRequest} with its required fields populated.
    *

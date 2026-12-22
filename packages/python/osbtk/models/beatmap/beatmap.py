@@ -75,26 +75,26 @@ class Beatmap(BaseModel):
 
     def __init__(
         self,
-        approach_rate: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        artist: StrictStr = _MODEL_FIELD_UNSET,
-        audio_filename: StrictStr = _MODEL_FIELD_UNSET,
-        bookmarks: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        approach_rate: float = _MODEL_FIELD_UNSET,
+        artist: str = _MODEL_FIELD_UNSET,
+        audio_filename: str = _MODEL_FIELD_UNSET,
+        bookmarks: List[float] = _MODEL_FIELD_UNSET,
         breaks: List[BeatmapBreak] = _MODEL_FIELD_UNSET,
-        circle_size: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        circle_size: float = _MODEL_FIELD_UNSET,
         combo_colors: List[Color4] = _MODEL_FIELD_UNSET,
-        creator: StrictStr = _MODEL_FIELD_UNSET,
-        format_version: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        creator: str = _MODEL_FIELD_UNSET,
+        format_version: int = _MODEL_FIELD_UNSET,
         hit_objects: List[HitObject] = _MODEL_FIELD_UNSET,
-        hp_drain_rate: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        id: StrictInt = _MODEL_FIELD_UNSET,
-        mode: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        overall_difficulty: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        slider_multiplier: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        slider_tick_rate: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        stack_leniency: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        hp_drain_rate: float = _MODEL_FIELD_UNSET,
+        id: int = _MODEL_FIELD_UNSET,
+        mode: int = _MODEL_FIELD_UNSET,
+        overall_difficulty: float = _MODEL_FIELD_UNSET,
+        slider_multiplier: float = _MODEL_FIELD_UNSET,
+        slider_tick_rate: float = _MODEL_FIELD_UNSET,
+        stack_leniency: float = _MODEL_FIELD_UNSET,
         timing_points: List[ControlPoint] = _MODEL_FIELD_UNSET,
-        title: StrictStr = _MODEL_FIELD_UNSET,
-        version: StrictStr = _MODEL_FIELD_UNSET,
+        title: str = _MODEL_FIELD_UNSET,
+        version: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -243,4 +243,6 @@ class Beatmap(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Beatmap.model_rebuild(raise_errors=False)
 

@@ -59,7 +59,6 @@ public class ProjectManifestRequest {
 
   public ProjectManifestRequest() {
   }
-
   /**
    * Creates a new {@code ProjectManifestRequest} with its required fields populated.
    *

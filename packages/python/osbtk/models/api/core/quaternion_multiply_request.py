@@ -110,4 +110,6 @@ class QuaternionMultiplyRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+QuaternionMultiplyRequest.model_rebuild(raise_errors=False)
 

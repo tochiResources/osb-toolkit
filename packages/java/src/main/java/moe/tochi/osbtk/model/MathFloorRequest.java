@@ -58,7 +58,6 @@ public class MathFloorRequest {
 
   public MathFloorRequest() {
   }
-
   /**
    * Creates a new {@code MathFloorRequest} with its required fields populated.
    *

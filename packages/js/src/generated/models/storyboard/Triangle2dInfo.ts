@@ -14,34 +14,6 @@
 
 import { mapValues } from '../../runtime';
 import type { Sprite2dInfo as ParentModel } from './Sprite2dInfo';
-import type { Color4 } from '../color/Color4';
-import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
-} from '../color/Color4';
-import type { OsbLayer } from '../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
-import type { LODSpriteInfo } from './LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from './LODSpriteInfo';
-import type { Vector2 } from '../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../core/Vector2';
 import type { Channel2d } from '../keyframe/Channel2d';
 import {
     Channel2dFromJSON,
@@ -49,20 +21,13 @@ import {
     Channel2dToJSON,
     Channel2dToJSONTyped,
 } from '../keyframe/Channel2d';
-import type { OsbOrigin } from '../core/OsbOrigin';
+import type { Color4 } from '../color/Color4';
 import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
-} from '../core/OsbOrigin';
-import type { Object2dInfo } from './Object2dInfo';
-import {
-    Object2dInfoFromJSON,
-    Object2dInfoFromJSONTyped,
-    Object2dInfoToJSON,
-    Object2dInfoToJSONTyped,
-} from './Object2dInfo';
+    Color4FromJSON,
+    Color4FromJSONTyped,
+    Color4ToJSON,
+    Color4ToJSONTyped,
+} from '../color/Color4';
 import type { DOFSpriteInfo } from './DOFSpriteInfo';
 import {
     DOFSpriteInfoFromJSON,
@@ -70,6 +35,48 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from './DOFSpriteInfo';
+import type { LODSpriteInfo } from './LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from './LODSpriteInfo';
+import type { Object2dInfo } from './Object2dInfo';
+import {
+    Object2dInfoFromJSON,
+    Object2dInfoFromJSONTyped,
+    Object2dInfoToJSON,
+    Object2dInfoToJSONTyped,
+} from './Object2dInfo';
+import type { OsbLayer } from '../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
+import type { OsbOrigin } from '../core/OsbOrigin';
+import {
+    OsbOriginFromJSON,
+    OsbOriginFromJSONTyped,
+    OsbOriginToJSON,
+    OsbOriginToJSONTyped,
+} from '../core/OsbOrigin';
+import type { Sprite2dInfo } from './Sprite2dInfo';
+import {
+    Sprite2dInfoFromJSON,
+    Sprite2dInfoFromJSONTyped,
+    Sprite2dInfoToJSON,
+    Sprite2dInfoToJSONTyped,
+} from './Sprite2dInfo';
+import type { Vector2 } from '../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../core/Vector2';
 
 /**
  * Identity information for a 2D triangle leaf.

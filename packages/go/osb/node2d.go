@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Node2dService Node2dAPI service
+// Node2dService Node2d service
 type Node2dService service
 
 type Node2dAPIAdditiveRequest struct {

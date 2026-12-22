@@ -58,7 +58,6 @@ public class TextRequest {
 
   public TextRequest() {
   }
-
   /**
    * Creates a new {@code TextRequest} with its required fields populated.
    *

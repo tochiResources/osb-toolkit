@@ -48,8 +48,8 @@ class SampleConfigureRequest(BaseModel):
 
     def __init__(
         self,
-        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        sample: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        layer: int = _MODEL_FIELD_UNSET,
+        sample: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -125,4 +125,6 @@ class SampleConfigureRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SampleConfigureRequest.model_rebuild(raise_errors=False)
 

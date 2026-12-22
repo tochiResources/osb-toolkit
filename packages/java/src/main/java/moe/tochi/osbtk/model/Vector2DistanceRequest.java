@@ -64,7 +64,6 @@ public class Vector2DistanceRequest {
 
   public Vector2DistanceRequest() {
   }
-
   /**
    * Creates a new {@code Vector2DistanceRequest} with its required fields populated.
    *

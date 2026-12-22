@@ -17,12 +17,12 @@ import {
     type World,
     WorldFromJSON,
     WorldToJSON,
-} from '../../models/scene/World';
+} from '../../models/index';
 import {
     type WorldCreateRequest,
     WorldCreateRequestFromJSON,
     WorldCreateRequestToJSON,
-} from '../../models/api/scene/WorldCreateRequest';
+} from '../../models/index';
 
 /**
  * 

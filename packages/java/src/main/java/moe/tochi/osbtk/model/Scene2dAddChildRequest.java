@@ -65,7 +65,6 @@ public class Scene2dAddChildRequest {
 
   public Scene2dAddChildRequest() {
   }
-
   /**
    * Creates a new {@code Scene2dAddChildRequest} with its required fields populated.
    *

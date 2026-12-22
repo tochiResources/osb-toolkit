@@ -178,6 +178,8 @@ class Vector2(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector2.model_rebuild(raise_errors=False)
 Vector2.Zero = Vector2(0.0, 0.0)
 Vector2.One = Vector2(1.0, 1.0)
 Vector2.UnitX = Vector2(1.0, 0.0)

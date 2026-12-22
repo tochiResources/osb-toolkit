@@ -44,8 +44,8 @@ class SqliteExecuteResult(BaseModel):
 
     def __init__(
         self,
-        changes: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        last_insert_rowid: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        changes: float = _MODEL_FIELD_UNSET,
+        last_insert_rowid: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -103,4 +103,6 @@ class SqliteExecuteResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SqliteExecuteResult.model_rebuild(raise_errors=False)
 

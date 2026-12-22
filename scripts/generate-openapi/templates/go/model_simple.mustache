@@ -128,14 +128,17 @@ func (o *{{{classname}}}) UnmarshalJSON(data []byte) error {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func New{{classname}}({{#requiredVars}}{{nameInCamelCase}} {{dataType}}{{^-last}}, {{/-last}}{{/requiredVars}}) *{{classname}} {
+func New{{classname}}({{#requiredVars}}{{^isReadOnly}}{{nameInCamelCase}} {{dataType}}{{^-last}}, {{/-last}}{{/isReadOnly}}{{/requiredVars}}) *{{classname}} {
 	this := {{classname}}{}
 {{#allVars}}
 {{#required}}
+{{^isReadOnly}}
 	this.{{name}} = {{nameInCamelCase}}
+{{/isReadOnly}}
 {{/required}}
 {{^required}}
 {{#defaultValue}}
+{{^vendorExtensions.x-osbtk-go-skip-default}}
 {{^vendorExtensions.x-golang-is-container}}
 {{^isReadOnly}}
 {{#isNullable}}
@@ -148,6 +151,7 @@ func New{{classname}}({{#requiredVars}}{{nameInCamelCase}} {{dataType}}{{^-last}
 {{/isNullable}}
 {{/isReadOnly}}
 {{/vendorExtensions.x-golang-is-container}}
+{{/vendorExtensions.x-osbtk-go-skip-default}}
 {{/defaultValue}}
 {{/required}}
 {{/allVars}}
@@ -162,6 +166,7 @@ func New{{classname}}WithDefaults() *{{classname}} {
 	this := {{classname}}{}
 {{#vars}}
 {{#defaultValue}}
+{{^vendorExtensions.x-osbtk-go-skip-default}}
 {{^vendorExtensions.x-golang-is-container}}
 {{^isReadOnly}}
 {{#isNullable}}
@@ -175,6 +180,7 @@ func New{{classname}}WithDefaults() *{{classname}} {
 {{/isNullable}}
 {{/isReadOnly}}
 {{/vendorExtensions.x-golang-is-container}}
+{{/vendorExtensions.x-osbtk-go-skip-default}}
 {{/defaultValue}}
 {{/vars}}
 	return &this
@@ -238,6 +244,7 @@ func (o *{{classname}}) Get{{name}}Ok() ({{^isArray}}{{^isFreeFormObject}}*{{/is
 {{/isNullable}}
 }
 
+{{^isReadOnly}}
 // Set{{name}} sets field value
 {{#deprecated}}
 // Deprecated
@@ -255,6 +262,7 @@ func (o *{{classname}}) Set{{name}}(v {{vendorExtensions.x-go-base-type}}) {
 	o.{{name}} = v
 {{/isNullable}}
 }
+{{/isReadOnly}}
 
 {{#useDefaultValuesForRequiredVars}}
 {{^isReadOnly}}
@@ -330,6 +338,7 @@ func (o *{{classname}}) Has{{name}}() bool {
 	return false
 }
 
+{{^isReadOnly}}
 // Set{{name}} gets a reference to the given {{dataType}} and assigns it to the {{name}} field.
 {{#deprecated}}
 // Deprecated
@@ -360,6 +369,7 @@ func (o *{{classname}}) Unset{{name}}() {
 }
 {{/vendorExtensions.x-golang-is-container}}
 {{/isNullable}}
+{{/isReadOnly}}
 
 {{/required}}
 {{/vars}}
@@ -395,6 +405,7 @@ func (o {{classname}}) ToMap() (map[string]interface{}, error) {
 	{{/isArray}}
 	{{/parent}}
 	{{#vars}}
+	{{^isReadOnly}}
 	{{! if argument is nullable, only serialize it if it is set}}
 	{{#isNullable}}
 	{{#vendorExtensions.x-golang-is-container}}
@@ -434,6 +445,7 @@ func (o {{classname}}) ToMap() (map[string]interface{}, error) {
 	}
 	{{/required}}
 	{{/isNullable}}
+	{{/isReadOnly}}
 	{{/vars}}
 	{{#isAdditionalPropertiesTrue}}
 
@@ -470,7 +482,9 @@ func (o *{{{classname}}}) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 {{#requiredVars}}
+{{^isReadOnly}}
 		"{{baseName}}",
+{{/isReadOnly}}
 {{/requiredVars}}
 	}
 

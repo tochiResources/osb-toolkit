@@ -63,7 +63,6 @@ public class RandomIntRequest {
 
   public RandomIntRequest() {
   }
-
   /**
    * Creates a new {@code RandomIntRequest} with its required fields populated.
    *

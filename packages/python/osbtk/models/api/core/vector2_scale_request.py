@@ -45,7 +45,7 @@ class Vector2ScaleRequest(BaseModel):
 
     def __init__(
         self,
-        factor: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        factor: float = _MODEL_FIELD_UNSET,
         value: Vector2 = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -107,4 +107,6 @@ class Vector2ScaleRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector2ScaleRequest.model_rebuild(raise_errors=False)
 

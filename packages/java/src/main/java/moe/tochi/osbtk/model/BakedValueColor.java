@@ -114,6 +114,16 @@ public class BakedValueColor {
 
   public BakedValueColor() {
   }
+  /**
+   * Creates a new {@code BakedValueColor} with its required fields populated.
+   *
+   * @param kind the kind value
+   * @param value the value value
+   */
+  public BakedValueColor(KindEnum kind, Color4 value) {
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
 
   public BakedValueColor kind(@javax.annotation.Nonnull KindEnum kind) {
     this.kind = kind;

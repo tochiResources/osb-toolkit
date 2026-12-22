@@ -106,4 +106,6 @@ class Scene2dCreateNodeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Scene2dCreateNodeRequest.model_rebuild(raise_errors=False)
 

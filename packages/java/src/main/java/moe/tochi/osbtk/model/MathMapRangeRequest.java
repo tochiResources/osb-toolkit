@@ -78,7 +78,6 @@ public class MathMapRangeRequest {
 
   public MathMapRangeRequest() {
   }
-
   /**
    * Creates a new {@code MathMapRangeRequest} with its required fields populated.
    *

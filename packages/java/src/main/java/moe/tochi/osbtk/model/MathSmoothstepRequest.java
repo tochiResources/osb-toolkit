@@ -68,7 +68,6 @@ public class MathSmoothstepRequest {
 
   public MathSmoothstepRequest() {
   }
-
   /**
    * Creates a new {@code MathSmoothstepRequest} with its required fields populated.
    *

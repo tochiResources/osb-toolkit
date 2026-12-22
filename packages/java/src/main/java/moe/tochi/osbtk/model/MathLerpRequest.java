@@ -68,7 +68,6 @@ public class MathLerpRequest {
 
   public MathLerpRequest() {
   }
-
   /**
    * Creates a new {@code MathLerpRequest} with its required fields populated.
    *

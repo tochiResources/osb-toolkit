@@ -21,11 +21,14 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Union
 from typing_extensions import Annotated
 from osbtk.models.storyboard.active_span import ActiveSpan
+from osbtk.models.storyboard.storyboard_sample import StoryboardSample
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.storyboard_sample import StoryboardSample
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class SampleInfo(StoryboardSample):
     """
     A sound sample's state and identity.
@@ -42,6 +45,34 @@ class SampleInfo(StoryboardSample):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        exclude: bool = _MODEL_FIELD_UNSET,
+        path: str = _MODEL_FIELD_UNSET,
+        time: float = _MODEL_FIELD_UNSET,
+        volume: float = _MODEL_FIELD_UNSET,
+        active_spans: List[ActiveSpan] = _MODEL_FIELD_UNSET,
+        layer: int = _MODEL_FIELD_UNSET,
+        sample: int = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if exclude is not _MODEL_FIELD_UNSET:
+            data["exclude"] = exclude
+        if path is not _MODEL_FIELD_UNSET:
+            data["path"] = path
+        if time is not _MODEL_FIELD_UNSET:
+            data["time"] = time
+        if volume is not _MODEL_FIELD_UNSET:
+            data["volume"] = volume
+        if active_spans is not _MODEL_FIELD_UNSET:
+            data["active_spans"] = active_spans
+        if layer is not _MODEL_FIELD_UNSET:
+            data["layer"] = layer
+        if sample is not _MODEL_FIELD_UNSET:
+            data["sample"] = sample
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -102,4 +133,6 @@ class SampleInfo(StoryboardSample):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SampleInfo.model_rebuild(raise_errors=False)
 

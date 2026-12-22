@@ -117,4 +117,6 @@ class ColorTintRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorTintRequest.model_rebuild(raise_errors=False)
 

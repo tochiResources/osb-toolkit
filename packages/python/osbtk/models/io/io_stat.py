@@ -50,11 +50,11 @@ class IoStat(BaseModel):
 
     def __init__(
         self,
-        is_dir: StrictBool = _MODEL_FIELD_UNSET,
-        is_file: StrictBool = _MODEL_FIELD_UNSET,
-        is_symlink: StrictBool = _MODEL_FIELD_UNSET,
-        readonly: StrictBool = _MODEL_FIELD_UNSET,
-        size: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        is_dir: bool = _MODEL_FIELD_UNSET,
+        is_file: bool = _MODEL_FIELD_UNSET,
+        is_symlink: bool = _MODEL_FIELD_UNSET,
+        readonly: bool = _MODEL_FIELD_UNSET,
+        size: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -139,4 +139,6 @@ class IoStat(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+IoStat.model_rebuild(raise_errors=False)
 

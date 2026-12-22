@@ -63,7 +63,6 @@ public class SampleHandleRequest {
 
   public SampleHandleRequest() {
   }
-
   /**
    * Creates a new {@code SampleHandleRequest} with its required fields populated.
    *

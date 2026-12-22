@@ -17,92 +17,92 @@ import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type IoReadResult,
     IoReadResultFromJSON,
     IoReadResultToJSON,
-} from '../../models/api/io/IoReadResult';
+} from '../../models/index';
 import {
     type OkResult,
     OkResultFromJSON,
     OkResultToJSON,
-} from '../../models/api/core/OkResult';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type SqliteBatchRequest,
     SqliteBatchRequestFromJSON,
     SqliteBatchRequestToJSON,
-} from '../../models/api/io/SqliteBatchRequest';
+} from '../../models/index';
 import {
     type SqliteDefaults,
     SqliteDefaultsFromJSON,
     SqliteDefaultsToJSON,
-} from '../../models/io/SqliteDefaults';
+} from '../../models/index';
 import {
     type SqliteExecuteResult,
     SqliteExecuteResultFromJSON,
     SqliteExecuteResultToJSON,
-} from '../../models/api/io/SqliteExecuteResult';
+} from '../../models/index';
 import {
     type SqliteHandleRequest,
     SqliteHandleRequestFromJSON,
     SqliteHandleRequestToJSON,
-} from '../../models/api/io/SqliteHandleRequest';
+} from '../../models/index';
 import {
     type SqliteHandleResult,
     SqliteHandleResultFromJSON,
     SqliteHandleResultToJSON,
-} from '../../models/api/io/SqliteHandleResult';
+} from '../../models/index';
 import {
     type SqliteMigrateRequest,
     SqliteMigrateRequestFromJSON,
     SqliteMigrateRequestToJSON,
-} from '../../models/api/io/SqliteMigrateRequest';
+} from '../../models/index';
 import {
     type SqliteMigrateResult,
     SqliteMigrateResultFromJSON,
     SqliteMigrateResultToJSON,
-} from '../../models/api/io/SqliteMigrateResult';
+} from '../../models/index';
 import {
     type SqliteMountRequest,
     SqliteMountRequestFromJSON,
     SqliteMountRequestToJSON,
-} from '../../models/api/io/SqliteMountRequest';
+} from '../../models/index';
 import {
     type SqliteOpenRequest,
     SqliteOpenRequestFromJSON,
     SqliteOpenRequestToJSON,
-} from '../../models/api/io/SqliteOpenRequest';
+} from '../../models/index';
 import {
     type SqliteQueryResult,
     SqliteQueryResultFromJSON,
     SqliteQueryResultToJSON,
-} from '../../models/api/io/SqliteQueryResult';
+} from '../../models/index';
 import {
     type SqliteSetDefaultsRequest,
     SqliteSetDefaultsRequestFromJSON,
     SqliteSetDefaultsRequestToJSON,
-} from '../../models/api/io/SqliteSetDefaultsRequest';
+} from '../../models/index';
 import {
     type SqliteStatementRequest,
     SqliteStatementRequestFromJSON,
     SqliteStatementRequestToJSON,
-} from '../../models/api/io/SqliteStatementRequest';
+} from '../../models/index';
 import {
     type SqliteUserVersionRequest,
     SqliteUserVersionRequestFromJSON,
     SqliteUserVersionRequestToJSON,
-} from '../../models/api/io/SqliteUserVersionRequest';
+} from '../../models/index';
 import {
     type StringResult,
     StringResultFromJSON,
     StringResultToJSON,
-} from '../../models/api/core/StringResult';
+} from '../../models/index';
 
 /**
  * 

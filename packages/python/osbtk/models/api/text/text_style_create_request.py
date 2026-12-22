@@ -27,6 +27,7 @@ from osbtk.models.text.text_direction import TextDirection
 from osbtk.models.text.text_font import TextFont
 from osbtk.models.text.text_justify import TextJustify
 from osbtk.models.text.text_kern_run import TextKernRun
+from osbtk.models.text.text_style import TextStyle
 from osbtk.models.text.text_style_run import TextStyleRun
 from typing import Optional, Set
 from typing_extensions import Self
@@ -170,4 +171,6 @@ class TextStyleCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TextStyleCreateRequest.model_rebuild(raise_errors=False)
 

@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
  * @export

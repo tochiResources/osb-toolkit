@@ -94,4 +94,6 @@ class OptionalControlPointResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptionalControlPointResult.model_rebuild(raise_errors=False)
 

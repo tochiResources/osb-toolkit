@@ -47,7 +47,7 @@ class SqliteMigrateRequest(BaseModel):
 
     def __init__(
         self,
-        handle: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        handle: int = _MODEL_FIELD_UNSET,
         migrations: List[SqliteMigration] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -118,4 +118,6 @@ class SqliteMigrateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SqliteMigrateRequest.model_rebuild(raise_errors=False)
 

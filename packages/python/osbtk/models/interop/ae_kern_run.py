@@ -93,4 +93,6 @@ class AeKernRun(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeKernRun.model_rebuild(raise_errors=False)
 

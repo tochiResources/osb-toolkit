@@ -13,34 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Keyframe3 } from '../../keyframe/Keyframe3';
-import {
-    Keyframe3FromJSON,
-    Keyframe3FromJSONTyped,
-    Keyframe3ToJSON,
-    Keyframe3ToJSONTyped,
-} from '../../keyframe/Keyframe3';
-import type { MeshFace } from '../../storyboard/MeshFace';
-import {
-    MeshFaceFromJSON,
-    MeshFaceFromJSONTyped,
-    MeshFaceToJSON,
-    MeshFaceToJSONTyped,
-} from '../../storyboard/MeshFace';
-import type { OsbLayer } from '../../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../../core/OsbLayer';
-import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from '../../storyboard/LODSpriteInfo';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
     ActiveSpanFromJSON,
@@ -48,20 +20,6 @@ import {
     ActiveSpanToJSON,
     ActiveSpanToJSONTyped,
 } from '../../storyboard/ActiveSpan';
-import type { SorterType } from '../../storyboard/SorterType';
-import {
-    SorterTypeFromJSON,
-    SorterTypeFromJSONTyped,
-    SorterTypeToJSON,
-    SorterTypeToJSONTyped,
-} from '../../storyboard/SorterType';
-import type { Vector3 } from '../../core/Vector3';
-import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
-} from '../../core/Vector3';
 import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
 import {
     DOFSpriteInfoFromJSON,
@@ -69,6 +27,27 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from '../../storyboard/DOFSpriteInfo';
+import type { Keyframe3 } from '../../keyframe/Keyframe3';
+import {
+    Keyframe3FromJSON,
+    Keyframe3FromJSONTyped,
+    Keyframe3ToJSON,
+    Keyframe3ToJSONTyped,
+} from '../../keyframe/Keyframe3';
+import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from '../../storyboard/LODSpriteInfo';
+import type { MeshFace } from '../../storyboard/MeshFace';
+import {
+    MeshFaceFromJSON,
+    MeshFaceFromJSONTyped,
+    MeshFaceToJSON,
+    MeshFaceToJSONTyped,
+} from '../../storyboard/MeshFace';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
     Object3dFromJSON,
@@ -76,6 +55,34 @@ import {
     Object3dToJSON,
     Object3dToJSONTyped,
 } from '../../storyboard/Object3d';
+import type { OsbLayer } from '../../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../../core/OsbLayer';
+import type { SorterType } from '../../storyboard/SorterType';
+import {
+    SorterTypeFromJSON,
+    SorterTypeFromJSONTyped,
+    SorterTypeToJSON,
+    SorterTypeToJSONTyped,
+} from '../../storyboard/SorterType';
+import type { Sprite3dConfigureRequest } from './Sprite3dConfigureRequest';
+import {
+    Sprite3dConfigureRequestFromJSON,
+    Sprite3dConfigureRequestFromJSONTyped,
+    Sprite3dConfigureRequestToJSON,
+    Sprite3dConfigureRequestToJSONTyped,
+} from './Sprite3dConfigureRequest';
+import type { Vector3 } from '../../core/Vector3';
+import {
+    Vector3FromJSON,
+    Vector3FromJSONTyped,
+    Vector3ToJSON,
+    Vector3ToJSONTyped,
+} from '../../core/Vector3';
 
 /**
  * Set a 3D mesh's static configuration and geometry.

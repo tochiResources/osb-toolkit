@@ -102,4 +102,6 @@ class Matrix4Result(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Matrix4Result.model_rebuild(raise_errors=False)
 

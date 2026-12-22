@@ -138,4 +138,6 @@ class KeyframeAlignKeyframesRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+KeyframeAlignKeyframesRequest.model_rebuild(raise_errors=False)
 

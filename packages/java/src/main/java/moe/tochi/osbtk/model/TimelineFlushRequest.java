@@ -59,7 +59,6 @@ public class TimelineFlushRequest {
 
   public TimelineFlushRequest() {
   }
-
   /**
    * Creates a new {@code TimelineFlushRequest} with its required fields populated.
    *

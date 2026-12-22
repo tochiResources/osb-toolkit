@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// GeneratorService GeneratorAPI service
+// GeneratorService Generator service
 type GeneratorService service
 
 type GeneratorAPIActiveContextRequest struct {

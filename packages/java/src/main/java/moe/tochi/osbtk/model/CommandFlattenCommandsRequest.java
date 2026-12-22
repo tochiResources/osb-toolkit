@@ -79,7 +79,6 @@ public class CommandFlattenCommandsRequest {
 
   public CommandFlattenCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandFlattenCommandsRequest} with its required fields populated.
    *

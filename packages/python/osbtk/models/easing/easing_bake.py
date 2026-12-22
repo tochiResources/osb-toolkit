@@ -119,4 +119,6 @@ class EasingBake(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+EasingBake.model_rebuild(raise_errors=False)
 

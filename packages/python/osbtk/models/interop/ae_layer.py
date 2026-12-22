@@ -113,12 +113,12 @@ class AeLayer(BaseModel):
 
     def __init__(
         self,
-        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        id: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        index: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        end_time: float = _MODEL_FIELD_UNSET,
+        id: int = _MODEL_FIELD_UNSET,
+        index: int = _MODEL_FIELD_UNSET,
         layer_type: AeLayerType = _MODEL_FIELD_UNSET,
-        name: StrictStr = _MODEL_FIELD_UNSET,
-        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        name: str = _MODEL_FIELD_UNSET,
+        start_time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -418,4 +418,6 @@ class AeLayer(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeLayer.model_rebuild(raise_errors=False)
 

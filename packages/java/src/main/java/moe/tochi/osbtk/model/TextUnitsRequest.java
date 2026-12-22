@@ -90,7 +90,6 @@ public class TextUnitsRequest {
 
   public TextUnitsRequest() {
   }
-
   /**
    * Creates a new {@code TextUnitsRequest} with its required fields populated.
    *

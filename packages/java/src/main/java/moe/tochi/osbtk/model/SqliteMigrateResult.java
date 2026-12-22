@@ -70,7 +70,6 @@ public class SqliteMigrateResult {
 
   public SqliteMigrateResult() {
   }
-
   /**
    * Creates a new {@code SqliteMigrateResult} with its required fields populated.
    *

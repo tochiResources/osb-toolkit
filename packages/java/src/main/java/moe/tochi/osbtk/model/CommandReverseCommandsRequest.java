@@ -71,7 +71,6 @@ public class CommandReverseCommandsRequest {
 
   public CommandReverseCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandReverseCommandsRequest} with its required fields populated.
    *

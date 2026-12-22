@@ -94,4 +94,6 @@ class AeSolidRow(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeSolidRow.model_rebuild(raise_errors=False)
 

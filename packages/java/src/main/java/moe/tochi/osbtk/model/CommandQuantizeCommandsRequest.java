@@ -72,7 +72,6 @@ public class CommandQuantizeCommandsRequest {
 
   public CommandQuantizeCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandQuantizeCommandsRequest} with its required fields populated.
    *

@@ -65,7 +65,6 @@ public class WorldAddSceneRequest {
 
   public WorldAddSceneRequest() {
   }
-
   /**
    * Creates a new {@code WorldAddSceneRequest} with its required fields populated.
    *

@@ -46,8 +46,8 @@ class AnimationMeta(BaseModel):
 
     def __init__(
         self,
-        frame_delay: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        frames: StrictInt = _MODEL_FIELD_UNSET,
+        frame_delay: float = _MODEL_FIELD_UNSET,
+        frames: int = _MODEL_FIELD_UNSET,
         loop_type: OsbLoopType = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -109,4 +109,6 @@ class AnimationMeta(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AnimationMeta.model_rebuild(raise_errors=False)
 

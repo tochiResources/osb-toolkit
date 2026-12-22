@@ -83,6 +83,14 @@ public class Layer2dMeshCreateRequest {
 
   public Layer2dMeshCreateRequest() {
   }
+  /**
+   * Creates a new {@code Layer2dMeshCreateRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   */
+  public Layer2dMeshCreateRequest(Layer2d layer) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
 
   public Layer2dMeshCreateRequest bitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
     this.bitmapSize = bitmapSize;

@@ -58,6 +58,14 @@ public class ParameterValueFlipHorizontal {
 
   public ParameterValueFlipHorizontal() {
   }
+  /**
+   * Creates a new {@code ParameterValueFlipHorizontal} with its required fields populated.
+   *
+   * @param flipHorizontal the flipHorizontal value
+   */
+  public ParameterValueFlipHorizontal(Double flipHorizontal) {
+    this.flipHorizontal = java.util.Objects.requireNonNull(flipHorizontal, "flipHorizontal");
+  }
 
   public ParameterValueFlipHorizontal flipHorizontal(@javax.annotation.Nonnull Double flipHorizontal) {
     this.flipHorizontal = flipHorizontal;

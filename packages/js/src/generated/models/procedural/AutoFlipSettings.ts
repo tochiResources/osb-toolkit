@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * Auto-flip controls for the auto-flip orientation mode.
  * @export

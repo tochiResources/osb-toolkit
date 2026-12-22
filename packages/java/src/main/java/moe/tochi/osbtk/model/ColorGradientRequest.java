@@ -78,7 +78,6 @@ public class ColorGradientRequest {
 
   public ColorGradientRequest() {
   }
-
   /**
    * Creates a new {@code ColorGradientRequest} with its required fields populated.
    *

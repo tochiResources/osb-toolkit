@@ -111,4 +111,6 @@ class OrientationResolveRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OrientationResolveRequest.model_rebuild(raise_errors=False)
 

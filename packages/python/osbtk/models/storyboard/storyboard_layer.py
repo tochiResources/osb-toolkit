@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.storyboard.storyboard_sample import StoryboardSample
@@ -35,7 +35,7 @@ class StoryboardLayer(BaseModel):
     A layer or group with its sprites and samples.
     """ # noqa: E501
     identifier: StrictStr = Field(description="The layer/group identifier (`\"\"` for an anonymous group).")
-    index: Annotated[int, Field(strict=True, ge=0)] = Field(default=0, description="The layer's zero-based index in the storyboard draw order.")
+    index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The layer's zero-based index in the storyboard draw order.")
     osb_layer: OsbLayer = Field(description="The osu! layer this layer or group belongs to.", alias="osbLayer")
     reverse_depth: StrictBool = Field(description="Whether the group's children are emitted in reverse order.", alias="reverseDepth")
     samples: List[StoryboardSample] = Field(description="The layer's sound samples.")
@@ -52,9 +52,9 @@ class StoryboardLayer(BaseModel):
 
     def __init__(
         self,
-        identifier: StrictStr = _MODEL_FIELD_UNSET,
+        identifier: str = _MODEL_FIELD_UNSET,
         osb_layer: OsbLayer = _MODEL_FIELD_UNSET,
-        reverse_depth: StrictBool = _MODEL_FIELD_UNSET,
+        reverse_depth: bool = _MODEL_FIELD_UNSET,
         samples: List[StoryboardSample] = _MODEL_FIELD_UNSET,
         sprites: List[StoryboardSprite] = _MODEL_FIELD_UNSET,
         **data: Any,
@@ -138,4 +138,6 @@ class StoryboardLayer(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+StoryboardLayer.model_rebuild(raise_errors=False)
 

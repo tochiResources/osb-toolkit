@@ -15,37 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.math_abs_request import MathAbsRequest
-from osbtk.models.api.core.math_acos_request import MathAcosRequest
-from osbtk.models.api.core.math_asin_request import MathAsinRequest
-from osbtk.models.api.core.math_atan2_request import MathAtan2Request
-from osbtk.models.api.core.math_atan_request import MathAtanRequest
-from osbtk.models.api.core.math_ceil_request import MathCeilRequest
-from osbtk.models.api.core.math_clamp01_request import MathClamp01Request
-from osbtk.models.api.core.math_clamp_request import MathClampRequest
-from osbtk.models.api.core.math_cos_request import MathCosRequest
-from osbtk.models.api.core.math_degrees_request import MathDegreesRequest
-from osbtk.models.api.core.math_exp_request import MathExpRequest
-from osbtk.models.api.core.math_floor_request import MathFloorRequest
-from osbtk.models.api.core.math_hypot_request import MathHypotRequest
-from osbtk.models.api.core.math_lerp_request import MathLerpRequest
-from osbtk.models.api.core.math_log10_request import MathLog10Request
-from osbtk.models.api.core.math_log2_request import MathLog2Request
-from osbtk.models.api.core.math_log_request import MathLogRequest
-from osbtk.models.api.core.math_map_range_request import MathMapRangeRequest
-from osbtk.models.api.core.math_max_request import MathMaxRequest
-from osbtk.models.api.core.math_min_request import MathMinRequest
-from osbtk.models.api.core.math_pow_request import MathPowRequest
-from osbtk.models.api.core.math_radians_request import MathRadiansRequest
-from osbtk.models.api.core.math_round_request import MathRoundRequest
-from osbtk.models.api.core.math_round_to_request import MathRoundToRequest
-from osbtk.models.api.core.math_sign_request import MathSignRequest
-from osbtk.models.api.core.math_sin_request import MathSinRequest
-from osbtk.models.api.core.math_smoothstep_request import MathSmoothstepRequest
-from osbtk.models.api.core.math_sqrt_request import MathSqrtRequest
-from osbtk.models.api.core.math_tan_request import MathTanRequest
-from osbtk.models.api.core.math_trunc_request import MathTruncRequest
-from osbtk.models.api.core.scalar_result import ScalarResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

@@ -64,7 +64,6 @@ public class Vector4DotRequest {
 
   public Vector4DotRequest() {
   }
-
   /**
    * Creates a new {@code Vector4DotRequest} with its required fields populated.
    *

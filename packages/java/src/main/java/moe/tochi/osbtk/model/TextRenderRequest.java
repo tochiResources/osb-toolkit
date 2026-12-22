@@ -69,7 +69,6 @@ public class TextRenderRequest {
 
   public TextRenderRequest() {
   }
-
   /**
    * Creates a new {@code TextRenderRequest} with its required fields populated.
    *

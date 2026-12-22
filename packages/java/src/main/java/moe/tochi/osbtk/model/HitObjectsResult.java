@@ -61,7 +61,6 @@ public class HitObjectsResult {
 
   public HitObjectsResult() {
   }
-
   /**
    * Creates a new {@code HitObjectsResult} with its required fields populated.
    *

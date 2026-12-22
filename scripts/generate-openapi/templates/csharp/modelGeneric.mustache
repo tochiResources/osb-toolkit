@@ -18,9 +18,10 @@
     {{/mappedModels}}
     {{/discriminator}}
     {{/useUnityWebRequest}}
-    {{>visibility}} partial class {{classname}}{{#lambda.firstDot}}{{#parent}} : .{{/parent}}{{#validatable}} : .{{/validatable}}{{#equatable}} : .{{/equatable}}{{/lambda.firstDot}}{{#lambda.joinWithComma}}{{#parent}}{{{.}}}  {{/parent}}{{#equatable}}IEquatable<{{classname}}>  {{/equatable}}{{#validatable}}IValidatableObject  {{/validatable}}{{/lambda.joinWithComma}}
+    {{>visibility}} partial class {{classname}}{{#lambda.firstDot}}{{#parent}} : .{{/parent}}{{#vendorExtensions.x-osbtk-parent}} : .{{/vendorExtensions.x-osbtk-parent}}{{#validatable}} : .{{/validatable}}{{#equatable}} : .{{/equatable}}{{/lambda.firstDot}}{{#lambda.joinWithComma}}{{#parent}}{{{.}}}  {{/parent}}{{#vendorExtensions.x-osbtk-parent}}{{{.}}}  {{/vendorExtensions.x-osbtk-parent}}{{#equatable}}IEquatable<{{classname}}>  {{/equatable}}{{#validatable}}IValidatableObject  {{/validatable}}{{/lambda.joinWithComma}}
     {
         {{#vars}}
+        {{^vendorExtensions.x-osbtk-inherited}}
         {{#items.isEnum}}
         {{#items}}
         {{^complexType}}
@@ -113,6 +114,7 @@
         {{/isReadOnly}}
         {{/conditionalSerialization}}
         {{/isEnum}}
+        {{/vendorExtensions.x-osbtk-inherited}}
         {{/vars}}
     {{#hasRequired}}
     {{^hasOnlyReadOnly}}
@@ -121,7 +123,23 @@
         /// </summary>
         [JsonConstructorAttribute]
         {{^isAdditionalPropertiesTrue}}
+        {{#vendorExtensions.x-osbtk-cs-cubic-bezier}}
+        public {{classname}}()
+        {
+            this.Intensity = 2D;
+        }
+        {{/vendorExtensions.x-osbtk-cs-cubic-bezier}}
+        {{^vendorExtensions.x-osbtk-cs-cubic-bezier}}
+        {{#vendorExtensions.x-osbtk-cs-easing}}
+        public {{classname}}()
+        {
+            this.Intensity = 1D;
+        }
+        {{/vendorExtensions.x-osbtk-cs-easing}}
+        {{^vendorExtensions.x-osbtk-cs-easing}}
         protected {{classname}}() { }
+        {{/vendorExtensions.x-osbtk-cs-easing}}
+        {{/vendorExtensions.x-osbtk-cs-cubic-bezier}}
         {{/isAdditionalPropertiesTrue}}
         {{#isAdditionalPropertiesTrue}}
         protected {{classname}}()
@@ -131,19 +149,82 @@
         {{/isAdditionalPropertiesTrue}}
     {{/hasOnlyReadOnly}}
     {{/hasRequired}}
+        {{#vendorExtensions.x-osbtk-cs-has-own-vars}}
         /// <summary>
         /// Initializes a new instance of the <see cref="{{classname}}" /> class.
         /// </summary>
+        {{/vendorExtensions.x-osbtk-cs-has-own-vars}}
         {{#readWriteVars}}
+        {{^vendorExtensions.x-osbtk-inherited}}
         /// <param name="{{#lambda.camelcase_sanitize_param}}{{name}}{{/lambda.camelcase_sanitize_param}}">{{description}}{{^description}}{{#lambda.camelcase_sanitize_param}}{{name}}{{/lambda.camelcase_sanitize_param}}{{/description}}{{#required}} (required){{/required}}{{#defaultValue}} (default to {{.}}){{/defaultValue}}.</param>
+        {{/vendorExtensions.x-osbtk-inherited}}
         {{/readWriteVars}}
     {{#hasOnlyReadOnly}}
         [JsonConstructorAttribute]
     {{/hasOnlyReadOnly}}
-        public {{classname}}({{#readWriteVars}}{{{datatypeWithEnum}}}{{#isEnum}}{{^isContainer}}{{^required}}?{{/required}}{{/isContainer}}{{/isEnum}}{{^isEnum}}{{#conditionalSerialization}}{{#vendorExtensions.x-csharp-value-type}}{{^required}}{{^defaultValue}}?{{/defaultValue}}{{/required}}{{/vendorExtensions.x-csharp-value-type}}{{/conditionalSerialization}}{{/isEnum}} {{#lambda.camelcase_sanitize_param}}{{name}}{{/lambda.camelcase_sanitize_param}} = {{#defaultValue}}{{^isDateTime}}{{#isString}}{{^isEnum}}@{{/isEnum}}{{/isString}}{{{defaultValue}}}{{/isDateTime}}{{#isDateTime}}default{{/isDateTime}}{{/defaultValue}}{{^defaultValue}}default{{/defaultValue}}{{^-last}}, {{/-last}}{{/readWriteVars}}){{#parent}} : base({{#parentVars}}{{#lambda.camelcase_sanitize_param}}{{name}}{{/lambda.camelcase_sanitize_param}}{{^-last}}, {{/-last}}{{/parentVars}}){{/parent}}
+        {{#vendorExtensions.x-osbtk-cs-cubic-bezier}}
+        public CubicBezierEasing(double x1, double y1, double x2, double y2, double intensity = 1D)
+        {
+            this.X1 = x1;
+            this.Y1 = y1;
+            this.X2 = x2;
+            this.Y2 = y2;
+            this.Intensity = intensity;
+        }
+        {{/vendorExtensions.x-osbtk-cs-cubic-bezier}}
+        {{#vendorExtensions.x-osbtk-cs-easing}}
+        public Easing(OsbEasing value, double intensity = 1D)
+        {
+            this.Value = value;
+            this.Intensity = intensity;
+        }
+        {{/vendorExtensions.x-osbtk-cs-easing}}
+        {{#vendorExtensions.x-osbtk-cs-math-vector4}}
+        public Vector4(double x = default, double y = default, double z = default, double w = default)
+        {
+            this.X = x;
+            this.Y = y;
+            this.Z = z;
+            this.W = w;
+        }
+        {{/vendorExtensions.x-osbtk-cs-math-vector4}}
+        {{#vendorExtensions.x-osbtk-cs-math-color4}}
+        public Color4(double r = default, double g = default, double b = default, double a = default)
+        {
+            this.R = r;
+            this.G = g;
+            this.B = b;
+            this.A = a;
+        }
+        {{/vendorExtensions.x-osbtk-cs-math-color4}}
+        {{#vendorExtensions.x-osbtk-cs-math-quaternion}}
+        public Quaternion(double x = default, double y = default, double z = default, double w = default)
+        {
+            this.X = x;
+            this.Y = y;
+            this.Z = z;
+            this.W = w;
+        }
+        {{/vendorExtensions.x-osbtk-cs-math-quaternion}}
+        {{#vendorExtensions.x-osbtk-cs-math-box2}}
+        public Box2(Vector2 min = default, Vector2 max = default)
+        {
+            this.Min = min;
+            this.Max = max;
+        }
+        {{/vendorExtensions.x-osbtk-cs-math-box2}}
+        {{^vendorExtensions.x-osbtk-cs-cubic-bezier}}
+        {{^vendorExtensions.x-osbtk-cs-easing}}
+        {{^vendorExtensions.x-osbtk-cs-math-vector4}}
+        {{^vendorExtensions.x-osbtk-cs-math-color4}}
+        {{^vendorExtensions.x-osbtk-cs-math-quaternion}}
+        {{^vendorExtensions.x-osbtk-cs-math-box2}}
+        {{#vendorExtensions.x-osbtk-cs-has-own-vars}}
+        public {{classname}}({{#readWriteVars}}{{^vendorExtensions.x-osbtk-inherited}}{{{datatypeWithEnum}}}{{#isEnum}}{{^isContainer}}{{^required}}?{{/required}}{{/isContainer}}{{/isEnum}}{{^isEnum}}{{#conditionalSerialization}}{{#vendorExtensions.x-csharp-value-type}}{{^required}}{{^defaultValue}}?{{/defaultValue}}{{/required}}{{/vendorExtensions.x-csharp-value-type}}{{/conditionalSerialization}}{{/isEnum}} {{#lambda.camelcase_sanitize_param}}{{name}}{{/lambda.camelcase_sanitize_param}} = {{#defaultValue}}{{^isDateTime}}{{#isString}}{{^isEnum}}@{{/isEnum}}{{/isString}}{{{defaultValue}}}{{/isDateTime}}{{#isDateTime}}default{{/isDateTime}}{{/defaultValue}}{{^defaultValue}}default{{/defaultValue}}{{^-last}}, {{/-last}}{{/vendorExtensions.x-osbtk-inherited}}{{/readWriteVars}})
         {
             {{#vars}}
             {{^isInherited}}
+            {{^vendorExtensions.x-osbtk-inherited}}
             {{^isReadOnly}}
             {{#required}}
             {{^conditionalSerialization}}
@@ -174,10 +255,12 @@
             {{/conditionalSerialization}}
             {{/required}}
             {{/isReadOnly}}
+            {{/vendorExtensions.x-osbtk-inherited}}
             {{/isInherited}}
             {{/vars}}
             {{#vars}}
             {{^isInherited}}
+            {{^vendorExtensions.x-osbtk-inherited}}
             {{^isReadOnly}}
             {{^required}}
             {{#defaultValue}}
@@ -214,15 +297,47 @@
             {{/defaultValue}}
             {{/required}}
             {{/isReadOnly}}
+            {{/vendorExtensions.x-osbtk-inherited}}
             {{/isInherited}}
             {{/vars}}
             {{#isAdditionalPropertiesTrue}}
             this.AdditionalProperties = new Dictionary<string, object>();
             {{/isAdditionalPropertiesTrue}}
         }
+        {{/vendorExtensions.x-osbtk-cs-has-own-vars}}
+        {{/vendorExtensions.x-osbtk-cs-math-box2}}
+        {{/vendorExtensions.x-osbtk-cs-math-quaternion}}
+        {{/vendorExtensions.x-osbtk-cs-math-color4}}
+        {{/vendorExtensions.x-osbtk-cs-math-vector4}}
+        {{/vendorExtensions.x-osbtk-cs-easing}}
+        {{/vendorExtensions.x-osbtk-cs-cubic-bezier}}
+        {{#vendorExtensions.x-osbtk-cs-required-ctor}}
+
+        /// <summary>
+        /// Initializes a new instance of {{classname}} with its required fields.
+        /// </summary>
+{{#requiredVars}}
+{{^isReadOnly}}
+{{^vendorExtensions.x-osbtk-inherited}}
+        /// <param name="{{name}}">The {{name}} value.</param>
+{{/vendorExtensions.x-osbtk-inherited}}
+{{/isReadOnly}}
+{{/requiredVars}}
+        public {{classname}}({{#requiredVars}}{{^isReadOnly}}{{^vendorExtensions.x-osbtk-inherited}}{{{datatypeWithEnum}}} {{name}}{{^-last}}, {{/-last}}{{/vendorExtensions.x-osbtk-inherited}}{{/isReadOnly}}{{/requiredVars}})
+        {
+{{#requiredVars}}
+{{^isReadOnly}}
+{{^vendorExtensions.x-osbtk-inherited}}
+            this.{{name}} = {{name}};
+{{/vendorExtensions.x-osbtk-inherited}}
+{{/isReadOnly}}
+{{/requiredVars}}
+        }
+        {{/vendorExtensions.x-osbtk-cs-required-ctor}}
 
         {{#vars}}
         {{^isInherited}}
+        {{^vendorExtensions.x-osbtk-inherited}}
         {{^isEnum}}
         /// <summary>
         /// {{description}}{{^description}}Gets or Sets {{{name}}}{{/description}}
@@ -307,6 +422,7 @@
         {{/isReadOnly}}
         {{/conditionalSerialization}}
         {{/isEnum}}
+        {{/vendorExtensions.x-osbtk-inherited}}
         {{/isInherited}}
         {{/vars}}
         {{#isAdditionalPropertiesTrue}}
@@ -342,7 +458,7 @@
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public {{#parent}}{{^isArray}}{{^isMap}}override {{/isMap}}{{/isArray}}{{/parent}}{{^parent}}virtual {{/parent}}string ToJson()
+        public {{#parent}}{{^isArray}}{{^isMap}}override {{/isMap}}{{/isArray}}{{/parent}}{{^parent}}{{#vendorExtensions.x-osbtk-parent}}override {{/vendorExtensions.x-osbtk-parent}}{{^vendorExtensions.x-osbtk-parent}}virtual {{/vendorExtensions.x-osbtk-parent}}{{/parent}}string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }

@@ -102,4 +102,6 @@ class TimelineClipCountRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineClipCountRequest.model_rebuild(raise_errors=False)
 

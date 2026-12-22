@@ -108,7 +108,6 @@ public class OptimizeStats {
 
   public OptimizeStats() {
   }
-
   /**
    * Creates a new {@code OptimizeStats} with its required fields populated.
    *

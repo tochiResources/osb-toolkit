@@ -68,7 +68,6 @@ public class SpriteNameRequest {
 
   public SpriteNameRequest() {
   }
-
   /**
    * Creates a new {@code SpriteNameRequest} with its required fields populated.
    *

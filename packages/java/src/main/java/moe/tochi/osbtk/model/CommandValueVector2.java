@@ -114,6 +114,16 @@ public class CommandValueVector2 {
 
   public CommandValueVector2() {
   }
+  /**
+   * Creates a new {@code CommandValueVector2} with its required fields populated.
+   *
+   * @param kind the kind value
+   * @param value the value value
+   */
+  public CommandValueVector2(KindEnum kind, Vector2 value) {
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
 
   public CommandValueVector2 kind(@javax.annotation.Nonnull KindEnum kind) {
     this.kind = kind;

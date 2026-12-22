@@ -64,6 +64,16 @@ public class Object3dTimeRequest {
 
   public Object3dTimeRequest() {
   }
+  /**
+   * Creates a new {@code Object3dTimeRequest} with its required fields populated.
+   *
+   * @param _object the _object value
+   * @param time the time value
+   */
+  public Object3dTimeRequest(Object3d _object, Double time) {
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
 
   public Object3dTimeRequest _object(@javax.annotation.Nonnull Object3d _object) {
     this._object = _object;

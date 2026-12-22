@@ -66,7 +66,6 @@ public class IoBlob {
 
   public IoBlob() {
   }
-
   /**
    * Creates a new {@code IoBlob} with its required fields populated.
    *

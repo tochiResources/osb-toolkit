@@ -20,13 +20,6 @@ import {
     ProjectionContextToJSON,
     ProjectionContextToJSONTyped,
 } from '../../orientation/ProjectionContext';
-import type { Vector2 } from '../../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../../core/Vector2';
 import type { SpriteProjection } from '../../orientation/SpriteProjection';
 import {
     SpriteProjectionFromJSON,
@@ -34,6 +27,13 @@ import {
     SpriteProjectionToJSON,
     SpriteProjectionToJSONTyped,
 } from '../../orientation/SpriteProjection';
+import type { Vector2 } from '../../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../../core/Vector2';
 
 /**
  * Generate procedural sprite resources and return the manifest of written files.

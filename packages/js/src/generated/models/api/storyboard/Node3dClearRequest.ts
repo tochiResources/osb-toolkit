@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
-import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
-} from '../../command/StoryboardCommandKind';
 import type { Object3d } from '../../storyboard/Object3d';
 import {
     Object3dFromJSON,
@@ -27,6 +20,13 @@ import {
     Object3dToJSON,
     Object3dToJSONTyped,
 } from '../../storyboard/Object3d';
+import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
+import {
+    StoryboardCommandKindFromJSON,
+    StoryboardCommandKindFromJSONTyped,
+    StoryboardCommandKindToJSON,
+    StoryboardCommandKindToJSONTyped,
+} from '../../command/StoryboardCommandKind';
 
 /**
  * A 3D node command-clear request.

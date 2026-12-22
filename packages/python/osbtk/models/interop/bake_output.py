@@ -52,12 +52,12 @@ class BakeOutput(BaseModel):
 
     def __init__(
         self,
-        frame_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        frame_delay: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        frame_count: int = _MODEL_FIELD_UNSET,
+        frame_delay: float = _MODEL_FIELD_UNSET,
         loop_type: OsbLoopType = _MODEL_FIELD_UNSET,
         origin: OsbOrigin = _MODEL_FIELD_UNSET,
         osb_layer: OsbLayer = _MODEL_FIELD_UNSET,
-        texture_path: StrictStr = _MODEL_FIELD_UNSET,
+        texture_path: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -127,4 +127,6 @@ class BakeOutput(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+BakeOutput.model_rebuild(raise_errors=False)
 

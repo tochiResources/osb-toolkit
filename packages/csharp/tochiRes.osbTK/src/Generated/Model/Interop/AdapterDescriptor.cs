@@ -74,6 +74,19 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of AdapterDescriptor with its required fields.
+        /// </summary>
+        /// <param name="Id">The Id value.</param>
+        /// <param name="Name">The Name value.</param>
+        /// <param name="VarVersion">The VarVersion value.</param>
+        public AdapterDescriptor(string Id, string Name, string VarVersion)
+        {
+            this.Id = Id;
+            this.Name = Name;
+            this.VarVersion = VarVersion;
+        }
+
+        /// <summary>
         /// The formats it reads and writes.
         /// </summary>
         /// <value>The formats it reads and writes.</value>

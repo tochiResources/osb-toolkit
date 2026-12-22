@@ -69,7 +69,6 @@ public class CommandKindStats {
 
   public CommandKindStats() {
   }
-
   /**
    * Creates a new {@code CommandKindStats} with its required fields populated.
    *

@@ -111,4 +111,6 @@ class Matrix4TransformPointRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Matrix4TransformPointRequest.model_rebuild(raise_errors=False)
 

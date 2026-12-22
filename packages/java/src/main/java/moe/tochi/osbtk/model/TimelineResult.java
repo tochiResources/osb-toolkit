@@ -59,7 +59,6 @@ public class TimelineResult {
 
   public TimelineResult() {
   }
-
   /**
    * Creates a new {@code TimelineResult} with its required fields populated.
    *

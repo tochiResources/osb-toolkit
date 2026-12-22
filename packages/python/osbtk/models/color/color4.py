@@ -156,6 +156,8 @@ class Color4(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Color4.model_rebuild(raise_errors=False)
 Color4.White = Color4(1.0, 1.0, 1.0, 1.0)
 Color4.Black = Color4(0.0, 0.0, 0.0, 1.0)
 Color4.Transparent = Color4(1.0, 1.0, 1.0, 0.0)

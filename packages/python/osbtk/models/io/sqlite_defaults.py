@@ -115,4 +115,6 @@ class SqliteDefaults(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SqliteDefaults.model_rebuild(raise_errors=False)
 

@@ -63,7 +63,6 @@ public class AeBrewComposition {
 
   public AeBrewComposition() {
   }
-
   /**
    * Creates a new {@code AeBrewComposition} with its required fields populated.
    *

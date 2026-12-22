@@ -70,7 +70,6 @@ public class TimelineScaleRequest {
 
   public TimelineScaleRequest() {
   }
-
   /**
    * Creates a new {@code TimelineScaleRequest} with its required fields populated.
    *

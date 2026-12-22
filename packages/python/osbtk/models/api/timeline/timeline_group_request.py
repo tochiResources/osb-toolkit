@@ -112,4 +112,6 @@ class TimelineGroupRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineGroupRequest.model_rebuild(raise_errors=False)
 

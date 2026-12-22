@@ -91,7 +91,6 @@ public class Object3dFadeRequest {
 
   public Object3dFadeRequest() {
   }
-
   /**
    * Creates a new {@code Object3dFadeRequest} with its required fields populated.
    *

@@ -46,10 +46,10 @@ class PlacedGlyphOutput(BaseModel):
 
     def __init__(
         self,
-        character: StrictStr = _MODEL_FIELD_UNSET,
-        position: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
-        size: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
-        sprite: StrictStr = _MODEL_FIELD_UNSET,
+        character: str = _MODEL_FIELD_UNSET,
+        position: List[float] = _MODEL_FIELD_UNSET,
+        size: List[float] = _MODEL_FIELD_UNSET,
+        sprite: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -113,4 +113,6 @@ class PlacedGlyphOutput(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+PlacedGlyphOutput.model_rebuild(raise_errors=False)
 

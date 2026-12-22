@@ -45,7 +45,7 @@ class CommandSplitCommandsRequest(BaseModel):
 
     def __init__(
         self,
-        at: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        at: float = _MODEL_FIELD_UNSET,
         commands: List[StoryboardCommand] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -110,4 +110,6 @@ class CommandSplitCommandsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandSplitCommandsRequest.model_rebuild(raise_errors=False)
 

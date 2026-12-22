@@ -64,7 +64,6 @@ public class Vector2MaxRequest {
 
   public Vector2MaxRequest() {
   }
-
   /**
    * Creates a new {@code Vector2MaxRequest} with its required fields populated.
    *

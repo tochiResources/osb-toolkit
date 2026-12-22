@@ -45,8 +45,8 @@ class LoadBeatmapResult(BaseModel):
 
     def __init__(
         self,
-        hit_objects: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        timing_points: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        hit_objects: int = _MODEL_FIELD_UNSET,
+        timing_points: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -104,4 +104,6 @@ class LoadBeatmapResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+LoadBeatmapResult.model_rebuild(raise_errors=False)
 

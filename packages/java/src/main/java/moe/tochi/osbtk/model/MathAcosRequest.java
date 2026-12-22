@@ -58,7 +58,6 @@ public class MathAcosRequest {
 
   public MathAcosRequest() {
   }
-
   /**
    * Creates a new {@code MathAcosRequest} with its required fields populated.
    *

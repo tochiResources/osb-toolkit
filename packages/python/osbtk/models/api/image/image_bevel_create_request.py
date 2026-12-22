@@ -20,10 +20,14 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
+from osbtk.models.image.image_bevel import ImageBevel
 from osbtk.models.image.image_color import ImageColor
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
+
+_MODEL_FIELD_UNSET: Any = object()
+
 
 class ImageBevelCreateRequest(BaseModel):
     """
@@ -41,6 +45,22 @@ class ImageBevelCreateRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        highlight: ImageColor = _MODEL_FIELD_UNSET,
+        shadow: ImageColor = _MODEL_FIELD_UNSET,
+        strength: int = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if highlight is not _MODEL_FIELD_UNSET:
+            data["highlight"] = highlight
+        if shadow is not _MODEL_FIELD_UNSET:
+            data["shadow"] = shadow
+        if strength is not _MODEL_FIELD_UNSET:
+            data["strength"] = strength
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -97,4 +117,6 @@ class ImageBevelCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImageBevelCreateRequest.model_rebuild(raise_errors=False)
 

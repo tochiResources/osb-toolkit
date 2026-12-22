@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// EasingService EasingAPI service
+// EasingService Easing service
 type EasingService service
 
 type EasingAPIAmplifyBezierRequest struct {

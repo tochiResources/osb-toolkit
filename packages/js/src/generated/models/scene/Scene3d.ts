@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { TimelineContext } from '../timeline/TimelineContext';
-import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
-} from '../timeline/TimelineContext';
-import type { Node3d } from '../storyboard/Node3d';
-import {
-    Node3dFromJSON,
-    Node3dFromJSONTyped,
-    Node3dToJSON,
-    Node3dToJSONTyped,
-} from '../storyboard/Node3d';
 import type { BakeOptions } from './BakeOptions';
 import {
     BakeOptionsFromJSON,
@@ -34,6 +20,20 @@ import {
     BakeOptionsToJSON,
     BakeOptionsToJSONTyped,
 } from './BakeOptions';
+import type { Node3d } from '../storyboard/Node3d';
+import {
+    Node3dFromJSON,
+    Node3dFromJSONTyped,
+    Node3dToJSON,
+    Node3dToJSONTyped,
+} from '../storyboard/Node3d';
+import type { TimelineContext } from '../timeline/TimelineContext';
+import {
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from '../timeline/TimelineContext';
 
 /**
  * A plain 3D scene: nodes, timelines and bake options. Cameras and their clip

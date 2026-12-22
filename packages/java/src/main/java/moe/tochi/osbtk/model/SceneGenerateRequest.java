@@ -66,7 +66,6 @@ public class SceneGenerateRequest {
 
   public SceneGenerateRequest() {
   }
-
   /**
    * Creates a new {@code SceneGenerateRequest} with its required fields populated.
    *

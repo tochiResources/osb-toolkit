@@ -63,7 +63,6 @@ public class LoopSample {
 
   public LoopSample() {
   }
-
   /**
    * Creates a new {@code LoopSample} with its required fields populated.
    *

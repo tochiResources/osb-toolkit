@@ -50,8 +50,8 @@ class ColorSetComponentRequest(BaseModel):
     def __init__(
         self,
         color: Color4 = _MODEL_FIELD_UNSET,
-        component: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        value: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        component: int = _MODEL_FIELD_UNSET,
+        value: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -121,4 +121,6 @@ class ColorSetComponentRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorSetComponentRequest.model_rebuild(raise_errors=False)
 

@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// MediaService MediaAPI service
+// MediaService Media service
 type MediaService service
 
 type MediaAPIEncodeVideoRequest struct {

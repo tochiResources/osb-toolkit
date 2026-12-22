@@ -65,7 +65,6 @@ public class Matrix4TransformVectorRequest {
 
   public Matrix4TransformVectorRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4TransformVectorRequest} with its required fields populated.
    *

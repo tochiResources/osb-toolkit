@@ -46,9 +46,9 @@ class ProjectSetExtensionRequest(BaseModel):
 
     def __init__(
         self,
-        adapter_id: StrictStr = _MODEL_FIELD_UNSET,
+        adapter_id: str = _MODEL_FIELD_UNSET,
         manifest: ProjectManifest = _MODEL_FIELD_UNSET,
-        value: Optional[Any] = _MODEL_FIELD_UNSET,
+        value: Any = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -117,4 +117,6 @@ class ProjectSetExtensionRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ProjectSetExtensionRequest.model_rebuild(raise_errors=False)
 

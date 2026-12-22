@@ -66,7 +66,6 @@ public class ImportPlanCreateRequest {
 
   public ImportPlanCreateRequest() {
   }
-
   /**
    * Creates a new {@code ImportPlanCreateRequest} with its required fields populated.
    *

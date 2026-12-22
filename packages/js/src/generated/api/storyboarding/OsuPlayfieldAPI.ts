@@ -17,17 +17,17 @@ import {
     type Box2,
     Box2FromJSON,
     Box2ToJSON,
-} from '../../models/core/Box2';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type Vector2,
     Vector2FromJSON,
     Vector2ToJSON,
-} from '../../models/core/Vector2';
+} from '../../models/index';
 
 /**
  * 

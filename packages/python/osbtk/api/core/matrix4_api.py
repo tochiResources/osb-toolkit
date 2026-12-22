@@ -15,26 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from typing import Any, Dict
-from osbtk.models.api.core.matrix4_determinant_request import Matrix4DeterminantRequest
-from osbtk.models.api.core.matrix4_from_euler_request import Matrix4FromEulerRequest
-from osbtk.models.api.core.matrix4_from_quaternion_request import Matrix4FromQuaternionRequest
-from osbtk.models.api.core.matrix4_look_at_request import Matrix4LookAtRequest
-from osbtk.models.api.core.matrix4_multiply_request import Matrix4MultiplyRequest
-from osbtk.models.api.core.matrix4_orthographic_request import Matrix4OrthographicRequest
-from osbtk.models.api.core.matrix4_perspective_request import Matrix4PerspectiveRequest
-from osbtk.models.api.core.matrix4_result import Matrix4Result
-from osbtk.models.api.core.matrix4_rotation_x_request import Matrix4RotationXRequest
-from osbtk.models.api.core.matrix4_rotation_y_request import Matrix4RotationYRequest
-from osbtk.models.api.core.matrix4_rotation_z_request import Matrix4RotationZRequest
-from osbtk.models.api.core.matrix4_scale_request import Matrix4ScaleRequest
-from osbtk.models.api.core.matrix4_transform_point_request import Matrix4TransformPointRequest
-from osbtk.models.api.core.matrix4_transform_vector_request import Matrix4TransformVectorRequest
-from osbtk.models.api.core.matrix4_translation_request import Matrix4TranslationRequest
-from osbtk.models.api.core.matrix4_transpose_request import Matrix4TransposeRequest
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.core.vector3_result import Vector3Result
-from osbtk.models.api.core.vector4_result import Vector4Result
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

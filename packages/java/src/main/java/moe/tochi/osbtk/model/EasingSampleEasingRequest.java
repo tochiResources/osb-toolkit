@@ -65,7 +65,6 @@ public class EasingSampleEasingRequest {
 
   public EasingSampleEasingRequest() {
   }
-
   /**
    * Creates a new {@code EasingSampleEasingRequest} with its required fields populated.
    *

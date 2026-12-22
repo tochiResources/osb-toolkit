@@ -43,7 +43,7 @@ class MeshMaterialsResult(BaseModel):
 
     def __init__(
         self,
-        materials: Dict[str, StrictStr] = _MODEL_FIELD_UNSET,
+        materials: Dict[str, str] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class MeshMaterialsResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MeshMaterialsResult.model_rebuild(raise_errors=False)
 

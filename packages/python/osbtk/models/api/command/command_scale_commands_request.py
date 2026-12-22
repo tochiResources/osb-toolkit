@@ -47,7 +47,7 @@ class CommandScaleCommandsRequest(BaseModel):
     def __init__(
         self,
         commands: List[StoryboardCommand] = _MODEL_FIELD_UNSET,
-        factor: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        factor: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -117,4 +117,6 @@ class CommandScaleCommandsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandScaleCommandsRequest.model_rebuild(raise_errors=False)
 

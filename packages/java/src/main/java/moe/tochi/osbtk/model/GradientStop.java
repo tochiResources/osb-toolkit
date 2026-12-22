@@ -64,7 +64,6 @@ public class GradientStop {
 
   public GradientStop() {
   }
-
   /**
    * Creates a new {@code GradientStop} with its required fields populated.
    *

@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// ImportPlanService ImportPlanAPI service
+// ImportPlanService ImportPlan service
 type ImportPlanService service
 
 type ImportPlanAPIBakeAeProjectRequest struct {

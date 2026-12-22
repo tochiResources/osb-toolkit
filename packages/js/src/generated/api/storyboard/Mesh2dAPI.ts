@@ -17,92 +17,92 @@ import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type ColorResult,
     ColorResultFromJSON,
     ColorResultToJSON,
-} from '../../models/api/color/ColorResult';
+} from '../../models/index';
 import {
     type DOFSpriteInfo,
     DOFSpriteInfoFromJSON,
     DOFSpriteInfoToJSON,
-} from '../../models/storyboard/DOFSpriteInfo';
+} from '../../models/index';
 import {
     type LODSpriteInfo,
     LODSpriteInfoFromJSON,
     LODSpriteInfoToJSON,
-} from '../../models/storyboard/LODSpriteInfo';
+} from '../../models/index';
 import {
     type Mesh2dConfigureRequest,
     Mesh2dConfigureRequestFromJSON,
     Mesh2dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Mesh2dConfigureRequest';
+} from '../../models/index';
 import {
     type Mesh2dInfo,
     Mesh2dInfoFromJSON,
     Mesh2dInfoToJSON,
-} from '../../models/storyboard/Mesh2dInfo';
+} from '../../models/index';
 import {
     type Mesh2dRotationFlipRequest,
     Mesh2dRotationFlipRequestFromJSON,
     Mesh2dRotationFlipRequestToJSON,
-} from '../../models/api/storyboard/Mesh2dRotationFlipRequest';
+} from '../../models/index';
 import {
     type Mesh2dState,
     Mesh2dStateFromJSON,
     Mesh2dStateToJSON,
-} from '../../models/storyboard/Mesh2dState';
+} from '../../models/index';
 import {
     type MeshFacesResult,
     MeshFacesResultFromJSON,
     MeshFacesResultToJSON,
-} from '../../models/api/storyboard/MeshFacesResult';
+} from '../../models/index';
 import {
     type MeshMaterialsResult,
     MeshMaterialsResultFromJSON,
     MeshMaterialsResultToJSON,
-} from '../../models/api/storyboard/MeshMaterialsResult';
+} from '../../models/index';
 import {
     type Object2dRequest,
     Object2dRequestFromJSON,
     Object2dRequestToJSON,
-} from '../../models/api/storyboard/Object2dRequest';
+} from '../../models/index';
 import {
     type Object2dState,
     Object2dStateFromJSON,
     Object2dStateToJSON,
-} from '../../models/storyboard/Object2dState';
+} from '../../models/index';
 import {
     type Object2dStateRequest,
     Object2dStateRequestFromJSON,
     Object2dStateRequestToJSON,
-} from '../../models/api/storyboard/Object2dStateRequest';
+} from '../../models/index';
 import {
     type Object2dTimeRequest,
     Object2dTimeRequestFromJSON,
     Object2dTimeRequestToJSON,
-} from '../../models/api/storyboard/Object2dTimeRequest';
+} from '../../models/index';
 import {
     type PointListResult,
     PointListResultFromJSON,
     PointListResultToJSON,
-} from '../../models/api/curve/PointListResult';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type StringResult,
     StringResultFromJSON,
     StringResultToJSON,
-} from '../../models/api/core/StringResult';
+} from '../../models/index';
 import {
     type Vector2Result,
     Vector2ResultFromJSON,
     Vector2ResultToJSON,
-} from '../../models/api/core/Vector2Result';
+} from '../../models/index';
 
 /**
  * 

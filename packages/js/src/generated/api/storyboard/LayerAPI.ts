@@ -17,122 +17,122 @@ import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type CreateAnimationRequest,
     CreateAnimationRequestFromJSON,
     CreateAnimationRequestToJSON,
-} from '../../models/api/storyboard/CreateAnimationRequest';
+} from '../../models/index';
 import {
     type CreateSampleRequest,
     CreateSampleRequestFromJSON,
     CreateSampleRequestToJSON,
-} from '../../models/api/storyboard/CreateSampleRequest';
+} from '../../models/index';
 import {
     type CreateSpriteRequest,
     CreateSpriteRequestFromJSON,
     CreateSpriteRequestToJSON,
-} from '../../models/api/storyboard/CreateSpriteRequest';
+} from '../../models/index';
 import {
     type GroupAddIndexRequest,
     GroupAddIndexRequestFromJSON,
     GroupAddIndexRequestToJSON,
-} from '../../models/api/storyboard/GroupAddIndexRequest';
+} from '../../models/index';
 import {
     type GroupChangePositionRequest,
     GroupChangePositionRequestFromJSON,
     GroupChangePositionRequestToJSON,
-} from '../../models/api/storyboard/GroupChangePositionRequest';
+} from '../../models/index';
 import {
     type GroupDiscardResult,
     GroupDiscardResultFromJSON,
     GroupDiscardResultToJSON,
-} from '../../models/api/storyboard/GroupDiscardResult';
+} from '../../models/index';
 import {
     type GroupFlushResult,
     GroupFlushResultFromJSON,
     GroupFlushResultToJSON,
-} from '../../models/api/storyboard/GroupFlushResult';
+} from '../../models/index';
 import {
     type GroupIndexesResult,
     GroupIndexesResultFromJSON,
     GroupIndexesResultToJSON,
-} from '../../models/api/storyboard/GroupIndexesResult';
+} from '../../models/index';
 import {
     type GroupRequest,
     GroupRequestFromJSON,
     GroupRequestToJSON,
-} from '../../models/api/storyboard/GroupRequest';
+} from '../../models/index';
 import {
     type GroupReverseDepthRequest,
     GroupReverseDepthRequestFromJSON,
     GroupReverseDepthRequestToJSON,
-} from '../../models/api/storyboard/GroupReverseDepthRequest';
+} from '../../models/index';
 import {
     type Handle,
     HandleFromJSON,
     HandleToJSON,
-} from '../../models/storyboard/Handle';
+} from '../../models/index';
 import {
     type HandleRequest,
     HandleRequestFromJSON,
     HandleRequestToJSON,
-} from '../../models/api/storyboard/HandleRequest';
+} from '../../models/index';
 import {
     type LayerAutopilotCursorCreateRequest,
     LayerAutopilotCursorCreateRequestFromJSON,
     LayerAutopilotCursorCreateRequestToJSON,
-} from '../../models/api/text/LayerAutopilotCursorCreateRequest';
+} from '../../models/index';
 import {
     type LayerConfigureRequest,
     LayerConfigureRequestFromJSON,
     LayerConfigureRequestToJSON,
-} from '../../models/api/storyboard/LayerConfigureRequest';
+} from '../../models/index';
 import {
     type LayerHandle,
     LayerHandleFromJSON,
     LayerHandleToJSON,
-} from '../../models/storyboard/LayerHandle';
+} from '../../models/index';
 import {
     type LayerHitobjectsCreateRequest,
     LayerHitobjectsCreateRequestFromJSON,
     LayerHitobjectsCreateRequestToJSON,
-} from '../../models/api/text/LayerHitobjectsCreateRequest';
+} from '../../models/index';
 import {
     type LayerObjectRequest,
     LayerObjectRequestFromJSON,
     LayerObjectRequestToJSON,
-} from '../../models/api/storyboard/LayerObjectRequest';
+} from '../../models/index';
 import {
     type LayerSpinnerCreateRequest,
     LayerSpinnerCreateRequestFromJSON,
     LayerSpinnerCreateRequestToJSON,
-} from '../../models/api/text/LayerSpinnerCreateRequest';
+} from '../../models/index';
 import {
     type LayerTextCreateRequest,
     LayerTextCreateRequestFromJSON,
     LayerTextCreateRequestToJSON,
-} from '../../models/api/text/LayerTextCreateRequest';
+} from '../../models/index';
 import {
     type OkResult,
     OkResultFromJSON,
     OkResultToJSON,
-} from '../../models/api/core/OkResult';
+} from '../../models/index';
 import {
     type SampleHandle,
     SampleHandleFromJSON,
     SampleHandleToJSON,
-} from '../../models/storyboard/SampleHandle';
+} from '../../models/index';
 import {
     type SamplesResult,
     SamplesResultFromJSON,
     SamplesResultToJSON,
-} from '../../models/api/storyboard/SamplesResult';
+} from '../../models/index';
 import {
     type SpritesResult,
     SpritesResultFromJSON,
     SpritesResultToJSON,
-} from '../../models/api/storyboard/SpritesResult';
+} from '../../models/index';
 
 /**
  * 

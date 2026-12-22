@@ -92,7 +92,6 @@ public class Object2dColorRequest {
 
   public Object2dColorRequest() {
   }
-
   /**
    * Creates a new {@code Object2dColorRequest} with its required fields populated.
    *

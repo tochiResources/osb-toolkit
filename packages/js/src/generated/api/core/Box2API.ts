@@ -17,37 +17,37 @@ import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type Box2CenterRequest,
     Box2CenterRequestFromJSON,
     Box2CenterRequestToJSON,
-} from '../../models/api/core/Box2CenterRequest';
+} from '../../models/index';
 import {
     type Box2ContainsRequest,
     Box2ContainsRequestFromJSON,
     Box2ContainsRequestToJSON,
-} from '../../models/api/core/Box2ContainsRequest';
+} from '../../models/index';
 import {
     type Box2FromCenterSizeRequest,
     Box2FromCenterSizeRequestFromJSON,
     Box2FromCenterSizeRequestToJSON,
-} from '../../models/api/core/Box2FromCenterSizeRequest';
+} from '../../models/index';
 import {
     type Box2Result,
     Box2ResultFromJSON,
     Box2ResultToJSON,
-} from '../../models/api/core/Box2Result';
+} from '../../models/index';
 import {
     type Box2SizeRequest,
     Box2SizeRequestFromJSON,
     Box2SizeRequestToJSON,
-} from '../../models/api/core/Box2SizeRequest';
+} from '../../models/index';
 import {
     type Vector2Result,
     Vector2ResultFromJSON,
     Vector2ResultToJSON,
-} from '../../models/api/core/Vector2Result';
+} from '../../models/index';
 
 /**
  * 

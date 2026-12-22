@@ -105,4 +105,6 @@ class MeshFacesResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MeshFacesResult.model_rebuild(raise_errors=False)
 

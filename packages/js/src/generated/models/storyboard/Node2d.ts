@@ -13,27 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { OsbLayer } from '../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
-import type { LODSpriteInfo } from './LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from './LODSpriteInfo';
-import type { Transform2d } from './Transform2d';
-import {
-    Transform2dFromJSON,
-    Transform2dFromJSONTyped,
-    Transform2dToJSON,
-    Transform2dToJSONTyped,
-} from './Transform2d';
 import type { ActiveSpan } from './ActiveSpan';
 import {
     ActiveSpanFromJSON,
@@ -41,41 +20,6 @@ import {
     ActiveSpanToJSON,
     ActiveSpanToJSONTyped,
 } from './ActiveSpan';
-import type { Mesh2d } from './Mesh2d';
-import {
-    Mesh2dFromJSON,
-    Mesh2dFromJSONTyped,
-    Mesh2dToJSON,
-    Mesh2dToJSONTyped,
-} from './Mesh2d';
-import type { TransformTimeline2d } from './TransformTimeline2d';
-import {
-    TransformTimeline2dFromJSON,
-    TransformTimeline2dFromJSONTyped,
-    TransformTimeline2dToJSON,
-    TransformTimeline2dToJSONTyped,
-} from './TransformTimeline2d';
-import type { Sprite2d } from './Sprite2d';
-import {
-    Sprite2dFromJSON,
-    Sprite2dFromJSONTyped,
-    Sprite2dToJSON,
-    Sprite2dToJSONTyped,
-} from './Sprite2d';
-import type { Triangle2d } from './Triangle2d';
-import {
-    Triangle2dFromJSON,
-    Triangle2dFromJSONTyped,
-    Triangle2dToJSON,
-    Triangle2dToJSONTyped,
-} from './Triangle2d';
-import type { Line2d } from './Line2d';
-import {
-    Line2dFromJSON,
-    Line2dFromJSONTyped,
-    Line2dToJSON,
-    Line2dToJSONTyped,
-} from './Line2d';
 import type { DOFSpriteInfo } from './DOFSpriteInfo';
 import {
     DOFSpriteInfoFromJSON,
@@ -83,6 +27,62 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from './DOFSpriteInfo';
+import type { Line2d } from './Line2d';
+import {
+    Line2dFromJSON,
+    Line2dFromJSONTyped,
+    Line2dToJSON,
+    Line2dToJSONTyped,
+} from './Line2d';
+import type { LODSpriteInfo } from './LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from './LODSpriteInfo';
+import type { Mesh2d } from './Mesh2d';
+import {
+    Mesh2dFromJSON,
+    Mesh2dFromJSONTyped,
+    Mesh2dToJSON,
+    Mesh2dToJSONTyped,
+} from './Mesh2d';
+import type { OsbLayer } from '../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
+import type { Sprite2d } from './Sprite2d';
+import {
+    Sprite2dFromJSON,
+    Sprite2dFromJSONTyped,
+    Sprite2dToJSON,
+    Sprite2dToJSONTyped,
+} from './Sprite2d';
+import type { Transform2d } from './Transform2d';
+import {
+    Transform2dFromJSON,
+    Transform2dFromJSONTyped,
+    Transform2dToJSON,
+    Transform2dToJSONTyped,
+} from './Transform2d';
+import type { TransformTimeline2d } from './TransformTimeline2d';
+import {
+    TransformTimeline2dFromJSON,
+    TransformTimeline2dFromJSONTyped,
+    TransformTimeline2dToJSON,
+    TransformTimeline2dToJSONTyped,
+} from './TransformTimeline2d';
+import type { Triangle2d } from './Triangle2d';
+import {
+    Triangle2dFromJSON,
+    Triangle2dFromJSONTyped,
+    Triangle2dToJSON,
+    Triangle2dToJSONTyped,
+} from './Triangle2d';
 
 /**
  * A node in a plain 2D scene tree.

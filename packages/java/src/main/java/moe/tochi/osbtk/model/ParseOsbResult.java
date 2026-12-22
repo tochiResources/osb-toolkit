@@ -63,7 +63,6 @@ public class ParseOsbResult {
 
   public ParseOsbResult() {
   }
-
   /**
    * Creates a new {@code ParseOsbResult} with its required fields populated.
    *

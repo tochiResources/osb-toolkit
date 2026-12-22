@@ -64,7 +64,6 @@ public class ImageGradientMap {
 
   public ImageGradientMap() {
   }
-
   /**
    * Creates a new {@code ImageGradientMap} with its required fields populated.
    *

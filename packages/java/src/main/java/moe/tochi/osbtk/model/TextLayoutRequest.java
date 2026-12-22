@@ -70,7 +70,6 @@ public class TextLayoutRequest {
 
   public TextLayoutRequest() {
   }
-
   /**
    * Creates a new {@code TextLayoutRequest} with its required fields populated.
    *

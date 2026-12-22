@@ -64,7 +64,6 @@ public class ParseObjRequest {
 
   public ParseObjRequest() {
   }
-
   /**
    * Creates a new {@code ParseObjRequest} with its required fields populated.
    *

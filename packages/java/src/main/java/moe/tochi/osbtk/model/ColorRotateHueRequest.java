@@ -64,7 +64,6 @@ public class ColorRotateHueRequest {
 
   public ColorRotateHueRequest() {
   }
-
   /**
    * Creates a new {@code ColorRotateHueRequest} with its required fields populated.
    *

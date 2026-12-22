@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { FrameStatsReport } from '../../diagnostics/FrameStatsReport';
-import {
-    FrameStatsReportFromJSON,
-    FrameStatsReportFromJSONTyped,
-    FrameStatsReportToJSON,
-    FrameStatsReportToJSONTyped,
-} from '../../diagnostics/FrameStatsReport';
 import type { DiagnosticReport } from '../../diagnostics/DiagnosticReport';
 import {
     DiagnosticReportFromJSON,
@@ -27,6 +20,13 @@ import {
     DiagnosticReportToJSON,
     DiagnosticReportToJSONTyped,
 } from '../../diagnostics/DiagnosticReport';
+import type { FrameStatsReport } from '../../diagnostics/FrameStatsReport';
+import {
+    FrameStatsReportFromJSON,
+    FrameStatsReportFromJSONTyped,
+    FrameStatsReportToJSON,
+    FrameStatsReportToJSONTyped,
+} from '../../diagnostics/FrameStatsReport';
 
 /**
  * The worst sampled frames plus the findings above the load limits.

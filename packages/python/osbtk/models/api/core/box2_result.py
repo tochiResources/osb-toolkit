@@ -102,4 +102,6 @@ class Box2Result(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Box2Result.model_rebuild(raise_errors=False)
 

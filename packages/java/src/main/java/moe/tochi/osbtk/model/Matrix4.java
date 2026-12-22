@@ -60,7 +60,6 @@ public class Matrix4 {
 
   public Matrix4() {
   }
-
   /**
    * Creates a new {@code Matrix4} with its required fields populated.
    *

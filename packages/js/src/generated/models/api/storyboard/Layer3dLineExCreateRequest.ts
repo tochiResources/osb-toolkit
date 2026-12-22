@@ -20,6 +20,13 @@ import {
     Layer3dToJSON,
     Layer3dToJSONTyped,
 } from '../../storyboard/Layer3d';
+import type { Line3dExCreateRequest } from './Line3dExCreateRequest';
+import {
+    Line3dExCreateRequestFromJSON,
+    Line3dExCreateRequestFromJSONTyped,
+    Line3dExCreateRequestToJSON,
+    Line3dExCreateRequestToJSONTyped,
+} from './Line3dExCreateRequest';
 
 /**
  * Create an extended 3D line (edge/cap sprites) on a layer.

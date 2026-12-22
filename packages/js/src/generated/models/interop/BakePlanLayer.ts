@@ -20,13 +20,6 @@ import {
     AeLayerTypeToJSON,
     AeLayerTypeToJSONTyped,
 } from './AeLayerType';
-import type { LayerTreatment } from './LayerTreatment';
-import {
-    LayerTreatmentFromJSON,
-    LayerTreatmentFromJSONTyped,
-    LayerTreatmentToJSON,
-    LayerTreatmentToJSONTyped,
-} from './LayerTreatment';
 import type { BakeOutput } from './BakeOutput';
 import {
     BakeOutputFromJSON,
@@ -34,6 +27,13 @@ import {
     BakeOutputToJSON,
     BakeOutputToJSONTyped,
 } from './BakeOutput';
+import type { LayerTreatment } from './LayerTreatment';
+import {
+    LayerTreatmentFromJSON,
+    LayerTreatmentFromJSONTyped,
+    LayerTreatmentToJSON,
+    LayerTreatmentToJSONTyped,
+} from './LayerTreatment';
 
 /**
  * One classified layer.

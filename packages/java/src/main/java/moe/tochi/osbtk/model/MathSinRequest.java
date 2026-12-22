@@ -58,7 +58,6 @@ public class MathSinRequest {
 
   public MathSinRequest() {
   }
-
   /**
    * Creates a new {@code MathSinRequest} with its required fields populated.
    *

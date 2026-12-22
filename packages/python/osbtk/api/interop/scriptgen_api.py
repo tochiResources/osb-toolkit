@@ -15,11 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.interop.generated_file import GeneratedFile
-from osbtk.models.interop.generated_files import GeneratedFiles
-from osbtk.models.api.interop.scriptgen_ae_brew_request import ScriptgenAeBrewRequest
-from osbtk.models.api.interop.scriptgen_sdk_request import ScriptgenSdkRequest
-from osbtk.models.api.interop.scriptgen_storybrew_request import ScriptgenStorybrewRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

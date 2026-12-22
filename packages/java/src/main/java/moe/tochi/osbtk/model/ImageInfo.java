@@ -83,7 +83,6 @@ public class ImageInfo {
 
   public ImageInfo() {
   }
-
   /**
    * Creates a new {@code ImageInfo} with its required fields populated.
    *

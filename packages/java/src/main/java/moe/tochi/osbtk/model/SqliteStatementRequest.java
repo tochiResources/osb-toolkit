@@ -69,7 +69,6 @@ public class SqliteStatementRequest {
 
   public SqliteStatementRequest() {
   }
-
   /**
    * Creates a new {@code SqliteStatementRequest} with its required fields populated.
    *

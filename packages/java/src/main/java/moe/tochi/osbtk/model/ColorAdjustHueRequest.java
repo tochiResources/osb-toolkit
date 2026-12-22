@@ -64,7 +64,6 @@ public class ColorAdjustHueRequest {
 
   public ColorAdjustHueRequest() {
   }
-
   /**
    * Creates a new {@code ColorAdjustHueRequest} with its required fields populated.
    *

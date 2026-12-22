@@ -64,7 +64,6 @@ public class GeneratorSelectMapsetRequest {
 
   public GeneratorSelectMapsetRequest() {
   }
-
   /**
    * Creates a new {@code GeneratorSelectMapsetRequest} with its required fields populated.
    *

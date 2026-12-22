@@ -110,4 +110,6 @@ class Vector2DotRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector2DotRequest.model_rebuild(raise_errors=False)
 

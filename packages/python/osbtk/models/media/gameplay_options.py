@@ -136,4 +136,6 @@ class GameplayOptions(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GameplayOptions.model_rebuild(raise_errors=False)
 

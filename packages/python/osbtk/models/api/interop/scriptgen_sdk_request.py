@@ -112,4 +112,6 @@ class ScriptgenSdkRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ScriptgenSdkRequest.model_rebuild(raise_errors=False)
 

@@ -48555,6 +48555,7 @@
           "method": "absolute",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -48657,6 +48658,7 @@
           "method": "append",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoWriteOptions",
           "overloads": [
             {
@@ -48714,6 +48716,7 @@
           "method": "appendBlob",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoWriteBlobOptions",
           "overloads": [
             {
@@ -48828,6 +48831,7 @@
           "method": "appendBuffer",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoWriteBufferOptions",
           "overloads": [
             {
@@ -48942,6 +48946,7 @@
           "method": "appendString",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoWriteTextOptions",
           "overloads": [
             {
@@ -49113,6 +49118,7 @@
           "method": "cancelStream",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoStreamIdOptions",
           "overloads": [
             {
@@ -49215,6 +49221,7 @@
           "method": "closeReadStream",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoStreamIdOptions",
           "overloads": [
             {
@@ -49317,6 +49324,7 @@
           "method": "closeWriteStream",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoStreamIdOptions",
           "overloads": [
             {
@@ -49419,6 +49427,7 @@
           "method": "copy",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoTransferOptions",
           "overloads": [
             {
@@ -49533,6 +49542,7 @@
           "method": "createDirAll",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -49635,6 +49645,7 @@
           "method": "createTempDir",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoCreateTempDirOptions",
           "overloads": [
             {
@@ -49732,7 +49743,8 @@
           "class": "IO",
           "method": "environment",
           "static": true,
-          "runtime": false
+          "runtime": false,
+          "async": true
         }
       }
     },
@@ -49799,6 +49811,7 @@
           "method": "exists",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -49901,6 +49914,7 @@
           "method": "exportOsb",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "ExportOsbOptions",
           "overloads": [
             {
@@ -49969,6 +49983,7 @@
           "method": "exportOsu",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "ExportOsuOptions",
           "overloads": [
             {
@@ -50020,6 +50035,7 @@
           "method": "exportOsz",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "OszExportOptions",
           "overloads": [
             {
@@ -50077,6 +50093,7 @@
           "method": "exportStoryboard",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "ExportStoryboardOptions",
           "overloads": [
             {
@@ -50145,6 +50162,7 @@
           "method": "fileSize",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -50247,6 +50265,7 @@
           "method": "importOsb",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -50298,6 +50317,7 @@
           "method": "importOsu",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -50349,6 +50369,7 @@
           "method": "importOsz",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "OszImportOptions",
           "overloads": [
             {
@@ -50406,6 +50427,7 @@
           "method": "injectOsuEvents",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "InjectOsuEventsOptions",
           "overloads": [
             {
@@ -50503,7 +50525,8 @@
           "class": "IO",
           "method": "installGlobalHost",
           "static": true,
-          "runtime": false
+          "runtime": false,
+          "async": true
         }
       }
     },
@@ -50570,6 +50593,7 @@
           "method": "isDir",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -50672,6 +50696,7 @@
           "method": "isFile",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -50774,6 +50799,7 @@
           "method": "list",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -50825,6 +50851,7 @@
           "method": "listEntries",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoListEntriesOptions",
           "overloads": [
             {
@@ -51012,6 +51039,7 @@
           "method": "modifiedTime",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -51114,6 +51142,7 @@
           "method": "openReadStream",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -51216,6 +51245,7 @@
           "method": "openWriteStream",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -51318,6 +51348,7 @@
           "method": "read",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -51369,6 +51400,7 @@
           "method": "readBlob",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -51471,6 +51503,7 @@
           "method": "readBuffer",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -51573,6 +51606,7 @@
           "method": "readStreamChunk",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoReadStreamChunkOptions",
           "overloads": [
             {
@@ -51709,6 +51743,7 @@
           "method": "readString",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -51862,6 +51897,7 @@
           "method": "removeDir",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -51913,6 +51949,7 @@
           "method": "removeDirAll",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -52066,6 +52103,7 @@
           "method": "removeFile",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -52168,6 +52206,7 @@
           "method": "rename",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoTransferOptions",
           "overloads": [
             {
@@ -52282,6 +52321,7 @@
           "method": "setModifiedTime",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoSetModifiedOptions",
           "overloads": [
             {
@@ -52418,6 +52458,7 @@
           "method": "stat",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -52509,7 +52550,8 @@
           "class": "IO",
           "method": "tempDir",
           "static": true,
-          "runtime": false
+          "runtime": false,
+          "async": true
         }
       }
     },
@@ -52576,6 +52618,7 @@
           "method": "tempPath",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoTempPathOptions",
           "overloads": [
             {
@@ -52684,6 +52727,7 @@
           "method": "touch",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "PathOptions",
           "overloads": [
             {
@@ -52786,6 +52830,7 @@
           "method": "write",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoWriteOptions",
           "overloads": [
             {
@@ -52843,6 +52888,7 @@
           "method": "writeBlob",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoWriteBlobOptions",
           "overloads": [
             {
@@ -52957,6 +53003,7 @@
           "method": "writeBuffer",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoWriteBufferOptions",
           "overloads": [
             {
@@ -53071,6 +53118,7 @@
           "method": "writeStreamChunk",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoWriteStreamChunkOptions",
           "overloads": [
             {
@@ -53185,6 +53233,7 @@
           "method": "writeString",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "IoWriteTextOptions",
           "overloads": [
             {
@@ -60041,6 +60090,7 @@
           "method": "exportStoryboardVideo",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "StoryboardVideoOptions",
           "overloads": [
             {
@@ -60384,6 +60434,7 @@
           "method": "info",
           "static": true,
           "runtime": false,
+          "async": true,
           "options": "MediaInfoOptions",
           "overloads": [
             {

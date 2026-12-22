@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
-import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
-} from '../../command/StoryboardCommandKind';
 import type { StoryboardCommand } from '../../command/StoryboardCommand';
 import {
     StoryboardCommandFromJSON,
@@ -27,6 +20,13 @@ import {
     StoryboardCommandToJSON,
     StoryboardCommandToJSONTyped,
 } from '../../command/StoryboardCommand';
+import type { StoryboardCommandKind } from '../../command/StoryboardCommandKind';
+import {
+    StoryboardCommandKindFromJSON,
+    StoryboardCommandKindFromJSONTyped,
+    StoryboardCommandKindToJSON,
+    StoryboardCommandKindToJSONTyped,
+} from '../../command/StoryboardCommandKind';
 
 /**
  * Select commands matching a kind and/or time range without mutating the input.

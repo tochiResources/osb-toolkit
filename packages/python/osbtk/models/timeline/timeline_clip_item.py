@@ -46,7 +46,7 @@ class TimelineClipItem(BaseModel):
     def __init__(
         self,
         channel: Channel2d = _MODEL_FIELD_UNSET,
-        start: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        start: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -107,4 +107,6 @@ class TimelineClipItem(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineClipItem.model_rebuild(raise_errors=False)
 

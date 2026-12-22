@@ -153,4 +153,6 @@ class KeyframeRandomizeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+KeyframeRandomizeRequest.model_rebuild(raise_errors=False)
 

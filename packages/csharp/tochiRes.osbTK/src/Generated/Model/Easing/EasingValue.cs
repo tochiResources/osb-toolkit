@@ -209,7 +209,6 @@ namespace tochiRes.osbTK.Model
             throw new InvalidDataException("The JSON string " + jsonString + " cannot be deserialized into any schema defined.");
         }
 
-
         /// <summary>
         /// To validate all properties of the instance
         /// </summary>
@@ -242,7 +241,6 @@ namespace tochiRes.osbTK.Model
             }
             JToken.Parse(json).WriteTo(writer);
         }
-
         /// <summary>
         /// To convert a JSON string into an object
         /// </summary>
@@ -260,7 +258,6 @@ namespace tochiRes.osbTK.Model
             JToken token = JToken.Load(reader);
             return EasingValue.FromJson(token.ToString(Formatting.None));
         }
-
         /// <summary>
         /// Check if the object can be converted
         /// </summary>

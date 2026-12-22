@@ -64,7 +64,6 @@ public class ColorFadeInRequest {
 
   public ColorFadeInRequest() {
   }
-
   /**
    * Creates a new {@code ColorFadeInRequest} with its required fields populated.
    *

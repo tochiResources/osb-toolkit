@@ -102,4 +102,6 @@ class DiagnoseBeatmapRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+DiagnoseBeatmapRequest.model_rebuild(raise_errors=False)
 

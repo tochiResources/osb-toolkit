@@ -75,7 +75,6 @@ public class OriginResolveAnchor3dRequest {
 
   public OriginResolveAnchor3dRequest() {
   }
-
   /**
    * Creates a new {@code OriginResolveAnchor3dRequest} with its required fields populated.
    *

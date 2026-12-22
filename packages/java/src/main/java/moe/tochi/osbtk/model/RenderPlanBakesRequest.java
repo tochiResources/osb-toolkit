@@ -66,7 +66,6 @@ public class RenderPlanBakesRequest {
 
   public RenderPlanBakesRequest() {
   }
-
   /**
    * Creates a new {@code RenderPlanBakesRequest} with its required fields populated.
    *

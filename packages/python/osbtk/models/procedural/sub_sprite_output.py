@@ -51,13 +51,13 @@ class SubSpriteOutput(BaseModel):
 
     def __init__(
         self,
-        depth: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        index: List[Annotated[int, Field(strict=True, ge=0)]] = _MODEL_FIELD_UNSET,
-        origin: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        depth: float = _MODEL_FIELD_UNSET,
+        index: List[int] = _MODEL_FIELD_UNSET,
+        origin: int = _MODEL_FIELD_UNSET,
         position: Vector2 = _MODEL_FIELD_UNSET,
-        rotation: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        rotation: float = _MODEL_FIELD_UNSET,
         scale: Vector2 = _MODEL_FIELD_UNSET,
-        uv: List[List[Union[StrictFloat, StrictInt]]] = _MODEL_FIELD_UNSET,
+        uv: List[List[float]] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -136,4 +136,6 @@ class SubSpriteOutput(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SubSpriteOutput.model_rebuild(raise_errors=False)
 

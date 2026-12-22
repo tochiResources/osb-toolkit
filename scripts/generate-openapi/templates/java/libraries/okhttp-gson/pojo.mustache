@@ -41,12 +41,13 @@ import {{invokerPackage}}.JSON;
 {{#vendorExtensions.x-class-extra-annotation}}
 {{{.}}}
 {{/vendorExtensions.x-class-extra-annotation}}
-public class {{classname}} {{#parent}}extends {{{.}}} {{/parent}}{{#vendorExtensions.x-implements}}{{#-first}}implements {{{.}}}{{/-first}}{{^-first}}, {{{.}}}{{/-first}}{{#-last}} {{/-last}}{{/vendorExtensions.x-implements}}{
+public class {{classname}} {{#parent}}extends {{{.}}} {{/parent}}{{^parent}}{{#vendorExtensions.x-osbtk-parent}}extends {{{.}}} {{/vendorExtensions.x-osbtk-parent}}{{/parent}}{{#vendorExtensions.x-implements}}{{#-first}}implements {{{.}}}{{/-first}}{{^-first}}, {{{.}}}{{/-first}}{{#-last}} {{/-last}}{{/vendorExtensions.x-implements}}{
 {{#serializableModel}}
   private static final long serialVersionUID = 1L;
 
 {{/serializableModel}}
   {{#vars}}
+  {{^vendorExtensions.x-osbtk-inherited}}
     {{#isEnum}}
     {{^isContainer}}
 {{>modelInnerEnum}}
@@ -76,6 +77,7 @@ public class {{classname}} {{#parent}}extends {{{.}}} {{/parent}}{{#vendorExtens
   {{>nullable_var_annotations}}{{! prevent indent}}
   {{#isDiscriminator}}protected{{/isDiscriminator}}{{^isDiscriminator}}private{{/isDiscriminator}} {{{datatypeWithEnum}}} {{name}}{{#defaultValue}} = {{{.}}}{{/defaultValue}};
 
+  {{/vendorExtensions.x-osbtk-inherited}}
   {{/vars}}
   public {{classname}}() {
     {{#parent}}
@@ -94,22 +96,9 @@ public class {{classname}} {{#parent}}extends {{{.}}} {{/parent}}{{#vendorExtens
     {{/discriminator.isEnum}}
     {{/discriminator}}
   }
-  {{#vendorExtensions.x-has-readonly-properties}}
-  {{^withXml}}
-
-  public {{classname}}(
-  {{#readOnlyVars}}
-     {{{datatypeWithEnum}}} {{name}}{{^-last}}, {{/-last}}
-  {{/readOnlyVars}}
-  ) {
-    this();
-  {{#readOnlyVars}}
-    this.{{name}} = {{name}};
-  {{/readOnlyVars}}
-  }
-  {{/withXml}}
-  {{/vendorExtensions.x-has-readonly-properties}}
+{{>javaConstructors}}
   {{#vars}}
+  {{^vendorExtensions.x-osbtk-inherited}}
 
   {{^isReadOnly}}
   {{#deprecated}}
@@ -187,6 +176,7 @@ public class {{classname}} {{#parent}}extends {{{.}}} {{/parent}}{{#vendorExtens
     this.{{name}} = {{name}};
   }
   {{/isReadOnly}}
+  {{/vendorExtensions.x-osbtk-inherited}}
 
   {{/vars}}
 {{>libraries/okhttp-gson/additional_properties}}
@@ -206,7 +196,7 @@ public class {{classname}} {{#parent}}extends {{{.}}} {{/parent}}{{#vendorExtens
       return false;
     }{{#hasVars}}
     {{classname}} {{classVarName}} = ({{classname}}) o;
-    return {{#vars}}{{#isByteArray}}Arrays{{/isByteArray}}{{^isByteArray}}Objects{{/isByteArray}}.equals(this.{{name}}, {{classVarName}}.{{name}}){{^-last}} &&
+    return {{#vars}}{{#isByteArray}}Arrays{{/isByteArray}}{{^isByteArray}}Objects{{/isByteArray}}.equals({{#vendorExtensions.x-osbtk-inherited}}super.{{getter}}(){{/vendorExtensions.x-osbtk-inherited}}{{^vendorExtensions.x-osbtk-inherited}}this.{{name}}{{/vendorExtensions.x-osbtk-inherited}}, {{#vendorExtensions.x-osbtk-inherited}}{{classVarName}}.{{getter}}(){{/vendorExtensions.x-osbtk-inherited}}{{^vendorExtensions.x-osbtk-inherited}}{{classVarName}}.{{name}}{{/vendorExtensions.x-osbtk-inherited}}){{^-last}} &&
         {{/-last}}{{/vars}}{{#isAdditionalPropertiesTrue}}{{^vendorExtensions.x-inherits-additional-properties}}&&
         Objects.equals(this.additionalProperties, {{classVarName}}.additionalProperties){{/vendorExtensions.x-inherits-additional-properties}}{{/isAdditionalPropertiesTrue}}{{#parent}} &&
         super.equals(o){{/parent}};{{/hasVars}}{{^hasVars}}
@@ -224,7 +214,7 @@ public class {{classname}} {{#parent}}extends {{{.}}} {{/parent}}{{#vendorExtens
     return HashCodeBuilder.reflectionHashCode(this);
   {{/useReflectionEqualsHashCode}}
   {{^useReflectionEqualsHashCode}}
-    return Objects.hash({{#vars}}{{^isByteArray}}{{name}}{{/isByteArray}}{{#isByteArray}}Arrays.hashCode({{name}}){{/isByteArray}}{{^-last}}, {{/-last}}{{/vars}}{{#parent}}{{#hasVars}}, {{/hasVars}}super.hashCode(){{/parent}}{{#isAdditionalPropertiesTrue}}{{^vendorExtensions.x-inherits-additional-properties}}{{#hasVars}}, {{/hasVars}}{{^hasVars}}{{#parent}}, {{/parent}}{{/hasVars}}additionalProperties{{/vendorExtensions.x-inherits-additional-properties}}{{/isAdditionalPropertiesTrue}});
+    return Objects.hash({{#vars}}{{^isByteArray}}{{#vendorExtensions.x-osbtk-inherited}}super.{{getter}}(){{/vendorExtensions.x-osbtk-inherited}}{{^vendorExtensions.x-osbtk-inherited}}{{name}}{{/vendorExtensions.x-osbtk-inherited}}{{/isByteArray}}{{#isByteArray}}{{#vendorExtensions.x-osbtk-inherited}}super.{{getter}}(){{/vendorExtensions.x-osbtk-inherited}}{{^vendorExtensions.x-osbtk-inherited}}Arrays.hashCode({{name}}){{/vendorExtensions.x-osbtk-inherited}}{{/isByteArray}}{{^-last}}, {{/-last}}{{/vars}}{{#parent}}{{#hasVars}}, {{/hasVars}}super.hashCode(){{/parent}}{{#isAdditionalPropertiesTrue}}{{^vendorExtensions.x-inherits-additional-properties}}{{#hasVars}}, {{/hasVars}}{{^hasVars}}{{#parent}}, {{/parent}}{{/hasVars}}additionalProperties{{/vendorExtensions.x-inherits-additional-properties}}{{/isAdditionalPropertiesTrue}});
   {{/useReflectionEqualsHashCode}}
   }{{#vendorExtensions.x-jackson-optional-nullable-helpers}}
 
@@ -243,7 +233,7 @@ public class {{classname}} {{#parent}}extends {{{.}}} {{/parent}}{{#vendorExtens
     sb.append("    ").append(toIndentedString(super.toString())).append("\n");
     {{/parent}}
     {{#vars}}
-    sb.append("    {{name}}: ").append({{#isPassword}}"*"{{/isPassword}}{{^isPassword}}toIndentedString({{name}}){{/isPassword}}).append("\n");
+    sb.append("    {{name}}: ").append({{#isPassword}}"*"{{/isPassword}}{{^isPassword}}toIndentedString({{#vendorExtensions.x-osbtk-inherited}}super.{{getter}}(){{/vendorExtensions.x-osbtk-inherited}}{{^vendorExtensions.x-osbtk-inherited}}{{name}}{{/vendorExtensions.x-osbtk-inherited}}){{/isPassword}}).append("\n");
     {{/vars}}
 {{#isAdditionalPropertiesTrue}}
 {{^vendorExtensions.x-inherits-additional-properties}}
@@ -530,7 +520,7 @@ public class {{classname}} {{#parent}}extends {{{.}}} {{/parent}}{{#vendorExtens
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!{{classname}}.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != {{classname}}.class) {
          return null; // this class only serializes '{{classname}}' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

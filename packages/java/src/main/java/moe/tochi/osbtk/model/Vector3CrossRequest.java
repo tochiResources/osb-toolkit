@@ -64,7 +64,6 @@ public class Vector3CrossRequest {
 
   public Vector3CrossRequest() {
   }
-
   /**
    * Creates a new {@code Vector3CrossRequest} with its required fields populated.
    *

@@ -43,7 +43,7 @@ class RandomResult(BaseModel):
 
     def __init__(
         self,
-        value: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        value: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class RandomResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+RandomResult.model_rebuild(raise_errors=False)
 

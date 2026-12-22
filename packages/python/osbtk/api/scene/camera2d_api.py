@@ -15,18 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.scene.camera2d_configure_request import Camera2dConfigureRequest
-from osbtk.models.api.scene.camera2d_distance_request import Camera2dDistanceRequest
-from osbtk.models.scene.camera2d_info import Camera2dInfo
-from osbtk.models.api.scene.camera2d_request import Camera2dRequest
-from osbtk.models.scene.camera2d_state import Camera2dState
-from osbtk.models.api.scene.camera2d_state_request import Camera2dStateRequest
-from osbtk.models.api.scene.camera2d_time_request import Camera2dTimeRequest
-from osbtk.models.api.color.color_result import ColorResult
-from osbtk.models.api.media.lod_sample_result import LodSampleResult
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.core.vector2_result import Vector2Result
-from osbtk.models.api.scene.world_dof_result import WorldDofResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

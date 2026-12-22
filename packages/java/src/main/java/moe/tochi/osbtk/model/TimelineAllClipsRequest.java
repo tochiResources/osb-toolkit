@@ -59,7 +59,6 @@ public class TimelineAllClipsRequest {
 
   public TimelineAllClipsRequest() {
   }
-
   /**
    * Creates a new {@code TimelineAllClipsRequest} with its required fields populated.
    *

@@ -15,15 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.bool_result import BoolResult
-from osbtk.models.api.core.helper_request import HelperRequest
-from osbtk.models.api.core.helper_result import HelperResult
-from osbtk.models.api.storyboarding.origin_get_origin_vector_request import OriginGetOriginVectorRequest
-from osbtk.models.api.storyboarding.origin_in_screen_bounds_request import OriginInScreenBoundsRequest
-from osbtk.models.api.storyboarding.origin_resolve_anchor3d_request import OriginResolveAnchor3dRequest
-from osbtk.models.api.storyboarding.origin_resolve_anchor_request import OriginResolveAnchorRequest
-from osbtk.models.api.core.vector2_result import Vector2Result
-from osbtk.models.api.core.vector3_result import Vector3Result
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

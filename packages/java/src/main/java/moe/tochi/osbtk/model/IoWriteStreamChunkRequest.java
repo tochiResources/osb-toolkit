@@ -65,7 +65,6 @@ public class IoWriteStreamChunkRequest {
 
   public IoWriteStreamChunkRequest() {
   }
-
   /**
    * Creates a new {@code IoWriteStreamChunkRequest} with its required fields populated.
    *

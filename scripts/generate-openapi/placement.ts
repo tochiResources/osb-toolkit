@@ -9,7 +9,7 @@ import {
 } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { modelSegments, pascalName, relativeSpecifier, tagCategory } from '../layout';
+import { modelSegments, pascalName, tagCategory } from './layout';
 
 function moveToCategory(root: string, relative: string, target: string): void {
   const from = join(root, relative);
@@ -18,76 +18,40 @@ function moveToCategory(root: string, relative: string, target: string): void {
   renameSync(from, to);
 }
 
-/** Rewrites relative `.ts` imports after model/API files move into category folders. */
-export function restructureTypeScriptGenerated(root: string): void {
+/** Moves generated TypeScript files into category folders and writes barrels. */
+export function placementTypeScript(root: string): void {
   const modelsDir = join(root, 'models');
   const modelNames = readdirSync(modelsDir)
     .filter(file => file.endsWith('.ts') && file !== 'index.ts')
     .map(file => file.slice(0, -'.ts'.length));
-  const modelPaths = new Map(
-    modelNames.map(name => [name, [...modelSegments(name), name] as string[]])
-  );
-
-  const apiDir = join(root, 'api');
-  const apiNames = readdirSync(apiDir)
-    .filter(file => file.endsWith('.ts') && file !== 'index.ts')
-    .map(file => file.slice(0, -'.ts'.length));
-  const apiPaths = new Map(
-    apiNames.map(name => {
-      const tag = name.slice(0, -'API'.length);
-      return [name, ['api', tagCategory(tag), name] as string[]];
-    })
-  );
-
-  const rewrite = (text: string, fromSegments: string[]): string =>
-    text.replace(/(from\s+['"])(\.[^'"]+)(['"])/g, (match, head, specifier: string, tail) => {
-      let target: string[] | undefined;
-      if (specifier === '../runtime') {
-        target = ['runtime'];
-      } else if (specifier.startsWith('../models/')) {
-        target = modelPaths.get(specifier.slice('../models/'.length));
-      } else if (specifier.startsWith('./') && fromSegments[0] === 'models') {
-        target = modelPaths.get(specifier.slice('./'.length));
-      } else if (specifier.startsWith('../api/')) {
-        target = apiPaths.get(specifier.slice('../api/'.length));
-      } else if (specifier.startsWith('./') && fromSegments[0] === 'api') {
-        target = apiPaths.get(specifier.slice('./'.length));
-      }
-      if (!target) return match;
-      return `${head}${relativeSpecifier(fromSegments, target)}${tail}`;
-    });
-
   for (const name of modelNames) {
     const source = join(modelsDir, `${name}.ts`);
     const segments = modelSegments(name);
-    const text = rewrite(readFileSync(source, 'utf8'), segments);
     const destination = join(modelsDir, ...segments.slice(1), `${name}.ts`);
     mkdirSync(dirname(destination), { recursive: true });
-    writeFileSync(destination, text, 'utf8');
-    rmSync(source, { force: true });
+    renameSync(source, destination);
   }
   writeFileSync(
     join(modelsDir, 'index.ts'),
     `${modelNames
       .slice()
       .sort()
-      .map(name => {
-        const segments = modelSegments(name);
-        return `export * from './${segments.slice(1).join('/')}/${name}';`;
-      })
+      .map(name => `export * from './${modelSegments(name).slice(1).join('/')}/${name}';`)
       .join('\n')}\n`,
     'utf8'
   );
 
+  const apiDir = join(root, 'api');
+  const apiNames = readdirSync(apiDir)
+    .filter(file => file.endsWith('.ts') && file !== 'index.ts')
+    .map(file => file.slice(0, -'.ts'.length));
   for (const name of apiNames) {
     const source = join(apiDir, `${name}.ts`);
     const tag = name.slice(0, -'API'.length);
     const category = tagCategory(tag);
-    const text = rewrite(readFileSync(source, 'utf8'), ['api', category]);
     const destination = join(apiDir, category, `${name}.ts`);
     mkdirSync(dirname(destination), { recursive: true });
-    writeFileSync(destination, text, 'utf8');
-    rmSync(source, { force: true });
+    renameSync(source, destination);
   }
   writeFileSync(
     join(apiDir, 'index.ts'),
@@ -103,8 +67,8 @@ export function restructureTypeScriptGenerated(root: string): void {
   );
 }
 
-/** Rewrites Python `osbtk.models.*`/`osbtk.api.*` imports after category moves. */
-export function restructurePythonGenerated(root: string): void {
+/** Moves generated Python modules into category packages and writes barrels. */
+export function placementPython(root: string): void {
   const modelsDir = join(root, 'models');
   const apiDir = join(root, 'api');
 
@@ -147,22 +111,6 @@ export function restructurePythonGenerated(root: string): void {
     apiCategoryByModule.set(module, tagCategory(tag));
   }
 
-  const rewrite = (text: string, packageName: 'models' | 'api'): string =>
-    text.replace(
-      new RegExp(`from osbtk\\.${packageName}\\.(\\w+) import`, 'g'),
-      (match, module: string) => {
-        const segments =
-          packageName === 'models'
-            ? modelSegmentsByModule.get(module)
-            : apiCategoryByModule.has(module)
-              ? [apiCategoryByModule.get(module)!]
-              : undefined;
-        return segments
-          ? `from osbtk.${packageName}.${segments.join('.')}.${module} import`
-          : match;
-      }
-    );
-
   const modelEntriesBySegments = new Map<string, { module: string; export: string }[]>();
   for (const file of modelFiles) {
     const module = file.slice(0, -'.py'.length);
@@ -173,11 +121,9 @@ export function restructurePythonGenerated(root: string): void {
     modelEntriesBySegments.set(key, entries);
 
     const source = join(modelsDir, file);
-    const text = rewrite(readFileSync(source, 'utf8'), 'models');
     const destination = join(modelsDir, ...segments, file);
     mkdirSync(dirname(destination), { recursive: true });
-    writeFileSync(destination, text, 'utf8');
-    rmSync(source, { force: true });
+    renameSync(source, destination);
   }
   writeFileSync(
     join(modelsDir, '__init__.py'),
@@ -229,11 +175,11 @@ def __getattr__(name: str):
       'utf8'
     );
   }
-  const apiSegmentEntries = [...modelEntriesBySegments.entries()].filter(([key]) =>
+  const apiModelEntries = [...modelEntriesBySegments.entries()].filter(([key]) =>
     key.startsWith('api/')
   );
-  if (apiSegmentEntries.length > 0) {
-    const apiExports = apiSegmentEntries.flatMap(([key, entries]) => {
+  if (apiModelEntries.length > 0) {
+    const apiExports = apiModelEntries.flatMap(([key, entries]) => {
       const category = key.split('/')[1]!;
       return entries.map(entry => ({
         name: entry.export.split(' as ').pop()!.trim(),
@@ -251,13 +197,9 @@ def __getattr__(name: str):
     const module = file.slice(0, -'.py'.length);
     const category = apiCategoryByModule.get(module)!;
     const source = join(apiDir, file);
-    let text = readFileSync(source, 'utf8');
-    text = rewrite(text, 'models');
-    text = rewrite(text, 'api');
     const destination = join(apiDir, category, file);
     mkdirSync(dirname(destination), { recursive: true });
-    writeFileSync(destination, text, 'utf8');
-    rmSync(source, { force: true });
+    renameSync(source, destination);
   }
   writeFileSync(
     join(apiDir, '__init__.py'),
@@ -290,7 +232,7 @@ def __getattr__(name: str):
 }
 
 /** Moves C# raw model/API files into category folders without changing namespaces. */
-export function restructureCSharpGenerated(root: string): void {
+export function placementCSharp(root: string): void {
   const supporting = new Set(['AbstractOpenAPISchema']);
   const move = (directory: string, categoryFor: (name: string) => string): void => {
     const dir = join(root, directory);
@@ -315,7 +257,7 @@ export function restructureCSharpGenerated(root: string): void {
 }
 
 /** Moves Rust model files into category folders and rebuilds module re-exports. */
-export function restructureRustGenerated(modelsDir: string): void {
+export function placementRust(modelsDir: string): void {
   const modPath = join(modelsDir, 'mod.rs');
   const modules = new Map<string, string>();
   for (const line of readFileSync(modPath, 'utf8').split(/\r?\n/)) {

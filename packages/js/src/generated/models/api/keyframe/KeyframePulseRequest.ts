@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
  * @export

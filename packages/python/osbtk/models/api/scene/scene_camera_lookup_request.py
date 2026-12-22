@@ -120,4 +120,6 @@ class SceneCameraLookupRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SceneCameraLookupRequest.model_rebuild(raise_errors=False)
 

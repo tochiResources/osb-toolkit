@@ -59,7 +59,6 @@ public class ColorInvertRequest {
 
   public ColorInvertRequest() {
   }
-
   /**
    * Creates a new {@code ColorInvertRequest} with its required fields populated.
    *

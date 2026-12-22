@@ -84,7 +84,6 @@ public class AeProject {
 
   public AeProject() {
   }
-
   /**
    * Creates a new {@code AeProject} with its required fields populated.
    *

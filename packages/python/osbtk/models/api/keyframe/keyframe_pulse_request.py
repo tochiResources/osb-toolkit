@@ -125,4 +125,6 @@ class KeyframePulseRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+KeyframePulseRequest.model_rebuild(raise_errors=False)
 

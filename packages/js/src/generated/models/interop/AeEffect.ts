@@ -13,34 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { AeCurves } from './AeCurves';
-import {
-    AeCurvesFromJSON,
-    AeCurvesFromJSONTyped,
-    AeCurvesToJSON,
-    AeCurvesToJSONTyped,
-} from './AeCurves';
-import type { AeHueSaturation } from './AeHueSaturation';
-import {
-    AeHueSaturationFromJSON,
-    AeHueSaturationFromJSONTyped,
-    AeHueSaturationToJSON,
-    AeHueSaturationToJSONTyped,
-} from './AeHueSaturation';
-import type { AeExtractor } from './AeExtractor';
-import {
-    AeExtractorFromJSON,
-    AeExtractorFromJSONTyped,
-    AeExtractorToJSON,
-    AeExtractorToJSONTyped,
-} from './AeExtractor';
-import type { AeLevels } from './AeLevels';
-import {
-    AeLevelsFromJSON,
-    AeLevelsFromJSONTyped,
-    AeLevelsToJSON,
-    AeLevelsToJSONTyped,
-} from './AeLevels';
 import type { AeCryptomatte } from './AeCryptomatte';
 import {
     AeCryptomatteFromJSON,
@@ -48,13 +20,13 @@ import {
     AeCryptomatteToJSON,
     AeCryptomatteToJSONTyped,
 } from './AeCryptomatte';
-import type { AeMeshWarp } from './AeMeshWarp';
+import type { AeCurves } from './AeCurves';
 import {
-    AeMeshWarpFromJSON,
-    AeMeshWarpFromJSONTyped,
-    AeMeshWarpToJSON,
-    AeMeshWarpToJSONTyped,
-} from './AeMeshWarp';
+    AeCurvesFromJSON,
+    AeCurvesFromJSONTyped,
+    AeCurvesToJSON,
+    AeCurvesToJSONTyped,
+} from './AeCurves';
 import type { AeExpression } from './AeExpression';
 import {
     AeExpressionFromJSON,
@@ -62,6 +34,34 @@ import {
     AeExpressionToJSON,
     AeExpressionToJSONTyped,
 } from './AeExpression';
+import type { AeExtractor } from './AeExtractor';
+import {
+    AeExtractorFromJSON,
+    AeExtractorFromJSONTyped,
+    AeExtractorToJSON,
+    AeExtractorToJSONTyped,
+} from './AeExtractor';
+import type { AeHueSaturation } from './AeHueSaturation';
+import {
+    AeHueSaturationFromJSON,
+    AeHueSaturationFromJSONTyped,
+    AeHueSaturationToJSON,
+    AeHueSaturationToJSONTyped,
+} from './AeHueSaturation';
+import type { AeLevels } from './AeLevels';
+import {
+    AeLevelsFromJSON,
+    AeLevelsFromJSONTyped,
+    AeLevelsToJSON,
+    AeLevelsToJSONTyped,
+} from './AeLevels';
+import type { AeMeshWarp } from './AeMeshWarp';
+import {
+    AeMeshWarpFromJSON,
+    AeMeshWarpFromJSONTyped,
+    AeMeshWarpToJSON,
+    AeMeshWarpToJSONTyped,
+} from './AeMeshWarp';
 
 /**
  * A supported After Effects effect on a layer.

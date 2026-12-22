@@ -58,7 +58,6 @@ public class MathSignRequest {
 
   public MathSignRequest() {
   }
-
   /**
    * Creates a new {@code MathSignRequest} with its required fields populated.
    *

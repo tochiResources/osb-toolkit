@@ -46,10 +46,10 @@ class StoryboardSample(BaseModel):
 
     def __init__(
         self,
-        exclude: StrictBool = _MODEL_FIELD_UNSET,
-        path: StrictStr = _MODEL_FIELD_UNSET,
-        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        volume: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        exclude: bool = _MODEL_FIELD_UNSET,
+        path: str = _MODEL_FIELD_UNSET,
+        time: float = _MODEL_FIELD_UNSET,
+        volume: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -113,4 +113,6 @@ class StoryboardSample(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+StoryboardSample.model_rebuild(raise_errors=False)
 

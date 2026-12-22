@@ -21,6 +21,20 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../color/Color4';
+import type { Matrix4 } from '../core/Matrix4';
+import {
+    Matrix4FromJSON,
+    Matrix4FromJSONTyped,
+    Matrix4ToJSON,
+    Matrix4ToJSONTyped,
+} from '../core/Matrix4';
+import type { Node3dState } from '../storyboard/Node3dState';
+import {
+    Node3dStateFromJSON,
+    Node3dStateFromJSONTyped,
+    Node3dStateToJSON,
+    Node3dStateToJSONTyped,
+} from '../storyboard/Node3dState';
 import type { SorterType } from '../storyboard/SorterType';
 import {
     SorterTypeFromJSON,
@@ -35,13 +49,6 @@ import {
     Vector3ToJSON,
     Vector3ToJSONTyped,
 } from '../core/Vector3';
-import type { Matrix4 } from '../core/Matrix4';
-import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
-} from '../core/Matrix4';
 
 /**
  * Sampled state of a 3D camera.

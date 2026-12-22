@@ -45,9 +45,9 @@ class GroupIndexesResult(BaseModel):
 
     def __init__(
         self,
-        highest: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        indexes: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
-        lowest: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        highest: float = _MODEL_FIELD_UNSET,
+        indexes: List[float] = _MODEL_FIELD_UNSET,
+        lowest: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -108,4 +108,6 @@ class GroupIndexesResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GroupIndexesResult.model_rebuild(raise_errors=False)
 

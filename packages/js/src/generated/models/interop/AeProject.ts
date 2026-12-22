@@ -20,13 +20,6 @@ import {
     AeAdobeCacheToJSON,
     AeAdobeCacheToJSONTyped,
 } from './AeAdobeCache';
-import type { AeItem } from './AeItem';
-import {
-    AeItemFromJSON,
-    AeItemFromJSONTyped,
-    AeItemToJSON,
-    AeItemToJSONTyped,
-} from './AeItem';
 import type { AeDiagnostic } from './AeDiagnostic';
 import {
     AeDiagnosticFromJSON,
@@ -34,6 +27,13 @@ import {
     AeDiagnosticToJSON,
     AeDiagnosticToJSONTyped,
 } from './AeDiagnostic';
+import type { AeItem } from './AeItem';
+import {
+    AeItemFromJSON,
+    AeItemFromJSONTyped,
+    AeItemToJSON,
+    AeItemToJSONTyped,
+} from './AeItem';
 
 /**
  * An After Effects project in storyboard units.

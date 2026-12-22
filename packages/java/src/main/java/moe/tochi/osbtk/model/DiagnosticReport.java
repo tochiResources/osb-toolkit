@@ -76,7 +76,6 @@ public class DiagnosticReport {
 
   public DiagnosticReport() {
   }
-
   /**
    * Creates a new {@code DiagnosticReport} with its required fields populated.
    *

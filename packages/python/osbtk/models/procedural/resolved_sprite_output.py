@@ -45,7 +45,7 @@ class ResolvedSpriteOutput(BaseModel):
 
     def __init__(
         self,
-        rotation: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        rotation: float = _MODEL_FIELD_UNSET,
         scale: Vector2 = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -107,4 +107,6 @@ class ResolvedSpriteOutput(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ResolvedSpriteOutput.model_rebuild(raise_errors=False)
 

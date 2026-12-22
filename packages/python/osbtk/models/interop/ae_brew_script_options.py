@@ -129,4 +129,6 @@ class AeBrewScriptOptions(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeBrewScriptOptions.model_rebuild(raise_errors=False)
 

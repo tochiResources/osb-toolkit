@@ -102,4 +102,6 @@ class Scene2dTimeRangeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Scene2dTimeRangeRequest.model_rebuild(raise_errors=False)
 

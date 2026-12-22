@@ -116,4 +116,6 @@ class AeTrackMatte(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeTrackMatte.model_rebuild(raise_errors=False)
 

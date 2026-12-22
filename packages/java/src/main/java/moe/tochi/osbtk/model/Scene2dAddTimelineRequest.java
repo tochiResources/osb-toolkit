@@ -65,7 +65,6 @@ public class Scene2dAddTimelineRequest {
 
   public Scene2dAddTimelineRequest() {
   }
-
   /**
    * Creates a new {@code Scene2dAddTimelineRequest} with its required fields populated.
    *

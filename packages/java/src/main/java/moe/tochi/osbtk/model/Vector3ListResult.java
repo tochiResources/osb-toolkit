@@ -61,7 +61,6 @@ public class Vector3ListResult {
 
   public Vector3ListResult() {
   }
-
   /**
    * Creates a new {@code Vector3ListResult} with its required fields populated.
    *

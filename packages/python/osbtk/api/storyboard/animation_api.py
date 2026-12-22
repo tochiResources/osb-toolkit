@@ -15,14 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.storyboard.animation_info import AnimationInfo
-from osbtk.models.storyboard.animation_state import AnimationState
-from osbtk.models.api.media.frame_index_result import FrameIndexResult
-from osbtk.models.api.storyboard.handle_request import HandleRequest
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.storyboard.sprite_configure_request import SpriteConfigureRequest
-from osbtk.models.api.storyboard.sprite_time_request import SpriteTimeRequest
-from osbtk.models.api.core.string_result import StringResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

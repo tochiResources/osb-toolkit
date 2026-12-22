@@ -65,7 +65,6 @@ public class Matrix4TransformPointRequest {
 
   public Matrix4TransformPointRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4TransformPointRequest} with its required fields populated.
    *

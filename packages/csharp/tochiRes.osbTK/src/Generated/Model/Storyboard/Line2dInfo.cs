@@ -34,7 +34,6 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "Line2dInfo")]
     public partial class Line2dInfo : Sprite2dInfo, IValidatableObject
     {
-
         /// <summary>
         /// Initializes a new instance of the <see cref="Line2dInfo" /> class.
         /// </summary>

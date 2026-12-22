@@ -71,7 +71,6 @@ public class TimelineAddRequest {
 
   public TimelineAddRequest() {
   }
-
   /**
    * Creates a new {@code TimelineAddRequest} with its required fields populated.
    *

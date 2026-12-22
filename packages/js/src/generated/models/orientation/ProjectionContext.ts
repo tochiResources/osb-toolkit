@@ -20,6 +20,13 @@ import {
     Camera3dStateToJSON,
     Camera3dStateToJSONTyped,
 } from '../scene/Camera3dState';
+import type { Matrix4 } from '../core/Matrix4';
+import {
+    Matrix4FromJSON,
+    Matrix4FromJSONTyped,
+    Matrix4ToJSON,
+    Matrix4ToJSONTyped,
+} from '../core/Matrix4';
 import type { Vector2 } from '../core/Vector2';
 import {
     Vector2FromJSON,
@@ -34,13 +41,6 @@ import {
     Vector3ToJSON,
     Vector3ToJSONTyped,
 } from '../core/Vector3';
-import type { Matrix4 } from '../core/Matrix4';
-import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
-} from '../core/Matrix4';
 
 /**
  * The projected sprite context used by subdivision and orientation.

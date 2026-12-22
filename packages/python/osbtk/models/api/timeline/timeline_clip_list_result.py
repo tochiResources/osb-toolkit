@@ -105,4 +105,6 @@ class TimelineClipListResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineClipListResult.model_rebuild(raise_errors=False)
 

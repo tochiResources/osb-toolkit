@@ -64,7 +64,6 @@ public class Vector4SubtractRequest {
 
   public Vector4SubtractRequest() {
   }
-
   /**
    * Creates a new {@code Vector4SubtractRequest} with its required fields populated.
    *

@@ -105,4 +105,6 @@ class ControlPointsResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ControlPointsResult.model_rebuild(raise_errors=False)
 

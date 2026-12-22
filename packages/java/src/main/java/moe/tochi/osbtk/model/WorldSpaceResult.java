@@ -75,7 +75,6 @@ public class WorldSpaceResult {
 
   public WorldSpaceResult() {
   }
-
   /**
    * Creates a new {@code WorldSpaceResult} with its required fields populated.
    *

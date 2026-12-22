@@ -64,7 +64,6 @@ public class ColorLightenRequest {
 
   public ColorLightenRequest() {
   }
-
   /**
    * Creates a new {@code ColorLightenRequest} with its required fields populated.
    *

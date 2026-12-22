@@ -112,4 +112,6 @@ class Mesh2dCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Mesh2dCreateRequest.model_rebuild(raise_errors=False)
 

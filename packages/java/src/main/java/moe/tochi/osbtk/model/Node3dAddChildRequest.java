@@ -65,7 +65,6 @@ public class Node3dAddChildRequest {
 
   public Node3dAddChildRequest() {
   }
-
   /**
    * Creates a new {@code Node3dAddChildRequest} with its required fields populated.
    *

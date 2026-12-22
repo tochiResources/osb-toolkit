@@ -46,10 +46,10 @@ class DifficultyRangeRequest(BaseModel):
 
     def __init__(
         self,
-        difficulty: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        max: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        mid: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        min: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        difficulty: float = _MODEL_FIELD_UNSET,
+        max: float = _MODEL_FIELD_UNSET,
+        mid: float = _MODEL_FIELD_UNSET,
+        min: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -113,4 +113,6 @@ class DifficultyRangeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+DifficultyRangeRequest.model_rebuild(raise_errors=False)
 

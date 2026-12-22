@@ -69,7 +69,6 @@ public class AssetManifestEntry {
 
   public AssetManifestEntry() {
   }
-
   /**
    * Creates a new {@code AssetManifestEntry} with its required fields populated.
    *

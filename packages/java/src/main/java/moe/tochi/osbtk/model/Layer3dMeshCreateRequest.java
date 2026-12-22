@@ -65,6 +65,14 @@ public class Layer3dMeshCreateRequest {
 
   public Layer3dMeshCreateRequest() {
   }
+  /**
+   * Creates a new {@code Layer3dMeshCreateRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   */
+  public Layer3dMeshCreateRequest(Layer3d layer) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
 
   public Layer3dMeshCreateRequest name(@javax.annotation.Nullable String name) {
     this.name = name;

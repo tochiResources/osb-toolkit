@@ -43,7 +43,7 @@ class VersionResult(BaseModel):
 
     def __init__(
         self,
-        version: StrictStr = _MODEL_FIELD_UNSET,
+        version: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class VersionResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+VersionResult.model_rebuild(raise_errors=False)
 

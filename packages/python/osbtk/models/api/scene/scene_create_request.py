@@ -97,4 +97,6 @@ class SceneCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SceneCreateRequest.model_rebuild(raise_errors=False)
 

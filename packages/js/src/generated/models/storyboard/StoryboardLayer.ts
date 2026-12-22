@@ -20,13 +20,6 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../core/OsbLayer';
-import type { StoryboardSprite } from './StoryboardSprite';
-import {
-    StoryboardSpriteFromJSON,
-    StoryboardSpriteFromJSONTyped,
-    StoryboardSpriteToJSON,
-    StoryboardSpriteToJSONTyped,
-} from './StoryboardSprite';
 import type { StoryboardSample } from './StoryboardSample';
 import {
     StoryboardSampleFromJSON,
@@ -34,6 +27,13 @@ import {
     StoryboardSampleToJSON,
     StoryboardSampleToJSONTyped,
 } from './StoryboardSample';
+import type { StoryboardSprite } from './StoryboardSprite';
+import {
+    StoryboardSpriteFromJSON,
+    StoryboardSpriteFromJSONTyped,
+    StoryboardSpriteToJSON,
+    StoryboardSpriteToJSONTyped,
+} from './StoryboardSprite';
 
 /**
  * A layer or group with its sprites and samples.

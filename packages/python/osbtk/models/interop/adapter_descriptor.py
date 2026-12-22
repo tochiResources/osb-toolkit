@@ -50,9 +50,9 @@ class AdapterDescriptor(BaseModel):
 
     def __init__(
         self,
-        id: StrictStr = _MODEL_FIELD_UNSET,
-        name: StrictStr = _MODEL_FIELD_UNSET,
-        version: StrictStr = _MODEL_FIELD_UNSET,
+        id: str = _MODEL_FIELD_UNSET,
+        name: str = _MODEL_FIELD_UNSET,
+        version: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -130,4 +130,6 @@ class AdapterDescriptor(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AdapterDescriptor.model_rebuild(raise_errors=False)
 

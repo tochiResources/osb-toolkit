@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// AnimationService AnimationAPI service
+// AnimationService Animation service
 type AnimationService service
 
 type AnimationAPIConfigureRequest struct {

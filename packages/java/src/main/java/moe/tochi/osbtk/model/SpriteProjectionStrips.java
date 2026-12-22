@@ -113,6 +113,14 @@ public class SpriteProjectionStrips {
 
   public SpriteProjectionStrips() {
   }
+  /**
+   * Creates a new {@code SpriteProjectionStrips} with its required fields populated.
+   *
+   * @param mode the mode value
+   */
+  public SpriteProjectionStrips(ModeEnum mode) {
+    this.mode = java.util.Objects.requireNonNull(mode, "mode");
+  }
 
   public SpriteProjectionStrips mode(@javax.annotation.Nonnull ModeEnum mode) {
     this.mode = mode;

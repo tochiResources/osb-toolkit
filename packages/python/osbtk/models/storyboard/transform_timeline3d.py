@@ -139,4 +139,6 @@ class TransformTimeline3d(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TransformTimeline3d.model_rebuild(raise_errors=False)
 

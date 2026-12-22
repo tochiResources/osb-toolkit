@@ -114,7 +114,6 @@ public class ControlPoint {
 
   public ControlPoint() {
   }
-
   /**
    * Creates a new {@code ControlPoint} with its required fields populated.
    *

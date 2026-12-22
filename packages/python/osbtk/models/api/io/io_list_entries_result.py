@@ -105,4 +105,6 @@ class IoListEntriesResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+IoListEntriesResult.model_rebuild(raise_errors=False)
 

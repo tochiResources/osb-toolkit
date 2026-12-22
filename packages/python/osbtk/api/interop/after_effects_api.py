@@ -15,15 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.interop.ae_document import AeDocument
-from osbtk.models.api.interop.ae_document_parse_request import AeDocumentParseRequest
-from osbtk.models.api.interop.ae_parse_aep_request import AeParseAepRequest
-from osbtk.models.api.interop.ae_parse_aepx_request import AeParseAepxRequest
-from osbtk.models.api.interop.ae_parse_live_request import AeParseLiveRequest
-from osbtk.models.interop.ae_project import AeProject
-from osbtk.models.api.interop.ae_write_document_request import AeWriteDocumentRequest
-from osbtk.models.api.interop.ae_write_result import AeWriteResult
-from osbtk.models.api.core.ok_result import OkResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

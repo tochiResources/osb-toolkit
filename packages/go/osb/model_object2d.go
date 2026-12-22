@@ -71,9 +71,8 @@ type _Object2d Object2d
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewObject2d(index int32) *Object2d {
+func NewObject2d() *Object2d {
 	this := Object2d{}
-	this.Index = index
 	return &this
 }
 
@@ -273,21 +272,6 @@ func (o *Object2d) HasId() bool {
 	return false
 }
 
-// SetId gets a reference to the given NullableInt64 and assigns it to the Id field.
-func (o *Object2d) SetId(v int64) {
-	o.Id.Set(&v)
-}
-
-// SetIdNil sets the value for Id to be an explicit nil
-func (o *Object2d) SetIdNil() {
-	o.Id.Set(nil)
-}
-
-// UnsetId ensures that no value is present for Id, not even an explicit nil
-func (o *Object2d) UnsetId() {
-	o.Id.Unset()
-}
-
 // GetIndex returns the Index field value
 func (o *Object2d) GetIndex() int32 {
 	if o == nil {
@@ -305,11 +289,6 @@ func (o *Object2d) GetIndexOk() (*int32, bool) {
 		return nil, false
 	}
 	return &o.Index, true
-}
-
-// SetIndex sets field value
-func (o *Object2d) SetIndex(v int32) {
-	o.Index = v
 }
 
 // GetInheritsColor returns the InheritsColor field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -906,10 +885,6 @@ func (o Object2d) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.DofSprites) {
 		toSerialize["dofSprites"] = o.DofSprites
 	}
-	if o.Id.IsSet() {
-		toSerialize["id"] = o.Id.Get()
-	}
-	toSerialize["index"] = o.Index
 	if o.InheritsColor.IsSet() {
 		toSerialize["inheritsColor"] = o.InheritsColor.Get()
 	}
@@ -959,9 +934,7 @@ func (o *Object2d) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"index",
-	}
+	requiredProperties := []string{}
 
 	allProperties := make(map[string]interface{})
 

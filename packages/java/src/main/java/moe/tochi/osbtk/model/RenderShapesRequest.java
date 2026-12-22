@@ -88,7 +88,6 @@ public class RenderShapesRequest {
 
   public RenderShapesRequest() {
   }
-
   /**
    * Creates a new {@code RenderShapesRequest} with its required fields populated.
    *

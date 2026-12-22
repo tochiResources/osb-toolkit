@@ -58,7 +58,6 @@ public class RandomSeedRequest {
 
   public RandomSeedRequest() {
   }
-
   /**
    * Creates a new {@code RandomSeedRequest} with its required fields populated.
    *

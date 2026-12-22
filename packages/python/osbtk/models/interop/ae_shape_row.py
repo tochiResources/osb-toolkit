@@ -430,4 +430,6 @@ class AeShapeRow(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeShapeRow.model_rebuild(raise_errors=False)
 

@@ -83,7 +83,6 @@ public class Glyph {
 
   public Glyph() {
   }
-
   /**
    * Creates a new {@code Glyph} with its required fields populated.
    *

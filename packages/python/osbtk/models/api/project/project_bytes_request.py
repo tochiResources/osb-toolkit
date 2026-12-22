@@ -44,7 +44,7 @@ class ProjectBytesRequest(BaseModel):
 
     def __init__(
         self,
-        bytes: List[Annotated[int, Field(strict=True, ge=0)]] = _MODEL_FIELD_UNSET,
+        bytes: List[int] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -99,4 +99,6 @@ class ProjectBytesRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ProjectBytesRequest.model_rebuild(raise_errors=False)
 

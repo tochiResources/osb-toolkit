@@ -159,9 +159,8 @@ type _Object3d Object3d
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewObject3d(index int32) *Object3d {
+func NewObject3d() *Object3d {
 	this := Object3d{}
-	this.Index = index
 	return &this
 }
 
@@ -1027,21 +1026,6 @@ func (o *Object3d) HasId() bool {
 	return false
 }
 
-// SetId gets a reference to the given NullableInt64 and assigns it to the Id field.
-func (o *Object3d) SetId(v int64) {
-	o.Id.Set(&v)
-}
-
-// SetIdNil sets the value for Id to be an explicit nil
-func (o *Object3d) SetIdNil() {
-	o.Id.Set(nil)
-}
-
-// UnsetId ensures that no value is present for Id, not even an explicit nil
-func (o *Object3d) UnsetId() {
-	o.Id.Unset()
-}
-
 // GetIndex returns the Index field value
 func (o *Object3d) GetIndex() int32 {
 	if o == nil {
@@ -1059,11 +1043,6 @@ func (o *Object3d) GetIndexOk() (*int32, bool) {
 		return nil, false
 	}
 	return &o.Index, true
-}
-
-// SetIndex sets field value
-func (o *Object3d) SetIndex(v int32) {
-	o.Index = v
 }
 
 // GetInheritsColor returns the InheritsColor field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -2663,10 +2642,6 @@ func (o Object3d) ToMap() (map[string]interface{}, error) {
 	if o.Has3d.IsSet() {
 		toSerialize["has3d"] = o.Has3d.Get()
 	}
-	if o.Id.IsSet() {
-		toSerialize["id"] = o.Id.Get()
-	}
-	toSerialize["index"] = o.Index
 	if o.InheritsColor.IsSet() {
 		toSerialize["inheritsColor"] = o.InheritsColor.Get()
 	}
@@ -2797,9 +2772,7 @@ func (o *Object3d) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"index",
-	}
+	requiredProperties := []string{}
 
 	allProperties := make(map[string]interface{})
 

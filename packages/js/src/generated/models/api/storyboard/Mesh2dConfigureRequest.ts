@@ -13,27 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { MeshFace } from '../../storyboard/MeshFace';
-import {
-    MeshFaceFromJSON,
-    MeshFaceFromJSONTyped,
-    MeshFaceToJSON,
-    MeshFaceToJSONTyped,
-} from '../../storyboard/MeshFace';
-import type { OsbLayer } from '../../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../../core/OsbLayer';
-import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from '../../storyboard/LODSpriteInfo';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
     ActiveSpanFromJSON,
@@ -41,13 +20,6 @@ import {
     ActiveSpanToJSON,
     ActiveSpanToJSONTyped,
 } from '../../storyboard/ActiveSpan';
-import type { Vector2 } from '../../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../../core/Vector2';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
     Channel2dFromJSON,
@@ -55,20 +27,6 @@ import {
     Channel2dToJSON,
     Channel2dToJSONTyped,
 } from '../../keyframe/Channel2d';
-import type { OsbOrigin } from '../../core/OsbOrigin';
-import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
-} from '../../core/OsbOrigin';
-import type { Object2d } from '../../storyboard/Object2d';
-import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
-} from '../../storyboard/Object2d';
 import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
 import {
     DOFSpriteInfoFromJSON,
@@ -76,6 +34,55 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from '../../storyboard/DOFSpriteInfo';
+import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from '../../storyboard/LODSpriteInfo';
+import type { MeshFace } from '../../storyboard/MeshFace';
+import {
+    MeshFaceFromJSON,
+    MeshFaceFromJSONTyped,
+    MeshFaceToJSON,
+    MeshFaceToJSONTyped,
+} from '../../storyboard/MeshFace';
+import type { Object2d } from '../../storyboard/Object2d';
+import {
+    Object2dFromJSON,
+    Object2dFromJSONTyped,
+    Object2dToJSON,
+    Object2dToJSONTyped,
+} from '../../storyboard/Object2d';
+import type { OsbLayer } from '../../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../../core/OsbLayer';
+import type { OsbOrigin } from '../../core/OsbOrigin';
+import {
+    OsbOriginFromJSON,
+    OsbOriginFromJSONTyped,
+    OsbOriginToJSON,
+    OsbOriginToJSONTyped,
+} from '../../core/OsbOrigin';
+import type { Sprite2dConfigureRequest } from './Sprite2dConfigureRequest';
+import {
+    Sprite2dConfigureRequestFromJSON,
+    Sprite2dConfigureRequestFromJSONTyped,
+    Sprite2dConfigureRequestToJSON,
+    Sprite2dConfigureRequestToJSONTyped,
+} from './Sprite2dConfigureRequest';
+import type { Vector2 } from '../../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../../core/Vector2';
 
 /**
  * Set a 2D mesh's static configuration and geometry.

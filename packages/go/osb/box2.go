@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Box2Service Box2API service
+// Box2Service Box2 service
 type Box2Service service
 
 type Box2APICenterRequest struct {

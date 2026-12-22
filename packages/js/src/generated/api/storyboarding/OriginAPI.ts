@@ -17,47 +17,47 @@ import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type HelperRequest,
     HelperRequestFromJSON,
     HelperRequestToJSON,
-} from '../../models/api/core/HelperRequest';
+} from '../../models/index';
 import {
     type HelperResult,
     HelperResultFromJSON,
     HelperResultToJSON,
-} from '../../models/api/core/HelperResult';
+} from '../../models/index';
 import {
     type OriginGetOriginVectorRequest,
     OriginGetOriginVectorRequestFromJSON,
     OriginGetOriginVectorRequestToJSON,
-} from '../../models/api/storyboarding/OriginGetOriginVectorRequest';
+} from '../../models/index';
 import {
     type OriginInScreenBoundsRequest,
     OriginInScreenBoundsRequestFromJSON,
     OriginInScreenBoundsRequestToJSON,
-} from '../../models/api/storyboarding/OriginInScreenBoundsRequest';
+} from '../../models/index';
 import {
     type OriginResolveAnchor3dRequest,
     OriginResolveAnchor3dRequestFromJSON,
     OriginResolveAnchor3dRequestToJSON,
-} from '../../models/api/storyboarding/OriginResolveAnchor3dRequest';
+} from '../../models/index';
 import {
     type OriginResolveAnchorRequest,
     OriginResolveAnchorRequestFromJSON,
     OriginResolveAnchorRequestToJSON,
-} from '../../models/api/storyboarding/OriginResolveAnchorRequest';
+} from '../../models/index';
 import {
     type Vector2Result,
     Vector2ResultFromJSON,
     Vector2ResultToJSON,
-} from '../../models/api/core/Vector2Result';
+} from '../../models/index';
 import {
     type Vector3Result,
     Vector3ResultFromJSON,
     Vector3ResultToJSON,
-} from '../../models/api/core/Vector3Result';
+} from '../../models/index';
 
 /**
  * 

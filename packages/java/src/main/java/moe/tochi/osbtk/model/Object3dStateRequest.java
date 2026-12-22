@@ -64,7 +64,6 @@ public class Object3dStateRequest {
 
   public Object3dStateRequest() {
   }
-
   /**
    * Creates a new {@code Object3dStateRequest} with its required fields populated.
    *

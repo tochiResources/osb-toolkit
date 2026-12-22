@@ -138,4 +138,6 @@ class Object3dState(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Object3dState.model_rebuild(raise_errors=False)
 

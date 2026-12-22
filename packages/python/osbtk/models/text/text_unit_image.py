@@ -52,12 +52,12 @@ class TextUnitImage(BaseModel):
     def __init__(
         self,
         center: Vector2 = _MODEL_FIELD_UNSET,
-        glyphs: List[Annotated[int, Field(strict=True, ge=0)]] = _MODEL_FIELD_UNSET,
+        glyphs: List[int] = _MODEL_FIELD_UNSET,
         image_size: Vector2 = _MODEL_FIELD_UNSET,
-        index: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        path: StrictStr = _MODEL_FIELD_UNSET,
+        index: int = _MODEL_FIELD_UNSET,
+        path: str = _MODEL_FIELD_UNSET,
         size: Vector2 = _MODEL_FIELD_UNSET,
-        text: StrictStr = _MODEL_FIELD_UNSET,
+        text: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -139,4 +139,6 @@ class TextUnitImage(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TextUnitImage.model_rebuild(raise_errors=False)
 

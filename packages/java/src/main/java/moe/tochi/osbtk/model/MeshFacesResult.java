@@ -61,7 +61,6 @@ public class MeshFacesResult {
 
   public MeshFacesResult() {
   }
-
   /**
    * Creates a new {@code MeshFacesResult} with its required fields populated.
    *

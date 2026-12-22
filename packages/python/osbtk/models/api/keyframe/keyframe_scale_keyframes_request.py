@@ -49,7 +49,7 @@ class KeyframeScaleKeyframesRequest(BaseModel):
 
     def __init__(
         self,
-        factor: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        factor: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -131,4 +131,6 @@ class KeyframeScaleKeyframesRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+KeyframeScaleKeyframesRequest.model_rebuild(raise_errors=False)
 

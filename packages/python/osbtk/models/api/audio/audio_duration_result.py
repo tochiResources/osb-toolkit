@@ -43,7 +43,7 @@ class AudioDurationResult(BaseModel):
 
     def __init__(
         self,
-        audio_duration: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        audio_duration: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class AudioDurationResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AudioDurationResult.model_rebuild(raise_errors=False)
 

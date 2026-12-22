@@ -21,27 +21,6 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../color/Color4';
-import type { LODSpriteInfo } from './LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from './LODSpriteInfo';
-import type { Vector2 } from '../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../core/Vector2';
-import type { OsbOrigin } from '../core/OsbOrigin';
-import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
-} from '../core/OsbOrigin';
 import type { DOFSpriteInfo } from './DOFSpriteInfo';
 import {
     DOFSpriteInfoFromJSON,
@@ -49,6 +28,34 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from './DOFSpriteInfo';
+import type { LODSpriteInfo } from './LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from './LODSpriteInfo';
+import type { Node2dState } from './Node2dState';
+import {
+    Node2dStateFromJSON,
+    Node2dStateFromJSONTyped,
+    Node2dStateToJSON,
+    Node2dStateToJSONTyped,
+} from './Node2dState';
+import type { OsbOrigin } from '../core/OsbOrigin';
+import {
+    OsbOriginFromJSON,
+    OsbOriginFromJSONTyped,
+    OsbOriginToJSON,
+    OsbOriginToJSONTyped,
+} from '../core/OsbOrigin';
+import type { Vector2 } from '../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../core/Vector2';
 
 /**
  * Sampled state of a 2D sprite.

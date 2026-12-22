@@ -67,7 +67,6 @@ public class CommandSetEasingRequest {
 
   public CommandSetEasingRequest() {
   }
-
   /**
    * Creates a new {@code CommandSetEasingRequest} with its required fields populated.
    *

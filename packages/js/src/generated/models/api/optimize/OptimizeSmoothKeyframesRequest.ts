@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
-import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
-} from '../../storyboard/MotionSmoothing';
 import type { ChannelKeyframe } from '../../keyframe/ChannelKeyframe';
 import {
     ChannelKeyframeFromJSON,
@@ -34,6 +27,13 @@ import {
     EasingBakeToJSON,
     EasingBakeToJSONTyped,
 } from '../../easing/EasingBake';
+import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
+import {
+    MotionSmoothingFromJSON,
+    MotionSmoothingFromJSONTyped,
+    MotionSmoothingToJSON,
+    MotionSmoothingToJSONTyped,
+} from '../../storyboard/MotionSmoothing';
 
 /**
  * `Optimize.smoothKeyframes`: remove jitter from a keyframe list without

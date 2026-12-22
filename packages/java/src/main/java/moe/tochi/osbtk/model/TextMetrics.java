@@ -102,7 +102,6 @@ public class TextMetrics {
 
   public TextMetrics() {
   }
-
   /**
    * Creates a new {@code TextMetrics} with its required fields populated.
    *

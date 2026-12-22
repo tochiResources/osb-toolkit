@@ -87,7 +87,6 @@ public class ProjectionContext {
 
   public ProjectionContext() {
   }
-
   /**
    * Creates a new {@code ProjectionContext} with its required fields populated.
    *

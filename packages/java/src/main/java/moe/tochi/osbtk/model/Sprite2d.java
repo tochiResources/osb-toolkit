@@ -94,7 +94,6 @@ public class Sprite2d {
 
   public Sprite2d() {
   }
-
   /**
    * Creates a new {@code Sprite2d} with its required fields populated.
    *

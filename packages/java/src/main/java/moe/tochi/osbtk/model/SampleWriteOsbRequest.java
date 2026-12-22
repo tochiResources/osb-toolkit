@@ -70,7 +70,6 @@ public class SampleWriteOsbRequest {
 
   public SampleWriteOsbRequest() {
   }
-
   /**
    * Creates a new {@code SampleWriteOsbRequest} with its required fields populated.
    *

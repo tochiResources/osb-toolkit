@@ -83,6 +83,16 @@ public class Layer2dLineCreateRequest {
 
   public Layer2dLineCreateRequest() {
   }
+  /**
+   * Creates a new {@code Layer2dLineCreateRequest} with its required fields populated.
+   *
+   * @param texturePath the texturePath value
+   * @param layer the layer value
+   */
+  public Layer2dLineCreateRequest(String texturePath, Layer2d layer) {
+    this.texturePath = java.util.Objects.requireNonNull(texturePath, "texturePath");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
 
   public Layer2dLineCreateRequest bitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
     this.bitmapSize = bitmapSize;

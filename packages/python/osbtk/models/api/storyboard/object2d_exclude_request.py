@@ -45,7 +45,7 @@ class Object2dExcludeRequest(BaseModel):
 
     def __init__(
         self,
-        exclude: StrictBool = _MODEL_FIELD_UNSET,
+        exclude: bool = _MODEL_FIELD_UNSET,
         object: Object2d = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -107,4 +107,6 @@ class Object2dExcludeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Object2dExcludeRequest.model_rebuild(raise_errors=False)
 

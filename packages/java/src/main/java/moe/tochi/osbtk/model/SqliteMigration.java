@@ -63,7 +63,6 @@ public class SqliteMigration {
 
   public SqliteMigration() {
   }
-
   /**
    * Creates a new {@code SqliteMigration} with its required fields populated.
    *

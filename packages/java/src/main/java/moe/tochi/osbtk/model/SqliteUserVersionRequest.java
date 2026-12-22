@@ -63,7 +63,6 @@ public class SqliteUserVersionRequest {
 
   public SqliteUserVersionRequest() {
   }
-
   /**
    * Creates a new {@code SqliteUserVersionRequest} with its required fields populated.
    *

@@ -49,7 +49,7 @@ class SubdivisionRequest(BaseModel):
 
     def __init__(
         self,
-        anchor: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        anchor: List[float] = _MODEL_FIELD_UNSET,
         bitmap_size: Vector2 = _MODEL_FIELD_UNSET,
         context: ProjectionContext = _MODEL_FIELD_UNSET,
         projection: SpriteProjection = _MODEL_FIELD_UNSET,
@@ -125,4 +125,6 @@ class SubdivisionRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SubdivisionRequest.model_rebuild(raise_errors=False)
 

@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { ImageBevel } from '../../image/ImageBevel';
+import {
+    ImageBevelFromJSON,
+    ImageBevelFromJSONTyped,
+    ImageBevelToJSON,
+    ImageBevelToJSONTyped,
+} from '../../image/ImageBevel';
 import type { ImageColor } from '../../image/ImageColor';
 import {
     ImageColorFromJSON,

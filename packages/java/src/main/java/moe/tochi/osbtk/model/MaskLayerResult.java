@@ -67,7 +67,6 @@ public class MaskLayerResult {
 
   public MaskLayerResult() {
   }
-
   /**
    * Creates a new {@code MaskLayerResult} with its required fields populated.
    *

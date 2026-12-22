@@ -70,7 +70,6 @@ public class CurvePointRequest {
 
   public CurvePointRequest() {
   }
-
   /**
    * Creates a new {@code CurvePointRequest} with its required fields populated.
    *

@@ -156,4 +156,6 @@ class ScaleSampling(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ScaleSampling.model_rebuild(raise_errors=False)
 

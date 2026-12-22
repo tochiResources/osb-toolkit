@@ -61,7 +61,6 @@ public class ProjectArchiveListing {
 
   public ProjectArchiveListing() {
   }
-
   /**
    * Creates a new {@code ProjectArchiveListing} with its required fields populated.
    *

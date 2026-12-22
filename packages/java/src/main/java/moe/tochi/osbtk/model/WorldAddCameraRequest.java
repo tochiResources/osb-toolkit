@@ -65,7 +65,6 @@ public class WorldAddCameraRequest {
 
   public WorldAddCameraRequest() {
   }
-
   /**
    * Creates a new {@code WorldAddCameraRequest} with its required fields populated.
    *

@@ -20,27 +20,6 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
-import type { TextDirection } from '../../text/TextDirection';
-import {
-    TextDirectionFromJSON,
-    TextDirectionFromJSONTyped,
-    TextDirectionToJSON,
-    TextDirectionToJSONTyped,
-} from '../../text/TextDirection';
-import type { TextStyleRun } from '../../text/TextStyleRun';
-import {
-    TextStyleRunFromJSON,
-    TextStyleRunFromJSONTyped,
-    TextStyleRunToJSON,
-    TextStyleRunToJSONTyped,
-} from '../../text/TextStyleRun';
-import type { TextAlign } from '../../text/TextAlign';
-import {
-    TextAlignFromJSON,
-    TextAlignFromJSONTyped,
-    TextAlignToJSON,
-    TextAlignToJSONTyped,
-} from '../../text/TextAlign';
 import type { ImageOptions } from '../../image/ImageOptions';
 import {
     ImageOptionsFromJSON,
@@ -48,13 +27,20 @@ import {
     ImageOptionsToJSON,
     ImageOptionsToJSONTyped,
 } from '../../image/ImageOptions';
-import type { TextJustify } from '../../text/TextJustify';
+import type { TextAlign } from '../../text/TextAlign';
 import {
-    TextJustifyFromJSON,
-    TextJustifyFromJSONTyped,
-    TextJustifyToJSON,
-    TextJustifyToJSONTyped,
-} from '../../text/TextJustify';
+    TextAlignFromJSON,
+    TextAlignFromJSONTyped,
+    TextAlignToJSON,
+    TextAlignToJSONTyped,
+} from '../../text/TextAlign';
+import type { TextDirection } from '../../text/TextDirection';
+import {
+    TextDirectionFromJSON,
+    TextDirectionFromJSONTyped,
+    TextDirectionToJSON,
+    TextDirectionToJSONTyped,
+} from '../../text/TextDirection';
 import type { TextFont } from '../../text/TextFont';
 import {
     TextFontFromJSON,
@@ -62,6 +48,13 @@ import {
     TextFontToJSON,
     TextFontToJSONTyped,
 } from '../../text/TextFont';
+import type { TextJustify } from '../../text/TextJustify';
+import {
+    TextJustifyFromJSON,
+    TextJustifyFromJSONTyped,
+    TextJustifyToJSON,
+    TextJustifyToJSONTyped,
+} from '../../text/TextJustify';
 import type { TextKernRun } from '../../text/TextKernRun';
 import {
     TextKernRunFromJSON,
@@ -69,6 +62,20 @@ import {
     TextKernRunToJSON,
     TextKernRunToJSONTyped,
 } from '../../text/TextKernRun';
+import type { TextStyle } from '../../text/TextStyle';
+import {
+    TextStyleFromJSON,
+    TextStyleFromJSONTyped,
+    TextStyleToJSON,
+    TextStyleToJSONTyped,
+} from '../../text/TextStyle';
+import type { TextStyleRun } from '../../text/TextStyleRun';
+import {
+    TextStyleRunFromJSON,
+    TextStyleRunFromJSONTyped,
+    TextStyleRunToJSON,
+    TextStyleRunToJSONTyped,
+} from '../../text/TextStyleRun';
 
 /**
  * A request to create a text style with defaults filled in.

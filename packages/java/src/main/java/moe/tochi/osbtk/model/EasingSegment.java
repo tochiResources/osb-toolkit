@@ -80,7 +80,6 @@ public class EasingSegment {
 
   public EasingSegment() {
   }
-
   /**
    * Creates a new {@code EasingSegment} with its required fields populated.
    *

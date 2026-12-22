@@ -78,7 +78,6 @@ public class CubicBezierEasing {
 
   public CubicBezierEasing() {
   }
-
   /**
    * Creates a cubic-bezier easing from its control points.
    *

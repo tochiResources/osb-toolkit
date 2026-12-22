@@ -127,4 +127,6 @@ class CommandRandomizeCommandsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandRandomizeCommandsRequest.model_rebuild(raise_errors=False)
 

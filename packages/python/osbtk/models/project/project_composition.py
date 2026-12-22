@@ -87,4 +87,6 @@ class ProjectComposition(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ProjectComposition.model_rebuild(raise_errors=False)
 

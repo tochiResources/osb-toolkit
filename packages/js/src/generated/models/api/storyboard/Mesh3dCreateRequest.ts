@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * Create a 3D mesh node with optional name, texture, origin and bitmap size.
  * @export

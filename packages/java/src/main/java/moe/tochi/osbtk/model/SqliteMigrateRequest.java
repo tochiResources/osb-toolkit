@@ -72,7 +72,6 @@ public class SqliteMigrateRequest {
 
   public SqliteMigrateRequest() {
   }
-
   /**
    * Creates a new {@code SqliteMigrateRequest} with its required fields populated.
    *

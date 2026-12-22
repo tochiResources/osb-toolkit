@@ -80,7 +80,6 @@ public class ArcRequest {
 
   public ArcRequest() {
   }
-
   /**
    * Creates a new {@code ArcRequest} with its required fields populated.
    *

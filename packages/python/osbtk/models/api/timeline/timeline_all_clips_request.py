@@ -102,4 +102,6 @@ class TimelineAllClipsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineAllClipsRequest.model_rebuild(raise_errors=False)
 

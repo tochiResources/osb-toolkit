@@ -99,4 +99,6 @@ class GlyphAtlas(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GlyphAtlas.model_rebuild(raise_errors=False)
 

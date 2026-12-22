@@ -65,7 +65,6 @@ public class ArchiveEntry {
 
   public ArchiveEntry() {
   }
-
   /**
    * Creates a new {@code ArchiveEntry} with its required fields populated.
    *

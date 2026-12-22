@@ -136,4 +136,6 @@ class Scene3dInfo(Object3dInfo):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Scene3dInfo.model_rebuild(raise_errors=False)
 

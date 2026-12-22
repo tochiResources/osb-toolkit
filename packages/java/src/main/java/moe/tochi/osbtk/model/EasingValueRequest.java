@@ -64,7 +64,6 @@ public class EasingValueRequest {
 
   public EasingValueRequest() {
   }
-
   /**
    * Creates a new {@code EasingValueRequest} with its required fields populated.
    *

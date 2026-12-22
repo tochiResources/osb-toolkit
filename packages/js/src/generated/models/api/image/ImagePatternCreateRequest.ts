@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { ImagePatternKind } from '../../image/ImagePatternKind';
-import {
-    ImagePatternKindFromJSON,
-    ImagePatternKindFromJSONTyped,
-    ImagePatternKindToJSON,
-    ImagePatternKindToJSONTyped,
-} from '../../image/ImagePatternKind';
 import type { ImageColor } from '../../image/ImageColor';
 import {
     ImageColorFromJSON,
@@ -27,6 +20,20 @@ import {
     ImageColorToJSON,
     ImageColorToJSONTyped,
 } from '../../image/ImageColor';
+import type { ImagePattern } from '../../image/ImagePattern';
+import {
+    ImagePatternFromJSON,
+    ImagePatternFromJSONTyped,
+    ImagePatternToJSON,
+    ImagePatternToJSONTyped,
+} from '../../image/ImagePattern';
+import type { ImagePatternKind } from '../../image/ImagePatternKind';
+import {
+    ImagePatternKindFromJSON,
+    ImagePatternKindFromJSONTyped,
+    ImagePatternKindToJSON,
+    ImagePatternKindToJSONTyped,
+} from '../../image/ImagePatternKind';
 
 /**
  * A request to create a pattern effect.

@@ -131,4 +131,6 @@ class KeyframeResampleKeyframesRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+KeyframeResampleKeyframesRequest.model_rebuild(raise_errors=False)
 

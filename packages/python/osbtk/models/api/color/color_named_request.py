@@ -99,4 +99,6 @@ class ColorNamedRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorNamedRequest.model_rebuild(raise_errors=False)
 

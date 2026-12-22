@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { Color4 } from '../color/Color4';
-import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
-} from '../color/Color4';
 import type { AnimationMeta } from './AnimationMeta';
 import {
     AnimationMetaFromJSON,
@@ -27,20 +20,13 @@ import {
     AnimationMetaToJSON,
     AnimationMetaToJSONTyped,
 } from './AnimationMeta';
-import type { Vector2 } from '../core/Vector2';
+import type { Color4 } from '../color/Color4';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../core/Vector2';
-import type { StoryboardCommand } from '../command/StoryboardCommand';
-import {
-    StoryboardCommandFromJSON,
-    StoryboardCommandFromJSONTyped,
-    StoryboardCommandToJSON,
-    StoryboardCommandToJSONTyped,
-} from '../command/StoryboardCommand';
+    Color4FromJSON,
+    Color4FromJSONTyped,
+    Color4ToJSON,
+    Color4ToJSONTyped,
+} from '../color/Color4';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
     OsbOriginFromJSON,
@@ -48,13 +34,20 @@ import {
     OsbOriginToJSON,
     OsbOriginToJSONTyped,
 } from '../core/OsbOrigin';
-import type { StoryboardTrigger } from './StoryboardTrigger';
+import type { SpriteState } from './SpriteState';
 import {
-    StoryboardTriggerFromJSON,
-    StoryboardTriggerFromJSONTyped,
-    StoryboardTriggerToJSON,
-    StoryboardTriggerToJSONTyped,
-} from './StoryboardTrigger';
+    SpriteStateFromJSON,
+    SpriteStateFromJSONTyped,
+    SpriteStateToJSON,
+    SpriteStateToJSONTyped,
+} from './SpriteState';
+import type { StoryboardCommand } from '../command/StoryboardCommand';
+import {
+    StoryboardCommandFromJSON,
+    StoryboardCommandFromJSONTyped,
+    StoryboardCommandToJSON,
+    StoryboardCommandToJSONTyped,
+} from '../command/StoryboardCommand';
 import type { StoryboardLoop } from './StoryboardLoop';
 import {
     StoryboardLoopFromJSON,
@@ -62,6 +55,20 @@ import {
     StoryboardLoopToJSON,
     StoryboardLoopToJSONTyped,
 } from './StoryboardLoop';
+import type { StoryboardTrigger } from './StoryboardTrigger';
+import {
+    StoryboardTriggerFromJSON,
+    StoryboardTriggerFromJSONTyped,
+    StoryboardTriggerToJSON,
+    StoryboardTriggerToJSONTyped,
+} from './StoryboardTrigger';
+import type { Vector2 } from '../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../core/Vector2';
 
 /**
  * A sprite with its full command surface.

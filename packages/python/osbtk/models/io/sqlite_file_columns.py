@@ -111,4 +111,6 @@ class SqliteFileColumns(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SqliteFileColumns.model_rebuild(raise_errors=False)
 

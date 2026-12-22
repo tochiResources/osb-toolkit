@@ -123,4 +123,6 @@ class AeMaskRow(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeMaskRow.model_rebuild(raise_errors=False)
 

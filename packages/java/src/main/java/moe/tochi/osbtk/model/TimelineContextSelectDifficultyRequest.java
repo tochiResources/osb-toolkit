@@ -70,7 +70,6 @@ public class TimelineContextSelectDifficultyRequest {
 
   public TimelineContextSelectDifficultyRequest() {
   }
-
   /**
    * Creates a new {@code TimelineContextSelectDifficultyRequest} with its required fields populated.
    *

@@ -81,7 +81,6 @@ public class CreateSpriteRequest {
 
   public CreateSpriteRequest() {
   }
-
   /**
    * Creates a new {@code CreateSpriteRequest} with its required fields populated.
    *

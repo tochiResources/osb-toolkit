@@ -58,7 +58,6 @@ public class HelperResult {
 
   public HelperResult() {
   }
-
   /**
    * Creates a new {@code HelperResult} with its required fields populated.
    *

@@ -20,6 +20,13 @@ import {
     Layer3dToJSON,
     Layer3dToJSONTyped,
 } from '../../storyboard/Layer3d';
+import type { Triangle3dCreateRequest } from './Triangle3dCreateRequest';
+import {
+    Triangle3dCreateRequestFromJSON,
+    Triangle3dCreateRequestFromJSONTyped,
+    Triangle3dCreateRequestToJSON,
+    Triangle3dCreateRequestToJSONTyped,
+} from './Triangle3dCreateRequest';
 
 /**
  * Create a 3D triangle on a layer.

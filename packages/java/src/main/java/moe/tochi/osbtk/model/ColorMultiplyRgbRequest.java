@@ -64,7 +64,6 @@ public class ColorMultiplyRgbRequest {
 
   public ColorMultiplyRgbRequest() {
   }
-
   /**
    * Creates a new {@code ColorMultiplyRgbRequest} with its required fields populated.
    *

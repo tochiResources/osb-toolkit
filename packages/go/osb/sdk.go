@@ -16,7 +16,10 @@ func Client() (*ClientAPI, error) {
 		return nil, err
 	}
 	configuration := NewConfiguration()
-	configuration.HTTPClient = &http.Client{Transport: bridgeTransport{exec: library.callExec}}
+	configuration.HTTPClient = &http.Client{Transport: bridgeTransport{
+		exec:     library.callExec,
+		execBlob: library.callExecBlob,
+	}}
 	return NewClientAPI(configuration), nil
 }
 

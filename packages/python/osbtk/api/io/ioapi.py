@@ -15,43 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.beatmap.beatmap import Beatmap
-from osbtk.models.api.core.bool_result import BoolResult
-from osbtk.models.api.io.export_osb_request import ExportOsbRequest
-from osbtk.models.api.io.export_osu_request import ExportOsuRequest
-from osbtk.models.api.io.export_osu_result import ExportOsuResult
-from osbtk.models.api.io.export_storyboard_request import ExportStoryboardRequest
-from osbtk.models.api.io.inject_osu_events_request import InjectOsuEventsRequest
-from osbtk.models.io.io_blob import IoBlob
-from osbtk.models.io.io_buffer import IoBuffer
-from osbtk.models.api.io.io_create_temp_dir_request import IoCreateTempDirRequest
-from osbtk.models.api.io.io_list_entries_request import IoListEntriesRequest
-from osbtk.models.api.io.io_list_entries_result import IoListEntriesResult
-from osbtk.models.api.io.io_list_result import IoListResult
-from osbtk.models.api.io.io_read_result import IoReadResult
-from osbtk.models.api.io.io_read_stream_chunk_request import IoReadStreamChunkRequest
-from osbtk.models.api.io.io_set_modified_request import IoSetModifiedRequest
-from osbtk.models.io.io_stat import IoStat
-from osbtk.models.io.io_stream_chunk import IoStreamChunk
-from osbtk.models.io.io_stream_handle import IoStreamHandle
-from osbtk.models.api.io.io_stream_id_request import IoStreamIdRequest
-from osbtk.models.api.io.io_temp_path_request import IoTempPathRequest
-from osbtk.models.api.io.io_transfer_request import IoTransferRequest
-from osbtk.models.api.io.io_write_blob_request import IoWriteBlobRequest
-from osbtk.models.api.io.io_write_buffer_request import IoWriteBufferRequest
-from osbtk.models.api.io.io_write_request import IoWriteRequest
-from osbtk.models.api.io.io_write_result import IoWriteResult
-from osbtk.models.api.io.io_write_stream_chunk_request import IoWriteStreamChunkRequest
-from osbtk.models.api.io.io_write_text_request import IoWriteTextRequest
-from osbtk.models.api.io.io_write_text_result import IoWriteTextResult
-from osbtk.models.api.core.ok_result import OkResult
-from osbtk.models.api.io.osz_export_request import OszExportRequest
-from osbtk.models.api.io.osz_import_request import OszImportRequest
-from osbtk.models.beatmap.osz_manifest import OszManifest
-from osbtk.models.api.curve.path_request import PathRequest
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.storyboard.storyboard import Storyboard
-from osbtk.models.api.core.string_result import StringResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

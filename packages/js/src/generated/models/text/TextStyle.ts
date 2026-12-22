@@ -20,27 +20,6 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../color/Color4';
-import type { TextDirection } from './TextDirection';
-import {
-    TextDirectionFromJSON,
-    TextDirectionFromJSONTyped,
-    TextDirectionToJSON,
-    TextDirectionToJSONTyped,
-} from './TextDirection';
-import type { TextStyleRun } from './TextStyleRun';
-import {
-    TextStyleRunFromJSON,
-    TextStyleRunFromJSONTyped,
-    TextStyleRunToJSON,
-    TextStyleRunToJSONTyped,
-} from './TextStyleRun';
-import type { TextAlign } from './TextAlign';
-import {
-    TextAlignFromJSON,
-    TextAlignFromJSONTyped,
-    TextAlignToJSON,
-    TextAlignToJSONTyped,
-} from './TextAlign';
 import type { ImageOptions } from '../image/ImageOptions';
 import {
     ImageOptionsFromJSON,
@@ -48,13 +27,20 @@ import {
     ImageOptionsToJSON,
     ImageOptionsToJSONTyped,
 } from '../image/ImageOptions';
-import type { TextJustify } from './TextJustify';
+import type { TextAlign } from './TextAlign';
 import {
-    TextJustifyFromJSON,
-    TextJustifyFromJSONTyped,
-    TextJustifyToJSON,
-    TextJustifyToJSONTyped,
-} from './TextJustify';
+    TextAlignFromJSON,
+    TextAlignFromJSONTyped,
+    TextAlignToJSON,
+    TextAlignToJSONTyped,
+} from './TextAlign';
+import type { TextDirection } from './TextDirection';
+import {
+    TextDirectionFromJSON,
+    TextDirectionFromJSONTyped,
+    TextDirectionToJSON,
+    TextDirectionToJSONTyped,
+} from './TextDirection';
 import type { TextFont } from './TextFont';
 import {
     TextFontFromJSON,
@@ -62,6 +48,13 @@ import {
     TextFontToJSON,
     TextFontToJSONTyped,
 } from './TextFont';
+import type { TextJustify } from './TextJustify';
+import {
+    TextJustifyFromJSON,
+    TextJustifyFromJSONTyped,
+    TextJustifyToJSON,
+    TextJustifyToJSONTyped,
+} from './TextJustify';
 import type { TextKernRun } from './TextKernRun';
 import {
     TextKernRunFromJSON,
@@ -69,6 +62,13 @@ import {
     TextKernRunToJSON,
     TextKernRunToJSONTyped,
 } from './TextKernRun';
+import type { TextStyleRun } from './TextStyleRun';
+import {
+    TextStyleRunFromJSON,
+    TextStyleRunFromJSONTyped,
+    TextStyleRunToJSON,
+    TextStyleRunToJSONTyped,
+} from './TextStyleRun';
 
 /**
  * The look and layout of a text.

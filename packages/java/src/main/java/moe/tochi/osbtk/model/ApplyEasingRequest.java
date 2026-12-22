@@ -64,7 +64,6 @@ public class ApplyEasingRequest {
 
   public ApplyEasingRequest() {
   }
-
   /**
    * Creates a new {@code ApplyEasingRequest} with its required fields populated.
    *

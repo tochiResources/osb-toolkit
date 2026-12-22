@@ -49,8 +49,8 @@ class EllipseRequest(BaseModel):
     def __init__(
         self,
         center: Vector2 = _MODEL_FIELD_UNSET,
-        radius_x: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        radius_y: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        radius_x: float = _MODEL_FIELD_UNSET,
+        radius_y: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -120,4 +120,6 @@ class EllipseRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+EllipseRequest.model_rebuild(raise_errors=False)
 

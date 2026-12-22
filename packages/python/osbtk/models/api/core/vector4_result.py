@@ -102,4 +102,6 @@ class Vector4Result(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector4Result.model_rebuild(raise_errors=False)
 

@@ -110,4 +110,6 @@ class Vector3AddRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector3AddRequest.model_rebuild(raise_errors=False)
 

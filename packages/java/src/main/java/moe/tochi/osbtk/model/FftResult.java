@@ -60,7 +60,6 @@ public class FftResult {
 
   public FftResult() {
   }
-
   /**
    * Creates a new {@code FftResult} with its required fields populated.
    *

@@ -63,7 +63,6 @@ public class GroupAddIndexRequest {
 
   public GroupAddIndexRequest() {
   }
-
   /**
    * Creates a new {@code GroupAddIndexRequest} with its required fields populated.
    *

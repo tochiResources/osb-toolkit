@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// OrientationService OrientationAPI service
+// OrientationService Orientation service
 type OrientationService service
 
 type OrientationAPIResolveRequest struct {

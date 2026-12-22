@@ -102,4 +102,6 @@ class Vector4LengthRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector4LengthRequest.model_rebuild(raise_errors=False)
 

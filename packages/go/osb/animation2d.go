@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Animation2dService Animation2dAPI service
+// Animation2dService Animation2d service
 type Animation2dService service
 
 type Animation2dAPIAnimationFrameAtRequest struct {

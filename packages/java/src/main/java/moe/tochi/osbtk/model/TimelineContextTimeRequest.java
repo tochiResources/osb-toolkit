@@ -65,7 +65,6 @@ public class TimelineContextTimeRequest {
 
   public TimelineContextTimeRequest() {
   }
-
   /**
    * Creates a new {@code TimelineContextTimeRequest} with its required fields populated.
    *

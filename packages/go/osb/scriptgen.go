@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// ScriptgenService ScriptgenAPI service
+// ScriptgenService Scriptgen service
 type ScriptgenService service
 
 type ScriptgenAPIAebrewRequest struct {

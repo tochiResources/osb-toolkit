@@ -114,6 +114,16 @@ public class CommandValueParameter {
 
   public CommandValueParameter() {
   }
+  /**
+   * Creates a new {@code CommandValueParameter} with its required fields populated.
+   *
+   * @param kind the kind value
+   * @param value the value value
+   */
+  public CommandValueParameter(KindEnum kind, ParameterValue value) {
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
 
   public CommandValueParameter kind(@javax.annotation.Nonnull KindEnum kind) {
     this.kind = kind;

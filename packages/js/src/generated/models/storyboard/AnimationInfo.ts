@@ -14,20 +14,6 @@
 
 import { mapValues } from '../../runtime';
 import type { SpriteInfo as ParentModel } from './SpriteInfo';
-import type { Color4 } from '../color/Color4';
-import {
-    Color4FromJSON,
-    Color4FromJSONTyped,
-    Color4ToJSON,
-    Color4ToJSONTyped,
-} from '../color/Color4';
-import type { AnimationMeta } from './AnimationMeta';
-import {
-    AnimationMetaFromJSON,
-    AnimationMetaFromJSONTyped,
-    AnimationMetaToJSON,
-    AnimationMetaToJSONTyped,
-} from './AnimationMeta';
 import type { ActiveSpan } from './ActiveSpan';
 import {
     ActiveSpanFromJSON,
@@ -35,13 +21,20 @@ import {
     ActiveSpanToJSON,
     ActiveSpanToJSONTyped,
 } from './ActiveSpan';
-import type { Vector2 } from '../core/Vector2';
+import type { AnimationMeta } from './AnimationMeta';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../core/Vector2';
+    AnimationMetaFromJSON,
+    AnimationMetaFromJSONTyped,
+    AnimationMetaToJSON,
+    AnimationMetaToJSONTyped,
+} from './AnimationMeta';
+import type { Color4 } from '../color/Color4';
+import {
+    Color4FromJSON,
+    Color4FromJSONTyped,
+    Color4ToJSON,
+    Color4ToJSONTyped,
+} from '../color/Color4';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
     OsbOriginFromJSON,
@@ -49,6 +42,20 @@ import {
     OsbOriginToJSON,
     OsbOriginToJSONTyped,
 } from '../core/OsbOrigin';
+import type { SpriteInfo } from './SpriteInfo';
+import {
+    SpriteInfoFromJSON,
+    SpriteInfoFromJSONTyped,
+    SpriteInfoToJSON,
+    SpriteInfoToJSONTyped,
+} from './SpriteInfo';
+import type { Vector2 } from '../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../core/Vector2';
 
 /**
  * A sprite's initial state and metadata for an animation sprite.

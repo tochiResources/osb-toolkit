@@ -69,7 +69,6 @@ public class ImageProcessRequest {
 
   public ImageProcessRequest() {
   }
-
   /**
    * Creates a new {@code ImageProcessRequest} with its required fields populated.
    *

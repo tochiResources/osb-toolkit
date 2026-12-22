@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Vector2Service Vector2API service
+// Vector2Service Vector2 service
 type Vector2Service service
 
 type Vector2APIAddRequest struct {

@@ -110,4 +110,6 @@ class Matrix4MultiplyRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Matrix4MultiplyRequest.model_rebuild(raise_errors=False)
 

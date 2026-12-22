@@ -48,7 +48,7 @@ class OptimizeRequest(BaseModel):
     def __init__(
         self,
         options: OptimizeOptions = _MODEL_FIELD_UNSET,
-        text: StrictStr = _MODEL_FIELD_UNSET,
+        text: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -118,4 +118,6 @@ class OptimizeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptimizeRequest.model_rebuild(raise_errors=False)
 

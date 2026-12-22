@@ -17,7 +17,7 @@ import {
     type VersionResult,
     VersionResultFromJSON,
     VersionResultToJSON,
-} from '../../models/api/core/VersionResult';
+} from '../../models/index';
 
 /**
  * 

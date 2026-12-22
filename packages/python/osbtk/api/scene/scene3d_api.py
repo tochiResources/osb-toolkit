@@ -15,25 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.scene.camera2d import Camera2d
-from osbtk.models.scene.camera3d import Camera3d
-from osbtk.models.api.color.color_result import ColorResult
-from osbtk.models.storyboard.node3d import Node3d
-from osbtk.models.api.storyboard.node3d_create_request import Node3dCreateRequest
-from osbtk.models.api.storyboard.runtime_object_lookup_request import RuntimeObjectLookupRequest
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.scene.scene3d import Scene3d
-from osbtk.models.api.scene.scene3d_add_timeline_request import Scene3dAddTimelineRequest
-from osbtk.models.api.scene.scene3d_configure_request import Scene3dConfigureRequest
-from osbtk.models.scene.scene3d_info import Scene3dInfo
-from osbtk.models.api.scene.scene3d_request import Scene3dRequest
-from osbtk.models.scene.scene3d_state import Scene3dState
-from osbtk.models.api.scene.scene3d_state_request import Scene3dStateRequest
-from osbtk.models.api.scene.scene_camera3d_create_request import SceneCamera3dCreateRequest
-from osbtk.models.api.scene.scene_camera_create_request import SceneCameraCreateRequest
-from osbtk.models.api.scene.scene_camera_lookup_request import SceneCameraLookupRequest
-from osbtk.models.scene.scene_camera_value import SceneCameraValue
-from osbtk.models.api.core.vector3_result import Vector3Result
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

@@ -55,16 +55,16 @@ class TextGlyph(BaseModel):
 
     def __init__(
         self,
-        advance: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        baseline: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        character: StrictStr = _MODEL_FIELD_UNSET,
-        index: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        line: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        paragraph: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        advance: float = _MODEL_FIELD_UNSET,
+        baseline: float = _MODEL_FIELD_UNSET,
+        character: str = _MODEL_FIELD_UNSET,
+        index: int = _MODEL_FIELD_UNSET,
+        line: int = _MODEL_FIELD_UNSET,
+        paragraph: int = _MODEL_FIELD_UNSET,
         position: Vector2 = _MODEL_FIELD_UNSET,
-        sentence: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        sentence: int = _MODEL_FIELD_UNSET,
         size: Vector2 = _MODEL_FIELD_UNSET,
-        whitespace: StrictBool = _MODEL_FIELD_UNSET,
+        whitespace: bool = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -158,4 +158,6 @@ class TextGlyph(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TextGlyph.model_rebuild(raise_errors=False)
 

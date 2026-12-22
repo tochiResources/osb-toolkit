@@ -48,9 +48,9 @@ class EasingStretchEasingRequest(BaseModel):
     def __init__(
         self,
         easing: OsbEasing = _MODEL_FIELD_UNSET,
-        var_from: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        t: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        to: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        var_from: float = _MODEL_FIELD_UNSET,
+        t: float = _MODEL_FIELD_UNSET,
+        to: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -114,4 +114,6 @@ class EasingStretchEasingRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+EasingStretchEasingRequest.model_rebuild(raise_errors=False)
 

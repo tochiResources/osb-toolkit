@@ -45,8 +45,8 @@ class ExtractAudioRequest(BaseModel):
 
     def __init__(
         self,
-        input: StrictStr = _MODEL_FIELD_UNSET,
-        output: StrictStr = _MODEL_FIELD_UNSET,
+        input: str = _MODEL_FIELD_UNSET,
+        output: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -110,4 +110,6 @@ class ExtractAudioRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ExtractAudioRequest.model_rebuild(raise_errors=False)
 

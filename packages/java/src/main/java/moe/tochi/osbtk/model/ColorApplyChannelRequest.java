@@ -108,7 +108,6 @@ public class ColorApplyChannelRequest {
 
   public ColorApplyChannelRequest() {
   }
-
   /**
    * Creates a new {@code ColorApplyChannelRequest} with its required fields populated.
    *

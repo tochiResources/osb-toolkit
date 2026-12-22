@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.storyboard.node2d_info import Node2dInfo
 from osbtk.models.storyboard.object2d_info import Object2dInfo
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_origin import OsbOrigin
@@ -29,7 +30,6 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.node2d_info import Node2dInfo
 class Camera2dInfo(Node2dInfo):
     """
     Identity information for a 2D camera.
@@ -159,4 +159,6 @@ class Camera2dInfo(Node2dInfo):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Camera2dInfo.model_rebuild(raise_errors=False)
 

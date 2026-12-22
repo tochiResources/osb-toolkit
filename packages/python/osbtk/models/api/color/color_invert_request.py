@@ -102,4 +102,6 @@ class ColorInvertRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorInvertRequest.model_rebuild(raise_errors=False)
 

@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Sprite2dService Sprite2dAPI service
+// Sprite2dService Sprite2d service
 type Sprite2dService service
 
 type Sprite2dAPIAdditiveRequest struct {

@@ -15,13 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.beatmap.beatmap import Beatmap
-from osbtk.models.storyboard.node3d import Node3d
-from osbtk.models.api.parsing.parse_bytes_request import ParseBytesRequest
-from osbtk.models.api.parsing.parse_obj_request import ParseObjRequest
-from osbtk.models.api.parsing.parse_osb_result import ParseOsbResult
-from osbtk.models.storyboard.storyboard import Storyboard
-from osbtk.models.api.text.text_request import TextRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

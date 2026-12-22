@@ -17,97 +17,97 @@ import {
     type Camera2d,
     Camera2dFromJSON,
     Camera2dToJSON,
-} from '../../models/scene/Camera2d';
+} from '../../models/index';
 import {
     type Camera3d,
     Camera3dFromJSON,
     Camera3dToJSON,
-} from '../../models/scene/Camera3d';
+} from '../../models/index';
 import {
     type ColorResult,
     ColorResultFromJSON,
     ColorResultToJSON,
-} from '../../models/api/color/ColorResult';
+} from '../../models/index';
 import {
     type Node3d,
     Node3dFromJSON,
     Node3dToJSON,
-} from '../../models/storyboard/Node3d';
+} from '../../models/index';
 import {
     type Node3dCreateRequest,
     Node3dCreateRequestFromJSON,
     Node3dCreateRequestToJSON,
-} from '../../models/api/storyboard/Node3dCreateRequest';
+} from '../../models/index';
 import {
     type RuntimeObjectLookupRequest,
     RuntimeObjectLookupRequestFromJSON,
     RuntimeObjectLookupRequestToJSON,
-} from '../../models/api/storyboard/RuntimeObjectLookupRequest';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type Scene3d,
     Scene3dFromJSON,
     Scene3dToJSON,
-} from '../../models/scene/Scene3d';
+} from '../../models/index';
 import {
     type Scene3dAddTimelineRequest,
     Scene3dAddTimelineRequestFromJSON,
     Scene3dAddTimelineRequestToJSON,
-} from '../../models/api/scene/Scene3dAddTimelineRequest';
+} from '../../models/index';
 import {
     type Scene3dConfigureRequest,
     Scene3dConfigureRequestFromJSON,
     Scene3dConfigureRequestToJSON,
-} from '../../models/api/scene/Scene3dConfigureRequest';
+} from '../../models/index';
 import {
     type Scene3dInfo,
     Scene3dInfoFromJSON,
     Scene3dInfoToJSON,
-} from '../../models/scene/Scene3dInfo';
+} from '../../models/index';
 import {
     type Scene3dRequest,
     Scene3dRequestFromJSON,
     Scene3dRequestToJSON,
-} from '../../models/api/scene/Scene3dRequest';
+} from '../../models/index';
 import {
     type Scene3dState,
     Scene3dStateFromJSON,
     Scene3dStateToJSON,
-} from '../../models/scene/Scene3dState';
+} from '../../models/index';
 import {
     type Scene3dStateRequest,
     Scene3dStateRequestFromJSON,
     Scene3dStateRequestToJSON,
-} from '../../models/api/scene/Scene3dStateRequest';
+} from '../../models/index';
 import {
     type SceneCamera3dCreateRequest,
     SceneCamera3dCreateRequestFromJSON,
     SceneCamera3dCreateRequestToJSON,
-} from '../../models/api/scene/SceneCamera3dCreateRequest';
+} from '../../models/index';
 import {
     type SceneCameraCreateRequest,
     SceneCameraCreateRequestFromJSON,
     SceneCameraCreateRequestToJSON,
-} from '../../models/api/scene/SceneCameraCreateRequest';
+} from '../../models/index';
 import {
     type SceneCameraLookupRequest,
     SceneCameraLookupRequestFromJSON,
     SceneCameraLookupRequestToJSON,
-} from '../../models/api/scene/SceneCameraLookupRequest';
+} from '../../models/index';
 import {
     type SceneCameraValue,
     SceneCameraValueFromJSON,
     SceneCameraValueToJSON,
-} from '../../models/scene/SceneCameraValue';
+} from '../../models/index';
 import {
     type Vector3Result,
     Vector3ResultFromJSON,
     Vector3ResultToJSON,
-} from '../../models/api/core/Vector3Result';
+} from '../../models/index';
 
 /**
  * 

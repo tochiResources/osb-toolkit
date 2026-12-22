@@ -59,7 +59,6 @@ public class TimelineChildCountRequest {
 
   public TimelineChildCountRequest() {
   }
-
   /**
    * Creates a new {@code TimelineChildCountRequest} with its required fields populated.
    *

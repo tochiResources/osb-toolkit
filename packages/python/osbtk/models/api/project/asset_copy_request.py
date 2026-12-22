@@ -105,4 +105,6 @@ class AssetCopyRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AssetCopyRequest.model_rebuild(raise_errors=False)
 

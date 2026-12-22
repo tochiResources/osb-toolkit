@@ -45,9 +45,9 @@ class LoopDetectionOutput(BaseModel):
 
     def __init__(
         self,
-        error: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        period: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        phase: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        error: float = _MODEL_FIELD_UNSET,
+        period: float = _MODEL_FIELD_UNSET,
+        phase: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -108,4 +108,6 @@ class LoopDetectionOutput(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+LoopDetectionOutput.model_rebuild(raise_errors=False)
 

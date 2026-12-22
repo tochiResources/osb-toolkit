@@ -167,4 +167,6 @@ class SamplingColorRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SamplingColorRequest.model_rebuild(raise_errors=False)
 

@@ -43,7 +43,7 @@ class BeatmapNameRequest(BaseModel):
 
     def __init__(
         self,
-        name: StrictStr = _MODEL_FIELD_UNSET,
+        name: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class BeatmapNameRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+BeatmapNameRequest.model_rebuild(raise_errors=False)
 

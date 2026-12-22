@@ -66,6 +66,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Layer2dSpinnerCreateRequest with its required fields.
+        /// </summary>
+        /// <param name="Layer">The Layer value.</param>
+        public Layer2dSpinnerCreateRequest(Layer2d Layer)
+        {
+            this.Layer = Layer;
+        }
+
+        /// <summary>
         /// The beatmap whose gameplay is created; omitted uses the runtime&#39;s active beatmap.
         /// </summary>
         /// <value>The beatmap whose gameplay is created; omitted uses the runtime&#39;s active beatmap.</value>

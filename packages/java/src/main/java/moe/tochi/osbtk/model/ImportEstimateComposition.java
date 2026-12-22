@@ -63,7 +63,6 @@ public class ImportEstimateComposition {
 
   public ImportEstimateComposition() {
   }
-
   /**
    * Creates a new {@code ImportEstimateComposition} with its required fields populated.
    *

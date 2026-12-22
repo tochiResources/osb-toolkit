@@ -77,7 +77,6 @@ public class TextUnitsResult {
 
   public TextUnitsResult() {
   }
-
   /**
    * Creates a new {@code TextUnitsResult} with its required fields populated.
    *

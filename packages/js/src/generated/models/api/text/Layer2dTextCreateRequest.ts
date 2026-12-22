@@ -13,34 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { TextStyle } from '../../text/TextStyle';
-import {
-    TextStyleFromJSON,
-    TextStyleFromJSONTyped,
-    TextStyleToJSON,
-    TextStyleToJSONTyped,
-} from '../../text/TextStyle';
-import type { Vector2 } from '../../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../../core/Vector2';
-import type { TextUnit } from '../../text/TextUnit';
-import {
-    TextUnitFromJSON,
-    TextUnitFromJSONTyped,
-    TextUnitToJSON,
-    TextUnitToJSONTyped,
-} from '../../text/TextUnit';
-import type { OsbOrigin } from '../../core/OsbOrigin';
-import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
-} from '../../core/OsbOrigin';
 import type { Layer2d } from '../../storyboard/Layer2d';
 import {
     Layer2dFromJSON,
@@ -48,6 +20,34 @@ import {
     Layer2dToJSON,
     Layer2dToJSONTyped,
 } from '../../storyboard/Layer2d';
+import type { OsbOrigin } from '../../core/OsbOrigin';
+import {
+    OsbOriginFromJSON,
+    OsbOriginFromJSONTyped,
+    OsbOriginToJSON,
+    OsbOriginToJSONTyped,
+} from '../../core/OsbOrigin';
+import type { TextStyle } from '../../text/TextStyle';
+import {
+    TextStyleFromJSON,
+    TextStyleFromJSONTyped,
+    TextStyleToJSON,
+    TextStyleToJSONTyped,
+} from '../../text/TextStyle';
+import type { TextUnit } from '../../text/TextUnit';
+import {
+    TextUnitFromJSON,
+    TextUnitFromJSONTyped,
+    TextUnitToJSON,
+    TextUnitToJSONTyped,
+} from '../../text/TextUnit';
+import type { Vector2 } from '../../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../../core/Vector2';
 
 /**
  * Create a text on a 2D layer: a parent node at `position` holding one centred

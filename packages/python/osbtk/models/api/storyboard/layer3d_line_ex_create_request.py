@@ -21,9 +21,13 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.storyboard.layer3d import Layer3d
+from osbtk.models.api.storyboard.line3d_ex_create_request import Line3dExCreateRequest
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
+
+_MODEL_FIELD_UNSET: Any = object()
+
 
 class Layer3dLineExCreateRequest(BaseModel):
     """
@@ -51,6 +55,19 @@ class Layer3dLineExCreateRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        texture_path: str = _MODEL_FIELD_UNSET,
+        layer: Layer3d = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if texture_path is not _MODEL_FIELD_UNSET:
+            data["texture_path"] = texture_path
+        if layer is not _MODEL_FIELD_UNSET:
+            data["layer"] = layer
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -169,4 +186,6 @@ class Layer3dLineExCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Layer3dLineExCreateRequest.model_rebuild(raise_errors=False)
 

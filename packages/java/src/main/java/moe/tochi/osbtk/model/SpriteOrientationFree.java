@@ -119,6 +119,14 @@ public class SpriteOrientationFree {
 
   public SpriteOrientationFree() {
   }
+  /**
+   * Creates a new {@code SpriteOrientationFree} with its required fields populated.
+   *
+   * @param mode the mode value
+   */
+  public SpriteOrientationFree(ModeEnum mode) {
+    this.mode = java.util.Objects.requireNonNull(mode, "mode");
+  }
 
   public SpriteOrientationFree anchor(@javax.annotation.Nullable AxisAnchor anchor) {
     this.anchor = anchor;

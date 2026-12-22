@@ -111,4 +111,6 @@ class AeBakeResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeBakeResult.model_rebuild(raise_errors=False)
 

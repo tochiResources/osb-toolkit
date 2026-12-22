@@ -88,4 +88,6 @@ class AeCurvePoint(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeCurvePoint.model_rebuild(raise_errors=False)
 

@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * Create a 3D triangle node with optional texture, origin and bitmap size.
  * @export

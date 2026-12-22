@@ -58,7 +58,6 @@ public class AdapterIdRequest {
 
   public AdapterIdRequest() {
   }
-
   /**
    * Creates a new {@code AdapterIdRequest} with its required fields populated.
    *

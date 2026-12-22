@@ -122,4 +122,6 @@ class WorldSpace(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+WorldSpace.model_rebuild(raise_errors=False)
 

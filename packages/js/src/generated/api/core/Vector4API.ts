@@ -17,37 +17,37 @@ import {
     type Vector4AddRequest,
     Vector4AddRequestFromJSON,
     Vector4AddRequestToJSON,
-} from '../../models/api/core/Vector4AddRequest';
+} from '../../models/index';
 import {
     type Vector4DotRequest,
     Vector4DotRequestFromJSON,
     Vector4DotRequestToJSON,
-} from '../../models/api/core/Vector4DotRequest';
+} from '../../models/index';
 import {
     type Vector4LengthRequest,
     Vector4LengthRequestFromJSON,
     Vector4LengthRequestToJSON,
-} from '../../models/api/core/Vector4LengthRequest';
+} from '../../models/index';
 import {
     type Vector4NormalizeRequest,
     Vector4NormalizeRequestFromJSON,
     Vector4NormalizeRequestToJSON,
-} from '../../models/api/core/Vector4NormalizeRequest';
+} from '../../models/index';
 import {
     type Vector4Result,
     Vector4ResultFromJSON,
     Vector4ResultToJSON,
-} from '../../models/api/core/Vector4Result';
+} from '../../models/index';
 import {
     type Vector4ScaleRequest,
     Vector4ScaleRequestFromJSON,
     Vector4ScaleRequestToJSON,
-} from '../../models/api/core/Vector4ScaleRequest';
+} from '../../models/index';
 import {
     type Vector4SubtractRequest,
     Vector4SubtractRequestFromJSON,
     Vector4SubtractRequestToJSON,
-} from '../../models/api/core/Vector4SubtractRequest';
+} from '../../models/index';
 
 /**
  * 

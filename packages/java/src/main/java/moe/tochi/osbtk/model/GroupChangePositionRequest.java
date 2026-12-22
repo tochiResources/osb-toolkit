@@ -64,7 +64,6 @@ public class GroupChangePositionRequest {
 
   public GroupChangePositionRequest() {
   }
-
   /**
    * Creates a new {@code GroupChangePositionRequest} with its required fields populated.
    *

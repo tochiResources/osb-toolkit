@@ -111,4 +111,6 @@ class CurveDistanceRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CurveDistanceRequest.model_rebuild(raise_errors=False)
 

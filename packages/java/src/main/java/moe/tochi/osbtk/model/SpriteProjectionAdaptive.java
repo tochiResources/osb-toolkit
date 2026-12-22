@@ -118,6 +118,14 @@ public class SpriteProjectionAdaptive {
 
   public SpriteProjectionAdaptive() {
   }
+  /**
+   * Creates a new {@code SpriteProjectionAdaptive} with its required fields populated.
+   *
+   * @param mode the mode value
+   */
+  public SpriteProjectionAdaptive(ModeEnum mode) {
+    this.mode = java.util.Objects.requireNonNull(mode, "mode");
+  }
 
   public SpriteProjectionAdaptive maxSlices(@javax.annotation.Nullable Integer maxSlices) {
     this.maxSlices = maxSlices;

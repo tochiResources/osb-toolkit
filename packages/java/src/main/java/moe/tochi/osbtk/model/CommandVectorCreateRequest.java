@@ -81,7 +81,6 @@ public class CommandVectorCreateRequest {
 
   public CommandVectorCreateRequest() {
   }
-
   /**
    * Creates a new {@code CommandVectorCreateRequest} with its required fields populated.
    *

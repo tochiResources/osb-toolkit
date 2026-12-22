@@ -74,7 +74,6 @@ public class GroupClearRequest {
 
   public GroupClearRequest() {
   }
-
   /**
    * Creates a new {@code GroupClearRequest} with its required fields populated.
    *

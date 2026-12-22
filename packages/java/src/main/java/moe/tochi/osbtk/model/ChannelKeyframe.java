@@ -72,7 +72,6 @@ public class ChannelKeyframe {
 
   public ChannelKeyframe() {
   }
-
   /**
    * Creates a new {@code ChannelKeyframe} with its required fields populated.
    *

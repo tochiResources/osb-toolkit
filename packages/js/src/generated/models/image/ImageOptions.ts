@@ -13,34 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { ImageDropShadow } from './ImageDropShadow';
-import {
-    ImageDropShadowFromJSON,
-    ImageDropShadowFromJSONTyped,
-    ImageDropShadowToJSON,
-    ImageDropShadowToJSONTyped,
-} from './ImageDropShadow';
-import type { ImageOutline } from './ImageOutline';
-import {
-    ImageOutlineFromJSON,
-    ImageOutlineFromJSONTyped,
-    ImageOutlineToJSON,
-    ImageOutlineToJSONTyped,
-} from './ImageOutline';
-import type { ImagePattern } from './ImagePattern';
-import {
-    ImagePatternFromJSON,
-    ImagePatternFromJSONTyped,
-    ImagePatternToJSON,
-    ImagePatternToJSONTyped,
-} from './ImagePattern';
-import type { ImageCrop } from './ImageCrop';
-import {
-    ImageCropFromJSON,
-    ImageCropFromJSONTyped,
-    ImageCropToJSON,
-    ImageCropToJSONTyped,
-} from './ImageCrop';
 import type { ImageBevel } from './ImageBevel';
 import {
     ImageBevelFromJSON,
@@ -48,6 +20,20 @@ import {
     ImageBevelToJSON,
     ImageBevelToJSONTyped,
 } from './ImageBevel';
+import type { ImageCrop } from './ImageCrop';
+import {
+    ImageCropFromJSON,
+    ImageCropFromJSONTyped,
+    ImageCropToJSON,
+    ImageCropToJSONTyped,
+} from './ImageCrop';
+import type { ImageDropShadow } from './ImageDropShadow';
+import {
+    ImageDropShadowFromJSON,
+    ImageDropShadowFromJSONTyped,
+    ImageDropShadowToJSON,
+    ImageDropShadowToJSONTyped,
+} from './ImageDropShadow';
 import type { ImageGlow } from './ImageGlow';
 import {
     ImageGlowFromJSON,
@@ -62,6 +48,20 @@ import {
     ImageGradientMapToJSON,
     ImageGradientMapToJSONTyped,
 } from './ImageGradientMap';
+import type { ImageOutline } from './ImageOutline';
+import {
+    ImageOutlineFromJSON,
+    ImageOutlineFromJSONTyped,
+    ImageOutlineToJSON,
+    ImageOutlineToJSONTyped,
+} from './ImageOutline';
+import type { ImagePattern } from './ImagePattern';
+import {
+    ImagePatternFromJSON,
+    ImagePatternFromJSONTyped,
+    ImagePatternToJSON,
+    ImagePatternToJSONTyped,
+} from './ImagePattern';
 
 /**
  * Fine-grained image processing options (all optional; applied in order).

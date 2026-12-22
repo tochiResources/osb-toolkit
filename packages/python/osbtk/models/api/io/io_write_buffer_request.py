@@ -46,7 +46,7 @@ class IoWriteBufferRequest(BaseModel):
     def __init__(
         self,
         buffer: IoBuffer = _MODEL_FIELD_UNSET,
-        path: StrictStr = _MODEL_FIELD_UNSET,
+        path: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -107,4 +107,6 @@ class IoWriteBufferRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+IoWriteBufferRequest.model_rebuild(raise_errors=False)
 

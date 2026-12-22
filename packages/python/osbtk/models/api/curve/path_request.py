@@ -43,7 +43,7 @@ class PathRequest(BaseModel):
 
     def __init__(
         self,
-        path: StrictStr = _MODEL_FIELD_UNSET,
+        path: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class PathRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+PathRequest.model_rebuild(raise_errors=False)
 

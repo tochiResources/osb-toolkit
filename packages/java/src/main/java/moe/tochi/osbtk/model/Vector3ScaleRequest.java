@@ -64,7 +64,6 @@ public class Vector3ScaleRequest {
 
   public Vector3ScaleRequest() {
   }
-
   /**
    * Creates a new {@code Vector3ScaleRequest} with its required fields populated.
    *

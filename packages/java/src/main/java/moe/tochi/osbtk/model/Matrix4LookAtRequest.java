@@ -69,7 +69,6 @@ public class Matrix4LookAtRequest {
 
   public Matrix4LookAtRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4LookAtRequest} with its required fields populated.
    *

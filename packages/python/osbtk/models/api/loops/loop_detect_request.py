@@ -47,10 +47,10 @@ class LoopDetectRequest(BaseModel):
 
     def __init__(
         self,
-        max_period: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        min_period: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        max_period: float = _MODEL_FIELD_UNSET,
+        min_period: float = _MODEL_FIELD_UNSET,
         samples: List[LoopSample] = _MODEL_FIELD_UNSET,
-        tolerance: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        tolerance: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -120,4 +120,6 @@ class LoopDetectRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+LoopDetectRequest.model_rebuild(raise_errors=False)
 

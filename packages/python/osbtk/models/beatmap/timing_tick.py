@@ -47,9 +47,9 @@ class TimingTick(BaseModel):
 
     def __init__(
         self,
-        beat_count: StrictInt = _MODEL_FIELD_UNSET,
-        tick_count: StrictInt = _MODEL_FIELD_UNSET,
-        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        beat_count: int = _MODEL_FIELD_UNSET,
+        tick_count: int = _MODEL_FIELD_UNSET,
+        time: float = _MODEL_FIELD_UNSET,
         timing_point: ControlPoint = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -117,4 +117,6 @@ class TimingTick(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimingTick.model_rebuild(raise_errors=False)
 

@@ -21,6 +21,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../color/Color4';
+import type { SpriteState } from './SpriteState';
+import {
+    SpriteStateFromJSON,
+    SpriteStateFromJSONTyped,
+    SpriteStateToJSON,
+    SpriteStateToJSONTyped,
+} from './SpriteState';
 import type { Vector2 } from '../core/Vector2';
 import {
     Vector2FromJSON,

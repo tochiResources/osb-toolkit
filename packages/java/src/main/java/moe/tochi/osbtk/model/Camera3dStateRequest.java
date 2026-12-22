@@ -64,7 +64,6 @@ public class Camera3dStateRequest {
 
   public Camera3dStateRequest() {
   }
-
   /**
    * Creates a new {@code Camera3dStateRequest} with its required fields populated.
    *

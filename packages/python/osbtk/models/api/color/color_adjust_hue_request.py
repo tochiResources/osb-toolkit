@@ -46,7 +46,7 @@ class ColorAdjustHueRequest(BaseModel):
     def __init__(
         self,
         color: Color4 = _MODEL_FIELD_UNSET,
-        degrees: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        degrees: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -107,4 +107,6 @@ class ColorAdjustHueRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorAdjustHueRequest.model_rebuild(raise_errors=False)
 

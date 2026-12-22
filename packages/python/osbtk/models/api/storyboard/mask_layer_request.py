@@ -49,7 +49,7 @@ class MaskLayerRequest(BaseModel):
 
     def __init__(
         self,
-        layer: StrictStr = _MODEL_FIELD_UNSET,
+        layer: str = _MODEL_FIELD_UNSET,
         mask: Mask = _MODEL_FIELD_UNSET,
         storyboard: Storyboard = _MODEL_FIELD_UNSET,
         **data: Any,
@@ -127,4 +127,6 @@ class MaskLayerRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MaskLayerRequest.model_rebuild(raise_errors=False)
 

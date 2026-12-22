@@ -70,7 +70,6 @@ public class IoWriteResult {
 
   public IoWriteResult() {
   }
-
   /**
    * Creates a new {@code IoWriteResult} with its required fields populated.
    *

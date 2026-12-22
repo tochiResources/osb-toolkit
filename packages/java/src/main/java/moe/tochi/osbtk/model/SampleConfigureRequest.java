@@ -77,7 +77,6 @@ public class SampleConfigureRequest {
 
   public SampleConfigureRequest() {
   }
-
   /**
    * Creates a new {@code SampleConfigureRequest} with its required fields populated.
    *

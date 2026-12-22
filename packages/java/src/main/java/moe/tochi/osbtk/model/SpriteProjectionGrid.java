@@ -118,6 +118,14 @@ public class SpriteProjectionGrid {
 
   public SpriteProjectionGrid() {
   }
+  /**
+   * Creates a new {@code SpriteProjectionGrid} with its required fields populated.
+   *
+   * @param mode the mode value
+   */
+  public SpriteProjectionGrid(ModeEnum mode) {
+    this.mode = java.util.Objects.requireNonNull(mode, "mode");
+  }
 
   public SpriteProjectionGrid mode(@javax.annotation.Nonnull ModeEnum mode) {
     this.mode = mode;

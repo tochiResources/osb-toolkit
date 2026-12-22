@@ -69,7 +69,6 @@ public class ExtractAudioRequest {
 
   public ExtractAudioRequest() {
   }
-
   /**
    * Creates a new {@code ExtractAudioRequest} with its required fields populated.
    *

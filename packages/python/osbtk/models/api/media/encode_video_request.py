@@ -53,9 +53,9 @@ class EncodeVideoRequest(BaseModel):
 
     def __init__(
         self,
-        fps: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        input_pattern: StrictStr = _MODEL_FIELD_UNSET,
-        output: StrictStr = _MODEL_FIELD_UNSET,
+        fps: float = _MODEL_FIELD_UNSET,
+        input_pattern: str = _MODEL_FIELD_UNSET,
+        output: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -146,4 +146,6 @@ class EncodeVideoRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+EncodeVideoRequest.model_rebuild(raise_errors=False)
 

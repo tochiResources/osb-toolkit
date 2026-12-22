@@ -64,7 +64,6 @@ public class Camera3dTimeRequest {
 
   public Camera3dTimeRequest() {
   }
-
   /**
    * Creates a new {@code Camera3dTimeRequest} with its required fields populated.
    *

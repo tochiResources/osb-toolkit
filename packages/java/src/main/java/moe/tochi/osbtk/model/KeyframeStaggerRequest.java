@@ -63,7 +63,6 @@ public class KeyframeStaggerRequest {
 
   public KeyframeStaggerRequest() {
   }
-
   /**
    * Creates a new {@code KeyframeStaggerRequest} with its required fields populated.
    *

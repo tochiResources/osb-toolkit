@@ -61,7 +61,6 @@ public class GeneratedFiles {
 
   public GeneratedFiles() {
   }
-
   /**
    * Creates a new {@code GeneratedFiles} with its required fields populated.
    *

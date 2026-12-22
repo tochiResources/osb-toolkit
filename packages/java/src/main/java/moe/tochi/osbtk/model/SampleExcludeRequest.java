@@ -68,7 +68,6 @@ public class SampleExcludeRequest {
 
   public SampleExcludeRequest() {
   }
-
   /**
    * Creates a new {@code SampleExcludeRequest} with its required fields populated.
    *

@@ -47,10 +47,10 @@ class ImageColor(BaseModel):
 
     def __init__(
         self,
-        a: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        b: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        g: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        r: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        a: int = _MODEL_FIELD_UNSET,
+        b: int = _MODEL_FIELD_UNSET,
+        g: int = _MODEL_FIELD_UNSET,
+        r: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -114,4 +114,6 @@ class ImageColor(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImageColor.model_rebuild(raise_errors=False)
 

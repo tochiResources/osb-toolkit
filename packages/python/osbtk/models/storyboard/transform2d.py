@@ -144,4 +144,6 @@ class Transform2d(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Transform2d.model_rebuild(raise_errors=False)
 

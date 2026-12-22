@@ -66,7 +66,6 @@ public class CommandShiftCommandsRequest {
 
   public CommandShiftCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandShiftCommandsRequest} with its required fields populated.
    *

@@ -59,7 +59,6 @@ public class ControlPointValueRequest {
 
   public ControlPointValueRequest() {
   }
-
   /**
    * Creates a new {@code ControlPointValueRequest} with its required fields populated.
    *

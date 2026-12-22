@@ -105,4 +105,6 @@ class TimingTicksResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimingTicksResult.model_rebuild(raise_errors=False)
 

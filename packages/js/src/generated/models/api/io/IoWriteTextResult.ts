@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * The result of writing text: whether the content was persisted, the resolved
  * path and the text that was written.

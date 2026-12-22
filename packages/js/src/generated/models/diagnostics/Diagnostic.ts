@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { DiagnosticSeverity } from './DiagnosticSeverity';
-import {
-    DiagnosticSeverityFromJSON,
-    DiagnosticSeverityFromJSONTyped,
-    DiagnosticSeverityToJSON,
-    DiagnosticSeverityToJSONTyped,
-} from './DiagnosticSeverity';
 import type { DiagnosticCode } from './DiagnosticCode';
 import {
     DiagnosticCodeFromJSON,
@@ -27,6 +20,13 @@ import {
     DiagnosticCodeToJSON,
     DiagnosticCodeToJSONTyped,
 } from './DiagnosticCode';
+import type { DiagnosticSeverity } from './DiagnosticSeverity';
+import {
+    DiagnosticSeverityFromJSON,
+    DiagnosticSeverityFromJSONTyped,
+    DiagnosticSeverityToJSON,
+    DiagnosticSeverityToJSONTyped,
+} from './DiagnosticSeverity';
 
 /**
  * A single diagnostic finding.

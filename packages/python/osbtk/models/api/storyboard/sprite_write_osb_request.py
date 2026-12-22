@@ -47,8 +47,8 @@ class SpriteWriteOsbRequest(BaseModel):
 
     def __init__(
         self,
-        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        sprite: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        layer: int = _MODEL_FIELD_UNSET,
+        sprite: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -115,4 +115,6 @@ class SpriteWriteOsbRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SpriteWriteOsbRequest.model_rebuild(raise_errors=False)
 

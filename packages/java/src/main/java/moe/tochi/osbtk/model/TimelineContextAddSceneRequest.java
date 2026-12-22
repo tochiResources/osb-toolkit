@@ -65,7 +65,6 @@ public class TimelineContextAddSceneRequest {
 
   public TimelineContextAddSceneRequest() {
   }
-
   /**
    * Creates a new {@code TimelineContextAddSceneRequest} with its required fields populated.
    *

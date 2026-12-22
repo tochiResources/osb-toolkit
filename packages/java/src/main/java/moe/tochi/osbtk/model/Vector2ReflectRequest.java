@@ -64,7 +64,6 @@ public class Vector2ReflectRequest {
 
   public Vector2ReflectRequest() {
   }
-
   /**
    * Creates a new {@code Vector2ReflectRequest} with its required fields populated.
    *

@@ -73,7 +73,6 @@ public class ImageColor {
 
   public ImageColor() {
   }
-
   /**
    * Creates a new {@code ImageColor} with its required fields populated.
    *

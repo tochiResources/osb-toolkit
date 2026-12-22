@@ -45,9 +45,9 @@ class MathClampRequest(BaseModel):
 
     def __init__(
         self,
-        max: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        min: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        value: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        max: float = _MODEL_FIELD_UNSET,
+        min: float = _MODEL_FIELD_UNSET,
+        value: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -108,4 +108,6 @@ class MathClampRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MathClampRequest.model_rebuild(raise_errors=False)
 

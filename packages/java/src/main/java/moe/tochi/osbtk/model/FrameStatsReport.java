@@ -89,7 +89,6 @@ public class FrameStatsReport {
 
   public FrameStatsReport() {
   }
-
   /**
    * Creates a new {@code FrameStatsReport} with its required fields populated.
    *

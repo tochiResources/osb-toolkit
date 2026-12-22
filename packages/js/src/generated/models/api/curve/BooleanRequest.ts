@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Vector2 } from '../../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../../core/Vector2';
 import type { BooleanOperation } from '../../curve/BooleanOperation';
 import {
     BooleanOperationFromJSON,
@@ -27,6 +20,13 @@ import {
     BooleanOperationToJSON,
     BooleanOperationToJSONTyped,
 } from '../../curve/BooleanOperation';
+import type { Vector2 } from '../../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../../core/Vector2';
 
 /**
  * A polygon boolean request.

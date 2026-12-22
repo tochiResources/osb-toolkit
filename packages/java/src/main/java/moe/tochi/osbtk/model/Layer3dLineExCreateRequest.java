@@ -122,6 +122,16 @@ public class Layer3dLineExCreateRequest {
 
   public Layer3dLineExCreateRequest() {
   }
+  /**
+   * Creates a new {@code Layer3dLineExCreateRequest} with its required fields populated.
+   *
+   * @param texturePath the texturePath value
+   * @param layer the layer value
+   */
+  public Layer3dLineExCreateRequest(String texturePath, Layer3d layer) {
+    this.texturePath = java.util.Objects.requireNonNull(texturePath, "texturePath");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
 
   public Layer3dLineExCreateRequest bitmapSize(@javax.annotation.Nullable List<Double> bitmapSize) {
     this.bitmapSize = bitmapSize;

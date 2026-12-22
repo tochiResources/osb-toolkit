@@ -47,11 +47,11 @@ class EasingBezierValueRequest(BaseModel):
 
     def __init__(
         self,
-        t: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        x1: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        x2: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        y1: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        y2: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        t: float = _MODEL_FIELD_UNSET,
+        x1: float = _MODEL_FIELD_UNSET,
+        x2: float = _MODEL_FIELD_UNSET,
+        y1: float = _MODEL_FIELD_UNSET,
+        y2: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -118,4 +118,6 @@ class EasingBezierValueRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+EasingBezierValueRequest.model_rebuild(raise_errors=False)
 

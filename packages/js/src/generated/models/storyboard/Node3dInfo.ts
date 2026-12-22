@@ -14,13 +14,6 @@
 
 import { mapValues } from '../../runtime';
 import type { Object3dInfo as ParentModel } from './Object3dInfo';
-import type { OsbLayer } from '../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
 import type { Object3dInfo } from './Object3dInfo';
 import {
     Object3dInfoFromJSON,
@@ -28,6 +21,13 @@ import {
     Object3dInfoToJSON,
     Object3dInfoToJSONTyped,
 } from './Object3dInfo';
+import type { OsbLayer } from '../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
 import type { SorterType } from './SorterType';
 import {
     SorterTypeFromJSON,

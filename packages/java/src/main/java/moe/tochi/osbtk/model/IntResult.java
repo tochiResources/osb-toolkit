@@ -58,7 +58,6 @@ public class IntResult {
 
   public IntResult() {
   }
-
   /**
    * Creates a new {@code IntResult} with its required fields populated.
    *

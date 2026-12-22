@@ -56,28 +56,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Camera3dState extends Node3dState {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   public static final String SERIALIZED_NAME_ASPECT_RATIO = "aspectRatio";
   @SerializedName(SERIALIZED_NAME_ASPECT_RATIO)
   @javax.annotation.Nullable
@@ -135,72 +113,6 @@ public class Camera3dState extends Node3dState {
 
   public Camera3dState() {
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

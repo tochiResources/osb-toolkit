@@ -113,4 +113,6 @@ class AeMarkerRow(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeMarkerRow.model_rebuild(raise_errors=False)
 

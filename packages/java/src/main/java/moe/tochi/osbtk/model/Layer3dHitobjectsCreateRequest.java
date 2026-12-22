@@ -94,6 +94,14 @@ public class Layer3dHitobjectsCreateRequest {
 
   public Layer3dHitobjectsCreateRequest() {
   }
+  /**
+   * Creates a new {@code Layer3dHitobjectsCreateRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   */
+  public Layer3dHitobjectsCreateRequest(Layer3d layer) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
 
   public Layer3dHitobjectsCreateRequest beatmap(@javax.annotation.Nullable Beatmap beatmap) {
     this.beatmap = beatmap;

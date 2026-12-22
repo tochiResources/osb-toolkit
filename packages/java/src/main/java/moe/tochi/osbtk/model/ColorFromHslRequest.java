@@ -59,7 +59,6 @@ public class ColorFromHslRequest {
 
   public ColorFromHslRequest() {
   }
-
   /**
    * Creates a new {@code ColorFromHslRequest} with its required fields populated.
    *

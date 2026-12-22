@@ -45,7 +45,7 @@ class OszManifest(BaseModel):
 
     def __init__(
         self,
-        files: List[StrictStr] = _MODEL_FIELD_UNSET,
+        files: List[str] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -112,4 +112,6 @@ class OszManifest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OszManifest.model_rebuild(raise_errors=False)
 

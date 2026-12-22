@@ -15,15 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.storyboard.create_sample_request import CreateSampleRequest
-from osbtk.models.api.core.ok_result import OkResult
-from osbtk.models.api.storyboard.sample_configure_request import SampleConfigureRequest
-from osbtk.models.api.storyboard.sample_exclude_request import SampleExcludeRequest
-from osbtk.models.storyboard.sample_handle import SampleHandle
-from osbtk.models.api.storyboard.sample_handle_request import SampleHandleRequest
-from osbtk.models.storyboard.sample_info import SampleInfo
-from osbtk.models.api.storyboard.sample_write_osb_request import SampleWriteOsbRequest
-from osbtk.models.api.core.string_result import StringResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

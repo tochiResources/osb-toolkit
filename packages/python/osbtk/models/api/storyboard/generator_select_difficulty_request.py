@@ -46,7 +46,7 @@ class GeneratorSelectDifficultyRequest(BaseModel):
 
     def __init__(
         self,
-        difficulty: StrictStr = _MODEL_FIELD_UNSET,
+        difficulty: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -113,4 +113,6 @@ class GeneratorSelectDifficultyRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GeneratorSelectDifficultyRequest.model_rebuild(raise_errors=False)
 

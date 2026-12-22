@@ -86,7 +86,6 @@ public class Node3dScalarCommandRequest {
 
   public Node3dScalarCommandRequest() {
   }
-
   /**
    * Creates a new {@code Node3dScalarCommandRequest} with its required fields populated.
    *

@@ -72,6 +72,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of SpriteProjectionGrid with its required fields.
+        /// </summary>
+        /// <param name="Mode">The Mode value.</param>
+        public SpriteProjectionGrid(ModeEnum Mode)
+        {
+            this.Mode = Mode;
+        }
+
+        /// <summary>
         /// Columns.
         /// </summary>
         /// <value>Columns.</value>

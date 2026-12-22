@@ -254,7 +254,6 @@ public class StoryboardVideoRequest {
 
   public StoryboardVideoRequest() {
   }
-
   /**
    * Creates a new {@code StoryboardVideoRequest} with its required fields populated.
    *

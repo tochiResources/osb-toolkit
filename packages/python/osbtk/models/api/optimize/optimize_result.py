@@ -45,7 +45,7 @@ class OptimizeResult(BaseModel):
 
     def __init__(
         self,
-        osb: StrictStr = _MODEL_FIELD_UNSET,
+        osb: str = _MODEL_FIELD_UNSET,
         stats: OptimizeStats = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -107,4 +107,6 @@ class OptimizeResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptimizeResult.model_rebuild(raise_errors=False)
 

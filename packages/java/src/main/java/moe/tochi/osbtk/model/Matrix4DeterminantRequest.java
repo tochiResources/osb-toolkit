@@ -59,7 +59,6 @@ public class Matrix4DeterminantRequest {
 
   public Matrix4DeterminantRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4DeterminantRequest} with its required fields populated.
    *

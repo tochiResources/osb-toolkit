@@ -91,4 +91,6 @@ class Camera3dCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Camera3dCreateRequest.model_rebuild(raise_errors=False)
 

@@ -48,9 +48,9 @@ class TimingTickRequest(BaseModel):
     def __init__(
         self,
         beatmap: Beatmap = _MODEL_FIELD_UNSET,
-        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        snap_divisor: StrictInt = _MODEL_FIELD_UNSET,
-        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        end_time: float = _MODEL_FIELD_UNSET,
+        snap_divisor: int = _MODEL_FIELD_UNSET,
+        start_time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -117,4 +117,6 @@ class TimingTickRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimingTickRequest.model_rebuild(raise_errors=False)
 

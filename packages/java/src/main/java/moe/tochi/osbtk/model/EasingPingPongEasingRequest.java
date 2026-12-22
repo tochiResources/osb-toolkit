@@ -64,7 +64,6 @@ public class EasingPingPongEasingRequest {
 
   public EasingPingPongEasingRequest() {
   }
-
   /**
    * Creates a new {@code EasingPingPongEasingRequest} with its required fields populated.
    *

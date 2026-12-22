@@ -97,7 +97,6 @@ public class CreateAnimationRequest {
 
   public CreateAnimationRequest() {
   }
-
   /**
    * Creates a new {@code CreateAnimationRequest} with its required fields populated.
    *

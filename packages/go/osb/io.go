@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// IOService IOAPI service
+// IOService IO service
 type IOService service
 
 type IOAPIAbsoluteRequest struct {

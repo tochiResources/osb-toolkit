@@ -68,7 +68,6 @@ public class FrameResult {
 
   public FrameResult() {
   }
-
   /**
    * Creates a new {@code FrameResult} with its required fields populated.
    *

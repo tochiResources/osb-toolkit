@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// LoopService LoopAPI service
+// LoopService Loop service
 type LoopService service
 
 type LoopAPIDetectRequest struct {

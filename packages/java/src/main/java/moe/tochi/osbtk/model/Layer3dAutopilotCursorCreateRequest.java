@@ -105,6 +105,14 @@ public class Layer3dAutopilotCursorCreateRequest {
 
   public Layer3dAutopilotCursorCreateRequest() {
   }
+  /**
+   * Creates a new {@code Layer3dAutopilotCursorCreateRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   */
+  public Layer3dAutopilotCursorCreateRequest(Layer3d layer) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
 
   public Layer3dAutopilotCursorCreateRequest beatmap(@javax.annotation.Nullable Beatmap beatmap) {
     this.beatmap = beatmap;

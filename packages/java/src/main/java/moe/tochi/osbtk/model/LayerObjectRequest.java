@@ -63,7 +63,6 @@ public class LayerObjectRequest {
 
   public LayerObjectRequest() {
   }
-
   /**
    * Creates a new {@code LayerObjectRequest} with its required fields populated.
    *

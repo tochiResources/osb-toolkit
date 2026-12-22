@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// TextService TextAPI service
+// TextService Text service
 type TextService service
 
 type TextAPICreateStyleRequest struct {

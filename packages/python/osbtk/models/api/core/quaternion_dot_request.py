@@ -110,4 +110,6 @@ class QuaternionDotRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+QuaternionDotRequest.model_rebuild(raise_errors=False)
 

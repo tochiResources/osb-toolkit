@@ -73,7 +73,6 @@ public class ColorFromHsbRequest {
 
   public ColorFromHsbRequest() {
   }
-
   /**
    * Creates a new {@code ColorFromHsbRequest} with its required fields populated.
    *

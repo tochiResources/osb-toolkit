@@ -17,97 +17,97 @@ import {
     type Matrix4DeterminantRequest,
     Matrix4DeterminantRequestFromJSON,
     Matrix4DeterminantRequestToJSON,
-} from '../../models/api/core/Matrix4DeterminantRequest';
+} from '../../models/index';
 import {
     type Matrix4FromEulerRequest,
     Matrix4FromEulerRequestFromJSON,
     Matrix4FromEulerRequestToJSON,
-} from '../../models/api/core/Matrix4FromEulerRequest';
+} from '../../models/index';
 import {
     type Matrix4FromQuaternionRequest,
     Matrix4FromQuaternionRequestFromJSON,
     Matrix4FromQuaternionRequestToJSON,
-} from '../../models/api/core/Matrix4FromQuaternionRequest';
+} from '../../models/index';
 import {
     type Matrix4LookAtRequest,
     Matrix4LookAtRequestFromJSON,
     Matrix4LookAtRequestToJSON,
-} from '../../models/api/core/Matrix4LookAtRequest';
+} from '../../models/index';
 import {
     type Matrix4MultiplyRequest,
     Matrix4MultiplyRequestFromJSON,
     Matrix4MultiplyRequestToJSON,
-} from '../../models/api/core/Matrix4MultiplyRequest';
+} from '../../models/index';
 import {
     type Matrix4OrthographicRequest,
     Matrix4OrthographicRequestFromJSON,
     Matrix4OrthographicRequestToJSON,
-} from '../../models/api/core/Matrix4OrthographicRequest';
+} from '../../models/index';
 import {
     type Matrix4PerspectiveRequest,
     Matrix4PerspectiveRequestFromJSON,
     Matrix4PerspectiveRequestToJSON,
-} from '../../models/api/core/Matrix4PerspectiveRequest';
+} from '../../models/index';
 import {
     type Matrix4Result,
     Matrix4ResultFromJSON,
     Matrix4ResultToJSON,
-} from '../../models/api/core/Matrix4Result';
+} from '../../models/index';
 import {
     type Matrix4RotationXRequest,
     Matrix4RotationXRequestFromJSON,
     Matrix4RotationXRequestToJSON,
-} from '../../models/api/core/Matrix4RotationXRequest';
+} from '../../models/index';
 import {
     type Matrix4RotationYRequest,
     Matrix4RotationYRequestFromJSON,
     Matrix4RotationYRequestToJSON,
-} from '../../models/api/core/Matrix4RotationYRequest';
+} from '../../models/index';
 import {
     type Matrix4RotationZRequest,
     Matrix4RotationZRequestFromJSON,
     Matrix4RotationZRequestToJSON,
-} from '../../models/api/core/Matrix4RotationZRequest';
+} from '../../models/index';
 import {
     type Matrix4ScaleRequest,
     Matrix4ScaleRequestFromJSON,
     Matrix4ScaleRequestToJSON,
-} from '../../models/api/core/Matrix4ScaleRequest';
+} from '../../models/index';
 import {
     type Matrix4TransformPointRequest,
     Matrix4TransformPointRequestFromJSON,
     Matrix4TransformPointRequestToJSON,
-} from '../../models/api/core/Matrix4TransformPointRequest';
+} from '../../models/index';
 import {
     type Matrix4TransformVectorRequest,
     Matrix4TransformVectorRequestFromJSON,
     Matrix4TransformVectorRequestToJSON,
-} from '../../models/api/core/Matrix4TransformVectorRequest';
+} from '../../models/index';
 import {
     type Matrix4TranslationRequest,
     Matrix4TranslationRequestFromJSON,
     Matrix4TranslationRequestToJSON,
-} from '../../models/api/core/Matrix4TranslationRequest';
+} from '../../models/index';
 import {
     type Matrix4TransposeRequest,
     Matrix4TransposeRequestFromJSON,
     Matrix4TransposeRequestToJSON,
-} from '../../models/api/core/Matrix4TransposeRequest';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type Vector3Result,
     Vector3ResultFromJSON,
     Vector3ResultToJSON,
-} from '../../models/api/core/Vector3Result';
+} from '../../models/index';
 import {
     type Vector4Result,
     Vector4ResultFromJSON,
     Vector4ResultToJSON,
-} from '../../models/api/core/Vector4Result';
+} from '../../models/index';
 
 /**
  * 

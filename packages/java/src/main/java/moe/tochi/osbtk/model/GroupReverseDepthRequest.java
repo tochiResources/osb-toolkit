@@ -63,7 +63,6 @@ public class GroupReverseDepthRequest {
 
   public GroupReverseDepthRequest() {
   }
-
   /**
    * Creates a new {@code GroupReverseDepthRequest} with its required fields populated.
    *

@@ -51,12 +51,12 @@ class SpriteGenerateRequest(BaseModel):
 
     def __init__(
         self,
-        anchor: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        anchor: List[float] = _MODEL_FIELD_UNSET,
         bitmap_size: Vector2 = _MODEL_FIELD_UNSET,
         context: ProjectionContext = _MODEL_FIELD_UNSET,
-        out_dir: StrictStr = _MODEL_FIELD_UNSET,
+        out_dir: str = _MODEL_FIELD_UNSET,
         projection: SpriteProjection = _MODEL_FIELD_UNSET,
-        source_path: StrictStr = _MODEL_FIELD_UNSET,
+        source_path: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -135,4 +135,6 @@ class SpriteGenerateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SpriteGenerateRequest.model_rebuild(raise_errors=False)
 

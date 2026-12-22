@@ -34,7 +34,6 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "Scene2dInfo")]
     public partial class Scene2dInfo : Object2dInfo, IValidatableObject
     {
-
         /// <summary>
         /// Initializes a new instance of the <see cref="Scene2dInfo" /> class.
         /// </summary>

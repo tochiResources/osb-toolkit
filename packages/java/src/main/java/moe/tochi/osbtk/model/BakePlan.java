@@ -81,7 +81,6 @@ public class BakePlan {
 
   public BakePlan() {
   }
-
   /**
    * Creates a new {@code BakePlan} with its required fields populated.
    *

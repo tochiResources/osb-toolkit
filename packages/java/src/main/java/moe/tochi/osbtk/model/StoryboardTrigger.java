@@ -81,7 +81,6 @@ public class StoryboardTrigger {
 
   public StoryboardTrigger() {
   }
-
   /**
    * Creates a new {@code StoryboardTrigger} with its required fields populated.
    *

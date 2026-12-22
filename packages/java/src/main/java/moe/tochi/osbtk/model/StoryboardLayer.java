@@ -88,7 +88,6 @@ public class StoryboardLayer {
 
   public StoryboardLayer() {
   }
-
   /**
    * Creates a new {@code StoryboardLayer} with its required fields populated.
    *

@@ -66,7 +66,6 @@ public class EasingIntensity {
 
   public EasingIntensity() {
   }
-
   /**
    * Creates a new {@code EasingIntensity} with its required fields populated.
    *

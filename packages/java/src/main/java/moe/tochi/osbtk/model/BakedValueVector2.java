@@ -114,6 +114,16 @@ public class BakedValueVector2 {
 
   public BakedValueVector2() {
   }
+  /**
+   * Creates a new {@code BakedValueVector2} with its required fields populated.
+   *
+   * @param kind the kind value
+   * @param value the value value
+   */
+  public BakedValueVector2(KindEnum kind, Vector2 value) {
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.value = java.util.Objects.requireNonNull(value, "value");
+  }
 
   public BakedValueVector2 kind(@javax.annotation.Nonnull KindEnum kind) {
     this.kind = kind;

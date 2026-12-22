@@ -82,7 +82,6 @@ public class ProjectPackFolderRequest {
 
   public ProjectPackFolderRequest() {
   }
-
   /**
    * Creates a new {@code ProjectPackFolderRequest} with its required fields populated.
    *

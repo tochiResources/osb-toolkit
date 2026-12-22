@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { MotionSmoothing } from './MotionSmoothing';
-import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
-} from './MotionSmoothing';
-import type { RotateSampling } from './RotateSampling';
-import {
-    RotateSamplingFromJSON,
-    RotateSamplingFromJSONTyped,
-    RotateSamplingToJSON,
-    RotateSamplingToJSONTyped,
-} from './RotateSampling';
 import type { ColorSampling } from './ColorSampling';
 import {
     ColorSamplingFromJSON,
@@ -34,34 +20,6 @@ import {
     ColorSamplingToJSON,
     ColorSamplingToJSONTyped,
 } from './ColorSampling';
-import type { FadeSampling } from './FadeSampling';
-import {
-    FadeSamplingFromJSON,
-    FadeSamplingFromJSONTyped,
-    FadeSamplingToJSON,
-    FadeSamplingToJSONTyped,
-} from './FadeSampling';
-import type { MoveSampling } from './MoveSampling';
-import {
-    MoveSamplingFromJSON,
-    MoveSamplingFromJSONTyped,
-    MoveSamplingToJSON,
-    MoveSamplingToJSONTyped,
-} from './MoveSampling';
-import type { MoveYSampling } from './MoveYSampling';
-import {
-    MoveYSamplingFromJSON,
-    MoveYSamplingFromJSONTyped,
-    MoveYSamplingToJSON,
-    MoveYSamplingToJSONTyped,
-} from './MoveYSampling';
-import type { ScaleVecSampling } from './ScaleVecSampling';
-import {
-    ScaleVecSamplingFromJSON,
-    ScaleVecSamplingFromJSONTyped,
-    ScaleVecSamplingToJSON,
-    ScaleVecSamplingToJSONTyped,
-} from './ScaleVecSampling';
 import type { EasingBake } from '../easing/EasingBake';
 import {
     EasingBakeFromJSON,
@@ -69,6 +27,27 @@ import {
     EasingBakeToJSON,
     EasingBakeToJSONTyped,
 } from '../easing/EasingBake';
+import type { FadeSampling } from './FadeSampling';
+import {
+    FadeSamplingFromJSON,
+    FadeSamplingFromJSONTyped,
+    FadeSamplingToJSON,
+    FadeSamplingToJSONTyped,
+} from './FadeSampling';
+import type { MotionSmoothing } from './MotionSmoothing';
+import {
+    MotionSmoothingFromJSON,
+    MotionSmoothingFromJSONTyped,
+    MotionSmoothingToJSON,
+    MotionSmoothingToJSONTyped,
+} from './MotionSmoothing';
+import type { MoveSampling } from './MoveSampling';
+import {
+    MoveSamplingFromJSON,
+    MoveSamplingFromJSONTyped,
+    MoveSamplingToJSON,
+    MoveSamplingToJSONTyped,
+} from './MoveSampling';
 import type { MoveXSampling } from './MoveXSampling';
 import {
     MoveXSamplingFromJSON,
@@ -76,6 +55,20 @@ import {
     MoveXSamplingToJSON,
     MoveXSamplingToJSONTyped,
 } from './MoveXSampling';
+import type { MoveYSampling } from './MoveYSampling';
+import {
+    MoveYSamplingFromJSON,
+    MoveYSamplingFromJSONTyped,
+    MoveYSamplingToJSON,
+    MoveYSamplingToJSONTyped,
+} from './MoveYSampling';
+import type { RotateSampling } from './RotateSampling';
+import {
+    RotateSamplingFromJSON,
+    RotateSamplingFromJSONTyped,
+    RotateSamplingToJSON,
+    RotateSamplingToJSONTyped,
+} from './RotateSampling';
 import type { SamplingAlgorithm } from './SamplingAlgorithm';
 import {
     SamplingAlgorithmFromJSON,
@@ -90,6 +83,13 @@ import {
     ScaleSamplingToJSON,
     ScaleSamplingToJSONTyped,
 } from './ScaleSampling';
+import type { ScaleVecSampling } from './ScaleVecSampling';
+import {
+    ScaleVecSamplingFromJSON,
+    ScaleVecSamplingFromJSONTyped,
+    ScaleVecSamplingToJSON,
+    ScaleVecSamplingToJSONTyped,
+} from './ScaleVecSampling';
 
 /**
  * The sampling of every generated command kind. Unset kinds use the defaults

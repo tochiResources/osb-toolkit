@@ -74,7 +74,6 @@ public class InScreenBoundsRequest {
 
   public InScreenBoundsRequest() {
   }
-
   /**
    * Creates a new {@code InScreenBoundsRequest} with its required fields populated.
    *

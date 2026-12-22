@@ -115,7 +115,6 @@ public class GeneratorContextInfo {
 
   public GeneratorContextInfo() {
   }
-
   /**
    * Creates a new {@code GeneratorContextInfo} with its required fields populated.
    *

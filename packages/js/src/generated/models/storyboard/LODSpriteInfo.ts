@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * Level-of-detail fallback sprite metadata.
  * @export

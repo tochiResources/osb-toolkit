@@ -63,7 +63,6 @@ public class MathAtan2Request {
 
   public MathAtan2Request() {
   }
-
   /**
    * Creates a new {@code MathAtan2Request} with its required fields populated.
    *

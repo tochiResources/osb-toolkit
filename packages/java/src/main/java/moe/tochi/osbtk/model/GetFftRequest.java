@@ -105,7 +105,6 @@ public class GetFftRequest {
 
   public GetFftRequest() {
   }
-
   /**
    * Creates a new {@code GetFftRequest} with its required fields populated.
    *

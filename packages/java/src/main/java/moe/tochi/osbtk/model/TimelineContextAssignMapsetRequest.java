@@ -71,7 +71,6 @@ public class TimelineContextAssignMapsetRequest {
 
   public TimelineContextAssignMapsetRequest() {
   }
-
   /**
    * Creates a new {@code TimelineContextAssignMapsetRequest} with its required fields populated.
    *

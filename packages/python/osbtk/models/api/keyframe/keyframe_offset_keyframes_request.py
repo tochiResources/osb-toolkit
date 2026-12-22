@@ -133,4 +133,6 @@ class KeyframeOffsetKeyframesRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+KeyframeOffsetKeyframesRequest.model_rebuild(raise_errors=False)
 

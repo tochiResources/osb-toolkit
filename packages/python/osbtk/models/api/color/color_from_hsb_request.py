@@ -46,10 +46,10 @@ class ColorFromHsbRequest(BaseModel):
 
     def __init__(
         self,
-        alpha: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        brightness: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        hue: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        saturation: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        alpha: float = _MODEL_FIELD_UNSET,
+        brightness: float = _MODEL_FIELD_UNSET,
+        hue: float = _MODEL_FIELD_UNSET,
+        saturation: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -113,4 +113,6 @@ class ColorFromHsbRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorFromHsbRequest.model_rebuild(raise_errors=False)
 

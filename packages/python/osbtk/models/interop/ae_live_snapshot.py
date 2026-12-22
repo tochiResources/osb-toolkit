@@ -236,4 +236,6 @@ class AeLiveSnapshot(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeLiveSnapshot.model_rebuild(raise_errors=False)
 

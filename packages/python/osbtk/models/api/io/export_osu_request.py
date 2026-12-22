@@ -102,4 +102,6 @@ class ExportOsuRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ExportOsuRequest.model_rebuild(raise_errors=False)
 

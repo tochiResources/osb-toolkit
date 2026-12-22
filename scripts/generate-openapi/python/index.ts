@@ -2,16 +2,11 @@ import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { restructurePythonGenerated } from '../post-process/structure';
+import { modelSegments } from '../layout';
+import { emitPythonClient } from '../osb_client';
+import { placementPython } from '../placement';
 import { runGenerator, targets, templateDir } from '../shared';
 import { annotateAllOfInheritance } from '../spec-extensions';
-import {
-  addRequiredModelConstructors,
-  coerceChildUnionFields,
-  dedupeModelImports,
-  defaultReadOnlyFields,
-  emitPythonClient,
-} from './post-process';
 
 const PY_MATH_MODELS: Record<string, string> = {
   Vector2: 'x-osbtk-py-vector2',
@@ -23,11 +18,126 @@ const PY_MATH_MODELS: Record<string, string> = {
   Matrix4: 'x-osbtk-py-matrix4',
 };
 
+function snake(name: string): string {
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
+    .toLowerCase();
+}
+
+function pythonType(schema: any): string {
+  if (!schema || typeof schema !== 'object') return 'Any';
+  const ref = schema.$ref?.split('/').pop();
+  if (ref) return ref;
+  const part = schema.oneOf?.find((item: any) => item?.type !== 'null') ?? schema;
+  if (part !== schema) return pythonType(part);
+  const types = Array.isArray(part.type)
+    ? part.type.filter((t: string) => t !== 'null')
+    : [part.type];
+  if (types.includes('array')) return `List[${pythonType(part.items ?? {})}]`;
+  if (part.type === 'object' || part.additionalProperties) {
+    return part.additionalProperties
+      ? `Dict[str, ${pythonType(part.additionalProperties)}]`
+      : 'Dict[str, Any]';
+  }
+  switch (types[0]) {
+    case 'integer':
+      return 'int';
+    case 'number':
+      return 'float';
+    case 'boolean':
+      return 'bool';
+    case 'string':
+      return 'str';
+    default:
+      return 'Any';
+  }
+}
+
 /** Annotates the temporary generation spec for the custom templates. */
 function annotatePythonSpec(document: any): void {
   annotateAllOfInheritance(document);
-  for (const [name, schema] of Object.entries<any>(document.components?.schemas ?? {})) {
-    if (!schema || typeof schema !== 'object') continue;
+  const schemas = document.components?.schemas ?? {};
+
+  const flatten = (
+    schema: any,
+    seen = new Set<string>()
+  ): { properties: Record<string, any>; required: Set<string> } => {
+    const properties: Record<string, any> = {};
+    const required = new Set<string>();
+    if (!schema || typeof schema !== 'object') return { properties, required };
+    for (const part of schema.allOf ?? []) {
+      const ref = part?.$ref?.split('/').pop();
+      if (ref) {
+        if (seen.has(ref)) continue;
+        seen.add(ref);
+        const inherited = flatten(schemas[ref], seen);
+        Object.assign(properties, inherited.properties);
+        for (const key of inherited.required) required.add(key);
+      }
+      for (const [key, value] of Object.entries<any>(part?.properties ?? {})) {
+        properties[key] = value;
+      }
+      for (const key of part?.required ?? []) required.add(key);
+    }
+    for (const [key, value] of Object.entries<any>(schema.properties ?? {})) {
+      properties[key] = value;
+    }
+    for (const key of schema.required ?? []) required.add(key);
+    return { properties, required };
+  };
+
+  const stripRequiredReadOnly = (schema: any): void => {
+    if (!schema || typeof schema !== 'object') return;
+    if (Array.isArray(schema.required)) {
+      const properties = schema.properties ?? {};
+      schema.required = schema.required.filter(
+        (property: string) => !properties[property]?.readOnly
+      );
+    }
+    for (const part of schema.allOf ?? []) stripRequiredReadOnly(part);
+    for (const part of schema.oneOf ?? []) stripRequiredReadOnly(part);
+    for (const part of schema.anyOf ?? []) stripRequiredReadOnly(part);
+    for (const definition of Object.values<any>(schema.properties ?? {})) {
+      stripRequiredReadOnly(definition);
+    }
+    for (const definition of Object.values<any>(schema.items ?? {})) {
+      if (definition && typeof definition === 'object') stripRequiredReadOnly(definition);
+    }
+  };
+  stripRequiredReadOnly(document);
+  for (const schema of Object.values<any>(schemas)) stripRequiredReadOnly(schema);
+
+  const collectRefs = (schema: any, refs: Set<string>): void => {
+    if (!schema || typeof schema !== 'object') return;
+    const ref = schema.$ref?.split('/').pop();
+    if (ref) refs.add(ref);
+    for (const key of ['properties', 'items', 'additionalProperties']) {
+      const value = schema[key];
+      if (!value || typeof value !== 'object') continue;
+      if (key === 'properties' || key === 'additionalProperties') {
+        if (Array.isArray(value)) value.forEach((part: any) => collectRefs(part, refs));
+        else if (key === 'properties')
+          Object.values(value).forEach(part => collectRefs(part, refs));
+        else collectRefs(value, refs);
+      } else {
+        if (Array.isArray(value)) value.forEach((part: any) => collectRefs(part, refs));
+        else collectRefs(value, refs);
+      }
+    }
+    for (const key of ['allOf', 'oneOf', 'anyOf']) {
+      for (const part of schema[key] ?? []) {
+        if (part?.title && !part.$ref) refs.add(part.title);
+        collectRefs(part, refs);
+      }
+    }
+  };
+
+  const refsByModel = new Map<string, Set<string>>();
+  const schemaByName = new Map<string, any>();
+  const annotate = (name: string, schema: any): void => {
+    if (!schema || typeof schema !== 'object') return;
+    schemaByName.set(name, schema);
     const math = PY_MATH_MODELS[name];
     if (math) {
       schema[math] = true;
@@ -35,6 +145,109 @@ function annotatePythonSpec(document: any): void {
     }
     if (name === 'CubicBezierEasing') schema['x-osbtk-py-cubic-bezier'] = true;
     if (name === 'Easing') schema['x-osbtk-py-easing'] = true;
+
+    const flattened = flatten(schema);
+    const annotated = Object.values<any>(schema.properties ?? {}).some(
+      value => value?.['x-osbtk-inherited'] !== undefined
+    );
+    const effectiveProperties: Record<string, any> = annotated
+      ? (schema.properties ?? {})
+      : flattened.properties;
+    const required = annotated ? new Set<string>(schema.required ?? []) : flattened.required;
+    for (const [property, definition] of Object.entries<any>(effectiveProperties)) {
+      if (!definition || typeof definition !== 'object') continue;
+      definition['x-osbtk-py-ctor-type'] = pythonType(definition);
+    }
+    const requiredOwn = Object.entries<any>(effectiveProperties).filter(
+      ([property, definition]) =>
+        !definition?.['x-osbtk-inherited'] && !definition?.readOnly && required.has(property)
+    );
+    schema['x-osbtk-py-required-ctor'] =
+      requiredOwn.length > 0 &&
+      !PY_MATH_MODELS[name] &&
+      name !== 'CubicBezierEasing' &&
+      name !== 'Easing';
+
+    const refs = new Set<string>();
+    collectRefs(schema, refs);
+    for (const definition of Object.values<any>(effectiveProperties)) {
+      collectRefs(definition, refs);
+    }
+    if (schema['x-osbtk-parent']) refs.add(schema['x-osbtk-parent']);
+    delete refs[name];
+
+    if (name.endsWith('Request')) {
+      const unions: any[] = [];
+      for (const [property, definition] of Object.entries<any>(effectiveProperties)) {
+        if (!definition || typeof definition !== 'object') continue;
+        const inner = definition.oneOf?.find((part: any) => part?.type !== 'null') ?? definition;
+        let ref = inner?.$ref?.split('/').pop();
+        let list = false;
+        if (!ref) {
+          const types = Array.isArray(inner?.type) ? inner.type : [inner?.type];
+          if (types.includes('array')) {
+            ref = inner?.items?.$ref?.split('/').pop();
+            list = true;
+          }
+        }
+        if (!ref) continue;
+        const branches = (schemas[ref]?.oneOf ?? [])
+          .map((part: any) => part?.$ref?.split('/').pop())
+          .filter((branch: string | undefined): branch is string => Boolean(branch));
+        if (branches.length === 0) continue;
+        unions.push({ field: snake(property), union: ref, branches, list, scalar: !list });
+        refs.add(ref);
+        for (const branch of branches) refs.add(branch);
+      }
+      if (unions.length > 0) schema['x-osbtk-py-child-unions'] = unions;
+    }
+
+    refsByModel.set(name, new Set([...refs].filter(ref => ref !== name)));
+
+    for (const part of schema.oneOf ?? []) {
+      if (part?.title && !part.$ref) annotate(part.title, part);
+    }
+  };
+  for (const [name, schema] of Object.entries<any>(schemas)) annotate(name, schema);
+
+  const closure = new Map<string, Set<string>>();
+  for (const name of refsByModel.keys()) closure.set(name, new Set());
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const [name, refs] of refsByModel) {
+      const cur = closure.get(name)!;
+      for (const ref of refs) {
+        if (cur.has(ref) && (!closure.get(ref) || [...closure.get(ref)!].every(r => cur.has(r))))
+          continue;
+        if (!cur.has(ref)) {
+          cur.add(ref);
+          changed = true;
+        }
+        for (const reachable of closure.get(ref) ?? []) {
+          if (!cur.has(reachable)) {
+            cur.add(reachable);
+            changed = true;
+          }
+        }
+      }
+    }
+  }
+  for (const [name, refs] of refsByModel) {
+    const lines = (ref: string) => {
+      const segments = modelSegments(ref).slice(1);
+      return `from osbtk.models.${segments.join('.')}.${snake(ref)} import ${ref}`;
+    };
+    const postponed = new Set<string>();
+    for (const ref of refs) {
+      if (closure.get(ref)?.has(name)) postponed.add(ref);
+    }
+    const sorted = [...refs].sort((a, b) => a.localeCompare(b));
+    const schema = schemaByName.get(name);
+    if (schema) {
+      schema['x-osbtk-py-imports'] = sorted.filter(ref => !postponed.has(ref)).map(lines);
+      schema['x-osbtk-py-postponed-imports'] = sorted.filter(ref => postponed.has(ref)).map(lines);
+    }
   }
 }
 
@@ -69,11 +282,7 @@ export function generatePython(): void {
     ]) {
       cpSync(join(source, file), join(targets.python, file));
     }
-    coerceChildUnionFields(join(targets.python, 'models'));
-    defaultReadOnlyFields(join(targets.python, 'models'));
-    addRequiredModelConstructors(join(targets.python, 'models'));
-    dedupeModelImports(join(targets.python, 'models'));
-    restructurePythonGenerated(targets.python);
+    placementPython(targets.python);
     emitPythonClient();
     console.log(`openapi: generated Python SDK into ${targets.python}`);
   } finally {

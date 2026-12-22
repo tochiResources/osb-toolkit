@@ -138,4 +138,6 @@ class ScriptgenStorybrewRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ScriptgenStorybrewRequest.model_rebuild(raise_errors=False)
 

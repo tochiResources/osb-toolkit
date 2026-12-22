@@ -55,18 +55,18 @@ class ControlPoint(BaseModel):
 
     def __init__(
         self,
-        beat_duration: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        beat_per_measure: StrictInt = _MODEL_FIELD_UNSET,
-        bpm: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        custom_sample_set: StrictInt = _MODEL_FIELD_UNSET,
-        effect_flags: StrictInt = _MODEL_FIELD_UNSET,
-        is_kiai: StrictBool = _MODEL_FIELD_UNSET,
-        omit_first_bar_line: StrictBool = _MODEL_FIELD_UNSET,
+        beat_duration: float = _MODEL_FIELD_UNSET,
+        beat_per_measure: int = _MODEL_FIELD_UNSET,
+        bpm: float = _MODEL_FIELD_UNSET,
+        custom_sample_set: int = _MODEL_FIELD_UNSET,
+        effect_flags: int = _MODEL_FIELD_UNSET,
+        is_kiai: bool = _MODEL_FIELD_UNSET,
+        omit_first_bar_line: bool = _MODEL_FIELD_UNSET,
         sample_set: SampleSet = _MODEL_FIELD_UNSET,
-        speed_multiplier: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        timing_change: StrictBool = _MODEL_FIELD_UNSET,
-        volume: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        speed_multiplier: float = _MODEL_FIELD_UNSET,
+        time: float = _MODEL_FIELD_UNSET,
+        timing_change: bool = _MODEL_FIELD_UNSET,
+        volume: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -154,4 +154,6 @@ class ControlPoint(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ControlPoint.model_rebuild(raise_errors=False)
 

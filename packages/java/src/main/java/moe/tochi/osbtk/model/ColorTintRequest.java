@@ -71,7 +71,6 @@ public class ColorTintRequest {
 
   public ColorTintRequest() {
   }
-
   /**
    * Creates a new {@code ColorTintRequest} with its required fields populated.
    *

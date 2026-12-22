@@ -48,9 +48,9 @@ class OptimizeReduceCommandsResult(BaseModel):
 
     def __init__(
         self,
-        channels_reduced: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        commands_after: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        commands_before: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        channels_reduced: int = _MODEL_FIELD_UNSET,
+        commands_after: int = _MODEL_FIELD_UNSET,
+        commands_before: int = _MODEL_FIELD_UNSET,
         storyboard: Storyboard = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -118,4 +118,6 @@ class OptimizeReduceCommandsResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptimizeReduceCommandsResult.model_rebuild(raise_errors=False)
 

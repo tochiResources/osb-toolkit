@@ -102,4 +102,6 @@ class TimelineResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineResult.model_rebuild(raise_errors=False)
 

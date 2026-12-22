@@ -81,7 +81,6 @@ public class CommandColorCreateRequest {
 
   public CommandColorCreateRequest() {
   }
-
   /**
    * Creates a new {@code CommandColorCreateRequest} with its required fields populated.
    *

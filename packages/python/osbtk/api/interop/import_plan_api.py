@@ -15,15 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.interop.ae_bake_result import AeBakeResult
-from osbtk.models.interop.import_estimate import ImportEstimate
-from osbtk.models.interop.import_plan import ImportPlan
-from osbtk.models.api.interop.import_plan_base_name_request import ImportPlanBaseNameRequest
-from osbtk.models.api.interop.import_plan_create_request import ImportPlanCreateRequest
-from osbtk.models.api.interop.import_plan_estimate_request import ImportPlanEstimateRequest
-from osbtk.models.api.interop.import_plan_from_ae_project_request import ImportPlanFromAeProjectRequest
-from osbtk.models.storyboard.storyboard import Storyboard
-from osbtk.models.api.core.string_result import StringResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

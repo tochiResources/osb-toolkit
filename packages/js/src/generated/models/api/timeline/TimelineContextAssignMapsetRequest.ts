@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { TimelineContext } from '../../timeline/TimelineContext';
-import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
-} from '../../timeline/TimelineContext';
 import type { Mapset } from '../../timeline/Mapset';
 import {
     MapsetFromJSON,
@@ -27,6 +20,13 @@ import {
     MapsetToJSON,
     MapsetToJSONTyped,
 } from '../../timeline/Mapset';
+import type { TimelineContext } from '../../timeline/TimelineContext';
+import {
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from '../../timeline/TimelineContext';
 
 /**
  * Wire request for `TimelineContext.assignMapset` with its payload fields.

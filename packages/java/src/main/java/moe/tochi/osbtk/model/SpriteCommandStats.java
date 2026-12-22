@@ -151,7 +151,6 @@ public class SpriteCommandStats {
 
   public SpriteCommandStats() {
   }
-
   /**
    * Creates a new {@code SpriteCommandStats} with its required fields populated.
    *

@@ -82,7 +82,6 @@ public class ColorRandomizeChannelRequest {
 
   public ColorRandomizeChannelRequest() {
   }
-
   /**
    * Creates a new {@code ColorRandomizeChannelRequest} with its required fields populated.
    *

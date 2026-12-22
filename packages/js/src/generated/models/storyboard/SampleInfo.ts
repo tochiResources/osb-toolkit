@@ -21,6 +21,13 @@ import {
     ActiveSpanToJSON,
     ActiveSpanToJSONTyped,
 } from './ActiveSpan';
+import type { StoryboardSample } from './StoryboardSample';
+import {
+    StoryboardSampleFromJSON,
+    StoryboardSampleFromJSONTyped,
+    StoryboardSampleToJSON,
+    StoryboardSampleToJSONTyped,
+} from './StoryboardSample';
 
 /**
  * A sound sample's state and identity.

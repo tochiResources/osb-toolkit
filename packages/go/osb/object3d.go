@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Object3dService Object3dAPI service
+// Object3dService Object3d service
 type Object3dService service
 
 type Object3dAPIAddChildRequest struct {

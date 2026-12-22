@@ -63,7 +63,6 @@ public class Handle {
 
   public Handle() {
   }
-
   /**
    * Creates a new {@code Handle} with its required fields populated.
    *

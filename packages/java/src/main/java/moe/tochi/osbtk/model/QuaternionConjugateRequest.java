@@ -59,7 +59,6 @@ public class QuaternionConjugateRequest {
 
   public QuaternionConjugateRequest() {
   }
-
   /**
    * Creates a new {@code QuaternionConjugateRequest} with its required fields populated.
    *

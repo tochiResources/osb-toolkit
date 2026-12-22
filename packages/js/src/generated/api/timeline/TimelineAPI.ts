@@ -17,107 +17,107 @@ import {
     type HelperRequest,
     HelperRequestFromJSON,
     HelperRequestToJSON,
-} from '../../models/api/core/HelperRequest';
+} from '../../models/index';
 import {
     type HelperResult,
     HelperResultFromJSON,
     HelperResultToJSON,
-} from '../../models/api/core/HelperResult';
+} from '../../models/index';
 import {
     type OptionalTimeRangeResult,
     OptionalTimeRangeResultFromJSON,
     OptionalTimeRangeResultToJSON,
-} from '../../models/api/timeline/OptionalTimeRangeResult';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type TimelineAddRequest,
     TimelineAddRequestFromJSON,
     TimelineAddRequestToJSON,
-} from '../../models/api/timeline/TimelineAddRequest';
+} from '../../models/index';
 import {
     type TimelineAllClipsRequest,
     TimelineAllClipsRequestFromJSON,
     TimelineAllClipsRequestToJSON,
-} from '../../models/api/timeline/TimelineAllClipsRequest';
+} from '../../models/index';
 import {
     type TimelineChildCountRequest,
     TimelineChildCountRequestFromJSON,
     TimelineChildCountRequestToJSON,
-} from '../../models/api/timeline/TimelineChildCountRequest';
+} from '../../models/index';
 import {
     type TimelineClipCountRequest,
     TimelineClipCountRequestFromJSON,
     TimelineClipCountRequestToJSON,
-} from '../../models/api/timeline/TimelineClipCountRequest';
+} from '../../models/index';
 import {
     type TimelineClipListResult,
     TimelineClipListResultFromJSON,
     TimelineClipListResultToJSON,
-} from '../../models/api/timeline/TimelineClipListResult';
+} from '../../models/index';
 import {
     type TimelineDurationRequest,
     TimelineDurationRequestFromJSON,
     TimelineDurationRequestToJSON,
-} from '../../models/api/timeline/TimelineDurationRequest';
+} from '../../models/index';
 import {
     type TimelineFlushRequest,
     TimelineFlushRequestFromJSON,
     TimelineFlushRequestToJSON,
-} from '../../models/api/timeline/TimelineFlushRequest';
+} from '../../models/index';
 import {
     type TimelineGroupRequest,
     TimelineGroupRequestFromJSON,
     TimelineGroupRequestToJSON,
-} from '../../models/api/timeline/TimelineGroupRequest';
+} from '../../models/index';
 import {
     type TimelineMergeRequest,
     TimelineMergeRequestFromJSON,
     TimelineMergeRequestToJSON,
-} from '../../models/api/timeline/TimelineMergeRequest';
+} from '../../models/index';
 import {
     type TimelineRepeatRequest,
     TimelineRepeatRequestFromJSON,
     TimelineRepeatRequestToJSON,
-} from '../../models/api/timeline/TimelineRepeatRequest';
+} from '../../models/index';
 import {
     type TimelineResult,
     TimelineResultFromJSON,
     TimelineResultToJSON,
-} from '../../models/api/timeline/TimelineResult';
+} from '../../models/index';
 import {
     type TimelineReverseRequest,
     TimelineReverseRequestFromJSON,
     TimelineReverseRequestToJSON,
-} from '../../models/api/timeline/TimelineReverseRequest';
+} from '../../models/index';
 import {
     type TimelineScaleRequest,
     TimelineScaleRequestFromJSON,
     TimelineScaleRequestToJSON,
-} from '../../models/api/timeline/TimelineScaleRequest';
+} from '../../models/index';
 import {
     type TimelineShiftRequest,
     TimelineShiftRequestFromJSON,
     TimelineShiftRequestToJSON,
-} from '../../models/api/timeline/TimelineShiftRequest';
+} from '../../models/index';
 import {
     type TimelineSliceRequest,
     TimelineSliceRequestFromJSON,
     TimelineSliceRequestToJSON,
-} from '../../models/api/timeline/TimelineSliceRequest';
+} from '../../models/index';
 import {
     type TimelineStaggerRequest,
     TimelineStaggerRequestFromJSON,
     TimelineStaggerRequestToJSON,
-} from '../../models/api/timeline/TimelineStaggerRequest';
+} from '../../models/index';
 import {
     type TimelineTimeRangeRequest,
     TimelineTimeRangeRequestFromJSON,
     TimelineTimeRangeRequestToJSON,
-} from '../../models/api/timeline/TimelineTimeRangeRequest';
+} from '../../models/index';
 
 /**
  * 

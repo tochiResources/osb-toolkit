@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// ImageService ImageAPI service
+// ImageService Image service
 type ImageService service
 
 type ImageAPIBevelRequest struct {

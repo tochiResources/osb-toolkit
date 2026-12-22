@@ -17,57 +17,57 @@ import {
     type Layer2dAutopilotCursorCreateRequest,
     Layer2dAutopilotCursorCreateRequestFromJSON,
     Layer2dAutopilotCursorCreateRequestToJSON,
-} from '../../models/api/text/Layer2dAutopilotCursorCreateRequest';
+} from '../../models/index';
 import {
     type Layer2dHitobjectsCreateRequest,
     Layer2dHitobjectsCreateRequestFromJSON,
     Layer2dHitobjectsCreateRequestToJSON,
-} from '../../models/api/text/Layer2dHitobjectsCreateRequest';
+} from '../../models/index';
 import {
     type Layer2dLineCreateRequest,
     Layer2dLineCreateRequestFromJSON,
     Layer2dLineCreateRequestToJSON,
-} from '../../models/api/storyboard/Layer2dLineCreateRequest';
+} from '../../models/index';
 import {
     type Layer2dMeshCreateRequest,
     Layer2dMeshCreateRequestFromJSON,
     Layer2dMeshCreateRequestToJSON,
-} from '../../models/api/storyboard/Layer2dMeshCreateRequest';
+} from '../../models/index';
 import {
     type Layer2dObjectRequest,
     Layer2dObjectRequestFromJSON,
     Layer2dObjectRequestToJSON,
-} from '../../models/api/storyboard/Layer2dObjectRequest';
+} from '../../models/index';
 import {
     type Layer2dSpinnerCreateRequest,
     Layer2dSpinnerCreateRequestFromJSON,
     Layer2dSpinnerCreateRequestToJSON,
-} from '../../models/api/text/Layer2dSpinnerCreateRequest';
+} from '../../models/index';
 import {
     type Layer2dSpriteCreateRequest,
     Layer2dSpriteCreateRequestFromJSON,
     Layer2dSpriteCreateRequestToJSON,
-} from '../../models/api/storyboard/Layer2dSpriteCreateRequest';
+} from '../../models/index';
 import {
     type Layer2dTextCreateRequest,
     Layer2dTextCreateRequestFromJSON,
     Layer2dTextCreateRequestToJSON,
-} from '../../models/api/text/Layer2dTextCreateRequest';
+} from '../../models/index';
 import {
     type Layer2dTriangleCreateRequest,
     Layer2dTriangleCreateRequestFromJSON,
     Layer2dTriangleCreateRequestToJSON,
-} from '../../models/api/storyboard/Layer2dTriangleCreateRequest';
+} from '../../models/index';
 import {
     type Node2d,
     Node2dFromJSON,
     Node2dToJSON,
-} from '../../models/storyboard/Node2d';
+} from '../../models/index';
 import {
     type Object2d,
     Object2dFromJSON,
     Object2dToJSON,
-} from '../../models/storyboard/Object2d';
+} from '../../models/index';
 
 /**
  * 

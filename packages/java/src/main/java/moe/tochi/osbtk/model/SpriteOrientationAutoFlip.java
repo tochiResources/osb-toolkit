@@ -120,6 +120,14 @@ public class SpriteOrientationAutoFlip {
 
   public SpriteOrientationAutoFlip() {
   }
+  /**
+   * Creates a new {@code SpriteOrientationAutoFlip} with its required fields populated.
+   *
+   * @param mode the mode value
+   */
+  public SpriteOrientationAutoFlip(ModeEnum mode) {
+    this.mode = java.util.Objects.requireNonNull(mode, "mode");
+  }
 
   public SpriteOrientationAutoFlip autoFlip(@javax.annotation.Nullable AutoFlipSettings autoFlip) {
     this.autoFlip = autoFlip;

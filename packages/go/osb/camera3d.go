@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Camera3dService Camera3dAPI service
+// Camera3dService Camera3d service
 type Camera3dService service
 
 type Camera3dAPIAnchorAtRequest struct {

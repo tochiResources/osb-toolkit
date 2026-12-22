@@ -58,7 +58,6 @@ public class MathAbsRequest {
 
   public MathAbsRequest() {
   }
-
   /**
    * Creates a new {@code MathAbsRequest} with its required fields populated.
    *

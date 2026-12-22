@@ -14,13 +14,13 @@
 
 import { mapValues } from '../../runtime';
 import type { Object3dInfo as ParentModel } from '../storyboard/Object3dInfo';
-import type { OsbLayer } from '../core/OsbLayer';
+import type { BakeOptions } from './BakeOptions';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
+    BakeOptionsFromJSON,
+    BakeOptionsFromJSONTyped,
+    BakeOptionsToJSON,
+    BakeOptionsToJSONTyped,
+} from './BakeOptions';
 import type { Node3dInfo } from '../storyboard/Node3dInfo';
 import {
     Node3dInfoFromJSON,
@@ -35,13 +35,13 @@ import {
     Object3dInfoToJSON,
     Object3dInfoToJSONTyped,
 } from '../storyboard/Object3dInfo';
-import type { BakeOptions } from './BakeOptions';
+import type { OsbLayer } from '../core/OsbLayer';
 import {
-    BakeOptionsFromJSON,
-    BakeOptionsFromJSONTyped,
-    BakeOptionsToJSON,
-    BakeOptionsToJSONTyped,
-} from './BakeOptions';
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
 
 /**
  * Identity information for a 3D scene.

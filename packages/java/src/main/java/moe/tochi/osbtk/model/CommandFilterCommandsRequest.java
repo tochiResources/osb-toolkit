@@ -78,7 +78,6 @@ public class CommandFilterCommandsRequest {
 
   public CommandFilterCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandFilterCommandsRequest} with its required fields populated.
    *

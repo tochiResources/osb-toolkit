@@ -54,10 +54,10 @@ class CommandApplyBezierRequest(BaseModel):
         self,
         commands: List[StoryboardCommand] = _MODEL_FIELD_UNSET,
         kind: StoryboardCommandKind = _MODEL_FIELD_UNSET,
-        x1: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        x2: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        y1: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        y2: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        x1: float = _MODEL_FIELD_UNSET,
+        x2: float = _MODEL_FIELD_UNSET,
+        y1: float = _MODEL_FIELD_UNSET,
+        y2: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -139,4 +139,6 @@ class CommandApplyBezierRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandApplyBezierRequest.model_rebuild(raise_errors=False)
 

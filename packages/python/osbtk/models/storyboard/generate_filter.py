@@ -95,4 +95,6 @@ class GenerateFilter(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GenerateFilter.model_rebuild(raise_errors=False)
 

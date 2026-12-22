@@ -110,4 +110,6 @@ class ColorToSpaceRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorToSpaceRequest.model_rebuild(raise_errors=False)
 

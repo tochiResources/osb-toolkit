@@ -45,7 +45,7 @@ class SpriteInfo(BaseModel):
     exclude: StrictBool = Field(description="Whether the sprite is excluded from output.")
     flip_h: StrictBool = Field(description="Whether the sprite starts horizontally flipped.", alias="flipH")
     flip_v: StrictBool = Field(description="Whether the sprite starts vertically flipped.", alias="flipV")
-    index: Annotated[int, Field(strict=True, ge=0)] = Field(default=0, description="The sprite's zero-based index within its layer.")
+    index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=0, description="The sprite's zero-based index within its layer.")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer index the sprite lives on.")
     loop_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of loop groups on the sprite.", alias="loopCount")
     name: StrictStr = Field(description="The sprite's name (authoring metadata; empty by default).")
@@ -71,25 +71,25 @@ class SpriteInfo(BaseModel):
     def __init__(
         self,
         active_spans: List[ActiveSpan] = _MODEL_FIELD_UNSET,
-        additive: StrictBool = _MODEL_FIELD_UNSET,
+        additive: bool = _MODEL_FIELD_UNSET,
         color: Color4 = _MODEL_FIELD_UNSET,
-        command_split_threshold: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        exclude: StrictBool = _MODEL_FIELD_UNSET,
-        flip_h: StrictBool = _MODEL_FIELD_UNSET,
-        flip_v: StrictBool = _MODEL_FIELD_UNSET,
-        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        loop_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        name: StrictStr = _MODEL_FIELD_UNSET,
-        opacity: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        command_split_threshold: float = _MODEL_FIELD_UNSET,
+        end_time: float = _MODEL_FIELD_UNSET,
+        exclude: bool = _MODEL_FIELD_UNSET,
+        flip_h: bool = _MODEL_FIELD_UNSET,
+        flip_v: bool = _MODEL_FIELD_UNSET,
+        layer: int = _MODEL_FIELD_UNSET,
+        loop_count: int = _MODEL_FIELD_UNSET,
+        name: str = _MODEL_FIELD_UNSET,
+        opacity: float = _MODEL_FIELD_UNSET,
         origin: OsbOrigin = _MODEL_FIELD_UNSET,
         position: Vector2 = _MODEL_FIELD_UNSET,
-        rotation: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        rotation: float = _MODEL_FIELD_UNSET,
         scale: Vector2 = _MODEL_FIELD_UNSET,
-        sprite: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        texture_path: StrictStr = _MODEL_FIELD_UNSET,
-        trigger_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        sprite: int = _MODEL_FIELD_UNSET,
+        start_time: float = _MODEL_FIELD_UNSET,
+        texture_path: str = _MODEL_FIELD_UNSET,
+        trigger_count: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -228,4 +228,6 @@ class SpriteInfo(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SpriteInfo.model_rebuild(raise_errors=False)
 

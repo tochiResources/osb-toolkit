@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// SqliteService SqliteAPI service
+// SqliteService Sqlite service
 type SqliteService service
 
 type SqliteAPICloseRequest struct {

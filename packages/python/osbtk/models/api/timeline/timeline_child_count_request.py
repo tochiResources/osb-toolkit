@@ -102,4 +102,6 @@ class TimelineChildCountRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineChildCountRequest.model_rebuild(raise_errors=False)
 

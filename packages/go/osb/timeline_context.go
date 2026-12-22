@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// TimelineContextService TimelineContextAPI service
+// TimelineContextService TimelineContext service
 type TimelineContextService service
 
 type TimelineContextAPIActiveBeatmapRequest struct {

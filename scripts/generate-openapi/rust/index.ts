@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { execFormatterWithRetry } from '../fs-retry';
 import { emitRustOsbClient } from '../osb_client';
-import { restructureRustGenerated } from '../post-process/structure';
+import { placementRust } from '../placement';
 import { root, runGenerator, targets, templateDir } from '../shared';
 
 const RUST_FIXED_MODELS: Record<string, string> = {
@@ -91,7 +91,7 @@ export function generateRust(): void {
     // are hand-written and live beside them.
     rmSync(targets.rust, { recursive: true, force: true });
     cpSync(join(out, 'src', 'models'), targets.rust, { recursive: true });
-    restructureRustGenerated(targets.rust);
+    placementRust(targets.rust);
     emitRustOsbClient();
     execFormatterWithRetry('cargo fmt -p osb-sdk', root);
     console.log(`openapi: generated Rust SDK models into ${targets.rust}`);

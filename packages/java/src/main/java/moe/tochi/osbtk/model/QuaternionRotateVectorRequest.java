@@ -65,7 +65,6 @@ public class QuaternionRotateVectorRequest {
 
   public QuaternionRotateVectorRequest() {
   }
-
   /**
    * Creates a new {@code QuaternionRotateVectorRequest} with its required fields populated.
    *

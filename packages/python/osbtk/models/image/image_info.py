@@ -49,12 +49,12 @@ class ImageInfo(BaseModel):
 
     def __init__(
         self,
-        alpha: StrictBool = _MODEL_FIELD_UNSET,
-        color: StrictStr = _MODEL_FIELD_UNSET,
-        format: StrictStr = _MODEL_FIELD_UNSET,
-        frames: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        height: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        width: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        alpha: bool = _MODEL_FIELD_UNSET,
+        color: str = _MODEL_FIELD_UNSET,
+        format: str = _MODEL_FIELD_UNSET,
+        frames: int = _MODEL_FIELD_UNSET,
+        height: int = _MODEL_FIELD_UNSET,
+        width: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -124,4 +124,6 @@ class ImageInfo(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImageInfo.model_rebuild(raise_errors=False)
 

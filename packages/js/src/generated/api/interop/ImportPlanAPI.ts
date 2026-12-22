@@ -17,47 +17,47 @@ import {
     type AeBakeResult,
     AeBakeResultFromJSON,
     AeBakeResultToJSON,
-} from '../../models/api/interop/AeBakeResult';
+} from '../../models/index';
 import {
     type ImportEstimate,
     ImportEstimateFromJSON,
     ImportEstimateToJSON,
-} from '../../models/interop/ImportEstimate';
+} from '../../models/index';
 import {
     type ImportPlan,
     ImportPlanFromJSON,
     ImportPlanToJSON,
-} from '../../models/interop/ImportPlan';
+} from '../../models/index';
 import {
     type ImportPlanBaseNameRequest,
     ImportPlanBaseNameRequestFromJSON,
     ImportPlanBaseNameRequestToJSON,
-} from '../../models/api/interop/ImportPlanBaseNameRequest';
+} from '../../models/index';
 import {
     type ImportPlanCreateRequest,
     ImportPlanCreateRequestFromJSON,
     ImportPlanCreateRequestToJSON,
-} from '../../models/api/interop/ImportPlanCreateRequest';
+} from '../../models/index';
 import {
     type ImportPlanEstimateRequest,
     ImportPlanEstimateRequestFromJSON,
     ImportPlanEstimateRequestToJSON,
-} from '../../models/api/interop/ImportPlanEstimateRequest';
+} from '../../models/index';
 import {
     type ImportPlanFromAeProjectRequest,
     ImportPlanFromAeProjectRequestFromJSON,
     ImportPlanFromAeProjectRequestToJSON,
-} from '../../models/api/interop/ImportPlanFromAeProjectRequest';
+} from '../../models/index';
 import {
     type Storyboard,
     StoryboardFromJSON,
     StoryboardToJSON,
-} from '../../models/storyboard/Storyboard';
+} from '../../models/index';
 import {
     type StringResult,
     StringResultFromJSON,
     StringResultToJSON,
-} from '../../models/api/core/StringResult';
+} from '../../models/index';
 
 /**
  * 

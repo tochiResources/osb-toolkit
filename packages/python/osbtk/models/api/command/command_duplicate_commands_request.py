@@ -120,4 +120,6 @@ class CommandDuplicateCommandsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandDuplicateCommandsRequest.model_rebuild(raise_errors=False)
 

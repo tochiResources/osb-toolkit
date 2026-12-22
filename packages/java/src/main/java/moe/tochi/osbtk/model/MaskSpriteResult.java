@@ -65,7 +65,6 @@ public class MaskSpriteResult {
 
   public MaskSpriteResult() {
   }
-
   /**
    * Creates a new {@code MaskSpriteResult} with its required fields populated.
    *

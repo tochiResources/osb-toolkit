@@ -70,7 +70,6 @@ public class GeneratorAssignMapsetRequest {
 
   public GeneratorAssignMapsetRequest() {
   }
-
   /**
    * Creates a new {@code GeneratorAssignMapsetRequest} with its required fields populated.
    *

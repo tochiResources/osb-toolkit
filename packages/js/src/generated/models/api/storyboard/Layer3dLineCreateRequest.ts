@@ -20,6 +20,13 @@ import {
     Layer3dToJSON,
     Layer3dToJSONTyped,
 } from '../../storyboard/Layer3d';
+import type { Line3dCreateRequest } from './Line3dCreateRequest';
+import {
+    Line3dCreateRequestFromJSON,
+    Line3dCreateRequestFromJSONTyped,
+    Line3dCreateRequestToJSON,
+    Line3dCreateRequestToJSONTyped,
+} from './Line3dCreateRequest';
 
 /**
  * Create a 3D line on a layer.

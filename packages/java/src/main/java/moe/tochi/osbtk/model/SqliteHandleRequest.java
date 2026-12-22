@@ -58,7 +58,6 @@ public class SqliteHandleRequest {
 
   public SqliteHandleRequest() {
   }
-
   /**
    * Creates a new {@code SqliteHandleRequest} with its required fields populated.
    *

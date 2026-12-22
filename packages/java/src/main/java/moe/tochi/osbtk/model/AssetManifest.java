@@ -61,7 +61,6 @@ public class AssetManifest {
 
   public AssetManifest() {
   }
-
   /**
    * Creates a new {@code AssetManifest} with its required fields populated.
    *

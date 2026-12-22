@@ -66,7 +66,6 @@ public class EasingRemapEasingRequest {
 
   public EasingRemapEasingRequest() {
   }
-
   /**
    * Creates a new {@code EasingRemapEasingRequest} with its required fields populated.
    *

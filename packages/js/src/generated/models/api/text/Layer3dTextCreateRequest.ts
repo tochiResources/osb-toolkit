@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { TextStyle } from '../../text/TextStyle';
-import {
-    TextStyleFromJSON,
-    TextStyleFromJSONTyped,
-    TextStyleToJSON,
-    TextStyleToJSONTyped,
-} from '../../text/TextStyle';
-import type { TextUnit } from '../../text/TextUnit';
-import {
-    TextUnitFromJSON,
-    TextUnitFromJSONTyped,
-    TextUnitToJSON,
-    TextUnitToJSONTyped,
-} from '../../text/TextUnit';
 import type { Layer3d } from '../../storyboard/Layer3d';
 import {
     Layer3dFromJSON,
@@ -41,6 +27,20 @@ import {
     OsbOriginToJSON,
     OsbOriginToJSONTyped,
 } from '../../core/OsbOrigin';
+import type { TextStyle } from '../../text/TextStyle';
+import {
+    TextStyleFromJSON,
+    TextStyleFromJSONTyped,
+    TextStyleToJSON,
+    TextStyleToJSONTyped,
+} from '../../text/TextStyle';
+import type { TextUnit } from '../../text/TextUnit';
+import {
+    TextUnitFromJSON,
+    TextUnitFromJSONTyped,
+    TextUnitToJSON,
+    TextUnitToJSONTyped,
+} from '../../text/TextUnit';
 import type { Vector3 } from '../../core/Vector3';
 import {
     Vector3FromJSON,

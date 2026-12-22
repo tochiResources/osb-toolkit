@@ -110,4 +110,6 @@ class Vector3MultiplyRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector3MultiplyRequest.model_rebuild(raise_errors=False)
 

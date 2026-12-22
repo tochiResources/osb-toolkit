@@ -13,6 +13,19 @@ from typing import Any, Callable
 from osbtk import rest
 
 Bridge = Callable[[str], dict[str, Any]]
+BlobBridge = Callable[[str, bytes], tuple[dict[str, Any], bytes]]
+
+_RAW_IO_OPS = {
+    "IO.read", "IO.readSync", "IO.readBuffer", "IO.readBufferSync",
+    "IO.readBlob", "IO.readBlobSync",
+    "IO.write", "IO.writeSync", "IO.writeBuffer", "IO.writeBufferSync",
+    "IO.writeBlob", "IO.writeBlobSync",
+    "IO.append", "IO.appendSync", "IO.appendBuffer", "IO.appendBufferSync",
+    "IO.appendBlob", "IO.appendBlobSync",
+    "IO.readStreamChunk", "IO.readStreamChunkSync",
+    "IO.writeStreamChunk", "IO.writeStreamChunkSync",
+    "IO.closeWriteStream", "IO.closeWriteStreamSync",
+}
 
 _filesystem_context = "native"
 
@@ -41,8 +54,9 @@ class _BridgeResponse:
 class BridgeRestClient(rest.RESTClientObject):
     """A ``RESTClientObject`` that calls the native JSON bridge instead of HTTP."""
 
-    def __init__(self, bridge: Bridge) -> None:
+    def __init__(self, bridge: Bridge, blob_bridge: BlobBridge | None = None) -> None:
         self._bridge = bridge
+        self._blob_bridge = blob_bridge
 
     def request(
         self,
@@ -63,7 +77,39 @@ class BridgeRestClient(rest.RESTClientObject):
             request = {}
         request["op"] = op
         request.setdefault("filesystem", _filesystem_context)
-        result = self._bridge(json.dumps(request))
+        if op in _RAW_IO_OPS and self._blob_bridge is not None:
+            input_bytes = b""
+            content = request.get("content")
+            if isinstance(content, (list, tuple)):
+                input_bytes = bytes(content)
+                request.pop("content", None)
+            elif isinstance(content, (bytes, bytearray, memoryview)):
+                input_bytes = bytes(content)
+                request.pop("content", None)
+            buffer = request.get("buffer")
+            if isinstance(buffer, dict):
+                buffer_content = buffer.get("content")
+                if isinstance(buffer_content, (list, tuple, bytes, bytearray, memoryview)):
+                    input_bytes = bytes(buffer_content)
+                request.pop("buffer", None)
+            blob = request.get("blob")
+            if isinstance(blob, dict):
+                blob_content = blob.get("content")
+                if isinstance(blob_content, (list, tuple, bytes, bytearray, memoryview)):
+                    input_bytes = bytes(blob_content)
+                if "mimeType" not in request and isinstance(blob.get("mimeType"), str):
+                    request["mimeType"] = blob["mimeType"]
+                request.pop("blob", None)
+            meta, output_bytes = self._blob_bridge(json.dumps(request), input_bytes)
+            result = dict(meta) if isinstance(meta, dict) else {}
+            if (
+                "read" in op
+                or "write" in op
+                or op.startswith("IO.closeWriteStream")
+            ):
+                result["content"] = list(output_bytes)
+        else:
+            result = self._bridge(json.dumps(request))
         status = 400 if isinstance(result, dict) and "error" in result else 200
         data = json.dumps(result).encode("utf-8")
         return rest.RESTResponse(_BridgeResponse(data, status, {"Content-Type": "application/json"}))

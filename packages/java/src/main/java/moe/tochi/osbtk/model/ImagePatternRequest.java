@@ -85,6 +85,24 @@ public class ImagePatternRequest {
 
   public ImagePatternRequest() {
   }
+  /**
+   * Creates a new {@code ImagePatternRequest} with its required fields populated.
+   *
+   * @param color the color value
+   * @param kind the kind value
+   * @param opacity the opacity value
+   * @param size the size value
+   * @param output the output value
+   * @param path the path value
+   */
+  public ImagePatternRequest(ImageColor color, ImagePatternKind kind, Double opacity, Integer size, String output, String path) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+    this.opacity = java.util.Objects.requireNonNull(opacity, "opacity");
+    this.size = java.util.Objects.requireNonNull(size, "size");
+    this.output = java.util.Objects.requireNonNull(output, "output");
+    this.path = java.util.Objects.requireNonNull(path, "path");
+  }
 
   public ImagePatternRequest color(@javax.annotation.Nonnull ImageColor color) {
     this.color = color;

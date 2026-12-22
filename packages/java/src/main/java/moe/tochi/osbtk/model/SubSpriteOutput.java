@@ -91,7 +91,6 @@ public class SubSpriteOutput {
 
   public SubSpriteOutput() {
   }
-
   /**
    * Creates a new {@code SubSpriteOutput} with its required fields populated.
    *

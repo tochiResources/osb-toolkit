@@ -99,4 +99,6 @@ class AeAdobeCache(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeAdobeCache.model_rebuild(raise_errors=False)
 

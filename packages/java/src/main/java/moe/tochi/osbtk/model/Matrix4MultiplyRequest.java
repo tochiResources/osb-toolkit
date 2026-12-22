@@ -64,7 +64,6 @@ public class Matrix4MultiplyRequest {
 
   public Matrix4MultiplyRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4MultiplyRequest} with its required fields populated.
    *

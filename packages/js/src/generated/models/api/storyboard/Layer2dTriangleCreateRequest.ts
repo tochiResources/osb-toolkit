@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { OsbOrigin } from '../../core/OsbOrigin';
-import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
-} from '../../core/OsbOrigin';
 import type { Layer2d } from '../../storyboard/Layer2d';
 import {
     Layer2dFromJSON,
@@ -27,6 +20,20 @@ import {
     Layer2dToJSON,
     Layer2dToJSONTyped,
 } from '../../storyboard/Layer2d';
+import type { OsbOrigin } from '../../core/OsbOrigin';
+import {
+    OsbOriginFromJSON,
+    OsbOriginFromJSONTyped,
+    OsbOriginToJSON,
+    OsbOriginToJSONTyped,
+} from '../../core/OsbOrigin';
+import type { Triangle2dCreateRequest } from './Triangle2dCreateRequest';
+import {
+    Triangle2dCreateRequestFromJSON,
+    Triangle2dCreateRequestFromJSONTyped,
+    Triangle2dCreateRequestToJSON,
+    Triangle2dCreateRequestToJSONTyped,
+} from './Triangle2dCreateRequest';
 
 /**
  * Create a 2D triangle on a layer.

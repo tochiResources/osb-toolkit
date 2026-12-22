@@ -64,6 +64,16 @@ public class Object2dGetChildRequest {
 
   public Object2dGetChildRequest() {
   }
+  /**
+   * Creates a new {@code Object2dGetChildRequest} with its required fields populated.
+   *
+   * @param index the index value
+   * @param _object the _object value
+   */
+  public Object2dGetChildRequest(Integer index, Object2d _object) {
+    this.index = java.util.Objects.requireNonNull(index, "index");
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+  }
 
   public Object2dGetChildRequest index(@javax.annotation.Nonnull Integer index) {
     this.index = index;

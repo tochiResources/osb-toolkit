@@ -113,4 +113,6 @@ class ProjectPackRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ProjectPackRequest.model_rebuild(raise_errors=False)
 

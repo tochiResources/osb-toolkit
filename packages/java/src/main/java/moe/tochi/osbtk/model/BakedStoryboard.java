@@ -61,7 +61,6 @@ public class BakedStoryboard {
 
   public BakedStoryboard() {
   }
-
   /**
    * Creates a new {@code BakedStoryboard} with its required fields populated.
    *

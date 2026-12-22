@@ -53,14 +53,14 @@ class SpriteState(BaseModel):
 
     def __init__(
         self,
-        additive: StrictBool = _MODEL_FIELD_UNSET,
+        additive: bool = _MODEL_FIELD_UNSET,
         anchor: Vector2 = _MODEL_FIELD_UNSET,
         color: Color4 = _MODEL_FIELD_UNSET,
-        flip_h: StrictBool = _MODEL_FIELD_UNSET,
-        flip_v: StrictBool = _MODEL_FIELD_UNSET,
-        opacity: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        flip_h: bool = _MODEL_FIELD_UNSET,
+        flip_v: bool = _MODEL_FIELD_UNSET,
+        opacity: float = _MODEL_FIELD_UNSET,
         position: Vector2 = _MODEL_FIELD_UNSET,
-        rotation: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        rotation: float = _MODEL_FIELD_UNSET,
         scale: Vector2 = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -152,4 +152,6 @@ class SpriteState(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SpriteState.model_rebuild(raise_errors=False)
 

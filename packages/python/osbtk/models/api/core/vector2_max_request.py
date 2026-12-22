@@ -110,4 +110,6 @@ class Vector2MaxRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector2MaxRequest.model_rebuild(raise_errors=False)
 

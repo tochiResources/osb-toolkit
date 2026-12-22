@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { GameplayOptions } from '../../media/GameplayOptions';
-import {
-    GameplayOptionsFromJSON,
-    GameplayOptionsFromJSONTyped,
-    GameplayOptionsToJSON,
-    GameplayOptionsToJSONTyped,
-} from '../../media/GameplayOptions';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
     BeatmapFromJSON,
@@ -27,13 +20,20 @@ import {
     BeatmapToJSON,
     BeatmapToJSONTyped,
 } from '../../beatmap/Beatmap';
-import type { ReplayMode } from '../../media/ReplayMode';
+import type { GameplayCursorCreateOptions } from '../../media/GameplayCursorCreateOptions';
 import {
-    ReplayModeFromJSON,
-    ReplayModeFromJSONTyped,
-    ReplayModeToJSON,
-    ReplayModeToJSONTyped,
-} from '../../media/ReplayMode';
+    GameplayCursorCreateOptionsFromJSON,
+    GameplayCursorCreateOptionsFromJSONTyped,
+    GameplayCursorCreateOptionsToJSON,
+    GameplayCursorCreateOptionsToJSONTyped,
+} from '../../media/GameplayCursorCreateOptions';
+import type { GameplayOptions } from '../../media/GameplayOptions';
+import {
+    GameplayOptionsFromJSON,
+    GameplayOptionsFromJSONTyped,
+    GameplayOptionsToJSON,
+    GameplayOptionsToJSONTyped,
+} from '../../media/GameplayOptions';
 import type { Layer2d } from '../../storyboard/Layer2d';
 import {
     Layer2dFromJSON,
@@ -41,6 +41,13 @@ import {
     Layer2dToJSON,
     Layer2dToJSONTyped,
 } from '../../storyboard/Layer2d';
+import type { ReplayMode } from '../../media/ReplayMode';
+import {
+    ReplayModeFromJSON,
+    ReplayModeFromJSONTyped,
+    ReplayModeToJSON,
+    ReplayModeToJSONTyped,
+} from '../../media/ReplayMode';
 
 /**
  * Create an autopilot/replay cursor on a 2D layer as one node of sprite children.

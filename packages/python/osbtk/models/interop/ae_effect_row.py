@@ -140,4 +140,6 @@ class AeEffectRow(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeEffectRow.model_rebuild(raise_errors=False)
 

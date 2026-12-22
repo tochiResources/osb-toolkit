@@ -88,7 +88,6 @@ public class Line2d {
 
   public Line2d() {
   }
-
   /**
    * Creates a new {@code Line2d} with its required fields populated.
    *

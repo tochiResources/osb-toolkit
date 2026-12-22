@@ -108,4 +108,6 @@ class AeParseAepxRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeParseAepxRequest.model_rebuild(raise_errors=False)
 

@@ -102,4 +102,6 @@ class Box2CenterRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Box2CenterRequest.model_rebuild(raise_errors=False)
 

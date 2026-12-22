@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Scene2dService Scene2dAPI service
+// Scene2dService Scene2d service
 type Scene2dService service
 
 type Scene2dAPIAddTimelineRequest struct {

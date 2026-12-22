@@ -17,17 +17,17 @@ import {
     type CommandListResult,
     CommandListResultFromJSON,
     CommandListResultToJSON,
-} from '../../models/api/command/CommandListResult';
+} from '../../models/index';
 import {
     type HelperRequest,
     HelperRequestFromJSON,
     HelperRequestToJSON,
-} from '../../models/api/core/HelperRequest';
+} from '../../models/index';
 import {
     type HelperResult,
     HelperResultFromJSON,
     HelperResultToJSON,
-} from '../../models/api/core/HelperResult';
+} from '../../models/index';
 
 /**
  * 

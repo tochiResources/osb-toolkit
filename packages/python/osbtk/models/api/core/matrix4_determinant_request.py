@@ -102,4 +102,6 @@ class Matrix4DeterminantRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Matrix4DeterminantRequest.model_rebuild(raise_errors=False)
 

@@ -104,4 +104,6 @@ class AeParseAepRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeParseAepRequest.model_rebuild(raise_errors=False)
 

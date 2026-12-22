@@ -32,6 +32,13 @@ func NewStatelessSession(configuration *Configuration) *ClientSession {
 				}
 				return library.callExec(request)
 			},
+			execBlob: func(request string, input []byte) (string, []byte, error) {
+				library, err := loadNative()
+				if err != nil {
+					return "", nil, err
+				}
+				return library.callExecBlob(request, input)
+			},
 		}}
 	}
 	return &ClientSession{API: NewClientAPI(configuration), configuration: configuration}
@@ -57,7 +64,10 @@ func NewRuntimeSession(configuration *Configuration, width, height float64) (*Cl
 		library:       library,
 		handle:        handle,
 	}
-	resolved.HTTPClient = &http.Client{Transport: bridgeTransport{exec: session.exec}}
+	resolved.HTTPClient = &http.Client{Transport: bridgeTransport{
+		exec:     session.exec,
+		execBlob: session.execBlob,
+	}}
 	session.API = NewClientAPI(resolved)
 	goruntime.SetFinalizer(session, func(value *ClientSession) { value.Close() })
 	return session, nil
@@ -68,6 +78,14 @@ func (session *ClientSession) exec(request string) (string, error) {
 		return "", errors.New("osb: runtime session is closed")
 	}
 	return session.callExec(request)
+}
+
+func (session *ClientSession) execBlob(request string, input []byte) (string, []byte, error) {
+	library, err := loadNative()
+	if err != nil {
+		return "", nil, err
+	}
+	return library.callExecBlob(request, input)
 }
 
 func (session *ClientSession) callExec(request string) (string, error) {

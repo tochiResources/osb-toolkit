@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * An `effects` row of a live After Effects extraction.
  * @export

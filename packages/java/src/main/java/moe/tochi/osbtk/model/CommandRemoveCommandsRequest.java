@@ -78,7 +78,6 @@ public class CommandRemoveCommandsRequest {
 
   public CommandRemoveCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandRemoveCommandsRequest} with its required fields populated.
    *

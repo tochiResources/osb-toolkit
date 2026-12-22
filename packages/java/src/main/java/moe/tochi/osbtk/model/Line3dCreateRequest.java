@@ -76,7 +76,6 @@ public class Line3dCreateRequest {
 
   public Line3dCreateRequest() {
   }
-
   /**
    * Creates a new {@code Line3dCreateRequest} with its required fields populated.
    *

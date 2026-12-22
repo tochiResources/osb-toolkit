@@ -102,4 +102,6 @@ class Box2SizeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Box2SizeRequest.model_rebuild(raise_errors=False)
 

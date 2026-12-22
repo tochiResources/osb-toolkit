@@ -15,17 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.timeline.active_item_result import ActiveItemResult
-from osbtk.models.storyboard.storyboard import Storyboard
-from osbtk.models.api.timeline.time_range_result import TimeRangeResult
-from osbtk.models.scene.world import World
-from osbtk.models.api.scene.world_add_camera_request import WorldAddCameraRequest
-from osbtk.models.api.scene.world_add_scene_request import WorldAddSceneRequest
-from osbtk.models.api.scene.world_add_timeline_request import WorldAddTimelineRequest
-from osbtk.models.api.scene.world_generate_request import WorldGenerateRequest
-from osbtk.models.api.scene.world_request import WorldRequest
-from osbtk.models.api.scene.world_space_result import WorldSpaceResult
-from osbtk.models.api.scene.world_time_request import WorldTimeRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

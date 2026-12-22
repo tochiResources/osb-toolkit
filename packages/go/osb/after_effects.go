@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// AfterEffectsService AfterEffectsAPI service
+// AfterEffectsService AfterEffects service
 type AfterEffectsService service
 
 type AfterEffectsAPIClearCacheRequest struct {

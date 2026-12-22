@@ -91,7 +91,6 @@ public class TextUnitImage {
 
   public TextUnitImage() {
   }
-
   /**
    * Creates a new {@code TextUnitImage} with its required fields populated.
    *

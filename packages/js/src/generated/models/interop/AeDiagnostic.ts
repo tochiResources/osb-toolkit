@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * One diagnostic from optional static enrichment or row normalization.
  * @export

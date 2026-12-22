@@ -114,4 +114,6 @@ class ObjParseOptions(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ObjParseOptions.model_rebuild(raise_errors=False)
 

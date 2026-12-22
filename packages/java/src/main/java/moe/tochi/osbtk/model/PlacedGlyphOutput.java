@@ -75,7 +75,6 @@ public class PlacedGlyphOutput {
 
   public PlacedGlyphOutput() {
   }
-
   /**
    * Creates a new {@code PlacedGlyphOutput} with its required fields populated.
    *

@@ -47,8 +47,8 @@ class CommandReverseCommandsRequest(BaseModel):
     def __init__(
         self,
         commands: List[StoryboardCommand] = _MODEL_FIELD_UNSET,
-        end: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        start: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        end: float = _MODEL_FIELD_UNSET,
+        start: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -115,4 +115,6 @@ class CommandReverseCommandsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandReverseCommandsRequest.model_rebuild(raise_errors=False)
 

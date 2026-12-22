@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * A 2D point or vector in osu! storyboard pixels.
  * @export

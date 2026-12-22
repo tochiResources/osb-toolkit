@@ -77,6 +77,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of SpriteOrientationLegacy with its required fields.
+        /// </summary>
+        /// <param name="Mode">The Mode value.</param>
+        public SpriteOrientationLegacy(ModeEnum Mode)
+        {
+            this.Mode = Mode;
+        }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>

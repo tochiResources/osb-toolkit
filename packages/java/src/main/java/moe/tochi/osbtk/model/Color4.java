@@ -73,14 +73,13 @@ public class Color4 {
 
   public Color4() {
   }
-
   /**
    * Creates a new {@code Color4} with its required fields populated.
    *
-   * @param a the a value
-   * @param b the b value
-   * @param g the g value
    * @param r the r value
+   * @param g the g value
+   * @param b the b value
+   * @param a the a value
    */
   public Color4(Double r, Double g, Double b, Double a) {
     this.r = java.util.Objects.requireNonNull(r, "r");

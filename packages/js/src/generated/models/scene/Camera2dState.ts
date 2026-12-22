@@ -21,13 +21,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../color/Color4';
-import type { Vector2 } from '../core/Vector2';
+import type { Node2dState } from '../storyboard/Node2dState';
 import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../core/Vector2';
+    Node2dStateFromJSON,
+    Node2dStateFromJSONTyped,
+    Node2dStateToJSON,
+    Node2dStateToJSONTyped,
+} from '../storyboard/Node2dState';
 import type { OsbOrigin } from '../core/OsbOrigin';
 import {
     OsbOriginFromJSON,
@@ -35,6 +35,13 @@ import {
     OsbOriginToJSON,
     OsbOriginToJSONTyped,
 } from '../core/OsbOrigin';
+import type { Vector2 } from '../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../core/Vector2';
 
 /**
  * Sampled state of a 2D camera.

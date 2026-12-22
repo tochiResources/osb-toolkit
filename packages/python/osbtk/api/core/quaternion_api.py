@@ -15,21 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from typing import Any, Dict
-from osbtk.models.api.core.matrix4_result import Matrix4Result
-from osbtk.models.api.core.quaternion_conjugate_request import QuaternionConjugateRequest
-from osbtk.models.api.core.quaternion_dot_request import QuaternionDotRequest
-from osbtk.models.api.core.quaternion_from_axis_angle_request import QuaternionFromAxisAngleRequest
-from osbtk.models.api.core.quaternion_from_euler_request import QuaternionFromEulerRequest
-from osbtk.models.api.core.quaternion_length_request import QuaternionLengthRequest
-from osbtk.models.api.core.quaternion_multiply_request import QuaternionMultiplyRequest
-from osbtk.models.api.core.quaternion_normalize_request import QuaternionNormalizeRequest
-from osbtk.models.api.core.quaternion_result import QuaternionResult
-from osbtk.models.api.core.quaternion_rotate_vector_request import QuaternionRotateVectorRequest
-from osbtk.models.api.core.quaternion_slerp_request import QuaternionSlerpRequest
-from osbtk.models.api.core.quaternion_to_matrix_request import QuaternionToMatrixRequest
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.core.vector3_result import Vector3Result
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

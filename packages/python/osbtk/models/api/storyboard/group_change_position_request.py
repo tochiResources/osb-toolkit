@@ -46,7 +46,7 @@ class GroupChangePositionRequest(BaseModel):
 
     def __init__(
         self,
-        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        layer: int = _MODEL_FIELD_UNSET,
         osb_layer: OsbLayer = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -105,4 +105,6 @@ class GroupChangePositionRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GroupChangePositionRequest.model_rebuild(raise_errors=False)
 

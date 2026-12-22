@@ -13,34 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { OsbLoopType } from '../../core/OsbLoopType';
-import {
-    OsbLoopTypeFromJSON,
-    OsbLoopTypeFromJSONTyped,
-    OsbLoopTypeToJSON,
-    OsbLoopTypeToJSONTyped,
-} from '../../core/OsbLoopType';
-import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from '../../storyboard/LODSpriteInfo';
-import type { OsbOrigin } from '../../core/OsbOrigin';
-import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
-} from '../../core/OsbOrigin';
-import type { Layer2d } from '../../storyboard/Layer2d';
-import {
-    Layer2dFromJSON,
-    Layer2dFromJSONTyped,
-    Layer2dToJSON,
-    Layer2dToJSONTyped,
-} from '../../storyboard/Layer2d';
 import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
 import {
     DOFSpriteInfoFromJSON,
@@ -48,6 +20,41 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from '../../storyboard/DOFSpriteInfo';
+import type { Layer2d } from '../../storyboard/Layer2d';
+import {
+    Layer2dFromJSON,
+    Layer2dFromJSONTyped,
+    Layer2dToJSON,
+    Layer2dToJSONTyped,
+} from '../../storyboard/Layer2d';
+import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from '../../storyboard/LODSpriteInfo';
+import type { OsbLoopType } from '../../core/OsbLoopType';
+import {
+    OsbLoopTypeFromJSON,
+    OsbLoopTypeFromJSONTyped,
+    OsbLoopTypeToJSON,
+    OsbLoopTypeToJSONTyped,
+} from '../../core/OsbLoopType';
+import type { OsbOrigin } from '../../core/OsbOrigin';
+import {
+    OsbOriginFromJSON,
+    OsbOriginFromJSONTyped,
+    OsbOriginToJSON,
+    OsbOriginToJSONTyped,
+} from '../../core/OsbOrigin';
+import type { Sprite2dCreateRequest } from './Sprite2dCreateRequest';
+import {
+    Sprite2dCreateRequestFromJSON,
+    Sprite2dCreateRequestFromJSONTyped,
+    Sprite2dCreateRequestToJSON,
+    Sprite2dCreateRequestToJSONTyped,
+} from './Sprite2dCreateRequest';
 
 /**
  * Create a 2D sprite or animation on a layer.

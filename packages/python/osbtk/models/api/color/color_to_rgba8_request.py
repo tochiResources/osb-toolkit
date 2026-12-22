@@ -102,4 +102,6 @@ class ColorToRgba8Request(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorToRgba8Request.model_rebuild(raise_errors=False)
 

@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { OsbLayer } from '../../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../../core/OsbLayer';
-import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from '../../storyboard/LODSpriteInfo';
 import type { ActiveSpan } from '../../storyboard/ActiveSpan';
 import {
     ActiveSpanFromJSON,
@@ -34,20 +20,6 @@ import {
     ActiveSpanToJSON,
     ActiveSpanToJSONTyped,
 } from '../../storyboard/ActiveSpan';
-import type { OsbOrigin } from '../../core/OsbOrigin';
-import {
-    OsbOriginFromJSON,
-    OsbOriginFromJSONTyped,
-    OsbOriginToJSON,
-    OsbOriginToJSONTyped,
-} from '../../core/OsbOrigin';
-import type { Object2d } from '../../storyboard/Object2d';
-import {
-    Object2dFromJSON,
-    Object2dFromJSONTyped,
-    Object2dToJSON,
-    Object2dToJSONTyped,
-} from '../../storyboard/Object2d';
 import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
 import {
     DOFSpriteInfoFromJSON,
@@ -55,6 +27,41 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from '../../storyboard/DOFSpriteInfo';
+import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from '../../storyboard/LODSpriteInfo';
+import type { Node2dConfigureRequest } from './Node2dConfigureRequest';
+import {
+    Node2dConfigureRequestFromJSON,
+    Node2dConfigureRequestFromJSONTyped,
+    Node2dConfigureRequestToJSON,
+    Node2dConfigureRequestToJSONTyped,
+} from './Node2dConfigureRequest';
+import type { Object2d } from '../../storyboard/Object2d';
+import {
+    Object2dFromJSON,
+    Object2dFromJSONTyped,
+    Object2dToJSON,
+    Object2dToJSONTyped,
+} from '../../storyboard/Object2d';
+import type { OsbLayer } from '../../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../../core/OsbLayer';
+import type { OsbOrigin } from '../../core/OsbOrigin';
+import {
+    OsbOriginFromJSON,
+    OsbOriginFromJSONTyped,
+    OsbOriginToJSON,
+    OsbOriginToJSONTyped,
+} from '../../core/OsbOrigin';
 
 /**
  * Set a 2D sprite's static configuration (the node configuration plus its texture).

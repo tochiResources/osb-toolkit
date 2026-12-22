@@ -62,7 +62,7 @@
         self.x, self.y, self.z, self.w = normalized.x, normalized.y, normalized.z, normalized.w
 
     def xyz(self) -> Any:
-        from osbtk.models.vector3 import Vector3
+        from osbtk.models.core.vector3 import Vector3
         return Vector3(self.x, self.y, self.z)
 
     @classmethod

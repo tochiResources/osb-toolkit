@@ -96,4 +96,6 @@ class Node3dNameRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node3dNameRequest.model_rebuild(raise_errors=False)
 

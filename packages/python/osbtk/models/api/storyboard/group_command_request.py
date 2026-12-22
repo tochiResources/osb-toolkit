@@ -16,21 +16,22 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+from pydantic import field_validator
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.command.command_request_kind import CommandRequestKind
 from osbtk.models.command.command_value import CommandValue
+from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
+from osbtk.models.easing.easing import Easing
 from osbtk.models.easing.easing_value import EasingValue
+from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.models.command.parameter_type import ParameterType
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.easing.osb_easing import OsbEasing
-from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
-from osbtk.models.easing.easing import Easing
 _MODEL_FIELD_UNSET: Any = object()
 
 
@@ -64,13 +65,12 @@ class GroupCommandRequest(BaseModel):
         if isinstance(value, (OsbEasing, CubicBezierEasing, Easing)):
             return EasingValue(value)
         return value
-
     def __init__(
         self,
-        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        end_time: float = _MODEL_FIELD_UNSET,
         kind: CommandRequestKind = _MODEL_FIELD_UNSET,
-        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        layer: int = _MODEL_FIELD_UNSET,
+        start_time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -162,4 +162,6 @@ class GroupCommandRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GroupCommandRequest.model_rebuild(raise_errors=False)
 

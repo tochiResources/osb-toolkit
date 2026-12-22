@@ -48,7 +48,7 @@ class TextLayoutRequest(BaseModel):
     def __init__(
         self,
         atlas: GlyphAtlas = _MODEL_FIELD_UNSET,
-        text: StrictStr = _MODEL_FIELD_UNSET,
+        text: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -113,4 +113,6 @@ class TextLayoutRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TextLayoutRequest.model_rebuild(raise_errors=False)
 

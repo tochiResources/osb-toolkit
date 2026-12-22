@@ -83,7 +83,6 @@ public class AeReport {
 
   public AeReport() {
   }
-
   /**
    * Creates a new {@code AeReport} with its required fields populated.
    *

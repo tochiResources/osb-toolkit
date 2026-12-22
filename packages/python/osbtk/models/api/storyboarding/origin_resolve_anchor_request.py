@@ -49,9 +49,9 @@ class OriginResolveAnchorRequest(BaseModel):
     def __init__(
         self,
         anchor: Vector2 = _MODEL_FIELD_UNSET,
-        height: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        height: float = _MODEL_FIELD_UNSET,
         origin: OsbOrigin = _MODEL_FIELD_UNSET,
-        width: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        width: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -118,4 +118,6 @@ class OriginResolveAnchorRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OriginResolveAnchorRequest.model_rebuild(raise_errors=False)
 

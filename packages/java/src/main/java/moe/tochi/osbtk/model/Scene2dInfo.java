@@ -57,14 +57,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Scene2dInfo extends Object2dInfo {
-
-
-
-
-
-
-
-
   public static final String SERIALIZED_NAME_END_TIME = "endTime";
   @SerializedName(SERIALIZED_NAME_END_TIME)
   @javax.annotation.Nullable
@@ -92,37 +84,6 @@ public class Scene2dInfo extends Object2dInfo {
 
   public Scene2dInfo() {
   }
-
-  public Scene2dInfo(
-     Integer index
-  ) {
-    this();
-    super.setIndex(index);
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

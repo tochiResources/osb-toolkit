@@ -52,7 +52,7 @@ type ClientAPI struct {
 {{#apis}}
 {{#operations}}
 
-	{{classname}} {{#generateInterfaces}}{{classname}}{{/generateInterfaces}}{{^generateInterfaces}}*{{classname}}Service{{/generateInterfaces}}
+	{{classname}}API {{#generateInterfaces}}{{classname}}API{{/generateInterfaces}}{{^generateInterfaces}}*{{classname}}Service{{/generateInterfaces}}
 {{/operations}}
 {{/apis}}
 {{/apiInfo}}
@@ -77,7 +77,7 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	// API Services
 {{#apis}}
 {{#operations}}
-	c.{{classname}} = (*{{classname}}Service)(&c.common)
+	c.{{classname}}API = (*{{classname}}Service)(&c.common)
 {{/operations}}
 {{/apis}}
 {{/apiInfo}}

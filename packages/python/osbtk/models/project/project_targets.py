@@ -97,4 +97,6 @@ class ProjectTargets(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ProjectTargets.model_rebuild(raise_errors=False)
 

@@ -76,7 +76,6 @@ public class TimelineContextAssignDifficultyRequest {
 
   public TimelineContextAssignDifficultyRequest() {
   }
-
   /**
    * Creates a new {@code TimelineContextAssignDifficultyRequest} with its required fields populated.
    *

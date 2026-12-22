@@ -96,7 +96,6 @@ public class EncodeVideoRequest {
 
   public EncodeVideoRequest() {
   }
-
   /**
    * Creates a new {@code EncodeVideoRequest} with its required fields populated.
    *

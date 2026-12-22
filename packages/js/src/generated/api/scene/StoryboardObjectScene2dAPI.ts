@@ -17,17 +17,17 @@ import {
     type Layer2d,
     Layer2dFromJSON,
     Layer2dToJSON,
-} from '../../models/storyboard/Layer2d';
+} from '../../models/index';
 import {
     type Layer3d,
     Layer3dFromJSON,
     Layer3dToJSON,
-} from '../../models/storyboard/Layer3d';
+} from '../../models/index';
 import {
     type LayerHandleRequest,
     LayerHandleRequestFromJSON,
     LayerHandleRequestToJSON,
-} from '../../models/api/storyboard/LayerHandleRequest';
+} from '../../models/index';
 
 /**
  * 

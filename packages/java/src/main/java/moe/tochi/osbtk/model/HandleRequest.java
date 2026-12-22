@@ -63,7 +63,6 @@ public class HandleRequest {
 
   public HandleRequest() {
   }
-
   /**
    * Creates a new {@code HandleRequest} with its required fields populated.
    *

@@ -216,6 +216,8 @@ class Quaternion(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Quaternion.model_rebuild(raise_errors=False)
 Quaternion.Identity = Quaternion(0.0, 0.0, 0.0, 1.0)
 Quaternion.Zero = Quaternion(0.0, 0.0, 0.0, 0.0)
 Quaternion.IDENTITY = Quaternion.Identity

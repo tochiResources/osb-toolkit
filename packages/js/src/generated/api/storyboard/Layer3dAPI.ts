@@ -17,62 +17,62 @@ import {
     type Layer3dAutopilotCursorCreateRequest,
     Layer3dAutopilotCursorCreateRequestFromJSON,
     Layer3dAutopilotCursorCreateRequestToJSON,
-} from '../../models/api/text/Layer3dAutopilotCursorCreateRequest';
+} from '../../models/index';
 import {
     type Layer3dHitobjectsCreateRequest,
     Layer3dHitobjectsCreateRequestFromJSON,
     Layer3dHitobjectsCreateRequestToJSON,
-} from '../../models/api/text/Layer3dHitobjectsCreateRequest';
+} from '../../models/index';
 import {
     type Layer3dLineCreateRequest,
     Layer3dLineCreateRequestFromJSON,
     Layer3dLineCreateRequestToJSON,
-} from '../../models/api/storyboard/Layer3dLineCreateRequest';
+} from '../../models/index';
 import {
     type Layer3dLineExCreateRequest,
     Layer3dLineExCreateRequestFromJSON,
     Layer3dLineExCreateRequestToJSON,
-} from '../../models/api/storyboard/Layer3dLineExCreateRequest';
+} from '../../models/index';
 import {
     type Layer3dMeshCreateRequest,
     Layer3dMeshCreateRequestFromJSON,
     Layer3dMeshCreateRequestToJSON,
-} from '../../models/api/storyboard/Layer3dMeshCreateRequest';
+} from '../../models/index';
 import {
     type Layer3dObjectRequest,
     Layer3dObjectRequestFromJSON,
     Layer3dObjectRequestToJSON,
-} from '../../models/api/storyboard/Layer3dObjectRequest';
+} from '../../models/index';
 import {
     type Layer3dSpinnerCreateRequest,
     Layer3dSpinnerCreateRequestFromJSON,
     Layer3dSpinnerCreateRequestToJSON,
-} from '../../models/api/text/Layer3dSpinnerCreateRequest';
+} from '../../models/index';
 import {
     type Layer3dSpriteCreateRequest,
     Layer3dSpriteCreateRequestFromJSON,
     Layer3dSpriteCreateRequestToJSON,
-} from '../../models/api/storyboard/Layer3dSpriteCreateRequest';
+} from '../../models/index';
 import {
     type Layer3dTextCreateRequest,
     Layer3dTextCreateRequestFromJSON,
     Layer3dTextCreateRequestToJSON,
-} from '../../models/api/text/Layer3dTextCreateRequest';
+} from '../../models/index';
 import {
     type Layer3dTriangleCreateRequest,
     Layer3dTriangleCreateRequestFromJSON,
     Layer3dTriangleCreateRequestToJSON,
-} from '../../models/api/storyboard/Layer3dTriangleCreateRequest';
+} from '../../models/index';
 import {
     type Node3d,
     Node3dFromJSON,
     Node3dToJSON,
-} from '../../models/storyboard/Node3d';
+} from '../../models/index';
 import {
     type Object3d,
     Object3dFromJSON,
     Object3dToJSON,
-} from '../../models/storyboard/Object3d';
+} from '../../models/index';
 
 /**
  * 

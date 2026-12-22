@@ -124,4 +124,6 @@ class AeTextSelector(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeTextSelector.model_rebuild(raise_errors=False)
 

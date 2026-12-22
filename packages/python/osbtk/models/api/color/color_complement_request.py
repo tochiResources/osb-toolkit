@@ -102,4 +102,6 @@ class ColorComplementRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorComplementRequest.model_rebuild(raise_errors=False)
 

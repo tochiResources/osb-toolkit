@@ -117,4 +117,6 @@ class GeneratorAssignMapsetRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GeneratorAssignMapsetRequest.model_rebuild(raise_errors=False)
 

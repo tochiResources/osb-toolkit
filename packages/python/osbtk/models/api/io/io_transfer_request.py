@@ -44,8 +44,8 @@ class IoTransferRequest(BaseModel):
 
     def __init__(
         self,
-        var_from: StrictStr = _MODEL_FIELD_UNSET,
-        to: StrictStr = _MODEL_FIELD_UNSET,
+        var_from: str = _MODEL_FIELD_UNSET,
+        to: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -103,4 +103,6 @@ class IoTransferRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+IoTransferRequest.model_rebuild(raise_errors=False)
 

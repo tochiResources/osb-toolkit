@@ -117,4 +117,6 @@ class Layer2dObjectRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Layer2dObjectRequest.model_rebuild(raise_errors=False)
 

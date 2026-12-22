@@ -23,6 +23,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
+_MODEL_FIELD_UNSET: Any = object()
+
+
 class CommandValueScalar(BaseModel):
     """
     A scalar value.
@@ -45,6 +48,19 @@ class CommandValueScalar(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        kind: str = _MODEL_FIELD_UNSET,
+        value: float = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if kind is not _MODEL_FIELD_UNSET:
+            data["kind"] = kind
+        if value is not _MODEL_FIELD_UNSET:
+            data["value"] = value
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -94,4 +110,6 @@ class CommandValueScalar(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandValueScalar.model_rebuild(raise_errors=False)
 

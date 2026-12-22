@@ -17,22 +17,22 @@ import {
     type MaskLayerRequest,
     MaskLayerRequestFromJSON,
     MaskLayerRequestToJSON,
-} from '../../models/api/storyboard/MaskLayerRequest';
+} from '../../models/index';
 import {
     type MaskLayerResult,
     MaskLayerResultFromJSON,
     MaskLayerResultToJSON,
-} from '../../models/api/storyboard/MaskLayerResult';
+} from '../../models/index';
 import {
     type MaskSpriteRequest,
     MaskSpriteRequestFromJSON,
     MaskSpriteRequestToJSON,
-} from '../../models/api/storyboard/MaskSpriteRequest';
+} from '../../models/index';
 import {
     type MaskSpriteResult,
     MaskSpriteResultFromJSON,
     MaskSpriteResultToJSON,
-} from '../../models/api/storyboard/MaskSpriteResult';
+} from '../../models/index';
 
 /**
  * 

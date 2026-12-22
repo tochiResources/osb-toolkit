@@ -45,7 +45,7 @@ class IoBlob(BaseModel):
 
     def __init__(
         self,
-        content: List[Annotated[int, Field(strict=True, ge=0)]] = _MODEL_FIELD_UNSET,
+        content: List[int] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -106,4 +106,6 @@ class IoBlob(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+IoBlob.model_rebuild(raise_errors=False)
 

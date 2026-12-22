@@ -156,4 +156,6 @@ class FadeSampling(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+FadeSampling.model_rebuild(raise_errors=False)
 

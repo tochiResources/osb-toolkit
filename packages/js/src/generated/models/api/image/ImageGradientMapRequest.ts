@@ -20,6 +20,13 @@ import {
     ImageColorToJSON,
     ImageColorToJSONTyped,
 } from '../../image/ImageColor';
+import type { ImageGradientMap } from '../../image/ImageGradientMap';
+import {
+    ImageGradientMapFromJSON,
+    ImageGradientMapFromJSONTyped,
+    ImageGradientMapToJSON,
+    ImageGradientMapToJSONTyped,
+} from '../../image/ImageGradientMap';
 
 /**
  * A request to remap an image's luminance between two colors.

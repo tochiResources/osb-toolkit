@@ -43,7 +43,7 @@ class BoolResult(BaseModel):
 
     def __init__(
         self,
-        value: StrictBool = _MODEL_FIELD_UNSET,
+        value: bool = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class BoolResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+BoolResult.model_rebuild(raise_errors=False)
 

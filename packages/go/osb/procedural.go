@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// ProceduralService ProceduralAPI service
+// ProceduralService Procedural service
 type ProceduralService service
 
 type ProceduralAPIGenerateRequest struct {

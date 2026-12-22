@@ -119,4 +119,6 @@ class CommandMapCommandsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandMapCommandsRequest.model_rebuild(raise_errors=False)
 

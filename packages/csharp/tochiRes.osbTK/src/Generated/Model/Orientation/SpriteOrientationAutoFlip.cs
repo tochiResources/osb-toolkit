@@ -79,6 +79,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of SpriteOrientationAutoFlip with its required fields.
+        /// </summary>
+        /// <param name="Mode">The Mode value.</param>
+        public SpriteOrientationAutoFlip(ModeEnum Mode)
+        {
+            this.Mode = Mode;
+        }
+
+        /// <summary>
         /// Auto-flip settings.
         /// </summary>
         /// <value>Auto-flip settings.</value>

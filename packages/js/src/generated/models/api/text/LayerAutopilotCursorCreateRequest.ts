@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { GameplayOptions } from '../../media/GameplayOptions';
-import {
-    GameplayOptionsFromJSON,
-    GameplayOptionsFromJSONTyped,
-    GameplayOptionsToJSON,
-    GameplayOptionsToJSONTyped,
-} from '../../media/GameplayOptions';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
     BeatmapFromJSON,
@@ -27,6 +20,20 @@ import {
     BeatmapToJSON,
     BeatmapToJSONTyped,
 } from '../../beatmap/Beatmap';
+import type { GameplayCursorCreateOptions } from '../../media/GameplayCursorCreateOptions';
+import {
+    GameplayCursorCreateOptionsFromJSON,
+    GameplayCursorCreateOptionsFromJSONTyped,
+    GameplayCursorCreateOptionsToJSON,
+    GameplayCursorCreateOptionsToJSONTyped,
+} from '../../media/GameplayCursorCreateOptions';
+import type { GameplayOptions } from '../../media/GameplayOptions';
+import {
+    GameplayOptionsFromJSON,
+    GameplayOptionsFromJSONTyped,
+    GameplayOptionsToJSON,
+    GameplayOptionsToJSONTyped,
+} from '../../media/GameplayOptions';
 import type { ReplayMode } from '../../media/ReplayMode';
 import {
     ReplayModeFromJSON,

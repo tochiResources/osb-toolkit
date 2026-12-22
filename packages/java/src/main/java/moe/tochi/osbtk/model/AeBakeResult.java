@@ -65,7 +65,6 @@ public class AeBakeResult {
 
   public AeBakeResult() {
   }
-
   /**
    * Creates a new {@code AeBakeResult} with its required fields populated.
    *

@@ -13,27 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { OsbLoopType } from '../../core/OsbLoopType';
-import {
-    OsbLoopTypeFromJSON,
-    OsbLoopTypeFromJSONTyped,
-    OsbLoopTypeToJSON,
-    OsbLoopTypeToJSONTyped,
-} from '../../core/OsbLoopType';
-import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from '../../storyboard/LODSpriteInfo';
-import type { Layer3d } from '../../storyboard/Layer3d';
-import {
-    Layer3dFromJSON,
-    Layer3dFromJSONTyped,
-    Layer3dToJSON,
-    Layer3dToJSONTyped,
-} from '../../storyboard/Layer3d';
 import type { DOFSpriteInfo } from '../../storyboard/DOFSpriteInfo';
 import {
     DOFSpriteInfoFromJSON,
@@ -41,6 +20,34 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from '../../storyboard/DOFSpriteInfo';
+import type { Layer3d } from '../../storyboard/Layer3d';
+import {
+    Layer3dFromJSON,
+    Layer3dFromJSONTyped,
+    Layer3dToJSON,
+    Layer3dToJSONTyped,
+} from '../../storyboard/Layer3d';
+import type { LODSpriteInfo } from '../../storyboard/LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from '../../storyboard/LODSpriteInfo';
+import type { OsbLoopType } from '../../core/OsbLoopType';
+import {
+    OsbLoopTypeFromJSON,
+    OsbLoopTypeFromJSONTyped,
+    OsbLoopTypeToJSON,
+    OsbLoopTypeToJSONTyped,
+} from '../../core/OsbLoopType';
+import type { Sprite3dCreateRequest } from './Sprite3dCreateRequest';
+import {
+    Sprite3dCreateRequestFromJSON,
+    Sprite3dCreateRequestFromJSONTyped,
+    Sprite3dCreateRequestToJSON,
+    Sprite3dCreateRequestToJSONTyped,
+} from './Sprite3dCreateRequest';
 
 /**
  * Create a 3D sprite or animation on a layer.

@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// CommandService CommandAPI service
+// CommandService Command service
 type CommandService service
 
 type CommandAPIAlignCommandsRequest struct {

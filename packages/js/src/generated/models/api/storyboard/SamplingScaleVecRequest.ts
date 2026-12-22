@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
-import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
-} from '../../storyboard/MotionSmoothing';
-import type { ScaleVecSampling } from '../../storyboard/ScaleVecSampling';
-import {
-    ScaleVecSamplingFromJSON,
-    ScaleVecSamplingFromJSONTyped,
-    ScaleVecSamplingToJSON,
-    ScaleVecSamplingToJSONTyped,
-} from '../../storyboard/ScaleVecSampling';
 import type { EasingBake } from '../../easing/EasingBake';
 import {
     EasingBakeFromJSON,
@@ -34,6 +20,13 @@ import {
     EasingBakeToJSON,
     EasingBakeToJSONTyped,
 } from '../../easing/EasingBake';
+import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
+import {
+    MotionSmoothingFromJSON,
+    MotionSmoothingFromJSONTyped,
+    MotionSmoothingToJSON,
+    MotionSmoothingToJSONTyped,
+} from '../../storyboard/MotionSmoothing';
 import type { SamplingAlgorithm } from '../../storyboard/SamplingAlgorithm';
 import {
     SamplingAlgorithmFromJSON,
@@ -41,6 +34,13 @@ import {
     SamplingAlgorithmToJSON,
     SamplingAlgorithmToJSONTyped,
 } from '../../storyboard/SamplingAlgorithm';
+import type { ScaleVecSampling } from '../../storyboard/ScaleVecSampling';
+import {
+    ScaleVecSamplingFromJSON,
+    ScaleVecSamplingFromJSONTyped,
+    ScaleVecSamplingToJSON,
+    ScaleVecSamplingToJSONTyped,
+} from '../../storyboard/ScaleVecSampling';
 
 /**
  * Create or configure the sampling of generated `scaleVec` commands.

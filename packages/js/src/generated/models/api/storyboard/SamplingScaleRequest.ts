@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
-import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
-} from '../../storyboard/MotionSmoothing';
 import type { EasingBake } from '../../easing/EasingBake';
 import {
     EasingBakeFromJSON,
@@ -27,6 +20,13 @@ import {
     EasingBakeToJSON,
     EasingBakeToJSONTyped,
 } from '../../easing/EasingBake';
+import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
+import {
+    MotionSmoothingFromJSON,
+    MotionSmoothingFromJSONTyped,
+    MotionSmoothingToJSON,
+    MotionSmoothingToJSONTyped,
+} from '../../storyboard/MotionSmoothing';
 import type { SamplingAlgorithm } from '../../storyboard/SamplingAlgorithm';
 import {
     SamplingAlgorithmFromJSON,

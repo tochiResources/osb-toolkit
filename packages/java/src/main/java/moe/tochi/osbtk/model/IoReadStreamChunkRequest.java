@@ -64,7 +64,6 @@ public class IoReadStreamChunkRequest {
 
   public IoReadStreamChunkRequest() {
   }
-
   /**
    * Creates a new {@code IoReadStreamChunkRequest} with its required fields populated.
    *

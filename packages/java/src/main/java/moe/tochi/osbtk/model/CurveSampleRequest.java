@@ -70,7 +70,6 @@ public class CurveSampleRequest {
 
   public CurveSampleRequest() {
   }
-
   /**
    * Creates a new {@code CurveSampleRequest} with its required fields populated.
    *

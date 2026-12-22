@@ -99,6 +99,17 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Layer2dSpriteCreateRequest with its required fields.
+        /// </summary>
+        /// <param name="TexturePath">The TexturePath value.</param>
+        /// <param name="Layer">The Layer value.</param>
+        public Layer2dSpriteCreateRequest(string TexturePath, Layer2d Layer)
+        {
+            this.TexturePath = TexturePath;
+            this.Layer = Layer;
+        }
+
+        /// <summary>
         /// Whether the sprite composites additively.
         /// </summary>
         /// <value>Whether the sprite composites additively.</value>

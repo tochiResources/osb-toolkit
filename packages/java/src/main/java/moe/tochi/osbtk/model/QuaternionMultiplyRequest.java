@@ -64,7 +64,6 @@ public class QuaternionMultiplyRequest {
 
   public QuaternionMultiplyRequest() {
   }
-
   /**
    * Creates a new {@code QuaternionMultiplyRequest} with its required fields populated.
    *

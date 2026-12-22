@@ -64,7 +64,6 @@ public class BeatmapTimeRequest {
 
   public BeatmapTimeRequest() {
   }
-
   /**
    * Creates a new {@code BeatmapTimeRequest} with its required fields populated.
    *

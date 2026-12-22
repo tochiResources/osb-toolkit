@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * Query the FFT frequency for an audio path or custom override.
  * @export

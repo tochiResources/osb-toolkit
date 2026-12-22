@@ -17,12 +17,12 @@ import {
     type BakePlan,
     BakePlanFromJSON,
     BakePlanToJSON,
-} from '../../models/interop/BakePlan';
+} from '../../models/index';
 import {
     type RenderPlanBakesRequest,
     RenderPlanBakesRequestFromJSON,
     RenderPlanBakesRequestToJSON,
-} from '../../models/api/interop/RenderPlanBakesRequest';
+} from '../../models/index';
 
 /**
  * 

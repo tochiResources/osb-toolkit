@@ -48,7 +48,7 @@ class Glyph(BaseModel):
 
     def __init__(
         self,
-        sprite: StrictStr = _MODEL_FIELD_UNSET,
+        sprite: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -108,4 +108,6 @@ class Glyph(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Glyph.model_rebuild(raise_errors=False)
 

@@ -49,7 +49,7 @@ class InjectOsuEventsRequest(BaseModel):
 
     def __init__(
         self,
-        osu: StrictStr = _MODEL_FIELD_UNSET,
+        osu: str = _MODEL_FIELD_UNSET,
         storyboard: Storyboard = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -121,4 +121,6 @@ class InjectOsuEventsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+InjectOsuEventsRequest.model_rebuild(raise_errors=False)
 

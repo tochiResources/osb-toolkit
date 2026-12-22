@@ -42,14 +42,14 @@
         return Quaternion(c.x / length_squared, c.y / length_squared, c.z / length_squared, c.w / length_squared)
 
     def transform(self, vector: Any) -> Any:
-        from osbtk.models.vector3 import Vector3
+        from osbtk.models.core.vector3 import Vector3
         q = self.normalized()
         u = Vector3(q.x, q.y, q.z)
         t = u.cross(vector).multiply(2.0)
         return vector.add(t.multiply(q.w)).add(u.cross(t))
 
     def to_matrix(self) -> Any:
-        from osbtk.models.matrix4 import Matrix4
+        from osbtk.models.core.matrix4 import Matrix4
         q = self.normalized()
         xx, yy, zz = q.x * q.x, q.y * q.y, q.z * q.z
         xy, xz, yz = q.x * q.y, q.x * q.z, q.y * q.z

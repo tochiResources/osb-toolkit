@@ -71,7 +71,6 @@ public class SubdivisionResult {
 
   public SubdivisionResult() {
   }
-
   /**
    * Creates a new {@code SubdivisionResult} with its required fields populated.
    *

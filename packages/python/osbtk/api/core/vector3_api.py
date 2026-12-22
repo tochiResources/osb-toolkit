@@ -15,18 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.vector3_add_request import Vector3AddRequest
-from osbtk.models.api.core.vector3_cross_request import Vector3CrossRequest
-from osbtk.models.api.core.vector3_dot_request import Vector3DotRequest
-from osbtk.models.api.core.vector3_length_request import Vector3LengthRequest
-from osbtk.models.api.core.vector3_lerp_request import Vector3LerpRequest
-from osbtk.models.api.core.vector3_multiply_request import Vector3MultiplyRequest
-from osbtk.models.api.core.vector3_negate_request import Vector3NegateRequest
-from osbtk.models.api.core.vector3_normalize_request import Vector3NormalizeRequest
-from osbtk.models.api.core.vector3_result import Vector3Result
-from osbtk.models.api.core.vector3_scale_request import Vector3ScaleRequest
-from osbtk.models.api.core.vector3_subtract_request import Vector3SubtractRequest
-from osbtk.models.api.core.vector3_xy_request import Vector3XyRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

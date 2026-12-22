@@ -50,8 +50,8 @@ class PatternFill(BaseModel):
         self,
         color: RgbaColor = _MODEL_FIELD_UNSET,
         kind: ShapePatternKind = _MODEL_FIELD_UNSET,
-        opacity: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        size: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        opacity: float = _MODEL_FIELD_UNSET,
+        size: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -118,4 +118,6 @@ class PatternFill(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+PatternFill.model_rebuild(raise_errors=False)
 

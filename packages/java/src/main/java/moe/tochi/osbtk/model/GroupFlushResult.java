@@ -58,7 +58,6 @@ public class GroupFlushResult {
 
   public GroupFlushResult() {
   }
-
   /**
    * Creates a new {@code GroupFlushResult} with its required fields populated.
    *

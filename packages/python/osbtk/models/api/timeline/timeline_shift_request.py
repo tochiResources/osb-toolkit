@@ -45,7 +45,7 @@ class TimelineShiftRequest(BaseModel):
 
     def __init__(
         self,
-        delta: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        delta: float = _MODEL_FIELD_UNSET,
         timeline: TimelineTree = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -107,4 +107,6 @@ class TimelineShiftRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineShiftRequest.model_rebuild(raise_errors=False)
 

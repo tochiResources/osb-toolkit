@@ -58,7 +58,6 @@ public class IoStreamHandle {
 
   public IoStreamHandle() {
   }
-
   /**
    * Creates a new {@code IoStreamHandle} with its required fields populated.
    *

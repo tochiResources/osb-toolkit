@@ -46,7 +46,7 @@ class Node2dToggleCommandRequest(BaseModel):
 
     def __init__(
         self,
-        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        start_time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -111,4 +111,6 @@ class Node2dToggleCommandRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node2dToggleCommandRequest.model_rebuild(raise_errors=False)
 

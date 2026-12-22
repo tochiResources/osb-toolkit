@@ -64,7 +64,6 @@ public class TimelineClipItem {
 
   public TimelineClipItem() {
   }
-
   /**
    * Creates a new {@code TimelineClipItem} with its required fields populated.
    *

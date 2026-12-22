@@ -117,4 +117,6 @@ class Layer3dObjectRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Layer3dObjectRequest.model_rebuild(raise_errors=False)
 

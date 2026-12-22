@@ -1,0 +1,158 @@
+{{#vendorExtensions.x-osbtk-java-math-vector2}}
+  /**
+   * Creates a new {@code Vector2} with its required fields populated.
+   *
+   * @param x the x value
+   * @param y the y value
+   */
+  public Vector2(Double x, Double y) {
+    this.x = java.util.Objects.requireNonNull(x, "x");
+    this.y = java.util.Objects.requireNonNull(y, "y");
+  }
+{{/vendorExtensions.x-osbtk-java-math-vector2}}
+{{#vendorExtensions.x-osbtk-java-math-vector3}}
+  /**
+   * Creates a new {@code Vector3} with its required fields populated.
+   *
+   * @param x the x value
+   * @param y the y value
+   * @param z the z value
+   */
+  public Vector3(Double x, Double y, Double z) {
+    this.x = java.util.Objects.requireNonNull(x, "x");
+    this.y = java.util.Objects.requireNonNull(y, "y");
+    this.z = java.util.Objects.requireNonNull(z, "z");
+  }
+{{/vendorExtensions.x-osbtk-java-math-vector3}}
+{{#vendorExtensions.x-osbtk-java-math-vector4}}
+  /**
+   * Creates a new {@code Vector4} with its required fields populated.
+   *
+   * @param x the x value
+   * @param y the y value
+   * @param z the z value
+   * @param w the w value
+   */
+  public Vector4(Double x, Double y, Double z, Double w) {
+    this.x = java.util.Objects.requireNonNull(x, "x");
+    this.y = java.util.Objects.requireNonNull(y, "y");
+    this.z = java.util.Objects.requireNonNull(z, "z");
+    this.w = java.util.Objects.requireNonNull(w, "w");
+  }
+{{/vendorExtensions.x-osbtk-java-math-vector4}}
+{{#vendorExtensions.x-osbtk-java-math-box2}}
+  /**
+   * Creates a new {@code Box2} with its required fields populated.
+   *
+   * @param min the min value
+   * @param max the max value
+   */
+  public Box2(Vector2 min, Vector2 max) {
+    this.min = java.util.Objects.requireNonNull(min, "min");
+    this.max = java.util.Objects.requireNonNull(max, "max");
+  }
+{{/vendorExtensions.x-osbtk-java-math-box2}}
+{{#vendorExtensions.x-osbtk-java-math-quaternion}}
+  /**
+   * Creates a new {@code Quaternion} with its required fields populated.
+   *
+   * @param x the x value
+   * @param y the y value
+   * @param z the z value
+   * @param w the w value
+   */
+  public Quaternion(Double x, Double y, Double z, Double w) {
+    this.x = java.util.Objects.requireNonNull(x, "x");
+    this.y = java.util.Objects.requireNonNull(y, "y");
+    this.z = java.util.Objects.requireNonNull(z, "z");
+    this.w = java.util.Objects.requireNonNull(w, "w");
+  }
+{{/vendorExtensions.x-osbtk-java-math-quaternion}}
+{{#vendorExtensions.x-osbtk-java-math-color4}}
+  /**
+   * Creates a new {@code Color4} with its required fields populated.
+   *
+   * @param r the r value
+   * @param g the g value
+   * @param b the b value
+   * @param a the a value
+   */
+  public Color4(Double r, Double g, Double b, Double a) {
+    this.r = java.util.Objects.requireNonNull(r, "r");
+    this.g = java.util.Objects.requireNonNull(g, "g");
+    this.b = java.util.Objects.requireNonNull(b, "b");
+    this.a = java.util.Objects.requireNonNull(a, "a");
+  }
+{{/vendorExtensions.x-osbtk-java-math-color4}}
+{{#vendorExtensions.x-osbtk-java-math-matrix4}}
+  /**
+   * Creates a new {@code Matrix4} with its required fields populated.
+   *
+   * @param m the m value
+   */
+  public Matrix4(List<Double> m) {
+    this.m = java.util.Objects.requireNonNull(m, "m");
+  }
+{{/vendorExtensions.x-osbtk-java-math-matrix4}}
+{{#vendorExtensions.x-osbtk-java-cubic-bezier}}
+  /**
+   * Creates a cubic-bezier easing from its control points.
+   *
+   * @param x1 The first control point's x coordinate.
+   * @param y1 The first control point's y coordinate.
+   * @param x2 The second control point's x coordinate.
+   * @param y2 The second control point's y coordinate.
+   */
+  public CubicBezierEasing(Double x1, Double y1, Double x2, Double y2) {
+    this(x1, y1, x2, y2, null);
+  }
+
+  /**
+   * Creates a cubic-bezier easing from its control points and intensity.
+   *
+   * @param x1 The first control point's x coordinate.
+   * @param y1 The first control point's y coordinate.
+   * @param x2 The second control point's x coordinate.
+   * @param y2 The second control point's y coordinate.
+   * @param intensity The optional intensity multiplier.
+   */
+  public CubicBezierEasing(Double x1, Double y1, Double x2, Double y2, Double intensity) {
+    this.x1 = x1;
+    this.y1 = y1;
+    this.x2 = x2;
+    this.y2 = y2;
+    this.intensity = intensity == null ? 1.0 : intensity;
+  }
+{{/vendorExtensions.x-osbtk-java-cubic-bezier}}
+{{#vendorExtensions.x-osbtk-java-easing}}
+  public Easing(OsbEasing value) {
+    this(value, 1.0);
+  }
+
+  public Easing(OsbEasing value, Double intensity) {
+    this.value = value;
+    this.intensity = intensity == null ? 1.0 : intensity;
+  }
+{{/vendorExtensions.x-osbtk-java-easing}}
+{{#vendorExtensions.x-osbtk-java-required-ctor}}
+  /**
+   * Creates a new {@code {{classname}}} with its required fields populated.
+   *
+{{#requiredVars}}
+{{^isReadOnly}}
+{{^vendorExtensions.x-osbtk-inherited}}
+   * @param {{name}} the {{name}} value
+{{/vendorExtensions.x-osbtk-inherited}}
+{{/isReadOnly}}
+{{/requiredVars}}
+   */
+  public {{classname}}({{#requiredVars}}{{^isReadOnly}}{{^vendorExtensions.x-osbtk-inherited}}{{{datatypeWithEnum}}} {{name}}{{^-last}}, {{/-last}}{{/vendorExtensions.x-osbtk-inherited}}{{/isReadOnly}}{{/requiredVars}}) {
+{{#requiredVars}}
+{{^isReadOnly}}
+{{^vendorExtensions.x-osbtk-inherited}}
+    this.{{name}} = java.util.Objects.requireNonNull({{name}}, "{{name}}");
+{{/vendorExtensions.x-osbtk-inherited}}
+{{/isReadOnly}}
+{{/requiredVars}}
+  }
+{{/vendorExtensions.x-osbtk-java-required-ctor}}

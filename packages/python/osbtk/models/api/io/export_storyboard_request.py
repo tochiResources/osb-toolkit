@@ -113,4 +113,6 @@ class ExportStoryboardRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ExportStoryboardRequest.model_rebuild(raise_errors=False)
 

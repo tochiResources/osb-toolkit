@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Vector4 } from '../../core/Vector4';
-import {
-    Vector4FromJSON,
-    Vector4FromJSONTyped,
-    Vector4ToJSON,
-    Vector4ToJSONTyped,
-} from '../../core/Vector4';
 import type { Matrix4 } from '../../core/Matrix4';
 import {
     Matrix4FromJSON,
@@ -27,6 +20,13 @@ import {
     Matrix4ToJSON,
     Matrix4ToJSONTyped,
 } from '../../core/Matrix4';
+import type { Vector4 } from '../../core/Vector4';
+import {
+    Vector4FromJSON,
+    Vector4FromJSONTyped,
+    Vector4ToJSON,
+    Vector4ToJSONTyped,
+} from '../../core/Vector4';
 
 /**
  * Transform a 4D vector by a 4x4 matrix.

@@ -2,13 +2,13 @@
 /* eslint-disable */
 {{>licenseInfo}}
 
-import * as runtime from '../runtime{{importFileExtension}}';
+import * as runtime from '../../runtime{{importFileExtension}}';
 {{#imports}}
 import {
     type {{className}},
     {{className}}FromJSON,
     {{className}}ToJSON,
-} from '../models/{{classFileName}}{{importFileExtension}}';
+} from '../../models/index{{importFileExtension}}';
 {{/imports}}
 
 {{#operations}}

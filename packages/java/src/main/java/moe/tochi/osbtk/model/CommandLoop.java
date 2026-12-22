@@ -72,7 +72,6 @@ public class CommandLoop {
 
   public CommandLoop() {
   }
-
   /**
    * Creates a new {@code CommandLoop} with its required fields populated.
    *

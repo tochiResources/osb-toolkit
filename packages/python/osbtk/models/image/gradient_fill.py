@@ -128,4 +128,6 @@ class GradientFill(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GradientFill.model_rebuild(raise_errors=False)
 

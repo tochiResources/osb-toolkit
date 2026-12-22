@@ -73,7 +73,6 @@ public class DifficultyRangeRequest {
 
   public DifficultyRangeRequest() {
   }
-
   /**
    * Creates a new {@code DifficultyRangeRequest} with its required fields populated.
    *

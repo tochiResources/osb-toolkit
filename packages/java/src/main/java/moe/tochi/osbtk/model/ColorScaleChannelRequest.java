@@ -72,7 +72,6 @@ public class ColorScaleChannelRequest {
 
   public ColorScaleChannelRequest() {
   }
-
   /**
    * Creates a new {@code ColorScaleChannelRequest} with its required fields populated.
    *

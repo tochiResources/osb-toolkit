@@ -110,4 +110,6 @@ class Vector2MinRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector2MinRequest.model_rebuild(raise_errors=False)
 

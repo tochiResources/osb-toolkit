@@ -65,7 +65,6 @@ public class CurveDistanceRequest {
 
   public CurveDistanceRequest() {
   }
-
   /**
    * Creates a new {@code CurveDistanceRequest} with its required fields populated.
    *

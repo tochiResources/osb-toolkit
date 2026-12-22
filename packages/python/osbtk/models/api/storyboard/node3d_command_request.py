@@ -16,21 +16,22 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+from pydantic import field_validator
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.command.command_value import CommandValue
+from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
+from osbtk.models.easing.easing import Easing
 from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.storyboard.object3d import Object3d
+from osbtk.models.easing.osb_easing import OsbEasing
 from osbtk.models.command.parameter_type import ParameterType
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.easing.osb_easing import OsbEasing
-from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
-from osbtk.models.easing.easing import Easing
 class Node3dCommandRequest(BaseModel):
     """
     A 3D node command request.
@@ -61,7 +62,6 @@ class Node3dCommandRequest(BaseModel):
         if isinstance(value, (OsbEasing, CubicBezierEasing, Easing)):
             return EasingValue(value)
         return value
-
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
         return pprint.pformat(self.model_dump(by_alias=True))
@@ -148,4 +148,6 @@ class Node3dCommandRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node3dCommandRequest.model_rebuild(raise_errors=False)
 

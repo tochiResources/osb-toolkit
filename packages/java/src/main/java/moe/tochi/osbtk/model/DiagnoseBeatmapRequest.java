@@ -59,7 +59,6 @@ public class DiagnoseBeatmapRequest {
 
   public DiagnoseBeatmapRequest() {
   }
-
   /**
    * Creates a new {@code DiagnoseBeatmapRequest} with its required fields populated.
    *

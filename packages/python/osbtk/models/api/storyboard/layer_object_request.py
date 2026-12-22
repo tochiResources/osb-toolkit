@@ -45,8 +45,8 @@ class LayerObjectRequest(BaseModel):
 
     def __init__(
         self,
-        index: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        index: int = _MODEL_FIELD_UNSET,
+        layer: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -104,4 +104,6 @@ class LayerObjectRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+LayerObjectRequest.model_rebuild(raise_errors=False)
 

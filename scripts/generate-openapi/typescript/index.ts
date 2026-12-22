@@ -1,12 +1,22 @@
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { restructureTypeScriptGenerated } from '../post-process/structure';
+import { modelSegments, relativeSpecifier } from '../layout';
+import { emitTypeScriptClient } from '../osb_client';
+import { placementTypeScript } from '../placement';
 import { runGenerator, targets, templateDir } from '../shared';
 import { annotateAllOfInheritance } from '../spec-extensions';
-import { emitStatelessWasmApi, emitTypeScriptClient } from './post-process';
-
+import { emitStatelessWasmApi } from './stateless';
 
 const TS_MATH_MODELS: Record<string, string> = {
   Vector2: 'x-osbtk-ts-vector2',
@@ -30,8 +40,40 @@ function annotateTypeScriptSpec(document: any): void {
       }
     }
   }
-  for (const [name, schema] of Object.entries<any>(document.components?.schemas ?? {})) {
-    if (!schema || typeof schema !== 'object') continue;
+  const schemas = document.components?.schemas ?? {};
+  const flatten = (schema: any, seen = new Set<string>()): Record<string, any> => {
+    const properties: Record<string, any> = {};
+    if (!schema || typeof schema !== 'object') return properties;
+    for (const part of schema.allOf ?? []) {
+      const ref = part?.$ref?.split('/').pop();
+      if (ref) {
+        if (seen.has(ref)) continue;
+        seen.add(ref);
+        Object.assign(properties, flatten(schemas[ref], seen));
+      }
+      Object.assign(properties, part?.properties ?? {});
+    }
+    Object.assign(properties, schema.properties ?? {});
+    return properties;
+  };
+  const collectRefs = (schema: any, refs: Set<string>): void => {
+    if (!schema || typeof schema !== 'object') return;
+    const ref = schema.$ref?.split('/').pop();
+    if (ref) refs.add(ref);
+    for (const value of Object.values<any>(schema.properties ?? {})) collectRefs(value, refs);
+    if (schema.items) collectRefs(schema.items, refs);
+    if (schema.additionalProperties && typeof schema.additionalProperties === 'object') {
+      collectRefs(schema.additionalProperties, refs);
+    }
+    for (const key of ['allOf', 'oneOf', 'anyOf']) {
+      for (const part of schema[key] ?? []) {
+        if (part?.title && !part.$ref) refs.add(part.title);
+        collectRefs(part, refs);
+      }
+    }
+  };
+  const annotate = (name: string, schema: any): void => {
+    if (!schema || typeof schema !== 'object') return;
     const math = TS_MATH_MODELS[name];
     if (math) schema[math] = true;
     if (name === 'CubicBezierEasing') schema['x-osbtk-ts-cubic-bezier-factory'] = true;
@@ -40,7 +82,49 @@ function annotateTypeScriptSpec(document: any): void {
       schema['x-osbtk-child-union'] = true;
       schema['x-osbtk-child-node'] = name === 'Node2dChild' ? 'Node2d' : 'Node3d';
     }
-  }
+    const fromDir = modelSegments(name);
+    schema['x-osbtk-ts-runtime'] = relativeSpecifier(fromDir, ['runtime']);
+    if (schema['x-osbtk-parent']) {
+      schema['x-osbtk-ts-parent-import'] = relativeSpecifier(fromDir, [
+        ...modelSegments(schema['x-osbtk-parent']),
+        schema['x-osbtk-parent'],
+      ]);
+    }
+    const refs = new Set<string>();
+    if (Array.isArray(schema.oneOf)) {
+      for (const part of schema.oneOf) {
+        const ref = part?.$ref?.split('/').pop();
+        if (ref) refs.add(ref);
+        else if (part?.title) refs.add(part.title);
+        else if (part?.items) {
+          const itemRef = part.items.$ref?.split('/').pop();
+          if (itemRef) refs.add(itemRef);
+          else if (part.items.title) refs.add(part.items.title);
+        }
+      }
+    } else {
+      collectRefs(schema, refs);
+      const annotatedSchema = Object.values<any>(schema.properties ?? {}).some(
+        value => value?.['x-osbtk-inherited'] !== undefined
+      );
+      const effectiveProperties = annotatedSchema ? (schema.properties ?? {}) : flatten(schema);
+      for (const definition of Object.values<any>(effectiveProperties)) {
+        collectRefs(definition, refs);
+      }
+    }
+    if (schema['x-osbtk-parent']) refs.add(schema['x-osbtk-parent']);
+    refs.delete(name);
+    schema['x-osbtk-ts-imports'] = [...refs]
+      .sort((a, b) => a.localeCompare(b))
+      .map(ref => ({
+        name: ref,
+        path: relativeSpecifier(fromDir, [...modelSegments(ref), ref]),
+      }));
+    for (const part of schema.oneOf ?? []) {
+      if (part?.title && !part.$ref) annotate(part.title, part);
+    }
+  };
+  for (const [name, schema] of Object.entries<any>(schemas)) annotate(name, schema);
 }
 
 export function generateTypeScript(): void {
@@ -79,7 +163,7 @@ export function generateTypeScript(): void {
         .replaceAll("'./apis'", "'./api'"),
       'utf8'
     );
-    restructureTypeScriptGenerated(targets.typescript);
+    placementTypeScript(targets.typescript);
     emitTypeScriptClient();
     emitStatelessWasmApi();
     console.log(`openapi: generated TypeScript SDK into ${targets.typescript}`);

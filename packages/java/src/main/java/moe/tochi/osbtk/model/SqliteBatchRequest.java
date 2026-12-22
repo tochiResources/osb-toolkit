@@ -63,7 +63,6 @@ public class SqliteBatchRequest {
 
   public SqliteBatchRequest() {
   }
-
   /**
    * Creates a new {@code SqliteBatchRequest} with its required fields populated.
    *

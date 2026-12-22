@@ -101,4 +101,6 @@ class AePuppet(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AePuppet.model_rebuild(raise_errors=False)
 

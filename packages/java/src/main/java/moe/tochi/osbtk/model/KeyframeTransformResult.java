@@ -59,7 +59,6 @@ public class KeyframeTransformResult {
 
   public KeyframeTransformResult() {
   }
-
   /**
    * Creates a new {@code KeyframeTransformResult} with its required fields populated.
    *

@@ -91,7 +91,6 @@ public class BakedSprite {
 
   public BakedSprite() {
   }
-
   /**
    * Creates a new {@code BakedSprite} with its required fields populated.
    *

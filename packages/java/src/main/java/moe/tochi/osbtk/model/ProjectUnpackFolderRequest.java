@@ -76,7 +76,6 @@ public class ProjectUnpackFolderRequest {
 
   public ProjectUnpackFolderRequest() {
   }
-
   /**
    * Creates a new {@code ProjectUnpackFolderRequest} with its required fields populated.
    *

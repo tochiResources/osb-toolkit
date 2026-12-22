@@ -82,7 +82,6 @@ public class StoryboardLoop {
 
   public StoryboardLoop() {
   }
-
   /**
    * Creates a new {@code StoryboardLoop} with its required fields populated.
    *

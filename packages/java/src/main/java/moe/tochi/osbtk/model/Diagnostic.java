@@ -86,7 +86,6 @@ public class Diagnostic {
 
   public Diagnostic() {
   }
-
   /**
    * Creates a new {@code Diagnostic} with its required fields populated.
    *

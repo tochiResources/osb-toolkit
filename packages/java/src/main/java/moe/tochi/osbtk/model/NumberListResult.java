@@ -60,7 +60,6 @@ public class NumberListResult {
 
   public NumberListResult() {
   }
-
   /**
    * Creates a new {@code NumberListResult} with its required fields populated.
    *

@@ -46,7 +46,7 @@ class LinearGradient(BaseModel):
 
     def __init__(
         self,
-        angle: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        angle: float = _MODEL_FIELD_UNSET,
         var_from: RgbaColor = _MODEL_FIELD_UNSET,
         to: RgbaColor = _MODEL_FIELD_UNSET,
         **data: Any,
@@ -115,4 +115,6 @@ class LinearGradient(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+LinearGradient.model_rebuild(raise_errors=False)
 

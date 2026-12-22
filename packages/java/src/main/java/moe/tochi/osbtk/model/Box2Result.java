@@ -59,7 +59,6 @@ public class Box2Result {
 
   public Box2Result() {
   }
-
   /**
    * Creates a new {@code Box2Result} with its required fields populated.
    *

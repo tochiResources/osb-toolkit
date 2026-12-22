@@ -59,7 +59,6 @@ public class ExportOsuRequest {
 
   public ExportOsuRequest() {
   }
-
   /**
    * Creates a new {@code ExportOsuRequest} with its required fields populated.
    *

@@ -64,7 +64,6 @@ public class MediaInfoRequest {
 
   public MediaInfoRequest() {
   }
-
   /**
    * Creates a new {@code MediaInfoRequest} with its required fields populated.
    *

@@ -72,7 +72,6 @@ public class BooleanRequest {
 
   public BooleanRequest() {
   }
-
   /**
    * Creates a new {@code BooleanRequest} with its required fields populated.
    *

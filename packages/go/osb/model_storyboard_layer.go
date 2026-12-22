@@ -44,7 +44,6 @@ type _StoryboardLayer StoryboardLayer
 func NewStoryboardLayer(identifier string, osbLayer OsbLayer, reverseDepth bool, samples []StoryboardSample, sprites []StoryboardSprite) *StoryboardLayer {
 	this := StoryboardLayer{}
 	this.Identifier = identifier
-
 	this.OsbLayer = osbLayer
 	this.ReverseDepth = reverseDepth
 	this.Samples = samples
@@ -223,7 +222,6 @@ func (o *StoryboardLayer) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"identifier",
-
 		"osbLayer",
 		"reverseDepth",
 		"samples",

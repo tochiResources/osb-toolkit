@@ -102,4 +102,6 @@ class Node2dTimeRangeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node2dTimeRangeRequest.model_rebuild(raise_errors=False)
 

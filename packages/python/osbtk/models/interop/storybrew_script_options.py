@@ -118,4 +118,6 @@ class StorybrewScriptOptions(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+StorybrewScriptOptions.model_rebuild(raise_errors=False)
 

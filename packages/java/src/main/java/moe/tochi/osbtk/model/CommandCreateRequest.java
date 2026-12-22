@@ -87,7 +87,6 @@ public class CommandCreateRequest {
 
   public CommandCreateRequest() {
   }
-
   /**
    * Creates a new {@code CommandCreateRequest} with its required fields populated.
    *

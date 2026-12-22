@@ -17,497 +17,497 @@ import {
     type ActiveItemResult,
     ActiveItemResultFromJSON,
     ActiveItemResultToJSON,
-} from '../../models/api/timeline/ActiveItemResult';
+} from '../../models/index';
 import {
     type AudioDurationResult,
     AudioDurationResultFromJSON,
     AudioDurationResultToJSON,
-} from '../../models/api/audio/AudioDurationResult';
+} from '../../models/index';
 import {
     type Beatmap,
     BeatmapFromJSON,
     BeatmapToJSON,
-} from '../../models/beatmap/Beatmap';
+} from '../../models/index';
 import {
     type BeatmapCreateRequest,
     BeatmapCreateRequestFromJSON,
     BeatmapCreateRequestToJSON,
-} from '../../models/api/beatmap/BeatmapCreateRequest';
+} from '../../models/index';
 import {
     type BeatmapNameRequest,
     BeatmapNameRequestFromJSON,
     BeatmapNameRequestToJSON,
-} from '../../models/api/beatmap/BeatmapNameRequest';
+} from '../../models/index';
 import {
     type BeatmapsResult,
     BeatmapsResultFromJSON,
     BeatmapsResultToJSON,
-} from '../../models/api/beatmap/BeatmapsResult';
+} from '../../models/index';
 import {
     type BitmapInfo,
     BitmapInfoFromJSON,
     BitmapInfoToJSON,
-} from '../../models/image/BitmapInfo';
+} from '../../models/index';
 import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type Camera2d,
     Camera2dFromJSON,
     Camera2dToJSON,
-} from '../../models/scene/Camera2d';
+} from '../../models/index';
 import {
     type Camera3d,
     Camera3dFromJSON,
     Camera3dToJSON,
-} from '../../models/scene/Camera3d';
+} from '../../models/index';
 import {
     type ColorSampling,
     ColorSamplingFromJSON,
     ColorSamplingToJSON,
-} from '../../models/storyboard/ColorSampling';
+} from '../../models/index';
 import {
     type CommandLoop,
     CommandLoopFromJSON,
     CommandLoopToJSON,
-} from '../../models/storyboard/CommandLoop';
+} from '../../models/index';
 import {
     type CommandLoopCreateRequest,
     CommandLoopCreateRequestFromJSON,
     CommandLoopCreateRequestToJSON,
-} from '../../models/api/storyboard/CommandLoopCreateRequest';
+} from '../../models/index';
 import {
     type CommandOffset,
     CommandOffsetFromJSON,
     CommandOffsetToJSON,
-} from '../../models/storyboard/CommandOffset';
+} from '../../models/index';
 import {
     type CommandOffsetCreateRequest,
     CommandOffsetCreateRequestFromJSON,
     CommandOffsetCreateRequestToJSON,
-} from '../../models/api/storyboard/CommandOffsetCreateRequest';
+} from '../../models/index';
 import {
     type CommandSampling,
     CommandSamplingFromJSON,
     CommandSamplingToJSON,
-} from '../../models/storyboard/CommandSampling';
+} from '../../models/index';
 import {
     type ControlPoint,
     ControlPointFromJSON,
     ControlPointToJSON,
-} from '../../models/beatmap/ControlPoint';
+} from '../../models/index';
 import {
     type ControlPointCreateRequest,
     ControlPointCreateRequestFromJSON,
     ControlPointCreateRequestToJSON,
-} from '../../models/api/beatmap/ControlPointCreateRequest';
+} from '../../models/index';
 import {
     type ControlPointsResult,
     ControlPointsResultFromJSON,
     ControlPointsResultToJSON,
-} from '../../models/api/beatmap/ControlPointsResult';
+} from '../../models/index';
 import {
     type EasingIntensity,
     EasingIntensityFromJSON,
     EasingIntensityToJSON,
-} from '../../models/storyboard/EasingIntensity';
+} from '../../models/index';
 import {
     type EasingIntensityCreateRequest,
     EasingIntensityCreateRequestFromJSON,
     EasingIntensityCreateRequestToJSON,
-} from '../../models/api/storyboard/EasingIntensityCreateRequest';
+} from '../../models/index';
 import {
     type FadeSampling,
     FadeSamplingFromJSON,
     FadeSamplingToJSON,
-} from '../../models/storyboard/FadeSampling';
+} from '../../models/index';
 import {
     type FftFrequencyRequest,
     FftFrequencyRequestFromJSON,
     FftFrequencyRequestToJSON,
-} from '../../models/api/audio/FftFrequencyRequest';
+} from '../../models/index';
 import {
     type FftResult,
     FftResultFromJSON,
     FftResultToJSON,
-} from '../../models/api/audio/FftResult';
+} from '../../models/index';
 import {
     type GenerateFilter,
     GenerateFilterFromJSON,
     GenerateFilterToJSON,
-} from '../../models/storyboard/GenerateFilter';
+} from '../../models/index';
 import {
     type GenerateFilterCreateRequest,
     GenerateFilterCreateRequestFromJSON,
     GenerateFilterCreateRequestToJSON,
-} from '../../models/api/storyboard/GenerateFilterCreateRequest';
+} from '../../models/index';
 import {
     type GenerateOptions,
     GenerateOptionsFromJSON,
     GenerateOptionsToJSON,
-} from '../../models/storyboard/GenerateOptions';
+} from '../../models/index';
 import {
     type GenerateOptionsCreateRequest,
     GenerateOptionsCreateRequestFromJSON,
     GenerateOptionsCreateRequestToJSON,
-} from '../../models/api/storyboard/GenerateOptionsCreateRequest';
+} from '../../models/index';
 import {
     type GeneratorAssignDifficultyRequest,
     GeneratorAssignDifficultyRequestFromJSON,
     GeneratorAssignDifficultyRequestToJSON,
-} from '../../models/api/storyboard/GeneratorAssignDifficultyRequest';
+} from '../../models/index';
 import {
     type GeneratorAssignMapsetRequest,
     GeneratorAssignMapsetRequestFromJSON,
     GeneratorAssignMapsetRequestToJSON,
-} from '../../models/api/storyboard/GeneratorAssignMapsetRequest';
+} from '../../models/index';
 import {
     type GeneratorCamera2dCreateRequest,
     GeneratorCamera2dCreateRequestFromJSON,
     GeneratorCamera2dCreateRequestToJSON,
-} from '../../models/api/storyboard/GeneratorCamera2dCreateRequest';
+} from '../../models/index';
 import {
     type GeneratorCamera3dCreateRequest,
     GeneratorCamera3dCreateRequestFromJSON,
     GeneratorCamera3dCreateRequestToJSON,
-} from '../../models/api/storyboard/GeneratorCamera3dCreateRequest';
+} from '../../models/index';
 import {
     type GeneratorContextInfo,
     GeneratorContextInfoFromJSON,
     GeneratorContextInfoToJSON,
-} from '../../models/storyboard/GeneratorContextInfo';
+} from '../../models/index';
 import {
     type GeneratorContextRequest,
     GeneratorContextRequestFromJSON,
     GeneratorContextRequestToJSON,
-} from '../../models/api/storyboard/GeneratorContextRequest';
+} from '../../models/index';
 import {
     type GeneratorGenerateRequest,
     GeneratorGenerateRequestFromJSON,
     GeneratorGenerateRequestToJSON,
-} from '../../models/api/storyboard/GeneratorGenerateRequest';
+} from '../../models/index';
 import {
     type GeneratorObjectRequest,
     GeneratorObjectRequestFromJSON,
     GeneratorObjectRequestToJSON,
-} from '../../models/api/storyboard/GeneratorObjectRequest';
+} from '../../models/index';
 import {
     type GeneratorSelectDifficultyRequest,
     GeneratorSelectDifficultyRequestFromJSON,
     GeneratorSelectDifficultyRequestToJSON,
-} from '../../models/api/storyboard/GeneratorSelectDifficultyRequest';
+} from '../../models/index';
 import {
     type GeneratorSelectMapsetRequest,
     GeneratorSelectMapsetRequestFromJSON,
     GeneratorSelectMapsetRequestToJSON,
-} from '../../models/api/storyboard/GeneratorSelectMapsetRequest';
+} from '../../models/index';
 import {
     type GeneratorTimelineCreateRequest,
     GeneratorTimelineCreateRequestFromJSON,
     GeneratorTimelineCreateRequestToJSON,
-} from '../../models/api/storyboard/GeneratorTimelineCreateRequest';
+} from '../../models/index';
 import {
     type GeneratorTimelineInfoRequest,
     GeneratorTimelineInfoRequestFromJSON,
     GeneratorTimelineInfoRequestToJSON,
-} from '../../models/api/storyboard/GeneratorTimelineInfoRequest';
+} from '../../models/index';
 import {
     type GeneratorTimelineSelectRequest,
     GeneratorTimelineSelectRequestFromJSON,
     GeneratorTimelineSelectRequestToJSON,
-} from '../../models/api/storyboard/GeneratorTimelineSelectRequest';
+} from '../../models/index';
 import {
     type GetFftRequest,
     GetFftRequestFromJSON,
     GetFftRequestToJSON,
-} from '../../models/api/audio/GetFftRequest';
+} from '../../models/index';
 import {
     type HitObjectsResult,
     HitObjectsResultFromJSON,
     HitObjectsResultToJSON,
-} from '../../models/api/beatmap/HitObjectsResult';
+} from '../../models/index';
 import {
     type ImportOsbResult,
     ImportOsbResultFromJSON,
     ImportOsbResultToJSON,
-} from '../../models/api/parsing/ImportOsbResult';
+} from '../../models/index';
 import {
     type IntResult,
     IntResultFromJSON,
     IntResultToJSON,
-} from '../../models/api/core/IntResult';
+} from '../../models/index';
 import {
     type Layer2d,
     Layer2dFromJSON,
     Layer2dToJSON,
-} from '../../models/storyboard/Layer2d';
+} from '../../models/index';
 import {
     type Layer3d,
     Layer3dFromJSON,
     Layer3dToJSON,
-} from '../../models/storyboard/Layer3d';
+} from '../../models/index';
 import {
     type LayerHandle,
     LayerHandleFromJSON,
     LayerHandleToJSON,
-} from '../../models/storyboard/LayerHandle';
+} from '../../models/index';
 import {
     type LayerHandleRequest,
     LayerHandleRequestFromJSON,
     LayerHandleRequestToJSON,
-} from '../../models/api/storyboard/LayerHandleRequest';
+} from '../../models/index';
 import {
     type LoadBeatmapResult,
     LoadBeatmapResultFromJSON,
     LoadBeatmapResultToJSON,
-} from '../../models/api/beatmap/LoadBeatmapResult';
+} from '../../models/index';
 import {
     type MoveSampling,
     MoveSamplingFromJSON,
     MoveSamplingToJSON,
-} from '../../models/storyboard/MoveSampling';
+} from '../../models/index';
 import {
     type MoveXSampling,
     MoveXSamplingFromJSON,
     MoveXSamplingToJSON,
-} from '../../models/storyboard/MoveXSampling';
+} from '../../models/index';
 import {
     type MoveYSampling,
     MoveYSamplingFromJSON,
     MoveYSamplingToJSON,
-} from '../../models/storyboard/MoveYSampling';
+} from '../../models/index';
 import {
     type Node2d,
     Node2dFromJSON,
     Node2dToJSON,
-} from '../../models/storyboard/Node2d';
+} from '../../models/index';
 import {
     type Node2dCreateRequest,
     Node2dCreateRequestFromJSON,
     Node2dCreateRequestToJSON,
-} from '../../models/api/storyboard/Node2dCreateRequest';
+} from '../../models/index';
 import {
     type Node3d,
     Node3dFromJSON,
     Node3dToJSON,
-} from '../../models/storyboard/Node3d';
+} from '../../models/index';
 import {
     type Node3dCreateRequest,
     Node3dCreateRequestFromJSON,
     Node3dCreateRequestToJSON,
-} from '../../models/api/storyboard/Node3dCreateRequest';
+} from '../../models/index';
 import {
     type Object2d,
     Object2dFromJSON,
     Object2dToJSON,
-} from '../../models/storyboard/Object2d';
+} from '../../models/index';
 import {
     type Object3d,
     Object3dFromJSON,
     Object3dToJSON,
-} from '../../models/storyboard/Object3d';
+} from '../../models/index';
 import {
     type OkResult,
     OkResultFromJSON,
     OkResultToJSON,
-} from '../../models/api/core/OkResult';
+} from '../../models/index';
 import {
     type OptionalWorldResult,
     OptionalWorldResultFromJSON,
     OptionalWorldResultToJSON,
-} from '../../models/api/scene/OptionalWorldResult';
+} from '../../models/index';
 import {
     type PathRequest,
     PathRequestFromJSON,
     PathRequestToJSON,
-} from '../../models/api/curve/PathRequest';
+} from '../../models/index';
 import {
     type RandomIntRequest,
     RandomIntRequestFromJSON,
     RandomIntRequestToJSON,
-} from '../../models/api/core/RandomIntRequest';
+} from '../../models/index';
 import {
     type RandomRequest,
     RandomRequestFromJSON,
     RandomRequestToJSON,
-} from '../../models/api/core/RandomRequest';
+} from '../../models/index';
 import {
     type RandomResult,
     RandomResultFromJSON,
     RandomResultToJSON,
-} from '../../models/api/core/RandomResult';
+} from '../../models/index';
 import {
     type RandomSeedRequest,
     RandomSeedRequestFromJSON,
     RandomSeedRequestToJSON,
-} from '../../models/api/core/RandomSeedRequest';
+} from '../../models/index';
 import {
     type RotateSampling,
     RotateSamplingFromJSON,
     RotateSamplingToJSON,
-} from '../../models/storyboard/RotateSampling';
+} from '../../models/index';
 import {
     type SamplingColorRequest,
     SamplingColorRequestFromJSON,
     SamplingColorRequestToJSON,
-} from '../../models/api/storyboard/SamplingColorRequest';
+} from '../../models/index';
 import {
     type SamplingFadeRequest,
     SamplingFadeRequestFromJSON,
     SamplingFadeRequestToJSON,
-} from '../../models/api/storyboard/SamplingFadeRequest';
+} from '../../models/index';
 import {
     type SamplingMoveRequest,
     SamplingMoveRequestFromJSON,
     SamplingMoveRequestToJSON,
-} from '../../models/api/storyboard/SamplingMoveRequest';
+} from '../../models/index';
 import {
     type SamplingMoveXRequest,
     SamplingMoveXRequestFromJSON,
     SamplingMoveXRequestToJSON,
-} from '../../models/api/storyboard/SamplingMoveXRequest';
+} from '../../models/index';
 import {
     type SamplingMoveYRequest,
     SamplingMoveYRequestFromJSON,
     SamplingMoveYRequestToJSON,
-} from '../../models/api/storyboard/SamplingMoveYRequest';
+} from '../../models/index';
 import {
     type SamplingRequest,
     SamplingRequestFromJSON,
     SamplingRequestToJSON,
-} from '../../models/api/storyboard/SamplingRequest';
+} from '../../models/index';
 import {
     type SamplingRotateRequest,
     SamplingRotateRequestFromJSON,
     SamplingRotateRequestToJSON,
-} from '../../models/api/storyboard/SamplingRotateRequest';
+} from '../../models/index';
 import {
     type SamplingScaleRequest,
     SamplingScaleRequestFromJSON,
     SamplingScaleRequestToJSON,
-} from '../../models/api/storyboard/SamplingScaleRequest';
+} from '../../models/index';
 import {
     type SamplingScaleVecRequest,
     SamplingScaleVecRequestFromJSON,
     SamplingScaleVecRequestToJSON,
-} from '../../models/api/storyboard/SamplingScaleVecRequest';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type ScaleSampling,
     ScaleSamplingFromJSON,
     ScaleSamplingToJSON,
-} from '../../models/storyboard/ScaleSampling';
+} from '../../models/index';
 import {
     type ScaleVecSampling,
     ScaleVecSamplingFromJSON,
     ScaleVecSamplingToJSON,
-} from '../../models/storyboard/ScaleVecSampling';
+} from '../../models/index';
 import {
     type Scene,
     SceneFromJSON,
     SceneToJSON,
-} from '../../models/scene/Scene';
+} from '../../models/index';
 import {
     type Scene2d,
     Scene2dFromJSON,
     Scene2dToJSON,
-} from '../../models/scene/Scene2d';
+} from '../../models/index';
 import {
     type Scene3d,
     Scene3dFromJSON,
     Scene3dToJSON,
-} from '../../models/scene/Scene3d';
+} from '../../models/index';
 import {
     type SceneCameraValue,
     SceneCameraValueFromJSON,
     SceneCameraValueToJSON,
-} from '../../models/scene/SceneCameraValue';
+} from '../../models/index';
 import {
     type SceneCreateRequest,
     SceneCreateRequestFromJSON,
     SceneCreateRequestToJSON,
-} from '../../models/api/scene/SceneCreateRequest';
+} from '../../models/index';
 import {
     type SceneGenerateRequest,
     SceneGenerateRequestFromJSON,
     SceneGenerateRequestToJSON,
-} from '../../models/api/scene/SceneGenerateRequest';
+} from '../../models/index';
 import {
     type SceneListResult,
     SceneListResultFromJSON,
     SceneListResultToJSON,
-} from '../../models/api/scene/SceneListResult';
+} from '../../models/index';
 import {
     type SeedResult,
     SeedResultFromJSON,
     SeedResultToJSON,
-} from '../../models/api/core/SeedResult';
+} from '../../models/index';
 import {
     type SpriteCountResult,
     SpriteCountResultFromJSON,
     SpriteCountResultToJSON,
-} from '../../models/api/storyboard/SpriteCountResult';
+} from '../../models/index';
 import {
     type Storyboard,
     StoryboardFromJSON,
     StoryboardToJSON,
-} from '../../models/storyboard/Storyboard';
+} from '../../models/index';
 import {
     type StringResult,
     StringResultFromJSON,
     StringResultToJSON,
-} from '../../models/api/core/StringResult';
+} from '../../models/index';
 import {
     type TextRequest,
     TextRequestFromJSON,
     TextRequestToJSON,
-} from '../../models/api/text/TextRequest';
+} from '../../models/index';
 import {
     type TimeRequest,
     TimeRequestFromJSON,
     TimeRequestToJSON,
-} from '../../models/api/timeline/TimeRequest';
+} from '../../models/index';
 import {
     type TimelineContext,
     TimelineContextFromJSON,
     TimelineContextToJSON,
-} from '../../models/timeline/TimelineContext';
+} from '../../models/index';
 import {
     type TimelineContextInfo,
     TimelineContextInfoFromJSON,
     TimelineContextInfoToJSON,
-} from '../../models/timeline/TimelineContextInfo';
+} from '../../models/index';
 import {
     type TimingPointsResult,
     TimingPointsResultFromJSON,
     TimingPointsResultToJSON,
-} from '../../models/api/beatmap/TimingPointsResult';
+} from '../../models/index';
 import {
     type TimingTickSpanRequest,
     TimingTickSpanRequestFromJSON,
     TimingTickSpanRequestToJSON,
-} from '../../models/api/beatmap/TimingTickSpanRequest';
+} from '../../models/index';
 import {
     type TimingTicksResult,
     TimingTicksResultFromJSON,
     TimingTicksResultToJSON,
-} from '../../models/api/beatmap/TimingTicksResult';
+} from '../../models/index';
 import {
     type World,
     WorldFromJSON,
     WorldToJSON,
-} from '../../models/scene/World';
+} from '../../models/index';
 import {
     type WorldCreateRequest,
     WorldCreateRequestFromJSON,
     WorldCreateRequestToJSON,
-} from '../../models/api/scene/WorldCreateRequest';
+} from '../../models/index';
 
 /**
  * 

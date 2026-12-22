@@ -66,7 +66,6 @@ public class BeatmapsResult {
 
   public BeatmapsResult() {
   }
-
   /**
    * Creates a new {@code BeatmapsResult} with its required fields populated.
    *

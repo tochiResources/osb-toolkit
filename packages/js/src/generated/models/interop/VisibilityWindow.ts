@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * When a layer is visible: from its first command time to its last command
  * time (a command's end defaults to its start; loops span all their

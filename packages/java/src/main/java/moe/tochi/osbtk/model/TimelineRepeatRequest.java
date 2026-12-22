@@ -70,7 +70,6 @@ public class TimelineRepeatRequest {
 
   public TimelineRepeatRequest() {
   }
-
   /**
    * Creates a new {@code TimelineRepeatRequest} with its required fields populated.
    *

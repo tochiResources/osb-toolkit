@@ -61,7 +61,6 @@ public class SamplesResult {
 
   public SamplesResult() {
   }
-
   /**
    * Creates a new {@code SamplesResult} with its required fields populated.
    *

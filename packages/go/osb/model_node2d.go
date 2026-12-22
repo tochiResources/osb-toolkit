@@ -73,7 +73,6 @@ type _Node2d Node2d
 // will change when the set of required properties is changed
 func NewNode2d() *Node2d {
 	this := Node2d{}
-
 	return &this
 }
 
@@ -271,16 +270,6 @@ func (o *Node2d) HasId() bool {
 	}
 
 	return false
-}
-
-// SetIdNil sets the value for Id to be an explicit nil
-func (o *Node2d) SetIdNil() {
-	o.Id.Set(nil)
-}
-
-// UnsetId ensures that no value is present for Id, not even an explicit nil
-func (o *Node2d) UnsetId() {
-	o.Id.Unset()
 }
 
 // GetIndex returns the Index field value
@@ -895,8 +884,6 @@ func (o Node2d) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.DofSprites) {
 		toSerialize["dofSprites"] = o.DofSprites
-	}
-	if o.Id.IsSet() {
 	}
 	if o.InheritsColor.IsSet() {
 		toSerialize["inheritsColor"] = o.InheritsColor.Get()

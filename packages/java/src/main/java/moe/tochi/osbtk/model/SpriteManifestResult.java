@@ -76,7 +76,6 @@ public class SpriteManifestResult {
 
   public SpriteManifestResult() {
   }
-
   /**
    * Creates a new {@code SpriteManifestResult} with its required fields populated.
    *

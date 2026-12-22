@@ -44,7 +44,7 @@ class GroupDiscardResult(BaseModel):
 
     def __init__(
         self,
-        layer_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        layer_count: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -99,4 +99,6 @@ class GroupDiscardResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GroupDiscardResult.model_rebuild(raise_errors=False)
 

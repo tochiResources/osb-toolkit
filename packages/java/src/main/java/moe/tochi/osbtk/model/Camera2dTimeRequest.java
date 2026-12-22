@@ -64,7 +64,6 @@ public class Camera2dTimeRequest {
 
   public Camera2dTimeRequest() {
   }
-
   /**
    * Creates a new {@code Camera2dTimeRequest} with its required fields populated.
    *

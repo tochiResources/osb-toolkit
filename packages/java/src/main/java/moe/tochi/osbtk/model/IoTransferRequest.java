@@ -63,7 +63,6 @@ public class IoTransferRequest {
 
   public IoTransferRequest() {
   }
-
   /**
    * Creates a new {@code IoTransferRequest} with its required fields populated.
    *

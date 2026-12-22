@@ -47,11 +47,11 @@ class MathMapRangeRequest(BaseModel):
 
     def __init__(
         self,
-        in_max: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        in_min: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        out_max: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        out_min: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        value: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        in_max: float = _MODEL_FIELD_UNSET,
+        in_min: float = _MODEL_FIELD_UNSET,
+        out_max: float = _MODEL_FIELD_UNSET,
+        out_min: float = _MODEL_FIELD_UNSET,
+        value: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -118,4 +118,6 @@ class MathMapRangeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MathMapRangeRequest.model_rebuild(raise_errors=False)
 

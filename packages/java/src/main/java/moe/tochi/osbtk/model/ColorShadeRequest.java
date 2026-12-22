@@ -71,7 +71,6 @@ public class ColorShadeRequest {
 
   public ColorShadeRequest() {
   }
-
   /**
    * Creates a new {@code ColorShadeRequest} with its required fields populated.
    *

@@ -102,4 +102,6 @@ class DiagnoseStoryboardRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+DiagnoseStoryboardRequest.model_rebuild(raise_errors=False)
 

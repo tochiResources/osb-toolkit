@@ -78,7 +78,6 @@ public class SubdivisionRequest {
 
   public SubdivisionRequest() {
   }
-
   /**
    * Creates a new {@code SubdivisionRequest} with its required fields populated.
    *

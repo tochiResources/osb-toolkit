@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * A request to switch a sprite to another texture at a time with a hard cut.
  * @export

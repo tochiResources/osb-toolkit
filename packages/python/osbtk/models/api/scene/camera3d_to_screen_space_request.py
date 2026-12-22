@@ -120,4 +120,6 @@ class Camera3dToScreenSpaceRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Camera3dToScreenSpaceRequest.model_rebuild(raise_errors=False)
 

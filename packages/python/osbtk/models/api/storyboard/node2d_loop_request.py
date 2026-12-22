@@ -98,4 +98,6 @@ class Node2dLoopRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node2dLoopRequest.model_rebuild(raise_errors=False)
 

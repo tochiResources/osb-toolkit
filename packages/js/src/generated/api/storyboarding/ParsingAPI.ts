@@ -17,37 +17,37 @@ import {
     type Beatmap,
     BeatmapFromJSON,
     BeatmapToJSON,
-} from '../../models/beatmap/Beatmap';
+} from '../../models/index';
 import {
     type Node3d,
     Node3dFromJSON,
     Node3dToJSON,
-} from '../../models/storyboard/Node3d';
+} from '../../models/index';
 import {
     type ParseBytesRequest,
     ParseBytesRequestFromJSON,
     ParseBytesRequestToJSON,
-} from '../../models/api/parsing/ParseBytesRequest';
+} from '../../models/index';
 import {
     type ParseObjRequest,
     ParseObjRequestFromJSON,
     ParseObjRequestToJSON,
-} from '../../models/api/parsing/ParseObjRequest';
+} from '../../models/index';
 import {
     type ParseOsbResult,
     ParseOsbResultFromJSON,
     ParseOsbResultToJSON,
-} from '../../models/api/parsing/ParseOsbResult';
+} from '../../models/index';
 import {
     type Storyboard,
     StoryboardFromJSON,
     StoryboardToJSON,
-} from '../../models/storyboard/Storyboard';
+} from '../../models/index';
 import {
     type TextRequest,
     TextRequestFromJSON,
     TextRequestToJSON,
-} from '../../models/api/text/TextRequest';
+} from '../../models/index';
 
 /**
  * 

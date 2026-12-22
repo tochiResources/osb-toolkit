@@ -20,13 +20,6 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
-import type { ColorSpace } from '../../color/ColorSpace';
-import {
-    ColorSpaceFromJSON,
-    ColorSpaceFromJSONTyped,
-    ColorSpaceToJSON,
-    ColorSpaceToJSONTyped,
-} from '../../color/ColorSpace';
 import type { ColorApplyOp } from '../../color/ColorApplyOp';
 import {
     ColorApplyOpFromJSON,
@@ -34,6 +27,13 @@ import {
     ColorApplyOpToJSON,
     ColorApplyOpToJSONTyped,
 } from '../../color/ColorApplyOp';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
 
 /**
  * Apply a named color operation to a single color.

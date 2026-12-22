@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// HelpersService HelpersAPI service
+// HelpersService Helpers service
 type HelpersService service
 
 type HelpersAPICallRequest struct {

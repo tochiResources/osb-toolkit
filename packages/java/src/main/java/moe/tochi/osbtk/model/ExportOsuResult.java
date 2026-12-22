@@ -58,7 +58,6 @@ public class ExportOsuResult {
 
   public ExportOsuResult() {
   }
-
   /**
    * Creates a new {@code ExportOsuResult} with its required fields populated.
    *

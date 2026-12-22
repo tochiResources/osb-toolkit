@@ -99,7 +99,6 @@ public class Layer2dTextCreateRequest {
 
   public Layer2dTextCreateRequest() {
   }
-
   /**
    * Creates a new {@code Layer2dTextCreateRequest} with its required fields populated.
    *

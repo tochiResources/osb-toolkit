@@ -49,11 +49,11 @@ class BakePlan(BaseModel):
 
     def __init__(
         self,
-        bake_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        frame_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        bake_count: int = _MODEL_FIELD_UNSET,
+        frame_count: int = _MODEL_FIELD_UNSET,
         layers: List[BakePlanLayer] = _MODEL_FIELD_UNSET,
-        skipped: List[StrictStr] = _MODEL_FIELD_UNSET,
-        skipped_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        skipped: List[str] = _MODEL_FIELD_UNSET,
+        skipped_count: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -126,4 +126,6 @@ class BakePlan(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+BakePlan.model_rebuild(raise_errors=False)
 

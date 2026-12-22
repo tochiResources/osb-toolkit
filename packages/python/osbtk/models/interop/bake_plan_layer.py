@@ -57,12 +57,12 @@ class BakePlanLayer(BaseModel):
 
     def __init__(
         self,
-        aerender_args: List[StrictStr] = _MODEL_FIELD_UNSET,
-        composition: StrictStr = _MODEL_FIELD_UNSET,
-        layer_id: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        layer_name: StrictStr = _MODEL_FIELD_UNSET,
+        aerender_args: List[str] = _MODEL_FIELD_UNSET,
+        composition: str = _MODEL_FIELD_UNSET,
+        layer_id: int = _MODEL_FIELD_UNSET,
+        layer_name: str = _MODEL_FIELD_UNSET,
         layer_type: AeLayerType = _MODEL_FIELD_UNSET,
-        reasons: List[StrictStr] = _MODEL_FIELD_UNSET,
+        reasons: List[str] = _MODEL_FIELD_UNSET,
         treatment: LayerTreatment = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -163,4 +163,6 @@ class BakePlanLayer(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+BakePlanLayer.model_rebuild(raise_errors=False)
 

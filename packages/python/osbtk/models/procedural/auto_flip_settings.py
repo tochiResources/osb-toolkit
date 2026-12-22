@@ -87,4 +87,6 @@ class AutoFlipSettings(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AutoFlipSettings.model_rebuild(raise_errors=False)
 

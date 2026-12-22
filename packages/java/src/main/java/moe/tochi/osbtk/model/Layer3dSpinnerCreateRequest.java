@@ -94,6 +94,14 @@ public class Layer3dSpinnerCreateRequest {
 
   public Layer3dSpinnerCreateRequest() {
   }
+  /**
+   * Creates a new {@code Layer3dSpinnerCreateRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   */
+  public Layer3dSpinnerCreateRequest(Layer3d layer) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
 
   public Layer3dSpinnerCreateRequest beatmap(@javax.annotation.Nullable Beatmap beatmap) {
     this.beatmap = beatmap;

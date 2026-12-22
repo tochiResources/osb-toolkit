@@ -126,4 +126,6 @@ class LineIntersectRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+LineIntersectRequest.model_rebuild(raise_errors=False)
 

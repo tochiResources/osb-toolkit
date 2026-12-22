@@ -59,7 +59,6 @@ public class QuaternionLengthRequest {
 
   public QuaternionLengthRequest() {
   }
-
   /**
    * Creates a new {@code QuaternionLengthRequest} with its required fields populated.
    *

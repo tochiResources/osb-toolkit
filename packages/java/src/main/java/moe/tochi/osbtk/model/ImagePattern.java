@@ -75,7 +75,6 @@ public class ImagePattern {
 
   public ImagePattern() {
   }
-
   /**
    * Creates a new {@code ImagePattern} with its required fields populated.
    *

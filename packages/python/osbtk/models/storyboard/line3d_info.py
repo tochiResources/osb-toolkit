@@ -28,13 +28,13 @@ from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.object3d_info import Object3dInfo
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.storyboard.sorter_type import SorterType
+from osbtk.models.storyboard.sprite3d_info import Sprite3dInfo
 from osbtk.models.core.vector3 import Vector3
 from osbtk.models.core.vector4 import Vector4
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.sprite3d_info import Sprite3dInfo
 class Line3dInfo(Sprite3dInfo):
     """
     Identity information for a 3D line leaf.
@@ -288,4 +288,6 @@ class Line3dInfo(Sprite3dInfo):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Line3dInfo.model_rebuild(raise_errors=False)
 

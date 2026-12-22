@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * A Cryptomatte effect's arbitrary data.
  * @export

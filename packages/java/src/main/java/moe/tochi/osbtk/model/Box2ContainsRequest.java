@@ -65,7 +65,6 @@ public class Box2ContainsRequest {
 
   public Box2ContainsRequest() {
   }
-
   /**
    * Creates a new {@code Box2ContainsRequest} with its required fields populated.
    *

@@ -90,4 +90,6 @@ class LODSpriteInfo(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+LODSpriteInfo.model_rebuild(raise_errors=False)
 

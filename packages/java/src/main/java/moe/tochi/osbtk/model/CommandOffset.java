@@ -66,7 +66,6 @@ public class CommandOffset {
 
   public CommandOffset() {
   }
-
   /**
    * Creates a new {@code CommandOffset} with its required fields populated.
    *

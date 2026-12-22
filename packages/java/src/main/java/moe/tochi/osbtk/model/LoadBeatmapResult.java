@@ -63,7 +63,6 @@ public class LoadBeatmapResult {
 
   public LoadBeatmapResult() {
   }
-
   /**
    * Creates a new {@code LoadBeatmapResult} with its required fields populated.
    *

@@ -14,13 +14,6 @@
 
 import { mapValues } from '../../runtime';
 import type { Node3dInfo as ParentModel } from '../storyboard/Node3dInfo';
-import type { OsbLayer } from '../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
 import type { Camera3dKind } from './Camera3dKind';
 import {
     Camera3dKindFromJSON,
@@ -28,13 +21,13 @@ import {
     Camera3dKindToJSON,
     Camera3dKindToJSONTyped,
 } from './Camera3dKind';
-import type { TransformTimeline3d } from '../storyboard/TransformTimeline3d';
+import type { Node3dInfo } from '../storyboard/Node3dInfo';
 import {
-    TransformTimeline3dFromJSON,
-    TransformTimeline3dFromJSONTyped,
-    TransformTimeline3dToJSON,
-    TransformTimeline3dToJSONTyped,
-} from '../storyboard/TransformTimeline3d';
+    Node3dInfoFromJSON,
+    Node3dInfoFromJSONTyped,
+    Node3dInfoToJSON,
+    Node3dInfoToJSONTyped,
+} from '../storyboard/Node3dInfo';
 import type { Object3dInfo } from '../storyboard/Object3dInfo';
 import {
     Object3dInfoFromJSON,
@@ -42,6 +35,13 @@ import {
     Object3dInfoToJSON,
     Object3dInfoToJSONTyped,
 } from '../storyboard/Object3dInfo';
+import type { OsbLayer } from '../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
 import type { SorterType } from '../storyboard/SorterType';
 import {
     SorterTypeFromJSON,
@@ -49,6 +49,13 @@ import {
     SorterTypeToJSON,
     SorterTypeToJSONTyped,
 } from '../storyboard/SorterType';
+import type { TransformTimeline3d } from '../storyboard/TransformTimeline3d';
+import {
+    TransformTimeline3dFromJSON,
+    TransformTimeline3dFromJSONTyped,
+    TransformTimeline3dToJSON,
+    TransformTimeline3dToJSONTyped,
+} from '../storyboard/TransformTimeline3d';
 import type { Vector3 } from '../core/Vector3';
 import {
     Vector3FromJSON,

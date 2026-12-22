@@ -90,4 +90,6 @@ class Mesh3dCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Mesh3dCreateRequest.model_rebuild(raise_errors=False)
 

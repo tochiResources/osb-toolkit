@@ -50,7 +50,7 @@ class WorldSpaceResult(BaseModel):
         self,
         identity: Matrix4 = _MODEL_FIELD_UNSET,
         matrix: Matrix4 = _MODEL_FIELD_UNSET,
-        scale: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        scale: float = _MODEL_FIELD_UNSET,
         size: Vector3 = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -124,4 +124,6 @@ class WorldSpaceResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+WorldSpaceResult.model_rebuild(raise_errors=False)
 

@@ -15,17 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.media.encode_video_request import EncodeVideoRequest
-from osbtk.models.api.media.extract_audio_request import ExtractAudioRequest
-from osbtk.models.api.media.extract_frames_request import ExtractFramesRequest
-from osbtk.models.api.media.frame_result import FrameResult
-from osbtk.models.media.media_info import MediaInfo
-from osbtk.models.api.media.media_info_request import MediaInfoRequest
-from osbtk.models.api.media.media_set_tools_request import MediaSetToolsRequest
-from osbtk.models.media.media_tools import MediaTools
-from osbtk.models.api.core.ok_result import OkResult
-from osbtk.models.media.resolved_media_tools import ResolvedMediaTools
-from osbtk.models.api.media.storyboard_video_request import StoryboardVideoRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

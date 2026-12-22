@@ -59,7 +59,6 @@ public class ColorNamedRequest {
 
   public ColorNamedRequest() {
   }
-
   /**
    * Creates a new {@code ColorNamedRequest} with its required fields populated.
    *

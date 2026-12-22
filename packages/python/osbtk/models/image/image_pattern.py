@@ -51,8 +51,8 @@ class ImagePattern(BaseModel):
         self,
         color: ImageColor = _MODEL_FIELD_UNSET,
         kind: ImagePatternKind = _MODEL_FIELD_UNSET,
-        opacity: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        size: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        opacity: float = _MODEL_FIELD_UNSET,
+        size: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -119,4 +119,6 @@ class ImagePattern(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImagePattern.model_rebuild(raise_errors=False)
 

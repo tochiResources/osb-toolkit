@@ -66,7 +66,6 @@ public class EasingIntensityCreateRequest {
 
   public EasingIntensityCreateRequest() {
   }
-
   /**
    * Creates a new {@code EasingIntensityCreateRequest} with its required fields populated.
    *

@@ -71,7 +71,6 @@ public class OszManifest {
 
   public OszManifest() {
   }
-
   /**
    * Creates a new {@code OszManifest} with its required fields populated.
    *

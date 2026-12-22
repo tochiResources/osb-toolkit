@@ -58,7 +58,6 @@ public class MathCeilRequest {
 
   public MathCeilRequest() {
   }
-
   /**
    * Creates a new {@code MathCeilRequest} with its required fields populated.
    *

@@ -59,7 +59,6 @@ public class Matrix4TransposeRequest {
 
   public Matrix4TransposeRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4TransposeRequest} with its required fields populated.
    *

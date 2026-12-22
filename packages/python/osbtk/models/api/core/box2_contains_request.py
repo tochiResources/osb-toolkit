@@ -111,4 +111,6 @@ class Box2ContainsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Box2ContainsRequest.model_rebuild(raise_errors=False)
 

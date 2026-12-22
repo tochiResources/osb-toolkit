@@ -84,7 +84,6 @@ public class MediaInfo {
 
   public MediaInfo() {
   }
-
   /**
    * Creates a new {@code MediaInfo} with its required fields populated.
    *

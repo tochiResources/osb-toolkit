@@ -72,7 +72,6 @@ public class ColorOffsetRequest {
 
   public ColorOffsetRequest() {
   }
-
   /**
    * Creates a new {@code ColorOffsetRequest} with its required fields populated.
    *

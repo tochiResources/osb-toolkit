@@ -110,4 +110,6 @@ class Vector3CrossRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector3CrossRequest.model_rebuild(raise_errors=False)
 

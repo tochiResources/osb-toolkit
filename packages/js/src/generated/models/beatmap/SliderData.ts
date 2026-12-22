@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { Vector2 } from '../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../core/Vector2';
 import type { SliderCurveType } from './SliderCurveType';
 import {
     SliderCurveTypeFromJSON,
@@ -27,6 +20,13 @@ import {
     SliderCurveTypeToJSON,
     SliderCurveTypeToJSONTyped,
 } from './SliderCurveType';
+import type { Vector2 } from '../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../core/Vector2';
 
 /**
  * The geometry a slider needs to be written back to `.osu`.

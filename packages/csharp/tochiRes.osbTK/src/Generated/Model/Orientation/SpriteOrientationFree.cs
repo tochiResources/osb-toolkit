@@ -79,6 +79,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of SpriteOrientationFree with its required fields.
+        /// </summary>
+        /// <param name="Mode">The Mode value.</param>
+        public SpriteOrientationFree(ModeEnum Mode)
+        {
+            this.Mode = Mode;
+        }
+
+        /// <summary>
         /// Whether to apply the origin correction.
         /// </summary>
         /// <value>Whether to apply the origin correction.</value>

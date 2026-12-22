@@ -72,7 +72,6 @@ public class StrokeRequest {
 
   public StrokeRequest() {
   }
-
   /**
    * Creates a new {@code StrokeRequest} with its required fields populated.
    *

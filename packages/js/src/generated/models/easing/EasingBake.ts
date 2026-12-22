@@ -20,13 +20,6 @@ import {
     EasingBakeModeToJSON,
     EasingBakeModeToJSONTyped,
 } from './EasingBakeMode';
-import type { StoryboardCommandKind } from '../command/StoryboardCommandKind';
-import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
-} from '../command/StoryboardCommandKind';
 import type { OsbEasing } from './OsbEasing';
 import {
     OsbEasingFromJSON,
@@ -34,6 +27,13 @@ import {
     OsbEasingToJSON,
     OsbEasingToJSONTyped,
 } from './OsbEasing';
+import type { StoryboardCommandKind } from '../command/StoryboardCommandKind';
+import {
+    StoryboardCommandKindFromJSON,
+    StoryboardCommandKindFromJSONTyped,
+    StoryboardCommandKindToJSON,
+    StoryboardCommandKindToJSONTyped,
+} from '../command/StoryboardCommandKind';
 
 /**
  * Converts selected command easings into plain linear commands sampled along

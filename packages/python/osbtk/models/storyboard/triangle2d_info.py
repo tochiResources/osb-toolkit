@@ -27,12 +27,12 @@ from osbtk.models.storyboard.lod_sprite_info import LODSpriteInfo
 from osbtk.models.storyboard.object2d_info import Object2dInfo
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_origin import OsbOrigin
+from osbtk.models.storyboard.sprite2d_info import Sprite2dInfo
 from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.sprite2d_info import Sprite2dInfo
 class Triangle2dInfo(Sprite2dInfo):
     """
     Identity information for a 2D triangle leaf.
@@ -175,4 +175,6 @@ class Triangle2dInfo(Sprite2dInfo):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Triangle2dInfo.model_rebuild(raise_errors=False)
 

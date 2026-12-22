@@ -59,7 +59,6 @@ public class DiagnoseStoryboardRequest {
 
   public DiagnoseStoryboardRequest() {
   }
-
   /**
    * Creates a new {@code DiagnoseStoryboardRequest} with its required fields populated.
    *

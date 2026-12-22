@@ -58,7 +58,6 @@ public class GroupRequest {
 
   public GroupRequest() {
   }
-
   /**
    * Creates a new {@code GroupRequest} with its required fields populated.
    *

@@ -17,97 +17,97 @@ import {
     type ArcRequest,
     ArcRequestFromJSON,
     ArcRequestToJSON,
-} from '../../models/api/curve/ArcRequest';
+} from '../../models/index';
 import {
     type BooleanRequest,
     BooleanRequestFromJSON,
     BooleanRequestToJSON,
-} from '../../models/api/curve/BooleanRequest';
+} from '../../models/index';
 import {
     type Box2,
     Box2FromJSON,
     Box2ToJSON,
-} from '../../models/core/Box2';
+} from '../../models/index';
 import {
     type ContourListResult,
     ContourListResultFromJSON,
     ContourListResultToJSON,
-} from '../../models/api/curve/ContourListResult';
+} from '../../models/index';
 import {
     type CurveDistanceRequest,
     CurveDistanceRequestFromJSON,
     CurveDistanceRequestToJSON,
-} from '../../models/api/curve/CurveDistanceRequest';
+} from '../../models/index';
 import {
     type CurveOffsetRequest,
     CurveOffsetRequestFromJSON,
     CurveOffsetRequestToJSON,
-} from '../../models/api/curve/CurveOffsetRequest';
+} from '../../models/index';
 import {
     type CurvePointRequest,
     CurvePointRequestFromJSON,
     CurvePointRequestToJSON,
-} from '../../models/api/curve/CurvePointRequest';
+} from '../../models/index';
 import {
     type CurveRequest,
     CurveRequestFromJSON,
     CurveRequestToJSON,
-} from '../../models/api/curve/CurveRequest';
+} from '../../models/index';
 import {
     type CurveSampleRequest,
     CurveSampleRequestFromJSON,
     CurveSampleRequestToJSON,
-} from '../../models/api/curve/CurveSampleRequest';
+} from '../../models/index';
 import {
     type EllipseRequest,
     EllipseRequestFromJSON,
     EllipseRequestToJSON,
-} from '../../models/api/curve/EllipseRequest';
+} from '../../models/index';
 import {
     type FitRequest,
     FitRequestFromJSON,
     FitRequestToJSON,
-} from '../../models/api/curve/FitRequest';
+} from '../../models/index';
 import {
     type FitResult,
     FitResultFromJSON,
     FitResultToJSON,
-} from '../../models/api/curve/FitResult';
+} from '../../models/index';
 import {
     type LineIntersectRequest,
     LineIntersectRequestFromJSON,
     LineIntersectRequestToJSON,
-} from '../../models/api/curve/LineIntersectRequest';
+} from '../../models/index';
 import {
     type OptionalPointResult,
     OptionalPointResultFromJSON,
     OptionalPointResultToJSON,
-} from '../../models/api/curve/OptionalPointResult';
+} from '../../models/index';
 import {
     type PointListResult,
     PointListResultFromJSON,
     PointListResultToJSON,
-} from '../../models/api/curve/PointListResult';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type SimplifyRequest,
     SimplifyRequestFromJSON,
     SimplifyRequestToJSON,
-} from '../../models/api/curve/SimplifyRequest';
+} from '../../models/index';
 import {
     type StrokeRequest,
     StrokeRequestFromJSON,
     StrokeRequestToJSON,
-} from '../../models/api/curve/StrokeRequest';
+} from '../../models/index';
 import {
     type Vector2,
     Vector2FromJSON,
     Vector2ToJSON,
-} from '../../models/core/Vector2';
+} from '../../models/index';
 
 /**
  * 

@@ -21,13 +21,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../color/Color4';
-import type { OsbLayer } from '../core/OsbLayer';
+import type { DOFSpriteInfo } from './DOFSpriteInfo';
 import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
+    DOFSpriteInfoFromJSON,
+    DOFSpriteInfoFromJSONTyped,
+    DOFSpriteInfoToJSON,
+    DOFSpriteInfoToJSONTyped,
+} from './DOFSpriteInfo';
 import type { LODSpriteInfo } from './LODSpriteInfo';
 import {
     LODSpriteInfoFromJSON,
@@ -35,6 +35,13 @@ import {
     LODSpriteInfoToJSON,
     LODSpriteInfoToJSONTyped,
 } from './LODSpriteInfo';
+import type { Node3dInfo } from './Node3dInfo';
+import {
+    Node3dInfoFromJSON,
+    Node3dInfoFromJSONTyped,
+    Node3dInfoToJSON,
+    Node3dInfoToJSONTyped,
+} from './Node3dInfo';
 import type { Object3dInfo } from './Object3dInfo';
 import {
     Object3dInfoFromJSON,
@@ -42,6 +49,13 @@ import {
     Object3dInfoToJSON,
     Object3dInfoToJSONTyped,
 } from './Object3dInfo';
+import type { OsbLayer } from '../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
 import type { SorterType } from './SorterType';
 import {
     SorterTypeFromJSON,
@@ -63,13 +77,6 @@ import {
     Vector4ToJSON,
     Vector4ToJSONTyped,
 } from '../core/Vector4';
-import type { DOFSpriteInfo } from './DOFSpriteInfo';
-import {
-    DOFSpriteInfoFromJSON,
-    DOFSpriteInfoFromJSONTyped,
-    DOFSpriteInfoToJSON,
-    DOFSpriteInfoToJSONTyped,
-} from './DOFSpriteInfo';
 
 /**
  * Identity and sprite information for a 3D sprite.

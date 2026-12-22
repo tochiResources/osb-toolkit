@@ -110,4 +110,6 @@ class Vector2ReflectRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector2ReflectRequest.model_rebuild(raise_errors=False)
 

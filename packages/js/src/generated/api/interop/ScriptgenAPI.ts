@@ -17,27 +17,27 @@ import {
     type GeneratedFile,
     GeneratedFileFromJSON,
     GeneratedFileToJSON,
-} from '../../models/interop/GeneratedFile';
+} from '../../models/index';
 import {
     type GeneratedFiles,
     GeneratedFilesFromJSON,
     GeneratedFilesToJSON,
-} from '../../models/interop/GeneratedFiles';
+} from '../../models/index';
 import {
     type ScriptgenAeBrewRequest,
     ScriptgenAeBrewRequestFromJSON,
     ScriptgenAeBrewRequestToJSON,
-} from '../../models/api/interop/ScriptgenAeBrewRequest';
+} from '../../models/index';
 import {
     type ScriptgenSdkRequest,
     ScriptgenSdkRequestFromJSON,
     ScriptgenSdkRequestToJSON,
-} from '../../models/api/interop/ScriptgenSdkRequest';
+} from '../../models/index';
 import {
     type ScriptgenStorybrewRequest,
     ScriptgenStorybrewRequestFromJSON,
     ScriptgenStorybrewRequestToJSON,
-} from '../../models/api/interop/ScriptgenStorybrewRequest';
+} from '../../models/index';
 
 /**
  * 

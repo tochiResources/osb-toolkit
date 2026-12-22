@@ -73,7 +73,6 @@ public class Matrix4PerspectiveRequest {
 
   public Matrix4PerspectiveRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4PerspectiveRequest} with its required fields populated.
    *

@@ -15,21 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.scene.camera3d_configure_request import Camera3dConfigureRequest
-from osbtk.models.api.scene.camera3d_distance_request import Camera3dDistanceRequest
-from osbtk.models.scene.camera3d_info import Camera3dInfo
-from osbtk.models.api.scene.camera3d_linearize_z_request import Camera3dLinearizeZRequest
-from osbtk.models.api.scene.camera3d_request import Camera3dRequest
-from osbtk.models.scene.camera3d_state import Camera3dState
-from osbtk.models.api.scene.camera3d_state_request import Camera3dStateRequest
-from osbtk.models.api.scene.camera3d_time_request import Camera3dTimeRequest
-from osbtk.models.api.scene.camera3d_to_screen_space_request import Camera3dToScreenSpaceRequest
-from osbtk.models.api.color.color_result import ColorResult
-from osbtk.models.api.media.lod_sample_result import LodSampleResult
-from osbtk.models.api.core.scalar_result import ScalarResult
-from osbtk.models.api.core.vector3_result import Vector3Result
-from osbtk.models.core.vector4 import Vector4
-from osbtk.models.api.scene.world_dof_result import WorldDofResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

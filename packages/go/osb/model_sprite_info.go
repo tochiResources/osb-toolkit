@@ -83,7 +83,6 @@ func NewSpriteInfo(activeSpans []ActiveSpan, additive bool, color Color4, comman
 	this.Exclude = exclude
 	this.FlipH = flipH
 	this.FlipV = flipV
-
 	this.Layer = layer
 	this.LoopCount = loopCount
 	this.Name = name
@@ -698,7 +697,6 @@ func (o *SpriteInfo) UnmarshalJSON(data []byte) (err error) {
 		"exclude",
 		"flipH",
 		"flipV",
-
 		"layer",
 		"loopCount",
 		"name",

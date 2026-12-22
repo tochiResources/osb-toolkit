@@ -114,4 +114,6 @@ class TransformTimeline2d(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TransformTimeline2d.model_rebuild(raise_errors=False)
 

@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// ImageGenService ImageGenAPI service
+// ImageGenService ImageGen service
 type ImageGenService service
 
 type ImageGenAPIPackAtlasRequest struct {

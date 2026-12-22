@@ -91,7 +91,6 @@ public class Mesh2d {
 
   public Mesh2d() {
   }
-
   /**
    * Creates a new {@code Mesh2d} with its required fields populated.
    *

@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * The detected fundamental period of a sampled signal.
  * @export

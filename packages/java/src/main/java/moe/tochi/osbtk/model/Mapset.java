@@ -66,7 +66,6 @@ public class Mapset {
 
   public Mapset() {
   }
-
   /**
    * Creates a new {@code Mapset} with its required fields populated.
    *

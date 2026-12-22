@@ -129,4 +129,6 @@ class SpriteCommandsResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SpriteCommandsResult.model_rebuild(raise_errors=False)
 

@@ -110,4 +110,6 @@ class Vector4SubtractRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Vector4SubtractRequest.model_rebuild(raise_errors=False)
 

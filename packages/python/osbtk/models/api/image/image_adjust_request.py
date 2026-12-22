@@ -45,9 +45,9 @@ class ImageAdjustRequest(BaseModel):
 
     def __init__(
         self,
-        amount: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        output: StrictStr = _MODEL_FIELD_UNSET,
-        path: StrictStr = _MODEL_FIELD_UNSET,
+        amount: float = _MODEL_FIELD_UNSET,
+        output: str = _MODEL_FIELD_UNSET,
+        path: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -108,4 +108,6 @@ class ImageAdjustRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImageAdjustRequest.model_rebuild(raise_errors=False)
 

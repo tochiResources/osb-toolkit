@@ -65,7 +65,6 @@ public class Object3dRotationFlipRequest {
 
   public Object3dRotationFlipRequest() {
   }
-
   /**
    * Creates a new {@code Object3dRotationFlipRequest} with its required fields populated.
    *

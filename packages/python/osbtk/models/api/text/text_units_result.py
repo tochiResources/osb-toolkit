@@ -50,8 +50,8 @@ class TextUnitsResult(BaseModel):
     def __init__(
         self,
         metrics: TextMetrics = _MODEL_FIELD_UNSET,
-        removed: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        rendered: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        removed: int = _MODEL_FIELD_UNSET,
+        rendered: int = _MODEL_FIELD_UNSET,
         units: List[TextUnitImage] = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -125,4 +125,6 @@ class TextUnitsResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TextUnitsResult.model_rebuild(raise_errors=False)
 

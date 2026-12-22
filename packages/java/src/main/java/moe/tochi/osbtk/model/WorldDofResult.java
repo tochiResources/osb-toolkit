@@ -63,7 +63,6 @@ public class WorldDofResult {
 
   public WorldDofResult() {
   }
-
   /**
    * Creates a new {@code WorldDofResult} with its required fields populated.
    *

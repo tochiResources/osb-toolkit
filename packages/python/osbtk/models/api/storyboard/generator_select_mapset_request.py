@@ -45,7 +45,7 @@ class GeneratorSelectMapsetRequest(BaseModel):
 
     def __init__(
         self,
-        name: StrictStr = _MODEL_FIELD_UNSET,
+        name: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -106,4 +106,6 @@ class GeneratorSelectMapsetRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GeneratorSelectMapsetRequest.model_rebuild(raise_errors=False)
 

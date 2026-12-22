@@ -17,57 +17,57 @@ import {
     type Node3d,
     Node3dFromJSON,
     Node3dToJSON,
-} from '../../models/storyboard/Node3d';
+} from '../../models/index';
 import {
     type TextImage,
     TextImageFromJSON,
     TextImageToJSON,
-} from '../../models/text/TextImage';
+} from '../../models/index';
 import {
     type TextLayoutRequest,
     TextLayoutRequestFromJSON,
     TextLayoutRequestToJSON,
-} from '../../models/api/text/TextLayoutRequest';
+} from '../../models/index';
 import {
     type TextLayoutResult,
     TextLayoutResultFromJSON,
     TextLayoutResultToJSON,
-} from '../../models/api/text/TextLayoutResult';
+} from '../../models/index';
 import {
     type TextMeasureRequest,
     TextMeasureRequestFromJSON,
     TextMeasureRequestToJSON,
-} from '../../models/api/text/TextMeasureRequest';
+} from '../../models/index';
 import {
     type TextMetrics,
     TextMetricsFromJSON,
     TextMetricsToJSON,
-} from '../../models/text/TextMetrics';
+} from '../../models/index';
 import {
     type TextRenderRequest,
     TextRenderRequestFromJSON,
     TextRenderRequestToJSON,
-} from '../../models/api/text/TextRenderRequest';
+} from '../../models/index';
 import {
     type TextStyle,
     TextStyleFromJSON,
     TextStyleToJSON,
-} from '../../models/text/TextStyle';
+} from '../../models/index';
 import {
     type TextStyleCreateRequest,
     TextStyleCreateRequestFromJSON,
     TextStyleCreateRequestToJSON,
-} from '../../models/api/text/TextStyleCreateRequest';
+} from '../../models/index';
 import {
     type TextUnitsRequest,
     TextUnitsRequestFromJSON,
     TextUnitsRequestToJSON,
-} from '../../models/api/text/TextUnitsRequest';
+} from '../../models/index';
 import {
     type TextUnitsResult,
     TextUnitsResultFromJSON,
     TextUnitsResultToJSON,
-} from '../../models/api/text/TextUnitsResult';
+} from '../../models/index';
 
 /**
  * 

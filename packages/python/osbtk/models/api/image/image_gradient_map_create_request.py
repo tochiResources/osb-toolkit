@@ -20,9 +20,13 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from osbtk.models.image.image_color import ImageColor
+from osbtk.models.image.image_gradient_map import ImageGradientMap
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
+
+_MODEL_FIELD_UNSET: Any = object()
+
 
 class ImageGradientMapCreateRequest(BaseModel):
     """
@@ -39,6 +43,19 @@ class ImageGradientMapCreateRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        black: ImageColor = _MODEL_FIELD_UNSET,
+        white: ImageColor = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if black is not _MODEL_FIELD_UNSET:
+            data["black"] = black
+        if white is not _MODEL_FIELD_UNSET:
+            data["white"] = white
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -94,4 +111,6 @@ class ImageGradientMapCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImageGradientMapCreateRequest.model_rebuild(raise_errors=False)
 

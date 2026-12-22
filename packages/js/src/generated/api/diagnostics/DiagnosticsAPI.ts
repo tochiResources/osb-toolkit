@@ -17,32 +17,32 @@ import {
     type DiagnoseBeatmapRequest,
     DiagnoseBeatmapRequestFromJSON,
     DiagnoseBeatmapRequestToJSON,
-} from '../../models/api/diagnostics/DiagnoseBeatmapRequest';
+} from '../../models/index';
 import {
     type DiagnoseStoryboardRequest,
     DiagnoseStoryboardRequestFromJSON,
     DiagnoseStoryboardRequestToJSON,
-} from '../../models/api/diagnostics/DiagnoseStoryboardRequest';
+} from '../../models/index';
 import {
     type DiagnosticReport,
     DiagnosticReportFromJSON,
     DiagnosticReportToJSON,
-} from '../../models/diagnostics/DiagnosticReport';
+} from '../../models/index';
 import {
     type FrameStatsRequest,
     FrameStatsRequestFromJSON,
     FrameStatsRequestToJSON,
-} from '../../models/api/diagnostics/FrameStatsRequest';
+} from '../../models/index';
 import {
     type FrameStatsResult,
     FrameStatsResultFromJSON,
     FrameStatsResultToJSON,
-} from '../../models/api/diagnostics/FrameStatsResult';
+} from '../../models/index';
 import {
     type TextRequest,
     TextRequestFromJSON,
     TextRequestToJSON,
-} from '../../models/api/text/TextRequest';
+} from '../../models/index';
 
 /**
  * 

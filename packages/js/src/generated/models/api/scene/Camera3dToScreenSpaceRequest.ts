@@ -20,13 +20,6 @@ import {
     Camera3dStateToJSON,
     Camera3dStateToJSONTyped,
 } from '../../scene/Camera3dState';
-import type { Vector3 } from '../../core/Vector3';
-import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
-} from '../../core/Vector3';
 import type { Matrix4 } from '../../core/Matrix4';
 import {
     Matrix4FromJSON,
@@ -34,6 +27,13 @@ import {
     Matrix4ToJSON,
     Matrix4ToJSONTyped,
 } from '../../core/Matrix4';
+import type { Vector3 } from '../../core/Vector3';
+import {
+    Vector3FromJSON,
+    Vector3FromJSONTyped,
+    Vector3ToJSON,
+    Vector3ToJSONTyped,
+} from '../../core/Vector3';
 
 /**
  * Project a 3D point through the camera into screen-space x, y, depth and w.

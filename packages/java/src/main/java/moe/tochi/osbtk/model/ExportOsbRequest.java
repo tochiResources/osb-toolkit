@@ -65,7 +65,6 @@ public class ExportOsbRequest {
 
   public ExportOsbRequest() {
   }
-
   /**
    * Creates a new {@code ExportOsbRequest} with its required fields populated.
    *

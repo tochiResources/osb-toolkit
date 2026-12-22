@@ -69,26 +69,26 @@ class HitObject(BaseModel):
 
     def __init__(
         self,
-        additions: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        additions: int = _MODEL_FIELD_UNSET,
         additions_sample_set: SampleSet = _MODEL_FIELD_UNSET,
         color: Color4 = _MODEL_FIELD_UNSET,
-        color_index: StrictInt = _MODEL_FIELD_UNSET,
-        combo_index: StrictInt = _MODEL_FIELD_UNSET,
-        combo_offset: StrictInt = _MODEL_FIELD_UNSET,
-        custom_sample_set: StrictInt = _MODEL_FIELD_UNSET,
+        color_index: int = _MODEL_FIELD_UNSET,
+        combo_index: int = _MODEL_FIELD_UNSET,
+        combo_offset: int = _MODEL_FIELD_UNSET,
+        custom_sample_set: int = _MODEL_FIELD_UNSET,
         end_position: Vector2 = _MODEL_FIELD_UNSET,
-        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        flags: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        end_time: float = _MODEL_FIELD_UNSET,
+        flags: int = _MODEL_FIELD_UNSET,
         kind: HitObjectKind = _MODEL_FIELD_UNSET,
-        new_combo: StrictBool = _MODEL_FIELD_UNSET,
-        sample_path: StrictStr = _MODEL_FIELD_UNSET,
+        new_combo: bool = _MODEL_FIELD_UNSET,
+        sample_path: str = _MODEL_FIELD_UNSET,
         sample_set: SampleSet = _MODEL_FIELD_UNSET,
-        stack_height: StrictInt = _MODEL_FIELD_UNSET,
+        stack_height: int = _MODEL_FIELD_UNSET,
         stack_offset: Vector2 = _MODEL_FIELD_UNSET,
-        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        volume: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        x: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        y: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        start_time: float = _MODEL_FIELD_UNSET,
+        volume: float = _MODEL_FIELD_UNSET,
+        x: float = _MODEL_FIELD_UNSET,
+        y: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -218,4 +218,6 @@ class HitObject(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+HitObject.model_rebuild(raise_errors=False)
 

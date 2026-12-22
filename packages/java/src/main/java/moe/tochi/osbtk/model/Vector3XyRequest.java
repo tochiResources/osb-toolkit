@@ -59,7 +59,6 @@ public class Vector3XyRequest {
 
   public Vector3XyRequest() {
   }
-
   /**
    * Creates a new {@code Vector3XyRequest} with its required fields populated.
    *

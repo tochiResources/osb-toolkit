@@ -46,9 +46,9 @@ class SampleExcludeRequest(BaseModel):
 
     def __init__(
         self,
-        exclude: StrictBool = _MODEL_FIELD_UNSET,
-        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        sample: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        exclude: bool = _MODEL_FIELD_UNSET,
+        layer: int = _MODEL_FIELD_UNSET,
+        sample: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -109,4 +109,6 @@ class SampleExcludeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SampleExcludeRequest.model_rebuild(raise_errors=False)
 

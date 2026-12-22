@@ -79,7 +79,6 @@ public class SpriteClearRequest {
 
   public SpriteClearRequest() {
   }
-
   /**
    * Creates a new {@code SpriteClearRequest} with its required fields populated.
    *

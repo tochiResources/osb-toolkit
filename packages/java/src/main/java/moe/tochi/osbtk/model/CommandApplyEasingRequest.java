@@ -79,7 +79,6 @@ public class CommandApplyEasingRequest {
 
   public CommandApplyEasingRequest() {
   }
-
   /**
    * Creates a new {@code CommandApplyEasingRequest} with its required fields populated.
    *

@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { OsbLayer } from '../core/OsbLayer';
-import {
-    OsbLayerFromJSON,
-    OsbLayerFromJSONTyped,
-    OsbLayerToJSON,
-    OsbLayerToJSONTyped,
-} from '../core/OsbLayer';
 import type { GameplayElementToggles } from './GameplayElementToggles';
 import {
     GameplayElementTogglesFromJSON,
@@ -27,6 +20,13 @@ import {
     GameplayElementTogglesToJSON,
     GameplayElementTogglesToJSONTyped,
 } from './GameplayElementToggles';
+import type { OsbLayer } from '../core/OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from '../core/OsbLayer';
 
 /**
  * Options for rendering the beatmap's osu! hit objects and replay over a video.

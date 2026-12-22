@@ -97,4 +97,6 @@ class AeMaskPathKey(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeMaskPathKey.model_rebuild(raise_errors=False)
 

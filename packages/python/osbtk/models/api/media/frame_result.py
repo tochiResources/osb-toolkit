@@ -46,9 +46,9 @@ class FrameResult(BaseModel):
 
     def __init__(
         self,
-        count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        output_dir: StrictStr = _MODEL_FIELD_UNSET,
-        pattern: StrictStr = _MODEL_FIELD_UNSET,
+        count: int = _MODEL_FIELD_UNSET,
+        output_dir: str = _MODEL_FIELD_UNSET,
+        pattern: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -109,4 +109,6 @@ class FrameResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+FrameResult.model_rebuild(raise_errors=False)
 

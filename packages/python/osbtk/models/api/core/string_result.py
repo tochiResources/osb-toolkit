@@ -43,7 +43,7 @@ class StringResult(BaseModel):
 
     def __init__(
         self,
-        value: StrictStr = _MODEL_FIELD_UNSET,
+        value: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class StringResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+StringResult.model_rebuild(raise_errors=False)
 

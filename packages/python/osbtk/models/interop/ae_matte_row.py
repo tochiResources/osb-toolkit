@@ -122,4 +122,6 @@ class AeMatteRow(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeMatteRow.model_rebuild(raise_errors=False)
 

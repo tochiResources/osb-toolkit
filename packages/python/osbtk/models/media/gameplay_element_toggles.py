@@ -111,4 +111,6 @@ class GameplayElementToggles(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GameplayElementToggles.model_rebuild(raise_errors=False)
 

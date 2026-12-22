@@ -15,30 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.bool_result import BoolResult
-from osbtk.models.api.storyboard.create_animation_request import CreateAnimationRequest
-from osbtk.models.api.storyboard.create_sample_request import CreateSampleRequest
-from osbtk.models.api.storyboard.create_sprite_request import CreateSpriteRequest
-from osbtk.models.api.storyboard.group_add_index_request import GroupAddIndexRequest
-from osbtk.models.api.storyboard.group_change_position_request import GroupChangePositionRequest
-from osbtk.models.api.storyboard.group_discard_result import GroupDiscardResult
-from osbtk.models.api.storyboard.group_flush_result import GroupFlushResult
-from osbtk.models.api.storyboard.group_indexes_result import GroupIndexesResult
-from osbtk.models.api.storyboard.group_request import GroupRequest
-from osbtk.models.api.storyboard.group_reverse_depth_request import GroupReverseDepthRequest
-from osbtk.models.storyboard.handle import Handle
-from osbtk.models.api.storyboard.handle_request import HandleRequest
-from osbtk.models.api.text.layer_autopilot_cursor_create_request import LayerAutopilotCursorCreateRequest
-from osbtk.models.api.storyboard.layer_configure_request import LayerConfigureRequest
-from osbtk.models.storyboard.layer_handle import LayerHandle
-from osbtk.models.api.text.layer_hitobjects_create_request import LayerHitobjectsCreateRequest
-from osbtk.models.api.storyboard.layer_object_request import LayerObjectRequest
-from osbtk.models.api.text.layer_spinner_create_request import LayerSpinnerCreateRequest
-from osbtk.models.api.text.layer_text_create_request import LayerTextCreateRequest
-from osbtk.models.api.core.ok_result import OkResult
-from osbtk.models.storyboard.sample_handle import SampleHandle
-from osbtk.models.api.storyboard.samples_result import SamplesResult
-from osbtk.models.api.storyboard.sprites_result import SpritesResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

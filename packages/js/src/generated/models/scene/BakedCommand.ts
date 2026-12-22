@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { CommandKind } from '../command/CommandKind';
-import {
-    CommandKindFromJSON,
-    CommandKindFromJSONTyped,
-    CommandKindToJSON,
-    CommandKindToJSONTyped,
-} from '../command/CommandKind';
 import type { BakedValue } from './BakedValue';
 import {
     BakedValueFromJSON,
@@ -27,6 +20,13 @@ import {
     BakedValueToJSON,
     BakedValueToJSONTyped,
 } from './BakedValue';
+import type { CommandKind } from '../command/CommandKind';
+import {
+    CommandKindFromJSON,
+    CommandKindFromJSONTyped,
+    CommandKindToJSON,
+    CommandKindToJSONTyped,
+} from '../command/CommandKind';
 
 /**
  * A linear command span produced by the bake.

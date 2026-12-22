@@ -59,7 +59,6 @@ public class Node3dTimeRangeRequest {
 
   public Node3dTimeRangeRequest() {
   }
-
   /**
    * Creates a new {@code Node3dTimeRangeRequest} with its required fields populated.
    *

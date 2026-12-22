@@ -161,4 +161,6 @@ class BakeOptions(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+BakeOptions.model_rebuild(raise_errors=False)
 

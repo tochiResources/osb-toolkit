@@ -61,7 +61,6 @@ public class AdapterList {
 
   public AdapterList() {
   }
-
   /**
    * Creates a new {@code AdapterList} with its required fields populated.
    *

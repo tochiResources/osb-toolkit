@@ -109,4 +109,6 @@ class WorldTimeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+WorldTimeRequest.model_rebuild(raise_errors=False)
 

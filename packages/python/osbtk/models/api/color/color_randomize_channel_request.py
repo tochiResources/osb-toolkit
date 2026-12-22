@@ -139,4 +139,6 @@ class ColorRandomizeChannelRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorRandomizeChannelRequest.model_rebuild(raise_errors=False)
 

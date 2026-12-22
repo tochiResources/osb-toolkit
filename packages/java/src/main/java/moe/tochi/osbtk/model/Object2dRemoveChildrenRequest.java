@@ -66,6 +66,16 @@ public class Object2dRemoveChildrenRequest {
 
   public Object2dRemoveChildrenRequest() {
   }
+  /**
+   * Creates a new {@code Object2dRemoveChildrenRequest} with its required fields populated.
+   *
+   * @param indexes the indexes value
+   * @param _object the _object value
+   */
+  public Object2dRemoveChildrenRequest(List<Integer> indexes, Object2d _object) {
+    this.indexes = java.util.Objects.requireNonNull(indexes, "indexes");
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+  }
 
   public Object2dRemoveChildrenRequest indexes(@javax.annotation.Nonnull List<Integer> indexes) {
     this.indexes = indexes;

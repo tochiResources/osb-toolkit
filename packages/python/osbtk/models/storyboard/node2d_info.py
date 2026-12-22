@@ -147,4 +147,6 @@ class Node2dInfo(Object2dInfo):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node2dInfo.model_rebuild(raise_errors=False)
 

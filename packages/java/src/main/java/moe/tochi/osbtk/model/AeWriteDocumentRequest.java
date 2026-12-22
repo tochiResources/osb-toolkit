@@ -70,7 +70,6 @@ public class AeWriteDocumentRequest {
 
   public AeWriteDocumentRequest() {
   }
-
   /**
    * Creates a new {@code AeWriteDocumentRequest} with its required fields populated.
    *

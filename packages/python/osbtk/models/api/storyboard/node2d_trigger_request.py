@@ -102,4 +102,6 @@ class Node2dTriggerRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node2dTriggerRequest.model_rebuild(raise_errors=False)
 

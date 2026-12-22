@@ -51,8 +51,8 @@ class TextUnitsRequest(BaseModel):
 
     def __init__(
         self,
-        directory: StrictStr = _MODEL_FIELD_UNSET,
-        text: StrictStr = _MODEL_FIELD_UNSET,
+        directory: str = _MODEL_FIELD_UNSET,
+        text: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -118,4 +118,6 @@ class TextUnitsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TextUnitsRequest.model_rebuild(raise_errors=False)
 

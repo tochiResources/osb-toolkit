@@ -71,7 +71,6 @@ public class Camera3dToScreenSpaceRequest {
 
   public Camera3dToScreenSpaceRequest() {
   }
-
   /**
    * Creates a new {@code Camera3dToScreenSpaceRequest} with its required fields populated.
    *

@@ -105,4 +105,6 @@ class FitResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+FitResult.model_rebuild(raise_errors=False)
 

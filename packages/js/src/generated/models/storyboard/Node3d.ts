@@ -13,41 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { MeshFace } from './MeshFace';
+import type { ActiveSpan } from './ActiveSpan';
 import {
-    MeshFaceFromJSON,
-    MeshFaceFromJSONTyped,
-    MeshFaceToJSON,
-    MeshFaceToJSONTyped,
-} from './MeshFace';
-import type { LODSpriteInfo } from './LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from './LODSpriteInfo';
-import type { Node3dKind } from './Node3dKind';
-import {
-    Node3dKindFromJSON,
-    Node3dKindFromJSONTyped,
-    Node3dKindToJSON,
-    Node3dKindToJSONTyped,
-} from './Node3dKind';
-import type { Scene2d } from '../scene/Scene2d';
-import {
-    Scene2dFromJSON,
-    Scene2dFromJSONTyped,
-    Scene2dToJSON,
-    Scene2dToJSONTyped,
-} from '../scene/Scene2d';
-import type { Vector3 } from '../core/Vector3';
-import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
-} from '../core/Vector3';
+    ActiveSpanFromJSON,
+    ActiveSpanFromJSONTyped,
+    ActiveSpanToJSON,
+    ActiveSpanToJSONTyped,
+} from './ActiveSpan';
 import type { DOFSpriteInfo } from './DOFSpriteInfo';
 import {
     DOFSpriteInfoFromJSON,
@@ -55,6 +27,27 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from './DOFSpriteInfo';
+import type { Keyframe1 } from '../keyframe/Keyframe1';
+import {
+    Keyframe1FromJSON,
+    Keyframe1FromJSONTyped,
+    Keyframe1ToJSON,
+    Keyframe1ToJSONTyped,
+} from '../keyframe/Keyframe1';
+import type { Keyframe2 } from '../keyframe/Keyframe2';
+import {
+    Keyframe2FromJSON,
+    Keyframe2FromJSONTyped,
+    Keyframe2ToJSON,
+    Keyframe2ToJSONTyped,
+} from '../keyframe/Keyframe2';
+import type { Keyframe3 } from '../keyframe/Keyframe3';
+import {
+    Keyframe3FromJSON,
+    Keyframe3FromJSONTyped,
+    Keyframe3ToJSON,
+    Keyframe3ToJSONTyped,
+} from '../keyframe/Keyframe3';
 import type { Keyframe4 } from '../keyframe/Keyframe4';
 import {
     Keyframe4FromJSON,
@@ -69,13 +62,27 @@ import {
     LegacyAxisToJSON,
     LegacyAxisToJSONTyped,
 } from '../orientation/LegacyAxis';
-import type { Keyframe3 } from '../keyframe/Keyframe3';
+import type { LODSpriteInfo } from './LODSpriteInfo';
 import {
-    Keyframe3FromJSON,
-    Keyframe3FromJSONTyped,
-    Keyframe3ToJSON,
-    Keyframe3ToJSONTyped,
-} from '../keyframe/Keyframe3';
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from './LODSpriteInfo';
+import type { MeshFace } from './MeshFace';
+import {
+    MeshFaceFromJSON,
+    MeshFaceFromJSONTyped,
+    MeshFaceToJSON,
+    MeshFaceToJSONTyped,
+} from './MeshFace';
+import type { Node3dKind } from './Node3dKind';
+import {
+    Node3dKindFromJSON,
+    Node3dKindFromJSONTyped,
+    Node3dKindToJSON,
+    Node3dKindToJSONTyped,
+} from './Node3dKind';
 import type { OsbLayer } from '../core/OsbLayer';
 import {
     OsbLayerFromJSON,
@@ -83,34 +90,13 @@ import {
     OsbLayerToJSON,
     OsbLayerToJSONTyped,
 } from '../core/OsbLayer';
-import type { Keyframe2 } from '../keyframe/Keyframe2';
+import type { Scene2d } from '../scene/Scene2d';
 import {
-    Keyframe2FromJSON,
-    Keyframe2FromJSONTyped,
-    Keyframe2ToJSON,
-    Keyframe2ToJSONTyped,
-} from '../keyframe/Keyframe2';
-import type { Keyframe1 } from '../keyframe/Keyframe1';
-import {
-    Keyframe1FromJSON,
-    Keyframe1FromJSONTyped,
-    Keyframe1ToJSON,
-    Keyframe1ToJSONTyped,
-} from '../keyframe/Keyframe1';
-import type { TransformTimeline3d } from './TransformTimeline3d';
-import {
-    TransformTimeline3dFromJSON,
-    TransformTimeline3dFromJSONTyped,
-    TransformTimeline3dToJSON,
-    TransformTimeline3dToJSONTyped,
-} from './TransformTimeline3d';
-import type { ActiveSpan } from './ActiveSpan';
-import {
-    ActiveSpanFromJSON,
-    ActiveSpanFromJSONTyped,
-    ActiveSpanToJSON,
-    ActiveSpanToJSONTyped,
-} from './ActiveSpan';
+    Scene2dFromJSON,
+    Scene2dFromJSONTyped,
+    Scene2dToJSON,
+    Scene2dToJSONTyped,
+} from '../scene/Scene2d';
 import type { SorterType } from './SorterType';
 import {
     SorterTypeFromJSON,
@@ -118,6 +104,20 @@ import {
     SorterTypeToJSON,
     SorterTypeToJSONTyped,
 } from './SorterType';
+import type { TransformTimeline3d } from './TransformTimeline3d';
+import {
+    TransformTimeline3dFromJSON,
+    TransformTimeline3dFromJSONTyped,
+    TransformTimeline3dToJSON,
+    TransformTimeline3dToJSONTyped,
+} from './TransformTimeline3d';
+import type { Vector3 } from '../core/Vector3';
+import {
+    Vector3FromJSON,
+    Vector3FromJSONTyped,
+    Vector3ToJSON,
+    Vector3ToJSONTyped,
+} from '../core/Vector3';
 
 /**
  * An object node in a plain 3D scene tree.

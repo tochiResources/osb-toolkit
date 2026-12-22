@@ -99,4 +99,6 @@ class AeMeshWarp(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeMeshWarp.model_rebuild(raise_errors=False)
 

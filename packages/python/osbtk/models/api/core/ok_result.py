@@ -43,7 +43,7 @@ class OkResult(BaseModel):
 
     def __init__(
         self,
-        ok: StrictBool = _MODEL_FIELD_UNSET,
+        ok: bool = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class OkResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OkResult.model_rebuild(raise_errors=False)
 

@@ -17,22 +17,22 @@ import {
     type AtlasRequest,
     AtlasRequestFromJSON,
     AtlasRequestToJSON,
-} from '../../models/api/image/AtlasRequest';
+} from '../../models/index';
 import {
     type AtlasResult,
     AtlasResultFromJSON,
     AtlasResultToJSON,
-} from '../../models/api/image/AtlasResult';
+} from '../../models/index';
 import {
     type ImageInfo,
     ImageInfoFromJSON,
     ImageInfoToJSON,
-} from '../../models/image/ImageInfo';
+} from '../../models/index';
 import {
     type RenderShapesRequest,
     RenderShapesRequestFromJSON,
     RenderShapesRequestToJSON,
-} from '../../models/api/image/RenderShapesRequest';
+} from '../../models/index';
 
 /**
  * 

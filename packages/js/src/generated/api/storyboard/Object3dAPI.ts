@@ -17,127 +17,127 @@ import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type ColorResult,
     ColorResultFromJSON,
     ColorResultToJSON,
-} from '../../models/api/color/ColorResult';
+} from '../../models/index';
 import {
     type Node3d,
     Node3dFromJSON,
     Node3dToJSON,
-} from '../../models/storyboard/Node3d';
+} from '../../models/index';
 import {
     type Object3d,
     Object3dFromJSON,
     Object3dToJSON,
-} from '../../models/storyboard/Object3d';
+} from '../../models/index';
 import {
     type Object3dAddChildRequest,
     Object3dAddChildRequestFromJSON,
     Object3dAddChildRequestToJSON,
-} from '../../models/api/storyboard/Object3dAddChildRequest';
+} from '../../models/index';
 import {
     type Object3dAddChildrenRequest,
     Object3dAddChildrenRequestFromJSON,
     Object3dAddChildrenRequestToJSON,
-} from '../../models/api/storyboard/Object3dAddChildrenRequest';
+} from '../../models/index';
 import {
     type Object3dColorRequest,
     Object3dColorRequestFromJSON,
     Object3dColorRequestToJSON,
-} from '../../models/api/storyboard/Object3dColorRequest';
+} from '../../models/index';
 import {
     type Object3dConfigureRequest,
     Object3dConfigureRequestFromJSON,
     Object3dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Object3dConfigureRequest';
+} from '../../models/index';
 import {
     type Object3dExcludeRequest,
     Object3dExcludeRequestFromJSON,
     Object3dExcludeRequestToJSON,
-} from '../../models/api/storyboard/Object3dExcludeRequest';
+} from '../../models/index';
 import {
     type Object3dFadeRequest,
     Object3dFadeRequestFromJSON,
     Object3dFadeRequestToJSON,
-} from '../../models/api/storyboard/Object3dFadeRequest';
+} from '../../models/index';
 import {
     type Object3dGetChildRequest,
     Object3dGetChildRequestFromJSON,
     Object3dGetChildRequestToJSON,
-} from '../../models/api/storyboard/Object3dGetChildRequest';
+} from '../../models/index';
 import {
     type Object3dInfo,
     Object3dInfoFromJSON,
     Object3dInfoToJSON,
-} from '../../models/storyboard/Object3dInfo';
+} from '../../models/index';
 import {
     type Object3dRemoveChildRequest,
     Object3dRemoveChildRequestFromJSON,
     Object3dRemoveChildRequestToJSON,
-} from '../../models/api/storyboard/Object3dRemoveChildRequest';
+} from '../../models/index';
 import {
     type Object3dRemoveChildrenRequest,
     Object3dRemoveChildrenRequestFromJSON,
     Object3dRemoveChildrenRequestToJSON,
-} from '../../models/api/storyboard/Object3dRemoveChildrenRequest';
+} from '../../models/index';
 import {
     type Object3dRequest,
     Object3dRequestFromJSON,
     Object3dRequestToJSON,
-} from '../../models/api/storyboard/Object3dRequest';
+} from '../../models/index';
 import {
     type Object3dState,
     Object3dStateFromJSON,
     Object3dStateToJSON,
-} from '../../models/storyboard/Object3dState';
+} from '../../models/index';
 import {
     type Object3dStateRequest,
     Object3dStateRequestFromJSON,
     Object3dStateRequestToJSON,
-} from '../../models/api/storyboard/Object3dStateRequest';
+} from '../../models/index';
 import {
     type Object3dTimeRangeRequest,
     Object3dTimeRangeRequestFromJSON,
     Object3dTimeRangeRequestToJSON,
-} from '../../models/api/storyboard/Object3dTimeRangeRequest';
+} from '../../models/index';
 import {
     type Object3dTimeRequest,
     Object3dTimeRequestFromJSON,
     Object3dTimeRequestToJSON,
-} from '../../models/api/storyboard/Object3dTimeRequest';
+} from '../../models/index';
 import {
     type OkResult,
     OkResultFromJSON,
     OkResultToJSON,
-} from '../../models/api/core/OkResult';
+} from '../../models/index';
 import {
     type OptionalObject3dResult,
     OptionalObject3dResultFromJSON,
     OptionalObject3dResultToJSON,
-} from '../../models/api/storyboard/OptionalObject3dResult';
+} from '../../models/index';
 import {
     type ParentRequest,
     ParentRequestFromJSON,
     ParentRequestToJSON,
-} from '../../models/api/storyboard/ParentRequest';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type TimeRangeResult,
     TimeRangeResultFromJSON,
     TimeRangeResultToJSON,
-} from '../../models/api/timeline/TimeRangeResult';
+} from '../../models/index';
 import {
     type Vector3Result,
     Vector3ResultFromJSON,
     Vector3ResultToJSON,
-} from '../../models/api/core/Vector3Result';
+} from '../../models/index';
 
 /**
  * 

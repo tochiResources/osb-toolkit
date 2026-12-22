@@ -65,6 +65,16 @@ public class Object3dAddChildRequest {
 
   public Object3dAddChildRequest() {
   }
+  /**
+   * Creates a new {@code Object3dAddChildRequest} with its required fields populated.
+   *
+   * @param child the child value
+   * @param _object the _object value
+   */
+  public Object3dAddChildRequest(Node3dChild child, Object3d _object) {
+    this.child = java.util.Objects.requireNonNull(child, "child");
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+  }
 
   public Object3dAddChildRequest child(@javax.annotation.Nonnull Node3dChild child) {
     this.child = child;

@@ -70,7 +70,6 @@ public class Layer3dObjectRequest {
 
   public Layer3dObjectRequest() {
   }
-
   /**
    * Creates a new {@code Layer3dObjectRequest} with its required fields populated.
    *

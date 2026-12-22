@@ -15,13 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.bool_result import BoolResult
-from osbtk.models.api.core.box2_center_request import Box2CenterRequest
-from osbtk.models.api.core.box2_contains_request import Box2ContainsRequest
-from osbtk.models.api.core.box2_from_center_size_request import Box2FromCenterSizeRequest
-from osbtk.models.api.core.box2_result import Box2Result
-from osbtk.models.api.core.box2_size_request import Box2SizeRequest
-from osbtk.models.api.core.vector2_result import Vector2Result
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

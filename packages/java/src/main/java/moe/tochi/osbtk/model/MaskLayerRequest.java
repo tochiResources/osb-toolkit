@@ -77,7 +77,6 @@ public class MaskLayerRequest {
 
   public MaskLayerRequest() {
   }
-
   /**
    * Creates a new {@code MaskLayerRequest} with its required fields populated.
    *

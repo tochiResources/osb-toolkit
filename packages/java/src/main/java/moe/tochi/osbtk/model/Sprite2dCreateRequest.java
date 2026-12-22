@@ -125,7 +125,6 @@ public class Sprite2dCreateRequest {
 
   public Sprite2dCreateRequest() {
   }
-
   /**
    * Creates a new {@code Sprite2dCreateRequest} with its required fields populated.
    *

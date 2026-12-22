@@ -61,7 +61,6 @@ public class PointListResult {
 
   public PointListResult() {
   }
-
   /**
    * Creates a new {@code PointListResult} with its required fields populated.
    *

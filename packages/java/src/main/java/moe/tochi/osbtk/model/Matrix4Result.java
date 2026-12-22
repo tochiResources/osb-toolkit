@@ -59,7 +59,6 @@ public class Matrix4Result {
 
   public Matrix4Result() {
   }
-
   /**
    * Creates a new {@code Matrix4Result} with its required fields populated.
    *

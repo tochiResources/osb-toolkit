@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * Visibility toggles for the individual osu! gameplay elements.
  * @export

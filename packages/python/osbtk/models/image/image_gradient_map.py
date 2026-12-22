@@ -110,4 +110,6 @@ class ImageGradientMap(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImageGradientMap.model_rebuild(raise_errors=False)
 

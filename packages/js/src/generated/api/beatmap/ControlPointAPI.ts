@@ -17,27 +17,27 @@ import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type ControlPoint,
     ControlPointFromJSON,
     ControlPointToJSON,
-} from '../../models/beatmap/ControlPoint';
+} from '../../models/index';
 import {
     type ControlPointConfigureRequest,
     ControlPointConfigureRequestFromJSON,
     ControlPointConfigureRequestToJSON,
-} from '../../models/api/beatmap/ControlPointConfigureRequest';
+} from '../../models/index';
 import {
     type ControlPointValueRequest,
     ControlPointValueRequestFromJSON,
     ControlPointValueRequestToJSON,
-} from '../../models/api/beatmap/ControlPointValueRequest';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 
 /**
  * 

@@ -87,7 +87,6 @@ public class Node2dVectorCommandRequest {
 
   public Node2dVectorCommandRequest() {
   }
-
   /**
    * Creates a new {@code Node2dVectorCommandRequest} with its required fields populated.
    *

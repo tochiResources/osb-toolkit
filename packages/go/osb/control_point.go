@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// ControlPointService ControlPointAPI service
+// ControlPointService ControlPoint service
 type ControlPointService service
 
 type ControlPointAPIBpmRequest struct {

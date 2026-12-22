@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { ProjectTargets } from './ProjectTargets';
-import {
-    ProjectTargetsFromJSON,
-    ProjectTargetsFromJSONTyped,
-    ProjectTargetsToJSON,
-    ProjectTargetsToJSONTyped,
-} from './ProjectTargets';
 import type { ProjectComposition } from './ProjectComposition';
 import {
     ProjectCompositionFromJSON,
@@ -27,6 +20,13 @@ import {
     ProjectCompositionToJSON,
     ProjectCompositionToJSONTyped,
 } from './ProjectComposition';
+import type { ProjectTargets } from './ProjectTargets';
+import {
+    ProjectTargetsFromJSON,
+    ProjectTargetsFromJSONTyped,
+    ProjectTargetsToJSON,
+    ProjectTargetsToJSONTyped,
+} from './ProjectTargets';
 
 /**
  * A project manifest.

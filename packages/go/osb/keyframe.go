@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// KeyframeService KeyframeAPI service
+// KeyframeService Keyframe service
 type KeyframeService service
 
 type KeyframeAPIAlignKeyframesRequest struct {

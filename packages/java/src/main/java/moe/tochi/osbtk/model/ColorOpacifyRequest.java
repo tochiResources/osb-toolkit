@@ -64,7 +64,6 @@ public class ColorOpacifyRequest {
 
   public ColorOpacifyRequest() {
   }
-
   /**
    * Creates a new {@code ColorOpacifyRequest} with its required fields populated.
    *

@@ -64,7 +64,6 @@ public class ImageOutline {
 
   public ImageOutline() {
   }
-
   /**
    * Creates a new {@code ImageOutline} with its required fields populated.
    *

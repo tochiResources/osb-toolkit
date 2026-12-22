@@ -69,7 +69,6 @@ public class EasingComposeEasingRequest {
 
   public EasingComposeEasingRequest() {
   }
-
   /**
    * Creates a new {@code EasingComposeEasingRequest} with its required fields populated.
    *

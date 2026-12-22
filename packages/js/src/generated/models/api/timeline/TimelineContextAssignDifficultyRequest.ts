@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { TimelineContext } from '../../timeline/TimelineContext';
-import {
-    TimelineContextFromJSON,
-    TimelineContextFromJSONTyped,
-    TimelineContextToJSON,
-    TimelineContextToJSONTyped,
-} from '../../timeline/TimelineContext';
 import type { Beatmap } from '../../beatmap/Beatmap';
 import {
     BeatmapFromJSON,
@@ -27,6 +20,13 @@ import {
     BeatmapToJSON,
     BeatmapToJSONTyped,
 } from '../../beatmap/Beatmap';
+import type { TimelineContext } from '../../timeline/TimelineContext';
+import {
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from '../../timeline/TimelineContext';
 
 /**
  * Wire request for `TimelineContext.assignDifficulty` with its payload fields.

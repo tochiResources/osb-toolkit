@@ -54,8 +54,8 @@ class ExtractFramesRequest(BaseModel):
 
     def __init__(
         self,
-        input: StrictStr = _MODEL_FIELD_UNSET,
-        output_dir: StrictStr = _MODEL_FIELD_UNSET,
+        input: str = _MODEL_FIELD_UNSET,
+        output_dir: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -161,4 +161,6 @@ class ExtractFramesRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ExtractFramesRequest.model_rebuild(raise_errors=False)
 

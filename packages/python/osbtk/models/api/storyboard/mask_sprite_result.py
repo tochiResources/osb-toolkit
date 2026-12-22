@@ -111,4 +111,6 @@ class MaskSpriteResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MaskSpriteResult.model_rebuild(raise_errors=False)
 

@@ -59,7 +59,6 @@ public class Matrix4FromQuaternionRequest {
 
   public Matrix4FromQuaternionRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4FromQuaternionRequest} with its required fields populated.
    *

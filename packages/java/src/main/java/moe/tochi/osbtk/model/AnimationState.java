@@ -54,15 +54,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class AnimationState extends SpriteState {
-
-
-
-
-
-
-
-
-
   public static final String SERIALIZED_NAME_ANIMATION_FRAME = "animation_frame";
   @SerializedName(SERIALIZED_NAME_ANIMATION_FRAME)
   @javax.annotation.Nullable
@@ -75,33 +66,6 @@ public class AnimationState extends SpriteState {
 
   public AnimationState() {
   }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

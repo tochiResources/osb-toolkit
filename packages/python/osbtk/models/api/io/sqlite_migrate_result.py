@@ -45,9 +45,9 @@ class SqliteMigrateResult(BaseModel):
 
     def __init__(
         self,
-        applied: List[StrictInt] = _MODEL_FIELD_UNSET,
-        from_version: StrictInt = _MODEL_FIELD_UNSET,
-        to_version: StrictInt = _MODEL_FIELD_UNSET,
+        applied: List[int] = _MODEL_FIELD_UNSET,
+        from_version: int = _MODEL_FIELD_UNSET,
+        to_version: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -108,4 +108,6 @@ class SqliteMigrateResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SqliteMigrateResult.model_rebuild(raise_errors=False)
 

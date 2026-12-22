@@ -94,6 +94,14 @@ public class Layer2dHitobjectsCreateRequest {
 
   public Layer2dHitobjectsCreateRequest() {
   }
+  /**
+   * Creates a new {@code Layer2dHitobjectsCreateRequest} with its required fields populated.
+   *
+   * @param layer the layer value
+   */
+  public Layer2dHitobjectsCreateRequest(Layer2d layer) {
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
 
   public Layer2dHitobjectsCreateRequest beatmap(@javax.annotation.Nullable Beatmap beatmap) {
     this.beatmap = beatmap;

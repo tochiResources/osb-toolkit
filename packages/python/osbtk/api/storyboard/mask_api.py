@@ -15,10 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.storyboard.mask_layer_request import MaskLayerRequest
-from osbtk.models.api.storyboard.mask_layer_result import MaskLayerResult
-from osbtk.models.api.storyboard.mask_sprite_request import MaskSpriteRequest
-from osbtk.models.api.storyboard.mask_sprite_result import MaskSpriteResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

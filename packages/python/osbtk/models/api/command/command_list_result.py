@@ -105,4 +105,6 @@ class CommandListResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+CommandListResult.model_rebuild(raise_errors=False)
 

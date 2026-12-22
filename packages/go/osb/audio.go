@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// AudioService AudioAPI service
+// AudioService Audio service
 type AudioService service
 
 type AudioAPIAudioDurationRequest struct {

@@ -61,7 +61,6 @@ public class FitResult {
 
   public FitResult() {
   }
-
   /**
    * Creates a new {@code FitResult} with its required fields populated.
    *

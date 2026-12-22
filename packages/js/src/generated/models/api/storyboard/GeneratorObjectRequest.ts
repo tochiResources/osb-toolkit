@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * Locate a generator layer, sprite, node, scene or camera by index or name.
  * @export

@@ -111,4 +111,6 @@ class WorldAddTimelineRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+WorldAddTimelineRequest.model_rebuild(raise_errors=False)
 

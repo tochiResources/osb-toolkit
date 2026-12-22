@@ -46,8 +46,8 @@ class TextRenderRequest(BaseModel):
 
     def __init__(
         self,
-        output: StrictStr = _MODEL_FIELD_UNSET,
-        text: StrictStr = _MODEL_FIELD_UNSET,
+        output: str = _MODEL_FIELD_UNSET,
+        text: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -109,4 +109,6 @@ class TextRenderRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TextRenderRequest.model_rebuild(raise_errors=False)
 

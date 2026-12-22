@@ -279,4 +279,6 @@ class Camera3d(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Camera3d.model_rebuild(raise_errors=False)
 

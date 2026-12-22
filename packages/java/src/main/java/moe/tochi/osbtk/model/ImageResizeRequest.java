@@ -74,7 +74,6 @@ public class ImageResizeRequest {
 
   public ImageResizeRequest() {
   }
-
   /**
    * Creates a new {@code ImageResizeRequest} with its required fields populated.
    *

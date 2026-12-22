@@ -17,127 +17,127 @@ import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type Node3dBoundsRequest,
     Node3dBoundsRequestFromJSON,
     Node3dBoundsRequestToJSON,
-} from '../../models/api/storyboard/Node3dBoundsRequest';
+} from '../../models/index';
 import {
     type Node3dClearRequest,
     Node3dClearRequestFromJSON,
     Node3dClearRequestToJSON,
-} from '../../models/api/storyboard/Node3dClearRequest';
+} from '../../models/index';
 import {
     type Node3dCommandRequest,
     Node3dCommandRequestFromJSON,
     Node3dCommandRequestToJSON,
-} from '../../models/api/storyboard/Node3dCommandRequest';
+} from '../../models/index';
 import {
     type Node3dConfigureRequest,
     Node3dConfigureRequestFromJSON,
     Node3dConfigureRequestToJSON,
-} from '../../models/api/storyboard/Node3dConfigureRequest';
+} from '../../models/index';
 import {
     type Node3dInfo,
     Node3dInfoFromJSON,
     Node3dInfoToJSON,
-} from '../../models/storyboard/Node3dInfo';
+} from '../../models/index';
 import {
     type Node3dLoopRequest,
     Node3dLoopRequestFromJSON,
     Node3dLoopRequestToJSON,
-} from '../../models/api/storyboard/Node3dLoopRequest';
+} from '../../models/index';
 import {
     type Node3dNameRequest,
     Node3dNameRequestFromJSON,
     Node3dNameRequestToJSON,
-} from '../../models/api/storyboard/Node3dNameRequest';
+} from '../../models/index';
 import {
     type Node3dOrientationRequest,
     Node3dOrientationRequestFromJSON,
     Node3dOrientationRequestToJSON,
-} from '../../models/api/storyboard/Node3dOrientationRequest';
+} from '../../models/index';
 import {
     type Node3dParameterCommandRequest,
     Node3dParameterCommandRequestFromJSON,
     Node3dParameterCommandRequestToJSON,
-} from '../../models/api/storyboard/Node3dParameterCommandRequest';
+} from '../../models/index';
 import {
     type Node3dRequest,
     Node3dRequestFromJSON,
     Node3dRequestToJSON,
-} from '../../models/api/storyboard/Node3dRequest';
+} from '../../models/index';
 import {
     type Node3dScalarCommandRequest,
     Node3dScalarCommandRequestFromJSON,
     Node3dScalarCommandRequestToJSON,
-} from '../../models/api/storyboard/Node3dScalarCommandRequest';
+} from '../../models/index';
 import {
     type Node3dState,
     Node3dStateFromJSON,
     Node3dStateToJSON,
-} from '../../models/storyboard/Node3dState';
+} from '../../models/index';
 import {
     type Node3dToggleCommandRequest,
     Node3dToggleCommandRequestFromJSON,
     Node3dToggleCommandRequestToJSON,
-} from '../../models/api/storyboard/Node3dToggleCommandRequest';
+} from '../../models/index';
 import {
     type Node3dTriggerRequest,
     Node3dTriggerRequestFromJSON,
     Node3dTriggerRequestToJSON,
-} from '../../models/api/storyboard/Node3dTriggerRequest';
+} from '../../models/index';
 import {
     type Node3dVectorCommandRequest,
     Node3dVectorCommandRequestFromJSON,
     Node3dVectorCommandRequestToJSON,
-} from '../../models/api/storyboard/Node3dVectorCommandRequest';
+} from '../../models/index';
 import {
     type Object3dRequest,
     Object3dRequestFromJSON,
     Object3dRequestToJSON,
-} from '../../models/api/storyboard/Object3dRequest';
+} from '../../models/index';
 import {
     type Object3dStateRequest,
     Object3dStateRequestFromJSON,
     Object3dStateRequestToJSON,
-} from '../../models/api/storyboard/Object3dStateRequest';
+} from '../../models/index';
 import {
     type Object3dTimeRequest,
     Object3dTimeRequestFromJSON,
     Object3dTimeRequestToJSON,
-} from '../../models/api/storyboard/Object3dTimeRequest';
+} from '../../models/index';
 import {
     type OkResult,
     OkResultFromJSON,
     OkResultToJSON,
-} from '../../models/api/core/OkResult';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type SpriteCommandStats,
     SpriteCommandStatsFromJSON,
     SpriteCommandStatsToJSON,
-} from '../../models/storyboard/SpriteCommandStats';
+} from '../../models/index';
 import {
     type SpriteCommandsResult,
     SpriteCommandsResultFromJSON,
     SpriteCommandsResultToJSON,
-} from '../../models/api/storyboard/SpriteCommandsResult';
+} from '../../models/index';
 import {
     type Vector3Result,
     Vector3ResultFromJSON,
     Vector3ResultToJSON,
-} from '../../models/api/core/Vector3Result';
+} from '../../models/index';
 import {
     type Vector4Result,
     Vector4ResultFromJSON,
     Vector4ResultToJSON,
-} from '../../models/api/core/Vector4Result';
+} from '../../models/index';
 
 /**
  * 

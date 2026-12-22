@@ -59,7 +59,6 @@ public class ColorComplementRequest {
 
   public ColorComplementRequest() {
   }
-
   /**
    * Creates a new {@code ColorComplementRequest} with its required fields populated.
    *

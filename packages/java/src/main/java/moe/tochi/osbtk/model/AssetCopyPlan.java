@@ -61,7 +61,6 @@ public class AssetCopyPlan {
 
   public AssetCopyPlan() {
   }
-
   /**
    * Creates a new {@code AssetCopyPlan} with its required fields populated.
    *

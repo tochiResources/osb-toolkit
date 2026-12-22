@@ -51,13 +51,13 @@ class BakedSprite(BaseModel):
 
     def __init__(
         self,
-        additive: StrictBool = _MODEL_FIELD_UNSET,
+        additive: bool = _MODEL_FIELD_UNSET,
         commands: List[BakedCommand] = _MODEL_FIELD_UNSET,
-        depth: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        layer: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        origin: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        sprite_path: StrictStr = _MODEL_FIELD_UNSET,
-        z_depth: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        depth: float = _MODEL_FIELD_UNSET,
+        layer: int = _MODEL_FIELD_UNSET,
+        origin: int = _MODEL_FIELD_UNSET,
+        sprite_path: str = _MODEL_FIELD_UNSET,
+        z_depth: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -136,4 +136,6 @@ class BakedSprite(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+BakedSprite.model_rebuild(raise_errors=False)
 

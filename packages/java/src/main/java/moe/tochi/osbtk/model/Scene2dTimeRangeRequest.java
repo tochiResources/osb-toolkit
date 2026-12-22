@@ -59,7 +59,6 @@ public class Scene2dTimeRangeRequest {
 
   public Scene2dTimeRangeRequest() {
   }
-
   /**
    * Creates a new {@code Scene2dTimeRangeRequest} with its required fields populated.
    *

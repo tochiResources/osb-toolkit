@@ -21,34 +21,6 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../color/Color4';
-import type { LODSpriteInfo } from './LODSpriteInfo';
-import {
-    LODSpriteInfoFromJSON,
-    LODSpriteInfoFromJSONTyped,
-    LODSpriteInfoToJSON,
-    LODSpriteInfoToJSONTyped,
-} from './LODSpriteInfo';
-import type { SorterType } from './SorterType';
-import {
-    SorterTypeFromJSON,
-    SorterTypeFromJSONTyped,
-    SorterTypeToJSON,
-    SorterTypeToJSONTyped,
-} from './SorterType';
-import type { Vector3 } from '../core/Vector3';
-import {
-    Vector3FromJSON,
-    Vector3FromJSONTyped,
-    Vector3ToJSON,
-    Vector3ToJSONTyped,
-} from '../core/Vector3';
-import type { Matrix4 } from '../core/Matrix4';
-import {
-    Matrix4FromJSON,
-    Matrix4FromJSONTyped,
-    Matrix4ToJSON,
-    Matrix4ToJSONTyped,
-} from '../core/Matrix4';
 import type { DOFSpriteInfo } from './DOFSpriteInfo';
 import {
     DOFSpriteInfoFromJSON,
@@ -56,6 +28,41 @@ import {
     DOFSpriteInfoToJSON,
     DOFSpriteInfoToJSONTyped,
 } from './DOFSpriteInfo';
+import type { LODSpriteInfo } from './LODSpriteInfo';
+import {
+    LODSpriteInfoFromJSON,
+    LODSpriteInfoFromJSONTyped,
+    LODSpriteInfoToJSON,
+    LODSpriteInfoToJSONTyped,
+} from './LODSpriteInfo';
+import type { Matrix4 } from '../core/Matrix4';
+import {
+    Matrix4FromJSON,
+    Matrix4FromJSONTyped,
+    Matrix4ToJSON,
+    Matrix4ToJSONTyped,
+} from '../core/Matrix4';
+import type { SorterType } from './SorterType';
+import {
+    SorterTypeFromJSON,
+    SorterTypeFromJSONTyped,
+    SorterTypeToJSON,
+    SorterTypeToJSONTyped,
+} from './SorterType';
+import type { Sprite3dState } from './Sprite3dState';
+import {
+    Sprite3dStateFromJSON,
+    Sprite3dStateFromJSONTyped,
+    Sprite3dStateToJSON,
+    Sprite3dStateToJSONTyped,
+} from './Sprite3dState';
+import type { Vector3 } from '../core/Vector3';
+import {
+    Vector3FromJSON,
+    Vector3FromJSONTyped,
+    Vector3ToJSON,
+    Vector3ToJSONTyped,
+} from '../core/Vector3';
 
 /**
  * Sampled state of a 3D triangle.

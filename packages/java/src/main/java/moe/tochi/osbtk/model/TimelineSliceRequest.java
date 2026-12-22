@@ -70,7 +70,6 @@ public class TimelineSliceRequest {
 
   public TimelineSliceRequest() {
   }
-
   /**
    * Creates a new {@code TimelineSliceRequest} with its required fields populated.
    *

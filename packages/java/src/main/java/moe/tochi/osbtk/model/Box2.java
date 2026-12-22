@@ -64,12 +64,11 @@ public class Box2 {
 
   public Box2() {
   }
-
   /**
    * Creates a new {@code Box2} with its required fields populated.
    *
-   * @param max the max value
    * @param min the min value
+   * @param max the max value
    */
   public Box2(Vector2 min, Vector2 max) {
     this.min = java.util.Objects.requireNonNull(min, "min");

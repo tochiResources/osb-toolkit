@@ -15,22 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.core.vector2_add_request import Vector2AddRequest
-from osbtk.models.api.core.vector2_distance_request import Vector2DistanceRequest
-from osbtk.models.api.core.vector2_dot_request import Vector2DotRequest
-from osbtk.models.api.core.vector2_length_request import Vector2LengthRequest
-from osbtk.models.api.core.vector2_length_squared_request import Vector2LengthSquaredRequest
-from osbtk.models.api.core.vector2_lerp_request import Vector2LerpRequest
-from osbtk.models.api.core.vector2_max_request import Vector2MaxRequest
-from osbtk.models.api.core.vector2_min_request import Vector2MinRequest
-from osbtk.models.api.core.vector2_multiply_request import Vector2MultiplyRequest
-from osbtk.models.api.core.vector2_negate_request import Vector2NegateRequest
-from osbtk.models.api.core.vector2_normalize_request import Vector2NormalizeRequest
-from osbtk.models.api.core.vector2_perpendicular_request import Vector2PerpendicularRequest
-from osbtk.models.api.core.vector2_reflect_request import Vector2ReflectRequest
-from osbtk.models.api.core.vector2_result import Vector2Result
-from osbtk.models.api.core.vector2_scale_request import Vector2ScaleRequest
-from osbtk.models.api.core.vector2_subtract_request import Vector2SubtractRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

@@ -48,12 +48,12 @@ class Matrix4OrthographicRequest(BaseModel):
 
     def __init__(
         self,
-        bottom: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        far: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        left: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        near: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        right: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        top: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        bottom: float = _MODEL_FIELD_UNSET,
+        far: float = _MODEL_FIELD_UNSET,
+        left: float = _MODEL_FIELD_UNSET,
+        near: float = _MODEL_FIELD_UNSET,
+        right: float = _MODEL_FIELD_UNSET,
+        top: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -123,4 +123,6 @@ class Matrix4OrthographicRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Matrix4OrthographicRequest.model_rebuild(raise_errors=False)
 

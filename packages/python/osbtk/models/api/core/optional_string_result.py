@@ -90,4 +90,6 @@ class OptionalStringResult(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptionalStringResult.model_rebuild(raise_errors=False)
 

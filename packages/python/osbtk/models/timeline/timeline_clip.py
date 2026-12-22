@@ -94,4 +94,6 @@ class TimelineClip(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineClip.model_rebuild(raise_errors=False)
 

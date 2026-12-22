@@ -71,7 +71,6 @@ public class ProjectInfo {
 
   public ProjectInfo() {
   }
-
   /**
    * Creates a new {@code ProjectInfo} with its required fields populated.
    *

@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// EngineService EngineAPI service
+// EngineService Engine service
 type EngineService service
 
 type EngineAPIVersionRequest struct {

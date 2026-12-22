@@ -58,7 +58,6 @@ public class SeedResult {
 
   public SeedResult() {
   }
-
   /**
    * Creates a new {@code SeedResult} with its required fields populated.
    *

@@ -15,12 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.diagnostics.diagnose_beatmap_request import DiagnoseBeatmapRequest
-from osbtk.models.api.diagnostics.diagnose_storyboard_request import DiagnoseStoryboardRequest
-from osbtk.models.diagnostics.diagnostic_report import DiagnosticReport
-from osbtk.models.api.diagnostics.frame_stats_request import FrameStatsRequest
-from osbtk.models.api.diagnostics.frame_stats_result import FrameStatsResult
-from osbtk.models.api.text.text_request import TextRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

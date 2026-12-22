@@ -64,7 +64,6 @@ public class EasingMirrorEasingRequest {
 
   public EasingMirrorEasingRequest() {
   }
-
   /**
    * Creates a new {@code EasingMirrorEasingRequest} with its required fields populated.
    *

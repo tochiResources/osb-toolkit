@@ -173,7 +173,6 @@ public class Shape {
 
   public Shape() {
   }
-
   /**
    * Creates a new {@code Shape} with its required fields populated.
    *

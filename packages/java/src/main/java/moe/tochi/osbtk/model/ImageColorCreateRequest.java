@@ -73,6 +73,20 @@ public class ImageColorCreateRequest {
 
   public ImageColorCreateRequest() {
   }
+  /**
+   * Creates a new {@code ImageColorCreateRequest} with its required fields populated.
+   *
+   * @param a the a value
+   * @param b the b value
+   * @param g the g value
+   * @param r the r value
+   */
+  public ImageColorCreateRequest(Integer a, Integer b, Integer g, Integer r) {
+    this.a = java.util.Objects.requireNonNull(a, "a");
+    this.b = java.util.Objects.requireNonNull(b, "b");
+    this.g = java.util.Objects.requireNonNull(g, "g");
+    this.r = java.util.Objects.requireNonNull(r, "r");
+  }
 
   public ImageColorCreateRequest a(@javax.annotation.Nonnull Integer a) {
     this.a = a;

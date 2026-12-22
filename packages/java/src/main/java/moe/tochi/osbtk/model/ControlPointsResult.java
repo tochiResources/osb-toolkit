@@ -61,7 +61,6 @@ public class ControlPointsResult {
 
   public ControlPointsResult() {
   }
-
   /**
    * Creates a new {@code ControlPointsResult} with its required fields populated.
    *

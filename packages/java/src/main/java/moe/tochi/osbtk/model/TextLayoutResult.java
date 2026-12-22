@@ -61,7 +61,6 @@ public class TextLayoutResult {
 
   public TextLayoutResult() {
   }
-
   /**
    * Creates a new {@code TextLayoutResult} with its required fields populated.
    *

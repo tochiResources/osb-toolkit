@@ -58,7 +58,6 @@ public class MathTruncRequest {
 
   public MathTruncRequest() {
   }
-
   /**
    * Creates a new {@code MathTruncRequest} with its required fields populated.
    *

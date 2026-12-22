@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// OriginService OriginAPI service
+// OriginService Origin service
 type OriginService service
 
 type OriginAPICallRequest struct {

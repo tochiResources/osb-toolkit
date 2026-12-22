@@ -59,7 +59,6 @@ public class TimelineClipCountRequest {
 
   public TimelineClipCountRequest() {
   }
-
   /**
    * Creates a new {@code TimelineClipCountRequest} with its required fields populated.
    *

@@ -59,7 +59,6 @@ public class Scene2dGenerateRequest {
 
   public Scene2dGenerateRequest() {
   }
-
   /**
    * Creates a new {@code Scene2dGenerateRequest} with its required fields populated.
    *

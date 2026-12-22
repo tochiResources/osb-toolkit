@@ -91,7 +91,6 @@ public class AeDocumentChunk {
 
   public AeDocumentChunk() {
   }
-
   /**
    * Creates a new {@code AeDocumentChunk} with its required fields populated.
    *

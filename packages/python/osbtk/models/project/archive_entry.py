@@ -45,8 +45,8 @@ class ArchiveEntry(BaseModel):
 
     def __init__(
         self,
-        bytes: List[Annotated[int, Field(strict=True, ge=0)]] = _MODEL_FIELD_UNSET,
-        path: StrictStr = _MODEL_FIELD_UNSET,
+        bytes: List[int] = _MODEL_FIELD_UNSET,
+        path: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -104,4 +104,6 @@ class ArchiveEntry(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ArchiveEntry.model_rebuild(raise_errors=False)
 

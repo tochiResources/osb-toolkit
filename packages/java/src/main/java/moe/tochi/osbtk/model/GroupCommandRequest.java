@@ -98,7 +98,6 @@ public class GroupCommandRequest {
 
   public GroupCommandRequest() {
   }
-
   /**
    * Creates a new {@code GroupCommandRequest} with its required fields populated.
    *

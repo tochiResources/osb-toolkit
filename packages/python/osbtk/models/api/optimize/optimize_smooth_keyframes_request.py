@@ -127,4 +127,6 @@ class OptimizeSmoothKeyframesRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OptimizeSmoothKeyframesRequest.model_rebuild(raise_errors=False)
 

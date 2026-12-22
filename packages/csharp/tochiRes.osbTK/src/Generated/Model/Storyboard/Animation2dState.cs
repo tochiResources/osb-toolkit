@@ -34,7 +34,6 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "Animation2dState")]
     public partial class Animation2dState : Sprite2dState, IValidatableObject
     {
-
         /// <summary>
         /// Initializes a new instance of the <see cref="Animation2dState" /> class.
         /// </summary>

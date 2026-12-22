@@ -69,7 +69,6 @@ public class GetOriginVectorRequest {
 
   public GetOriginVectorRequest() {
   }
-
   /**
    * Creates a new {@code GetOriginVectorRequest} with its required fields populated.
    *

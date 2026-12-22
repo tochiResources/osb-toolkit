@@ -46,7 +46,7 @@ class SimplifyRequest(BaseModel):
     def __init__(
         self,
         points: List[Vector2] = _MODEL_FIELD_UNSET,
-        tolerance: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        tolerance: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -110,4 +110,6 @@ class SimplifyRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SimplifyRequest.model_rebuild(raise_errors=False)
 

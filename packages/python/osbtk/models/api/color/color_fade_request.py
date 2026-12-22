@@ -45,7 +45,7 @@ class ColorFadeRequest(BaseModel):
 
     def __init__(
         self,
-        alpha: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        alpha: float = _MODEL_FIELD_UNSET,
         color: Color4 = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -107,4 +107,6 @@ class ColorFadeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorFadeRequest.model_rebuild(raise_errors=False)
 

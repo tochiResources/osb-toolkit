@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * Evaluate a smooth Hermite interpolation between two edges.
  * @export

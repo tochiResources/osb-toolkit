@@ -55,12 +55,12 @@ class SliderData(BaseModel):
         self,
         control_points: List[Vector2] = _MODEL_FIELD_UNSET,
         curve_type: SliderCurveType = _MODEL_FIELD_UNSET,
-        pixel_length: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        repeat_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        repeats: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        pixel_length: float = _MODEL_FIELD_UNSET,
+        repeat_count: int = _MODEL_FIELD_UNSET,
+        repeats: int = _MODEL_FIELD_UNSET,
         tip_position: Vector2 = _MODEL_FIELD_UNSET,
-        travel_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        travel_duration: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        travel_count: int = _MODEL_FIELD_UNSET,
+        travel_duration: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -145,4 +145,6 @@ class SliderData(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SliderData.model_rebuild(raise_errors=False)
 

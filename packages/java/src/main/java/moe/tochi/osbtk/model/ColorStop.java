@@ -64,7 +64,6 @@ public class ColorStop {
 
   public ColorStop() {
   }
-
   /**
    * Creates a new {@code ColorStop} with its required fields populated.
    *

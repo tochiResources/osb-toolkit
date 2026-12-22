@@ -150,4 +150,6 @@ class AeKeyframeRow(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeKeyframeRow.model_rebuild(raise_errors=False)
 

@@ -70,7 +70,6 @@ public class Layer2dObjectRequest {
 
   public Layer2dObjectRequest() {
   }
-
   /**
    * Creates a new {@code Layer2dObjectRequest} with its required fields populated.
    *

@@ -49,7 +49,7 @@ class OriginInScreenBoundsRequest(BaseModel):
         self,
         origin: Vector2 = _MODEL_FIELD_UNSET,
         position: Vector2 = _MODEL_FIELD_UNSET,
-        rotation: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        rotation: float = _MODEL_FIELD_UNSET,
         size: Vector2 = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -123,4 +123,6 @@ class OriginInScreenBoundsRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+OriginInScreenBoundsRequest.model_rebuild(raise_errors=False)
 

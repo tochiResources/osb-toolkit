@@ -73,7 +73,6 @@ public class StrokeTaper {
 
   public StrokeTaper() {
   }
-
   /**
    * Creates a new {@code StrokeTaper} with its required fields populated.
    *

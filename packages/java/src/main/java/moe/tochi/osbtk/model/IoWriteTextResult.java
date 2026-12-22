@@ -68,7 +68,6 @@ public class IoWriteTextResult {
 
   public IoWriteTextResult() {
   }
-
   /**
    * Creates a new {@code IoWriteTextResult} with its required fields populated.
    *

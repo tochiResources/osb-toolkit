@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * A manual kerning override over `length` characters (the amount is added
  * before each character in the run, in pixels).

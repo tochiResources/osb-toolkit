@@ -138,4 +138,6 @@ class ScriptgenAeBrewRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ScriptgenAeBrewRequest.model_rebuild(raise_errors=False)
 

@@ -59,7 +59,6 @@ public class Vector2NormalizeRequest {
 
   public Vector2NormalizeRequest() {
   }
-
   /**
    * Creates a new {@code Vector2NormalizeRequest} with its required fields populated.
    *

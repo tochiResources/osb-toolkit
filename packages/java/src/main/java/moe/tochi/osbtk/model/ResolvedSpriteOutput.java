@@ -64,7 +64,6 @@ public class ResolvedSpriteOutput {
 
   public ResolvedSpriteOutput() {
   }
-
   /**
    * Creates a new {@code ResolvedSpriteOutput} with its required fields populated.
    *

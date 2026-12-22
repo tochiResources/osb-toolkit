@@ -23,9 +23,9 @@ from osbtk.models.curve.boolean_operation import BooleanOperation
 from osbtk.models.curve.curve_kind import CurveKind
 from osbtk.models.image.fill_rule import FillRule
 from osbtk.models.image.gradient_fill import GradientFill
+from osbtk.models.color.linear_gradient import LinearGradient
 from osbtk.models.image.line_cap import LineCap
 from osbtk.models.image.line_join import LineJoin
-from osbtk.models.color.linear_gradient import LinearGradient
 from osbtk.models.image.pattern_fill import PatternFill
 from osbtk.models.color.rgba_color import RgbaColor
 from osbtk.models.image.shape_kind import ShapeKind
@@ -282,4 +282,6 @@ class Shape(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Shape.model_rebuild(raise_errors=False)
 

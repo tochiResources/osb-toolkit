@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// OsuPlayfieldService OsuPlayfieldAPI service
+// OsuPlayfieldService OsuPlayfield service
 type OsuPlayfieldService service
 
 type OsuPlayfieldAPIGetCentreRequest struct {

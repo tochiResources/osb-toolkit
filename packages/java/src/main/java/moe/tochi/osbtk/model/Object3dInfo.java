@@ -252,10 +252,6 @@ public class Object3dInfo {
 
 
 
-  public void setIndex(Integer index) {
-    this.index = index;
-  }
-
   @Override
   public boolean equals(Object o) {
     if (this == o) {

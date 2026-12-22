@@ -34,7 +34,6 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "Camera2dState")]
     public partial class Camera2dState : Node2dState, IValidatableObject
     {
-
         /// <summary>
         /// Initializes a new instance of the <see cref="Camera2dState" /> class.
         /// </summary>

@@ -108,4 +108,6 @@ class AeDocument(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeDocument.model_rebuild(raise_errors=False)
 

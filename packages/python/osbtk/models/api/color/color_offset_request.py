@@ -119,4 +119,6 @@ class ColorOffsetRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorOffsetRequest.model_rebuild(raise_errors=False)
 

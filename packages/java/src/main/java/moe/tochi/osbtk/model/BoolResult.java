@@ -58,7 +58,6 @@ public class BoolResult {
 
   public BoolResult() {
   }
-
   /**
    * Creates a new {@code BoolResult} with its required fields populated.
    *

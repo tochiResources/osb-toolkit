@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { LegacyAxis } from './LegacyAxis';
-import {
-    LegacyAxisFromJSON,
-    LegacyAxisFromJSONTyped,
-    LegacyAxisToJSON,
-    LegacyAxisToJSONTyped,
-} from './LegacyAxis';
 import type { AutoFlipSettings } from '../procedural/AutoFlipSettings';
 import {
     AutoFlipSettingsFromJSON,
@@ -27,6 +20,13 @@ import {
     AutoFlipSettingsToJSON,
     AutoFlipSettingsToJSONTyped,
 } from '../procedural/AutoFlipSettings';
+import type { LegacyAxis } from './LegacyAxis';
+import {
+    LegacyAxisFromJSON,
+    LegacyAxisFromJSONTyped,
+    LegacyAxisToJSON,
+    LegacyAxisToJSONTyped,
+} from './LegacyAxis';
 
 /**
  * Signed scale with foreshortening and automatic sign flip.

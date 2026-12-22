@@ -74,6 +74,20 @@ public class ImageOutlineRequest {
 
   public ImageOutlineRequest() {
   }
+  /**
+   * Creates a new {@code ImageOutlineRequest} with its required fields populated.
+   *
+   * @param color the color value
+   * @param width the width value
+   * @param output the output value
+   * @param path the path value
+   */
+  public ImageOutlineRequest(ImageColor color, Integer width, String output, String path) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.width = java.util.Objects.requireNonNull(width, "width");
+    this.output = java.util.Objects.requireNonNull(output, "output");
+    this.path = java.util.Objects.requireNonNull(path, "path");
+  }
 
   public ImageOutlineRequest color(@javax.annotation.Nonnull ImageColor color) {
     this.color = color;

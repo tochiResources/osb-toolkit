@@ -131,6 +131,16 @@ public class Layer2dSpriteCreateRequest {
 
   public Layer2dSpriteCreateRequest() {
   }
+  /**
+   * Creates a new {@code Layer2dSpriteCreateRequest} with its required fields populated.
+   *
+   * @param texturePath the texturePath value
+   * @param layer the layer value
+   */
+  public Layer2dSpriteCreateRequest(String texturePath, Layer2d layer) {
+    this.texturePath = java.util.Objects.requireNonNull(texturePath, "texturePath");
+    this.layer = java.util.Objects.requireNonNull(layer, "layer");
+  }
 
   public Layer2dSpriteCreateRequest additive(@javax.annotation.Nullable Boolean additive) {
     this.additive = additive;

@@ -85,7 +85,6 @@ public class KeyframeEaseKeyframesRequest {
 
   public KeyframeEaseKeyframesRequest() {
   }
-
   /**
    * Creates a new {@code KeyframeEaseKeyframesRequest} with its required fields populated.
    *

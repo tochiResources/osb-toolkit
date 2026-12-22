@@ -46,7 +46,7 @@ class TimelineContextSelectDifficultyRequest(BaseModel):
 
     def __init__(
         self,
-        difficulty: StrictStr = _MODEL_FIELD_UNSET,
+        difficulty: str = _MODEL_FIELD_UNSET,
         timeline: TimelineContext = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -114,4 +114,6 @@ class TimelineContextSelectDifficultyRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineContextSelectDifficultyRequest.model_rebuild(raise_errors=False)
 

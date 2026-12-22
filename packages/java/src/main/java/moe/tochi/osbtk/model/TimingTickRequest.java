@@ -74,7 +74,6 @@ public class TimingTickRequest {
 
   public TimingTickRequest() {
   }
-
   /**
    * Creates a new {@code TimingTickRequest} with its required fields populated.
    *

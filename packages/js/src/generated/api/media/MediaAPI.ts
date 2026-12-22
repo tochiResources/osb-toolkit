@@ -17,57 +17,57 @@ import {
     type EncodeVideoRequest,
     EncodeVideoRequestFromJSON,
     EncodeVideoRequestToJSON,
-} from '../../models/api/media/EncodeVideoRequest';
+} from '../../models/index';
 import {
     type ExtractAudioRequest,
     ExtractAudioRequestFromJSON,
     ExtractAudioRequestToJSON,
-} from '../../models/api/media/ExtractAudioRequest';
+} from '../../models/index';
 import {
     type ExtractFramesRequest,
     ExtractFramesRequestFromJSON,
     ExtractFramesRequestToJSON,
-} from '../../models/api/media/ExtractFramesRequest';
+} from '../../models/index';
 import {
     type FrameResult,
     FrameResultFromJSON,
     FrameResultToJSON,
-} from '../../models/api/media/FrameResult';
+} from '../../models/index';
 import {
     type MediaInfo,
     MediaInfoFromJSON,
     MediaInfoToJSON,
-} from '../../models/media/MediaInfo';
+} from '../../models/index';
 import {
     type MediaInfoRequest,
     MediaInfoRequestFromJSON,
     MediaInfoRequestToJSON,
-} from '../../models/api/media/MediaInfoRequest';
+} from '../../models/index';
 import {
     type MediaSetToolsRequest,
     MediaSetToolsRequestFromJSON,
     MediaSetToolsRequestToJSON,
-} from '../../models/api/media/MediaSetToolsRequest';
+} from '../../models/index';
 import {
     type MediaTools,
     MediaToolsFromJSON,
     MediaToolsToJSON,
-} from '../../models/media/MediaTools';
+} from '../../models/index';
 import {
     type OkResult,
     OkResultFromJSON,
     OkResultToJSON,
-} from '../../models/api/core/OkResult';
+} from '../../models/index';
 import {
     type ResolvedMediaTools,
     ResolvedMediaToolsFromJSON,
     ResolvedMediaToolsToJSON,
-} from '../../models/media/ResolvedMediaTools';
+} from '../../models/index';
 import {
     type StoryboardVideoRequest,
     StoryboardVideoRequestFromJSON,
     StoryboardVideoRequestToJSON,
-} from '../../models/api/media/StoryboardVideoRequest';
+} from '../../models/index';
 
 /**
  * 

@@ -77,7 +77,6 @@ public class CommandRandomizeCommandsRequest {
 
   public CommandRandomizeCommandsRequest() {
   }
-
   /**
    * Creates a new {@code CommandRandomizeCommandsRequest} with its required fields populated.
    *

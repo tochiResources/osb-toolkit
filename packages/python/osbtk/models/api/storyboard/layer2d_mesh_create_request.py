@@ -20,10 +20,14 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.storyboard.layer2d import Layer2d
+from osbtk.models.api.storyboard.mesh2d_create_request import Mesh2dCreateRequest
 from osbtk.models.core.osb_origin import OsbOrigin
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
+
+_MODEL_FIELD_UNSET: Any = object()
+
 
 class Layer2dMeshCreateRequest(BaseModel):
     """
@@ -43,6 +47,16 @@ class Layer2dMeshCreateRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        layer: Layer2d = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if layer is not _MODEL_FIELD_UNSET:
+            data["layer"] = layer
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -118,4 +132,6 @@ class Layer2dMeshCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Layer2dMeshCreateRequest.model_rebuild(raise_errors=False)
 

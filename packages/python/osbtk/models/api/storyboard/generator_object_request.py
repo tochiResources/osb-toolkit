@@ -98,4 +98,6 @@ class GeneratorObjectRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+GeneratorObjectRequest.model_rebuild(raise_errors=False)
 

@@ -17,32 +17,32 @@ import {
     type AssetCopyPlan,
     AssetCopyPlanFromJSON,
     AssetCopyPlanToJSON,
-} from '../../models/project/AssetCopyPlan';
+} from '../../models/index';
 import {
     type AssetCopyPlanRequest,
     AssetCopyPlanRequestFromJSON,
     AssetCopyPlanRequestToJSON,
-} from '../../models/api/project/AssetCopyPlanRequest';
+} from '../../models/index';
 import {
     type AssetCopyRequest,
     AssetCopyRequestFromJSON,
     AssetCopyRequestToJSON,
-} from '../../models/api/project/AssetCopyRequest';
+} from '../../models/index';
 import {
     type AssetManifest,
     AssetManifestFromJSON,
     AssetManifestToJSON,
-} from '../../models/project/AssetManifest';
+} from '../../models/index';
 import {
     type AssetManifestRequest,
     AssetManifestRequestFromJSON,
     AssetManifestRequestToJSON,
-} from '../../models/api/project/AssetManifestRequest';
+} from '../../models/index';
 import {
     type IntResult,
     IntResultFromJSON,
     IntResultToJSON,
-} from '../../models/api/core/IntResult';
+} from '../../models/index';
 
 /**
  * 

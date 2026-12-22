@@ -45,8 +45,8 @@ class ImportEstimateComposition(BaseModel):
 
     def __init__(
         self,
-        layers: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        name: StrictStr = _MODEL_FIELD_UNSET,
+        layers: int = _MODEL_FIELD_UNSET,
+        name: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -104,4 +104,6 @@ class ImportEstimateComposition(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImportEstimateComposition.model_rebuild(raise_errors=False)
 

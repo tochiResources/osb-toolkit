@@ -86,7 +86,6 @@ public class StoryboardCommand {
 
   public StoryboardCommand() {
   }
-
   /**
    * Creates a new {@code StoryboardCommand} with its required fields populated.
    *

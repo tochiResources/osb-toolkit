@@ -83,7 +83,6 @@ public class Matrix4OrthographicRequest {
 
   public Matrix4OrthographicRequest() {
   }
-
   /**
    * Creates a new {@code Matrix4OrthographicRequest} with its required fields populated.
    *

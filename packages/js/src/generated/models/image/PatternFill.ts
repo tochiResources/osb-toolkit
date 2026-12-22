@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { ShapePatternKind } from './ShapePatternKind';
-import {
-    ShapePatternKindFromJSON,
-    ShapePatternKindFromJSONTyped,
-    ShapePatternKindToJSON,
-    ShapePatternKindToJSONTyped,
-} from './ShapePatternKind';
 import type { RgbaColor } from '../color/RgbaColor';
 import {
     RgbaColorFromJSON,
@@ -27,6 +20,13 @@ import {
     RgbaColorToJSON,
     RgbaColorToJSONTyped,
 } from '../color/RgbaColor';
+import type { ShapePatternKind } from './ShapePatternKind';
+import {
+    ShapePatternKindFromJSON,
+    ShapePatternKindFromJSONTyped,
+    ShapePatternKindToJSON,
+    ShapePatternKindToJSONTyped,
+} from './ShapePatternKind';
 
 /**
  * A pattern fill.

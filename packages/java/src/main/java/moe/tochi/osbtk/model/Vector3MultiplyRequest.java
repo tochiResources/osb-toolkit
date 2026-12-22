@@ -64,7 +64,6 @@ public class Vector3MultiplyRequest {
 
   public Vector3MultiplyRequest() {
   }
-
   /**
    * Creates a new {@code Vector3MultiplyRequest} with its required fields populated.
    *

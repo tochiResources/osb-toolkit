@@ -64,7 +64,6 @@ public class TimelineShiftRequest {
 
   public TimelineShiftRequest() {
   }
-
   /**
    * Creates a new {@code TimelineShiftRequest} with its required fields populated.
    *

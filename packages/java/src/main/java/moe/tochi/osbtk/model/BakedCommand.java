@@ -80,7 +80,6 @@ public class BakedCommand {
 
   public BakedCommand() {
   }
-
   /**
    * Creates a new {@code BakedCommand} with its required fields populated.
    *

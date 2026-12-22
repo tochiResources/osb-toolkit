@@ -73,7 +73,6 @@ public class RgbaColor {
 
   public RgbaColor() {
   }
-
   /**
    * Creates a new {@code RgbaColor} with its required fields populated.
    *

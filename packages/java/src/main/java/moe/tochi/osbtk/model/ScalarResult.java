@@ -58,7 +58,6 @@ public class ScalarResult {
 
   public ScalarResult() {
   }
-
   /**
    * Creates a new {@code ScalarResult} with its required fields populated.
    *

@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * A 4x4 matrix, column-major (OpenGL convention): element `m[col * 4 + row]`.
  * @export

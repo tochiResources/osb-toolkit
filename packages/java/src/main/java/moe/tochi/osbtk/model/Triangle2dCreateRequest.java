@@ -77,7 +77,6 @@ public class Triangle2dCreateRequest {
 
   public Triangle2dCreateRequest() {
   }
-
   /**
    * Creates a new {@code Triangle2dCreateRequest} with its required fields populated.
    *

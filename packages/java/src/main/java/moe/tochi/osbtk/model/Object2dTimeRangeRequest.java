@@ -59,6 +59,14 @@ public class Object2dTimeRangeRequest {
 
   public Object2dTimeRangeRequest() {
   }
+  /**
+   * Creates a new {@code Object2dTimeRangeRequest} with its required fields populated.
+   *
+   * @param _object the _object value
+   */
+  public Object2dTimeRangeRequest(Object2d _object) {
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+  }
 
   public Object2dTimeRangeRequest _object(@javax.annotation.Nonnull Object2d _object) {
     this._object = _object;

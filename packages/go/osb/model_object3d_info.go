@@ -47,7 +47,6 @@ type _Object3dInfo Object3dInfo
 // will change when the set of required properties is changed
 func NewObject3dInfo() *Object3dInfo {
 	this := Object3dInfo{}
-
 	return &this
 }
 

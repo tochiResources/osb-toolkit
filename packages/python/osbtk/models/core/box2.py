@@ -161,5 +161,7 @@ class Box2(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Box2.model_rebuild(raise_errors=False)
 Box2.Zero = Box2()
 Box2.ZERO = Box2.Zero

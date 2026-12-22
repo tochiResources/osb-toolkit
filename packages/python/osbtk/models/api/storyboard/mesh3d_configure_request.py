@@ -28,6 +28,7 @@ from osbtk.models.storyboard.mesh_face import MeshFace
 from osbtk.models.storyboard.object3d import Object3d
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.storyboard.sorter_type import SorterType
+from osbtk.models.api.storyboard.sprite3d_configure_request import Sprite3dConfigureRequest
 from osbtk.models.core.vector3 import Vector3
 from typing import Optional, Set
 from typing_extensions import Self
@@ -281,4 +282,6 @@ class Mesh3dConfigureRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Mesh3dConfigureRequest.model_rebuild(raise_errors=False)
 

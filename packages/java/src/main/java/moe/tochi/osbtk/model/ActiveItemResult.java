@@ -95,7 +95,6 @@ public class ActiveItemResult {
 
   public ActiveItemResult() {
   }
-
   /**
    * Creates a new {@code ActiveItemResult} with its required fields populated.
    *

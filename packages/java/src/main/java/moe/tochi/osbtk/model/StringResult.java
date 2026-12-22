@@ -58,7 +58,6 @@ public class StringResult {
 
   public StringResult() {
   }
-
   /**
    * Creates a new {@code StringResult} with its required fields populated.
    *

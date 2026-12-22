@@ -83,6 +83,18 @@ public class Node3dBoundsRequest {
 
   public Node3dBoundsRequest() {
   }
+  /**
+   * Creates a new {@code Node3dBoundsRequest} with its required fields populated.
+   *
+   * @param _object the _object value
+   * @param size the size value
+   * @param time the time value
+   */
+  public Node3dBoundsRequest(Object3d _object, Vector3 size, Double time) {
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+    this.size = java.util.Objects.requireNonNull(size, "size");
+    this.time = java.util.Objects.requireNonNull(time, "time");
+  }
 
   public Node3dBoundsRequest bounds(@javax.annotation.Nullable Box2 bounds) {
     this.bounds = bounds;

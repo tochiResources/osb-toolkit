@@ -45,7 +45,7 @@ class QuaternionFromAxisAngleRequest(BaseModel):
 
     def __init__(
         self,
-        angle: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        angle: float = _MODEL_FIELD_UNSET,
         axis: Vector3 = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -107,4 +107,6 @@ class QuaternionFromAxisAngleRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+QuaternionFromAxisAngleRequest.model_rebuild(raise_errors=False)
 

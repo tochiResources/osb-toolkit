@@ -72,7 +72,6 @@ public class ColorScaleRequest {
 
   public ColorScaleRequest() {
   }
-
   /**
    * Creates a new {@code ColorScaleRequest} with its required fields populated.
    *

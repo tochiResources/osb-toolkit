@@ -72,7 +72,6 @@ public class MaskSpriteRequest {
 
   public MaskSpriteRequest() {
   }
-
   /**
    * Creates a new {@code MaskSpriteRequest} with its required fields populated.
    *

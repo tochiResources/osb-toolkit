@@ -13,55 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { PatternFill } from './PatternFill';
-import {
-    PatternFillFromJSON,
-    PatternFillFromJSONTyped,
-    PatternFillToJSON,
-    PatternFillToJSONTyped,
-} from './PatternFill';
-import type { LineJoin } from './LineJoin';
-import {
-    LineJoinFromJSON,
-    LineJoinFromJSONTyped,
-    LineJoinToJSON,
-    LineJoinToJSONTyped,
-} from './LineJoin';
-import type { LinearGradient } from '../color/LinearGradient';
-import {
-    LinearGradientFromJSON,
-    LinearGradientFromJSONTyped,
-    LinearGradientToJSON,
-    LinearGradientToJSONTyped,
-} from '../color/LinearGradient';
-import type { StrokeTaper } from '../curve/StrokeTaper';
-import {
-    StrokeTaperFromJSON,
-    StrokeTaperFromJSONTyped,
-    StrokeTaperToJSON,
-    StrokeTaperToJSONTyped,
-} from '../curve/StrokeTaper';
-import type { CurveKind } from '../curve/CurveKind';
-import {
-    CurveKindFromJSON,
-    CurveKindFromJSONTyped,
-    CurveKindToJSON,
-    CurveKindToJSONTyped,
-} from '../curve/CurveKind';
-import type { Vector2 } from '../core/Vector2';
-import {
-    Vector2FromJSON,
-    Vector2FromJSONTyped,
-    Vector2ToJSON,
-    Vector2ToJSONTyped,
-} from '../core/Vector2';
-import type { GradientFill } from './GradientFill';
-import {
-    GradientFillFromJSON,
-    GradientFillFromJSONTyped,
-    GradientFillToJSON,
-    GradientFillToJSONTyped,
-} from './GradientFill';
 import type { BooleanOperation } from '../curve/BooleanOperation';
 import {
     BooleanOperationFromJSON,
@@ -69,6 +20,13 @@ import {
     BooleanOperationToJSON,
     BooleanOperationToJSONTyped,
 } from '../curve/BooleanOperation';
+import type { CurveKind } from '../curve/CurveKind';
+import {
+    CurveKindFromJSON,
+    CurveKindFromJSONTyped,
+    CurveKindToJSON,
+    CurveKindToJSONTyped,
+} from '../curve/CurveKind';
 import type { FillRule } from './FillRule';
 import {
     FillRuleFromJSON,
@@ -76,6 +34,20 @@ import {
     FillRuleToJSON,
     FillRuleToJSONTyped,
 } from './FillRule';
+import type { GradientFill } from './GradientFill';
+import {
+    GradientFillFromJSON,
+    GradientFillFromJSONTyped,
+    GradientFillToJSON,
+    GradientFillToJSONTyped,
+} from './GradientFill';
+import type { LinearGradient } from '../color/LinearGradient';
+import {
+    LinearGradientFromJSON,
+    LinearGradientFromJSONTyped,
+    LinearGradientToJSON,
+    LinearGradientToJSONTyped,
+} from '../color/LinearGradient';
 import type { LineCap } from './LineCap';
 import {
     LineCapFromJSON,
@@ -83,13 +55,20 @@ import {
     LineCapToJSON,
     LineCapToJSONTyped,
 } from './LineCap';
-import type { ShapeKind } from './ShapeKind';
+import type { LineJoin } from './LineJoin';
 import {
-    ShapeKindFromJSON,
-    ShapeKindFromJSONTyped,
-    ShapeKindToJSON,
-    ShapeKindToJSONTyped,
-} from './ShapeKind';
+    LineJoinFromJSON,
+    LineJoinFromJSONTyped,
+    LineJoinToJSON,
+    LineJoinToJSONTyped,
+} from './LineJoin';
+import type { PatternFill } from './PatternFill';
+import {
+    PatternFillFromJSON,
+    PatternFillFromJSONTyped,
+    PatternFillToJSON,
+    PatternFillToJSONTyped,
+} from './PatternFill';
 import type { RgbaColor } from '../color/RgbaColor';
 import {
     RgbaColorFromJSON,
@@ -97,6 +76,27 @@ import {
     RgbaColorToJSON,
     RgbaColorToJSONTyped,
 } from '../color/RgbaColor';
+import type { ShapeKind } from './ShapeKind';
+import {
+    ShapeKindFromJSON,
+    ShapeKindFromJSONTyped,
+    ShapeKindToJSON,
+    ShapeKindToJSONTyped,
+} from './ShapeKind';
+import type { StrokeTaper } from '../curve/StrokeTaper';
+import {
+    StrokeTaperFromJSON,
+    StrokeTaperFromJSONTyped,
+    StrokeTaperToJSON,
+    StrokeTaperToJSONTyped,
+} from '../curve/StrokeTaper';
+import type { Vector2 } from '../core/Vector2';
+import {
+    Vector2FromJSON,
+    Vector2FromJSONTyped,
+    Vector2ToJSON,
+    Vector2ToJSONTyped,
+} from '../core/Vector2';
 
 /**
  * A shape to draw.

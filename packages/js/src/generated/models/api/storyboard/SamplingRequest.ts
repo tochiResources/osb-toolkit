@@ -13,20 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
-import {
-    MotionSmoothingFromJSON,
-    MotionSmoothingFromJSONTyped,
-    MotionSmoothingToJSON,
-    MotionSmoothingToJSONTyped,
-} from '../../storyboard/MotionSmoothing';
-import type { RotateSampling } from '../../storyboard/RotateSampling';
-import {
-    RotateSamplingFromJSON,
-    RotateSamplingFromJSONTyped,
-    RotateSamplingToJSON,
-    RotateSamplingToJSONTyped,
-} from '../../storyboard/RotateSampling';
 import type { ColorSampling } from '../../storyboard/ColorSampling';
 import {
     ColorSamplingFromJSON,
@@ -41,34 +27,6 @@ import {
     CommandSamplingToJSON,
     CommandSamplingToJSONTyped,
 } from '../../storyboard/CommandSampling';
-import type { FadeSampling } from '../../storyboard/FadeSampling';
-import {
-    FadeSamplingFromJSON,
-    FadeSamplingFromJSONTyped,
-    FadeSamplingToJSON,
-    FadeSamplingToJSONTyped,
-} from '../../storyboard/FadeSampling';
-import type { MoveSampling } from '../../storyboard/MoveSampling';
-import {
-    MoveSamplingFromJSON,
-    MoveSamplingFromJSONTyped,
-    MoveSamplingToJSON,
-    MoveSamplingToJSONTyped,
-} from '../../storyboard/MoveSampling';
-import type { MoveYSampling } from '../../storyboard/MoveYSampling';
-import {
-    MoveYSamplingFromJSON,
-    MoveYSamplingFromJSONTyped,
-    MoveYSamplingToJSON,
-    MoveYSamplingToJSONTyped,
-} from '../../storyboard/MoveYSampling';
-import type { ScaleVecSampling } from '../../storyboard/ScaleVecSampling';
-import {
-    ScaleVecSamplingFromJSON,
-    ScaleVecSamplingFromJSONTyped,
-    ScaleVecSamplingToJSON,
-    ScaleVecSamplingToJSONTyped,
-} from '../../storyboard/ScaleVecSampling';
 import type { EasingBake } from '../../easing/EasingBake';
 import {
     EasingBakeFromJSON,
@@ -76,6 +34,27 @@ import {
     EasingBakeToJSON,
     EasingBakeToJSONTyped,
 } from '../../easing/EasingBake';
+import type { FadeSampling } from '../../storyboard/FadeSampling';
+import {
+    FadeSamplingFromJSON,
+    FadeSamplingFromJSONTyped,
+    FadeSamplingToJSON,
+    FadeSamplingToJSONTyped,
+} from '../../storyboard/FadeSampling';
+import type { MotionSmoothing } from '../../storyboard/MotionSmoothing';
+import {
+    MotionSmoothingFromJSON,
+    MotionSmoothingFromJSONTyped,
+    MotionSmoothingToJSON,
+    MotionSmoothingToJSONTyped,
+} from '../../storyboard/MotionSmoothing';
+import type { MoveSampling } from '../../storyboard/MoveSampling';
+import {
+    MoveSamplingFromJSON,
+    MoveSamplingFromJSONTyped,
+    MoveSamplingToJSON,
+    MoveSamplingToJSONTyped,
+} from '../../storyboard/MoveSampling';
 import type { MoveXSampling } from '../../storyboard/MoveXSampling';
 import {
     MoveXSamplingFromJSON,
@@ -83,6 +62,20 @@ import {
     MoveXSamplingToJSON,
     MoveXSamplingToJSONTyped,
 } from '../../storyboard/MoveXSampling';
+import type { MoveYSampling } from '../../storyboard/MoveYSampling';
+import {
+    MoveYSamplingFromJSON,
+    MoveYSamplingFromJSONTyped,
+    MoveYSamplingToJSON,
+    MoveYSamplingToJSONTyped,
+} from '../../storyboard/MoveYSampling';
+import type { RotateSampling } from '../../storyboard/RotateSampling';
+import {
+    RotateSamplingFromJSON,
+    RotateSamplingFromJSONTyped,
+    RotateSamplingToJSON,
+    RotateSamplingToJSONTyped,
+} from '../../storyboard/RotateSampling';
 import type { SamplingAlgorithm } from '../../storyboard/SamplingAlgorithm';
 import {
     SamplingAlgorithmFromJSON,
@@ -97,6 +90,13 @@ import {
     ScaleSamplingToJSON,
     ScaleSamplingToJSONTyped,
 } from '../../storyboard/ScaleSampling';
+import type { ScaleVecSampling } from '../../storyboard/ScaleVecSampling';
+import {
+    ScaleVecSamplingFromJSON,
+    ScaleVecSamplingFromJSONTyped,
+    ScaleVecSamplingToJSON,
+    ScaleVecSamplingToJSONTyped,
+} from '../../storyboard/ScaleVecSampling';
 
 /**
  * Create or configure the sampling of every generated command kind.

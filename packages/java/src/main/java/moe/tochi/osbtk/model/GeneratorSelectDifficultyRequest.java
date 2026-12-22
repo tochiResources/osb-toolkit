@@ -69,7 +69,6 @@ public class GeneratorSelectDifficultyRequest {
 
   public GeneratorSelectDifficultyRequest() {
   }
-
   /**
    * Creates a new {@code GeneratorSelectDifficultyRequest} with its required fields populated.
    *

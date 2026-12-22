@@ -114,6 +114,14 @@ public class SpriteOrientationBillboard {
 
   public SpriteOrientationBillboard() {
   }
+  /**
+   * Creates a new {@code SpriteOrientationBillboard} with its required fields populated.
+   *
+   * @param mode the mode value
+   */
+  public SpriteOrientationBillboard(ModeEnum mode) {
+    this.mode = java.util.Objects.requireNonNull(mode, "mode");
+  }
 
   public SpriteOrientationBillboard kind(@javax.annotation.Nullable BillboardKind kind) {
     this.kind = kind;

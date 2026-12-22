@@ -64,7 +64,6 @@ public class TextMeasureRequest {
 
   public TextMeasureRequest() {
   }
-
   /**
    * Creates a new {@code TextMeasureRequest} with its required fields populated.
    *

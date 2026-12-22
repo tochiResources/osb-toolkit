@@ -58,7 +58,6 @@ public class IoStreamIdRequest {
 
   public IoStreamIdRequest() {
   }
-
   /**
    * Creates a new {@code IoStreamIdRequest} with its required fields populated.
    *

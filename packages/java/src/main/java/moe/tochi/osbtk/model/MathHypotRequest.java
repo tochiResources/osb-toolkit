@@ -63,7 +63,6 @@ public class MathHypotRequest {
 
   public MathHypotRequest() {
   }
-
   /**
    * Creates a new {@code MathHypotRequest} with its required fields populated.
    *

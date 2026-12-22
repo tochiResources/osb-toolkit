@@ -59,6 +59,14 @@ public class Object3dTimeRangeRequest {
 
   public Object3dTimeRangeRequest() {
   }
+  /**
+   * Creates a new {@code Object3dTimeRangeRequest} with its required fields populated.
+   *
+   * @param _object the _object value
+   */
+  public Object3dTimeRangeRequest(Object3d _object) {
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+  }
 
   public Object3dTimeRangeRequest _object(@javax.annotation.Nonnull Object3d _object) {
     this._object = _object;

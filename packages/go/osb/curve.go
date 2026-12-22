@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// CurveService CurveAPI service
+// CurveService Curve service
 type CurveService service
 
 type CurveAPIArcRequest struct {

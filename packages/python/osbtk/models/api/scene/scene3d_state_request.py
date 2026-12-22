@@ -46,7 +46,7 @@ class Scene3dStateRequest(BaseModel):
     def __init__(
         self,
         scene: Scene3d = _MODEL_FIELD_UNSET,
-        time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        time: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -107,4 +107,6 @@ class Scene3dStateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Scene3dStateRequest.model_rebuild(raise_errors=False)
 

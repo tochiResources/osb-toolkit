@@ -65,7 +65,6 @@ public class WorldAddTimelineRequest {
 
   public WorldAddTimelineRequest() {
   }
-
   /**
    * Creates a new {@code WorldAddTimelineRequest} with its required fields populated.
    *

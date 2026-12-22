@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../../runtime';
+
 /**
  * Look up a sprite, animation or sample on a layer or group by index.
  * @export

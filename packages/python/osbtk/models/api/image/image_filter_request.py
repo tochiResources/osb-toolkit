@@ -44,8 +44,8 @@ class ImageFilterRequest(BaseModel):
 
     def __init__(
         self,
-        output: StrictStr = _MODEL_FIELD_UNSET,
-        path: StrictStr = _MODEL_FIELD_UNSET,
+        output: str = _MODEL_FIELD_UNSET,
+        path: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -103,4 +103,6 @@ class ImageFilterRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImageFilterRequest.model_rebuild(raise_errors=False)
 

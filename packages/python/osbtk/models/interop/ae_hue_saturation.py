@@ -94,4 +94,6 @@ class AeHueSaturation(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeHueSaturation.model_rebuild(raise_errors=False)
 

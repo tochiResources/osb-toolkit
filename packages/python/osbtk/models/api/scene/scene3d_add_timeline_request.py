@@ -111,4 +111,6 @@ class Scene3dAddTimelineRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Scene3dAddTimelineRequest.model_rebuild(raise_errors=False)
 

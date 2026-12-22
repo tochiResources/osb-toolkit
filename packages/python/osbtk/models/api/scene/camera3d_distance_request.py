@@ -46,7 +46,7 @@ class Camera3dDistanceRequest(BaseModel):
     def __init__(
         self,
         camera: Camera3d = _MODEL_FIELD_UNSET,
-        distance: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        distance: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -107,4 +107,6 @@ class Camera3dDistanceRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Camera3dDistanceRequest.model_rebuild(raise_errors=False)
 

@@ -21,10 +21,14 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from osbtk.models.beatmap.beatmap import Beatmap
+from osbtk.models.media.gameplay_create_options import GameplayCreateOptions
 from osbtk.models.media.gameplay_options import GameplayOptions
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
+
+_MODEL_FIELD_UNSET: Any = object()
+
 
 class LayerHitobjectsCreateRequest(BaseModel):
     """
@@ -46,6 +50,16 @@ class LayerHitobjectsCreateRequest(BaseModel):
         protected_namespaces=(),
     )
 
+
+    def __init__(
+        self,
+        layer: int = _MODEL_FIELD_UNSET,
+        **data: Any,
+    ) -> None:
+        """Initializes the model with its required fields populated."""
+        if layer is not _MODEL_FIELD_UNSET:
+            data["layer"] = layer
+        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -131,4 +145,6 @@ class LayerHitobjectsCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+LayerHitobjectsCreateRequest.model_rebuild(raise_errors=False)
 

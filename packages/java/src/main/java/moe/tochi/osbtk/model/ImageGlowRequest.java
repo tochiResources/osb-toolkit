@@ -74,6 +74,20 @@ public class ImageGlowRequest {
 
   public ImageGlowRequest() {
   }
+  /**
+   * Creates a new {@code ImageGlowRequest} with its required fields populated.
+   *
+   * @param color the color value
+   * @param radius the radius value
+   * @param output the output value
+   * @param path the path value
+   */
+  public ImageGlowRequest(ImageColor color, Integer radius, String output, String path) {
+    this.color = java.util.Objects.requireNonNull(color, "color");
+    this.radius = java.util.Objects.requireNonNull(radius, "radius");
+    this.output = java.util.Objects.requireNonNull(output, "output");
+    this.path = java.util.Objects.requireNonNull(path, "path");
+  }
 
   public ImageGlowRequest color(@javax.annotation.Nonnull ImageColor color) {
     this.color = color;

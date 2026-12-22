@@ -15,32 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.image.image_adjust_request import ImageAdjustRequest
-from osbtk.models.image.image_bevel import ImageBevel
-from osbtk.models.api.image.image_bevel_create_request import ImageBevelCreateRequest
-from osbtk.models.api.image.image_bevel_request import ImageBevelRequest
-from osbtk.models.image.image_color import ImageColor
-from osbtk.models.api.image.image_color_create_request import ImageColorCreateRequest
-from osbtk.models.image.image_drop_shadow import ImageDropShadow
-from osbtk.models.api.image.image_drop_shadow_create_request import ImageDropShadowCreateRequest
-from osbtk.models.api.image.image_drop_shadow_request import ImageDropShadowRequest
-from osbtk.models.api.image.image_filter_request import ImageFilterRequest
-from osbtk.models.image.image_glow import ImageGlow
-from osbtk.models.api.image.image_glow_create_request import ImageGlowCreateRequest
-from osbtk.models.api.image.image_glow_request import ImageGlowRequest
-from osbtk.models.image.image_gradient_map import ImageGradientMap
-from osbtk.models.api.image.image_gradient_map_create_request import ImageGradientMapCreateRequest
-from osbtk.models.api.image.image_gradient_map_request import ImageGradientMapRequest
-from osbtk.models.image.image_info import ImageInfo
-from osbtk.models.image.image_outline import ImageOutline
-from osbtk.models.api.image.image_outline_create_request import ImageOutlineCreateRequest
-from osbtk.models.api.image.image_outline_request import ImageOutlineRequest
-from osbtk.models.image.image_pattern import ImagePattern
-from osbtk.models.api.image.image_pattern_create_request import ImagePatternCreateRequest
-from osbtk.models.api.image.image_pattern_request import ImagePatternRequest
-from osbtk.models.api.image.image_process_request import ImageProcessRequest
-from osbtk.models.api.image.image_resize_request import ImageResizeRequest
-from osbtk.models.api.curve.path_request import PathRequest
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

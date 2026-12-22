@@ -59,7 +59,6 @@ public class CurveRequest {
 
   public CurveRequest() {
   }
-
   /**
    * Creates a new {@code CurveRequest} with its required fields populated.
    *

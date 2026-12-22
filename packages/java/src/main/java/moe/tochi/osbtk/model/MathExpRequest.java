@@ -58,7 +58,6 @@ public class MathExpRequest {
 
   public MathExpRequest() {
   }
-
   /**
    * Creates a new {@code MathExpRequest} with its required fields populated.
    *

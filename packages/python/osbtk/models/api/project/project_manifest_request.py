@@ -102,4 +102,6 @@ class ProjectManifestRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ProjectManifestRequest.model_rebuild(raise_errors=False)
 

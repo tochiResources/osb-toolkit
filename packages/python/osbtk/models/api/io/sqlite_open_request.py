@@ -104,4 +104,6 @@ class SqliteOpenRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SqliteOpenRequest.model_rebuild(raise_errors=False)
 

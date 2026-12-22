@@ -17,132 +17,132 @@ import {
     type ImageAdjustRequest,
     ImageAdjustRequestFromJSON,
     ImageAdjustRequestToJSON,
-} from '../../models/api/image/ImageAdjustRequest';
+} from '../../models/index';
 import {
     type ImageBevel,
     ImageBevelFromJSON,
     ImageBevelToJSON,
-} from '../../models/image/ImageBevel';
+} from '../../models/index';
 import {
     type ImageBevelCreateRequest,
     ImageBevelCreateRequestFromJSON,
     ImageBevelCreateRequestToJSON,
-} from '../../models/api/image/ImageBevelCreateRequest';
+} from '../../models/index';
 import {
     type ImageBevelRequest,
     ImageBevelRequestFromJSON,
     ImageBevelRequestToJSON,
-} from '../../models/api/image/ImageBevelRequest';
+} from '../../models/index';
 import {
     type ImageColor,
     ImageColorFromJSON,
     ImageColorToJSON,
-} from '../../models/image/ImageColor';
+} from '../../models/index';
 import {
     type ImageColorCreateRequest,
     ImageColorCreateRequestFromJSON,
     ImageColorCreateRequestToJSON,
-} from '../../models/api/image/ImageColorCreateRequest';
+} from '../../models/index';
 import {
     type ImageDropShadow,
     ImageDropShadowFromJSON,
     ImageDropShadowToJSON,
-} from '../../models/image/ImageDropShadow';
+} from '../../models/index';
 import {
     type ImageDropShadowCreateRequest,
     ImageDropShadowCreateRequestFromJSON,
     ImageDropShadowCreateRequestToJSON,
-} from '../../models/api/image/ImageDropShadowCreateRequest';
+} from '../../models/index';
 import {
     type ImageDropShadowRequest,
     ImageDropShadowRequestFromJSON,
     ImageDropShadowRequestToJSON,
-} from '../../models/api/image/ImageDropShadowRequest';
+} from '../../models/index';
 import {
     type ImageFilterRequest,
     ImageFilterRequestFromJSON,
     ImageFilterRequestToJSON,
-} from '../../models/api/image/ImageFilterRequest';
+} from '../../models/index';
 import {
     type ImageGlow,
     ImageGlowFromJSON,
     ImageGlowToJSON,
-} from '../../models/image/ImageGlow';
+} from '../../models/index';
 import {
     type ImageGlowCreateRequest,
     ImageGlowCreateRequestFromJSON,
     ImageGlowCreateRequestToJSON,
-} from '../../models/api/image/ImageGlowCreateRequest';
+} from '../../models/index';
 import {
     type ImageGlowRequest,
     ImageGlowRequestFromJSON,
     ImageGlowRequestToJSON,
-} from '../../models/api/image/ImageGlowRequest';
+} from '../../models/index';
 import {
     type ImageGradientMap,
     ImageGradientMapFromJSON,
     ImageGradientMapToJSON,
-} from '../../models/image/ImageGradientMap';
+} from '../../models/index';
 import {
     type ImageGradientMapCreateRequest,
     ImageGradientMapCreateRequestFromJSON,
     ImageGradientMapCreateRequestToJSON,
-} from '../../models/api/image/ImageGradientMapCreateRequest';
+} from '../../models/index';
 import {
     type ImageGradientMapRequest,
     ImageGradientMapRequestFromJSON,
     ImageGradientMapRequestToJSON,
-} from '../../models/api/image/ImageGradientMapRequest';
+} from '../../models/index';
 import {
     type ImageInfo,
     ImageInfoFromJSON,
     ImageInfoToJSON,
-} from '../../models/image/ImageInfo';
+} from '../../models/index';
 import {
     type ImageOutline,
     ImageOutlineFromJSON,
     ImageOutlineToJSON,
-} from '../../models/image/ImageOutline';
+} from '../../models/index';
 import {
     type ImageOutlineCreateRequest,
     ImageOutlineCreateRequestFromJSON,
     ImageOutlineCreateRequestToJSON,
-} from '../../models/api/image/ImageOutlineCreateRequest';
+} from '../../models/index';
 import {
     type ImageOutlineRequest,
     ImageOutlineRequestFromJSON,
     ImageOutlineRequestToJSON,
-} from '../../models/api/image/ImageOutlineRequest';
+} from '../../models/index';
 import {
     type ImagePattern,
     ImagePatternFromJSON,
     ImagePatternToJSON,
-} from '../../models/image/ImagePattern';
+} from '../../models/index';
 import {
     type ImagePatternCreateRequest,
     ImagePatternCreateRequestFromJSON,
     ImagePatternCreateRequestToJSON,
-} from '../../models/api/image/ImagePatternCreateRequest';
+} from '../../models/index';
 import {
     type ImagePatternRequest,
     ImagePatternRequestFromJSON,
     ImagePatternRequestToJSON,
-} from '../../models/api/image/ImagePatternRequest';
+} from '../../models/index';
 import {
     type ImageProcessRequest,
     ImageProcessRequestFromJSON,
     ImageProcessRequestToJSON,
-} from '../../models/api/image/ImageProcessRequest';
+} from '../../models/index';
 import {
     type ImageResizeRequest,
     ImageResizeRequestFromJSON,
     ImageResizeRequestToJSON,
-} from '../../models/api/image/ImageResizeRequest';
+} from '../../models/index';
 import {
     type PathRequest,
     PathRequestFromJSON,
     PathRequestToJSON,
-} from '../../models/api/curve/PathRequest';
+} from '../../models/index';
 
 /**
  * 

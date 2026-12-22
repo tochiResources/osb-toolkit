@@ -58,7 +58,6 @@ public class MathRadiansRequest {
 
   public MathRadiansRequest() {
   }
-
   /**
    * Creates a new {@code MathRadiansRequest} with its required fields populated.
    *

@@ -64,7 +64,6 @@ public class Camera3dLinearizeZRequest {
 
   public Camera3dLinearizeZRequest() {
   }
-
   /**
    * Creates a new {@code Camera3dLinearizeZRequest} with its required fields populated.
    *

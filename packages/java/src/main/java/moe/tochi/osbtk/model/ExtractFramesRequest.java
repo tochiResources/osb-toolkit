@@ -105,7 +105,6 @@ public class ExtractFramesRequest {
 
   public ExtractFramesRequest() {
   }
-
   /**
    * Creates a new {@code ExtractFramesRequest} with its required fields populated.
    *

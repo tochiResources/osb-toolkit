@@ -105,4 +105,6 @@ class Object3dWriteOsbRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Object3dWriteOsbRequest.model_rebuild(raise_errors=False)
 

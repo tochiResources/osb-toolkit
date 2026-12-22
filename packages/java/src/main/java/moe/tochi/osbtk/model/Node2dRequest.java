@@ -59,6 +59,14 @@ public class Node2dRequest {
 
   public Node2dRequest() {
   }
+  /**
+   * Creates a new {@code Node2dRequest} with its required fields populated.
+   *
+   * @param _object the _object value
+   */
+  public Node2dRequest(Object2d _object) {
+    this._object = java.util.Objects.requireNonNull(_object, "_object");
+  }
 
   public Node2dRequest _object(@javax.annotation.Nonnull Object2d _object) {
     this._object = _object;

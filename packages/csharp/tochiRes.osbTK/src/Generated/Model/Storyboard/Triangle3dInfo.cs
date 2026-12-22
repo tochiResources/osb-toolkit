@@ -34,7 +34,6 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "Triangle3dInfo")]
     public partial class Triangle3dInfo : Sprite3dInfo, IValidatableObject
     {
-
         /// <summary>
         /// Initializes a new instance of the <see cref="Triangle3dInfo" /> class.
         /// </summary>

@@ -108,6 +108,14 @@ public class SpriteProjectionAffine {
 
   public SpriteProjectionAffine() {
   }
+  /**
+   * Creates a new {@code SpriteProjectionAffine} with its required fields populated.
+   *
+   * @param mode the mode value
+   */
+  public SpriteProjectionAffine(ModeEnum mode) {
+    this.mode = java.util.Objects.requireNonNull(mode, "mode");
+  }
 
   public SpriteProjectionAffine mode(@javax.annotation.Nonnull ModeEnum mode) {
     this.mode = mode;

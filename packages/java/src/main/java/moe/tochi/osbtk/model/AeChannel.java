@@ -71,7 +71,6 @@ public class AeChannel {
 
   public AeChannel() {
   }
-
   /**
    * Creates a new {@code AeChannel} with its required fields populated.
    *

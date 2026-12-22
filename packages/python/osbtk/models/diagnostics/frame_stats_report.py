@@ -51,7 +51,7 @@ class FrameStatsReport(BaseModel):
 
     def __init__(
         self,
-        frames: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        frames: int = _MODEL_FIELD_UNSET,
         peak_batches: FrameStats = _MODEL_FIELD_UNSET,
         peak_commands: FrameStats = _MODEL_FIELD_UNSET,
         peak_hidden_commands: FrameStats = _MODEL_FIELD_UNSET,
@@ -148,4 +148,6 @@ class FrameStatsReport(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+FrameStatsReport.model_rebuild(raise_errors=False)
 

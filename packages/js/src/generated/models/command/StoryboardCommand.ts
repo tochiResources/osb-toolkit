@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { StoryboardCommandKind } from './StoryboardCommandKind';
-import {
-    StoryboardCommandKindFromJSON,
-    StoryboardCommandKindFromJSONTyped,
-    StoryboardCommandKindToJSON,
-    StoryboardCommandKindToJSONTyped,
-} from './StoryboardCommandKind';
 import type { CommandValue } from './CommandValue';
 import {
     CommandValueFromJSON,
@@ -34,6 +27,13 @@ import {
     EasingValueToJSON,
     EasingValueToJSONTyped,
 } from '../easing/EasingValue';
+import type { StoryboardCommandKind } from './StoryboardCommandKind';
+import {
+    StoryboardCommandKindFromJSON,
+    StoryboardCommandKindFromJSONTyped,
+    StoryboardCommandKindToJSON,
+    StoryboardCommandKindToJSONTyped,
+} from './StoryboardCommandKind';
 
 /**
  * A single time-based command on a sprite timeline.

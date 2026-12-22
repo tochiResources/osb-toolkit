@@ -73,14 +73,13 @@ public class Quaternion {
 
   public Quaternion() {
   }
-
   /**
    * Creates a new {@code Quaternion} with its required fields populated.
    *
-   * @param w the w value
    * @param x the x value
    * @param y the y value
    * @param z the z value
+   * @param w the w value
    */
   public Quaternion(Double x, Double y, Double z, Double w) {
     this.x = java.util.Objects.requireNonNull(x, "x");

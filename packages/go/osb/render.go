@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// RenderService RenderAPI service
+// RenderService Render service
 type RenderService service
 
 type RenderAPIPlanBakesRequest struct {

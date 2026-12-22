@@ -108,6 +108,14 @@ public class CommandValueNone {
 
   public CommandValueNone() {
   }
+  /**
+   * Creates a new {@code CommandValueNone} with its required fields populated.
+   *
+   * @param kind the kind value
+   */
+  public CommandValueNone(KindEnum kind) {
+    this.kind = java.util.Objects.requireNonNull(kind, "kind");
+  }
 
   public CommandValueNone kind(@javax.annotation.Nonnull KindEnum kind) {
     this.kind = kind;

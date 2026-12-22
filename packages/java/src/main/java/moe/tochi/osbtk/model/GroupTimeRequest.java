@@ -63,7 +63,6 @@ public class GroupTimeRequest {
 
   public GroupTimeRequest() {
   }
-
   /**
    * Creates a new {@code GroupTimeRequest} with its required fields populated.
    *

@@ -60,7 +60,7 @@ class Sprite2dCreateRequest(BaseModel):
 
     def __init__(
         self,
-        texture_path: StrictStr = _MODEL_FIELD_UNSET,
+        texture_path: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -169,4 +169,6 @@ class Sprite2dCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Sprite2dCreateRequest.model_rebuild(raise_errors=False)
 

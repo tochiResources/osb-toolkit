@@ -400,15 +400,6 @@ public class Object3d {
   public Object3d() {
   }
 
-  public Object3d(
-     Long id, 
-     Integer index
-  ) {
-    this();
-    this.id = id;
-    this.index = index;
-  }
-
   public Object3d activeSpans(@javax.annotation.Nullable List<ActiveSpan> activeSpans) {
     this.activeSpans = activeSpans;
     return this;

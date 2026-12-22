@@ -15,26 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.api.easing.apply_easing_request import ApplyEasingRequest
-from osbtk.models.api.easing.easing_amplify_bezier_request import EasingAmplifyBezierRequest
-from osbtk.models.api.easing.easing_amplify_easing_request import EasingAmplifyEasingRequest
-from osbtk.models.api.easing.easing_bezier_value_request import EasingBezierValueRequest
-from osbtk.models.api.easing.easing_blend_easing_request import EasingBlendEasingRequest
-from osbtk.models.api.easing.easing_compose_easing_request import EasingComposeEasingRequest
-from osbtk.models.api.easing.easing_mirror_easing_request import EasingMirrorEasingRequest
-from osbtk.models.api.easing.easing_ping_pong_easing_request import EasingPingPongEasingRequest
-from osbtk.models.api.easing.easing_remap_easing_request import EasingRemapEasingRequest
-from osbtk.models.api.easing.easing_repeat_easing_request import EasingRepeatEasingRequest
-from osbtk.models.api.easing.easing_result import EasingResult
-from osbtk.models.api.easing.easing_reverse_easing_request import EasingReverseEasingRequest
-from osbtk.models.api.easing.easing_sample_bezier_request import EasingSampleBezierRequest
-from osbtk.models.api.easing.easing_sample_easing_request import EasingSampleEasingRequest
-from osbtk.models.api.easing.easing_stagger_easing_request import EasingStaggerEasingRequest
-from osbtk.models.api.easing.easing_stretch_easing_request import EasingStretchEasingRequest
-from osbtk.models.api.easing.easing_value_request import EasingValueRequest
-from osbtk.models.api.core.helper_request import HelperRequest
-from osbtk.models.api.core.helper_result import HelperResult
-from osbtk.models.api.core.number_list_result import NumberListResult
+from osbtk.models import *
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse

@@ -68,7 +68,6 @@ public class ImageAdjustRequest {
 
   public ImageAdjustRequest() {
   }
-
   /**
    * Creates a new {@code ImageAdjustRequest} with its required fields populated.
    *

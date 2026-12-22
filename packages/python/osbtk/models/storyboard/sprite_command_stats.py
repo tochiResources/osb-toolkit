@@ -64,24 +64,24 @@ class SpriteCommandStats(BaseModel):
     def __init__(
         self,
         by_kind: List[CommandKindStats] = _MODEL_FIELD_UNSET,
-        command_cost: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        command_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        end_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        has_anchor_command: StrictBool = _MODEL_FIELD_UNSET,
-        has_color_command: StrictBool = _MODEL_FIELD_UNSET,
-        has_fade_command: StrictBool = _MODEL_FIELD_UNSET,
-        has_incompatible_commands: StrictBool = _MODEL_FIELD_UNSET,
-        has_move_command: StrictBool = _MODEL_FIELD_UNSET,
-        has_move_x_command: StrictBool = _MODEL_FIELD_UNSET,
-        has_move_y_command: StrictBool = _MODEL_FIELD_UNSET,
-        has_overlapped_commands: StrictBool = _MODEL_FIELD_UNSET,
-        has_parameter_command: StrictBool = _MODEL_FIELD_UNSET,
-        has_rotate_command: StrictBool = _MODEL_FIELD_UNSET,
-        has_scale_command: StrictBool = _MODEL_FIELD_UNSET,
-        has_scale_vec_command: StrictBool = _MODEL_FIELD_UNSET,
-        loop_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        start_time: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        trigger_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        command_cost: float = _MODEL_FIELD_UNSET,
+        command_count: int = _MODEL_FIELD_UNSET,
+        end_time: float = _MODEL_FIELD_UNSET,
+        has_anchor_command: bool = _MODEL_FIELD_UNSET,
+        has_color_command: bool = _MODEL_FIELD_UNSET,
+        has_fade_command: bool = _MODEL_FIELD_UNSET,
+        has_incompatible_commands: bool = _MODEL_FIELD_UNSET,
+        has_move_command: bool = _MODEL_FIELD_UNSET,
+        has_move_x_command: bool = _MODEL_FIELD_UNSET,
+        has_move_y_command: bool = _MODEL_FIELD_UNSET,
+        has_overlapped_commands: bool = _MODEL_FIELD_UNSET,
+        has_parameter_command: bool = _MODEL_FIELD_UNSET,
+        has_rotate_command: bool = _MODEL_FIELD_UNSET,
+        has_scale_command: bool = _MODEL_FIELD_UNSET,
+        has_scale_vec_command: bool = _MODEL_FIELD_UNSET,
+        loop_count: int = _MODEL_FIELD_UNSET,
+        start_time: float = _MODEL_FIELD_UNSET,
+        trigger_count: int = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -196,4 +196,6 @@ class SpriteCommandStats(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+SpriteCommandStats.model_rebuild(raise_errors=False)
 

@@ -64,7 +64,6 @@ public class OptimizeResult {
 
   public OptimizeResult() {
   }
-
   /**
    * Creates a new {@code OptimizeResult} with its required fields populated.
    *

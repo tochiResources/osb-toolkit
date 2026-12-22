@@ -47,7 +47,7 @@ class StrokeRequest(BaseModel):
     def __init__(
         self,
         points: List[Vector2] = _MODEL_FIELD_UNSET,
-        width: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        width: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -117,4 +117,6 @@ class StrokeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+StrokeRequest.model_rebuild(raise_errors=False)
 

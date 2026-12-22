@@ -122,4 +122,6 @@ class BooleanRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+BooleanRequest.model_rebuild(raise_errors=False)
 

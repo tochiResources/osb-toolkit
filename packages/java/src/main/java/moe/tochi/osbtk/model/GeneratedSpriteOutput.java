@@ -85,7 +85,6 @@ public class GeneratedSpriteOutput {
 
   public GeneratedSpriteOutput() {
   }
-
   /**
    * Creates a new {@code GeneratedSpriteOutput} with its required fields populated.
    *

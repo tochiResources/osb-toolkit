@@ -56,6 +56,15 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
+        /// Initializes a new instance of Layer3dMeshCreateRequest with its required fields.
+        /// </summary>
+        /// <param name="Layer">The Layer value.</param>
+        public Layer3dMeshCreateRequest(Layer3d Layer)
+        {
+            this.Layer = Layer;
+        }
+
+        /// <summary>
         /// A label for debugging.
         /// </summary>
         /// <value>A label for debugging.</value>

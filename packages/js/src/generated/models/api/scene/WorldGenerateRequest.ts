@@ -13,13 +13,6 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { World } from '../../scene/World';
-import {
-    WorldFromJSON,
-    WorldFromJSONTyped,
-    WorldToJSON,
-    WorldToJSONTyped,
-} from '../../scene/World';
 import type { BakeOptions } from '../../scene/BakeOptions';
 import {
     BakeOptionsFromJSON,
@@ -27,6 +20,13 @@ import {
     BakeOptionsToJSON,
     BakeOptionsToJSONTyped,
 } from '../../scene/BakeOptions';
+import type { World } from '../../scene/World';
+import {
+    WorldFromJSON,
+    WorldFromJSONTyped,
+    WorldToJSON,
+    WorldToJSONTyped,
+} from '../../scene/World';
 
 /**
  * Wire request for `World.generate` with its payload fields.

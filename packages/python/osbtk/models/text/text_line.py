@@ -47,10 +47,10 @@ class TextLine(BaseModel):
 
     def __init__(
         self,
-        baseline: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        baseline: float = _MODEL_FIELD_UNSET,
         position: Vector2 = _MODEL_FIELD_UNSET,
         size: Vector2 = _MODEL_FIELD_UNSET,
-        text: StrictStr = _MODEL_FIELD_UNSET,
+        text: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -120,4 +120,6 @@ class TextLine(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TextLine.model_rebuild(raise_errors=False)
 

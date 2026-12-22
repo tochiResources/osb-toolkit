@@ -64,7 +64,6 @@ public class IoSetModifiedRequest {
 
   public IoSetModifiedRequest() {
   }
-
   /**
    * Creates a new {@code IoSetModifiedRequest} with its required fields populated.
    *

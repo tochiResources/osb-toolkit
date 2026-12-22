@@ -61,26 +61,6 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Sprite2dInfo extends Node2dInfo {
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
   public static final String SERIALIZED_NAME_ADDITIVE = "additive";
   @SerializedName(SERIALIZED_NAME_ADDITIVE)
   @javax.annotation.Nullable
@@ -108,73 +88,6 @@ public class Sprite2dInfo extends Node2dInfo {
 
   public Sprite2dInfo() {
   }
-
-  public Sprite2dInfo(
-     Integer index
-  ) {
-    this();
-    super.setIndex(index);
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

@@ -44,8 +44,8 @@ class AssetCopyEntry(BaseModel):
 
     def __init__(
         self,
-        source: StrictStr = _MODEL_FIELD_UNSET,
-        target: StrictStr = _MODEL_FIELD_UNSET,
+        source: str = _MODEL_FIELD_UNSET,
+        target: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -103,4 +103,6 @@ class AssetCopyEntry(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AssetCopyEntry.model_rebuild(raise_errors=False)
 

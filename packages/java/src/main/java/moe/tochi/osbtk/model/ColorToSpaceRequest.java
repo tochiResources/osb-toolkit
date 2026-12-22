@@ -66,7 +66,6 @@ public class ColorToSpaceRequest {
 
   public ColorToSpaceRequest() {
   }
-
   /**
    * Creates a new {@code ColorToSpaceRequest} with its required fields populated.
    *

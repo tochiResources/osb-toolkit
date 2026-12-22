@@ -102,4 +102,6 @@ class ControlPointValueRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ControlPointValueRequest.model_rebuild(raise_errors=False)
 

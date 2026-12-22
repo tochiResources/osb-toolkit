@@ -13,6 +13,7 @@
  */
 
 import { mapValues } from '../../runtime';
+
 /**
  * A One Euro filter that removes jitter from sampled motion (such as tracking
  * data) before it is reduced: an exponential smoother whose cutoff rises with

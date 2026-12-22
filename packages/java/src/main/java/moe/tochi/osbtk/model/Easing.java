@@ -64,7 +64,6 @@ public class Easing {
 
   public Easing() {
   }
-
   public Easing(OsbEasing value) {
     this(value, 1.0);
   }

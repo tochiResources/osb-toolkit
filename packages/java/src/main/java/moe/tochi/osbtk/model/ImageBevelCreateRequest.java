@@ -69,6 +69,18 @@ public class ImageBevelCreateRequest {
 
   public ImageBevelCreateRequest() {
   }
+  /**
+   * Creates a new {@code ImageBevelCreateRequest} with its required fields populated.
+   *
+   * @param highlight the highlight value
+   * @param shadow the shadow value
+   * @param strength the strength value
+   */
+  public ImageBevelCreateRequest(ImageColor highlight, ImageColor shadow, Integer strength) {
+    this.highlight = java.util.Objects.requireNonNull(highlight, "highlight");
+    this.shadow = java.util.Objects.requireNonNull(shadow, "shadow");
+    this.strength = java.util.Objects.requireNonNull(strength, "strength");
+  }
 
   public ImageBevelCreateRequest highlight(@javax.annotation.Nonnull ImageColor highlight) {
     this.highlight = highlight;

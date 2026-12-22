@@ -121,4 +121,6 @@ class Mask(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Mask.model_rebuild(raise_errors=False)
 

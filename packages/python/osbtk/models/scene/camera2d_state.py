@@ -21,13 +21,13 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.color.color4 import Color4
+from osbtk.models.storyboard.node2d_state import Node2dState
 from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.storyboard.node2d_state import Node2dState
 class Camera2dState(Node2dState):
     """
     Sampled state of a 2D camera.
@@ -134,4 +134,6 @@ class Camera2dState(Node2dState):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Camera2dState.model_rebuild(raise_errors=False)
 

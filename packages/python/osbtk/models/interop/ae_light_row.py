@@ -139,4 +139,6 @@ class AeLightRow(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AeLightRow.model_rebuild(raise_errors=False)
 

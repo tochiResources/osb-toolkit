@@ -106,4 +106,6 @@ class Node2dCreateRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Node2dCreateRequest.model_rebuild(raise_errors=False)
 

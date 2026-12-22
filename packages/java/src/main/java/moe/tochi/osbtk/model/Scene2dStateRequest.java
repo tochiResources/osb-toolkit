@@ -64,7 +64,6 @@ public class Scene2dStateRequest {
 
   public Scene2dStateRequest() {
   }
-
   /**
    * Creates a new {@code Scene2dStateRequest} with its required fields populated.
    *

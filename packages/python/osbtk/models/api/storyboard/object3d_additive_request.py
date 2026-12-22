@@ -16,18 +16,19 @@ from __future__ import annotations
 import pprint
 import re  # noqa: F401
 import json
+from pydantic import field_validator
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
+from osbtk.models.easing.easing import Easing
 from osbtk.models.easing.easing_value import EasingValue
 from osbtk.models.storyboard.object3d import Object3d
+from osbtk.models.easing.osb_easing import OsbEasing
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-from osbtk.models.easing.osb_easing import OsbEasing
-from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
-from osbtk.models.easing.easing import Easing
 class Object3dAdditiveRequest(BaseModel):
     """
     An additive-blend mutation request for a 3D sprite.
@@ -55,7 +56,6 @@ class Object3dAdditiveRequest(BaseModel):
         if isinstance(value, (OsbEasing, CubicBezierEasing, Easing)):
             return EasingValue(value)
         return value
-
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
         return pprint.pformat(self.model_dump(by_alias=True))
@@ -123,4 +123,6 @@ class Object3dAdditiveRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Object3dAdditiveRequest.model_rebuild(raise_errors=False)
 

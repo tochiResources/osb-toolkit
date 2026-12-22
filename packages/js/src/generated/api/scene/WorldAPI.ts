@@ -17,57 +17,57 @@ import {
     type ActiveItemResult,
     ActiveItemResultFromJSON,
     ActiveItemResultToJSON,
-} from '../../models/api/timeline/ActiveItemResult';
+} from '../../models/index';
 import {
     type Storyboard,
     StoryboardFromJSON,
     StoryboardToJSON,
-} from '../../models/storyboard/Storyboard';
+} from '../../models/index';
 import {
     type TimeRangeResult,
     TimeRangeResultFromJSON,
     TimeRangeResultToJSON,
-} from '../../models/api/timeline/TimeRangeResult';
+} from '../../models/index';
 import {
     type World,
     WorldFromJSON,
     WorldToJSON,
-} from '../../models/scene/World';
+} from '../../models/index';
 import {
     type WorldAddCameraRequest,
     WorldAddCameraRequestFromJSON,
     WorldAddCameraRequestToJSON,
-} from '../../models/api/scene/WorldAddCameraRequest';
+} from '../../models/index';
 import {
     type WorldAddSceneRequest,
     WorldAddSceneRequestFromJSON,
     WorldAddSceneRequestToJSON,
-} from '../../models/api/scene/WorldAddSceneRequest';
+} from '../../models/index';
 import {
     type WorldAddTimelineRequest,
     WorldAddTimelineRequestFromJSON,
     WorldAddTimelineRequestToJSON,
-} from '../../models/api/scene/WorldAddTimelineRequest';
+} from '../../models/index';
 import {
     type WorldGenerateRequest,
     WorldGenerateRequestFromJSON,
     WorldGenerateRequestToJSON,
-} from '../../models/api/scene/WorldGenerateRequest';
+} from '../../models/index';
 import {
     type WorldRequest,
     WorldRequestFromJSON,
     WorldRequestToJSON,
-} from '../../models/api/scene/WorldRequest';
+} from '../../models/index';
 import {
     type WorldSpaceResult,
     WorldSpaceResultFromJSON,
     WorldSpaceResultToJSON,
-} from '../../models/api/scene/WorldSpaceResult';
+} from '../../models/index';
 import {
     type WorldTimeRequest,
     WorldTimeRequestFromJSON,
     WorldTimeRequestToJSON,
-} from '../../models/api/scene/WorldTimeRequest';
+} from '../../models/index';
 
 /**
  * 

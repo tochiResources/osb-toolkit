@@ -43,7 +43,7 @@ class MathDegreesRequest(BaseModel):
 
     def __init__(
         self,
-        radians: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        radians: float = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -98,4 +98,6 @@ class MathDegreesRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MathDegreesRequest.model_rebuild(raise_errors=False)
 

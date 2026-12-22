@@ -84,7 +84,6 @@ public class KeyframeMergeKeyframesRequest {
 
   public KeyframeMergeKeyframesRequest() {
   }
-
   /**
    * Creates a new {@code KeyframeMergeKeyframesRequest} with its required fields populated.
    *

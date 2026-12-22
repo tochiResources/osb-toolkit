@@ -46,7 +46,7 @@ class TimelineSliceRequest(BaseModel):
 
     def __init__(
         self,
-        start: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
+        start: float = _MODEL_FIELD_UNSET,
         timeline: TimelineTree = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
@@ -114,4 +114,6 @@ class TimelineSliceRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineSliceRequest.model_rebuild(raise_errors=False)
 

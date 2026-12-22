@@ -47,7 +47,7 @@ class ProjectUnpackFolderRequest(BaseModel):
 
     def __init__(
         self,
-        target: StrictStr = _MODEL_FIELD_UNSET,
+        target: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -115,4 +115,6 @@ class ProjectUnpackFolderRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ProjectUnpackFolderRequest.model_rebuild(raise_errors=False)
 

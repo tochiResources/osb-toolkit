@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// AdapterService AdapterAPI service
+// AdapterService Adapter service
 type AdapterService service
 
 type AdapterAPIGetRequest struct {

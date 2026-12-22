@@ -110,7 +110,6 @@ public class TextGlyph {
 
   public TextGlyph() {
   }
-
   /**
    * Creates a new {@code TextGlyph} with its required fields populated.
    *

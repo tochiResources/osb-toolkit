@@ -97,4 +97,6 @@ class MediaTools(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+MediaTools.model_rebuild(raise_errors=False)
 

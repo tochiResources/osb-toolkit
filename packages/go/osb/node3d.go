@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Node3dService Node3dAPI service
+// Node3dService Node3d service
 type Node3dService service
 
 type Node3dAPIAdditiveRequest struct {

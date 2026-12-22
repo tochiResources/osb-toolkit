@@ -139,4 +139,6 @@ class ColorRandomizeRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ColorRandomizeRequest.model_rebuild(raise_errors=False)
 

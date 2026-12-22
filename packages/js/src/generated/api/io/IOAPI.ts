@@ -17,187 +17,187 @@ import {
     type Beatmap,
     BeatmapFromJSON,
     BeatmapToJSON,
-} from '../../models/beatmap/Beatmap';
+} from '../../models/index';
 import {
     type BoolResult,
     BoolResultFromJSON,
     BoolResultToJSON,
-} from '../../models/api/core/BoolResult';
+} from '../../models/index';
 import {
     type ExportOsbRequest,
     ExportOsbRequestFromJSON,
     ExportOsbRequestToJSON,
-} from '../../models/api/io/ExportOsbRequest';
+} from '../../models/index';
 import {
     type ExportOsuRequest,
     ExportOsuRequestFromJSON,
     ExportOsuRequestToJSON,
-} from '../../models/api/io/ExportOsuRequest';
+} from '../../models/index';
 import {
     type ExportOsuResult,
     ExportOsuResultFromJSON,
     ExportOsuResultToJSON,
-} from '../../models/api/io/ExportOsuResult';
+} from '../../models/index';
 import {
     type ExportStoryboardRequest,
     ExportStoryboardRequestFromJSON,
     ExportStoryboardRequestToJSON,
-} from '../../models/api/io/ExportStoryboardRequest';
+} from '../../models/index';
 import {
     type InjectOsuEventsRequest,
     InjectOsuEventsRequestFromJSON,
     InjectOsuEventsRequestToJSON,
-} from '../../models/api/io/InjectOsuEventsRequest';
+} from '../../models/index';
 import {
     type IoBlob,
     IoBlobFromJSON,
     IoBlobToJSON,
-} from '../../models/io/IoBlob';
+} from '../../models/index';
 import {
     type IoBuffer,
     IoBufferFromJSON,
     IoBufferToJSON,
-} from '../../models/io/IoBuffer';
+} from '../../models/index';
 import {
     type IoCreateTempDirRequest,
     IoCreateTempDirRequestFromJSON,
     IoCreateTempDirRequestToJSON,
-} from '../../models/api/io/IoCreateTempDirRequest';
+} from '../../models/index';
 import {
     type IoListEntriesRequest,
     IoListEntriesRequestFromJSON,
     IoListEntriesRequestToJSON,
-} from '../../models/api/io/IoListEntriesRequest';
+} from '../../models/index';
 import {
     type IoListEntriesResult,
     IoListEntriesResultFromJSON,
     IoListEntriesResultToJSON,
-} from '../../models/api/io/IoListEntriesResult';
+} from '../../models/index';
 import {
     type IoListResult,
     IoListResultFromJSON,
     IoListResultToJSON,
-} from '../../models/api/io/IoListResult';
+} from '../../models/index';
 import {
     type IoReadResult,
     IoReadResultFromJSON,
     IoReadResultToJSON,
-} from '../../models/api/io/IoReadResult';
+} from '../../models/index';
 import {
     type IoReadStreamChunkRequest,
     IoReadStreamChunkRequestFromJSON,
     IoReadStreamChunkRequestToJSON,
-} from '../../models/api/io/IoReadStreamChunkRequest';
+} from '../../models/index';
 import {
     type IoSetModifiedRequest,
     IoSetModifiedRequestFromJSON,
     IoSetModifiedRequestToJSON,
-} from '../../models/api/io/IoSetModifiedRequest';
+} from '../../models/index';
 import {
     type IoStat,
     IoStatFromJSON,
     IoStatToJSON,
-} from '../../models/io/IoStat';
+} from '../../models/index';
 import {
     type IoStreamChunk,
     IoStreamChunkFromJSON,
     IoStreamChunkToJSON,
-} from '../../models/io/IoStreamChunk';
+} from '../../models/index';
 import {
     type IoStreamHandle,
     IoStreamHandleFromJSON,
     IoStreamHandleToJSON,
-} from '../../models/io/IoStreamHandle';
+} from '../../models/index';
 import {
     type IoStreamIdRequest,
     IoStreamIdRequestFromJSON,
     IoStreamIdRequestToJSON,
-} from '../../models/api/io/IoStreamIdRequest';
+} from '../../models/index';
 import {
     type IoTempPathRequest,
     IoTempPathRequestFromJSON,
     IoTempPathRequestToJSON,
-} from '../../models/api/io/IoTempPathRequest';
+} from '../../models/index';
 import {
     type IoTransferRequest,
     IoTransferRequestFromJSON,
     IoTransferRequestToJSON,
-} from '../../models/api/io/IoTransferRequest';
+} from '../../models/index';
 import {
     type IoWriteBlobRequest,
     IoWriteBlobRequestFromJSON,
     IoWriteBlobRequestToJSON,
-} from '../../models/api/io/IoWriteBlobRequest';
+} from '../../models/index';
 import {
     type IoWriteBufferRequest,
     IoWriteBufferRequestFromJSON,
     IoWriteBufferRequestToJSON,
-} from '../../models/api/io/IoWriteBufferRequest';
+} from '../../models/index';
 import {
     type IoWriteRequest,
     IoWriteRequestFromJSON,
     IoWriteRequestToJSON,
-} from '../../models/api/io/IoWriteRequest';
+} from '../../models/index';
 import {
     type IoWriteResult,
     IoWriteResultFromJSON,
     IoWriteResultToJSON,
-} from '../../models/api/io/IoWriteResult';
+} from '../../models/index';
 import {
     type IoWriteStreamChunkRequest,
     IoWriteStreamChunkRequestFromJSON,
     IoWriteStreamChunkRequestToJSON,
-} from '../../models/api/io/IoWriteStreamChunkRequest';
+} from '../../models/index';
 import {
     type IoWriteTextRequest,
     IoWriteTextRequestFromJSON,
     IoWriteTextRequestToJSON,
-} from '../../models/api/io/IoWriteTextRequest';
+} from '../../models/index';
 import {
     type IoWriteTextResult,
     IoWriteTextResultFromJSON,
     IoWriteTextResultToJSON,
-} from '../../models/api/io/IoWriteTextResult';
+} from '../../models/index';
 import {
     type OkResult,
     OkResultFromJSON,
     OkResultToJSON,
-} from '../../models/api/core/OkResult';
+} from '../../models/index';
 import {
     type OszExportRequest,
     OszExportRequestFromJSON,
     OszExportRequestToJSON,
-} from '../../models/api/io/OszExportRequest';
+} from '../../models/index';
 import {
     type OszImportRequest,
     OszImportRequestFromJSON,
     OszImportRequestToJSON,
-} from '../../models/api/io/OszImportRequest';
+} from '../../models/index';
 import {
     type OszManifest,
     OszManifestFromJSON,
     OszManifestToJSON,
-} from '../../models/beatmap/OszManifest';
+} from '../../models/index';
 import {
     type PathRequest,
     PathRequestFromJSON,
     PathRequestToJSON,
-} from '../../models/api/curve/PathRequest';
+} from '../../models/index';
 import {
     type ScalarResult,
     ScalarResultFromJSON,
     ScalarResultToJSON,
-} from '../../models/api/core/ScalarResult';
+} from '../../models/index';
 import {
     type Storyboard,
     StoryboardFromJSON,
     StoryboardToJSON,
-} from '../../models/storyboard/Storyboard';
+} from '../../models/index';
 import {
     type StringResult,
     StringResultFromJSON,
     StringResultToJSON,
-} from '../../models/api/core/StringResult';
+} from '../../models/index';
 
 /**
  * 

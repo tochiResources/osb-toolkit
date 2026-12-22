@@ -102,4 +102,6 @@ class Matrix4TranslationRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+Matrix4TranslationRequest.model_rebuild(raise_errors=False)
 

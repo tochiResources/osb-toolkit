@@ -102,4 +102,6 @@ class TimelineDurationRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+TimelineDurationRequest.model_rebuild(raise_errors=False)
 

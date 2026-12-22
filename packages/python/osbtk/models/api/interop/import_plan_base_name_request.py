@@ -45,7 +45,7 @@ class ImportPlanBaseNameRequest(BaseModel):
 
     def __init__(
         self,
-        mapset: StrictStr = _MODEL_FIELD_UNSET,
+        mapset: str = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -112,4 +112,6 @@ class ImportPlanBaseNameRequest(BaseModel):
         })
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+ImportPlanBaseNameRequest.model_rebuild(raise_errors=False)
 

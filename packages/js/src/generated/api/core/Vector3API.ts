@@ -17,62 +17,62 @@ import {
     type Vector3AddRequest,
     Vector3AddRequestFromJSON,
     Vector3AddRequestToJSON,
-} from '../../models/api/core/Vector3AddRequest';
+} from '../../models/index';
 import {
     type Vector3CrossRequest,
     Vector3CrossRequestFromJSON,
     Vector3CrossRequestToJSON,
-} from '../../models/api/core/Vector3CrossRequest';
+} from '../../models/index';
 import {
     type Vector3DotRequest,
     Vector3DotRequestFromJSON,
     Vector3DotRequestToJSON,
-} from '../../models/api/core/Vector3DotRequest';
+} from '../../models/index';
 import {
     type Vector3LengthRequest,
     Vector3LengthRequestFromJSON,
     Vector3LengthRequestToJSON,
-} from '../../models/api/core/Vector3LengthRequest';
+} from '../../models/index';
 import {
     type Vector3LerpRequest,
     Vector3LerpRequestFromJSON,
     Vector3LerpRequestToJSON,
-} from '../../models/api/core/Vector3LerpRequest';
+} from '../../models/index';
 import {
     type Vector3MultiplyRequest,
     Vector3MultiplyRequestFromJSON,
     Vector3MultiplyRequestToJSON,
-} from '../../models/api/core/Vector3MultiplyRequest';
+} from '../../models/index';
 import {
     type Vector3NegateRequest,
     Vector3NegateRequestFromJSON,
     Vector3NegateRequestToJSON,
-} from '../../models/api/core/Vector3NegateRequest';
+} from '../../models/index';
 import {
     type Vector3NormalizeRequest,
     Vector3NormalizeRequestFromJSON,
     Vector3NormalizeRequestToJSON,
-} from '../../models/api/core/Vector3NormalizeRequest';
+} from '../../models/index';
 import {
     type Vector3Result,
     Vector3ResultFromJSON,
     Vector3ResultToJSON,
-} from '../../models/api/core/Vector3Result';
+} from '../../models/index';
 import {
     type Vector3ScaleRequest,
     Vector3ScaleRequestFromJSON,
     Vector3ScaleRequestToJSON,
-} from '../../models/api/core/Vector3ScaleRequest';
+} from '../../models/index';
 import {
     type Vector3SubtractRequest,
     Vector3SubtractRequestFromJSON,
     Vector3SubtractRequestToJSON,
-} from '../../models/api/core/Vector3SubtractRequest';
+} from '../../models/index';
 import {
     type Vector3XyRequest,
     Vector3XyRequestFromJSON,
     Vector3XyRequestToJSON,
-} from '../../models/api/core/Vector3XyRequest';
+} from '../../models/index';
 
 /**
  * 
