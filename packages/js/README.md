@@ -38,7 +38,8 @@ or `createClient(undefined, 'browser')` to switch to the in-memory browser host,
 and `resolveFilesystem('native')` to switch back. The addon is loaded from
 `globalThis.__osbtk_native`, `globalThis.__osbtk_native_path`,
 `OSBTK_NATIVE_PATH`, or `osb_native_js.node` next to the package dist. When the
-addon is unavailable the entry falls back to the WASM bridge.
+addon is unavailable the entry falls back to the WASM bridge, using the Node
+filesystem host on Node so files still go to disk rather than to memory.
 
 ### Asynchronous loading
 
