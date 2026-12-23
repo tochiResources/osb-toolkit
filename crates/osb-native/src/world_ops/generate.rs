@@ -196,8 +196,41 @@ pub(crate) fn bake_scene_input(
     }
     let input: Bake3dInput = parse(&input_value)?;
     let (root, camera, mut bake_options) = build_scene_with_camera(&input);
-    if let Some(multithreaded) = options.multithreaded {
-        bake_options.multithreaded = multithreaded;
+    if let Some(value) = options.start_time {
+        bake_options.start_time = value;
+    }
+    if let Some(value) = options.end_time {
+        bake_options.end_time = value;
+    }
+    if let Some(value) = options.time_step {
+        bake_options.time_step = value;
+    }
+    if let Some(value) = options.tolerance_2d {
+        bake_options.tolerance_2d = value;
+    }
+    if let Some(value) = options.tolerance_1d {
+        bake_options.tolerance_1d = value;
+    }
+    if let Some(value) = options.decimals {
+        bake_options.decimals = value;
+    }
+    if let Some(value) = options.multithreaded {
+        bake_options.multithreaded = value;
+    }
+    if let Some(value) = options.adaptive_sampling {
+        bake_options.adaptive_sampling = value;
+    }
+    if let Some(value) = options.adaptive_tolerance_px {
+        bake_options.adaptive_tolerance_px = value;
+    }
+    if let Some(value) = options.depth_sort {
+        bake_options.depth_sort = value;
+    }
+    if let Some(value) = options.depth_buckets {
+        bake_options.depth_buckets = value;
+    }
+    if let Some(occlusion) = &options.occlusion {
+        bake_options.occlusion = occlusion.clone();
     }
     let root = wrap_world_root_3d(world, root)?;
     let world3d = World3d {

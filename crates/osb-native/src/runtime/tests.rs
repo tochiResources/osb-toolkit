@@ -1267,6 +1267,75 @@ fn generate_options_default_to_multithreaded() {
     assert_eq!(configured["multithreaded"], false, "{configured}");
 }
 
+#[test]
+fn layer3d_children_added_to_a_node_are_not_baked_standalone() {
+    let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+    let layer = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.getLayer3d", "name": "Foreground" }),
+    );
+    let sprite = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Layer3d.createSprite",
+            "layer": layer,
+            "texturePath": "sb/dot.png"
+        }),
+    );
+    assert_eq!(runtime.layer_nodes3d.len(), 1);
+    let parent = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Generator.createNode3d",
+            "name": "root",
+            "layer": "Foreground"
+        }),
+    );
+    let added = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Object3d.addChildren",
+            "object": parent,
+            "children": [sprite]
+        }),
+    );
+    assert!(added.get("error").is_none(), "{added}");
+    assert_eq!(runtime.layer_nodes3d.len(), 0);
+    // The child stays addressable through the parent after being attached.
+    let moved = run(
+        &mut runtime,
+        serde_json::json!({
+            "op": "Node3d.move",
+            "object": sprite,
+            "startTime": 0,
+            "endTime": 1000,
+            "start": { "x": 0, "y": 0, "z": 0 },
+            "end": { "x": 10, "y": 0, "z": 0 }
+        }),
+    );
+    assert_eq!(moved["ok"], true, "{moved}");
+    let child = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Object3d.getChild", "object": parent, "index": 0 }),
+    );
+    assert_eq!(
+        child["position"].as_array().map(Vec::len),
+        Some(2),
+        "{child}"
+    );
+    let storyboard = run(
+        &mut runtime,
+        serde_json::json!({ "op": "Generator.storyboard" }),
+    );
+    let sprites: usize = storyboard["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|layer| layer["sprites"].as_array().map(Vec::len).unwrap_or(0))
+        .sum();
+    assert_eq!(sprites, 0, "{storyboard}");
+}
+
 fn build_parallel_test_runtime() -> OsbTKRuntime {
     let mut runtime = OsbTKRuntime::new(640.0, 480.0);
     let layer = run(

@@ -276,8 +276,39 @@ pub(super) fn update_children(
         });
         if stored.is_some() {
             runtime.node_index3d.insert(id, root);
+            if op.ends_with(".addChild") || op.ends_with(".addChildren") {
+                let mut added_ids = std::collections::HashSet::new();
+                for child in &updated.children {
+                    collect_node3d_ids(child, &mut added_ids);
+                }
+                for child_id in &added_ids {
+                    runtime.node_index3d.insert(*child_id, root);
+                }
+                // A layer object attached under another node is baked with that
+                // node's hierarchy, not again as a standalone layer object.
+                let objects = std::mem::take(&mut runtime.layer_nodes3d);
+                let nodes = &runtime.generator_nodes3d;
+                runtime.layer_nodes3d = objects
+                    .into_iter()
+                    .filter(|object| {
+                        nodes
+                            .get(object.index)
+                            .and_then(|node| node.id)
+                            .is_none_or(|node_id| !added_ids.contains(&node_id))
+                    })
+                    .collect();
+            }
             return to_json(&updated);
         }
     }
     response
+}
+
+fn collect_node3d_ids(node: &Node3d, ids: &mut std::collections::HashSet<u64>) {
+    if let Some(id) = node.id {
+        ids.insert(id);
+    }
+    for child in &node.children {
+        collect_node3d_ids(child, ids);
+    }
 }

@@ -277,6 +277,58 @@ fn world_bake_selects_active_camera_and_scene() {
 }
 
 #[test]
+fn world_generate_applies_request_bake_options_to_scene3d() {
+    let world = json!({
+        "space": {},
+        "scenes": [{
+            "scene3d": {
+                "nodes": [{
+                    "kind": "sprite",
+                    "sprite": "sb/dot.png",
+                    "origin": 4,
+                    "layer": "Background",
+                    "position": [
+                        { "time": 0, "value": [0, 0, 0] },
+                        { "time": 1000, "value": [100, 0, 0] }
+                    ],
+                    "opacity": [
+                        { "time": 0, "value": 0 },
+                        { "time": 1000, "value": 1 }
+                    ]
+                }]
+            }
+        }],
+        "cameras": [{ "camera3d": { "position": [{ "time": 0, "value": [0, 0, 500] }] } }]
+    });
+    let baked = run(
+        world_generate,
+        json!({
+            "world": world,
+            "options": {
+                "startTime": 0,
+                "endTime": 500,
+                "timeStep": 250,
+                "adaptiveSampling": false,
+                "tolerance2d": 0.01,
+                "tolerance1d": 0.001
+            }
+        }),
+    );
+    let commands: Vec<&Value> = baked["layers"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .flat_map(|layer| layer["sprites"].as_array().unwrap())
+        .flat_map(|sprite| sprite["commands"].as_array().unwrap())
+        .collect();
+    assert!(!commands.is_empty(), "{baked}");
+    for command in commands {
+        let end = command["endTime"].as_f64().unwrap();
+        assert!(end <= 500.0 + 1e-6, "{command} in {baked}");
+    }
+}
+
+#[test]
 fn world_space_explicit_size_is_unbounded_and_scale_is_clamped() {
     let huge = run(
         world_create,
