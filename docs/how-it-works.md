@@ -16,15 +16,17 @@ segment.
 `crates/osb-runtime` owns the storyboard model: layers, sprites, animations,
 timelines, loops and triggers, 3D scene baking, and render-time sampling.
 `crates/osb-core` provides math, I/O and curve primitives. The capability crates
-add image processing (`osb-image`, `osb-image-gen`), media (`osb-media`),
-After Effects project parsing (`osb-ae`), project archives (`osb-project`) and
-storybrew/AeBrew script generation (`osb-scriptgen`).
+add image processing (`osb-image`, `osb-image-gen`), media (`osb-media`,
+built on the pure-Rust `craft-audio`/`craft-media`/`craft-video` codecs from
+craft-libs and the `osb-gpu` sprite compositor), After Effects project parsing
+(`osb-ae`), project archives (`osb-project`) and storybrew/AeBrew script
+generation (`osb-scriptgen`).
 
 ## 3. Native bridge
 
 `crates/osb-native` exposes the C ABI (`osbtk_exec` / `osbtk_runtime_exec`) over
 JSON and `osbtk_exec_blob` for raw byte-carrying IO payloads,
-`crates/osb-native-js` exposes the Node-API addon (`exec` / `execBlob`) for the
+`crates/osb-native-js` exposes the Node-API native library (`exec` / `execBlob`) for the
 JS/TS native entry point, and `crates/osb-wasm` exposes the standalone
 WebAssembly SDK (`exec` / `execBlob`) to JavaScript and the browser. They ship
 as the surfaces the generated SDKs drive.

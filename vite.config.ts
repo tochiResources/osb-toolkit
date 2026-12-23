@@ -120,6 +120,16 @@ export default defineConfig({
                         if (result.status !== 0) {
                             throw new Error(`yarn sdk:changelog failed with exit code ${result.status ?? 1}`);
                         }
+                        const prune = spawnSync('yarn', ['native:prune'], {
+                            cwd: info.cwd,
+                            env: process.env,
+                            stdio: 'inherit',
+                            shell: process.platform === 'win32',
+                        });
+                        if (prune.error) throw prune.error;
+                        if (prune.status !== 0) {
+                            throw new Error(`yarn native:prune failed with exit code ${prune.status ?? 1}`);
+                        }
                     },
                 },
                 ci: {
@@ -319,21 +329,26 @@ git push origin dev`,
 }
 
 /**
- * The 32-bit SDK targets, cross-built on 64-bit runners. They build only: the
- * runners' language runtimes are 64-bit and cannot load a 32-bit library.
- * `clean` adds `--clean` (the release build starts from an empty `dist/sdk`).
+ * Cross-built SDK targets. The 32-bit targets also package the native SDKs;
+ * the remaining arm64/macOS targets only build the Node-API native library so every
+ * supported target has a `libs/native/` artifact. `clean` adds `--clean` (the
+ * release build starts from an empty `dist/sdk`).
  */
 function crossSdkMatrix(clean: boolean, release = false): Record<string, string>[] {
-    const components = 'native,dotnet,java,python,go,cpp';
+    const components = 'native,dotnet,java,python,go,cpp,js';
     const script = release ? 'sdk:build:release' : 'sdk:build';
+    const suffix = clean ? ' --clean' : '';
     const build = (target: string) =>
-        `yarn ${script} --target ${target} --components ${components}${clean ? ' --clean' : ''}`;
+        `yarn ${script} --target ${target} --components ${components}${suffix}`;
+    const addonOnly = (target: string) =>
+        `yarn ${script} --target ${target} --components js${suffix}`;
     return [
         {
             name: 'windows-x86',
             os: 'windows-latest',
             platform: 'windows',
             'rust-targets': 'i686-pc-windows-msvc',
+            'node-arch': 'ia32',
             apt: '',
             build: build('windows-x86'),
             test: '',
@@ -356,15 +371,55 @@ function crossSdkMatrix(clean: boolean, release = false): Record<string, string>
             build: build('linux-arm'),
             test: '',
         },
+        {
+            name: 'windows-arm64',
+            os: 'windows-latest',
+            platform: 'windows',
+            'rust-targets': 'aarch64-pc-windows-msvc',
+            'node-arch': 'arm64',
+            apt: '',
+            build: addonOnly('windows-arm64'),
+            test: '',
+        },
+        {
+            name: 'linux-arm64',
+            os: 'ubuntu-latest',
+            platform: 'linux',
+            'rust-targets': 'aarch64-unknown-linux-gnu',
+            apt: 'gcc-aarch64-linux-gnu g++-aarch64-linux-gnu',
+            build: addonOnly('linux-arm64'),
+            test: '',
+        },
+        {
+            name: 'macos-x64',
+            os: 'macos-latest',
+            platform: 'macos',
+            'rust-targets': 'x86_64-apple-darwin',
+            apt: '',
+            build: addonOnly('macos-x64'),
+            test: '',
+        },
+        {
+            name: 'macos-arm64',
+            os: 'macos-latest',
+            platform: 'macos',
+            'rust-targets': 'aarch64-apple-darwin',
+            apt: '',
+            build: addonOnly('macos-arm64'),
+            test: '',
+        },
     ];
 }
 
-/** Cross linker and C compilers for the 32-bit ARM target (unused by the others). */
+/** Cross linker and C compilers for the ARM Linux targets (unused by the others). */
 function crossBuildEnv(): Record<string, string> {
     return {
         CARGO_TARGET_ARMV7_UNKNOWN_LINUX_GNUEABIHF_LINKER: 'arm-linux-gnueabihf-gcc',
         CC_armv7_unknown_linux_gnueabihf: 'arm-linux-gnueabihf-gcc',
         CXX_armv7_unknown_linux_gnueabihf: 'arm-linux-gnueabihf-g++',
+        CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: 'aarch64-linux-gnu-gcc',
+        CC_aarch64_unknown_linux_gnu: 'aarch64-linux-gnu-gcc',
+        CXX_aarch64_unknown_linux_gnu: 'aarch64-linux-gnu-g++',
     };
 }
 
@@ -390,7 +445,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                                     os: 'windows-latest',
                                     platform: 'windows',
                                     'rust-targets': '',
-                                    build: 'yarn sdk:build:release --platform windows --components native,dotnet,java,python,go,rust,cpp --clean',
+                                    build: 'yarn sdk:build:release --platform windows --components native,dotnet,java,python,go,rust,cpp,js --clean',
                                     test: 'yarn sdk:test',
                                 },
                                 {
@@ -398,7 +453,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                                     os: 'ubuntu-latest',
                                     platform: 'linux',
                                     'rust-targets': '',
-                                    build: 'yarn sdk:build:release --platform linux --components native,dotnet,java,python,go,rust,cpp --clean',
+                                    build: 'yarn sdk:build:release --platform linux --components native,dotnet,java,python,go,rust,cpp,js --clean',
                                     test: 'yarn sdk:test',
                                 },
                                 {
@@ -406,7 +461,7 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                                     os: 'macos-latest',
                                     platform: 'macos',
                                     'rust-targets': '',
-                                    build: 'yarn sdk:build:release --platform macos --components native,dotnet,java,python,go,rust,cpp --clean',
+                                    build: 'yarn sdk:build:release --platform macos --components native,dotnet,java,python,go,rust,cpp,js --clean',
                                     test: 'yarn sdk:test',
                                 },
                                 {
@@ -435,6 +490,11 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                             with: { 'node-version': '22', cache: true },
                         },
                         { name: 'Install JavaScript dependencies', run: 'yarn install --immutable' },
+                        {
+                            name: 'Install Node headers for target architecture',
+                            if: "matrix.node-arch == 'ia32' || matrix.node-arch == 'arm64'",
+                            run: 'npx --yes node-gyp@latest install --arch ${{ matrix.node-arch }}',
+                        },
                         {
                             name: 'Install Rust toolchain',
                             if: "matrix.platform != 'wasm'",
@@ -625,6 +685,14 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                             },
                         },
                         {
+                            name: 'Collect native addon artifacts',
+                            run: `set -euo pipefail
+yarn native:prune
+mkdir -p libs/native
+find dist/sdk -type f -path '*/native-addon/osb_native_js-*' -exec cp -f {} libs/native/ \\;
+ls -la libs/native`,
+                        },
+                        {
                             name: 'Extract release notes',
                             env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' },
                             run: `set -euo pipefail
@@ -652,6 +720,20 @@ if ! git rev-parse "$tag" >/dev/null 2>&1; then
 fi
 git push origin "$tag" || true
 gh release create "$tag" "\${args[@]}"`,
+                        },
+                        {
+                            name: 'Upload native libraries to GitHub release',
+                            env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' },
+                            run: `set -euo pipefail
+version="$(node -p "require('./package.json').version")"
+tag="v$version"
+shopt -s nullglob
+assets=(libs/native/*)
+if [ \${#assets[@]} -eq 0 ]; then
+  echo "No native libraries to upload."
+  exit 0
+fi
+gh release upload "$tag" "\${assets[@]}" --clobber`,
                         },
                         {
                             name: 'Configure Maven Central credentials',
@@ -720,7 +802,7 @@ git push origin "$tag"`,
 }
 
 function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
-    const nativeSdkComponents = 'native,dotnet,java,python,go,rust,cpp';
+    const nativeSdkComponents = 'native,dotnet,java,python,go,rust,cpp,js';
     const sdkNativeBuild = `yarn sdk:build --platform`;
     return {
         name: 'SDK cross-platform build',
@@ -791,6 +873,11 @@ function sdkWorkflow(): GitHubWorkflowSetting['workflow'] {
                     {
                         name: 'Install JavaScript dependencies',
                         run: 'yarn install --immutable',
+                    },
+                    {
+                        name: 'Install Node headers for target architecture',
+                        if: "matrix.node-arch == 'ia32' || matrix.node-arch == 'arm64'",
+                        run: 'npx --yes node-gyp@latest install --arch ${{ matrix.node-arch }}',
                     },
                     {
                         name: 'Install Rust toolchain',

@@ -2,6 +2,12 @@
 // benchmark components share.
 import data from '../data/benchmarks.json';
 
+/** Read/write timings of one SDK's IO context, in milliseconds. */
+export interface IoContextTimes {
+  writeMs: number;
+  readMs: number;
+}
+
 /** The median times of one SDK in one scenario, in milliseconds. */
 export interface BenchmarkTimes {
   parseOsbMs: number;
@@ -12,6 +18,8 @@ export interface BenchmarkTimes {
   videoMsPerFrame?: number;
   /** `Media.exportStoryboardVideo` per second of video. */
   videoMsPerSecond?: number;
+  /** `IO.writeString` / `IO.readString` timings in the native and memory contexts. */
+  io?: { native?: IoContextTimes; memory?: IoContextTimes };
 }
 
 export interface BenchmarkScenario {
@@ -43,6 +51,32 @@ export interface BenchmarkOptimization {
   profiles: OptimizationProfileBenchmark[];
 }
 
+/** One SDK's median operation time over the completed scenarios. */
+export interface OverallMetricResult {
+  medianMs: number;
+  /** Speedup over the slowest SDK in this column (higher is better). */
+  ratio: number;
+  /** Slowdown against the fastest SDK in this column (lower is better). */
+  slowdownRatio: number;
+}
+
+export interface OverallSdkResult {
+  id: string;
+  title: string;
+  rank: number;
+  /** Median of the SDK's operation speedups; higher is better. */
+  overallRatio: number;
+  /** Median of the SDK's operation slowdowns; lower is better. */
+  slowdownRatio: number;
+  metrics: Record<string, OverallMetricResult>;
+}
+
+export interface BenchmarkOverall {
+  scenarios: string[];
+  winner: string;
+  sdks: OverallSdkResult[];
+}
+
 export interface BenchmarkData {
   machine: string;
   generatedAt: string;
@@ -52,6 +86,8 @@ export interface BenchmarkData {
   scenarios: BenchmarkScenario[];
   /** Per-option optimization results for the showcase storyboard. */
   optimization?: BenchmarkOptimization;
+  /** Median comparison across the completed scenarios. */
+  overall?: BenchmarkOverall;
 }
 
 export const benchmarks = data as BenchmarkData;

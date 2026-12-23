@@ -25,10 +25,11 @@ use std::fmt::Write as _;
 use std::time::Instant;
 
 use angelic::build_angelic_layer;
+use osb_sdk::io::{set_filesystem, FilesystemContext};
 use osb_sdk::models::{OptimizeOptions, VideoPreset};
 use osb_sdk::osb_client::{
     Client, Diagnostics, Engine, ExportStoryboardOptions, IoWriteTextOptions, Media, Optimize,
-    OptimizeRequestOptions, Parsing, StoryboardVideoOptions, TextRequestOptions, IO,
+    OptimizeRequestOptions, Parsing, PathOptions, StoryboardVideoOptions, TextRequestOptions, IO,
 };
 
 fn setting(name: &str, fallback: usize) -> usize {
@@ -227,6 +228,43 @@ fn optimization_profiles(osb: &str) -> String {
     json
 }
 
+struct IoContextBench {
+    write_ms: f64,
+    read_ms: f64,
+}
+
+fn measure_io_context(
+    context: FilesystemContext,
+    path: &str,
+    osb: &str,
+) -> Result<IoContextBench, Box<dyn std::error::Error>> {
+    set_filesystem(context);
+    let write_ms = median(|| {
+        IO::write_string(IoWriteTextOptions::new(path.to_string(), osb.to_string()))?;
+        Ok(())
+    });
+    let read_ms = median(|| {
+        let text = IO::read_string(PathOptions::new(path.to_string()))?;
+        if text.len() != osb.len() {
+            return Err("IO read returned a different length".into());
+        }
+        Ok(())
+    });
+    let _ = IO::remove_file(PathOptions::new(path.to_string()));
+    Ok(IoContextBench { write_ms, read_ms })
+}
+
+fn io_benchmarks(osb: &str) -> Result<(IoContextBench, IoContextBench), Box<dyn std::error::Error>> {
+    let native_path = std::env::temp_dir()
+        .join(format!("osbtk-bench-io-{}.osb", std::process::id()))
+        .to_string_lossy()
+        .into_owned();
+    let native = measure_io_context(FilesystemContext::Native, &native_path, osb)?;
+    let memory = measure_io_context(FilesystemContext::Memory, "/osbtk-bench-io.osb", osb)?;
+    set_filesystem(FilesystemContext::Native);
+    Ok((native, memory))
+}
+
 fn main() {
     let _client = Client::new();
     let osb = storyboard();
@@ -324,9 +362,14 @@ fn main() {
     } else {
         String::new()
     };
+    let (io_native, io_memory) = io_benchmarks(&osb).expect("IO context benchmark");
+    let io = format!(
+        ",\"io\":{{\"native\":{{\"writeMs\":{:.1},\"readMs\":{:.1}}},\"memory\":{{\"writeMs\":{:.1},\"readMs\":{:.1}}}}}",
+        io_native.write_ms, io_native.read_ms, io_memory.write_ms, io_memory.read_ms
+    );
 
     println!(
-        "BENCH {{\"sdk\":\"rust\",\"versionUs\":{:.2},\"parseOsbMs\":{parse_ms:.1},\"diagnoseOsbMs\":{diagnose_ms:.1},\"optimizeOsbMs\":{optimize_ms:.1},\"exportOsbMs\":{export_ms:.1}{video}{optimization}}}",
+        "BENCH {{\"sdk\":\"rust\",\"versionUs\":{:.2},\"parseOsbMs\":{parse_ms:.1},\"diagnoseOsbMs\":{diagnose_ms:.1},\"optimizeOsbMs\":{optimize_ms:.1},\"exportOsbMs\":{export_ms:.1}{video}{optimization}{io}}}",
         version_ms * 1000.0 / version_calls as f64
     );
 }

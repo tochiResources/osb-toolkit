@@ -21,7 +21,7 @@ import { OPERATIONS, benchmarks, duration, themeColors } from '../benchmarks';
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Legend, Tooltip);
 
-const props = defineProps<{ scenario?: string; transport?: boolean }>();
+const props = defineProps<{ scenario?: string; transport?: boolean; io?: boolean }>();
 const { isDark } = useData();
 
 const scenario = computed(() => benchmarks.scenarios.find(item => item.id === props.scenario));
@@ -46,6 +46,30 @@ const chartData = computed<ChartData<'bar'>>(() => {
     };
   }
   const results = scenario.value?.results ?? {};
+  if (props.io) {
+    const definitions = [
+      { context: 'native', key: 'writeMs', label: 'Native write', color: '#3b82f6' },
+      { context: 'native', key: 'readMs', label: 'Native read', color: '#60a5fa' },
+      { context: 'memory', key: 'writeMs', label: 'Memory write', color: '#10b981' },
+      { context: 'memory', key: 'readMs', label: 'Memory read', color: '#34d399' },
+    ] as const;
+    return {
+      labels,
+      datasets: definitions
+        .filter(definition =>
+          sdks.value.some(
+            sdk => results[sdk.id]?.io?.[definition.context]?.[definition.key] !== undefined
+          )
+        )
+        .map(definition => ({
+          label: definition.label,
+          data: sdks.value.map(
+            sdk => results[sdk.id]?.io?.[definition.context]?.[definition.key] ?? 0
+          ),
+          backgroundColor: definition.color,
+        })),
+    };
+  }
   return {
     labels,
     datasets: OPERATIONS.filter(op =>
@@ -85,7 +109,8 @@ const chartOptions = computed<ChartOptions<'bar'>>(() => {
 });
 
 const height = computed(() => {
-  const bars = sdks.value.length * (props.transport ? 1 : chartData.value.datasets.length);
+  const bars =
+    sdks.value.length * (props.transport ? 1 : Math.max(1, chartData.value.datasets.length));
   return `${Math.max(160, 48 + bars * 14 + sdks.value.length * 10)}px`;
 });
 </script>

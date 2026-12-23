@@ -198,6 +198,50 @@ public static class Benchmark
         return json.Append(']').ToString();
     }
 
+    private static string IoBenchmarks(string osb)
+    {
+        string nativePath = Path.Combine(Path.GetTempPath(), $"osbtk-bench-io-{Environment.ProcessId}.osb");
+        double nativeWrite = Median(() => tochiRes.osbTK.Client.Libraries.IO.WriteString(nativePath, osb));
+        double nativeRead = Median(() =>
+        {
+            if (tochiRes.osbTK.Client.Libraries.IO.ReadString(nativePath).Length != osb.Length)
+            {
+                throw new InvalidOperationException("IO read length mismatch");
+            }
+        });
+        File.Delete(nativePath);
+
+        string memoryPath = "/osbtk-bench-io.osb";
+        double memoryWrite;
+        double memoryRead;
+        using (var memoryGenerator = new tochiRes.osbTK.Client.Runtime.Generator(
+            new tochiRes.osbTK.Client.GeneratorOptions { Filesystem = FilesystemContext.Memory }))
+        {
+            memoryWrite = Median(() => tochiRes.osbTK.Client.Libraries.IO.WriteString(memoryPath, osb));
+            memoryRead = Median(() =>
+            {
+                if (tochiRes.osbTK.Client.Libraries.IO.ReadString(memoryPath).Length != osb.Length)
+                {
+                    throw new InvalidOperationException("IO read length mismatch");
+                }
+            });
+            try
+            {
+                tochiRes.osbTK.Client.Libraries.IO.RemoveFile(memoryPath);
+            }
+            catch
+            {
+                // The in-memory filesystem disappears with the process.
+            }
+        }
+        using var restoreGenerator = new tochiRes.osbTK.Client.Runtime.Generator(
+            new tochiRes.osbTK.Client.GeneratorOptions { Filesystem = FilesystemContext.Native });
+
+        return FormattableString.Invariant(
+            $",\"io\":{{\"native\":{{\"writeMs\":{nativeWrite:F1},\"readMs\":{nativeRead:F1}}},\"memory\":{{\"writeMs\":{memoryWrite:F1},\"readMs\":{memoryRead:F1}}}}}"
+        );
+    }
+
     public static void Main()
     {
         string osb = Storyboard();
@@ -251,10 +295,11 @@ public static class Benchmark
         string optimizationJson = Flag("OSBTK_BENCH_OPTIMIZE")
             ? $",\"optimization\":{OptimizationProfiles(osb)}"
             : "";
+        string ioJson = IoBenchmarks(osb);
 
         Console.WriteLine(
             FormattableString.Invariant(
-                $"BENCH {{\"sdk\":\"csharp\",\"versionUs\":{versionMs * 1000 / VersionCalls:F2},\"parseOsbMs\":{parseMs:F1},\"diagnoseOsbMs\":{diagnoseMs:F1},\"optimizeOsbMs\":{optimizeMs:F1},\"exportOsbMs\":{exportMs:F1}{videoJson}{optimizationJson}}}"
+                $"BENCH {{\"sdk\":\"csharp\",\"versionUs\":{versionMs * 1000 / VersionCalls:F2},\"parseOsbMs\":{parseMs:F1},\"diagnoseOsbMs\":{diagnoseMs:F1},\"optimizeOsbMs\":{optimizeMs:F1},\"exportOsbMs\":{exportMs:F1}{videoJson}{optimizationJson}{ioJson}}}"
             )
         );
     }

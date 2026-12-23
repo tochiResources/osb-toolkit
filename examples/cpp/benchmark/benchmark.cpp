@@ -142,6 +142,43 @@ std::string optimization_profiles(const examples::Library& lib, const std::strin
     return json;
 }
 
+std::string io_benchmarks(const std::string& osb) {
+    const std::string native_path =
+        (std::filesystem::temp_directory_path() / "osbtk-bench-io-cpp.osb").string();
+    osbtk::filesystem_context() = "native";
+    const double native_write = median([&] {
+        osbtk::osb_client::IO::write_string(native_path, osb);
+    });
+    const double native_read = median([&] {
+        const std::string text = osbtk::osb_client::IO::read_string(native_path);
+        if (text.size() != osb.size()) throw std::runtime_error("IO read length mismatch");
+    });
+    std::error_code ignored;
+    std::filesystem::remove(native_path, ignored);
+
+    const std::string memory_path = "/osbtk-bench-io.osb";
+    osbtk::filesystem_context() = "memory";
+    const double memory_write = median([&] {
+        osbtk::osb_client::IO::write_string(memory_path, osb);
+    });
+    const double memory_read = median([&] {
+        const std::string text = osbtk::osb_client::IO::read_string(memory_path);
+        if (text.size() != osb.size()) throw std::runtime_error("IO read length mismatch");
+    });
+    try {
+        osbtk::osb_client::IO::remove_file(memory_path);
+    } catch (...) {
+        // The in-memory filesystem disappears with the process.
+    }
+    osbtk::filesystem_context() = "native";
+    char buffer[256];
+    std::snprintf(buffer, sizeof(buffer),
+                  ",\"io\":{\"native\":{\"writeMs\":%.1f,\"readMs\":%.1f},"
+                  "\"memory\":{\"writeMs\":%.1f,\"readMs\":%.1f}}",
+                  native_write, native_read, memory_write, memory_read);
+    return buffer;
+}
+
 }  // namespace
 
 int main() {
@@ -239,12 +276,13 @@ int main() {
             optimization_json =
                 ",\"optimization\":" + optimization_profiles(lib, osb);
         }
+        const std::string io_json = io_benchmarks(osb);
 
         std::printf(
             "BENCH {\"sdk\":\"cpp\",\"versionUs\":%.2f,\"parseOsbMs\":%.1f,\"diagnoseOsbMs\":%.1f,"
-            "\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s}\n",
+            "\"optimizeOsbMs\":%.1f,\"exportOsbMs\":%.1f%s%s%s}\n",
             version_ms * 1000 / version_calls, parse_ms, diagnose_ms, optimize_ms, export_ms,
-            video_json.c_str(), optimization_json.c_str());
+            video_json.c_str(), optimization_json.c_str(), io_json.c_str());
         return 0;
     } catch (const std::exception& error) {
         std::fprintf(stderr, "%s\n", error.what());

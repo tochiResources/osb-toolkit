@@ -19,6 +19,7 @@ pub fn combine_storyboards(parts: Vec<Storyboard>) -> Storyboard {
         .iter()
         .enumerate()
         .map(|(index, &osb_layer)| StoryboardLayer {
+            effects: None,
             identifier: osb_layer.to_string(),
             index: index as i32,
             osb_layer,
@@ -35,6 +36,12 @@ pub fn combine_storyboards(parts: Vec<Storyboard>) -> Storyboard {
                 .expect("known osb layer");
             layers[target_index].sprites.extend(layer.sprites);
             layers[target_index].samples.extend(layer.samples);
+            if let Some(effects) = layer.effects {
+                layers[target_index]
+                    .effects
+                    .get_or_insert_with(Vec::new)
+                    .extend(effects);
+            }
         }
     }
     Storyboard { layers }

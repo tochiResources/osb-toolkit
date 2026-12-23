@@ -157,6 +157,44 @@ async function optimizationProfiles(osb: string) {
   return profiles;
 }
 
+async function ioContextBenchmarks(osb: string) {
+  const nativePath = join(tmpdir(), `osbtk-bench-io-${process.pid}.osb`);
+  let nativeWrite = 0;
+  let nativeRead = 0;
+  try {
+    nativeWrite = await median(async () => {
+      await client.io.writeString(nativePath, osb);
+    });
+    nativeRead = await median(async () => {
+      const text = await client.io.readString(nativePath);
+      if (text.length !== osb.length) throw new Error('IO read length mismatch');
+    });
+  } finally {
+    rmSync(nativePath, { force: true });
+  }
+
+  const memoryClient = createClient(undefined, 'memory');
+  const memoryPath = '/osbtk-bench-io.osb';
+  let memoryWrite = 0;
+  let memoryRead = 0;
+  try {
+    memoryWrite = await median(async () => {
+      await memoryClient.io.writeString(memoryPath, osb);
+    });
+    memoryRead = await median(async () => {
+      const text = await memoryClient.io.readString(memoryPath);
+      if (text.length !== osb.length) throw new Error('IO read length mismatch');
+    });
+    await memoryClient.io.removeFile(memoryPath);
+  } finally {
+    createClient(undefined, 'node');
+  }
+  return {
+    native: { writeMs: +nativeWrite.toFixed(1), readMs: +nativeRead.toFixed(1) },
+    memory: { writeMs: +memoryWrite.toFixed(1), readMs: +memoryRead.toFixed(1) },
+  };
+}
+
 async function main(): Promise<void> {
   const osb = storyboard();
   const optimizeOptions = {
@@ -197,6 +235,7 @@ async function main(): Promise<void> {
   const video = await videoExport(osb, resourceDir);
   const optimization =
     process.env.OSBTK_BENCH_OPTIMIZE === '1' ? await optimizationProfiles(osb) : undefined;
+  const io = await ioContextBenchmarks(osb);
   const result = {
     sdk: 'typescript',
     versionUs: +((versionMs * 1000) / VERSION_CALLS).toFixed(2),
@@ -207,6 +246,7 @@ async function main(): Promise<void> {
     videoExportMs: +video.ms.toFixed(1),
     videoFrames: Math.max(1, Math.round(video.duration * VIDEO_FPS)),
     videoSeconds: +video.duration.toFixed(3),
+    io,
     ...(optimization ? { optimization } : {}),
   };
   console.log(`BENCH ${JSON.stringify(result)}`);

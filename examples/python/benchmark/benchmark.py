@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import shared.helpers  # noqa: F401  (adds packages/python to sys.path)
 
 from osbtk import client
+from osbtk.bridge import set_filesystem_context
 from osbtk.client.options import StoryboardVideoOptions, TextRequestOptions
 from osbtk.models import OptimizeOptions, VideoPreset
 
@@ -169,6 +170,37 @@ def optimization_profiles(osb: str) -> list[dict[str, object]]:
     return profiles
 
 
+def io_context_benchmarks(osb: str) -> dict[str, dict[str, float]]:
+    def check_read(path: str) -> None:
+        if len(client.io.read_string(path)) != len(osb):
+            raise RuntimeError("IO read returned a different length")
+
+    native_path = os.path.join(tempfile.gettempdir(), f"osbtk-bench-io-{os.getpid()}.osb")
+    set_filesystem_context("native")
+    try:
+        native_write = median(lambda: client.io.write_string(native_path, osb))
+        native_read = median(lambda: check_read(native_path))
+    finally:
+        if os.path.exists(native_path):
+            os.remove(native_path)
+
+    memory_path = "/osbtk-bench-io.osb"
+    set_filesystem_context("memory")
+    try:
+        memory_write = median(lambda: client.io.write_string(memory_path, osb))
+        memory_read = median(lambda: check_read(memory_path))
+        try:
+            client.io.remove_file(memory_path)
+        except Exception:
+            pass
+    finally:
+        set_filesystem_context("native")
+    return {
+        "native": {"writeMs": round(native_write, 1), "readMs": round(native_read, 1)},
+        "memory": {"writeMs": round(memory_write, 1), "readMs": round(memory_read, 1)},
+    }
+
+
 def main() -> None:
     osb = storyboard()
     optimize_options = OptimizeOptions(
@@ -212,6 +244,7 @@ def main() -> None:
     source = os.environ.get("OSBTK_BENCH_OSB")
     resource_dir = os.path.dirname(os.path.abspath(source)) if source else os.getcwd()
     video_ms, video_duration = video_export(osb, resource_dir)
+    io = io_context_benchmarks(osb)
     result = {
         "sdk": "python",
         "versionUs": round(version_ms * 1000 / VERSION_CALLS, 2),
@@ -222,6 +255,7 @@ def main() -> None:
         "videoExportMs": round(video_ms, 1),
         "videoFrames": max(1, round(video_duration * VIDEO_FPS)),
         "videoSeconds": round(video_duration, 3),
+        "io": io,
     }
     if os.environ.get("OSBTK_BENCH_OPTIMIZE") == "1":
         result["optimization"] = optimization_profiles(osb)

@@ -31,7 +31,7 @@
 //   --write                replace the results in docs/benchmarks.md and save them for
 //                          the docs charts (docs/.vitepress/data/benchmarks.json)
 import { spawnSync } from 'node:child_process';
-import { readFileSync, statSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { cpus, release } from 'node:os';
 import { join } from 'node:path';
 
@@ -55,12 +55,24 @@ interface OptimizationProfileResult {
   bytesAfter: number;
 }
 
+interface IoContextResult {
+  writeMs: number;
+  readMs: number;
+}
+
+interface IoBenchmark {
+  native?: IoContextResult;
+  memory?: IoContextResult;
+}
+
 interface Result {
   sdk: string;
   versionUs: number;
   parseOsbMs: number;
   diagnoseOsbMs: number;
   optimizeOsbMs: number;
+  /** File read/write timings in each SDK's IO contexts. */
+  io?: IoBenchmark;
   /** `IO.exportStoryboard` of the model plus writing the text to a file. */
   exportOsbMs?: number;
   /** The video export benchmark (the full scenario storyboard). */
@@ -189,6 +201,7 @@ function integer(name: string): number | undefined {
 
 const only = list('--only');
 const write = process.argv.includes('--write');
+const fromLog = process.argv.includes('--from-log');
 const runs = integer('--runs');
 const warmups = integer('--warmups') ?? 1;
 const versionCalls = Math.max(1, integer('--version-calls') ?? 10000);
@@ -343,7 +356,7 @@ function spawn(bench: Bench, env: Record<string, string>) {
 }
 
 const selected = BENCHES.filter(bench => !only || only.includes(bench.sdk));
-if (selected.some(bench => bench.sdk !== 'rust' && bench.sdk !== 'typescript')) {
+if (!fromLog && selected.some(bench => bench.sdk !== 'rust' && bench.sdk !== 'typescript')) {
   console.log('==> building the release osb-native library');
   const build = spawnSync(
     'node',
@@ -356,51 +369,13 @@ if (selected.some(bench => bench.sdk !== 'rust' && bench.sdk !== 'typescript')) 
 // Whatever happens, stop the .NET build servers the C# benchmark may start, so
 // the run leaves no processes behind.
 process.on('exit', () => {
-  if (selected.some(bench => bench.sdk === 'csharp')) {
+  if (!fromLog && selected.some(bench => bench.sdk === 'csharp')) {
     spawnSync('dotnet', ['build-server', 'shutdown'], { stdio: 'ignore', shell: IS_WINDOWS });
   }
 });
 process.on('SIGINT', () => process.exit(130));
 
-/** results[scenario id][sdk] */
-const results = new Map<string, Map<string, Result>>();
-const skipped = new Set<string>();
-for (const [index, scenario] of scenarios.entries()) {
-  console.log(
-    `\n=== ${scenario.id}: ${number(scenario.commands)} commands, ${megabytes(scenario.bytes)}`
-  );
-  const byScenario = new Map<string, Result>();
-  results.set(scenario.id, byScenario);
-  const env: Record<string, string> = {
-    ...scenario.env,
-    OSBTK_BENCH_RUNS: String(runs ?? (scenario.real ? 3 : 7)),
-    OSBTK_BENCH_WARMUPS: String(warmups),
-    // The per-call cost is measured once, in the first scenario.
-    OSBTK_BENCH_VERSION_CALLS: String(index === 0 ? versionCalls : 1),
-    ...(scenario.id === `beatmapset-${SHOWCASE_ID}`
-      ? { OSBTK_BENCH_PIPELINE: '1', OSBTK_BENCH_OPTIMIZE: '1' }
-      : {}),
-  };
-  for (const bench of selected) {
-    const child = spawn(bench, env);
-    const line = child.stdout?.split(/\r?\n/).find(text => text.startsWith('BENCH '));
-    if (child.status !== 0 || !line) {
-      const reason = child.error ? child.error.message : `exit ${child.status}, no BENCH line`;
-      console.log(`    ${bench.title}: skipped (${reason})`);
-      skipped.add(bench.title);
-      continue;
-    }
-    const result = JSON.parse(line.slice('BENCH '.length)) as Result;
-    if (result.videoExportMs !== undefined && result.videoFrames && result.videoSeconds) {
-      result.videoMsPerFrame = +(result.videoExportMs / result.videoFrames).toFixed(2);
-      result.videoMsPerSecond = +(result.videoExportMs / result.videoSeconds).toFixed(2);
-    }
-    console.log(`    ${bench.title}: ${JSON.stringify(result)}`);
-    byScenario.set(bench.sdk, result);
-  }
-}
-
-// ---- report --------------------------------------------------------------------
+// ---- report helpers -------------------------------------------------------------
 
 /** A duration in the largest unit that keeps it at or above 1: ms, s, min or h. */
 function duration(milliseconds: number): string {
@@ -416,57 +391,13 @@ function duration(milliseconds: number): string {
 }
 
 function ms(value: number | undefined, base?: number): string {
-  if (value === undefined) return '—';
-  const ratio = base && base > 0 ? ` (${(value / base).toFixed(2)}×)` : '';
+  if (value === undefined) return '-';
+  const ratio = base && base > 0 ? ` (${(value / base).toFixed(2)}x)` : '';
   return `${duration(value)}${ratio}`;
 }
 
 /** A line only the docs page gets: a chart component VitePress renders. */
 const CHART = '@@chart ';
-
-const firstScenario = scenarios[0];
-const firstResults = firstScenario && results.get(firstScenario.id);
-const sections: string[] = [];
-const first = firstResults;
-if (first?.size) {
-  sections.push(
-    '### Per-call transport',
-    '',
-    '`Engine.version`, the smallest call, averaged over each timed run.',
-    '',
-    '| SDK | `Engine.version` per call |',
-    '| --- | --- |',
-    ...selected
-      .filter(bench => first.has(bench.sdk))
-      .map(bench => `| ${bench.title} | ${first.get(bench.sdk)!.versionUs.toFixed(2)} µs |`),
-    '',
-    `${CHART}<BenchmarkChart transport />`,
-    ''
-  );
-}
-for (const scenario of scenarios) {
-  const byScenario = results.get(scenario.id)!;
-  if (!byScenario.size) continue;
-  const base = byScenario.get('rust');
-  sections.push(
-    `### ${scenario.title}`,
-    '',
-    `${number(scenario.commands)} commands, ${megabytes(scenario.bytes)}.`,
-    '',
-    '| SDK | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export | Video / frame | Video / second |',
-    '| --- | --- | --- | --- | --- | --- | --- |',
-    ...selected
-      .filter(bench => byScenario.has(bench.sdk))
-      .map(bench => {
-        const r = byScenario.get(bench.sdk)!;
-        const b = bench.sdk === 'rust' ? undefined : base;
-        return `| ${bench.title} | ${ms(r.parseOsbMs, b?.parseOsbMs)} | ${ms(r.diagnoseOsbMs, b?.diagnoseOsbMs)} | ${ms(r.optimizeOsbMs, b?.optimizeOsbMs)} | ${ms(r.exportOsbMs, b?.exportOsbMs)} | ${ms(r.videoMsPerFrame, b?.videoMsPerFrame)} | ${ms(r.videoMsPerSecond, b?.videoMsPerSecond)} |`;
-      }),
-    '',
-    `${CHART}<BenchmarkChart scenario="${scenario.id}" />`,
-    ''
-  );
-}
 
 function bytesLabel(bytes: number): string {
   if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
@@ -477,73 +408,328 @@ function bytesLabel(bytes: number): string {
 function change(before: number, after: number, format: (value: number) => string): string {
   const percent = before === 0 ? 0 : ((after - before) / before) * 100;
   const sign = percent > 0 ? '+' : '';
-  return `${format(before)} → ${format(after)} (${sign}${percent.toFixed(1)}%)`;
+  return `${format(before)} -> ${format(after)} (${sign}${percent.toFixed(1)}%)`;
 }
 
-const showcaseScenario = scenarios.find(item => item.id === `beatmapset-${SHOWCASE_ID}`);
-const showcaseResults = showcaseScenario ? results.get(showcaseScenario.id) : undefined;
-const optimizationBySdk = new Map<string, OptimizationProfileResult[]>();
-for (const bench of selected) {
-  const profiles = showcaseResults?.get(bench.sdk)?.optimization;
-  if (profiles?.length) optimizationBySdk.set(bench.sdk, profiles);
+interface OverallMetricResult {
+  medianMs: number;
+  /** Speedup over the slowest SDK in this column (higher is better). */
+  ratio: number;
+  /** Slowdown relative to the fastest SDK in this column (lower is better; chart metric). */
+  slowdownRatio: number;
 }
-const referenceOptimization =
-  optimizationBySdk.get('rust') ?? optimizationBySdk.values().next().value ?? [];
-if (showcaseScenario && referenceOptimization.length) {
-  const sdkHeaders = selected.filter(bench => optimizationBySdk.has(bench.sdk));
-  sections.push(
-    '### Optimization features',
-    '',
-    `Measured on ${showcaseScenario.title} with \`Optimize.optimizeOsb\`; each row enables one option (or the combined \`all\` set). Command counts come from the optimizer stats, sizes are the UTF-8 \`.osb\` bytes before and after.`,
-    '',
-    `| Pass | Commands | Size | ${sdkHeaders.map(bench => bench.title).join(' | ')} |`,
-    `| --- | --- | --- | ${sdkHeaders.map(() => '---').join(' | ')} |`,
-    ...referenceOptimization.map(profile => {
-      const rust = optimizationBySdk.get('rust')?.find(item => item.id === profile.id);
-      const times = sdkHeaders
-        .map(bench => {
-          const value = optimizationBySdk.get(bench.sdk)?.find(item => item.id === profile.id)?.ms;
-          return ms(value, bench.sdk === 'rust' ? undefined : rust?.ms);
-        })
-        .join(' | ');
-      const label = OPTIMIZATION_PROFILES[profile.id] ?? profile.id;
-      return `| \`${profile.id}\`: ${label} | ${change(profile.commandsBefore, profile.commandsAfter, value => number(value))} | ${change(profile.bytesBefore, profile.bytesAfter, bytesLabel)} | ${times} |`;
-    }),
-    '',
-    `${CHART}<OptimizationChart />`,
-    '',
-    `${CHART}<OptimizationChart mode="time" />`,
-    ''
+
+interface OverallSdkResult {
+  id: string;
+  title: string;
+  rank: number;
+  /** Median of the SDK's column speedups (higher is better). */
+  overallRatio: number;
+  /** Median of the SDK's column slowdowns (lower is better; chart metric). */
+  slowdownRatio: number;
+  metrics: Record<string, OverallMetricResult>;
+}
+
+interface OverallBenchmark {
+  scenarios: string[];
+  winner: string;
+  sdks: OverallSdkResult[];
+}
+
+const OVERALL_METRICS = [
+  { key: 'parseOsbMs', label: '`Parsing.parseOsb`' },
+  { key: 'diagnoseOsbMs', label: '`Diagnostics.diagnoseOsb`' },
+  { key: 'optimizeOsbMs', label: '`Optimize.optimizeOsb`' },
+  { key: 'exportOsbMs', label: 'Export' },
+  { key: 'videoMsPerFrame', label: 'Video / frame' },
+  { key: 'videoMsPerSecond', label: 'Video / second' },
+] as const satisfies readonly { key: keyof Result; label: string }[];
+
+type OverallMetricKey = (typeof OVERALL_METRICS)[number]['key'];
+
+type CrownTone = 'gold' | 'silver' | 'bronze';
+
+const CROWN_TONES: Record<
+  CrownTone,
+  { id: string; label: string; stops: [string, string, string]; stroke: string; gem: string; base: string; highlight: string }
+> = {
+  gold: {
+    id: 'osbtk-crown-gold',
+    label: 'Overall winner',
+    stops: ['#fff3a3', '#f7c948', '#d99a16'],
+    stroke: '#a16207',
+    gem: '#fff7cc',
+    base: '#b7791f',
+    highlight: '#fde68a',
+  },
+  silver: {
+    id: 'osbtk-crown-silver',
+    label: 'Second place',
+    stops: ['#ffffff', '#cbd5e1', '#94a3b8'],
+    stroke: '#475569',
+    gem: '#f8fafc',
+    base: '#64748b',
+    highlight: '#f1f5f9',
+  },
+  bronze: {
+    id: 'osbtk-crown-bronze',
+    label: 'Third place',
+    stops: ['#fcd9b6', '#cd7f32', '#92400e'],
+    stroke: '#78350f',
+    gem: '#fff7ed',
+    base: '#92400e',
+    highlight: '#fed7aa',
+  },
+};
+
+function crownSvg(tone: CrownTone): string {
+  const style = CROWN_TONES[tone];
+  const [top, mid, bottom] = style.stops;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" role="img" aria-label="${style.label}" style="display:inline-block;vertical-align:-3px;margin-right:6px"><defs><linearGradient id="${style.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="0.55" stop-color="${mid}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs><path d="M2.5 7.5 7 11l5-7 5 7 4.5-3.5-1.8 11.5H4.3L2.5 7.5Z" fill="url(#${style.id})" stroke="${style.stroke}" stroke-width="1.2" stroke-linejoin="round"/><circle cx="12" cy="4" r="1.7" fill="${style.gem}" stroke="${style.stroke}" stroke-width="0.9"/><circle cx="2.7" cy="7.2" r="1.4" fill="${style.gem}" stroke="${style.stroke}" stroke-width="0.8"/><circle cx="21.3" cy="7.2" r="1.4" fill="${style.gem}" stroke="${style.stroke}" stroke-width="0.8"/><rect x="4.4" y="17.3" width="15.2" height="2.7" rx="1.1" fill="${style.base}"/><path d="M5.3 17.3h13.4l-.5 1.6H5.8l-.5-1.6Z" fill="${style.highlight}" opacity="0.7"/></svg>`;
+}
+
+function medianOf(values: number[]): number {
+  if (!values.length) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 1 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
+}
+
+/** Median speedup of each SDK's per-dataset operation times relative to the slowest SDK. */
+function buildOverall(): OverallBenchmark | undefined {
+  const active = selected.filter(bench =>
+    scenarios.some(scenario => results.get(scenario.id)?.has(bench.sdk))
   );
+  if (active.length < 2) return undefined;
+  const everyoneHasResults = (scenario: Scenario) =>
+    active.every(bench => results.get(scenario.id)?.has(bench.sdk));
+  let used = scenarios.filter(
+    scenario => results.get(scenario.id)?.size && everyoneHasResults(scenario)
+  );
+  if (!used.length) used = scenarios.filter(scenario => results.get(scenario.id)?.size);
+  if (!used.length) return undefined;
+
+  const metricStats = new Map<
+    OverallMetricKey,
+    {
+      medians: Record<string, number>;
+      speedups: Record<string, number>;
+      slowdowns: Record<string, number>;
+    }
+  >();
+  for (const metric of OVERALL_METRICS) {
+    const valid = active.filter(bench =>
+      used.every(scenario => {
+        const value = results.get(scenario.id)?.get(bench.sdk)?.[metric.key];
+        return typeof value === 'number' && Number.isFinite(value) && value > 0;
+      })
+    );
+    if (!valid.length) continue;
+    const medians: Record<string, number> = {};
+    for (const bench of valid) {
+      medians[bench.sdk] = medianOf(
+        used.map(
+          scenario => results.get(scenario.id)!.get(bench.sdk)![metric.key] as number
+        )
+      );
+    }
+    const best = Math.min(...Object.values(medians));
+    const worst = Math.max(...Object.values(medians));
+    if (!(best > 0 && worst > 0)) continue;
+    const speedups: Record<string, number> = {};
+    const slowdowns: Record<string, number> = {};
+    for (const [sdk, median] of Object.entries(medians)) {
+      speedups[sdk] = worst / median;
+      slowdowns[sdk] = median / best;
+    }
+    metricStats.set(metric.key, { medians, speedups, slowdowns });
+  }
+
+  const rows = active
+    .map(bench => {
+      const metrics: Record<string, OverallMetricResult> = {};
+      const speedups: number[] = [];
+      const slowdowns: number[] = [];
+      for (const metric of OVERALL_METRICS) {
+        const stats = metricStats.get(metric.key);
+        const medianMs = stats?.medians[bench.sdk];
+        const ratio = stats?.speedups[bench.sdk];
+        const slowdownRatio = stats?.slowdowns[bench.sdk];
+        if (medianMs === undefined || ratio === undefined || slowdownRatio === undefined) continue;
+        metrics[metric.key] = { medianMs, ratio, slowdownRatio };
+        speedups.push(ratio);
+        slowdowns.push(slowdownRatio);
+      }
+      return {
+        id: bench.sdk,
+        title: bench.title,
+        rank: 0,
+        overallRatio: speedups.length ? medianOf(speedups) : 0,
+        slowdownRatio: slowdowns.length ? medianOf(slowdowns) : Number.POSITIVE_INFINITY,
+        metrics,
+      };
+    })
+    .filter(row => Object.keys(row.metrics).length > 0)
+    .sort((a, b) => b.overallRatio - a.overallRatio || a.title.localeCompare(b.title));
+  if (!rows.length) return undefined;
+  const sdks = rows.map((row, index) => ({ ...row, rank: index + 1 }));
+  return {
+    scenarios: used.map(scenario => scenario.id),
+    winner: sdks[0]!.id,
+    sdks,
+  };
 }
-const machine = `${process.platform} ${release()}, ${cpus()[0]?.model.trim() ?? 'unknown CPU'}`;
-const report = sections
-  .filter(line => !line.startsWith(CHART))
-  .join('\n')
-  .replace(/\n{3,}/g, '\n\n')
-  .trimEnd();
-const docReport = sections
-  .map(line => (line.startsWith(CHART) ? line.slice(CHART.length) : line))
-  .join('\n')
-  .trimEnd();
 
-console.log(`\n${report}\n\nMeasured on ${machine}.`);
-if (skipped.size) console.log(`skipped: ${[...skipped].join(', ')}`);
+interface BenchmarkOutputs {
+  report: string;
+  docReport: string;
+  machine: string;
+  data: Record<string, unknown>;
+}
 
-if (write) {
-  const path = join(root, 'docs', 'benchmarks.md');
-  const start = '<!-- bench:start -->';
-  const end = '<!-- bench:end -->';
-  const doc = readFileSync(path, 'utf8');
-  const from = doc.indexOf(start);
-  const to = doc.indexOf(end);
-  if (from === -1 || to === -1) throw new Error(`${path} has no ${start} / ${end} markers`);
-  const body = `${start}\n\nMeasured on ${machine}. The ratio beside each figure is against the Rust SDK.\n\n${docReport}\n\n${end}`;
-  writeFileSync(path, doc.slice(0, from) + body + doc.slice(to + end.length));
-  console.log(`wrote ${path}`);
+function buildOutputs(): BenchmarkOutputs {
+  const firstScenario = scenarios[0];
+  const firstResults = firstScenario ? results.get(firstScenario.id) : undefined;
+  const sections: string[] = [];
+  const first = firstResults;
+  if (first?.size) {
+    sections.push(
+      '### Per-call transport',
+      '',
+      '`Engine.version`, the smallest call, averaged over each timed run.',
+      '',
+      '| SDK | `Engine.version` per call |',
+      '| --- | --- |',
+      ...selected
+        .filter(bench => first.has(bench.sdk))
+        .map(bench => `| ${bench.title} | ${first.get(bench.sdk)!.versionUs.toFixed(2)} µs |`),
+      '',
+      `${CHART}<BenchmarkChart transport />`,
+      ''
+    );
+  }
+  for (const scenario of scenarios) {
+    const byScenario = results.get(scenario.id);
+    if (!byScenario?.size) continue;
+    const base = byScenario.get('rust');
+    sections.push(
+      `### ${scenario.title}`,
+      '',
+      `${number(scenario.commands)} commands, ${megabytes(scenario.bytes)}.`,
+      '',
+      '| SDK | `Parsing.parseOsb` | `Diagnostics.diagnoseOsb` | `Optimize.optimizeOsb` | Export | Video / frame | Video / second |',
+      '| --- | --- | --- | --- | --- | --- | --- |',
+      ...selected
+        .filter(bench => byScenario.has(bench.sdk))
+        .map(bench => {
+          const r = byScenario.get(bench.sdk)!;
+          const b = bench.sdk === 'rust' ? undefined : base;
+          return `| ${bench.title} | ${ms(r.parseOsbMs, b?.parseOsbMs)} | ${ms(r.diagnoseOsbMs, b?.diagnoseOsbMs)} | ${ms(r.optimizeOsbMs, b?.optimizeOsbMs)} | ${ms(r.exportOsbMs, b?.exportOsbMs)} | ${ms(r.videoMsPerFrame, b?.videoMsPerFrame)} | ${ms(r.videoMsPerSecond, b?.videoMsPerSecond)} |`;
+        }),
+      '',
+      `${CHART}<BenchmarkChart scenario="${scenario.id}" />`,
+      '',
+      '**IO context** (`IO.writeString` / `IO.readString` of the scenario storyboard text, native file system and in-memory context):',
+      '',
+      '| SDK | Native write | Native read | Memory write | Memory read |',
+      '| --- | --- | --- | --- | --- |',
+      ...selected
+        .filter(bench => byScenario.has(bench.sdk) && byScenario.get(bench.sdk)?.io)
+        .map(bench => {
+          const r = byScenario.get(bench.sdk)!;
+          const baseIo = bench.sdk === 'rust' ? undefined : base?.io;
+          return `| ${bench.title} | ${ms(r.io?.native?.writeMs, baseIo?.native?.writeMs)} | ${ms(r.io?.native?.readMs, baseIo?.native?.readMs)} | ${ms(r.io?.memory?.writeMs, baseIo?.memory?.writeMs)} | ${ms(r.io?.memory?.readMs, baseIo?.memory?.readMs)} |`;
+        }),
+      '',
+      `${CHART}<BenchmarkChart scenario="${scenario.id}" io />`,
+      ''
+    );
+  }
 
-  // The same results for the docs charts (docs/.vitepress/theme/benchmarks.ts).
-  const data = {
+  const showcaseScenario = scenarios.find(item => item.id === `beatmapset-${SHOWCASE_ID}`);
+  const showcaseResults = showcaseScenario ? results.get(showcaseScenario.id) : undefined;
+  const optimizationBySdk = new Map<string, OptimizationProfileResult[]>();
+  for (const bench of selected) {
+    const profiles = showcaseResults?.get(bench.sdk)?.optimization;
+    if (profiles?.length) optimizationBySdk.set(bench.sdk, profiles);
+  }
+  const referenceOptimization =
+    optimizationBySdk.get('rust') ?? optimizationBySdk.values().next().value ?? [];
+  if (showcaseScenario && referenceOptimization.length) {
+    const sdkHeaders = selected.filter(bench => optimizationBySdk.has(bench.sdk));
+    sections.push(
+      '### Optimization features',
+      '',
+      `Measured on ${showcaseScenario.title} with \`Optimize.optimizeOsb\`; each row enables one option (or the combined \`all\` set). Command counts come from the optimizer stats, sizes are the UTF-8 \`.osb\` bytes before and after.`,
+      '',
+      `| Pass | Commands | Size | ${sdkHeaders.map(bench => bench.title).join(' | ')} |`,
+      `| --- | --- | --- | ${sdkHeaders.map(() => '---').join(' | ')} |`,
+      ...referenceOptimization.map(profile => {
+        const rust = optimizationBySdk.get('rust')?.find(item => item.id === profile.id);
+        const times = sdkHeaders
+          .map(bench => {
+            const value = optimizationBySdk
+              .get(bench.sdk)
+              ?.find(item => item.id === profile.id)?.ms;
+            return ms(value, bench.sdk === 'rust' ? undefined : rust?.ms);
+          })
+          .join(' | ');
+        const label = OPTIMIZATION_PROFILES[profile.id] ?? profile.id;
+        return `| \`${profile.id}\`: ${label} | ${change(profile.commandsBefore, profile.commandsAfter, value => number(value))} | ${change(profile.bytesBefore, profile.bytesAfter, bytesLabel)} | ${times} |`;
+      }),
+      '',
+      `${CHART}<OptimizationChart />`,
+      '',
+      `${CHART}<OptimizationChart mode="time" />`,
+      ''
+    );
+  }
+
+  const overall = buildOverall();
+  if (overall) {
+    const columns = OVERALL_METRICS.filter(metric =>
+      overall.sdks.some(row => row.metrics[metric.key])
+    );
+    const count = overall.scenarios.length;
+    sections.push(
+      '### Overall comparison',
+      '',
+      `Median of each SDK's per-dataset time for every operation over the ${number(count)} completed ${count === 1 ? 'scenario' : 'scenarios'}, with each median shown as a speedup relative to the slowest SDK in its column (1.00x = slowest; higher is faster). The **overall** figure is the median of an SDK's column speedups (higher wins), and the top three are marked with gold, silver and bronze crowns.`,
+      '',
+      `| # | SDK | ${columns.map(metric => metric.label).join(' | ')} | Overall |`,
+      `| --- | --- | ${columns.map(() => '---').join(' | ')} | --- |`,
+      ...overall.sdks.map(row => {
+        const cells = columns.map(metric => {
+          const stat = row.metrics[metric.key];
+          return stat ? `${duration(stat.medianMs)} (${stat.ratio.toFixed(2)}x)` : '-';
+        });
+        const winner = row.id === overall.winner;
+        const podium = row.rank >= 1 && row.rank <= 3;
+        const tone: CrownTone | undefined =
+          row.rank === 1 ? 'gold' : row.rank === 2 ? 'silver' : row.rank === 3 ? 'bronze' : undefined;
+        const title = `${tone ? `${crownSvg(tone)} ` : ''}${podium ? `**${row.title}**` : row.title}`;
+        const overallCell = winner
+          ? `**${row.overallRatio.toFixed(2)}x**`
+          : `${row.overallRatio.toFixed(2)}x`;
+        return `| ${row.rank} | ${title} | ${cells.join(' | ')} | ${overallCell} |`;
+      }),
+      '',
+      `${CHART}<OverallChart />`,
+      ''
+    );
+  }
+
+  const machine = `${process.platform} ${release()}, ${cpus()[0]?.model.trim() ?? 'unknown CPU'}`;
+  const report = sections
+    .filter(line => !line.startsWith(CHART))
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trimEnd();
+  const docReport = sections
+    .map(line => (line.startsWith(CHART) ? line.slice(CHART.length) : line))
+    .join('\n')
+    .trimEnd();
+  const data: Record<string, unknown> = {
     machine,
     generatedAt: new Date().toISOString(),
     sdks: selected
@@ -594,8 +780,170 @@ if (write) {
           },
         }
       : {}),
+    ...(overall
+      ? {
+          overall: {
+            scenarios: overall.scenarios,
+            winner: overall.winner,
+            sdks: overall.sdks,
+          },
+        }
+      : {}),
   };
-  const dataPath = join(root, 'docs', '.vitepress', 'data', 'benchmarks.json');
-  writeFileSync(dataPath, `${JSON.stringify(data, null, 4)}\n`);
-  console.log(`wrote ${dataPath}`);
+  return { report, docReport, machine, data };
+}
+
+function rawResultsSnapshot(outputs: BenchmarkOutputs): Record<string, unknown> {
+  return {
+    schemaVersion: 1,
+    machine: outputs.machine,
+    generatedAt: new Date().toISOString(),
+    options: {
+      runs: runs ?? null,
+      warmups,
+      versionCalls,
+      videoSeconds: process.env.OSBTK_BENCH_VIDEO_SECONDS ?? null,
+      only: only ?? null,
+    },
+    selectedSdks: selected.map(bench => ({ id: bench.sdk, title: bench.title })),
+    scenarios: scenarios
+      .filter(scenario => results.get(scenario.id)?.size)
+      .map(scenario => ({
+        id: scenario.id,
+        title: scenario.title,
+        name: scenario.name,
+        ...(scenario.link ? { link: scenario.link } : {}),
+        real: scenario.real,
+        commands: scenario.commands,
+        bytes: scenario.bytes,
+        env: scenario.env,
+        results: Object.fromEntries(results.get(scenario.id)!),
+      })),
+    skipped: [...skipped],
+  };
+}
+
+/**
+ * Saves a checkpoint after every completed individual benchmark. The partial
+ * results are written to `artifacts/bench-results.json`; with `--write`, the
+ * docs page and chart data are refreshed too, so a failure later in the run
+ * still leaves every completed result recorded.
+ */
+function persistProgress(outputs: BenchmarkOutputs, announce = false): void {
+  const artifactsDir = join(root, 'artifacts');
+  mkdirSync(artifactsDir, { recursive: true });
+  const snapshotPath = join(artifactsDir, 'bench-results.json');
+  writeFileSync(snapshotPath, `${JSON.stringify(rawResultsSnapshot(outputs), null, 4)}\n`);
+
+  if (write) {
+    const path = join(root, 'docs', 'benchmarks.md');
+    const start = '<!-- bench:start -->';
+    const end = '<!-- bench:end -->';
+    const doc = readFileSync(path, 'utf8');
+    const from = doc.indexOf(start);
+    const to = doc.indexOf(end);
+    if (from === -1 || to === -1) throw new Error(`${path} has no ${start} / ${end} markers`);
+    const body = `${start}\n\nMeasured on ${outputs.machine}. The ratio beside each figure is against the Rust SDK.\n\n${outputs.docReport}\n\n${end}`;
+    writeFileSync(path, doc.slice(0, from) + body + doc.slice(to + end.length));
+    // The same results for the docs charts (docs/.vitepress/theme/benchmarks.ts).
+    const dataPath = join(root, 'docs', '.vitepress', 'data', 'benchmarks.json');
+    writeFileSync(dataPath, `${JSON.stringify(outputs.data, null, 4)}\n`);
+  }
+  if (announce) console.log(`saved progress -> ${snapshotPath}${write ? ' (docs updated)' : ''}`);
+  else console.log(`    saved progress -> ${snapshotPath}${write ? ' (docs updated)' : ''}`);
+}
+
+// ---- run -----------------------------------------------------------------------
+
+/** results[scenario id][sdk] */
+const results = new Map<string, Map<string, Result>>();
+const skipped = new Set<string>();
+
+if (fromLog) {
+  // Rebuild the docs checkpoint from a live benchmark log (for a run started
+  // before checkpoints were written to disk after every benchmark).
+  const logPath = join(root, 'artifacts', 'bench-live.log');
+  const benchByTitle = new Map(BENCHES.map(bench => [bench.title, bench]));
+  const scenarioById = new Map(scenarios.map(scenario => [scenario.id, scenario]));
+  let current: Scenario | undefined;
+  const log = readFileSync(logPath, 'utf8').replace(/^\uFEFF/, '');
+  for (const raw of log.split(/\r?\n/)) {
+    if (raw.startsWith('=== ')) {
+      const id = raw.slice(4).split(':')[0]?.trim() ?? '';
+      current = scenarioById.get(id);
+      if (current && !results.has(id)) results.set(id, new Map());
+      continue;
+    }
+    if (!current) continue;
+    const content = raw.trimStart();
+    const separator = content.indexOf(': ');
+    if (separator === -1) continue;
+    const bench = benchByTitle.get(content.slice(0, separator));
+    if (!bench) continue;
+    const payload = content.slice(separator + 2);
+    if (payload.startsWith('skipped')) {
+      skipped.add(bench.title);
+      continue;
+    }
+    try {
+      const result = JSON.parse(payload) as Result;
+      if (result.videoExportMs !== undefined && result.videoFrames && result.videoSeconds) {
+        result.videoMsPerFrame = +(result.videoExportMs / result.videoFrames).toFixed(2);
+        result.videoMsPerSecond = +(result.videoExportMs / result.videoSeconds).toFixed(2);
+      }
+      results.get(current.id)!.set(bench.sdk, result);
+    } catch {
+      // Ignore an incomplete line while the log is still being written.
+    }
+  }
+  const outputs = buildOutputs();
+  console.log(outputs.report);
+  persistProgress(outputs, true);
+  process.exit(0);
+}
+
+for (const [index, scenario] of scenarios.entries()) {
+  console.log(
+    `\n=== ${scenario.id}: ${number(scenario.commands)} commands, ${megabytes(scenario.bytes)}`
+  );
+  const byScenario = new Map<string, Result>();
+  results.set(scenario.id, byScenario);
+  const env: Record<string, string> = {
+    ...scenario.env,
+    OSBTK_BENCH_RUNS: String(runs ?? (scenario.real ? 3 : 7)),
+    OSBTK_BENCH_WARMUPS: String(warmups),
+    // The per-call cost is measured once, in the first scenario.
+    OSBTK_BENCH_VERSION_CALLS: String(index === 0 ? versionCalls : 1),
+    ...(scenario.id === `beatmapset-${SHOWCASE_ID}`
+      ? { OSBTK_BENCH_PIPELINE: '1', OSBTK_BENCH_OPTIMIZE: '1' }
+      : {}),
+  };
+  for (const bench of selected) {
+    const child = spawn(bench, env);
+    const line = child.stdout?.split(/\r?\n/).find(text => text.startsWith('BENCH '));
+    if (child.status !== 0 || !line) {
+      const reason = child.error ? child.error.message : `exit ${child.status}, no BENCH line`;
+      console.log(`    ${bench.title}: skipped (${reason})`);
+      skipped.add(bench.title);
+      persistProgress(buildOutputs());
+      continue;
+    }
+    const result = JSON.parse(line.slice('BENCH '.length)) as Result;
+    if (result.videoExportMs !== undefined && result.videoFrames && result.videoSeconds) {
+      result.videoMsPerFrame = +(result.videoExportMs / result.videoFrames).toFixed(2);
+      result.videoMsPerSecond = +(result.videoExportMs / result.videoSeconds).toFixed(2);
+    }
+    console.log(`    ${bench.title}: ${JSON.stringify(result)}`);
+    byScenario.set(bench.sdk, result);
+    persistProgress(buildOutputs());
+  }
+}
+
+const outputs = buildOutputs();
+console.log(`\n${outputs.report}\n\nMeasured on ${outputs.machine}.`);
+if (skipped.size) console.log(`skipped: ${[...skipped].join(', ')}`);
+persistProgress(outputs, true);
+if (write) {
+  console.log(`wrote ${join(root, 'docs', 'benchmarks.md')}`);
+  console.log(`wrote ${join(root, 'docs', '.vitepress', 'data', 'benchmarks.json')}`);
 }
