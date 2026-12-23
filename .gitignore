@@ -24,6 +24,9 @@ build/
 !packages/csharp/tochiRes.osbTK/build/
 out/
 
+# Local render/chart/log outputs
+artifacts/
+
 # Test render outputs
 *-render.png
 
