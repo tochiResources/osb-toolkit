@@ -140,4 +140,6 @@ pub struct WebVideoSettings {
     /// A temporary WAV of the beatmap hitsounds already aligned to the video.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub hitsound_path: Option<String>,
+    /// WebCodecs `hardwareAcceleration` hint (`prefer-hardware` or `prefer-software`).
+    pub hardware_acceleration: String,
 }

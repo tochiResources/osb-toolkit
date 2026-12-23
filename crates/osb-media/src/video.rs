@@ -54,6 +54,8 @@ pub struct StoryboardFrames {
     pub(crate) thumbnail_temp: Option<PathBuf>,
     pub(crate) hitsound_path: Option<String>,
     pub(crate) hitsound_temp: Option<PathBuf>,
+    /// GPU compositor options when hardware acceleration is enabled and available.
+    pub(crate) gpu: Option<osb_gpu::GpuOptions>,
 }
 
 impl Drop for StoryboardFrames {
@@ -81,6 +83,7 @@ impl StoryboardFrames {
     }
 
     fn build(request: &StoryboardVideoRequest, prepare_media: bool) -> Result<Self, String> {
+        osb_core::progress::report("prepare", 0.0, Some(1.0));
         let fps = request.fps.unwrap_or(60.0);
         if !(fps.is_finite() && fps > 0.0) {
             return Err(format!("fps must be above 0, got {fps}"));
@@ -165,6 +168,7 @@ impl StoryboardFrames {
             );
         }
         let texture_dir = resource_dir(request);
+        osb_core::progress::report("textures", 0.0, Some(1.0));
         load_textures(&storyboard, &texture_dir, &mut textures);
 
         if (time_factor - 1.0).abs() > 1e-12 {
@@ -260,6 +264,12 @@ impl StoryboardFrames {
         } else {
             None
         };
+        let processing_settings = request.processing_settings();
+        let resolved_processing =
+            osb_runtime::processing::ResolvedProcessing::resolve(&processing_settings);
+        let gpu = resolved_processing
+            .use_gpu
+            .then(|| processing_settings.gpu_options());
         let mut frames = StoryboardFrames {
             storyboard,
             textures,
@@ -279,6 +289,7 @@ impl StoryboardFrames {
             thumbnail_temp: None,
             hitsound_path: hitsound_track.as_ref().map(|track| track.path.clone()),
             hitsound_temp: hitsound_track.map(|track| track.temp_path),
+            gpu,
         };
         let want_thumbnail = prepare_media
             && request
@@ -289,12 +300,13 @@ impl StoryboardFrames {
             let end_ms = start_ms + frames.count as f64 / frames.fps * 1000.0;
             let width = frames.width;
             let height = frames.height;
+            let gpu_options = frames.gpu.clone();
             let mut render_at = |time_ms: f64, width: u32, height: u32| -> Vec<u8> {
                 render(
                     &frames.storyboard,
                     frames.resolution,
                     &frames.textures,
-                    RenderOptions::new(width, height, time_ms),
+                    RenderOptions::new(width, height, time_ms).with_gpu(gpu_options.clone()),
                 )
             };
             if let Some(prepared) = prepare_thumbnail(
@@ -356,10 +368,25 @@ impl StoryboardFrames {
             self.width,
             self.height,
             time,
+            self.gpu.as_ref(),
         )
+    }
+
+    /// Whether this export resolved to the GPU compositor.
+    pub fn hardware_accelerated(&self) -> bool {
+        self.gpu.is_some()
+    }
+
+    /// The resolved GPU adapter name, when hardware acceleration is in use.
+    pub fn gpu_info(&self) -> Option<String> {
+        self.gpu
+            .as_ref()
+            .and_then(osb_gpu::probe)
+            .map(|info| info.display())
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 fn render_at_time(
     storyboard: &Storyboard,
     textures: &TextureStore,
@@ -367,12 +394,13 @@ fn render_at_time(
     width: u32,
     height: u32,
     time_ms: f64,
+    gpu: Option<&osb_gpu::GpuOptions>,
 ) -> Vec<u8> {
     render(
         storyboard,
         resolution,
         textures,
-        RenderOptions::new(width, height, time_ms),
+        RenderOptions::new(width, height, time_ms).with_gpu(gpu.cloned()),
     )
 }
 
@@ -504,8 +532,32 @@ fn mapset_folder(path: &str) -> PathBuf {
     }
 }
 
-/// Renders `request` to a video with `ffmpeg` and returns its metadata.
+/// Renders `request` to a video and returns its metadata.
+///
+/// The pure-Rust encoders in [`crate::native_video`] cover MP4/MOV (H.264, HEVC, AV1, ProRes)
+/// and WebM/Matroska (VP8, VP9, AV1). `ffmpeg` remains the explicit fallback when `ffmpegPath`
+/// is set or the requested container/codec combination is not covered natively (for example
+/// hardware encoders or embedded thumbnails).
 pub fn export_storyboard_video(request: &StoryboardVideoRequest) -> Result<MediaInfo, String> {
+    if request.ffmpeg_path.is_none() && crate::native_video::handles(request) {
+        let frames = StoryboardFrames::new(request)?;
+        if frames.thumbnail_path().is_none() {
+            return crate::native_video::export(request, &frames);
+        }
+        // Thumbnail embedding is not yet part of the native muxers: use the ffmpeg fallback
+        // when available, otherwise write the native video without the attached image.
+        if crate::tools::ffmpeg(None).is_ok() {
+            drop(frames);
+            return export_storyboard_video_with_ffmpeg(request);
+        }
+        return crate::native_video::export(request, &frames);
+    }
+    export_storyboard_video_with_ffmpeg(request)
+}
+
+fn export_storyboard_video_with_ffmpeg(
+    request: &StoryboardVideoRequest,
+) -> Result<MediaInfo, String> {
     let ffmpeg = crate::tools::ffmpeg(request.ffmpeg_path.as_deref())?;
     let frames = StoryboardFrames::new(request)?;
     if let Some(parent) = Path::new(&request.output).parent() {
@@ -513,8 +565,9 @@ pub fn export_storyboard_video(request: &StoryboardVideoRequest) -> Result<Media
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
         }
     }
+    let args = frames.ffmpeg_args(request);
     let mut child = Command::new(&ffmpeg)
-        .args(frames.ffmpeg_args(request))
+        .args(&args)
         .stdin(Stdio::piped())
         .stdout(Stdio::null())
         .stderr(Stdio::piped())
@@ -525,25 +578,34 @@ pub fn export_storyboard_video(request: &StoryboardVideoRequest) -> Result<Media
         .take()
         .ok_or_else(|| "ffmpeg: no stdin".to_string())?;
     let mut written = Ok(());
-    for index in 0..frames.frame_count() {
+    let total = frames.frame_count();
+    osb_core::progress::report("encode", 0.0, Some(total as f64));
+    for index in 0..total {
         if let Err(error) = stdin.write_all(&frames.render(index)) {
             written = Err(format!("ffmpeg: {error}"));
             break;
         }
+        osb_core::progress::report("encode", (index + 1) as f64, Some(total as f64));
     }
     drop(stdin);
     let output = child
         .wait_with_output()
         .map_err(|error| format!("ffmpeg: {error}"))?;
+    let stderr = String::from_utf8_lossy(&output.stderr).trim().to_string();
     if !output.status.success() {
-        let message = String::from_utf8_lossy(&output.stderr).trim().to_string();
-        return Err(if message.is_empty() {
+        return Err(if stderr.is_empty() {
             format!("ffmpeg exited with {}", output.status)
         } else {
-            message
+            stderr
         });
     }
-    written?;
+    if let Err(error) = written {
+        return Err(if stderr.is_empty() {
+            error
+        } else {
+            format!("{error}: {stderr}")
+        });
+    }
     crate::probe(&MediaInfoRequest {
         path: request.output.clone(),
         ffprobe_path: request.ffprobe_path.clone(),

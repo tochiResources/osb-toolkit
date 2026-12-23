@@ -59,7 +59,7 @@ fn builds_ffmpeg_arguments_from_the_settings() {
     // `.webm` defaults to VP9, which needs `-b:v 0` for constant quality.
     assert!(args.contains("-c:v libvpx-vp9"), "{args}");
     assert!(
-        args.contains("-crf 33 -b:v 0 -preset slow -shortest out.webm"),
+        args.contains("-crf 33 -b:v 0 -preset slow out.webm"),
         "{args}"
     );
 
@@ -545,6 +545,127 @@ fn keeps_the_video_duration_when_the_soundtrack_is_shorter() {
     request.preset = Some(VideoPreset::Ultrafast);
     let info = export_storyboard_video(&request).unwrap();
     assert!((info.duration - 2.0).abs() < 0.2, "{}", info.duration);
+}
+
+fn native_request(
+    directory: &Path,
+    output: &str,
+    codec: Option<osb_api::media::VideoCodec>,
+) -> StoryboardVideoRequest {
+    StoryboardVideoRequest {
+        text: "[Events]\nSprite,Foreground,Centre,\"dot.png\",320,240\n F,0,0,400,1,1\n"
+            .to_string(),
+        resource_dir: directory.to_string_lossy().into_owned(),
+        output: directory.join(output).to_string_lossy().into_owned(),
+        width: 8,
+        height: 8,
+        fps: Some(5.0),
+        end: Some(0.4),
+        codec,
+        ..Default::default()
+    }
+}
+
+#[test]
+fn pure_rust_export_covers_mp4_mov_and_webm_codecs() {
+    use osb_api::media::VideoCodec;
+    let directory = osb_core::io::temp_dir_guard("osbtk-native-codecs").unwrap();
+    image::RgbaImage::from_pixel(8, 8, image::Rgba([200, 40, 20, 255]))
+        .save(directory.join("dot.png"))
+        .unwrap();
+    let cases = [
+        ("h264.mp4", VideoCodec::Libx264, "mp4", "h264"),
+        ("hevc.mp4", VideoCodec::Libx265, "mp4", "hevc"),
+        ("av1.mp4", VideoCodec::LibaomAv1, "mp4", "av1"),
+        ("prores.mov", VideoCodec::ProResKs, "mov", "prores"),
+        ("vp9.webm", VideoCodec::LibvpxVp9, "webm", "vp9"),
+        ("vp8.webm", VideoCodec::Libvpx, "webm", "vp8"),
+        ("av1.webm", VideoCodec::LibaomAv1, "webm", "av1"),
+    ];
+    for (name, codec, expected_format, expected_codec) in cases {
+        let request = native_request(&directory, name, Some(codec));
+        assert!(crate::native_video::handles(&request), "{name}");
+        let frames = StoryboardFrames::new(&request).unwrap();
+        let info = crate::native_video::export(&request, &frames).unwrap();
+        assert_eq!(info.format, expected_format, "{name}");
+        assert_eq!(info.video_codec.as_deref(), Some(expected_codec), "{name}");
+        assert_eq!((info.width, info.height), (8, 8), "{name}");
+        let probed = crate::probe_path(&request.output).unwrap();
+        assert_eq!(
+            probed.video_codec.as_deref(),
+            Some(expected_codec),
+            "{name}"
+        );
+        assert!(
+            (probed.duration - 0.4).abs() < 0.2,
+            "{name}: {}",
+            probed.duration
+        );
+    }
+}
+
+#[test]
+fn pure_rust_export_covers_mp4_aac_pcm_and_webm_opus_audio() {
+    use osb_api::media::AudioCodec;
+    let directory = osb_core::io::temp_dir_guard("osbtk-native-audio").unwrap();
+    image::RgbaImage::from_pixel(8, 8, image::Rgba([0, 180, 80, 255]))
+        .save(directory.join("dot.png"))
+        .unwrap();
+    let audio_path = directory.join("tone.wav");
+    let tone = craft_audio::encode(
+        &craft_audio::AudioBuffer::new(48_000, 2, 96_000),
+        &craft_audio::EncodeOptions::new(craft_audio::EncodeFormat::Wav),
+    )
+    .unwrap();
+    osb_core::io::write(&audio_path, &tone).unwrap();
+
+    let mut aac = native_request(&directory, "aac.mp4", None);
+    aac.audio_path = Some(audio_path.to_string_lossy().into_owned());
+    let frames = StoryboardFrames::new(&aac).unwrap();
+    let info = crate::native_video::export(&aac, &frames).unwrap();
+    assert_eq!(info.audio_codec.as_deref(), Some("aac"));
+    let probed = crate::probe_path(&aac.output).unwrap();
+    assert_eq!(probed.audio_codec.as_deref(), Some("aac"));
+
+    let mut pcm = native_request(
+        &directory,
+        "pcm.mov",
+        Some(osb_api::media::VideoCodec::ProResKs),
+    );
+    pcm.audio_path = Some(audio_path.to_string_lossy().into_owned());
+    pcm.audio_codec = Some(AudioCodec::Pcm);
+    let frames = StoryboardFrames::new(&pcm).unwrap();
+    let info = crate::native_video::export(&pcm, &frames).unwrap();
+    assert_eq!(info.audio_codec.as_deref(), Some("pcm_s16le"));
+
+    let mut opus = native_request(&directory, "opus.webm", None);
+    opus.audio_path = Some(audio_path.to_string_lossy().into_owned());
+    let frames = StoryboardFrames::new(&opus).unwrap();
+    let info = crate::native_video::export(&opus, &frames).unwrap();
+    assert_eq!(info.audio_codec.as_deref(), Some("opus"));
+    let probed = crate::probe_path(&opus.output).unwrap();
+    assert_eq!(probed.audio_codec.as_deref(), Some("opus"));
+}
+
+#[test]
+fn storyboard_export_resolves_hardware_acceleration_setting() {
+    let directory = osb_core::io::temp_dir_guard("osbtk-native-gpu").unwrap();
+    image::RgbaImage::from_pixel(8, 8, image::Rgba([255, 0, 0, 255]))
+        .save(directory.join("dot.png"))
+        .unwrap();
+    let mut request = native_request(&directory, "gpu.gif", None);
+    request.hardware_acceleration = false;
+    assert!(!StoryboardFrames::new(&request)
+        .unwrap()
+        .hardware_accelerated());
+    request.hardware_acceleration = true;
+    let expected = osb_gpu::probe(&osb_gpu::GpuOptions::default()).is_some();
+    assert_eq!(
+        StoryboardFrames::new(&request)
+            .unwrap()
+            .hardware_accelerated(),
+        expected
+    );
 }
 
 #[test]

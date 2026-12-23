@@ -154,6 +154,55 @@ impl GpuImage {
     }
 }
 
+/// One RGBA8 texture for [`Gpu::render_sprites`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SpriteTexture<'a> {
+    pub width: u32,
+    pub height: u32,
+    pub pixels: &'a [u8],
+}
+
+impl<'a> SpriteTexture<'a> {
+    pub fn new(width: u32, height: u32, pixels: &'a [u8]) -> Self {
+        SpriteTexture {
+            width,
+            height,
+            pixels,
+        }
+    }
+}
+
+/// One sprite for [`Gpu::render_sprites`], in osu! playfield coordinates.
+#[derive(Debug, Clone, PartialEq)]
+pub struct RenderSprite {
+    pub texture: usize,
+    pub position: [f32; 2],
+    pub scale: [f32; 2],
+    /// Origin + animatable anchor in texture pixels (before scale).
+    pub anchor: [f32; 2],
+    pub rotation: f32,
+    pub color: [f32; 4],
+    pub additive: bool,
+    pub flip_h: bool,
+    pub flip_v: bool,
+}
+
+impl Default for RenderSprite {
+    fn default() -> Self {
+        RenderSprite {
+            texture: 0,
+            position: [0.0, 0.0],
+            scale: [1.0, 1.0],
+            anchor: [0.0, 0.0],
+            rotation: 0.0,
+            color: [1.0, 1.0, 1.0, 1.0],
+            additive: false,
+            flip_h: false,
+            flip_v: false,
+        }
+    }
+}
+
 #[cfg(not(target_arch = "wasm32"))]
 fn block_on<F: std::future::Future>(future: F) -> F::Output {
     pollster::block_on(future)
@@ -292,12 +341,89 @@ impl Gpu {
             compilation_options: Default::default(),
             cache: None,
         });
+        let sprite_shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
+            label: Some("osb-gpu sprites"),
+            source: wgpu::ShaderSource::Wgsl(include_str!("shaders/sprite.wgsl").into()),
+        });
+        let sprite_global_layout =
+            device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+                label: Some("osb-gpu sprite globals"),
+                entries: &[wgpu::BindGroupLayoutEntry {
+                    binding: 0,
+                    visibility: wgpu::ShaderStages::VERTEX,
+                    ty: wgpu::BindingType::Buffer {
+                        ty: wgpu::BufferBindingType::Uniform,
+                        has_dynamic_offset: false,
+                        min_binding_size: None,
+                    },
+                    count: None,
+                }],
+            });
+        let sprite_texture_layout =
+            device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+                label: Some("osb-gpu sprite texture"),
+                entries: &[
+                    wgpu::BindGroupLayoutEntry {
+                        binding: 0,
+                        visibility: wgpu::ShaderStages::FRAGMENT,
+                        ty: wgpu::BindingType::Texture {
+                            sample_type: wgpu::TextureSampleType::Float { filterable: true },
+                            view_dimension: wgpu::TextureViewDimension::D2,
+                            multisampled: false,
+                        },
+                        count: None,
+                    },
+                    wgpu::BindGroupLayoutEntry {
+                        binding: 1,
+                        visibility: wgpu::ShaderStages::FRAGMENT,
+                        ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
+                        count: None,
+                    },
+                ],
+            });
+        let sprite_layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+            label: Some("osb-gpu sprite layout"),
+            bind_group_layouts: &[Some(&sprite_global_layout), Some(&sprite_texture_layout)],
+            immediate_size: 0,
+        });
+        let normal_blend = wgpu::BlendState {
+            color: wgpu::BlendComponent {
+                src_factor: wgpu::BlendFactor::SrcAlpha,
+                dst_factor: wgpu::BlendFactor::OneMinusSrcAlpha,
+                operation: wgpu::BlendOperation::Add,
+            },
+            alpha: wgpu::BlendComponent {
+                src_factor: wgpu::BlendFactor::One,
+                dst_factor: wgpu::BlendFactor::OneMinusSrcAlpha,
+                operation: wgpu::BlendOperation::Add,
+            },
+        };
+        let additive_blend = wgpu::BlendState {
+            color: wgpu::BlendComponent {
+                src_factor: wgpu::BlendFactor::SrcAlpha,
+                dst_factor: wgpu::BlendFactor::One,
+                operation: wgpu::BlendOperation::Add,
+            },
+            alpha: wgpu::BlendComponent {
+                src_factor: wgpu::BlendFactor::One,
+                dst_factor: wgpu::BlendFactor::One,
+                operation: wgpu::BlendOperation::Add,
+            },
+        };
+        let sprite_pipeline_normal =
+            create_sprite_pipeline(&device, &sprite_shader, &sprite_layout, normal_blend);
+        let sprite_pipeline_additive =
+            create_sprite_pipeline(&device, &sprite_shader, &sprite_layout, additive_blend);
         Ok(Gpu {
             inner: Arc::new(Inner {
                 device,
                 queue,
                 info,
                 pipeline,
+                sprite_pipeline_normal,
+                sprite_pipeline_additive,
+                sprite_global_layout,
+                sprite_texture_layout,
                 max_vram_mb,
                 max_dim: 16384,
             }),
@@ -314,6 +440,39 @@ impl Gpu {
 
     pub fn max_vram_bytes(&self) -> Option<u64> {
         self.inner.max_vram_mb.map(|mb| u64::from(mb) * 1024 * 1024)
+    }
+
+    /// Renders `sprites` in order into an RGBA8 frame using the GPU render pipeline.
+    pub fn render_sprites(
+        &self,
+        width: u32,
+        height: u32,
+        resolution: [f32; 2],
+        textures: &[SpriteTexture<'_>],
+        sprites: &[RenderSprite],
+    ) -> GpuResult<Option<Vec<u8>>> {
+        if width == 0 || height == 0 {
+            return Ok(Some(Vec::new()));
+        }
+        let max_dim = self
+            .inner
+            .device
+            .limits()
+            .max_texture_dimension_2d
+            .min(self.inner.max_dim);
+        if width > max_dim || height > max_dim {
+            return Ok(None);
+        }
+        if textures.iter().any(|texture| {
+            texture.width > max_dim || texture.height > max_dim || texture.pixels.is_empty()
+        }) {
+            return Ok(None);
+        }
+        if sprites.is_empty() {
+            return Ok(Some(vec![0u8; (width as usize) * (height as usize) * 4]));
+        }
+        self.inner
+            .render_sprites(width, height, resolution, textures, sprites)
     }
 
     pub fn apply(&self, effect: &GpuEffect, image: &GpuImage) -> GpuResult<Option<GpuImage>> {
@@ -429,6 +588,100 @@ pub fn apply(
     gpu.apply(effect, image)
 }
 
+/// Render sprites with the shared GPU device, or `Ok(None)` when no hardware device exists.
+pub fn render_sprites(
+    options: &GpuOptions,
+    width: u32,
+    height: u32,
+    resolution: [f32; 2],
+    textures: &[SpriteTexture<'_>],
+    sprites: &[RenderSprite],
+) -> GpuResult<Option<Vec<u8>>> {
+    let Some(gpu) = shared(options) else {
+        return Ok(None);
+    };
+    gpu.render_sprites(width, height, resolution, textures, sprites)
+}
+
+fn create_sprite_pipeline(
+    device: &wgpu::Device,
+    shader: &wgpu::ShaderModule,
+    layout: &wgpu::PipelineLayout,
+    blend: wgpu::BlendState,
+) -> wgpu::RenderPipeline {
+    let attributes = [
+        wgpu::VertexAttribute {
+            format: wgpu::VertexFormat::Float32x2,
+            offset: 0,
+            shader_location: 0,
+        },
+        wgpu::VertexAttribute {
+            format: wgpu::VertexFormat::Float32x2,
+            offset: 8,
+            shader_location: 1,
+        },
+        wgpu::VertexAttribute {
+            format: wgpu::VertexFormat::Float32x2,
+            offset: 16,
+            shader_location: 2,
+        },
+        wgpu::VertexAttribute {
+            format: wgpu::VertexFormat::Float32x4,
+            offset: 24,
+            shader_location: 3,
+        },
+        wgpu::VertexAttribute {
+            format: wgpu::VertexFormat::Float32,
+            offset: 40,
+            shader_location: 4,
+        },
+        wgpu::VertexAttribute {
+            format: wgpu::VertexFormat::Uint32,
+            offset: 44,
+            shader_location: 5,
+        },
+        wgpu::VertexAttribute {
+            format: wgpu::VertexFormat::Float32x2,
+            offset: 48,
+            shader_location: 6,
+        },
+    ];
+    let vertex_layout = wgpu::VertexBufferLayout {
+        array_stride: std::mem::size_of::<SpriteInstance>() as u64,
+        step_mode: wgpu::VertexStepMode::Instance,
+        attributes: &attributes,
+    };
+    device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
+        label: Some("osb-gpu sprite pipeline"),
+        layout: Some(layout),
+        vertex: wgpu::VertexState {
+            module: shader,
+            entry_point: Some("vs_main"),
+            compilation_options: Default::default(),
+            buffers: &[Some(vertex_layout)],
+        },
+        primitive: wgpu::PrimitiveState {
+            topology: wgpu::PrimitiveTopology::TriangleList,
+            cull_mode: None,
+            ..Default::default()
+        },
+        depth_stencil: None,
+        multisample: wgpu::MultisampleState::default(),
+        fragment: Some(wgpu::FragmentState {
+            module: shader,
+            entry_point: Some("fs_main"),
+            compilation_options: Default::default(),
+            targets: &[Some(wgpu::ColorTargetState {
+                format: wgpu::TextureFormat::Rgba8Unorm,
+                blend: Some(blend),
+                write_mask: wgpu::ColorWrites::ALL,
+            })],
+        }),
+        multiview_mask: None,
+        cache: None,
+    })
+}
+
 /// Cheap-to-clone handle to a shared GPU device.
 #[derive(Clone)]
 pub struct Gpu {
@@ -440,6 +693,10 @@ struct Inner {
     queue: wgpu::Queue,
     info: GpuInfo,
     pipeline: wgpu::ComputePipeline,
+    sprite_pipeline_normal: wgpu::RenderPipeline,
+    sprite_pipeline_additive: wgpu::RenderPipeline,
+    sprite_global_layout: wgpu::BindGroupLayout,
+    sprite_texture_layout: wgpu::BindGroupLayout,
     max_vram_mb: Option<u32>,
     max_dim: u32,
 }
@@ -451,6 +708,25 @@ struct Uniforms {
     floats: [f32; 64],
     /// `[opcode, 0, 0, 0]`; kept separate from `ints` so parameters never shadow it.
     info: [u32; 4],
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Pod, Zeroable)]
+struct SpriteInstance {
+    position: [f32; 2],
+    scale: [f32; 2],
+    anchor: [f32; 2],
+    color: [f32; 4],
+    rotation: f32,
+    flags: u32,
+    tex_size: [f32; 2],
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Pod, Zeroable)]
+struct RenderGlobals {
+    resolution: [f32; 2],
+    pad: [f32; 2],
 }
 
 impl Inner {
@@ -469,7 +745,8 @@ impl Inner {
             usage: wgpu::TextureUsages::TEXTURE_BINDING
                 | wgpu::TextureUsages::STORAGE_BINDING
                 | wgpu::TextureUsages::COPY_DST
-                | wgpu::TextureUsages::COPY_SRC,
+                | wgpu::TextureUsages::COPY_SRC
+                | wgpu::TextureUsages::RENDER_ATTACHMENT,
             view_formats: &[],
         })
     }
@@ -623,6 +900,249 @@ impl Inner {
         readback.unmap();
         Ok(Some(GpuImage::new(width, height, pixels)))
     }
+
+    fn render_sprites(
+        &self,
+        width: u32,
+        height: u32,
+        resolution: [f32; 2],
+        textures: &[SpriteTexture<'_>],
+        sprites: &[RenderSprite],
+    ) -> GpuResult<Option<Vec<u8>>> {
+        let _run = WGPU_LOCK.lock().unwrap_or_else(|error| error.into_inner());
+        let max_dim = self
+            .device
+            .limits()
+            .max_texture_dimension_2d
+            .min(self.max_dim);
+        if width > max_dim || height > max_dim {
+            return Ok(None);
+        }
+        let output = self.make_texture(width, height);
+        let output_view = output.create_view(&Default::default());
+        let globals = RenderGlobals {
+            resolution,
+            pad: [0.0, 0.0],
+        };
+        let globals_buffer = self.device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("osb-gpu sprite globals"),
+            size: std::mem::size_of::<RenderGlobals>() as u64,
+            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        self.queue
+            .write_buffer(&globals_buffer, 0, bytemuck::bytes_of(&globals));
+        let global_bind = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
+            label: Some("osb-gpu sprite globals"),
+            layout: &self.sprite_global_layout,
+            entries: &[wgpu::BindGroupEntry {
+                binding: 0,
+                resource: globals_buffer.as_entire_binding(),
+            }],
+        });
+        let sampler = self.device.create_sampler(&wgpu::SamplerDescriptor {
+            label: Some("osb-gpu sprite sampler"),
+            mag_filter: wgpu::FilterMode::Nearest,
+            min_filter: wgpu::FilterMode::Nearest,
+            address_mode_u: wgpu::AddressMode::ClampToEdge,
+            address_mode_v: wgpu::AddressMode::ClampToEdge,
+            ..Default::default()
+        });
+        let mut texture_bindings = Vec::with_capacity(textures.len());
+        for texture in textures {
+            if texture.width == 0 || texture.height == 0 {
+                texture_bindings.push(None);
+                continue;
+            }
+            let handle = self.device.create_texture(&wgpu::TextureDescriptor {
+                label: Some("osb-gpu sprite texture"),
+                size: wgpu::Extent3d {
+                    width: texture.width,
+                    height: texture.height,
+                    depth_or_array_layers: 1,
+                },
+                mip_level_count: 1,
+                sample_count: 1,
+                dimension: wgpu::TextureDimension::D2,
+                format: wgpu::TextureFormat::Rgba8Unorm,
+                usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
+                view_formats: &[],
+            });
+            self.queue.write_texture(
+                wgpu::TexelCopyTextureInfo {
+                    texture: &handle,
+                    mip_level: 0,
+                    origin: wgpu::Origin3d::ZERO,
+                    aspect: wgpu::TextureAspect::All,
+                },
+                texture.pixels,
+                wgpu::TexelCopyBufferLayout {
+                    offset: 0,
+                    bytes_per_row: Some(texture.width * 4),
+                    rows_per_image: Some(texture.height),
+                },
+                wgpu::Extent3d {
+                    width: texture.width,
+                    height: texture.height,
+                    depth_or_array_layers: 1,
+                },
+            );
+            let view = handle.create_view(&Default::default());
+            let bind = self.device.create_bind_group(&wgpu::BindGroupDescriptor {
+                label: Some("osb-gpu sprite texture"),
+                layout: &self.sprite_texture_layout,
+                entries: &[
+                    wgpu::BindGroupEntry {
+                        binding: 0,
+                        resource: wgpu::BindingResource::TextureView(&view),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 1,
+                        resource: wgpu::BindingResource::Sampler(&sampler),
+                    },
+                ],
+            });
+            texture_bindings.push(Some((bind, handle)));
+        }
+        let mut instances = Vec::with_capacity(sprites.len());
+        let mut runs: Vec<(usize, bool, u32, u32)> = Vec::new();
+        for sprite in sprites {
+            let Some(Some((_, texture))) = texture_bindings.get(sprite.texture) else {
+                continue;
+            };
+            let _ = texture;
+            if sprite.scale[0] == 0.0 || sprite.scale[1] == 0.0 {
+                continue;
+            }
+            let flags = u32::from(sprite.flip_h) | (u32::from(sprite.flip_v) << 1);
+            let instance = SpriteInstance {
+                position: sprite.position,
+                scale: sprite.scale,
+                anchor: sprite.anchor,
+                color: sprite.color,
+                rotation: sprite.rotation,
+                flags,
+                tex_size: [
+                    textures[sprite.texture].width as f32,
+                    textures[sprite.texture].height as f32,
+                ],
+            };
+            let index = instances.len() as u32;
+            instances.push(instance);
+            if let Some(last) = runs.last_mut() {
+                if last.0 == sprite.texture && last.1 == sprite.additive && last.2 + last.3 == index
+                {
+                    last.3 += 1;
+                    continue;
+                }
+            }
+            runs.push((sprite.texture, sprite.additive, index, 1));
+        }
+        if instances.is_empty() {
+            return Ok(Some(vec![0u8; (width as usize) * (height as usize) * 4]));
+        }
+        let instance_buffer = self.device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("osb-gpu sprite instances"),
+            size: (instances.len() * std::mem::size_of::<SpriteInstance>()) as u64,
+            usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        self.queue
+            .write_buffer(&instance_buffer, 0, bytemuck::cast_slice(&instances));
+        let mut encoder = self
+            .device
+            .create_command_encoder(&wgpu::CommandEncoderDescriptor {
+                label: Some("osb-gpu sprite encoder"),
+            });
+        {
+            let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("osb-gpu sprites"),
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                    view: &output_view,
+                    depth_slice: None,
+                    resolve_target: None,
+                    ops: wgpu::Operations {
+                        load: wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT),
+                        store: wgpu::StoreOp::Store,
+                    },
+                })],
+                depth_stencil_attachment: None,
+                timestamp_writes: None,
+                occlusion_query_set: None,
+                multiview_mask: None,
+            });
+            pass.set_vertex_buffer(0, instance_buffer.slice(..));
+            pass.set_bind_group(0, &global_bind, &[]);
+            for (texture, additive, first, count) in runs {
+                let Some(Some((bind, _))) = texture_bindings.get(texture) else {
+                    continue;
+                };
+                pass.set_pipeline(if additive {
+                    &self.sprite_pipeline_additive
+                } else {
+                    &self.sprite_pipeline_normal
+                });
+                pass.set_bind_group(1, bind, &[]);
+                pass.draw(0..6, first..first + count);
+            }
+        }
+        let unpadded = width * 4;
+        let align = wgpu::COPY_BYTES_PER_ROW_ALIGNMENT;
+        let padded = unpadded.div_ceil(align) * align;
+        let buffer_size = u64::from(padded) * u64::from(height);
+        let readback = self.device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("osb-gpu sprite readback"),
+            size: buffer_size,
+            usage: wgpu::BufferUsages::COPY_DST | wgpu::BufferUsages::MAP_READ,
+            mapped_at_creation: false,
+        });
+        encoder.copy_texture_to_buffer(
+            wgpu::TexelCopyTextureInfo {
+                texture: &output,
+                mip_level: 0,
+                origin: wgpu::Origin3d::ZERO,
+                aspect: wgpu::TextureAspect::All,
+            },
+            wgpu::TexelCopyBufferInfo {
+                buffer: &readback,
+                layout: wgpu::TexelCopyBufferLayout {
+                    offset: 0,
+                    bytes_per_row: Some(padded),
+                    rows_per_image: Some(height),
+                },
+            },
+            wgpu::Extent3d {
+                width,
+                height,
+                depth_or_array_layers: 1,
+            },
+        );
+        self.queue.submit([encoder.finish()]);
+        let slice = readback.slice(..);
+        let (sender, receiver) = std::sync::mpsc::channel();
+        slice.map_async(wgpu::MapMode::Read, move |result| {
+            let _ = sender.send(result);
+        });
+        let _ = self.device.poll(wgpu::PollType::Wait {
+            submission_index: None,
+            timeout: Some(std::time::Duration::from_secs(20)),
+        });
+        receiver
+            .recv()
+            .map_err(|error| GpuError::Kernel(error.to_string()))?
+            .map_err(|error| GpuError::Kernel(error.to_string()))?;
+        let mapped = slice
+            .get_mapped_range()
+            .map_err(|error| GpuError::Kernel(error.to_string()))?;
+        let mut pixels = Vec::with_capacity((unpadded * height) as usize);
+        for row in 0..height as usize {
+            let start = row * padded as usize;
+            pixels.extend_from_slice(&mapped[start..start + unpadded as usize]);
+        }
+        drop(mapped);
+        readback.unmap();
+        Ok(Some(pixels))
+    }
 }
 
 #[cfg(test)]
@@ -633,6 +1153,25 @@ mod tests {
     fn adapter_probe_is_safe_without_hardware() {
         let _ = adapters();
         let _ = probe(&GpuOptions::default());
+    }
+
+    #[test]
+    fn gpu_sprite_renderer_draws_sprites_when_a_hardware_adapter_exists() {
+        let Some(gpu) = Gpu::try_new(&GpuOptions::default()).ok() else {
+            return;
+        };
+        let texture = [255u8, 0, 0, 255];
+        let textures = [SpriteTexture::new(1, 1, &texture)];
+        let sprite = RenderSprite {
+            position: [0.5, 0.5],
+            anchor: [0.5, 0.5],
+            ..Default::default()
+        };
+        let frame = gpu
+            .render_sprites(2, 2, [2.0, 2.0], &textures, &[sprite])
+            .unwrap()
+            .unwrap();
+        assert_eq!(&frame[..4], &[255, 0, 0, 255]);
     }
 
     #[test]

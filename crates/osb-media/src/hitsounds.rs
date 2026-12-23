@@ -129,6 +129,14 @@ struct StereoPcm {
 fn decode_sample(sample: &HitsoundSample, ffmpeg: Option<&Path>) -> Result<StereoPcm, String> {
     #[cfg(target_arch = "wasm32")]
     let _ = ffmpeg;
+    let extension = if sample.extension.is_empty() {
+        None
+    } else {
+        Some(sample.extension.trim_start_matches('.'))
+    };
+    if let Ok(pcm) = decode_native_audio(&sample.bytes, extension) {
+        return Ok(pcm);
+    }
     if sample.bytes.starts_with(b"RIFF") {
         if let Ok(pcm) = decode_wav(&sample.bytes) {
             return Ok(to_stereo_44k(&pcm));
@@ -142,6 +150,26 @@ fn decode_sample(sample: &HitsoundSample, ffmpeg: Option<&Path>) -> Result<Stere
     }
     let pcm = decode_wav(&sample.bytes)?;
     Ok(to_stereo_44k(&pcm))
+}
+
+fn decode_native_audio(bytes: &[u8], extension: Option<&str>) -> Result<StereoPcm, String> {
+    let (_, buffer) = craft_audio::decode(bytes, extension).map_err(|error| error.to_string())?;
+    let channels = buffer.channels.len();
+    if channels == 0 || buffer.sample_rate == 0 {
+        return Err("decoded audio is empty".to_string());
+    }
+    let frames = buffer.frames();
+    let mut samples = Vec::with_capacity(frames * channels);
+    for frame in 0..frames {
+        for channel in &buffer.channels {
+            samples.push(channel[frame]);
+        }
+    }
+    Ok(to_stereo_44k(&Pcm {
+        sample_rate: buffer.sample_rate,
+        channels,
+        samples,
+    }))
 }
 
 struct Pcm {

@@ -31,8 +31,10 @@ pub fn export_storyboard_gif(request: &StoryboardVideoRequest) -> Result<MediaIn
             .set_repeat(Repeat::Infinite)
             .map_err(|error| format!("gif: {error}"))?;
         let delay_ms = (1000.0 / fps).max(1.0).round() as u32;
+        osb_core::progress::report("encode", 0.0, Some(count as f64));
         for index in 0..count {
             let pixels = frames.render(index);
+            osb_core::progress::report("encode", (index + 1) as f64, Some(count as f64));
             let Some(image) = RgbaImage::from_raw(width, height, pixels) else {
                 return Err("gif: rendered frame has the wrong size".to_string());
             };
@@ -71,11 +73,13 @@ pub fn export_storyboard_frames(request: &StoryboardVideoRequest) -> Result<Fram
     let height = frames.height();
     let quality = request.jpeg_quality.unwrap_or(90).clamp(1, 100) as u8;
     let count = frames.frame_count();
+    osb_core::progress::report("render", 0.0, Some(count as f64));
     for index in 0..count {
         let pixels = frames.render(index);
         let bytes = encode_frame(&pixels, width, height, format, quality)?;
         let path = Path::new(directory).join(format!("frame_{index:04}.{extension}"));
         osb_core::io::write(&path, &bytes).map_err(|error| error.to_string())?;
+        osb_core::progress::report("render", (index + 1) as f64, Some(count as f64));
     }
     Ok(FrameResult {
         count: count.min(u32::MAX as u64) as u32,

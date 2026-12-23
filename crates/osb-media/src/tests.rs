@@ -48,6 +48,8 @@ fn probes_extracts_and_encodes() {
     })
     .unwrap();
     assert_eq!(frames.count, 3);
+    assert!(osb_core::io::is_file(frames_dir.join("frame_0000.png")));
+    assert!(osb_core::io::is_file(frames_dir.join("frame_0002.png")));
 
     let output = directory.join("out.mp4");
     let encoded = encode_video(&EncodeVideoRequest {

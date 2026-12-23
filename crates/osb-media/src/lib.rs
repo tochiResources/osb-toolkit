@@ -12,6 +12,9 @@ mod encode;
 mod frames;
 mod hitsounds;
 mod mods;
+mod native_audio;
+mod native_video;
+mod probe;
 mod thumbnail;
 pub mod tools;
 pub mod types;
@@ -23,6 +26,7 @@ use osb_api::media::{
 };
 
 pub use frames::{export_storyboard_frames, export_storyboard_gif};
+pub use probe::{probe_bytes, probe_path};
 pub use tools::{reset_tools, resolved, set_tools, FFMPEG_DOWNLOAD};
 pub use types::WebVideoSettings;
 pub use video::{export_storyboard_video, StoryboardFrames};
@@ -82,7 +86,24 @@ pub fn media_info(path: &str) -> Result<MediaInfo, String> {
 }
 
 /// Probes a media file with the request's `ffprobe` (`Media.info`).
+///
+/// Native container/codec readers are tried first; `ffprobe` is used only when the request names
+/// an explicit `ffprobePath` or the file is a format the native probe does not recognize.
 pub fn probe(request: &MediaInfoRequest) -> Result<MediaInfo, String> {
+    if request.ffprobe_path.is_none() {
+        match probe::probe_path(&request.path) {
+            Ok(info) => return Ok(info),
+            Err(native_error) => {
+                if tools::ffprobe(None).is_err() {
+                    return Err(native_error);
+                }
+            }
+        }
+    }
+    probe_with_ffprobe(request)
+}
+
+fn probe_with_ffprobe(request: &MediaInfoRequest) -> Result<MediaInfo, String> {
     let ffprobe = tools::ffprobe(request.ffprobe_path.as_deref())?;
     let output = Command::new(&ffprobe)
         .args(probe_args(&request.path))
@@ -177,6 +198,7 @@ pub fn extract_frames(request: &ExtractFramesRequest) -> Result<FrameResult, Str
     if let Some(count) = request.count {
         command.args(["-frames:v", &count.to_string()]);
     }
+    command.args(["-start_number", "0"]);
     command.arg(&pattern);
     run(command)?;
 

@@ -113,7 +113,9 @@ impl StoryboardFrames {
                 args.push("-map".to_string());
                 args.push(format!("{audio}:a:0"));
                 args.push("-af".to_string());
-                args.push(format!("apad=whole_dur={video_duration}"));
+                args.push(format!(
+                    "apad=whole_dur={video_duration},atrim=duration={video_duration}"
+                ));
             }
             (None, Some(hitsound)) => {
                 args.push("-map".to_string());
@@ -194,9 +196,6 @@ impl StoryboardFrames {
                 args.push(format!("{key}={value}"));
             }
         }
-        if has_audio {
-            args.push("-shortest".to_string());
-        }
         args.push(request.output.clone());
         args
     }
@@ -248,6 +247,13 @@ impl StoryboardFrames {
             thumbnail_path: self.thumbnail_path.clone(),
             thumbnail_mime_type: self.thumbnail_mime_type.clone(),
             hitsound_path: self.hitsound_path.clone(),
+            hardware_acceleration: if request.hardware_acceleration
+                && request.backend != osb_runtime::processing::ProcessingBackend::Cpu
+            {
+                "prefer-hardware".to_string()
+            } else {
+                "prefer-software".to_string()
+            },
         })
     }
 }
